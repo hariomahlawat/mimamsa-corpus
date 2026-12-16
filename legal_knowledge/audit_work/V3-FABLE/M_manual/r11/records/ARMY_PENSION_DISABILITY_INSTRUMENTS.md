@@ -118,6 +118,28 @@ These match disability, casualty, family pension or ex-gratia subjects. They are
 
 ## Not covered
 
-- Letters after 2017 (the archive ends there); the current circulars page was not surveyed.
+- Letters dated from 30 June 2017 to 27 September 2020 (see the section on letters from 2018 onward).
 - Pension disbursing office circulars, medical services regulations, and the Guide to Medical Officers before 2023.
 - Air Force and Navy pension regulations on the same page (deferred or already held).
+
+## Letters from 2018 onward: targeted search, 16 December 2026
+
+The owner asked for a targeted search and a list for decision before anything is ingested. Source: the department's current pension circulars list, 38 entries dated 28-09-2020 to 25-12-2025, all with a file. Nine were fetched, one logged request each. The 2023 entitlement rules letter on the same list is already held and was not fetched again. The other 28 are pension revision tables, life certificate and identification procedure, and similar pensioner administration, and were left out.
+
+| Date | Title as listed | Source address | Bytes | Pages | Text | SHA-256 | Assessment |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 30-04-2025 | Constant Attendant Allowance (CAA) enhancement for soldiers- reg. | https://desw.gov.in/sites/default/files/CAA.pdf | 721077 | 1 | scanned | `a3c0c05299f0c883a7ea7eaeb9c05e2a9b3dfa6ae061bf3702ebae4601073884` | Recommended. Current rate of the attendance allowance paid with disability pension. |
+| 27-12-2023 | Rounding off and broad banding of disability for the purpose of computing disability element -reg | https://desw.gov.in/sites/default/files/Rounding%20off%20%26%20Broad%20Banding%20of%20disability.pdf | 259375 | 2 | scanned | `a3f18646befbdfc6a72287151f6591d0cd382a496838ac4bcd18ece88e35e8a9` | Recommended. Current rounding of disability percentage; refers back to the 2001 letter already in the core set. |
+| 14-10-2022 | Grant of Disability Pension/ Element/ Special Family Pension in case of death of ESM due to Covid-19-clarification thereon. | https://www.desw.gov.in/sites/default/files/withdrawn.pdf | 494304 | 1 | scanned | `45b1b9d516fb3d20f0410d0a1a378749b9b25dd7eb9c11371ccf28d8caf09d5e` | Not recommended. One page withdrawing a letter of 16.08.2022 that the department does not list; nothing operative remains. |
+| 29-07-2022 | Pending Enquiry Awards to Commissioned Officers and their dependents- reg. | https://www.desw.gov.in/sites/default/files/WE-29.07.2022_1.pdf | 786228 | 2 | scanned | `362ec30b019f803da10704dd5bffa7699df9e1c66beac0c93bf25ce30be7a376` | Optional. Awards to officers and dependents while an inquiry is pending; narrow. |
+| 02-09-2021 | Implementation of the Government decision on the recommendations of the fifth CPC regarding casualty pensionary awards for the Armed Forces  | https://www.desw.gov.in/sites/default/files/2021.09.02-Pen-Policy.pdf | 536699 | 2 | text | `07212085042b6f4a27861e5eb5deeb3dcc2280825ee2400fa764737a0cc6a295` | Recommended. 2021 change to the 2001 casualty awards letter already in the core set. |
+| 17-06-2021 | Delegation of Administrative powers to Service Headquarters-reg. | https://www.desw.gov.in/sites/default/files/2021.06.17-Pen-Policy.pdf | 44703 | 2 | scanned | `a15f217adc00257003c79ba3d84fc7aa4aa4b6e5db5fd7f9dfd254720b1ce5f0` | Recommended. Corrigendum on which Army authority first decides an officer's disability pension claim. |
+| 01-02-2021 | Expeditious processing of Second Appeal cases - Entitlement Rules for Casualty Pensionary Awards to the Armed Forces Personnel,2008. | https://desw.gov.in/sites/default/files/2021.01.28-Pen-Legal1.pdf | 616688 | 1 | scanned | `6954660c74031cf3fcd68eabdfce20dc8086546b7bc30b8a5b0ee2d40568fa33` | Recommended. Processing of second appeals under the 2008 rules. |
+| 18-11-2020 | Implementation of Hon'ble Supreme Court Orders dated 06.09.2019 and dated 06.11.2020 in Contempt Petition(C) No. 2107/2018 for Grant of Spec | https://desw.gov.in/sites/default/files/2020.11.18-Pen-Legal_0.pdf | 648962 | 1 | scanned | `a5f699528103acede8e321b6b174030e192253d9340765ffa31d87c8945cd0a1` | Optional. Implements a Supreme Court order on a special pension; narrow group. |
+| 05-10-2020 | Revision of Regulation relating to rate of Family Pension (Normal rate & Enhanced rate) of Pension Regulation for the Army, Part-I (2008) in | https://desw.gov.in/sites/default/files/2020.10.05-Pen-Policy.pdf | 59009 | 2 | scanned | `328fc1ebeaafee7307336ce1a0f6fc3109e7a73251787ab769faf73da095449e` | Recommended. Revises a family pension regulation in Part I of the 2008 pension regulations, which is held. |
+
+Six recommended, two optional, one not recommended. The assessments are research judgement, not legal ranking.
+
+### Gap that remains
+
+Neither list covers 30-06-2017 to 27-09-2020: the archive's latest entry is dated 29-06-2017 and the current list starts on 28-09-2020. Letters of that period, which would include any on casualty awards after the seventh pay commission, were not found on the department's site. No other official location was found in this search; unofficial copies were not used.
