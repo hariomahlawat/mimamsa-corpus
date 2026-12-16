@@ -18,6 +18,17 @@ public sealed class ResearchAgentHost : IDisposable
     /// Statute lane for the agent's retrieval (provision index used by the agent only; default on when the agent is on).
     public const string ProvisionLaneKey = "Mimamsa:Research:Agent:ProvisionLane";
 
+    /// R1.1 candidate retrieval for the assistant, switched on as one tested set (default off until the design is frozen):
+    /// statute lane first, plain-English words, provision named by heading, leading provision kept, two judgment places, and the
+    /// Manual of Military Law at half weight when the Manual reader is on.
+    public const string ImprovedKey = "Mimamsa:Research:Agent:Improved";
+    public const double ImprovedManualWeight = 0.5;
+    public const int ImprovedJudgments = 2;
+
+    public static AgentOptions OptionsFor(bool synthesis, bool improved, Func<string, bool>? namesProvision) => improved
+        ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = ImprovedJudgments, KeepLeadProvision = true, NamesProvision = namesProvision }
+        : new AgentOptions { SynthesisEnabled = synthesis };
+
     public bool SynthesisEnabled { get; }
     public string? ModelPath { get; }
     public string ModelState { get; private set; } = "none";
@@ -128,7 +139,7 @@ public static partial class Api
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d)) : null;
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
-            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, new AgentOptions { SynthesisEnabled = host.SynthesisEnabled }, served) { Progress = Stage };
+            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null), served) { Progress = Stage };
             var rc = new RequestContext("r-" + Guid.NewGuid().ToString("N")[..20], p!.UserId, p.SessionId, OutputClass.ORIGINAL_SOURCE_RESEARCH);
             ResearchAnswer? ans;
             try { ans = await host.RunExclusive(() => agent.Ask(rc, q, ctx.RequestAborted), TimeSpan.FromSeconds(90), ctx.RequestAborted); }

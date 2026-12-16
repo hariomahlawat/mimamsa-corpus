@@ -204,6 +204,15 @@ public class PassageNamingNoticeTests
     [InlineData("Is theft under the IPC triable by court-martial?")]
     public void QuestionsAboutOtherLawAreNotFlagged(string q) => Assert.False(Svc.Value.WeakArmyMatch(q, new[] { ("act-navy-1957", "text") }));
 
+    [Fact] public void TheCandidateRetrievalIsOffUnlessSwitchedOnAsOneSet()
+    {
+        var off = Mimamsa.Web.ResearchAgentHost.OptionsFor(false, false, _ => true);
+        Assert.Equal((0, false, true), (off.ReserveJudgments, off.KeepLeadProvision, off.NamesProvision is null));
+        var on = Mimamsa.Web.ResearchAgentHost.OptionsFor(false, true, _ => true);
+        Assert.Equal((2, true, false, false), (on.ReserveJudgments, on.KeepLeadProvision, on.NamesProvision is null, on.SynthesisEnabled));
+        Assert.False(Svc.Value.AgentLaneFirst || Svc.Value.AgentPlainWords || Svc.Value.AgentHeadingNamed || Svc.Value.AgentMiml is not null);
+    }
+
     [Fact] public void AClosestHeadingMustShareASubjectWord()
     {
         static ProvisionUnit U(string h, bool omitted = false) => new("x#s1", 0, "x", "X", "section", "1", h, omitted, 1, 0, [0], false);
