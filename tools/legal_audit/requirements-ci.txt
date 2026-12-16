@@ -1,0 +1,5 @@
+# Python packages the audit-kit CI job needs (legal-audit-kit-ci.yml). Versions as pinned elsewhere in the repository.
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+pytest==9.2.0
+PyYAML==6.0.4
