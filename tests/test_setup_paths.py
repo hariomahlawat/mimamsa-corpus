@@ -2,6 +2,7 @@
 # system call stubbed (tests/fixtures/setup_paths_harness.ps1). Runs wherever Windows PowerShell or pwsh exists.
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,8 @@ REPO = Path(__file__).resolve().parents[1]
 HARNESS = REPO / "tests" / "fixtures" / "setup_paths_harness.ps1"
 SETUP = REPO / "tools" / "release" / "offline_bundle" / "setup" / "Mimamsa-Setup.ps1"
 PS = shutil.which("powershell") or shutil.which("pwsh")
-pytestmark = pytest.mark.skipif(PS is None, reason="needs PowerShell")
+# Setup is a Windows installer and the harness uses Windows fixture paths: Windows only (Codex review on #122)
+pytestmark = pytest.mark.skipif(sys.platform != "win32" or PS is None, reason="Windows Setup harness; needs Windows PowerShell")
 
 
 def case(name):
