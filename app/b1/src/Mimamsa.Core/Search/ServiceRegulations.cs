@@ -25,7 +25,7 @@ public static partial class ServiceRegulations
     [GeneratedRegex(@"\(?The following Para", RegexOptions.IgnoreCase)] private static partial Regex Above();
     [GeneratedRegex(@"\b(?:draft|proposed)\s+amendments?\b", RegexOptions.IgnoreCase)] private static partial Regex Draft();
     [GeneratedRegex(@"<<\s*Previous|Next\s*>>")] private static partial Regex Viewer();
-    [GeneratedRegex(@"^\[?\s*\d{1,4}\s*(?:[A-Z](?![A-Za-z]))?\s*\.?\s*(?<h>.{3,200}?)\s*(?:\.\s*[—–\-\ufffd]|[—–\ufffd]|\.(?=\s*\(a\)|\s+[A-Z])|-\s*(?=\(?[A-Z]))")] private static partial Regex HeadingOf();
+    [GeneratedRegex(@"^\[?\s*\d{1,4}\s*(?:[A-Z](?![A-Za-z]))?\s*\.?\s*(?<h>.{3,200}?)\s*(?:\.\s*[—–\-\ufffd]|[—–\ufffd]|\.(?=\s*\(a\)|\s+[A-Z])|-\s*(?=\(?[A-Z])(?![^.—–]{0,120}\.?\s*[—–]|[^.—–]{0,120}\.\s*-))")] private static partial Regex HeadingOf();   // "Black-Listing of ....—": the hyphen of a word does not end the heading
     [GeneratedRegex(@"^[A-Z(\[].{2,160}?(?:\.|—|–|-)")] private static partial Regex HeadingLike();
 
     /// The title without its volume, so the volumes of one set compare equal. Titles naming no volume keep their full text.
@@ -120,7 +120,7 @@ public static partial class ServiceRegulations
             while (end > i + 1 && (lines[end - 1].Text.Trim().Length == 0 || OnlyNumbers().IsMatch(lines[end - 1].Text) || Viewer().IsMatch(lines[end - 1].Text))) end--;
             int from = lines[i].Start + (lines[i].Text.Length - lines[i].Text.TrimStart().Length), to = lines[end - 1].End;
             var body = text[from..to];
-            if (Regex.Replace(body, @"[\W\d]+", "") is var letters && (letters.Length < 3 || Regex.IsMatch(letters, "^bla[cn]k$", RegexOptions.IgnoreCase))) { blank.Add(N(run[o].Number)); continue; }
+            if (Regex.Replace(body, @"[\W\d]+", "").Length < 3) { blank.Add(N(run[o].Number)); continue; }
             var flat = Regex.Replace(body, @"\s+", " ").Trim();
             var h = HeadingOf().Match(flat);
             var head = h.Success ? h.Groups["h"].Value.Trim() : "";

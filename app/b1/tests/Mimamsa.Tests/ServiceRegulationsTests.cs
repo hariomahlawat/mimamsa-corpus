@@ -31,6 +31,12 @@ public class ServiceRegulationsTests
 
     static (List<ProvisionSpan> Spans, List<int> Blank) Split() => ServiceRegulations.Split(Text, _ => 1);
 
+    [Theory]
+    [InlineData("1. Black-Listing of Contractors.—On the recommendation of the Director, names are listed.", "Black-Listing of Contractors")]
+    [InlineData("1. Re-Enrolment After Discharge.-An ex-serviceman is eligible.", "Re-Enrolment After Discharge")]
+    [InlineData("1. Strength-The strength of a unit is laid down.", "Strength")]
+    public void AHyphenInsideAWordDoesNotEndTheHeading(string text, string heading) => Assert.Equal(heading, ServiceRegulations.Split(text, _ => 1).Spans.Single().Heading);
+
     [Fact] public void EveryPrintedParagraphIsFoundAndBlankNumbersAreNotInvented()
     {
         var (s, blank) = Split();
