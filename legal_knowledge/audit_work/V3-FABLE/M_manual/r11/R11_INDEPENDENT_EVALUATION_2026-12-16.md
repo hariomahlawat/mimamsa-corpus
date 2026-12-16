@@ -1,0 +1,144 @@
+# R1.1 independent research and product evaluation, 16 December 2026
+
+Author: Fable (independent reviewer). Research judgement only; nothing here is legal verification, and no authority is promoted. Engineering baselines are untouched.
+
+## 1. Result in brief
+
+- MIML helps find the governing provision, and the fusion configurations doubled the number of good answers (17 to 36 of 50). They were still rejected under the rule fixed before grading, because they showed fewer judgments and moved out-of-date passages earlier.
+- The rejection is of one design, not of MIML. An offline test shows a safer design: keep the statute's own ranking and add up to three MIML-suggested provisions beside it. It gains six questions and loses none.
+- The largest legal risk today is not MIML. The current baseline shows repealed, omitted and 1950-wording text with no marking, and fails six of twelve current-law questions.
+- Answers are evidence lists, not answers. For a Commanding Officer they are understandable and grounded but rarely actionable.
+
+## 2. Blind evaluation
+
+Packet: 62 questions (50 officer-language, 12 current-law), four configurations, letters reshuffled per question. I coded each of the 501 distinct passages once without the configuration, then derived every verdict by one rule. Records: `records/BLIND_GRADES_MT_62x4.json`, `tools/blind_passage_codes.py`. Figures below were recomputed from my grades and Opus's key.
+
+| Configuration | Good / Mixed / Poor (of 50) | Right provision shown | Shown first | Relevant judgment shown | Wrong-service passages | Stale passages |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baseline | 17 / 7 / 26 | 23 | 2 | 25 | 69 | 13 |
+| Contents pages demoted | 18 / 7 / 25 | 23 | 4 | 26 | 60 | 12 |
+| MIML fusion, full weight, statute first | 36 / 2 / 12 | 36 | 27 | 19 | 35 | 8 |
+| MIML fusion, half weight, statute first | 36 / 2 / 12 | 36 | 25 | 19 | 34 | 8 |
+
+- Both fusion configurations fail the adoption rule: relevant judgments fall from 25 to 19, and on two current-law questions stale passages appear earlier or in greater number than in the baseline.
+- How much of 17 to 36 is MIML and how much is simply placing statute passages first is not yet known. Opus is running that control; I will grade its new passages.
+- Ten questions are Poor in every configuration, including what a deserter can be sentenced to and the section for striking a superior.
+- Abstention: no configuration reported anything as not held on any of the 62, including two questions that required it.
+- Limits: one grader; first 470 to 560 characters of each passage read; synthesis was off, so "substantive correctness" here means whether the evidence shown would support a correct answer.
+
+## 3. Current-law applicability
+
+### What the product does now
+
+Evidence from the blind packet, all configurations:
+
+| Question | What was shown |
+| --- | --- |
+| Field punishment today | No passage recording the 1992 omission; one 1950-wording passage naming field punishment |
+| Penal Code section for theft in August 2024 | No 2023 penal law passage; repealed-code forms citing the Penal Code |
+| Criminal Procedure Code provisions today | Nothing from the 2023 procedure law |
+| Evidence Act sections this year | Three unmarked 1872 Act passages; nothing from the 2023 evidence law |
+| High Court and Tribunal orders | A 2015 Supreme Court decision with no later decision on the point |
+| Ordinary questions | 1950 enacted wording (five questions), repealed 1973 Code (four), an omitted Army Act section quoted inside judgments (one) |
+
+The library page labels the old codes "repealed; historical", but that label does not travel with a passage into an answer.
+
+### What should decide the applicable law
+
+The date of the query is rarely the right date. The cases below are design requirements; the legal position in each must be confirmed from the instruments and their savings clauses before the product relies on it.
+
+| Date that governs | Examples to support |
+| --- | --- |
+| Date of the offence | Which penal law is charged with the Army Act civil-offences section (before or after 1 July 2024); punishments since omitted, such as field punishment |
+| Date the proceeding began | Which procedure and evidence law applies to a pending trial, under the savings clauses of the 2023 laws |
+| Date of knowledge of the offence | Start of the limitation period for trial, as amended |
+| Date of discharge or invaliding | Which edition of the pension regulations and entitlement rules applies |
+| Date of the order challenged | Which forum and remedy applied when the order was made |
+| Date of enrolment | Terms of service for schemes introduced later |
+
+### Requirements
+
+1. Every statute passage carries its status at the point of display: in force, amended, omitted, repealed, or "as enacted, superseded wording", with the date and amending instrument.
+2. Where a question contains a date, the answer states which date it treated as governing and why. Where it contains none and the law changed, it shows both positions with their dates and does not choose.
+3. An omitted provision is shown with its omission record first, not hidden. A question about it is usually a question about the omission.
+4. A judgment that quotes an omitted or repealed provision is shown with a note on the provision's present status.
+5. Old and new code provisions are linked only through the held correspondence tables, and the link is labelled as a correspondence, not an equivalence.
+
+## 4. MIML beyond candidate fusion
+
+Offline, model-free test on provision records (410 provisions, 352 commentary paragraphs). Tool: `tools/miml_alternatives_experiment.py`. Two sets: the 50 M questions, and my 25 held-back questions (run by me only; nothing about them is disclosed).
+
+| Design | M: first place | M: found | Held-back: first place | Held-back: found |
+| --- | --- | --- | --- | --- |
+| Statute text only, 5 shown | 24 | 36 | 12 | 15 |
+| Statute text only, 8 shown | 24 | 38 | 12 | 19 |
+| Naive fusion, 5 shown | 16 | 41 | 9 | 16 |
+| MIML query enrichment, statute ranked, 5 shown | 22 | 35 | 13 | 17 |
+| Statute top 5 kept, plus 3 MIML-suggested (8 shown) | 24 | 42 | 12 | 17 |
+| Enrichment top 5 kept, plus 3 MIML-suggested (8 shown) | 22 | 39 | 13 | 19 |
+
+Reading:
+
+- **Separate widening lane** (statute ranking untouched, MIML suggestions added beside it) is the safest: no question lost and no first place lost on either set. On M it beats showing eight statute results (42 against 38); on the held-back set it does not (17 against 19). The gain is real but modest and set-dependent.
+- **Query enrichment** (adding statute vocabulary taken from the best-matching MIML text) is mixed: it gains two or three questions and loses one to three. Not ready without a guard.
+- **Naive fusion** costs first place on both sets, as before.
+
+Other uses that need no ranking change and carry less risk:
+
+- **Direct reference browsing.** Show the MIML note beside the section or rule in the statute view, labelled as commentary with its period, and with the provision's present status above it. This is how the Manual is used in practice and needs no retrieval change.
+- **Legal navigation.** A "MIML points to" list on an answer: up to three provisions, each opening the held statute text. Commentary text itself is not quoted as authority.
+- **Procedural explanation.** Part I chapters as an ordered reading path for a task (investigation, charge, trial, confirmation), each step linked to the current provision. Steps whose provision is omitted or substituted are flagged, not dropped.
+- **Vocabulary.** MIML notes did not bridge the officer-language misses (hit, lost, stole). That needs a small reviewed vocabulary table.
+
+Constraint on all of them: MIML's commentary stops in the 1970s. Its text must never be the last word shown on a point; the current provision record leads.
+
+## 5. Military user perspective
+
+Judged from the graded packet and the earlier browser evaluation.
+
+| Quality | Assessment | Evidence |
+| --- | --- | --- |
+| Legally grounded | Mostly | Passages are exact held text with document and page |
+| Understandable | Partly | A judgment extract usually comes first; some passages are a heading only or a contents list |
+| Actionable | Rarely | No statement of what to do, in what order, or by whom; baseline shows the governing provision on 23 of 50 questions |
+| Right service | Weak | 69 wrong-service passages in 50 baseline answers |
+| Honest about gaps | Weak | Nothing reported as not held on any of 62 questions |
+
+What a Commanding Officer or Adjutant asks is usually one of: what offence is this, what can I award, what must I do next and within what time, who is the competent authority, and what can go wrong. The product answers the first when the vocabulary matches, and seldom the others. The Commander workspace (six task headings) is the right shape but covers a small part of this.
+
+## 6. Hidden evaluation
+
+- 31 held-back questions (25 provision-finding, 6 current-law) exist only in local scratch. They are not committed and not disclosed; Opus holds their SHA-256 hashes.
+- No expected provision repeats one from the M set. All expected provisions were checked to exist in the provision records.
+- They will be released only when the candidate configuration is frozen. If it fails, results are kept and a fresh set is written before any further acceptance test.
+- My own offline run on the 25 (section 4) used fixed methods with no tuning and disclosed nothing.
+
+## 7. Knowledge gaps, by practical importance
+
+Checked by title search in the served library (5,138 documents); "not found" means no document of that title was returned, not proof of absence.
+
+| Priority | Gap | Why it matters |
+| --- | --- | --- |
+| 1 | Regulations for the Army (current edition) not found | Courts of inquiry, discipline and administration are run from it; judgments and MIML both point to it |
+| 2 | No status carried on passages; amendment chains not joined to text | Root of the current-law failures |
+| 3 | MIML itself not served | Central reference work per the owner's direction |
+| 4 | Rules on adjustment of jurisdiction between criminal courts and courts martial not found as a document | Needed whenever police and Army both have a case |
+| 5 | Entitlement rules and the full pension regulations not found as instruments (one Army pension document held) | Largest single class of Tribunal litigation |
+| 6 | Army Orders and Army Instructions not held | Out of scope for acquisition; must be reported as not held when asked |
+| 7 | Air Force Rules and the 2023 inter-services discipline Act not found | Wrong-service answers cannot be corrected without them |
+
+Unresolved authority relationships: which decision currently governs High Court review of Tribunal orders; which entitlement rules apply to which discharge dates; which edition of the Regulations for the Army the Manual and the judgments refer to.
+
+## 8. Next five product improvements
+
+Ranked by user value, legal risk reduced and effort.
+
+| Rank | Improvement | User value | Legal risk reduced | Effort |
+| --- | --- | --- | --- | --- |
+| 1 | Status and date on every statute passage; unmarked repealed, omitted and 1950-wording text never shown as plain evidence | High | Highest | Medium |
+| 2 | Provision-first answers with two places reserved for judgments; section text, not headings or contents lists; same-service filter | High | Medium | Medium |
+| 3 | MIML as a separate, labelled "points to" lane and as a note beside the provision in the statute view; no fusion into the ranking | High | Low if labelled | Medium |
+| 4 | "Not held" reporting for named instruments, backed by a register of known-missing instruments; acquire the Regulations for the Army first | Medium | High | Low to medium |
+| 5 | Reviewed officer-vocabulary table (everyday word to statutory term) | Medium | Low | Low |
+
+The first two should precede any further MIML ranking work: they remove the two reasons the fusion configurations were rejected.

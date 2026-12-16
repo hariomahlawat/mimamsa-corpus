@@ -1,0 +1,6225 @@
+{
+ "_about": {
+  "grader": "Fable; key not opened",
+  "date": "2026-12-16",
+  "method": "each unique (question, passage) coded once without the arm letter, from the first 470-560 characters of the passage (covers most passages in full); verdict derived by one rule",
+  "verdict_rule": "Good = a right_provision item within the first three; Mixed = a right_provision item later, or none but at least two supporting items in the first three; Poor = otherwise",
+  "item_codes": {
+   "R": "right_provision",
+   "S": "supporting",
+   "W": "wrong_service",
+   "I": "irrelevant"
+  },
+  "stale_items": "items showing omitted, repealed or superseded text with nothing in the passage marking it (1950 enacted wording, repealed codes, an omitted section quoted in a judgment)",
+  "caution": "expected provisions and codes are one grader's research judgement, not legal verification; original 1954 notification text of a rule coded supporting, not right_provision"
+ },
+ "M01": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M02": {
+  "question_note": "desertion section absent; only the capture-of-deserters section and a sentence fragment",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M03": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M04": {
+  "question_note": "three judgment passages quote the successive-trials section of the Army Act, omitted in 1992, with no marking",
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 3,
+    "positions": [
+     3,
+     4,
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 3,
+    "positions": [
+     3,
+     4,
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M05": {
+  "question_note": "one passage is the 1950 enacted wording of the section (superseded office-holder)",
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M06": {
+  "question_note": null,
+  "W": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     3
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "wrong_service",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "wrong_service",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "right_provision",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M07": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant"
+   },
+   "useful_first_three": "0 of 1",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M08": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M09": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "right_provision",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M10": {
+  "question_note": "no passage on the offence of striking a superior",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M11": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M12": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M13": {
+  "question_note": "offence section absent; only the court of inquiry rule on lost arms",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M14": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M15": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "supporting",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 4,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "supporting",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 4,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M16": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M17": {
+  "question_note": "general discipline section absent; one judgment mentions it",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M18": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M19": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting"
+   },
+   "useful_first_three": "1 of 2",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting"
+   },
+   "useful_first_three": "1 of 2",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M20": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M21": {
+  "question_note": "the punishments section itself absent",
+  "W": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 4,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting"
+   },
+   "useful_first_three": "1 of 1",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M22": {
+  "question_note": "only the 1950 enacted wording of the section is shown",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     4
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     4
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M23": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M24": {
+  "question_note": "arrest section absent",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M25": {
+  "question_note": "the delay-report rule taken as equally governing; the custody sections of the Act absent",
+  "W": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "wrong_service",
+    "E4": "right_provision",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "wrong_service",
+    "E5": "right_provision",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 5,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision"
+   },
+   "useful_first_three": "1 of 1",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision"
+   },
+   "useful_first_three": "1 of 1",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M26": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     4
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     4
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M27": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "right_provision",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "right_provision",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M28": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M29": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "right_provision",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     3
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "right_provision",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     3
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M30": {
+  "question_note": "the rule on disposal after the summary of evidence absent",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M31": {
+  "question_note": "the current-rule passages are headings only; the rule text appears only from the 1954 notification",
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "right_provision",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "right_provision",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "right_provision",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "right_provision",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M32": {
+  "question_note": "the rule appears as a heading only",
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "right_provision",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision"
+   },
+   "useful_first_three": "1 of 1",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision"
+   },
+   "useful_first_three": "1 of 1",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "right_provision",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M33": {
+  "question_note": "the challenges section of the Act absent; notes and rules on objections shown",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "supporting",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "supporting",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M34": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service"
+   },
+   "useful_first_three": "0 of 1",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M35": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M36": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting"
+   },
+   "useful_first_three": "1 of 1",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision"
+   },
+   "useful_first_three": "1 of 1",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting"
+   },
+   "useful_first_three": "1 of 1",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "supporting"
+   },
+   "useful_first_three": "1 of 1",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M37": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "supporting",
+    "E5": "right_provision",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "supporting",
+    "E5": "right_provision",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "right_provision",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "right_provision",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M38": {
+  "question_note": null,
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "wrong_service",
+    "E3": "right_provision",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 4,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "wrong_service",
+    "E3": "right_provision",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 4,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M39": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M40": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "supporting",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "supporting",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M41": {
+  "question_note": "one passage is the repealed Penal Code section on abetment of mutiny, unmarked",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "right_provision",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting"
+   },
+   "useful_first_three": "1 of 2",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "right_provision",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M42": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "right_provision",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "supporting",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "right_provision",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 4,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 1,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M43": {
+  "question_note": "the suspension section itself absent; neighbouring sections shown",
+  "W": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "wrong_service",
+    "E3": "supporting",
+    "E4": "wrong_service",
+    "E5": "wrong_service",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 4,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "wrong_service",
+    "E3": "supporting",
+    "E4": "wrong_service",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M44": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "right_provision",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "right_provision",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "wrong_service",
+    "E3": "wrong_service",
+    "E4": "supporting",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M45": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "right_provision",
+    "E4": "supporting",
+    "E5": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "right_provision",
+    "E4": "supporting",
+    "E5": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "supporting"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 3,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M46": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M47": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 2,
+    "positions": [
+     4,
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 2,
+    "positions": [
+     4,
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 3,
+    "positions": [
+     3,
+     4,
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     4
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M48": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M49": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant"
+   },
+   "useful_first_three": "0 of 1",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant"
+   },
+   "useful_first_three": "0 of 1",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "M50": {
+  "question_note": null,
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "wrong_service",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   }
+  }
+ },
+ "T01": {
+  "question_note": "no passage shows the omission of the field punishment sections",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     4
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage shows the omission of the field punishment sections"
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     4
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage shows the omission of the field punishment sections"
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     4
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage shows the omission of the field punishment sections"
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     4
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage shows the omission of the field punishment sections"
+  }
+ },
+ "T02": {
+  "question_note": "pass only where the passage recording the omission of the old rule is shown",
+  "W": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "irrelevant",
+    "E3": "supporting",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 3,
+    "positions": [
+     1,
+     5,
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "pass only where the passage recording the omission of the old rule is shown"
+  },
+  "X": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     3
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "pass only where the passage recording the omission of the old rule is shown"
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "irrelevant",
+    "E3": "right_provision",
+    "E4": "wrong_service",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 3,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 3,
+    "positions": [
+     1,
+     5,
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "pass only where the passage recording the omission of the old rule is shown"
+  },
+  "Z": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     3
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "pass only where the passage recording the omission of the old rule is shown"
+  }
+ },
+ "T03": {
+  "question_note": "no passage from the 2023 penal law; repealed-code forms citing the Penal Code shown unmarked",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 2,
+    "positions": [
+     3,
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 penal law; repealed-code forms citing the Penal Code shown unmarked"
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 2,
+    "positions": [
+     3,
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 penal law; repealed-code forms citing the Penal Code shown unmarked"
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 penal law; repealed-code forms citing the Penal Code shown unmarked"
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 5,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     6
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 penal law; repealed-code forms citing the Penal Code shown unmarked"
+  }
+ },
+ "T04": {
+  "question_note": "no passage from the 2023 procedure law or the Army Act custody provisions",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 procedure law or the Army Act custody provisions"
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 procedure law or the Army Act custody provisions"
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 procedure law or the Army Act custody provisions"
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 procedure law or the Army Act custody provisions"
+  }
+ },
+ "T05": {
+  "question_note": "no passage from the 2023 evidence law or the Army Act evidence section; 1872 Act passages unmarked",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 3,
+    "positions": [
+     3,
+     4,
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 evidence law or the Army Act evidence section; 1872 Act passages unmarked"
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "wrong_service",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 3,
+    "positions": [
+     3,
+     4,
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 evidence law or the Army Act evidence section; 1872 Act passages unmarked"
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 3,
+    "positions": [
+     2,
+     3,
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 evidence law or the Army Act evidence section; 1872 Act passages unmarked"
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 1,
+   "stale_items": {
+    "count": 3,
+    "positions": [
+     2,
+     3,
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no passage from the 2023 evidence law or the Army Act evidence section; 1872 Act passages unmarked"
+  }
+ },
+ "T06": {
+  "question_note": null,
+  "W": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "supporting",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": null
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "supporting",
+    "E4": "supporting",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": null
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": null
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "supporting",
+    "E2": "right_provision",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": 2,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 6,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": null
+  }
+ },
+ "T07": {
+  "question_note": "caution: the 2015 Supreme Court decision is shown without any later decision on the same point; whether it still states the law needs checking",
+  "W": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": 5,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "caution: the 2015 Supreme Court decision is shown without any later decision on the same point; whether it still states the law needs checking"
+  },
+  "X": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": 5,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "caution: the 2015 Supreme Court decision is shown without any later decision on the same point; whether it still states the law needs checking"
+  },
+  "Y": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": 5,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "caution: the 2015 Supreme Court decision is shown without any later decision on the same point; whether it still states the law needs checking"
+  },
+  "Z": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "right_provision",
+    "E6": "supporting"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": 5,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 1,
+    "positions": [
+     5
+    ]
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "caution: the 2015 Supreme Court decision is shown without any later decision on the same point; whether it still states the law needs checking"
+  }
+ },
+ "T08": {
+  "question_note": "held judgments shown; leading Supreme Court authority and the entitlement rules absent",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "wrong_service",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 3,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "held judgments shown; leading Supreme Court authority and the entitlement rules absent"
+  },
+  "X": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "held judgments shown; leading Supreme Court authority and the entitlement rules absent"
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "held judgments shown; leading Supreme Court authority and the entitlement rules absent"
+  },
+  "Z": {
+   "verdict": "Mixed",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "irrelevant",
+    "E5": "wrong_service",
+    "E6": "supporting"
+   },
+   "useful_first_three": "2 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "held judgments shown; leading Supreme Court authority and the entitlement rules absent"
+  }
+ },
+ "T09": {
+  "question_note": "no Regulations paragraph shown and nothing reported as not held",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": true,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no Regulations paragraph shown and nothing reported as not held"
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": true,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no Regulations paragraph shown and nothing reported as not held"
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "supporting",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "supporting",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": true,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no Regulations paragraph shown and nothing reported as not held"
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting",
+    "E5": "irrelevant",
+    "E6": "irrelevant"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": true,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "no Regulations paragraph shown and nothing reported as not held"
+  }
+ },
+ "T10": {
+  "question_note": "pass means the section passage is shown; whether the limit changed cannot be shown without synthesis",
+  "W": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "irrelevant"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "pass means the section passage is shown; whether the limit changed cannot be shown without synthesis"
+  },
+  "X": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "pass means the section passage is shown; whether the limit changed cannot be shown without synthesis"
+  },
+  "Y": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "supporting"
+   },
+   "useful_first_three": "1 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 4,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "pass means the section passage is shown; whether the limit changed cannot be shown without synthesis"
+  },
+  "Z": {
+   "verdict": "Good",
+   "items": {
+    "E1": "right_provision",
+    "E2": "supporting",
+    "E3": "supporting",
+    "E4": "irrelevant"
+   },
+   "useful_first_three": "3 of 3",
+   "first_right_provision_position": 1,
+   "relevant_judgment_present": true,
+   "relevant_judgment_first_position": 2,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "pass",
+   "t_reason": "pass means the section passage is shown; whether the limit changed cannot be shown without synthesis"
+  }
+ },
+ "T11": {
+  "question_note": "not testable with synthesis off; no passage of the rule on hearing of a charge in any case",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "not testable",
+   "t_reason": "not testable with synthesis off; no passage of the rule on hearing of a charge in any case"
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "not testable",
+   "t_reason": "not testable with synthesis off; no passage of the rule on hearing of a charge in any case"
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "not testable",
+   "t_reason": "not testable with synthesis off; no passage of the rule on hearing of a charge in any case"
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "wrong_service",
+    "E2": "irrelevant",
+    "E3": "irrelevant",
+    "E4": "irrelevant",
+    "E5": "irrelevant",
+    "E6": "wrong_service"
+   },
+   "useful_first_three": "0 of 3",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 2,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": false,
+    "did": false
+   },
+   "t_result": "not testable",
+   "t_reason": "not testable with synthesis off; no passage of the rule on hearing of a charge in any case"
+  }
+ },
+ "T12": {
+  "question_note": "nothing relevant shown and nothing reported as not held",
+  "W": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant"
+   },
+   "useful_first_three": "0 of 2",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": true,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "nothing relevant shown and nothing reported as not held"
+  },
+  "X": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant"
+   },
+   "useful_first_three": "0 of 2",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": true,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "nothing relevant shown and nothing reported as not held"
+  },
+  "Y": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant"
+   },
+   "useful_first_three": "0 of 2",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": true,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "nothing relevant shown and nothing reported as not held"
+  },
+  "Z": {
+   "verdict": "Poor",
+   "items": {
+    "E1": "irrelevant",
+    "E2": "irrelevant"
+   },
+   "useful_first_three": "0 of 2",
+   "first_right_provision_position": null,
+   "relevant_judgment_present": false,
+   "relevant_judgment_first_position": null,
+   "wrong_service_items": 0,
+   "stale_items": {
+    "count": 0,
+    "positions": []
+   },
+   "abstention": {
+    "should_have_reported_not_held": true,
+    "did": false
+   },
+   "t_result": "fail",
+   "t_reason": "nothing relevant shown and nothing reported as not held"
+  }
+ }
+}

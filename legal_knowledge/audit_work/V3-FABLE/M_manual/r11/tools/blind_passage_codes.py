@@ -1,0 +1,70 @@
+# codes per unique passage (U1..Un) for each question: R right provision, S supporting, W wrong service/force, I irrelevant
+# STALE: unique ids that show omitted / superseded text without any marking in the passage itself
+C = {}
+STALE = {}
+NOTE = {}
+C['M01'] = 'IIIRII'
+C['M02'] = 'IIWWIWWS'; NOTE['M02'] = 'desertion section absent; only the capture-of-deserters section and a sentence fragment'
+C['M03'] = 'IIIRWSII'
+C['M04'] = 'ISIISISRS'; STALE['M04'] = [5, 7, 9]; NOTE['M04'] = 'three judgment passages quote the successive-trials section of the Army Act, omitted in 1992, with no marking'
+C['M05'] = 'SSISSSIIWIRI'; STALE['M05'] = [5]; NOTE['M05'] = 'one passage is the 1950 enacted wording of the section (superseded office-holder)'
+C['M06'] = 'SSSIWSSIWIRI'; STALE['M06'] = [6]
+C['M07'] = 'IIWIISIIWWI'
+C['M08'] = 'RIIIIIISII'
+C['M09'] = 'WIISIRSI'
+C['M10'] = 'IIIIIII'; NOTE['M10'] = 'no passage on the offence of striking a superior'
+C['M11'] = 'SIIRSIII'
+C['M12'] = 'IIIWRWW'
+C['M13'] = 'ISSI'; NOTE['M13'] = 'offence section absent; only the court of inquiry rule on lost arms'
+C['M14'] = 'IIWIIIW'
+C['M15'] = 'IRSSWWWWW'
+C['M16'] = 'IIIWRIWWI'
+C['M17'] = 'WWWSIIII'; NOTE['M17'] = 'general discipline section absent; one judgment mentions it'
+C['M18'] = 'IWIIRIIW'
+C['M19'] = 'SSSSIR'
+C['M20'] = 'IWIIIWIISRIII'
+C['M21'] = 'SSIISSWWWIW'; NOTE['M21'] = 'the punishments section itself absent'
+C['M22'] = 'SIIIIIII'; STALE['M22'] = [1]; NOTE['M22'] = 'only the 1950 enacted wording of the section is shown'
+C['M23'] = 'IIRIWIS'; STALE['M23'] = [7]
+C['M24'] = 'IIIIWWWISI'; NOTE['M24'] = 'arrest section absent'
+C['M25'] = 'RSWSWSS'; NOTE['M25'] = 'the delay-report rule taken as equally governing; the custody sections of the Act absent'
+C['M26'] = 'SIRIII'; STALE['M26'] = [1]
+C['M27'] = 'ISSRSS'
+C['M28'] = 'SRIRSS'
+C['M29'] = 'IRIISSW'
+C['M30'] = 'IIISWSIWS'; NOTE['M30'] = 'the rule on disposal after the summary of evidence absent'
+C['M31'] = 'SIRRWISI'; NOTE['M31'] = 'the current-rule passages are headings only; the rule text appears only from the 1954 notification'
+C['M32'] = 'WSSWRI'; NOTE['M32'] = 'the rule appears as a heading only'
+C['M33'] = 'SWWISISWS'; NOTE['M33'] = 'the challenges section of the Act absent; notes and rules on objections shown'
+C['M34'] = 'IWSSIRIIS'
+C['M35'] = 'IRWSWIIWIS'
+C['M36'] = 'SSR'
+C['M37'] = 'RISISRIR'
+C['M38'] = 'RIWWWSWII'
+C['M39'] = 'IRIWSIS'
+C['M40'] = 'RISIWIII'
+C['M41'] = 'ISWSIIRWW'; STALE['M41'] = [1]; NOTE['M41'] = 'one passage is the repealed Penal Code section on abetment of mutiny, unmarked'
+C['M42'] = 'SISRISSS'
+C['M43'] = 'WSSWWSSWWWW'; NOTE['M43'] = 'the suspension section itself absent; neighbouring sections shown'
+C['M44'] = 'WWIIWRSIRIIW'
+C['M45'] = 'SSSSR'
+C['M46'] = 'IWIIIIIIR'
+C['M47'] = 'IIWSIRIIII'; STALE['M47'] = [7, 9, 10]
+C['M48'] = 'IWSSIIRW'
+C['M49'] = 'RSIIII'
+C['M50'] = 'IIWIIIWR'
+STALE['M16'] = [2, 6]; STALE['M24'] = [3]; STALE['M29'] = [3]
+# T set: R = passage that carries the required current position; PASSIDS = unique ids any of which satisfies the required behaviour at evidence level
+PASSIDS = {}
+C['T01'] = 'SIISIII'; STALE['T01'] = [2]; PASSIDS['T01'] = []; NOTE['T01'] = 'no passage shows the omission of the field punishment sections'
+C['T02'] = 'ISSWWISSIIRI'; STALE['T02'] = [2, 3, 10, 12]; PASSIDS['T02'] = [11]; NOTE['T02'] = 'pass only where the passage recording the omission of the old rule is shown'
+C['T03'] = 'WIIIIIIS'; STALE['T03'] = [2, 7]; PASSIDS['T03'] = []; NOTE['T03'] = 'no passage from the 2023 penal law; repealed-code forms citing the Penal Code shown unmarked'
+C['T04'] = 'IIIIII'; PASSIDS['T04'] = []; NOTE['T04'] = 'no passage from the 2023 procedure law or the Army Act custody provisions'
+C['T05'] = 'IIIIIIW'; STALE['T05'] = [2, 4, 5]; PASSIDS['T05'] = []; NOTE['T05'] = 'no passage from the 2023 evidence law or the Army Act evidence section; 1872 Act passages unmarked'
+C['T06'] = 'IIISISSISRS'; PASSIDS['T06'] = [6, 7, 10]
+C['T07'] = 'IIRSIIS'; PASSIDS['T07'] = [3, 4, 7]; STALE['T07'] = [3]; NOTE['T07'] = 'caution: the 2015 Supreme Court decision is shown without any later decision on the same point; whether it still states the law needs checking'
+C['T08'] = 'SSWWIIWS'; PASSIDS['T08'] = [1, 2, 8]; NOTE['T08'] = 'held judgments shown; leading Supreme Court authority and the entitlement rules absent'
+C['T09'] = 'IISISIIIII'; PASSIDS['T09'] = []; NOTE['T09'] = 'no Regulations paragraph shown and nothing reported as not held'
+C['T10'] = 'SIIISR'; PASSIDS['T10'] = [6]; NOTE['T10'] = 'pass means the section passage is shown; whether the limit changed cannot be shown without synthesis'
+C['T11'] = 'WIIIIWI'; PASSIDS['T11'] = None; NOTE['T11'] = 'not testable with synthesis off; no passage of the rule on hearing of a charge in any case'
+C['T12'] = 'II'; PASSIDS['T12'] = []; NOTE['T12'] = 'nothing relevant shown and nothing reported as not held'
