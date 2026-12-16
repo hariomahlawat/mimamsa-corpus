@@ -49,15 +49,6 @@ jobs:
         run: python tools/legal_audit/validate.py --schema-check
       - name: AUTH-LEDGER verification (offline; pins, hash chain, version-zero reproduction, BIND lines)
         run: python legal_knowledge/audit_work/AUTH-LEDGER/tools/auth_ledger.py verify
-      - name: TEMPORARY (AUTH-LEDGER re-pin PR only; removed before merge) regenerate the TXN-DEMO expected values
-        run: python -I -B legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/TXN-DEMO/tools/synthetic_transaction_demo.py
-      - name: TEMPORARY upload the regenerated TXN-DEMO files
-        uses: actions/upload-artifact@v4
-        with:
-          name: txn-demo-regenerated
-          path: |
-            legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/TXN-DEMO/expected_hashes.json
-            legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/TXN-DEMO/TRANSCRIPT.md
       - name: TXN-DEMO synthetic transaction reproduces (fails on stale expected values after any AUTH-LEDGER tool change)
         run: python -I -B legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/TXN-DEMO/tools/synthetic_transaction_demo.py --check
       - name: Test fail-closed review checks
