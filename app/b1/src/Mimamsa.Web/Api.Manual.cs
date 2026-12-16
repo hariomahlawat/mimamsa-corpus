@@ -50,7 +50,7 @@ public static partial class Api
                 provisions = u.Refs.Select(k => ManualProvision(s, reader, k, omitted)).ToList(),
                 cited_by = u.Kind != ManualUnit.Provision ? null
                     : reader.Units.Where(x => x.Kind == ManualUnit.Paragraph && x.Refs.Contains(u.Id)).Select(x => new { id = x.Id, label = $"{x.Group}, para {x.Number}", heading = x.Heading }).ToList(),
-                removed = ManualRemoved(u, omitted),
+                removed = ManualRemoved(s, u),
                 // a code the text names that held law records as repealed: said beside the text, from the printed repeal section
                 replaced_codes = CurrentLaw.ReplacedCodesNamed(u.Text + " " + u.Notes).Where(d => s.VisibleDocument(d) is not null)
                     .Select(d => LawStatus.For(d, s.Generation.Relations, s.Generation.Documents) is { } l
@@ -86,12 +86,31 @@ public static partial class Api
             .Where(x => s.VisibleDocument(x.DocId) is not null)
             .Select(x => (x.DocId == "act-army-1950" ? "s." : "r.") + x.Number).ToHashSet(StringComparer.OrdinalIgnoreCase) ?? [];
 
-    /// Subjects the commentary or notes describe whose provision is printed as omitted in the held Act or Rules (checked
-    /// against that text on every request, so nothing is said when it is not held). It reports a mention, not a legal effect.
-    static List<object> ManualRemoved(ManualUnit u, HashSet<string> omitted)
+    /// Subjects the commentary or notes describe whose provision is printed as omitted in the held Act or Rules (from that
+    /// text: OmittedSubjects). It reports a mention, not a legal effect. Cited provisions already show their own status.
+    static List<object> ManualRemoved(AppServices s, ManualUnit u) =>
+        s.Search.OmittedIn(u.Kind == ManualUnit.Provision ? u.Notes : u.Heading + " " + u.Text, citations: false).Where(m => m.Provision.Number != u.Number || u.Kind != ManualUnit.Provision)
+            .Select(m => (object)new { subject = $"“{m.Subject}”", text = m.Text }).ToList();
+
+    /// For a question that sets the Manual against the Act or Rules: which governs, where each can be read, and the date each
+    /// carries. The two texts are not compared here, and no Manual wording is returned. Null for any other question.
+    public static object? ManualCompare(SearchService search, Func<string, Mimamsa.Core.Generation.DocumentRecord?> visible, ManualReader? manual, string question)
     {
-        var text = System.Text.RegularExpressions.Regex.Replace(u.Kind == ManualUnit.Provision ? u.Notes : u.Heading + " " + u.Text, @"\s+", " ");
-        return LawStatus.OmittedMentions(text, omitted.Contains).Select(m => (object)new { subject = m.Subject, text = m.Text }).ToList();
+        if (!CurrentLaw.ComparesManual(question)) return null;
+        var p = search.NamedByHeading(question);
+        var d = p is null ? null : visible(p.DocId);
+        var key = p is null ? null : (p.DocId == "act-army-1950" ? "s." : "r.") + p.Number;
+        var mu = key is null ? null : manual?.Find(key);
+        return new
+        {
+            note = "The Act and Rules govern. " + ManualNotice,
+            not_compared = "The two texts have not been compared here: read both.",
+            rule = d is null ? null : new { label = (key![0] == 's' ? "Army Act 1950, section " : "Army Rules 1954, rule ") + p!.Number, link = $"/d/{Uri.EscapeDataString(p.DocId)}?p={p.StartPage}",
+                date = (d.IssueDate is { } i ? $"Issue date recorded: {i}. " : "Issue date not recorded. ") + "How far this copy includes later amendments is not established." },
+            manual = mu is null ? null : new { label = "Manual of Military Law, " + (key![0] == 's' ? "section " : "rule ") + p!.Number, link = "/manual?u=" + Uri.EscapeDataString(mu.Id),
+                date = "Edition not established. " + ManualEdition(mu) },
+            manual_missing = key is not null && mu is null ? (manual is null ? "The Manual reader is not available here." : "The Manual held here has no page on this provision.") : null,
+        };
     }
 
     /// The period the text reflects, from the latest instruments its notes cite (Fable e593c995: counts over the held text).

@@ -473,16 +473,39 @@ public class PassageNamingTests
     [InlineData("Can the CO stop his pay?", "deductions from pay and allowances")]
     [InlineData("What pay does a sepoy draw?", "")]
     [InlineData("Who takes over command?", "")]
-    public void PlainPhrasesReachTheStatutesWords(string q, string words) => Assert.Equal(words, string.Join(",", CurrentLaw.StatuteWords(q)));
+    public void PlainPhrasesReachTheStatutesWords(string q, string words) => Assert.Equal(words, string.Join(",", PlainWords.For(q)));
 
-    [Fact] public void OmittedSubjectsAreReportedOnlyWhenTheHeldTextOmitsThem()
+    static readonly Mimamsa.Core.Statutes.OmittedSubjects Omitted = new(new[]
     {
-        Assert.Single(Mimamsa.Core.Statutes.LawStatus.OmittedMentions("the abstract of evidence shall", k => k == "r.25"));
-        Assert.Empty(Mimamsa.Core.Statutes.LawStatus.OmittedMentions("the abstract of evidence shall", _ => false));
-        Assert.Empty(Mimamsa.Core.Statutes.LawStatus.OmittedMentions("the summary of evidence shall", _ => true));
-    }
+        new Mimamsa.Core.Statutes.OmittedProvision("act-army-1950", "75", "Field punishment.", 27),
+        new Mimamsa.Core.Statutes.OmittedProvision("act-army-1950", "127", "Successive trials by a criminal court and court-martial.", 36),
+        new Mimamsa.Core.Statutes.OmittedProvision("rules-army-rules-1954", "25", "Omitted", 45),
+    }, new[] { "13. As to an “abstract of evidence”, see AR 25(2). 14. As to a “friend of the accused”, see AR 95." });
+
+    [Theory]
+    [InlineData("he may award field punishments for this", "75")]
+    [InlineData("the summary or abstract of evidence must be read", "25")]          // term taken from the held note
+    [InlineData("successive trials by a criminal court and a court-martial", "127")]
+    [InlineData("see AR 25(2)", "25")]
+    [InlineData("see AA s. 127 and AR 22", "127")]
+    [InlineData("see AR 250 and AR 22", "")]
+    [InlineData("the friend of the accused", "")]                                    // its rule is not omitted
+    [InlineData("punishment in the field", "")]
+    [InlineData("75. [Field punishment.] Omitted by the Army (Amendment) Act, 1992", "")]   // the omission line itself
+    public void MentionsOfOmittedProvisionsComeFromTheHeldText(string text, string numbers) =>
+        Assert.Equal(numbers, string.Join(",", Omitted.In(text, _ => true).Select(m => m.Provision.Number)));
+
+    [Fact] public void NothingIsSaidWhenTheOmittingTextIsHidden() => Assert.Empty(Omitted.In("field punishment", _ => false));
 
     static Passage P(string id) => new(id, "p1", 1, 0, 1, null, "x");
+
+    [Theory]
+    [InlineData("s2 s3", "s1 s2 s3")]
+    [InlineData("a1 s1 s3", "s1 a1 s3")]
+    [InlineData("s1 s3", "-")]
+    public void AProvisionNamedByItsHeadingIsShownFirst(string sel, string expected) => Assert.Equal(expected,
+        ResearchAgent.WithLead(sel.Split(' ').Select(x => (P(x), EvidenceRole.RELEVANT)).ToList(), P("s1"), 6, _ => true, first: true) is { } r ? string.Join(" ", r.Select(x => x.Item1.DocId)) : "-");
+
     static string Lead(string selected, string lead, int max) => ResearchAgent.WithLead(
         selected.Split(' ').Select(x => (P(x.TrimEnd('!')), x.EndsWith('!') ? EvidenceRole.CONTRARY : EvidenceRole.RELEVANT)).ToList(),
         P(lead), max, p => p.DocId[0] == 's') is { } r ? string.Join(" ", r.Select(x => x.Item1.DocId)) : "-";

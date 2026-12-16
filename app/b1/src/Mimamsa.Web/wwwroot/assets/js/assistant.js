@@ -138,10 +138,25 @@ function notHeldNotice(r) {
     "No passage below comes from it, so none of them answers for it. Absence here does not mean the instrument does not exist.");
 }
 
+// a scheme or rank the question names that no held Act, Rules or Regulations print, and where it is mentioned instead
+function namedElsewhere(r) {
+  if (!r.named_elsewhere?.length) return null;
+  return h("div.notice.ask-notheld", { role: "status" }, ...r.named_elsewhere.map((n) => h("div", h("strong", `No Act, Rules or Regulations held here mention “${n.word}”. `),
+    n.count ? `${n.count} other held document${n.count === 1 ? " does" : "s do"}:` : "No other held document does either.",
+    n.count ? h("ul", ...n.docs.map((d) => h("li", h("a", { href: `/d/${encodeURIComponent(d.docId)}` }, d.title), d.issueDate ? ` (${fmtDate(d.issueDate)})` : ""))) : null)));
+}
+
+function manualCompare(c) {
+  if (!c) return null;
+  const row = (x) => x ? h("li", h("a", { href: x.link }, x.label), ". ", x.date) : null;
+  return h("div.notice.ask-manual-compare", { role: "note" }, h("p", c.note), c.rule ? h("ul", ...[row(c.rule), row(c.manual)].filter(Boolean)) : null,
+    c.manual_missing ? h("p", c.manual_missing) : null, c.rule && c.manual ? h("p", c.not_compared) : null);
+}
+
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
-  if (r.source_note) add(out, h("div.notice.ask-source-note", { role: "note" }, h("strong", "The Act and Rules govern. "), r.source_note));
+  add(out, namedElsewhere(r), manualCompare(r.manual_compare));
   if (r.abstained || !r.evidence?.length) {
     add(out, h("div.ask-note", { role: "status" }, h("h2", "No passage could be shown"), h("p", r.disclosures?.[0] || "Nothing matched closely enough."),
       r.queries?.length ? h("p", "Search the library instead: ", ...r.queries.flatMap((q, i) => [i ? " · " : "", h("button.linklike", { type: "button", onclick: () => ctx.searchFor(q) }, q)])) : null));

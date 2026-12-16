@@ -118,7 +118,7 @@ public sealed partial class SearchService
     public bool AgentCodeSuccessors { get; init; } = true;
     /// R1.1 current law: an omitted provision whose subject the question names is shown with its omission line.
     public bool AgentOmittedSubject { get; init; } = true;
-    /// R1.1: a few plain-English phrases also search by the statute's own words (CurrentLaw.StatuteWords). Off by default.
+    /// R1.1: a few plain-English phrases also search by the statute's own words (PlainWords). Off by default.
     public bool AgentPlainWords { get; init; }
     /// R1.1: a provision whose whole printed heading (two or more subject words) is in the question leads the lane: a question
     /// about "the hearing of a charge" names Army Rule 22 by its heading. Army Act and Army Rules only. Off by default.
@@ -162,7 +162,7 @@ public sealed partial class SearchService
             int lane = Math.Min(k, Math.Max(AgentLaneMin, k / Math.Max(1, AgentLaneDivisor)));
             try
             {
-                var terms = (AgentGlossary?.Match(query + " " + cueText).Terms ?? []).Concat(AgentPlainWords ? CurrentLaw.StatuteWords(cueText) : []).Distinct().ToList();
+                var terms = (AgentGlossary?.Match(query + " " + cueText).Terms ?? []).Concat(AgentPlainWords ? PlainWords.For(cueText) : []).Distinct().ToList();
                 var expand = terms.Count > 0 ? new ProvisionQuery(Expansion: terms) : null;
                 var successorLead = new List<ProvisionHit>();
                 var hits = pix.Lookup(query, _ix.Resolver, _docHidden, 30, expand).Hits;
@@ -238,8 +238,7 @@ public sealed partial class SearchService
                 }
                 // the Manual predates the successor codes, so fusing it in must not move their provisions back
                 if (successorLead.Count > 0) hits = successorLead.Concat(hits.Where(h => successorLead.All(x => x.Unit.Id != h.Unit.Id))).ToList();
-                if (AgentHeadingNamed && pix.Units.Where(u => u.DocId is MimlArmyAct or MimlArmyRules && !u.Omitted && !_docHidden(u.DocId) && CurrentLaw.AsksAboutOmitted(u.Heading, cueText))
-                                                  .OrderByDescending(u => u.Heading.Length).FirstOrDefault() is { } byName)
+                if (AgentHeadingNamed && NamedByHeading(cueText) is { } byName)
                     hits = hits.Where(h => h.Unit.Id == byName.Id).DefaultIfEmpty(new ProvisionHit(byName, "heading", 0, new[] { "The question names this provision's heading" }))
                                .Concat(hits.Where(h => h.Unit.Id != byName.Id)).ToList();
                 laneLead = hits;
@@ -293,6 +292,20 @@ public sealed partial class SearchService
         }
         return merged;
     }
+
+    /// The Army Act section or Army Rule whose whole printed heading is in the question, the longest heading first; null when none.
+    public ProvisionUnit? NamedByHeading(string question) => (Provisions ?? AgentProvisions)?.Units
+        .Where(u => u.DocId is MimlArmyAct or MimlArmyRules && !u.Omitted && !_docHidden(u.DocId) && CurrentLaw.AsksAboutOmitted(u.Heading, question))
+        .OrderByDescending(u => u.Heading.Length).FirstOrDefault();
+
+    Statutes.OmittedSubjects? _omitted;
+    /// Omitted Army provisions a text mentions, from the held Act and Rules (built once; what the caller may see is checked each time).
+    public IEnumerable<Statutes.OmittedMention> OmittedIn(string text, bool citations = true) =>
+        LazyInitializer.EnsureInitialized(ref _omitted, () => new Statutes.OmittedSubjects(
+            ((Provisions ?? AgentProvisions)?.Units ?? []).Where(u => u.Omitted && (u.DocId is MimlArmyAct or MimlArmyRules)).Select(u => new Statutes.OmittedProvision(u.DocId, u.Number, u.Heading, u.StartPage)),
+            _ix.Docs.Where(d => d.DocId is MimlArmyAct or MimlArmyRules).SelectMany(d => d.Pages.Values.Select(p => p.Text))))
+        .In(text, d => !_docHidden(d), citations);
+    public IReadOnlyList<(string How, string Subject, string Number)> OmittedItems { get { _ = OmittedIn("").Any(); return _omitted!.Items; } }
 
     /// Depth of the second lookup that finds a named instrument's own provisions (3,141 units in the RC-3 corpus).
     public const int NamedLookupDepth = 400;
@@ -447,23 +460,27 @@ public sealed partial class SearchService
         }
         foreach (var name in CurrentLaw.ServiceRegulationsNamed(question))
             if (!_ix.Docs.Any(d => !_docHidden(d.DocId) && (d.Title ?? "").Contains(name, StringComparison.OrdinalIgnoreCase))) outp.Add(name);
-        // a named scheme, rank or body that no held Act, Rules or Regulations print ("Agniveer"): the text cannot answer for it
-        var named = CurrentLaw.NamedWords(question).Where(w => !outp.Any(o => o.Contains(w, StringComparison.OrdinalIgnoreCase))).ToList();
-        foreach (var w in named)
-            if (!StatutesPrint(w)) outp.Add($"any Act, Rules or Regulations that mention “{w}”");
         return outp.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
 
-    readonly System.Collections.Concurrent.ConcurrentDictionary<string, int[]> _statuteDocsWith = new(StringComparer.OrdinalIgnoreCase);
-
-    /// True when a held Act, Rules or Regulations the caller may see prints the word (or a longer form of it). Which documents
-    /// print it is remembered; who may see them is checked each time.
-    bool StatutesPrint(string word)
+    /// A named scheme, rank or body in a question ("Agniveer") that no held Act, Rules or Regulations print, with the held
+    /// documents that do (notifications and orders first, then the latest); none: nothing held mentions it.
+    public List<NamedElsewhere> NamesOutsideStatutes(string question)
     {
-        if (_statuteDocsWith.Count > 2000) _statuteDocsWith.Clear();   // bounded: words come from users' questions
-        return _statuteDocsWith.GetOrAdd(word, w => Enumerable.Range(0, _ix.Docs.Count).Where(d => _ix.Docs[d].DocType is "act" or "rules" or "regulations"
-                   && ((_ix.Docs[d].Title ?? "").Contains(w, StringComparison.OrdinalIgnoreCase) || _ix.Docs[d].Pages.Values.Any(p => p.Text.Contains(w, StringComparison.OrdinalIgnoreCase)))).ToArray())
-               .Any(d => !_docHidden(_ix.Docs[d].DocId));
+        var outp = new List<NamedElsewhere>();
+        var instruments = string.Join(" ", NotHeldInstruments(question));
+        foreach (var w in CurrentLaw.NamedWords(question).Where(w => !instruments.Contains(w, StringComparison.OrdinalIgnoreCase)))
+        {
+            var t = w.ToLowerInvariant();
+            var forms = _ix.StemGroups.TryGetValue(Text.Stem(t), out var g) ? g.Append(t).Distinct() : new[] { t };
+            var docs = new HashSet<int>();
+            foreach (var f in forms) if (_ix.Postings.TryGetValue(f, out var post)) foreach (var p in post) docs.Add(_ix.DocOf(p.P));
+            var seen = docs.Where(d => !_docHidden(_ix.Docs[d].DocId)).Select(d => _ix.Docs[d]).ToList();
+            if (seen.Any(d => d.DocType is "act" or "rules" or "regulations")) continue;
+            outp.Add(new NamedElsewhere(w, seen.Count, seen.OrderBy(d => d.DocType is "judgment" or "order" ? 1 : 0).ThenByDescending(d => d.IssueDate, StringComparer.Ordinal)
+                .Take(5).Select(d => new NamedIn(d.DocId, d.Title ?? d.DocId, d.DocType, d.IssueDate)).ToList()));
+        }
+        return outp;
     }
 
     static bool InstrumentKindWord(string w) =>
@@ -1646,3 +1663,7 @@ internal sealed class KWay
         return true;
     }
 }
+
+public sealed record NamedIn(string DocId, string Title, string DocType, string? IssueDate);
+/// Count: how many held documents print the word; Docs: the first five.
+public sealed record NamedElsewhere(string Word, int Count, IReadOnlyList<NamedIn> Docs);

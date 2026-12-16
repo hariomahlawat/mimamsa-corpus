@@ -176,7 +176,6 @@ public static partial class Api
             if (notQuotable.Count > 0)
                 disclosures.Add($"{notQuotable.Count} matching document(s) were not used because their text may not be quoted or excerpted here (for example OCR-derived, incomplete at source or marked); open them from search to read the source.");
             await s.Identity.AuditAsync(p.UserId, "research_ask", rc.ResponseId, $"evidence {evidence.Count} synthesis {synthState}");
-            var omitted = HeldOmitted(s);
             return Json(new
             {
                 response_id = rc.ResponseId, question = ans.Question, queries = ans.Queries, planned_by = ans.PlannedBy,
@@ -188,13 +187,14 @@ public static partial class Api
                     text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
                     text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em,
-                    law_status = LawStatusJson(s, e.DocId, e.Text, omitted),
+                    law_status = LawStatusJson(s, e.DocId, e.Text),
                 }),
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
                 disclosures, timings_ms = ans.TimingsMs,
                 not_held = s.Search.NotHeldInstruments(ans.Question),
-                source_note = Mimamsa.Core.Search.CurrentLaw.ComparesManual(ans.Question) ? ManualNotice : null,
+                named_elsewhere = s.Search.NamesOutsideStatutes(ans.Question),
+                manual_compare = ManualCompare(s.Search, s.VisibleDocument, Manual, ans.Question),
             });
             } finally { if (progKey is not null) AskProgress.TryRemove(progKey, out _); }
         });
@@ -202,9 +202,9 @@ public static partial class Api
 
     /// R1.1: repealed-code and original-wording labels beside a passage. The repealing text is linked only while the caller
     /// may see that document; the label itself stays, so a repealed code never looks current because a document was withdrawn.
-    static object? LawStatusJson(AppServices s, string docId, string text, HashSet<string> omitted)
+    static object? LawStatusJson(AppServices s, string docId, string text)
     {
-        if (Mimamsa.Core.Statutes.LawStatus.ForPassage(docId, text, s.Generation.Relations, s.Generation.Documents, s.Generation.LaterDecisions, omitted.Contains) is not { } l) return null;
+        if (Mimamsa.Core.Statutes.LawStatus.ForPassage(docId, text, s.Generation.Relations, s.Generation.Documents, s.Generation.LaterDecisions, t => s.Search.OmittedIn(t)) is not { } l) return null;
         object? Ev(Mimamsa.Core.Statutes.RelationEvidence? e) => e is null || s.VisibleDocument(e.DocId) is null ? null : new { doc_id = e.DocId, page = e.Page };
         return new { code = l.Code, label = l.Label, text = l.Text, repeal = Ev(l.Repeal), savings = Ev(l.Savings) };
     }

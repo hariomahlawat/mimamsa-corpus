@@ -62,15 +62,6 @@ public static partial class CurrentLaw
 
     static string Cap(string s) => char.ToUpperInvariant(s[0]) + s[1..].ToLowerInvariant();
 
-    /// The words the Acts use for a few everyday phrases. Deliberately short: each entry is ordinary English for a printed
-    /// heading, and fires only on its own phrase (the wider officer vocabulary lost provisions elsewhere and is not used).
-    public static List<string> StatuteWords(string question) => Plain.Where(p => p.Pattern.IsMatch(question)).SelectMany(p => p.Words).ToList();
-    static readonly (Regex Pattern, string[] Words)[] Plain =
-    {
-        (new(@"\bhand(?:ed|ing|s)?\b[^.?!]{0,40}\bover\b", RegexOptions.IgnoreCase), new[] { "delivery", "delivery of offender" }),
-        (new(@"\bpay\b[^.?!]{0,15}\b(?:cut|docked|stopped|withheld)\b|\b(?:cut|dock|stop|withhold)(?:ting|ping|ing)?\s+(?:\w+\s+){0,2}pay\b", RegexOptions.IgnoreCase), new[] { "deductions from pay and allowances" }),
-    };
-
     /// Words of a question that look like the name of a scheme, rank or body: capitalised, not opening the sentence, with lower
     /// case after ("Agniveer"). Used only to say that no held Act, Rules or Regulations print the word.
     public static List<string> NamedWords(string question) =>

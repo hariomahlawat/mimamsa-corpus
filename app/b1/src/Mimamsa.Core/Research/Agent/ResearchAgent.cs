@@ -44,6 +44,9 @@ public sealed record AgentOptions
     /// R1.1: the best-ranked candidate, when it is a provision of an Act, Rules or Regulations, is always shown: a small
     /// model's "not relevant" may move it to second place but not remove it. Off by default.
     public bool KeepLeadProvision { get; init; }
+    /// With KeepLeadProvision: true when the question names the leading provision by its printed heading. It is then shown first,
+    /// whatever the model chose.
+    public Func<string, bool>? NamesProvision { get; init; }
     public int MaxQuoteChars { get; init; } = 700;
     public int ModelPassageChars { get; init; } = 360;
     /// PD-AI-02: generated synthesis is shown only when this is true (owner decision pending; default OFF).
@@ -147,8 +150,12 @@ public sealed partial class ResearchAgent
         // 4. select evidence, including contrary material
         Progress?.Invoke("select", cand.Count);
         var chosen = Select(question, cand, ct, disclosures);
-        if (_o.KeepLeadProvision && WithLead(chosen, cand[0], _o.MaxEvidence, p => _doc(p.DocId)?.DocType is "act" or "rules" or "regulations") is { } kept)
-        { chosen = kept; disclosures.Add("The best-matching provision is shown although the local model did not choose it."); }
+        if (_o.KeepLeadProvision && WithLead(chosen, cand[0], _o.MaxEvidence, p => _doc(p.DocId)?.DocType is "act" or "rules" or "regulations", _o.NamesProvision?.Invoke(question) == true) is { } kept)
+        {
+            if (!chosen.Take(_o.MaxEvidence).Any(x => x.Item1.DocId == cand[0].DocId && x.Item1.PassageId == cand[0].PassageId))
+                disclosures.Add("The best-matching provision is shown although the local model did not choose it.");
+            chosen = kept;
+        }
         var selected = WithJudgments(chosen, cand, _o.MaxEvidence, _o.ReserveJudgments,
                                      p => _doc(p.DocId)?.DocType is "judgment" or "order");
         t["select"] = sw.ElapsedMilliseconds; sw.Restart();
@@ -306,13 +313,15 @@ public sealed partial class ResearchAgent
         { disc.Add("Evidence was selected by search rank (model error)."); return rankOrder; }
     }
 
-    /// `selected` with `lead` in second place when it is a provision and not among the first `max`; null when nothing changes.
-    public static List<(Passage, EvidenceRole)>? WithLead(List<(Passage P, EvidenceRole Role)> selected, Passage lead, int max, Func<Passage, bool> isProvision)
+    /// `selected` with `lead` in second place when it is a provision and not among the first `max`, or in first place when
+    /// `first`; null when nothing changes.
+    public static List<(Passage, EvidenceRole)>? WithLead(List<(Passage P, EvidenceRole Role)> selected, Passage lead, int max, Func<Passage, bool> isProvision, bool first = false)
     {
-        if (!isProvision(lead) || selected.Take(max).Any(x => x.P.DocId == lead.DocId && x.P.PassageId == lead.PassageId)) return null;
-        var outp = selected.ToList();
-        outp.Insert(Math.Min(1, outp.Count), (lead, EvidenceRole.RELEVANT));
-        if (outp.Count > max && outp.FindLastIndex(x => x.Item2 != EvidenceRole.CONTRARY) is > 1 and var i) outp.RemoveAt(i);   // a contrary passage keeps its place
+        int at = selected.FindIndex(x => x.P.DocId == lead.DocId && x.P.PassageId == lead.PassageId);
+        if (!isProvision(lead) || (first ? at == 0 : at >= 0 && at < max)) return null;
+        var outp = selected.Where((_, i) => i != at).ToList();
+        outp.Insert(first ? 0 : Math.Min(1, outp.Count), (lead, EvidenceRole.RELEVANT));
+        if (outp.Count > max && outp.FindLastIndex(x => x.Role != EvidenceRole.CONTRARY) is > 1 and var i2) outp.RemoveAt(i2);   // a contrary passage keeps its place
         return outp;
     }
 
