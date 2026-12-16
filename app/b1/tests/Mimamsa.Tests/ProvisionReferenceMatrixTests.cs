@@ -583,6 +583,8 @@ public class PassageNamingTests
     [InlineData("bns", "Whoever causes death by driving", "106", "commencement_excepted")]        // a later passage of the section
     [InlineData("bns", "303. Theft.", "303", "commencement")]
     [InlineData("bnss", "106(2) Causing death by rash driving: cognizable", "", "commencement_excepted")]
+    [InlineData("bns", "303. Theft. See section 106(2) of the other Act", "303", "commencement")]             // a mention is not the section
+    [InlineData("bnss", "seized under section 106(2) of this Sanhita", "107", "commencement")]                // this Act's own section 106(2)
     [InlineData("bnss", "106. Power of police officer to seize certain property.", "106", "commencement")]   // another Act's section 106
     public void ExceptedProvisionsAreNotLabelledInForce(string id, string text, string number, string code)
     {

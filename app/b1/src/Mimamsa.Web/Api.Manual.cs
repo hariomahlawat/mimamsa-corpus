@@ -89,7 +89,7 @@ public static partial class Api
     /// Subjects the commentary or notes describe whose provision is printed as omitted in the held Act or Rules (from that
     /// text: OmittedSubjects). It reports a mention, not a legal effect. Cited provisions already show their own status.
     static List<object> ManualRemoved(AppServices s, ManualUnit u) =>
-        s.Search.OmittedIn(u.Kind == ManualUnit.Provision ? u.Notes : u.Heading + " " + u.Text, citations: false).Where(m => m.Provision.Number != u.Number || u.Kind != ManualUnit.Provision)
+        s.Search.OmittedIn(u.Kind == ManualUnit.Provision ? u.Notes : u.Heading + " " + u.Text, citations: false).Where(m => u.Kind != ManualUnit.Provision || u.Id != (m.Provision.Rule ? "r." : "s.") + m.Provision.Number)
             .Select(m => (object)new { subject = $"“{m.Subject}”", text = m.Text }).ToList();
 
     /// For a question that sets the Manual against the Act or Rules: which governs, where each can be read, and the date each

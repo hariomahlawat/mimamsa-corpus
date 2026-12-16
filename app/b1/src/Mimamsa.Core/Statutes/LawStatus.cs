@@ -46,12 +46,13 @@ public static class LawStatus
                 ? own with { Text = own.Text + " " + cn.Text + " " + DateSource } : own;
         if (rel.FamilyOfDoc.TryGetValue(docId, out var fam) && Commencement(fam) is { } own2)
         {
-            // a passage of, or citing, a section the notification excepts is never labelled as in force from its date
+            // a passage of a section the notification excepts is never labelled as in force from its date. Sections are matched
+            // within this Act only: `provisions` are this document's own numbers, and "106(2)" as a schedule entry is another Act's
             var ex = rel.Commencements.TryGetValue(fam, out var c0) ? c0.Excepted.FirstOrDefault(n => n.Contains('(')
-                ? Regex.IsMatch(text, @"(?<![\d.])" + Regex.Escape(n).Replace(@"\(", @"\s*\("))
-                : provisions?.Contains(n) == true || Regex.IsMatch(text, @"(?<![\d.])" + n + @"(?:\.\s|\s*\(\d)")) : null;
+                ? Regex.IsMatch(text, @"(?<![\d.])(?<!\bsections?\s+)" + Regex.Escape(n).Replace(@"\(", @"\s*\("))
+                : provisions is { Count: > 0 } ? provisions.Contains(n) : Regex.IsMatch(text, @"(?:^|\n)\s*" + n + @"\.\s")) : null;
             if (ex is not null)
-                return new LawStatusLabel("commencement_excepted", "Not covered by the commencement date", $"This passage is from or refers to section {ex}, which the commencement notification excepts in part. " + own2.Text +
+                return new LawStatusLabel("commencement_excepted", "Not covered by the commencement date", $"This passage concerns section {ex}, which the commencement notification excepts in part. " + own2.Text +
                     " " + DateSource + " This library's reading of that notification does not show when the excepted part comes into force: check for a later notification.", own2.Evidence, null);
             return new LawStatusLabel("commencement", "Commencement", own2.Text + " " + DateSource + " Which code governs a matter depends on its dates and the savings provisions.", own2.Evidence, null);
         }
