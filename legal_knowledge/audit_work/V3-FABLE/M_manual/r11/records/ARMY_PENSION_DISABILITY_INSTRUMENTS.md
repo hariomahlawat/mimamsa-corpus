@@ -164,4 +164,6 @@ For the editions note on these regulations. Source is the text of the department
 - Part II (2008), page 3 of the file fetched from the same site: the same statement. Pages 172 to 179 carry the matching tables.
 - The department's pension regulations page offers only the 2008 edition for the Army. The 1961 edition is not held and was not found on the site.
 
-So two editions are known (1961, 2008); 2008 is held; 1961 is not. Whether and how the 1961 edition still governs older cases is not established here.
+So two editions are known (1961, 2008); 2008 is held; 1961 is not.
+
+Correction, same day (Opus caught it; re-read and confirmed): the earlier sentence here said the files do not establish whether the 1961 edition still governs older cases. That was wrong. Paragraph 3 of each preface, page 3, applies the 2008 regulations by reference to a stated date of Army service and saves the 1961 edition and Government orders for those not so governed or not provided for. Part I gives 1 July 2008. Part II's page gives 1 October 2008 and also carries 1 July 2008; which date does what in Part II should be read from the page, not from this note. The 1961 edition therefore matters for a stated class of cases and its absence is a real gap. A reader should be pointed to that paragraph, attributed to the preface; the app should not itself decide which edition governs a case.
