@@ -29,8 +29,8 @@ public sealed class ResearchAgentHost : IDisposable
     public const double ImprovedManualWeight = 0.5;
     public const int ImprovedJudgments = 2;
 
-    public static AgentOptions OptionsFor(bool synthesis, bool improved, Func<string, bool>? namesProvision) => improved
-        ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = ImprovedJudgments, KeepLeadProvision = true, NamesProvision = namesProvision, ModelSelects = false, PrintedWords = Mimamsa.Core.Search.PlainWords.For }
+    public static AgentOptions OptionsFor(bool synthesis, bool improved, Func<string, bool>? namesProvision, Func<string, IReadOnlyList<string>>? printedWords = null) => improved
+        ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = ImprovedJudgments, KeepLeadProvision = true, NamesProvision = namesProvision, ModelSelects = false, PrintedWords = printedWords ?? Mimamsa.Core.Search.PlainWords.For }
         : new AgentOptions { SynthesisEnabled = synthesis };
 
     /// R1.1 notices beside an answer and law-status labels on its passages. Off by default until the design is accepted.
@@ -146,7 +146,7 @@ public static partial class Api
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d), d.IsCaseLaw) : null;
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
-            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null), served) { Progress = Stage };
+            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor), served) { Progress = Stage };
             var rc = new RequestContext("r-" + Guid.NewGuid().ToString("N")[..20], p!.UserId, p.SessionId, OutputClass.ORIGINAL_SOURCE_RESEARCH);
             ResearchAnswer? ans;
             try { ans = await host.RunExclusive(() => agent.Ask(rc, q, ctx.RequestAborted), TimeSpan.FromSeconds(90), ctx.RequestAborted); }
@@ -214,7 +214,7 @@ public static partial class Api
                 editions = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null), d => (d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)),
                 editions_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.EditionSet.Text,
                 code_change = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument, d => s.Search.ClosestIn(d, ans.Question)),
-                weak_match = host.NoticesEnabled && s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? Mimamsa.Core.Search.SearchService.WeakMatchText : null,
+                weak_match = host.NoticesEnabled && s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? s.Search.WeakText : null,
                 code_change_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.Text,
                 unread_pages = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.Unread(evidence.Select(e => e.DocId).Distinct().Select(s.VisibleDocument).OfType<Mimamsa.Core.Generation.DocumentRecord>()),
                 named_elsewhere = !host.NoticesEnabled ? null : s.Search.NamesOutsideStatutes(ans.Question),

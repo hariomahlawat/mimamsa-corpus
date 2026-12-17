@@ -1,0 +1,71 @@
+using Mimamsa.Core.Search;
+using Mimamsa.Hybrid;
+
+namespace Mimamsa.Tests;
+
+/// R1.1: provisions found by meaning (ordering and limits; the model itself is measured offline, see docs/evaluation).
+public class ProvisionMeaningTests
+{
+    sealed class Fake(Func<int, double> score, string? service = null) : IProvisionMeaning
+    {
+        public int Units; public string Description => "fake";
+        public IReadOnlyList<(int Unit, double Score)> TopK(string question, int k, Func<int, bool>? include = null) =>
+            Enumerable.Range(0, Units).Where(u => include?.Invoke(u) != false).Select(u => (u, score(u))).OrderByDescending(x => x.Item2).Take(k).ToList();
+        public string? ServiceOf(string question) => service;
+    }
+    static SearchService With(Fake? fake, Func<string, bool>? hidden = null)
+    {
+        var ix = SearchIndex.Build(Syn.Gen); var pix = ProvisionIndex.Build(ix);
+        if (fake is not null) fake.Units = pix.Count;
+        return new SearchService(ix, hidden ?? (_ => false)) { Provisions = pix, AgentMeaning = fake };
+    }
+
+    [Fact] public void EachClauseCarriesItsHeadingAndShortClausesAreJoined()
+    {
+        var longText = new string('x', 300);
+        var c = ProvisionMeaning.Clauses("Desertion", $"Desertion. (1) {longText} (2) {longText} (a) short");
+        Assert.Equal(2, c.Count);
+        Assert.All(c, x => Assert.StartsWith("Desertion. (", x));
+        Assert.Contains("(a) short", c[1]);
+        Assert.Equal(["Heading only"], ProvisionMeaning.Clauses("Heading only", "Heading only"));
+        Assert.Equal(ProvisionMeaning.MaxClauses, ProvisionMeaning.Clauses("H", string.Concat(Enumerable.Range(1, 40).Select(i => $" ({i}) {longText}"))).Count);
+    }
+
+    [Theory]
+    [InlineData(null, "army tribunal airforce code navy")]        // no service shown: the Army's law first, nothing dropped
+    [InlineData("navy", "tribunal navy airforce code army")] // the Navy asked about
+    public void TheLawOfTheQuestionsServiceComesFirstAndNothingIsDropped(string? service, string order)
+    {
+        (string Name, string? Service, bool Code)[] l = [("airforce", "airforce", false), ("code", null, true), ("army", "army", false), ("tribunal", null, false), ("navy", "navy", false)];
+        Assert.Equal(order.Split(' ').Order(), SearchService.OwnLawFirst(l, x => x.Service, x => x.Code, service).Select(x => x.Name).Order());
+        Assert.Equal(service is null ? ["army", "tribunal"] : new[] { "tribunal", "navy" }, SearchService.OwnLawFirst(l, x => x.Service, x => x.Code, service).Take(2).Select(x => x.Name));
+    }
+
+    [Fact] public void OneRegulationKeepsItsPlaceAmongThreeProvisionsOfActsAndRules()
+    {
+        Assert.Equal(["r1", "a", "b", "c"], SearchService.LawAndRegulation(["r1", "r2", "a", "r3", "b", "c", "d"], x => x[0] == 'r'));
+        Assert.Equal(["a", "b"], SearchService.LawAndRegulation(["a", "b"], x => x[0] == 'r'));
+    }
+
+    [Fact] public void ServicesAreNamedAsTheIndexNamesThem() =>      // "Army" against "army" put every Army provision behind the rest
+        Assert.Contains(SearchService.ArmyService, Mimamsa.Core.Legal.LegalIdentifierResolver.ServiceLabels.Keys);
+
+    [Fact] public void OmittedAndWithdrawnProvisionsNeverLead()
+    {
+        static ProvisionUnit U(bool omitted) => new("d#s1", 0, "d", "D", "section", "1", "H", omitted, 1, 0, [0], false);
+        Assert.Equal((true, false, false), (SearchService.MayLead(U(false), _ => false), SearchService.MayLead(U(true), _ => false), SearchService.MayLead(U(false), d => d == "d")));
+    }
+
+    [Fact] public void WithoutAModelNothingChanges()
+    {
+        var s = With(null);
+        Assert.Empty(s.Meant("a sepoy overstayed his leave", null));
+        Assert.Equal(PlainWords.For("The gunner was AWOL for five days."), s.PrintedWordsFor("The gunner was AWOL for five days."));
+    }
+
+    [Theory]
+    [InlineData("the crew of our frigate is angry", "navy")]
+    [InlineData("a sepoy is angry", null)]                          // a service word decides by itself
+    [InlineData("is theft on a ship an offence under the BNS?", null)]   // a criminal code is named
+    public void ContextDecidesTheServiceOnlyWhenNothingElseDoes(string q, string? expected) => Assert.Equal(expected, With(new Fake(_ => 0, "navy")).ContextService(q, false));
+}
