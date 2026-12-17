@@ -323,7 +323,7 @@ Recommendations:
 
 ## 12. Answer evaluation, batch 2 (17 December; graded blind)
 
-Engineering sent 148 answers on the same 46 questions with fresh letters. I graded the whole-provision extractive answers for all questions before opening any model answer. Grades file sha256 da1acfcf…c75b (held outside the repository). Model identities for the E05 answers are not yet unblinded.
+Engineering sent 148 answers on the same 46 questions with fresh letters. I graded the whole-provision extractive answers for all questions before opening any model answer. Grades file sha256 da1acfcf…c75b (held outside the repository). Engineering has since unblinded the batch: all 148 letters match its key and the per-arm counts below are confirmed.
 
 ### 12.1 Whole-provision extractive arm (X2)
 
@@ -357,7 +357,7 @@ Graded on the sentences the first verifier (V0) kept, as in batch 1. App-evidenc
 ### 12.3 Guide to Medical Officers question (E05), two modes
 
 - **As the app behaves (pointer only):** all four extractive and statement arms name the document, edition and page and say the copy is held for discovery only. Graded acceptable. Two unrelated pointers follow the two right ones and should be dropped; the Guide's own page number would help beside the PDF page.
-- **Test only, pages admitted as quotations and labelled so:** X2 acceptable; X and the two statement arms (which fall back to X, since no Guide statements exist) usable with caution, because the second page is cut to one list item; of five model answers, two are usable with caution and three show nothing.
+- **Test only, pages admitted as quotations and labelled so:** X2 acceptable; X and the two statement arms (which fall back to X, since no Guide statements exist) usable with caution, because the second page is cut to one list item; of five model answers, two are usable with caution (7B and 1.5B, both with full provisions) and three show nothing (1.5B in the shorter setting malformed; Qwen3 in both settings with nothing kept).
 
 ### 12.4 What follows
 
