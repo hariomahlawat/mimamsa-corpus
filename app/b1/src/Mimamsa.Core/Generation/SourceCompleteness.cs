@@ -55,6 +55,11 @@ public static class SourceCompleteness
     public const string NotEstablishedCitationQualifier = " [completeness of held copy not established: discovery only]";
     public const string NotEstablishedOutcomesWithheld = "Candidate outcomes are withheld: the completeness of the held copy has not been established, so its disposition cannot be inferred from it.";
     public const string NotEstablishedInferenceBasis = "Evidence from a copy whose completeness has not been established: discovery only, not a basis for any finding about the whole work.";
+    /// R1.1 owner policy 2026-12-17: compact indicators for a copy quoted under a QuotationPolicy authorisation and for a
+    /// restricted page.
+    public const string NotVerifiedCitationQualifier = " [completeness not verified]";
+    public const string NotVerifiedNotice = "Completeness of this copy not verified: quotations are exact from the held copy; nothing about the whole document is inferred from it.";
+    public const string RestrictedPageNotice = "This page has a recorded text defect and is not offered as a quotation: read the original page.";
     public const string UnboundQuoteNotice = "This text is not bound to the derivative its admission receipt verified: it is not offered as a quotation; quote from the original page.";
 
     static readonly HashSet<string> KnownNotIncomplete = new(StringComparer.Ordinal) { "COMPLETE", "NOT_CHECKED" };
@@ -81,14 +86,16 @@ public static class SourceCompleteness
     /// Citation text for a page of `d`, qualified when the held copy is incomplete (the same text in API, Studio and export).
     /// R2-B1: a copy whose completeness is not established carries its own qualifier.
     public static string Qualify(string citation, DocumentRecord d) =>
-        d.SourceIncomplete ? citation + CitationQualifier : d.DiscoveryOnly ? citation + NotEstablishedCitationQualifier : citation;
+        d.SourceIncomplete ? citation + CitationQualifier : d.DiscoveryOnly ? citation + NotEstablishedCitationQualifier
+        : d.CompletenessNotVerified ? citation + NotVerifiedCitationQualifier : citation;
 
     /// The discovery-only notice for `d` (incomplete at source, or completeness not established), or null.
-    public static string? DiscoveryNotice(DocumentRecord d) => d.SourceIncomplete ? Notice : d.DiscoveryOnly ? NotEstablishedNotice : null;
+    public static string? DiscoveryNotice(DocumentRecord d) => d.SourceIncomplete ? Notice : d.DiscoveryOnly ? NotEstablishedNotice
+        : d.CompletenessNotVerified ? NotVerifiedNotice : null;
 
     /// The outcomes-withheld notice for `d`, or null when whole-work inference is permitted.
     public static string? OutcomesWithheldNotice(DocumentRecord d) =>
-        d.SourceIncomplete ? OutcomesWithheld : d.DiscoveryOnly ? NotEstablishedOutcomesWithheld : null;
+        d.SourceIncomplete ? OutcomesWithheld : !d.WholeWorkInferencePermitted ? NotEstablishedOutcomesWithheld : null;
 
     public static string? QuoteRefusalNotice(DocumentRecord d) =>
         d.QuoteRefusal switch { RefusalIncomplete => QuoteNotice, RefusalUnbound => UnboundQuoteNotice, RefusalOcr => OcrQuoteNotice,

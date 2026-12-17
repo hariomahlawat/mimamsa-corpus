@@ -76,7 +76,9 @@ public sealed record EvidenceItem(string Ref, string DocId, string CopySha256, s
 /// The document facts the agent needs (the web layer maps them from the served DocumentRecord).
 /// Quotable: the app's single quotation gate. DiscoveryAllowed: not quotable only because completeness is not established
 /// (no other refusal), so search shows it as discovery text and the agent may show labelled discovery excerpts.
-public sealed record AgentDoc(string DocId, string CopySha, string? Title, string? DocType, string? IssueDate, bool Quotable = true, bool DiscoveryAllowed = false, bool IsCaseLaw = false);
+/// RestrictedPages (R1.1 owner policy): pages of a quotable copy with a recorded text defect, shown as discovery only.
+public sealed record AgentDoc(string DocId, string CopySha, string? Title, string? DocType, string? IssueDate, bool Quotable = true, bool DiscoveryAllowed = false, bool IsCaseLaw = false,
+                             IReadOnlySet<int>? RestrictedPages = null);
 
 public sealed record SynthesisSentence(string Text, IReadOnlyList<string> Cites);
 
@@ -175,7 +177,7 @@ public sealed partial class ResearchAgent
         var terms = Terms(question + " " + string.Join(" ", queries.Concat(printed)));
         var units = new List<ProposedUnit>(); var proposals = new List<(string id, Passage p, EvidenceRole role, int s, int e)>();
         var discovery = new List<(Passage p, EvidenceRole role, int s, int e, AgentDoc d, string text)>();
-        var continues = new HashSet<(string, int, int)>(); var shown = new List<(string DocId, int Page, int S, int E)>();
+        var continues = new HashSet<(string, int, int)>(); var shown = new List<(string DocId, int Page, int S, int E)>(); bool restrictedShown = false;
         foreach (var (p, role) in selected.Take(_o.MaxEvidence))
         {
             var (s, e, hits) = BestSpanScored(p.Text, terms, _o.MaxQuoteChars);
@@ -193,9 +195,11 @@ public sealed partial class ResearchAgent
             }
             if (shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= from && to <= x.E)) continue;   // already inside a section shown above
             shown.Add((p.DocId, p.Page, from, to));
-            if (!d.Quotable)
+            bool pageRestricted = d.Quotable && d.RestrictedPages?.Contains(p.Page) == true;
+            if (!d.Quotable || pageRestricted)
             {
-                if (d.DiscoveryAllowed && _discovery is not null) discovery.Add((p, role, from, to, d, quote));
+                if ((d.DiscoveryAllowed || pageRestricted) && _discovery is not null) discovery.Add((p, role, from, to, d, quote));
+                if (pageRestricted) restrictedShown = true;
                 continue;
             }
             var id = "q" + units.Count;
@@ -220,7 +224,9 @@ public sealed partial class ResearchAgent
         // the order is the order of selection: what kind of copy a passage comes from does not move it
         int At(EvidenceItem x) => selected.FindIndex(y => y.Item1.DocId == x.DocId && y.Item1.Page == x.Page && y.Item1.CharStart <= x.Start && x.Start < y.Item1.CharEnd);
         evidence = evidence.OrderBy(At).Select((x, i) => x with { Ref = "E" + (i + 1), Continues = continues.Contains((x.DocId, x.Page, x.Start)) }).ToList();
-        if (evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY))
+        if (restrictedShown && evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.RestrictedPages?.Contains(x.Page) == true))
+            disclosures.Add(Generation.SourceCompleteness.RestrictedPageNotice);
+        if (evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.Quotable == false))
             disclosures.Add("Passages marked \"discovery only\" come from documents whose completeness has not been established. They are the exact text of the held copy, but they are not quotations: check the original document before relying on or citing them.");
         t["verify"] = sw.ElapsedMilliseconds; sw.Restart();
         if (evidence.Count == 0)

@@ -81,6 +81,9 @@ var loadSw = System.Diagnostics.Stopwatch.StartNew();
 // C16 S3-C: under activation the response boundary enforces the CURRENT exclusion state on every surface, so the
 // generation is loaded exactly as shipped (locally excluded copies included, never served); default mode leaves them out.
 var generation = GenerationStore.Load(site, vault, textOptions, Console.WriteLine, includeLocallyExcluded: conf.GetValue("Mimamsa:Activation:Enabled", false));
+// R1.1 owner policy 2026-12-17 (quotation by default): a source-pinned register, development instances only for now
+var quotationPolicy = Mimamsa.Web.QuotationPolicySettings.Load(k => conf[k], activationConf);
+Mimamsa.Web.QuotationPolicySettings.ApplyTo(quotationPolicy, generation, Console.WriteLine);
 var generationLoadMs = loadSw.ElapsedMilliseconds;
 var state = new ServingState();
 var policy = new PolicyStore(dataSource);
@@ -573,6 +576,7 @@ if (activationConf)
         // as shipped, including copies marked `locally_excluded`; this slot's ActivationBoundary enforces the CURRENT
         // exclusion state on every surface (and the verified vector pack covers the release as shipped).
         var g = GenerationStore.Load(site, vault, textOptions, Console.WriteLine, generationId: genId, includeLocallyExcluded: true);
+        Mimamsa.Web.QuotationPolicySettings.ApplyTo(quotationPolicy, g, Console.WriteLine);
         SearchIndex? ix = null;
         try
         {
