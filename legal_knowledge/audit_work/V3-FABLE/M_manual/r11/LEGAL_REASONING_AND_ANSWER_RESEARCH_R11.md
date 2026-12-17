@@ -103,3 +103,38 @@ Two further closed sets are written and hashed, unrun: 18 Army Rules and procedu
 3. Add the issue frame as a visible form: service, rank class, date, stage, what is asked. It removes the service and date guessing that caused several misses.
 4. Ask the owner for any examination papers and solutions that may be used. Take the acceptance share out first.
 5. Do not fine-tune at this stage.
+
+## 7. Product assessment as a military user (development app, 17 December)
+
+Checked through the application's own data routes as the User account; pages were not viewed on screen in this pass.
+
+| Check | Result |
+|---|---|
+| Manual units opened from the contents (25 sections, 25 rules, random) | 50 of 50; 44 carry notes |
+| Annotated provision view for the same 50 | 50 of 50 |
+| Cross-reference links followed from those units | 104 of 104 open |
+| Links to Regulations paragraphs | 15 of 15 open |
+| Speed | contents and units under 0.2 s |
+| Manual search for service abbreviations | AWL, C of I, S of E, OR, FP: no results. SCM, GCM, DCM, JCO, NCO: found |
+| Four questions written as an officer writes (abbreviations) | 2 good; 1 with the governing rule only in the secondary list; 1 complete miss (absence and court of inquiry, both abbreviated) |
+
+Findings:
+- Browsing and linking are sound. A user who knows the provision gets from Act to notes to related provisions to Regulations without a dead end.
+- Abbreviations are the practical gap. Officers write AWL, C of I and S of E as a matter of course, and the app does not read them. A standard list of service abbreviations, expanded before search, is a general fix and not a question-specific phrase list.
+- Regulations: a paragraph must be asked for in the right volume, and an unknown paragraph number returns an empty result with no "no such paragraph" message.
+- Some passages shown under the Army Rules are editorial notes ("see notes to..."), not rule text. The source of the held Army Rules copy and how notes are told apart from rules on screen needs engineering's answer; a user could cite a note as the rule.
+- Workflow: the app answers "what does the law say". It does not yet help with "what do I do next": the stage of the case, the authority competent at that stage, and the time limits. The issue frame in section 2 is the route to that.
+
+## 8. Corpus: acquisition routes for outstanding instruments (web research, nothing downloaded)
+
+| Instrument | Position |
+|---|---|
+| Entitlement rules 1982; Pension Regulations for the Army 1961; Guide to Medical Officers 2002 and 2008 | Best lead: the pensions department's five-volume compendium of pension regulations and orders, listed on its site (volume 1 regulations, volume 2 entitlement rules and the guide, volumes 3 and 4 orders to 2023, volume 5 judgments). About 1 GB a volume. Contents and editions not confirmed: the reader links did not open for an automated check |
+| Entitlement rules 1982 | Listed in the department's circular archive (entry dated 22 November 1983) with no file attached |
+| Guide to Medical Officers | Only the 2008 amendment to two chapters and the 2023 guide are on the official site |
+| Regulations for the Medical Services | No official copy found online; route is the medical directorate, a service library or a formal request |
+| Leave rules, Army volume | No official copy found online; same route |
+| Gazette notifications under the Army Act | Published in Part II Section 4 of the Gazette; search form not yet tested for filters or CAPTCHA. Notifications before digitisation need the archive or Parliament library |
+| Pension letters 2018 onward | The department's circulars page lists them with direct files; first page covers April 2023 to December 2025 |
+
+Owner decision needed: whether to open the compendium volumes in a browser to confirm contents and, if they are what the listing says, download them (about 5 GB; disk space is short).
