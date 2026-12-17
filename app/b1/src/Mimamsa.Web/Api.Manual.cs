@@ -66,10 +66,20 @@ public static partial class Api
         app.MapGet("/api/manual/regulations", async (HttpContext ctx, AppServices s) =>
         {
             if (await ManualDenied(ctx, s, reader) is { } no) return no;
+            var para = ctx.Request.Query["para"].ToString().Trim();
+            // R1.1: whether a held volume prints this paragraph, and where (the right volume), so a page can say "no such paragraph"
+            // rather than show the same empty list as a real paragraph the Manual does not cite
+            var unit = (ProvisionsOf(s)?.Units ?? []).FirstOrDefault(x => x.Kind == Mimamsa.Core.Search.ServiceRegulations.Kind && x.DocTitle.Contains("for the Army", StringComparison.OrdinalIgnoreCase)
+                && s.VisibleDocument(x.DocId) is not null && x.Number.Equals(para, StringComparison.OrdinalIgnoreCase));
+            bool printed = unit is not null;
+            var held = unit is null ? null : new { number = unit.Number, doc_id = unit.DocId, heading = unit.Heading,
+                view = ProvisionViewOn ? $"/provision/{Uri.EscapeDataString(unit.DocId)}/{Uri.EscapeDataString(unit.Number)}" : $"/d/{Uri.EscapeDataString(unit.DocId)}?p={unit.StartPage}" };
             return Json(new
             {
                 notice = ManualNotice,
-                cited_by = reader.CitingRegulations(ctx.Request.Query["para"].ToString().Trim()).Select(x => new
+                paragraph = held, held = printed,
+                held_notice = printed ? null : $"No paragraph {para} is printed in the Regulations for the Army held here.",
+                cited_by = reader.CitingRegulations(para).Select(x => new
                 { id = x.Id, label = x.Kind == ManualUnit.Provision ? (x.Id.StartsWith("r.", StringComparison.Ordinal) ? "Notes on rule " : "Notes on section ") + x.Number : $"{x.Group}, para {x.Number}", heading = x.Heading }),
             });
         });
