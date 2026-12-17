@@ -100,4 +100,17 @@ public class ProvisionMeaningTests
         ProvisionUnit[] l = [U("act", "1"), U("regs", "9"), U("act", "2"), U("act", "3"), U("rules", "2"), U("act", "5")];
         Assert.Equal(["act#1", "act#3", "rules#2"], SearchService.NotShown(l, new HashSet<(string, string)> { ("act", "2") }, u => u.DocId == "regs").Select(u => u.Id));
     }
+
+    [Fact] public void AbbreviationsAreSpeltOutForTheServiceDecisionOnly()
+    {
+        Assert.Equal("Hav AWL for 35 days; when is a C of I held? (court of inquiry; absent without leave; havildar)",
+            ProvisionMeaning.WithAbbreviationsSpelt("Hav AWL for 35 days; when is a C of I held?"));
+        Assert.Equal("The ship's captain ordered it.", ProvisionMeaning.WithAbbreviationsSpelt("The ship's captain ordered it."));
+        Assert.Equal("GOC-in-C and GOC (general officer commanding-in-chief; general officer commanding)", ProvisionMeaning.WithAbbreviationsSpelt("GOC-in-C and GOC"));
+        Assert.Equal("CO and CO (commanding officer)", ProvisionMeaning.WithAbbreviationsSpelt("CO and CO"));
+        Assert.Equal("Coy commander", ProvisionMeaning.WithAbbreviationsSpelt("Coy commander")[..13]);
+        // only the service decision uses it: ranking (TopK) embeds the question as written
+        var src = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Hybrid", "ProvisionMeaning.cs"));
+        Assert.Equal(1, src.Split("WithAbbreviationsSpelt(question)").Length - 1);
+    }
 }

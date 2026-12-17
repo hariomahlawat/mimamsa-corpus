@@ -89,3 +89,18 @@ Pins, model and packaging:
 Check, 17 December, development library R16-mkr3c (5,145 documents):
 - A pinned vector file was written from the development cache: 15,255 texts, 0 embedded, sha256 `c171c5a7…`.
 - A second app served from that file returned identical evidence (text, offsets, also-close list, notices) to the cache-mode app on all 60 development questions.
+
+## Service abbreviations (17 December)
+The separate evaluator rewrote the 90 development questions as a unit officer would write them (sha256 554b96bf…, 6c9cd24c…). Before seeing them, we fixed a general list of 67 service abbreviations (cff7614d…). Results are first place / in four, in the app's ordering:
+
+| Questions | Result | Called Navy or Air Force |
+| --- | --- | --- |
+| Original | 28 / 51 | 3 of 90 |
+| Abbreviated | 27 / 50 | 11 of 90 |
+| Abbreviated, expansion appended to the question | 28 / 48 | 4 of 90 |
+| Abbreviated, expansion used only to decide the service | 27 / 52 | 4 of 90 |
+| Transfer set (96), expansion used only to decide the service | 38 / 64, unchanged | 3, unchanged |
+
+- **Adopted:** expansion used only to decide the service. It is never used for ranking.
+- **Not adopted:** expansion appended to the question for ranking.
+- **What did not move:** The rewrites also moved towards the service's own terms. That helps the word ranking (8/17 to 17/35) but leaves meaning ranking about where it was.

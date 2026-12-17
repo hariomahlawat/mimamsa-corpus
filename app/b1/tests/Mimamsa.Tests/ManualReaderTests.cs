@@ -132,6 +132,11 @@ public class ManualReaderHttpTests(ResearchLayerServiceFixture f)
             Assert.False(rule["status_recorded"]!.GetValue<bool>());                       // said on the page, never silent
             Assert.Equal("Regulations for the Army", rule["not_held"]![0]!.GetValue<string>());
             Assert.Contains("1990s", rule["edition"]!.GetValue<string>());
+            // R1.1: a paragraph no held volume prints is said to be so, not shown as an empty list like a real one nobody cites
+            var none = JsonNode.Parse(await c.GetStringAsync("/api/manual/regulations?para=9999"))!;
+            Assert.False(none["held"]!.GetValue<bool>());
+            Assert.Null(none["paragraph"]);
+            Assert.Equal("No paragraph 9999 is printed in the Regulations for the Army held here.", none["held_notice"]!.GetValue<string>());
             Assert.Equal(HttpStatusCode.NotFound, (await c.GetAsync("/api/manual/unit?id=nope")).StatusCode);
             Assert.Equal(HttpStatusCode.BadRequest, (await c.GetAsync("/api/manual/search?q=x")).StatusCode);
         }
