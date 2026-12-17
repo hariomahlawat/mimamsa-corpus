@@ -42,7 +42,7 @@ For each category: facts normally supplied, facts normally missing, what to ask,
 | Detect rank group, active service, dates, stage | Word lists and patterns over the question | Missing-fact prompts matched the independent key's missing fact on 5 of 10 ambiguous questions (rank and active service mostly); it did not detect missing kind of court, manner of award, or the CO's own rank |
 | Detect issue families | Concept lexicon: ordinary wording on one side, the statute's own vocabulary for that family on the other | Fired on average 2.5 families per question on the independent set; 28 of 160 expected provisions were reached by no fired family |
 | Fetch per issue | One search per fired family over provision-level units, merged | See the decomposition evaluation in the supplementary report |
-| Apply exceptions | Typed relations between provisions (exception to, subject to, procedure for, punishable under, authority for) | Not built; 86 of 93 provisions marked amended carry no amending instrument in their text, and proviso coverage in the statement base is partial |
+| Apply exceptions | Typed relations between provisions (exception to, subject to, procedure for, punishable under, authority for) | Not built; 73 of 93 provisions marked amended name no amending instrument in their text, and proviso coverage in the statement base is partial |
 | Choose the law by date | Date-in-force fields per provision version | Not available: the held Act text is current text; omitted sections are empty |
 | Decide to stop | Rules: required fact missing; governing instrument not held; text is OCR-derived and unchecked; two issue families conflict | Feasible now for the first three |
 
@@ -50,7 +50,7 @@ What still needs judgement and should stay with a human: choosing between two of
 
 ## 4. Reusable concepts, not question rules
 
-The lexicon holds about ninety concepts in six facets (offence, jurisdiction, authority, procedure, consequence, remedy). A concept is a legal category that owns a set of provisions; it is not a question. Three rules keep it from growing into a list of special cases:
+The lexicon holds 71 concepts in six facets (offence, jurisdiction, authority, procedure, consequence, remedy). A concept is a legal category that owns a set of provisions; it is not a question. Three rules keep it from growing into a list of special cases:
 
 - a concept is added only when a family of provisions has no concept, never because one question failed;
 - the trigger side may hold ordinary words only, and the expansion side may hold only the statute's vocabulary for the family, never a section or rule number;

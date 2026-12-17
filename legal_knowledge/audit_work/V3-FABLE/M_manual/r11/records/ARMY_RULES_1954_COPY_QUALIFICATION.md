@@ -49,7 +49,7 @@ There is no OCR risk, because the text is native. The risk is typing error of th
 
 - Rules 173 to 176 are stored with no heading and no status; only rule 172 is marked omitted. The copy records all five as cancelled.
 - Some provision units carry the NOTES text inside the rule text field.
-- 86 of 93 provisions marked amended show no amending instrument.
+- 73 of 93 provisions marked amended name no amending instrument in their text.
 
 ## 7. Recommendation (for decision; not applied)
 
