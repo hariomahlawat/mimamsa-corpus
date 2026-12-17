@@ -333,10 +333,27 @@ public sealed partial class SearchService
     {
         if (AgentMeaning is not { } meaning || (Provisions ?? AgentProvisions) is not { } pix) return [];
         var units = pix.Units;
-        var own = OwnLawFirst(meaning.TopK(question, MeantDepth, u => MayLead(units[u], _docHidden)), x => _ix.Service[units[x.Unit].Doc], x => GeneralCode(units[x.Unit].Doc), service);
+        var own = OwnLawByMeaning(meaning, units, question, service);
         return LawAndRegulation(own.Where(x => _ix.Docs[units[x.Unit].Doc].DocType != "regulations" || (_ix.Service[units[x.Unit].Doc] ?? service ?? ArmyService) == (service ?? ArmyService)), x => _ix.Docs[units[x.Unit].Doc].DocType == "regulations")
             .Select(x => new ProvisionHit(units[x.Unit], "meaning", x.Score, new[] { "Near in meaning to the question (" + meaning.Description + "); not a legal relevance judgment" })).ToList();
     }
+
+    IEnumerable<(int Unit, double Score)> OwnLawByMeaning(IProvisionMeaning meaning, IReadOnlyList<ProvisionUnit> units, string question, string? service) =>
+        OwnLawFirst(meaning.TopK(question, MeantDepth, u => MayLead(units[u], _docHidden)), x => _ix.Service[units[x.Unit].Doc], x => GeneralCode(units[x.Unit].Doc), service);
+
+    /// The Act or Rules provisions next closest in meaning that the passages shown do not include: a list of headings to look at, not evidence.
+    /// On development questions three of them held the expected provision for 24 of 71 questions whose passages missed it.
+    public const int AlsoCloseShown = 3;
+    public List<ProvisionUnit> AlsoClose(string question, IEnumerable<(string DocId, int Page, int Start, int End)> shown)
+    {
+        if (AgentMeaning is not { } meaning || (Provisions ?? AgentProvisions) is not { } pix || CodeMention.IsMatch(question)) return [];
+        var have = shown.SelectMany(e => ProvisionsAt(e.DocId, e.Page, e.Start, e.End).Select(n => (e.DocId, n))).ToHashSet();
+        var service = AgentServiceOf(question, PhraseServices) ?? ContextService(question, false) ?? ArmyService;
+        return NotShown(OwnLawByMeaning(meaning, pix.Units, question, service).Select(x => pix.Units[x.Unit]).Where(u => !GeneralCode(u.Doc) && (_ix.Service[u.Doc] ?? service) == service),
+            have, u => _ix.Docs[u.Doc].DocType == "regulations");
+    }
+    internal static List<ProvisionUnit> NotShown(IEnumerable<ProvisionUnit> byCloseness, IReadOnlySet<(string, string)> shown, Func<ProvisionUnit, bool> regulation) =>
+        byCloseness.Where(u => !regulation(u) && !shown.Contains((u.DocId, u.Number))).Take(AlsoCloseShown).ToList();
 
     internal static bool MayLead(ProvisionUnit u, Func<string, bool> hidden) => !u.Omitted && !hidden(u.DocId);
     internal static List<T> LawAndRegulation<T>(IEnumerable<T> items, Func<T, bool> regulation)

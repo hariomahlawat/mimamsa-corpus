@@ -50,6 +50,11 @@ Reused words do not explain the gain. Of the 110 questions, 87 share no content 
 - Changes made after it: the reply says when no service is stated, and names the governing Act of another force when it is not held. These have not yet had a closed check.
 - Seven passages instead of six recovered 1 more of 159 development questions and was not adopted.
 
+## "Also close to your question"
+The reply now lists the next three closest Act or Rules provisions by heading, under the passages. On 159 development questions the passages show the expected provision for 106 and the list alone has it for 15 more. No passage is displaced. The list is not evidence and is not counted as shown.
+
+The Manual's cross-references were tried as a score for provisions one link from the first three. On 186 questions the smallest boost gained 5 and lost 3; larger ones lost more than they gained on the transfer set. Not adopted. Three linked provisions recovered 10 of 71 misses, the next three by rank 24.
+
 ## Written answers (model synthesis), evaluation only
 26 development questions, graded by the separate evaluator (not blind). Words only: 6 written, of which 1 acceptable, 3 usable with caution, 2 unacceptable. Meaning: 7 written, 0, 2 and 5. The rest were abstentions or malformed replies. One answer stated seven years where the governing section says one year or three months; the figure stands in another passage it cited, so the sentence check passed it. Written answers stay off.
 

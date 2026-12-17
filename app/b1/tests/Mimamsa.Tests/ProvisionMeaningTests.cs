@@ -94,4 +94,12 @@ public class ProvisionMeaningTests
     public void AForceWithItsOwnActThatIsNotHeldIsReportedOnce(string q, string act) => Assert.Equal([act], With(null).NotHeldInstruments(q));
 
     [Fact] public void ASoldierOfTheThreeServicesBringsNoOtherForce() => Assert.Empty(With(null).NotHeldInstruments("A sepoy on guard at the coast left his post."));
+
+    [Fact] public void ProvisionsAlsoCloseLeaveOutRegulationsAndWhatIsShown()
+    {
+        Assert.Empty(With(null).AlsoClose("a man left his post", []));
+        static ProvisionUnit U(string doc, string n) => new($"{doc}#{n}", 0, doc, "D", "section", n, "H", false, 1, 0, [0], false);
+        ProvisionUnit[] l = [U("act", "1"), U("regs", "9"), U("act", "2"), U("act", "3"), U("rules", "2"), U("act", "5")];
+        Assert.Equal(["act#1", "act#3", "rules#2"], SearchService.NotShown(l, new HashSet<(string, string)> { ("act", "2") }, u => u.DocId == "regs").Select(u => u.Id));
+    }
 }

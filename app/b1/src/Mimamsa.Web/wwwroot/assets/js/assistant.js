@@ -185,6 +185,13 @@ function manualCompare(c) {
     c.manual_missing ? h("p", c.manual_missing) : null, c.rule && c.manual ? h("p", c.not_compared) : null);
 }
 
+function alsoClose(r) {
+  if (!r.also_close?.length) return null;
+  return h("section.ask-group.ask-also", h("h3", "Also close to your question"),
+    h("p.muted.small", "Not quoted above. Open them if the passages do not answer."),
+    h("ul", ...r.also_close.map((p) => h("li", h("a", { href: p.link }, `${p.kind === "r" ? "Rule" : "Section"} ${p.number}. ${p.heading}`), h("span.muted", ` · ${p.title}`)))));
+}
+
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
@@ -211,6 +218,7 @@ function answerView(r) {
       r.selected_by === "search_rank" ? "These passages are in search order. " : "The local model did not tell these passages apart, so they are in search order. ", "Some may share words with the question without answering it: read each one."));
   if (rel.length) add(out, group(r.selected_by === "model" ? "Bearing on the question (local model's choice)" : "Retrieved passages (search order)", rel, ""));
   if (con.length) add(out, group("Possibly contrary or limiting (local model's suggestion, unverified)", con, "contrary"));
+  add(out, alsoClose(r));
   if (r.selected_by !== "model" || !con.length) add(out, h("p.muted.small.ask-nocontrary", r.selected_by === "model"
     ? "The local model marked no passage as contrary. Contrary or limiting authority may still exist."
     : "No contrary-authority check was made. Contrary or limiting authority may exist."));
