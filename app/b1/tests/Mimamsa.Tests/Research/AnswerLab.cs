@@ -90,11 +90,11 @@ public static partial class AnswerArms
         var low = text.ToLowerInvariant();
         foreach (var w in NumberWords)
             if (Regex.IsMatch(low, $@"\b{w}\b") && !Regex.IsMatch(src, $@"\b{w}\b")) return (false, "number word not in cited excerpt: " + w);
+        // whole quantities only: "seven days" is not supported by "twenty-seven days" ("seven (7) days" reads as "seven days")
+        static string Q(Match m) => Regex.Replace(m.Groups[1].Value, @"[\s-]+", " ") + " " + Regex.Replace(m.Groups[2].Value, @"s$|\s+", "");
+        var held = NumberUnit().Matches(Regex.Replace(src, @"\s*\(\d+\)", "")).Select(Q).ToHashSet(StringComparer.Ordinal);
         foreach (Match m in NumberUnit().Matches(low))
-        {
-            var unit = m.Groups[2].Value.TrimEnd('s');
-            if (!Regex.IsMatch(src, $@"\b{Regex.Escape(m.Groups[1].Value)}\s+(\(\w+\)\s+)?{Regex.Escape(unit)}")) return (false, "number with unit not in cited excerpt: " + m.Value);
-        }
+            if (!held.Contains(Q(m))) return (false, "number with unit not in cited excerpt: " + m.Value);
         return (true, null);
     }
 
@@ -231,6 +231,9 @@ public class AnswerArmsTests
         var (keep, why) = AnswerArms.V1(v0, "An appeal against the order must be filed within thirteen days of the order.", ["E1"], ev);
         Assert.False(keep); Assert.Contains("thirteen", why);
         Assert.False(AnswerArms.V1(v0, "An appeal against the order must be filed within twenty-one days of the order.", ["E1"], ev).Keep);
+        var ev27 = new Dictionary<string, EvidenceItem> { ["E1"] = E("E1", "An appeal against the order shall be filed within twenty-seven days of the order being communicated.") };
+        Assert.False(AnswerArms.V1(v0, "An appeal against the order must be filed within seven days of the order.", ["E1"], ev27).Keep);
+        Assert.True(AnswerArms.V1(v0, "An appeal against the order must be filed within twenty seven days of the order.", ["E1"], ev27).Keep);
     }
 
     [Fact] public void ExtractiveShowsShortProvisionsWholeAndNeverNamesOneGoverning()
