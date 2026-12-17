@@ -55,7 +55,22 @@ Engineering changed six things on my findings and sent 49 new question-and-passa
 - Guide to Medical Officers question: improved, not met. The notice now names the 2023 guide as held; no guide page is shown and earlier guides are not accounted for.
 - Wrong-service passages remain on three general questions.
 
-A fair test of the phrase table needs questions engineering has not seen. I wrote 24 plain-English questions on Army Act offences and trial procedure, each with the section I expect, separate from every acceptance file (sha256 starts c0d259b9edc3). They are unrun; I asked engineering to freeze the table first.
+### Unseen plain-English questions: 7 of 24
+
+A fair test of the phrase table needs questions engineering has not seen. I wrote 24 plain-English questions on Army Act offences and trial procedure, each with the section I expect, separate from every acceptance file (sha256 starts c0d259b9edc3). Engineering froze the table (commit f544fa6d) and I ran them myself; engineering has only the counts and the failed numbers.
+
+| Questions | Good | Mixed | Poor |
+| --- | --- | --- | --- |
+| 50 seen by engineering (its own count, on my codes) | 47 | 1 | 2 |
+| 24 unseen | 7 | 0 | 17 |
+
+- On all 17 Poor questions the expected Army Act section is not among the six passages shown. On three the matching Air Force Act section is shown instead.
+- The not-on-point warning appears on 12 of the 17 Poor, is missed on 5, and appears wrongly on 1 of the 7 Good.
+- Navy or Air Force passages appear on 12 of the 24.
+- Conclusion: the phrase table fits the questions it was written against, not plain-English questions in general. The 47 of 50 is not a measure of the product. Recommended to engineering: build the mapping from every offence and procedure heading in the Act, using the Manual's index and notes for everyday words, then retest on a second unseen set.
+- Limits: 24 questions written by one person; I counted one answer from the Army Rules as right although I had expected an Act section.
+
+A further 43 changed passages (longer quotes) were coded: right provision 2, supporting 18, wrong service 8, irrelevant 15. Quotes now run to the end of the section. The theft question for August 2024 gains a passing passage (the 2023 section, labelled with commencement).
 
 ## Verified findings
 
