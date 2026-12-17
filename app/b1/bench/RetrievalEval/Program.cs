@@ -38,7 +38,7 @@ var gen = GenerationStore.Load(site, null, TextStoreOptions.Memory, Console.Erro
 long loadMs = sw.ElapsedMilliseconds; sw.Restart();
 var ix = SearchIndex.Build(gen);
 long buildMs = sw.ElapsedMilliseconds; sw.Restart();
-var svc = Configure.Service(ix, flags);
+var svc = Configure.Service(ix, flags, gen);
 long extraMs = sw.ElapsedMilliseconds;
 Console.Error.WriteLine($"loaded {gen.Documents.Count} docs, {ix.N} passages; load {loadMs} ms, index {buildMs} ms, extras {extraMs} ms");
 
@@ -194,9 +194,17 @@ foreach (var q in pq["questions"]!.AsArray())
     if (Configure.ProvisionKeys(svc, r, ArmyAct, ArmyRules) is { } pk) { lists["provision_index"] = pk.All; lists["provision_index_army_only"] = pk.ArmyOnly; }
     var viaAgent = new List<string>();
     var agentDocIds = new List<string>();
+    var agentPassages = new JsonArray();
+    svc.AgentTrace?.Clear();
+    int? agentFirstGoldPassage = null;
     foreach (var pi in svc.AgentCandidates(text, AgentK, _ => true, text))
     {
         agentDocIds.Add(ix.Docs[ix.DocOf(pi)].DocId);
+        var keys = ProvisionsOfPassage(pi).ToList();
+        agentPassages.Add(new JsonObject { ["passage"] = pi, ["doc"] = ix.Docs[ix.DocOf(pi)].DocId,
+                                           ["via"] = svc.AgentTrace is { } t && t.TryGetValue(pi, out var v) ? v : null,
+                                           ["keys"] = new JsonArray(keys.Select(x => (JsonNode)x!).ToArray()) });
+        if (agentFirstGoldPassage is null && keys.Any(gold.Contains)) agentFirstGoldPassage = agentPassages.Count;
         foreach (var k in ProvisionsOfPassage(pi)) if (!viaAgent.Contains(k)) viaAgent.Add(k);
     }
     // R1.1 PE-13: every provision question in these sets concerns the Army; a candidate passage from another service's
@@ -212,7 +220,9 @@ foreach (var q in pq["questions"]!.AsArray())
     var row = new JsonObject { ["id"] = q["id"]!.GetValue<string>(), ["area"] = (q["area"] ?? q["stage"])?.GetValue<string>(), ["gold"] = new JsonArray(gold.Select(g => (JsonNode)g!).ToArray()),
                                ["median_ms"] = Math.Round(Median(lat), 2), ["unfiltered_first_gold_passage_rank"] = firstGoldPassage,
                                ["agent_candidate_docs"] = new JsonArray(agentDocIds.Select(x => (JsonNode)x!).ToArray()),
-                               ["agent_other_service_passages"] = agentDocIds.Count(OtherService) };
+                               ["agent_other_service_passages"] = agentDocIds.Count(OtherService),
+                               // per passage (Fable 2026-12-16: a passage spanning two provisions is one place, not two)
+                               ["agent_first_gold_passage"] = agentFirstGoldPassage, ["agent_passages"] = agentPassages };
     foreach (var m in methods)
     {
         var l = lists[m];

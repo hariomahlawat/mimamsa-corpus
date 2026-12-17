@@ -36,6 +36,8 @@ public static partial class Api
         MapWorkspace(app);  // C15 WP5/WP6: /api/commander/*, /api/studio/* (Api.Workspace.cs)
         MapStatutes(app);   // C14 S3: /api/statutes, /api/documents/{id}/relations, /api/library (Api.Statutes.cs)
         if (research is not null) MapResearch(app, research);   // V3 item 7: /api/research/* (Api.Research.cs); OFF by default
+        if (ProvisionViewOn) MapProvision(app);   // R1.1 annotated provision view (Api.Provision.cs)
+        if (Manual is { } manual) MapManual(app, manual);      // R1.1: /api/manual/* (Api.Manual.cs); OFF by default
         // R1: user feedback (Api.Feedback.cs), always on
         MapFeedback(app, new FeedbackStore(app.Configuration["Mimamsa:Feedback:Path"] is { Length: > 0 } fp ? fp
             : Path.Combine(app.Configuration["Mimamsa:Site"] ?? AppContext.BaseDirectory, "feedback", "feedback.jsonl")));
@@ -151,7 +153,7 @@ public static partial class Api
             if (p is null) return Json(new { error = "auth" }, 401);
             var d = s.VisibleDocument(docId);
             if (d is null || page < 1 || page > d.PageCount || s.BoundaryExcluded(ctx, d.DocId, d.CopySha)) return Json(new { state = "unavailable", notice = NotAvailable }, 404);
-            var label = d.DocType is "judgment" or "order" ? para : null;
+            var label = d.IsCaseLaw ? para : null;
             var rel = s.Generation.Release.ReleaseId;
             var permalink = LegalCitation.Permalink(rel, d.DocId, d.CopySha, page, label);
             bool ocr = d.Pages.TryGetValue(page, out var pg) && pg.Method == "ocr";
@@ -395,6 +397,8 @@ public static partial class Api
     {
         var c = new Dictionary<string, object> { ["semantic_search"] = s.Search.ActiveSemantic is not null, ["generative_ai"] = false, ["legal_reasoning"] = false, ["notes"] = false };
         if (s.Research is not null) c["research_layer"] = true;
+        if (Manual is not null) c["manual_reader"] = true;
+        if (ProvisionViewOn) c["provision_view"] = true;
         if (AgentHost is { } ah) { c["research_agent"] = true; c["research_agent_synthesis"] = ah.SynthesisEnabled; }
         return c;
     }
@@ -636,5 +640,5 @@ public static partial class Api
 
     /// Legal citation for a passage (pinpoint para where the judgment prints numbered paragraphs, else page).
     public static string CitationFor(DocumentRecord d, int page, string? para) =>
-        LegalCitation.Format(d, page, d.DocType is "judgment" or "order" ? para : null);
+        LegalCitation.Format(d, page, d.IsCaseLaw ? para : null);
 }

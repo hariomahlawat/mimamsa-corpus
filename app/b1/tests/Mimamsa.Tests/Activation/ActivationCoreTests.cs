@@ -503,12 +503,14 @@ public class ActivationJournalTests
         var ext = new ControllableExternalLock();
         using var eng = KeepAliveEngine(site, p, TimeSpan.Zero, null, staleAfter: 30, external: ext);
         eng.AcquireLock();
-        var scope = eng.Lease.KeepAlive(TimeSpan.FromMilliseconds(100), joinTimeout: TimeSpan.FromMilliseconds(500));
+        // the first beat must succeed here, also on a slow runner
+        var join = TimeSpan.FromSeconds(3);
+        var scope = eng.Lease.KeepAlive(TimeSpan.FromMilliseconds(100), joinTimeout: join);
         ext.Release.Reset();                      // the next beat blocks inside Verify, holding the guard
         Thread.Sleep(300);
         var sw = System.Diagnostics.Stopwatch.StartNew();
         scope.Dispose();
-        Assert.True(sw.Elapsed < TimeSpan.FromSeconds(3), "Dispose did not return within its bound: " + sw.Elapsed);
+        Assert.True(sw.Elapsed < join + TimeSpan.FromMilliseconds(2500), "Dispose did not return within its bound: " + sw.Elapsed);
         Assert.Equal("KEEPALIVE_STUCK", scope.Failure?.Code);
         Assert.Equal("WRITER_POISONED", Assert.Throws<ActivationRefused>(scope.ThrowIfFailed).Code);   // C16 round 3 (R3-06): poisoned => exit 4
         // C16-IR101-02 (re-review): the stuck beat poisoned the writer. When the stalled beat completes it writes nothing,

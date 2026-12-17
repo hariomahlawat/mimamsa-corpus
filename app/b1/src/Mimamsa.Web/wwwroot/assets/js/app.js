@@ -1,13 +1,15 @@
 // Shell, router and keymap (app/design/02 §2-4, 05 §2, keymap.json). Client policy: no localStorage/IndexedDB/
 // service worker; sessionStorage only for pane_widths, rail_collapsed, view_mode, theme; no query text stored.
 import { api, probe, noteEpoch, state as apiState } from "./api.js";
-import { h, append, clear, $, toast, announce, openDialog, session, fmtDate } from "./ui.js";
+import { h, append, clear, $, toast, announce, openDialog, session, fmtDate, refreshReading, readingShown, readingPending } from "./ui.js";
 import * as research from "./research.js";
 import { loginPage, gatePage, laterPage, statutesPage, citePage, adminPage } from "./pages.js";
 import { graphPage, refreshGraph, graphShown } from "./graph.js";
 import { noteRecentSearch, invalidateLibrary } from "./home.js";
 import { commanderPage, studioPage, refreshWorkspace, workspaceShown, workspaceRefreshPending } from "./workspace.js";
 import { refreshRelations, liveRelationViews, relationsRefreshPending } from "./relations.js";
+import { manualPage } from "./manual.js";
+import { provisionPage } from "./provision.js";
 import { researchLayerPage, refreshResearchLayer, researchLayerShown } from "./researchlayer.js";
 const add = (el, ...k) => append(el, k);
 
@@ -44,16 +46,17 @@ window.addEventListener("mimamsa:unauthenticated", () => {
 // home is displayed (Codex review of PR #70).
 // C15: the Commander workspace and Studio pages re-render too (library-derived content follows withdrawals), and so does
 // an open graph view, with the poll running while it is shown (Codex review of PR #75).
-window.addEventListener("mimamsa:policy-changed", () => { if (S) { research.revalidateOpenDocuments(); refreshRelations(); invalidateLibrary(); research.refreshHome(); refreshWorkspace(); refreshGraph(); refreshResearchLayer(); } });
+window.addEventListener("mimamsa:policy-changed", () => { if (S) { research.revalidateOpenDocuments(); refreshRelations(); invalidateLibrary(); research.refreshHome(); refreshWorkspace(); refreshGraph(); refreshResearchLayer(); refreshReading(); } });
 const POLICY_POLL_MS = 10_000;
 setInterval(async () => {
-  if (!S || document.hidden || !(research.openDocumentCount() || liveRelationViews() || document.querySelector("section.home") || workspaceShown() || graphShown() || researchLayerShown())) return;
+  if (!S || document.hidden || !(research.openDocumentCount() || liveRelationViews() || document.querySelector("section.home") || workspaceShown() || graphShown() || researchLayerShown() || readingShown())) return;
   // plain fetch: the poll only reads the epoch; it never changes the connection or session state shown to the user
   try { noteEpoch(await fetch("/api/policy", { credentials: "same-origin", cache: "no-store" })); } catch { /* next tick */ }
   // a re-check that could not decide after an earlier epoch change is retried on every tick until it resolves
   if (research.hasPendingRecheck()) research.revalidateOpenDocuments();
   if (relationsRefreshPending()) refreshRelations();
   if (workspaceRefreshPending()) refreshWorkspace();
+  if (readingPending()) refreshReading();
 }, POLICY_POLL_MS);
 
 // ------------------------------------------------------------------ shell
@@ -92,6 +95,7 @@ function renderShell() {
       link("/c", "Commander", path === "/c" || path.startsWith("/c/")), link("/studio", "Studio", path.startsWith("/studio")));
     // V3 item 7: only when the server's research-layer switch is ON (the session then carries the capability)
     if (S.capabilities?.research_layer === true) add(ws, link("/research-layer", "Research layer", path.startsWith("/research-layer")));
+    if (S.capabilities?.manual_reader === true) add(ws, link("/manual", "Manual", path === "/manual"));
     if (S.role === "Admin") add(ws, link("/admin", "Administration", path.startsWith("/admin")));
   }
   const um = clear($("#usermenu"));
@@ -173,10 +177,15 @@ async function route() {
   }
   research.R.el = null;
   if (p.startsWith("/cite/")) return citePage(main, nav, p.slice(6).split("/").map(decodeURIComponent));
-  if (p === "/s" || p.startsWith("/s/")) { const [docId, sec] = p.slice(3).split("/").map(decodeURIComponent); return statutesPage(main, nav, docId || null, sec || null); }
+  if (p === "/s" || p.startsWith("/s/")) { const [docId, sec] = p.slice(3).split("/").map(decodeURIComponent); return statutesPage(main, nav, docId || null, sec || null, S.capabilities?.provision_view === true); }
   if (p.startsWith("/admin")) return S.role === "Admin" ? adminPage(main, nav) : forbidden();
   if ((p === "/research-layer" || p.startsWith("/research-layer/")) && S.capabilities?.research_layer === true)
     return researchLayerPage(main, nav, p.length > 16 ? decodeURIComponent(p.slice(16)) : null);
+  if (p.startsWith("/provision/") && S.capabilities?.provision_view === true) {
+    const [docId, number] = p.slice(11).split("/").map(decodeURIComponent);
+    return provisionPage(main, nav, docId, number || "", S.capabilities?.manual_reader === true);
+  }
+  if (p === "/manual" && S.capabilities?.manual_reader === true) return manualPage(main, nav, new URLSearchParams(location.search));
   if (p.startsWith("/assistant")) return gatePage(main, "assistant");
   if (p.startsWith("/g")) return graphPage(main, nav);   // C15 WP3/WP4: graph inspection list view (graph.js)
   if (p === "/c" || p.startsWith("/c/")) return commanderPage(main, nav, p.length > 3 ? decodeURIComponent(p.slice(3)) : null);

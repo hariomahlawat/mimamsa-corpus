@@ -381,7 +381,12 @@ def test_concurrent_append_in_flight_is_waited_for_not_refused(tmp_path, monkeyp
     fake, r, data, led = _quarantined(tmp_path, monkeypatch)
     line = json.dumps({"sha256": sha(b"synthetic other\n")}).encode() + b"\n"
     led.write_bytes(led.read_bytes() + line[:10])
-    threading.Timer(0.1, lambda: led.write_bytes(led.read_bytes() + line[10:])).start()
+
+    def finish():                                           # a real append: rewriting the file empties it for a moment
+        with open(led, "ab") as f:
+            f.write(line[10:])
+
+    threading.Timer(0.1, finish).start()
     fresh_process(monkeypatch)
     r2 = repo(fake, tmp_path / "c")                         # waits for the append to complete
     assert sha(b"synthetic other\n") in hf_fetch._tombstones(r2._cs)

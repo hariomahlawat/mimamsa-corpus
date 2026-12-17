@@ -144,6 +144,9 @@ public sealed class ResearchLayerServiceFixture : IAsyncLifetime
             ["Mimamsa__RestrictedRegister"] = ServiceFixture.RegisterPath, ["Mimamsa__Login__ThrottlePerSource"] = "1000",
         };
         foreach (var (k, v) in ResearchLayerFixtureFiles.OnSettings(Files)) env[k] = v;
+        var (manualStore, manualManifest) = ManualFixture.Write(Files.Dir);      // R1.1 Manual reader (ManualReaderHttpTests)
+        env["Mimamsa__ProvisionView__Enabled"] = "true";      // R1.1 (ProvisionViewHttpTests)
+        env["Mimamsa__Manual__Reader__Enabled"] = "true"; env["Mimamsa__Manual__Reader__StorePath"] = manualStore; env["Mimamsa__Manual__Reader__ManifestPath"] = manualManifest;
         foreach (var (k, v) in env) psi.Environment[k] = v;
         _p = Process.Start(psi)!;
         _p.OutputDataReceived += (_, e) => { if (e.Data is not null) Log.Enqueue(e.Data); };
@@ -510,7 +513,8 @@ public class V3ResearchSurfaceTests
             .Select(f => (Path.GetFileName(f), File.ReadAllText(f)));
 
     /// Replaces the scaffolding's "not wired" test (design §9 step 4): the web host reaches the research namespace only
-    /// through ResearchSurface and Api.Research, has no text path to the private store, and never opens it.
+    /// through ResearchSurface and Api.Research, has no text path to the private store, and never opens it. The Manual
+    /// text that signed-in users read (R1.1) is a separate, pinned store with its own reader: ManualReaderTests.
     [Fact] public void WebHostReachesTheResearchLayerOnlyThroughTheSurfaceAndHasNoManualTextPath()
     {
         var src = WebSources().ToList();

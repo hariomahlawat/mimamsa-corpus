@@ -4,7 +4,7 @@
 import { h, append, candidateChip, chip } from "./ui.js";
 
 const add = (el, ...k) => append(el, k);
-const KIND_ORDER = ["repealed_by", "commencement_delegated", "commencement_notification_not_held", "commencement_secondary_source", "repeal", "savings_transitional"];
+const KIND_ORDER = ["repealed_by", "commencement_delegated", "commencement_notification", "commencement_notification_not_held", "commencement_secondary_source", "repeal", "savings_transitional"];
 
 function evidenceLink(ev, onOpen, label) {
   if (!ev) return null;

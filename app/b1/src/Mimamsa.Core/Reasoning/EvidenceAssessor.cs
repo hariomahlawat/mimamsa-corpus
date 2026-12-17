@@ -115,9 +115,9 @@ public sealed class EvidenceAssessor(GenerationStore g, LegalGraph graph, Func<s
                     : $"A held comparison table lists this provision as corresponding to {other.Label}.",
                 Backed(new[] { Link(e) }), new[] { Link(e) }, StatuteRelations.Caution));
         }
-        bool secondaryDateSeen = false;
+        bool secondaryDateSeen = false, primaryDateSeen = false;
         foreach (var fam in families)
-            foreach (var n in g.Relations.Notices.GetValueOrDefault(fam) ?? new())
+            foreach (var n in (g.Relations.Notices.GetValueOrDefault(fam) ?? new()).Select(x => x.For(visible)))
             {
                 if (n.Evidence is { } ev && !visible(ev.DocId)) continue;
                 var link = n.Evidence is { } e2 ? new[] { new EvidenceLink(e2.DocId, e2.Page, e2.Quote, null, Verification.Candidate, "C14_NOTICE") } : Array.Empty<EvidenceLink>();
@@ -133,6 +133,7 @@ public sealed class EvidenceAssessor(GenerationStore g, LegalGraph graph, Func<s
                         f.Add(new Finding("commencement_secondary_source", $"{name}: {n.Text}", Backed(link), link, n.Basis));
                         break;
                     default:
+                        primaryDateSeen |= n.Kind == "commencement_notification";
                         f.Add(new Finding(n.Kind, $"{name}: {n.Title}. {n.Text}", Backed(link), link, n.Basis));
                         break;
                 }
@@ -140,7 +141,7 @@ public sealed class EvidenceAssessor(GenerationStore g, LegalGraph graph, Func<s
         if (conductDate is { } cd && secondaryDateSeen)
             f.Add(new Finding("conduct_date_vs_secondary_date",
                 $"The conduct date {cd:yyyy-MM-dd} is {(cd < SecondarySourceDate ? "before" : "on or after")} 1 July 2024, the date stated in a held secondary source. " +
-                "That date is not established from a held commencement notification.", EvidenceState.CANDIDATE, Array.Empty<EvidenceLink>(),
+                (primaryDateSeen ? "A held commencement notification is listed above: read its date and exceptions." : "That date is not established from a held commencement notification."), EvidenceState.CANDIDATE, Array.Empty<EvidenceLink>(),
                 "Comparison with a date read from a secondary source only."));
         return Result("succession", node.Id, inputs, f, missing, blockers);
     }

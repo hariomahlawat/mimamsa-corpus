@@ -38,6 +38,73 @@ public class V3SearchTests
         Assert.All(s.Provisions, p => Assert.Equal(p.End, p.NotesStart)); // Acts carry no NOTES field
     }
 
+    [Fact] public void TheLastSectionStopsAtTheFirstSchedule()
+    {
+        var s = ProvisionSegmenter.Segment(Doc("act-example", "act", null, ActText.Replace("THE SCHEDULE", "THE FIRST SCHEDULE")));
+        Assert.DoesNotContain("SCHEDULE", s.ProvisionText(s.Provisions[^1]));
+    }
+
+    // a ministry letter that puts rules into force: its list of addressees is numbered too, and its second appendix starts again
+    [Fact] public void AddresseesOfACoveringLetterAreNotRules()
+    {
+        const string rules = "Appendix I\n\n1. Title. These are the rules.\n\n2. Extent. They apply to all.\n\n3. Duty. A person is on duty when ordered.\n\n";
+        const string text = "To\n\nThe Chief\n\nThese rules shall apply.\n\nCopy to :-\n\n1. The Secretary\n\n2. The CGDA\n\n5. The PCDA\n\n" + rules + "Appendix II\n\n4. Guide. A different text.\n";
+        var s = ProvisionSegmenter.Segment(Doc("rules-letter", "rules", null, text));
+        Assert.Equal(new[] { "1", "2", "3" }, s.Provisions.Select(p => p.Number));
+        Assert.StartsWith("1. Title", s.ProvisionText(s.Provisions[0])); Assert.DoesNotContain("Appendix II", s.ProvisionText(s.Provisions[^1]));
+        Assert.Equal("4", ProvisionSegmenter.Segment(Doc("rules-plain", "rules", null, rules + "4. Guide. A different text.\n")).Provisions[^1].Number);   // no letter: unchanged
+    }
+
+    // Gazette print: the section opens with its words and the heading stands in the margin, read at the foot of the page.
+    static readonly string[] GazettePages =
+    [
+        "THE EXAMPLE ACT, 2023\n1. (1) This Act may be called the Example Act, 2023.\n(2) It shall come into force on such date as may be appointed.\nShort title and\ncommencement.\n",
+        "2\nTHE GAZETTE OF INDIA EXTRAORDINARY\n2. The provisions of this Act shall apply to all persons.\n3.  (1) In this Act, words have their meaning.\n45 of 1950.\nApplication.\nDefinitions.\n",
+        "SEC. 1]\nTHE GAZETTE OF INDIA EXTRAORDINARY\n4. The Authority may make rules.\n7. Of the table is not a section here.\n5. No suit shall lie.\nTHE FIRST SCHEDULE\n6. Forms.\n",
+    ];
+
+    [Fact] public void AGazettePrintIsSplitInStrictSequenceAndItsMarginalHeadingsAreNotAssigned()
+    {
+        var d = Doc("act-gazette", "act", null, GazettePages);
+        var s = ProvisionSegmenter.Segment(d);
+        Assert.Equal(new[] { "1", "2", "3", "4", "5" }, s.Provisions.Take(5).Select(p => p.Number));
+        Assert.True(s.MarginHeadings);
+        Assert.All(s.Provisions, p => Assert.Equal("", p.Heading));
+        Assert.Equal(new[] { 1, 2, 2, 3, 3 }, s.Provisions.Take(5).Select(p => p.StartPage));
+        Assert.DoesNotContain("SCHEDULE", s.ProvisionText(s.Provisions[4]));
+        Assert.Equal(5, s.Provisions.Count);                                     // a numbered entry in the schedule is not a section
+        Assert.Contains("in the margin", Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(d));
+        Assert.Null(Mimamsa.Core.Statutes.ProvisionDossier.CommencementNotice(d));
+        var later = Doc("act-gazette", "act", null, GazettePages[0].Replace("on such date as may be appointed", "on such date as the Central\nGovernment may, by notification, appoint"), GazettePages[1], GazettePages[2]);
+        Assert.Contains("starting date", Mimamsa.Core.Statutes.ProvisionDossier.CommencementNotice(later));
+        // an inserted section the ordinary splitter reads is never given up for the Gazette split
+        var inserted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2[1A. Inserted provision.—The words of it.\n2. The second section.\n3. The third section.\n4. The fourth section.\n5. The fifth section.\n"));
+        Assert.Contains("1A", inserted.Provisions.Select(p => p.Number));
+        Assert.False(inserted.MarginHeadings);
+        var omitted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2. Omitted.\n\n3. The third section.\n4. The fourth section.\n5. The fifth section.\n"));
+        Assert.True(omitted.Provisions.Single(p => p.Number == "2").Omitted);
+        Assert.False(omitted.MarginHeadings);
+        // a numbered entry inside a section is not the next section when that section's own start is established
+        var listed = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2. Table.—The entries are:\n3. A table entry.\n\n3. Definitions.—In this Act words have their meaning.\n4. The fourth section.\n5. The fifth section.\n6. The sixth section.\n"));
+        Assert.Equal(new[] { "1", "2", "3", "4", "5", "6" }, listed.Provisions.Select(p => p.Number));
+        Assert.Contains("A table entry", listed.ProvisionText(listed.Provisions[1]));
+        Assert.StartsWith("3. Definitions", listed.ProvisionText(listed.Provisions[2]));
+        // a footnote carrying a section's number, printed before that section, is not taken for it
+        // a section whose number and heading stand on separate lines is kept when the Gazette reading is chosen
+        var apart = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n1. (1) This Act may be called the Test Act.\n\n2.\nDefinitions.—In this Act, words have their meaning.\n3. The first.\n4. The second.\n5. The third.\n6. The fourth.\n"));
+        Assert.Equal(new[] { "1", "2", "3", "4", "5", "6" }, apart.Provisions.Select(p => p.Number)); Assert.Empty(apart.Unread);
+        Assert.DoesNotContain("Definitions", apart.ProvisionText(apart.Provisions[0]));
+        var noted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, GazettePages[0] + "\n2. Subs. by Act 1 of 2000, s. 2.\n3. The words \"and others\" omitted by Act 1 of 2000.\n", GazettePages[1], GazettePages[2]));
+        Assert.Equal(s.Provisions.Select(p => (p.Number, p.StartPage)), noted.Provisions.Select(p => (p.Number, p.StartPage)));
+        Assert.DoesNotContain("Subs. by", noted.ProvisionText(noted.Provisions[1]));
+        var orders = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, GazettePages[0], GazettePages[1], GazettePages[2].Replace("4. The", "4. The words shall be omitted. The")));
+        Assert.Equal(new[] { "1", "2", "3", "4", "5" }, orders.Provisions.Select(p => p.Number));
+        var poor = Doc("act-gazette", "act", null, GazettePages[0], GazettePages[1], GazettePages[2].Replace("4. The", "J4. The"));
+        Assert.Equal(new[] { "1", "2", "3", "5" }, ProvisionSegmenter.Segment(poor).Provisions.Select(p => p.Number));
+        Assert.Contains("The number of section 4 could not be read", Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(poor));
+        Assert.Null(Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(Doc("act-example", "act", null, ActText)));
+    }
+
     const string RulesText =
         "THE EXAMPLE RULES\n\n1.\nShort title.  These rules may be called the Example Rules.\n\n" +
         "2.\nHearing.  The charge shall be heard in the presence of the accused.\n\nNOTES\n\n1.\nSee the Act and a note thereto.\n\n" +

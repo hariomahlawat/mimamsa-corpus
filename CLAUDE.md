@@ -200,3 +200,30 @@ The earlier crawler-only exclusion of internal policy documents remains the **sc
 **Review corrections governing future design:** CORPUS_INGESTION (Admin-only persistent source mutation) is separate from WORKING_DOCUMENT_PROCESSING (both roles, authenticated own-session access). Protect working files, job/results URLs, AI contexts, caches and exports from cross-session access; no sensitive text in shared diagnostics. Maintain independent form authority, fidelity, date applicability, legal approval, publication and dependency freshness states. The operational-use gate requires exact source and applicable scope, attributable competent legal approval at the tier required for the output class (formal JAG status only with its approval artefact), and no material unresolved conflict. Legal approvals would be recorded only through the proposed Legal Reviewer designation (Document Studio 3.3), a blocking open decision; Admin capacity never records legal approval, and the gate fails closed until appointments exist. Track distinct legally controlling conduct, proceeding, procedural-action and preparation/review dates per constraint, with transitional/saving authority. Credible material changes block affected definitive guidance, templates and checks until revalidated; unverified uploads are research leads only. Maintain the Form Discovery and Coverage Register and independent source-derived test oracles/holdouts, not generator/auditor self-agreement. Provide a Document Readiness Report distinguishing tested failures, passed checks, unknown, missing, not applicable and not checked; no aggregate legal-validity score. All evidence-policy tests are source-neutral regarding authorship.
 
 The existing `docs/legal-audit/EVIDENCE_STANDARD.md` and `docs/legal-audit/SOURCE_AUTHORITY_POLICY.md` remain controlling for authenticity, temporal applicability, source conflicts and review. Preserve the original corpus, access restrictions, offline deployment requirement, and AUTH-LEDGER approval boundaries. Do not turn scenario examples into asserted current law without independently verified evidence.
+
+## Standing owner decisions of 17 December 2026
+
+**Precompute-first architecture (standing).** During development and corpus preparation, use Claude's capabilities, including visual document understanding, to improve the quality, structure and retrievability of the master corpus. Approved improvements become permanent parts of the master corpus and of later offline packages. The deployed application stays completely independent of Claude, external AI services and internet connectivity. The built-in offline OCR is retained and improved for documents users ingest later.
+- Keep three layers distinct:
+  - Layer 1: the original source and its faithful transcription.
+  - Layer 2: verified structure and metadata.
+  - Layer 3: AI-assisted enrichment and annotations, never presented as legal text.
+- Fidelity: never silently correct the law, modernise language, infer unreadable words or numbers, reconstruct missing propositions, merge commentary into provisions, or fold later amendments into historical text. Record an error in the original separately from an error introduced by extraction.
+- Corrections are source-pinned and deterministic. A correction for one copy never applies to another edition or a changed file. Every approved correction must survive clean builds, cache rebuilds, corpus updates, imports, database regeneration, packaging and fresh installation. Rebuilding an approved corpus must not need Claude or any external service.
+- Measure before and after; never claim an improvement from volume alone. An agent's own recheck is not independent verification.
+
+**Quotation by default (owner policy).** "Quotation by default, restriction by demonstrated exception, and transparency of source and authority throughout."
+- Secondary provenance alone does not disqualify a document from quotation.
+- Provenance, authenticity, text integrity, legal authority, currency and applicability are assessed independently.
+- Historical and superseded documents remain quotable with status indicators. MIML and other commentary are quotable with clear attribution, separate from statute.
+- Fix defective extraction and restrict unreliable passages rather than whole documents. Quarantine demonstrably corrupted copies, preserving originals and audit records. Discovery-only is an exceptional or temporary classification with a recorded reason.
+- Army Rules, 1954 are authorised for conditional quotation, with attribution, separation of commentary, amendment indicators and known defects identified.
+- Quotation does not establish current legal applicability. Show limitations through compact indicators, without repetitive disclaimers.
+- This policy supersedes earlier recommendations that imposed blanket quotation restrictions solely because of secondary provenance or incomplete amendment verification.
+
+**Disk and resource management (standing delegation to the engineering agent).** C: and E: are managed autonomously, keeping the 8 GiB floor with preventive cleanup from 15 GiB.
+- Only reproducible, redundant or superseded engineering outputs may be removed, after checking they are not in use, hold no unique work and are not needed for audit or rollback.
+- Original sources, unique evidence, active installations and databases, RC-3, signing material, credentials, acceptance material and personal files are never removed.
+- A cleanup log is kept.
+
+Production signing and operational release remain on HOLD. Formal acceptance, release and data-governance safeguards are unchanged.

@@ -40,6 +40,9 @@ public sealed partial class ProvisionHeadings
 
     [GeneratedRegex(@"(?:^|\s)\d{1,3}[A-Z]{0,2}\.\s+\[?[A-Z][a-z]")] private static partial Regex HeadingMark();
 
+    /// A contents (arrangement) list: four or more printed section headings in one passage.
+    public static bool IsContentsList(string text) => HeadingMark().Matches(text).Count >= 4;
+
     static HashSet<string> Stems(string s) => Text.Tokenize(s).Select(t => t.Term)
         .Where(t => !Text.Stopwords.Contains(t) && !t.All(char.IsDigit)).Select(Text.Stem).Where(t => t.Length >= 3).ToHashSet();
 

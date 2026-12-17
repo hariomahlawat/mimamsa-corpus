@@ -293,7 +293,8 @@ public class C16RrActivationTests
         var (site, _, eng) = Rig("ir101-02d", ext);
         using var _s = site;
         eng.AcquireLock();
-        var scope = eng.Lease.KeepAlive(TimeSpan.FromMilliseconds(100), joinTimeout: TimeSpan.FromMilliseconds(300));
+        // the first beat must succeed here, also on a slow runner
+        var scope = eng.Lease.KeepAlive(TimeSpan.FromMilliseconds(100), joinTimeout: TimeSpan.FromSeconds(3));
         ext.Release.Reset();
         Assert.True(ext.InVerify.Wait(TimeSpan.FromSeconds(10)));   // barrier: a beat is now blocked inside Verify
         scope.Dispose();

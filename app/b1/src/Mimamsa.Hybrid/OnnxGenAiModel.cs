@@ -71,16 +71,20 @@ public sealed class OnnxGenAiModel : ILocalModel, IDisposable
         using var gen = new Generator(_model, gp);
         gen.AppendTokenSequences(seq);
         using var stream = _tok.CreateStream();
-        var sb = new StringBuilder();
+        var sb = new StringBuilder(); int produced = 0;
         while (!gen.IsDone())
         {
             ct.ThrowIfCancellationRequested();
-            gen.GenerateNextToken();
+            gen.GenerateNextToken(); produced++;
             var s = gen.GetSequence(0);
             sb.Append(stream.Decode(s[^1]));
         }
+        LastUsage = (promptLen, produced, produced >= maxNewTokens);
         return sb.ToString().Replace("<|im_end|>", "").Trim();
     }
+
+    /// Token counts of the last call (research use): prompt, generated, and whether generation stopped at the limit.
+    public (int Prompt, int Output, bool HitLimit) LastUsage { get; private set; }
 
     public void Dispose() { _tok.Dispose(); _model.Dispose(); }
 }

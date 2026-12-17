@@ -8,10 +8,24 @@ using Mimamsa.Core.Generation;
 
 namespace Mimamsa.Core.Statutes;
 
-public sealed record RelationEvidence(string DocId, int Page, string Quote);
+public sealed record RelationEvidence(string DocId, int Page, string Quote)
+{
+    /// The evidence with its words only where the source copy may be quoted; otherwise the document and page alone.
+    public RelationEvidence Shown(DocumentRecord? source) => MayQuote(source) ? this : this with { Quote = "" };
+    public static bool MayQuote(DocumentRecord? source) => source is { QuotingPermitted: true, AccessMarking: null };
+}
 
-/// kind: commencement_delegated | commencement_secondary_source | commencement_notification_not_held | repeal | savings_transitional | repealed_by
-public sealed record StatuteNotice(string Kind, string Title, string Text, RelationEvidence? Evidence, string Basis);
+/// kind: commencement_delegated | commencement_notification | commencement_secondary_source | commencement_notification_not_held | repeal | savings_transitional | repealed_by
+public sealed record StatuteNotice(string Kind, string Title, string Text, RelationEvidence? Evidence, string Basis)
+{
+    /// Documents the notice's own words name (an exception about another code), and the notice without those words.
+    public IReadOnlyList<string> Names { get; init; } = [];
+    public string? Without { get; init; }
+
+    /// The notice as one caller may see it: a document the caller may not see is not named in it, and the exception is still said to exist.
+    public StatuteNotice For(Func<string, bool>? seen) => seen is null || Without is null || Names.All(seen) ? this
+        : this with { Text = Without, Evidence = Evidence is null ? null : Evidence with { Quote = "" } };
+}
 
 public sealed record CommanderTask(string Task, string Purpose, IReadOnlyList<CommanderItem> Items);
 public sealed record CommanderItem(string Family, string Kind, string Number, string? DocId, string? Heading, int? Page, bool Omitted, bool Found);
@@ -28,6 +42,10 @@ public sealed partial class StatuteRelations
     public required IReadOnlyDictionary<string, List<StatuteNotice>> Notices { get; init; }
     public required IReadOnlyList<CommanderTask> CommanderTasks { get; init; }
     public required IReadOnlyDictionary<string, string> TableStatus { get; init; }
+    /// Held Acts repealed by the printed words of another held Act (see RepealsIn).
+    public IReadOnlyDictionary<string, RelationEvidence> EnactedRepeals { get; init; } = new Dictionary<string, RelationEvidence>();
+    /// Family -> the date its held commencement notification appoints, and the section numbers it excepts.
+    public IReadOnlyDictionary<string, (DateOnly Date, IReadOnlyList<string> Excepted)> Commencements { get; init; } = new Dictionary<string, (DateOnly, IReadOnlyList<string>)>();
 
     public Instrument? InstrumentOf(string docId) =>
         FamilyOfDoc.TryGetValue(docId, out var f) ? Instruments.FirstOrDefault(i => i.Key == f) : null;
@@ -41,6 +59,26 @@ public sealed partial class StatuteRelations
     [GeneratedRegex(@"^Repeal and savings", RegexOptions.IgnoreCase)] private static partial Regex RepealHeading();
     [GeneratedRegex(@"come\s+into\s+force\s+on\s+such\s+date\d{0,2}\s+as\s+the\s+Central\s+Government\s+may,?\s+by\s+notification[^.]{0,200}\.", RegexOptions.IgnoreCase)] private static partial Regex Delegated();
     [GeneratedRegex(@"[^.\n]{0,160}\b(?:1st|1)\s+July,?\s+2024\b[^.\n]{0,160}", RegexOptions.IgnoreCase)] private static partial Regex July2024();
+
+    [GeneratedRegex(@"(?<no>S\.\s?[OR]\.?\s?(?:O\.?)?\s*\d+\s?\(E\))[^A-Za-z]{0,6}In\s+exercise\s+of\s+the\s+powers\s+conferred\s+by\s+sub-?\s?section\s*\(\d+\)\s+of\s+section\s+1\s+of\s+the\s+[^;]{3,120}?\((?<act>\d+\s+of\s+\d{4})\),\s+the\s+Central\s+Government\s+hereby\s+appoints\s+the\s+(?<d>\d{1,2})(?:st|nd|rd|th)\s+day\s+of\s+(?<m>[A-Z][a-z]+),?\s+(?<y>\d{4})\s+as\s+the\s+date\s+on\s+which\s+the\s+provisions\s+of\s+the\s+said\s+\w+(?<ex>,\s+except\s+.{5,220}?)?,?\s+shall\s+come\s+into\s+force\.", RegexOptions.Singleline)]
+    private static partial Regex Appointed();
+    [GeneratedRegex(@"New\s+Delhi,\s+the\s+(?<d>\d{1,2})(?:st|nd|rd|th)\s+(?<m>[A-Z][a-z]+),?\s+(?<y>\d{4})")] private static partial Regex Dated();
+
+    /// A Gazette notification's appointment of the day a whole Act comes into force, read from its text; null when it is not one.
+    public static (string Act, string Number, string Date, string? Dated, string? Except, string Quote)? Appointment(string text)
+    {
+        if (Appointed().Match(text) is not { Success: true } m) return null;
+        var on = Dated().Matches(text[..m.Index]).LastOrDefault();
+        return (Squash(m.Groups["act"].Value), Squash(m.Groups["no"].Value), $"{m.Groups["d"].Value} {m.Groups["m"].Value} {m.Groups["y"].Value}",
+            on is null ? null : $"{on.Groups["d"].Value} {on.Groups["m"].Value} {on.Groups["y"].Value}",
+            m.Groups["ex"].Success ? Squash(m.Groups["ex"].Value.TrimStart(',', ' ')) : null, Squash(m.Value));
+    }
+
+    [GeneratedRegex(@"\bsection\s+(?<n>\d{1,3}[A-Z]?)(?<sub>\(\d+\))?(?<other>\s+of\s+the\s+(?!said\b))?")] private static partial Regex SectionNo();
+    /// Sections a notification excepts. A section of another Act ("entry relating to section 106(2) of the Bharatiya Nyaya
+    /// Sanhita") is given with its sub-section, "106(2)": only a passage citing it that way is meant, not this Act's own section.
+    public static IReadOnlyList<string> ExceptedSections(string? except) =>
+        except is null ? [] : SectionNo().Matches(except).Select(m => m.Groups["other"].Success ? m.Groups["n"].Value + m.Groups["sub"].Value : m.Groups["n"].Value).Distinct().ToList();
 
     static readonly Dictionary<string, string> OldNames = new()
     {
@@ -75,6 +113,14 @@ public sealed partial class StatuteRelations
         var notices = new Dictionary<string, List<StatuteNotice>>();
         void Add(string fam, StatuteNotice n) => (notices.TryGetValue(fam, out var l) ? l : notices[fam] = new()).Add(n);
 
+        var appointed = g.Documents.Values.Where(d => d.DocType == "notification" && d.OriginalVerified && d.PageCount <= 12).OrderBy(d => d.DocId, StringComparer.Ordinal)
+            .SelectMany(d => d.Pages.Values.OrderBy(p => p.Page).Select(p => (d.DocId, p.Page, A: Appointment(p.Text)))).Where(x => x.A is not null).ToList();
+
+        var commencements = new Dictionary<string, (DateOnly, IReadOnlyList<string>)>(StringComparer.Ordinal);
+        foreach (var x in appointed)
+            if (DateOnly.TryParseExact(x.A!.Value.Date, "d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var on))
+                commencements.TryAdd("no:" + x.A.Value.Act, (on, ExceptedSections(x.A.Value.Except)));
+
         foreach (var t in Correspondence.KnownTables)
         {
             if (!g.Documents.TryGetValue(t.DocId, out var td) || !td.OriginalVerified || td.DerivativeId is null) { tableStatus[t.DocId] = "not held"; continue; }
@@ -94,7 +140,14 @@ public sealed partial class StatuteRelations
                         new RelationEvidence(newDoc.DocId, pg.Page, Squash(dm.Value)), "Quoted from the held text of the Act."));
                     break;
                 }
-            Add(t.NewFamily, new StatuteNotice("commencement_notification_not_held", "Commencement notification",
+            if (appointed.FirstOrDefault(x => "no:" + x.A!.Value.Act == t.NewFamily) is { A: { } ap } held)
+            {
+                var head = $"Notification {ap.Number}{(ap.Dated is null ? "" : $" dated {ap.Dated}")} appoints {ap.Date} as the date the {t.NewName} comes into force";
+                Add(t.NewFamily, new StatuteNotice("commencement_notification", "Commencement notification", $"{head}{(ap.Except is null ? "" : $", {ap.Except}")}.",
+                    new RelationEvidence(held.DocId, held.Page, ap.Quote), "Number and dates read from the text of the held notification; they are not yet in its record.")
+                    { Names = NamedIn(ap.Except, statutes), Without = ap.Except is null ? null : head + ", with an exception that cannot be shown here." });
+            }
+            else Add(t.NewFamily, new StatuteNotice("commencement_notification_not_held", "Commencement notification",
                 "No commencement notification for this code is identified in this library. The date is therefore not established from primary text here.",
                 null, "No held document is linked as the commencement notification."));
             // a secondary source stating the date (the comparison table itself)
@@ -137,10 +190,37 @@ public sealed partial class StatuteRelations
 
         return new StatuteRelations
         {
-            Instruments = instruments, FamilyOfDoc = familyOfDoc, Edges = edges, Notices = notices, TableStatus = tableStatus,
+            Instruments = instruments, FamilyOfDoc = familyOfDoc, Edges = edges, Notices = notices, Commencements = commencements, TableStatus = tableStatus, EnactedRepeals = RepealsIn(statutes),
             CommanderTasks = BuildTasks(instruments, g),
         };
     }
+
+    /// Ids of the documents whose printed title or Act number a text gives.
+    public static List<string> NamedIn(string? text, IEnumerable<DocumentRecord> docs)
+    {
+        static string N(string? s) => " " + Regex.Replace(Regex.Replace((s ?? "").ToLowerInvariant(), "[^a-z0-9]+", " ").Trim(), "^the ", "") + " ";
+        var said = N(text);
+        return docs.Where(d => N(d.Title) is { Length: > 14 } t && said.Contains(t) || Regex.IsMatch(d.Number ?? "", @"^\s*\d+\s+of\s+\d{4}\s*$") && said.Contains(N(d.Number)))
+                   .Select(d => d.DocId).ToList();
+    }
+
+    /// Held Acts that another held Act repeals by its printed title ("The X Act, 2021 is hereby repealed"), each with that
+    /// Act and the printed words. Only an exact title of a later Act counts; whether the repeal is in force is not decided here.
+    public static Dictionary<string, RelationEvidence> RepealsIn(IEnumerable<DocumentRecord> acts)
+    {
+        var all = acts.Where(d => d.DocType == "act" && Legal.LegalIdentifierResolver.PrimaryRank(d) == 0).OrderBy(d => d.DocId, StringComparer.Ordinal).ToList();
+        static string N(string? s) => Regex.Replace(Regex.Replace((s ?? "").ToLowerInvariant(), "[^a-z0-9]+", " ").Trim(), "^the ", "");
+        static int YearOf(string? t) => Regex.Match(t ?? "", @"\b(1[89]\d\d|20\d\d)\b\D*$") is { Success: true } m ? int.Parse(m.Groups[1].Value) : 0;
+        var byTitle = all.Where(d => YearOf(d.Title) > 0).ToLookup(d => N(d.Title));
+        var found = new Dictionary<string, RelationEvidence>(StringComparer.Ordinal);
+        foreach (var by in all)
+            foreach (var pg in by.Pages.Values.OrderBy(p => p.Page))
+                foreach (Match m in HerebyRepealed().Matches(pg.Text))
+                    foreach (var old in byTitle[N(m.Groups["t"].Value)])
+                        if (old.DocId != by.DocId && YearOf(by.Title) >= YearOf(old.Title)) found.TryAdd(old.DocId, new RelationEvidence(by.DocId, pg.Page, Squash(m.Value)));
+        return found;
+    }
+    [GeneratedRegex(@"\bThe\s+(?<t>[A-Z][^.;:—]{3,160}?,\s*\d{4})\s*(?:\([^)]{1,30}\))?\s*,?\s+is\s+hereby\s+repealed\b")] private static partial Regex HerebyRepealed();
 
     static string Trunc(string s, int n) => s.Length > n ? s[..n] + "…" : s;
 

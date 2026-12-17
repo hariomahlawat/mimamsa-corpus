@@ -122,7 +122,8 @@ public class SiteBackupRestoreTests : IClassFixture<BackupFixture>
         Assert.Contains("appendonly/activation-state/SITE_INIT.json", ao);
         // ciphertext reveals nothing of the plaintext
         Assert.DoesNotContain("local Admin upload", Encoding.Latin1.GetString(Bytes(Path.Combine(F.B2, "site.mbk"))));
-        Assert.DoesNotContain("TX-", Encoding.Latin1.GetString(Bytes(Path.Combine(F.B2, "appendonly.mbk"))));
+        // a whole transaction prefix: three letters can occur in random ciphertext by chance
+        Assert.DoesNotContain("TX-0000", Encoding.Latin1.GetString(Bytes(Path.Combine(F.B2, "appendonly.mbk"))), StringComparison.Ordinal);
         Assert.Equal("match", (string?)SiteBackup.Verify(F.B2, F.Key)["sha256sums"]);
     }
 

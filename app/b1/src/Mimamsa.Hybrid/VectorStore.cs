@@ -38,9 +38,14 @@ public sealed class VectorStore
     /// dimension or fails the SHA-256 trailer check.
     public static VectorStore Load(string path, int dim)
     {
+        if (!File.Exists(path)) return new VectorStore(dim) { LoadIssue = "missing" };
+        return FromBytes(File.ReadAllBytes(path), dim);
+    }
+
+    /// As Load, from bytes already read (and, where pinned, already hashed: no second read between check and use).
+    public static VectorStore FromBytes(byte[] bytes, int dim)
+    {
         var s = new VectorStore(dim);
-        if (!File.Exists(path)) { s.LoadIssue = "missing"; return s; }
-        var bytes = File.ReadAllBytes(path);
         const int head = 8 + 4 + 8;
         if (bytes.Length < head + 32 || !bytes.AsSpan(0, 8).SequenceEqual(Magic)) { s.LoadIssue = "not a vector store"; return s; }
         var body = bytes.AsSpan(0, bytes.Length - 32);

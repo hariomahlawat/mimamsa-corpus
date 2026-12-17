@@ -117,3 +117,11 @@ export function marked(text, ranges) {
 
 export const session = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
   set(k, v) { if (!["pane_widths", "rail_collapsed", "view_mode", "theme", "prov_seen"].includes(k)) return; try { sessionStorage.setItem(k, v); } catch { /* ignore */ } } };
+
+// A reading page (provision view, Manual) whose content follows withdrawals: it is cleared and fetched again when the
+// serving policy changes, and a refresh that failed is tried again on each poll. `el` is the page's own element.
+let reading = null;
+export function readingPage(el, render) { reading = { el, render, pending: false }; return reading; }
+export const readingShown = () => !!reading?.el.isConnected;
+export const readingPending = () => readingShown() && reading.pending;
+export function refreshReading() { if (readingShown()) reading.render(); }

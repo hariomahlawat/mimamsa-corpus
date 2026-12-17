@@ -22,7 +22,10 @@ using Mimamsa.Core.Generation;
 namespace Mimamsa.Core.Search;
 
 public sealed record ProvisionUnit(string Id, int Doc, string DocId, string DocTitle, string Kind, string Number, string Heading,
-                                   bool Omitted, int StartPage, int FirstPassage, IReadOnlyList<int> Passages, bool HasNotes);
+                                   bool Omitted, int StartPage, int FirstPassage, IReadOnlyList<int> Passages, bool HasNotes)
+{
+    public string? Caution { get; init; }
+}
 
 public sealed record ProvisionHit(ProvisionUnit Unit, string Tier, double Score, IReadOnlyList<string> Reasons);
 
@@ -40,6 +43,15 @@ public interface IProvisionSemantic
 {
     string Description { get; }
     IReadOnlyList<(int Unit, double Score)> TopK(string query, int k);
+}
+
+/// R1.1: provisions nearest in meaning to an everyday question, and the service its context shows (implemented outside Core).
+public interface IProvisionMeaning
+{
+    string Description { get; }
+    IReadOnlyList<(int Unit, double Score)> TopK(string question, int k, Func<int, bool>? include = null);
+    /// "navy" or "airforce", as the index names services, when the context shows it, else null.
+    string? ServiceOf(string question);
 }
 
 /// Per-query options. Expansion: extra query words (glossary). Semantic: embedding order fused with BM25.
@@ -64,6 +76,8 @@ public sealed partial class ProvisionIndex
     /// decision on serving the India Code notes, roadmap M3).
     public bool IncludeNotes { get; private set; }
     public IReadOnlyList<ProvisionCrossRef> References => _refs;
+    /// Printed references from and to one unit.
+    public (IReadOnlyList<ProvisionCrossRef> From, IReadOnlyList<ProvisionCrossRef> To) ReferencesOf(int u) => u < _out.Length ? (_out[u], _in[u]) : ([], []);
     /// Printed references that named an instrument not held as an English Act/Rules/Regulations, or were ambiguous.
     public int UnresolvedReferences { get; private set; }
     /// Heading and provision text of a unit (whitespace collapsed); the input an embedding model sees.
@@ -102,7 +116,7 @@ public sealed partial class ProvisionIndex
                 var sp = seg.Provisions[i];
                 if (passages[i].Count == 0) continue;   // nothing servable to open the unit at
                 var unit = new ProvisionUnit($"{doc.DocId}#{kind}{sp.Number}", d, doc.DocId, doc.Title ?? doc.DocId, kind, sp.Number, sp.Heading,
-                    sp.Omitted, sp.StartPage, passages[i][0], passages[i], sp.NotesStart < sp.End);
+                    sp.Omitted, sp.StartPage, passages[i][0], passages[i], sp.NotesStart < sp.End) { Caution = sp.Caution };
                 var tf = new Dictionary<string, int>(StringComparer.Ordinal);
                 void Add(string s, int w) { foreach (var t in Terms(s)) tf[t] = tf.GetValueOrDefault(t) + w; }
                 var body = seg.ProvisionText(sp);
@@ -111,7 +125,7 @@ public sealed partial class ProvisionIndex
                 if (includeNotes) Add(seg.NotesText(sp), 1);
                 int u = pi._units.Count;
                 pi._units.Add(unit); pi._tf.Add(tf); pi._len.Add(tf.Values.Sum());
-                pi._text.Add(Regex.Replace(sp.Heading + ". " + body, @"\s+", " ").Trim());
+                pi._text.Add(Regex.Replace((sp.Heading.Length > 0 ? sp.Heading + ". " : "") + body, @"\s+", " ").Trim());
                 foreach (var t in tf.Keys) (pi._post.TryGetValue(t, out var l) ? l : pi._post[t] = new()).Add(u);
                 raw.Add((u, body, false));
                 if (sp.NotesStart < sp.End) raw.Add((u, seg.NotesText(sp), true));

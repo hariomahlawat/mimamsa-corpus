@@ -58,7 +58,7 @@ function introView() {
       "When is disability pension payable if the disease was not detected at enrolment?",
       "Is a writ petition in the High Court maintainable against an order of the Armed Forces Tribunal?"].map((q) =>
       h("li", h("button.linklike", { type: "button", onclick: () => ask(q) }, q)))),
-    h("p.muted.small", "An answer takes about a minute on this computer; one question runs at a time. Esc cancels."));
+    h("p.muted.small", "An answer takes from a few seconds to about a minute on this computer; one question runs at a time. Esc cancels."));
 }
 
 async function ask(raw) {
@@ -91,7 +91,7 @@ function elapsed() { const s = Math.floor((Date.now() - A.started) / 1000); retu
 function progressView() {
   const idx = STAGES.findIndex(([k]) => k === A.stage);
   return h("div.ask-progress", { role: "status", "aria-live": "polite" },
-    h("div.ask-progress-head", h("strong", "Researching"), h("span.mono#ask-elapsed", elapsed()), h("span.muted.small", "usually about a minute"),
+    h("div.ask-progress-head", h("strong", "Researching"), h("span.mono#ask-elapsed", elapsed()), h("span.muted.small", "usually less than a minute"),
       h("button.btn.ask-cancel", { type: "button", onclick: () => cancelAsk() }, "Cancel")),
     h("div.ask-bar", { "aria-hidden": "true" }, h("span")),
     h("ol.ask-steps", ...STAGES.map(([k, label], i) => {
@@ -138,9 +138,66 @@ function notHeldNotice(r) {
     "No passage below comes from it, so none of them answers for it. Absence here does not mean the instrument does not exist.");
 }
 
+// the 2023 criminal codes and the ones they replaced: commencement, repeal and savings as printed, no view on which applies
+function codeChangeNotice(r) {
+  if (!r.code_change?.length) return null;
+  const at = (e, label) => e ? h("a", { href: `/d/${encodeURIComponent(e.docId)}?p=${e.page}` }, label) : null;
+  return h("div.notice.ask-code-change", { role: "note" }, h("strong", "The criminal codes changed. "), r.code_change_note,
+    h("ul", ...r.code_change.map((c) => h("li", h("a", { href: `/d/${encodeURIComponent(c.oldDocId)}` }, c.oldTitle), " was replaced by ", h("a", { href: `/d/${encodeURIComponent(c.newDocId)}` }, c.newTitle), ". ",
+      c.commencement ? `${c.commencement} (Date read from the text of the held notification, not from its record.) ` : "The commencement date is not established from a document you can open here. ",
+      ...[at(c.commencementEvidence, "Notification"), at(c.repeal, "Repeal"), at(c.savings, "Savings")].filter(Boolean).flatMap((a, i) => i ? [" · ", a] : [a]),
+      (c.oldProvision || c.newProvision) ? h("p", "Closest headings by the words of your question: ",
+        ...[[c.oldDocId, c.oldTitle, c.oldProvision], [c.newDocId, c.newTitle, c.newProvision]].filter((x) => x[2]).flatMap(([d, title, p], i) => [i ? "; " : "",
+          h("a", { href: `/d/${encodeURIComponent(d)}?p=${p.page}` }, `${title}, section ${p.number}`), ` (${p.heading.replace(/[.\s]+$/, "")})`]), ". They are matched by words, not by a correspondence table.") : null,
+      c.savings?.quote ? h("details", h("summary", "Savings text as printed"), h("blockquote.ask-text", c.savings.quote)) : null))));
+}
+
+// rules known in several editions: each held one with its dates, each known one that is not held, none marked as governing
+function editionsNotice(r) {
+  if (!r.editions?.length) return null;
+  return h("div.notice.ask-editions", { role: "note" }, ...r.editions.map((s) => h("div", h("strong", `${s.name}: more than one edition. `), r.editions_note,
+    h("ul", ...s.held.map((e) => h("li", h("a", { href: `/d/${encodeURIComponent(e.docId)}` }, `${e.year} edition`), ": ",
+      [e.issueDate ? `issued ${fmtDate(e.issueDate)}` : "issue date not recorded", e.effectiveDate ? `stated to apply from ${fmtDate(e.effectiveDate)}` : null].filter(Boolean).join(", "),
+        e.textUsed === false ? ". Its text may not be quoted here, so no passage is taken from it: open it to read it." : null)),
+      ...s.notHeld.map((y) => h("li", `${y} edition: not held in this library`))), h("p", s.source))));
+}
+
+function unreadNotice(r) {
+  if (!r.unread_pages?.length) return null;
+  return h("div.notice.ask-unread", { role: "note" }, h("strong", "Pages not searched. "), "The text of these pages is not available here, mostly because the scan could not be read reliably. An answer may lie on them: open the original.",
+    h("ul", ...r.unread_pages.map((u) => h("li", h("a", { href: `/d/${encodeURIComponent(u.docId)}` }, u.title), `: pages ${u.pages}`))));
+}
+
+// a scheme or rank the question names that no held Act, Rules or Regulations print, and where it is mentioned instead
+function namedElsewhere(r) {
+  if (!r.named_elsewhere?.length) return null;
+  return h("div.notice.ask-notheld", { role: "status" }, ...r.named_elsewhere.map((n) => h("div", h("strong", `No Act, Rules or Regulations held here mention “${n.word}”. `),
+    n.count ? `${n.count} other held document${n.count === 1 ? " does" : "s do"}:` : "No other held document does either.",
+    n.count ? h("ul", ...n.docs.map((d) => h("li", h("a", { href: `/d/${encodeURIComponent(d.docId)}` }, d.title),
+      ` (${[d.service ? `${d.service}` : "service not stated", typeLabel(d.docType) || d.docType, d.issueDate ? fmtDate(d.issueDate) : "date not recorded"].join(", ")})`))) : null,
+    h("p", `Searched: ${n.searched.join("; ")}${n.searchedCount > n.searched.length ? ` and ${n.searchedCount - n.searched.length} more` : ""}. These passages do not settle how the Army Act or Rules apply.`))));
+}
+
+function manualCompare(c) {
+  if (!c) return null;
+  const row = (x) => x ? h("li", h("a", { href: x.link }, x.label), ". ", x.date) : null;
+  return h("div.notice.ask-manual-compare", { role: "note" }, h("p", c.note), c.rule ? h("ul", ...[row(c.rule), row(c.manual)].filter(Boolean)) : null,
+    c.manual_missing ? h("p", c.manual_missing) : null, c.rule && c.manual ? h("p", c.not_compared) : null);
+}
+
+function alsoClose(r) {
+  if (!r.also_close?.length) return null;
+  return h("section.ask-group.ask-also", h("h3", "Also close to your question"),
+    h("p.muted.small", "Not quoted above. Open them if the passages do not answer."),
+    h("ul", ...r.also_close.map((p) => h("li", h("a", { href: p.link }, `${p.kind === "r" ? "Rule" : "Section"} ${p.number}. ${p.heading}`), h("span.muted", ` · ${p.title}`)))));
+}
+
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
+  if (r.service_note) add(out, h("p.muted.ask-service", r.service_note));
+  if (r.weak_match) add(out, h("div.notice.ask-weak", { role: "status" }, h("strong", "Check these passages. "), r.weak_match));
+  add(out, codeChangeNotice(r), editionsNotice(r), unreadNotice(r), namedElsewhere(r), manualCompare(r.manual_compare));
   if (r.abstained || !r.evidence?.length) {
     add(out, h("div.ask-note", { role: "status" }, h("h2", "No passage could be shown"), h("p", r.disclosures?.[0] || "Nothing matched closely enough."),
       r.queries?.length ? h("p", "Search the library instead: ", ...r.queries.flatMap((q, i) => [i ? " · " : "", h("button.linklike", { type: "button", onclick: () => ctx.searchFor(q) }, q)])) : null));
@@ -158,9 +215,10 @@ function answerView(r) {
   // PE-11: when the model did not tell the passages apart, say so where the passages are, not only in the notes
   if (rel.length && r.selected_by !== "model")
     add(out, h("div.notice.ask-unranked", { role: "note" }, h("strong", "Not sorted by relevance. "),
-      "The local model did not tell these passages apart, so they are in search order. Some may share words with the question without answering it: read each one."));
+      r.selected_by === "search_rank" ? "These passages are in search order. " : "The local model did not tell these passages apart, so they are in search order. ", "Some may share words with the question without answering it: read each one."));
   if (rel.length) add(out, group(r.selected_by === "model" ? "Bearing on the question (local model's choice)" : "Retrieved passages (search order)", rel, ""));
   if (con.length) add(out, group("Possibly contrary or limiting (local model's suggestion, unverified)", con, "contrary"));
+  add(out, alsoClose(r));
   if (r.selected_by !== "model" || !con.length) add(out, h("p.muted.small.ask-nocontrary", r.selected_by === "model"
     ? "The local model marked no passage as contrary. Contrary or limiting authority may still exist."
     : "No contrary-authority check was made. Contrary or limiting authority may exist."));
@@ -196,7 +254,9 @@ function item(e) {
       } } },
     h("div.ask-item-head", h("span.mono.ref", e.ref), h("span.ask-title", { title: e.title }, e.title)),
     h("div.ask-meta", h("span", [typeLabel(e.doc_type) || e.doc_type, e.issue_date ? fmtDate(e.issue_date) : null].filter(Boolean).join(" · ")), h("span.mono", `p. ${e.page}`), ...flags),
-    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence ? " …" : "")));
+    e.law_status ? h("p.ask-law-status", { role: "note" }, h("strong", e.law_status.label + ". "), e.law_status.text) : null,
+    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence ? " …" : "")),
+    e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
   return li;
 }
 
