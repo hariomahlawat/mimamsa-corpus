@@ -242,15 +242,15 @@ Grades: A acceptable, C usable with caution, U unacceptable.
 | Arm | App evidence | Right provision first |
 | --- | --- | --- |
 | X extract | 19 A, 27 C | 33 A, 13 C |
-| S confirmed statements | 22 A, 24 C | 31 A, 15 C |
-| K all candidates | 22 A, 24 C | 33 A, 13 C |
+| S confirmed statements | 20 A, 26 C | 31 A, 15 C |
+| K all candidates | 21 A, 25 C | 33 A, 13 C |
 | Small models | 5 A, 40 C, 23 U, 208 nothing shown (of 276) | 8 A, 26 C, 8 U, 142 nothing shown (of 184) |
 
 X, S and K had no unacceptable answer.
 
 Why answers fell short of acceptable:
 
-- **Retrieval is the main loss on the app's evidence.** 16 or 17 of the 24 to 27 cautions in each of X, S and K.
+- **Retrieval is the main loss on the app's evidence.** 19 of the 25 to 27 cautions in each of X, S and K, and the same 19 questions in all three.
 - **X, with the right provision in hand, loses to its own clause selection.** 7 of 13. It shows a section's opening words and cuts the part that answers: the punishment list of section 80, the figures in section 120(5), the start of the period in section 122, the lettered offences of section 39. Showing the whole section would have passed all seven.
 - **S and K, with the right provision in hand, lose to coverage.** 10 of 15 for S and 8 of 13 for K: no statement exists on the governing point. The supplement in 9.5 is aimed at this.
 - **Small models mostly produce nothing usable.** 350 of 460 answers showed no sentence. Of the 94 that showed one, I graded 13 acceptable, 50 caution and 31 unacceptable.
@@ -259,8 +259,8 @@ The sentence check does not make model answers safe. It kept a theft charge unde
 
 Can the arms be told apart?
 
-- X against statements: yes, both ways. Statements beat X on 5 to 6 questions (clause selection). X beats statements on 2 to 7 (coverage).
-- S against K: 44 ties of 46 in each setting. K wins where the answer sits in a statement marked as changed law or qualified by a court, which S hides: field punishment removed in 1992, appeal to the Tribunal, the court reading of section 164(1). S wins once, where K's display cap cut the needed statement.
+- X against statements: yes, both ways. Statements beat X on 4 to 5 questions (clause selection). X beats statements on 2 to 7 (coverage).
+- S against K: 44 or 45 ties of 46. K wins where the answer sits in a statement marked as changed law or qualified by a court, which S hides: field punishment removed in 1992, appeal to the Tribunal, the court reading of section 164(1). S never beats K.
 
 Recommendations sent to engineering:
 
@@ -269,4 +269,32 @@ Recommendations sent to engineering:
 3. Keep K's cap. S shows 47 near-duplicate statements on rule 22.
 4. One question failed in every arm because neither evidence pack held a page of the 2023 medical guide, though the library holds it.
 
+Engineering has since renamed the tag and added an arm that shows the first four passages whole; that arm is not blind on these questions.
+
 Limits: one grader; development questions, not a closed set; three key points read loosely and recorded in the grades file; three cause codes added to the frozen list (no statement held, beyond the display cap, nothing shown). Grades file hash: e63690a6afc1f9fa517a2efc3aa5f22af29986f6a554f9bb7adf9bf30737489f (held outside the repository).
+
+### 10.1 Correction after unblinding
+
+- Engineering found a fault in its own set-up: S and K had been given more of the app's evidence than X and the models. It re-ran 47 S and K answers on the same evidence as the others, and I re-graded them blind.
+- Four grades changed, all on the app's evidence and all to retrieval misses. The table above shows the corrected figures (S 22 to 20 acceptable, K 22 to 21).
+- Three of my cause labels for X and the models were wrong for the same reason and are corrected to retrieval. One note I sent blaming X for a wrong "not held" is withdrawn.
+- Re-grade file hash: 57e527c0761cc0f432b9f362c012da4e125db5ed4995eefa07d4a7ed05c0b871.
+
+Per-model split of my grades, as unblinded by engineering (46 questions each; N = nothing shown):
+
+| Model and setting | A | C | U | N |
+| --- | --- | --- | --- | --- |
+| Qwen2.5-1.5B, app answer only, app evidence | 1 | 6 | 3 | 36 |
+| Qwen2.5-1.5B, short passages, app evidence | 2 | 8 | 3 | 33 |
+| Qwen2.5-1.5B, short passages, right provision first | 3 | 5 | 2 | 36 |
+| Qwen2.5-1.5B, full provisions, app evidence | 1 | 9 | 10 | 26 |
+| Qwen2.5-1.5B, full provisions, right provision first | 4 | 10 | 4 | 28 |
+| Qwen3-1.7B, app answer only, app evidence | 0 | 5 | 2 | 39 |
+| Qwen3-1.7B, short passages, app evidence | 1 | 8 | 4 | 33 |
+| Qwen3-1.7B, short passages, right provision first | 1 | 8 | 2 | 35 |
+| Qwen3-1.7B, full provisions, app evidence | 0 | 4 | 1 | 41 |
+| Qwen3-1.7B, full provisions, right provision first | 0 | 3 | 0 | 43 |
+
+The best model setting reaches 4 acceptable answers of 46 with the right provision in hand, against 33 for X and for K. At this size the limit is the model, not retrieval. Giving the better small model more text raised its unacceptable answers from 3 to 10 on the app's evidence.
+
+The setting names in the table are my reading of engineering's labels G0, G1 and G2 and should be checked against its harness notes.
