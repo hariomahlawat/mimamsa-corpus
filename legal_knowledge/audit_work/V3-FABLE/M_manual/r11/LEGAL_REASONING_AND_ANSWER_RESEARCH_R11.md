@@ -298,3 +298,25 @@ Per-model split of my grades, as unblinded by engineering (46 questions each; N 
 The best model setting reaches 4 acceptable answers of 46 with the right provision in hand, against 33 for X and for K. At this size the limit is the model, not retrieval. Giving the better small model more text raised its unacceptable answers from 3 to 10 on the app's evidence.
 
 The setting names in the table are my reading of engineering's labels G0, G1 and G2 and should be checked against its harness notes.
+
+## 11. Held copy of the 2023 Entitlement Rules and Guide to Medical Officers (checked 17 December)
+
+Why checked: a development question on what the Guide says about aggravation failed in every answer arm. The app holds the document but marks it "do not quote" because the completeness of the copy has not been established, so no passage from it can be used as evidence.
+
+What I checked, on the held PDF (187 pages, same hash as the app's copy, scanned images with no text layer):
+
+- **Layout.** Covering letter and Entitlement Rules 2023 with annexures: PDF pages 1 to 35. Guide to Medical Officers 2023: title at page 36, contents at 37 to 42, body from page 43.
+- **The Guide is complete by its own contents.** The contents list ends at Guide page 145. PDF page 187, the last, is printed 145. Printed page numbers checked at nine points (Guide pages 1, 4, 5, 6, 9, 10, 20, 49, 145) all sit 42 behind the PDF page. Not every page number was read.
+- **29 pages have no text in the app, and none is blank.** Pages 20 to 35 are poor photocopies of annexures to the Rules, including a classification of diseases by the service condition that affects them. Pages 62, 63, 67, 87, 91, 92, 97, 98, 148 to 150, 180 and 187 are forms, certificates and figures.
+- **The Guide's general passage on aggravation** is at PDF page 47 (Guide page 5, Chapter II), with supporting text on page 48. Both have text in the app.
+
+What this does and does not establish:
+
+- It supports treating the Guide part (pages 36 to 187) as a complete copy. It does not establish that for the Rules part, where 16 annexure pages are unreadable to the machine.
+- It does not settle which edition applies to a given case (1982, 2008 or 2023), or Gazette publication. Those stay with a legal reviewer.
+
+Recommendations:
+
+1. Put the Guide part forward for the established completeness check, so that it can be quoted with its page. Keep the Rules annexure pages as pointer-only until re-read.
+2. Re-read pages 20 to 35 with better OCR and a human check. The disease classification there bears directly on aggravation questions.
+3. Until then, the correct app answer to such a question names the document and Guide page and says the text is held for discovery only.
