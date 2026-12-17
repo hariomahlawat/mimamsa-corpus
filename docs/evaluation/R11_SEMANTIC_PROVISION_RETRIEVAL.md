@@ -29,6 +29,8 @@ Whole answers through the application code, held back: shown 17 to 64 of 110; se
 
 Service shown only by context: 0 to 16 of 21 recognised; none given the wrong service; none of 13 neutral questions given a service.
 
+Reused words do not explain the gain. Of the 110 questions, 87 share no content word with an expected heading (general words such as officer or offence ignored): 12 to 47 shown. The other 23: 5 to 17. Overlap with a section's body text was not measured.
+
 ## What did not help
 - Fusing word search with meaning at equal or half weight (no gain).
 - e5-small (no better than words alone); the Manual's narrative chapters; heading-only vectors.
@@ -38,8 +40,23 @@ Service shown only by context: 0 to 16 of 21 recognised; none given the wrong se
 - On the 73 earlier practice questions, 4 lose a graded passage from the first three. Those questions had shaped the phrase table.
 - A separate everyday-word list written by the developer reached 45 of 60 held-back Act questions in the first three (29 here) but 22 of 50 Rules questions when ranked alone (25 here in whole answers). It was searched over the Act and Rules only, was adjusted on development questions, and is hand-written; it is kept as a comparison arm and not adopted.
 - All expected answers are Acts or Rules, so effects on questions answered only by Regulations were not measured.
+- Whole-answer runs had no local language model; the application uses one to plan searches. The closed test on the running application measures that.
 - The held-back questions were scored twice for this method (once offline, once for the final build), counts only.
-- The "may not answer" warning now appears when no provision stands out in similarity. It is weak: 23 of 71 development misses flagged, 12 of 115 hits.
+- No signal tried separates hits from misses well (best area under the curve about 0.74). When the first two provisions are nearly level the reply says so and asks the reader to read them all. It is not an error detector: 46 of 71 development misses and 37 of 115 hits.
+
+## Independent closed check (separate evaluator, build 1690f804, not blind)
+- 24 unseen plain-English questions: 14 good, 1 mixed, 9 poor (before: 7, 0, 17). Two went backwards. These questions are now development material.
+- 22 service questions: 15 pass. Failures included questions that state no service, and a Coast Guard question answered with Navy law.
+- Changes made after it: the reply says when no service is stated, and names the governing Act of another force when it is not held. These have not yet had a closed check.
+- Seven passages instead of six recovered 1 more of 159 development questions and was not adopted.
+
+## "Also close to your question"
+The reply now lists the next three closest Act or Rules provisions by heading, under the passages. On 159 development questions the passages show the expected provision for 106 and the list alone has it for 15 more. No passage is displaced. The list is not evidence and is not counted as shown.
+
+The Manual's cross-references were tried as a score for provisions one link from the first three. On 186 questions the smallest boost gained 5 and lost 3; larger ones lost more than they gained on the transfer set. Not adopted. Three linked provisions recovered 10 of 71 misses, the next three by rank 24.
+
+## Written answers (model synthesis), evaluation only
+26 development questions, graded by the separate evaluator (not blind). Words only: 6 written, of which 1 acceptable, 3 usable with caution, 2 unacceptable. Meaning: 7 written, 0, 2 and 5. The rest were abstentions or malformed replies. One answer stated seven years where the governing section says one year or three months; the figure stands in another passage it cited, so the sentence check passed it. Written answers stay off.
 
 ## Configuration
 Off unless `Mimamsa:Research:Agent:Meaning:ModelDir`, `ModelSha256` and `CacheDir` are set together with the improved assistant. Refused with activation on, as any embedding on site is. The vector file (about 62 MB) is prepared in advance; without it the first start takes about 40 minutes. The model file is 569 MB.

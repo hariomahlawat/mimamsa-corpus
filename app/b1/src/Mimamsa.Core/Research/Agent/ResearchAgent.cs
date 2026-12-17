@@ -56,6 +56,8 @@ public sealed record AgentOptions
     /// A quote that starts at a section's heading may run to the section's end on that page, up to this length.
     public int MaxSectionChars { get; init; } = 2400;
     public int ModelPassageChars { get; init; } = 360;
+    /// Evaluation harness only: receives the raw synthesis reply, so malformed replies and removed sentences can be examined. Never set by the app.
+    public Action<string>? OnSynthesisReply { get; init; }
     /// PD-AI-02: generated synthesis is shown only when this is true (owner decision pending; default OFF).
     public bool SynthesisEnabled { get; init; }
     public double MinSupportOverlap { get; init; } = 0.35;
@@ -385,7 +387,7 @@ public sealed partial class ResearchAgent
         var sb = new StringBuilder("Question: ").Append(Neutralise(question)).Append("\n\n");
         foreach (var e in ev) sb.Append("<<<").Append(e.Ref).Append(">>>\n").Append(Neutralise(Trunc(e.Text, _o.ModelPassageChars))).Append("\n<<<END ").Append(e.Ref).Append(">>>\n");
         JsonObject? j;
-        try { j = ParseJson(Budgeted(c => _model.Generate(SynthSystem, sb.ToString(), 350, c), ct)); }
+        try { var raw = Budgeted(c => _model.Generate(SynthSystem, sb.ToString(), 350, c), ct); _o.OnSynthesisReply?.Invoke(raw); j = ParseJson(raw); }
         catch (ModelBudgetExceededException) { disc.Add(BudgetNote("write the AI reading") + " It was omitted."); return ([], 0, "FAILED"); }
         catch (Exception e) when (e is not OperationCanceledException) { disc.Add("The AI reading failed and was omitted."); return ([], 0, "FAILED"); }
         if (j is null) { disc.Add("The AI reading was malformed and was omitted."); return ([], 0, "FAILED"); }

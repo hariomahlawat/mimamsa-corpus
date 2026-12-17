@@ -68,4 +68,38 @@ public class ProvisionMeaningTests
     [InlineData("a sepoy is angry", null)]                          // a service word decides by itself
     [InlineData("is theft on a ship an offence under the BNS?", null)]   // a criminal code is named
     public void ContextDecidesTheServiceOnlyWhenNothingElseDoes(string q, string? expected) => Assert.Equal(expected, With(new Fake(_ => 0, "navy")).ContextService(q, false));
+
+    [Fact] public void ATieIsSaidOnlyWhenTheFirstTwoAreAboutEquallyClose()
+    {
+        Assert.True(SearchService.NearTie([0.600, 0.595, 0.4]));
+        Assert.False(SearchService.NearTie([0.600, 0.550]));
+        Assert.False(SearchService.NearTie([0.600]));
+        Assert.True(SearchService.NearTie([]));
+    }
+
+    [Theory]
+    [InlineData("What happens to a man who sleeps on guard?", null, true)]
+    [InlineData("What happens to a sepoy who sleeps on guard?", null, false)]
+    [InlineData("What happens to a man of the Navy who sleeps on guard?", null, false)]
+    [InlineData("What happens to a man who sleeps on guard on our frigate?", "navy", false)]
+    [InlineData("What happens to a coast guard man who sleeps on guard?", null, false)]
+    [InlineData("Is theft an offence under the BNS?", null, false)]
+    public void AMissingServiceIsPointedOut(string q, string? context, bool said) =>
+        Assert.Equal(said, With(new Fake(_ => 0, context)).ServiceNotStated(q, ["act-army-1950"]));
+
+    [Theory]
+    [InlineData("A Coast Guard sailor refused an order.", "Coast Guard Act, 1978")]
+    [InlineData("Under the Coast Guard Act, what is mutiny?", "Coast Guard Act")]
+    [InlineData("A BSF constable left his post.", "Border Security Force Act, 1968")]
+    public void AForceWithItsOwnActThatIsNotHeldIsReportedOnce(string q, string act) => Assert.Equal([act], With(null).NotHeldInstruments(q));
+
+    [Fact] public void ASoldierOfTheThreeServicesBringsNoOtherForce() => Assert.Empty(With(null).NotHeldInstruments("A sepoy on guard at the coast left his post."));
+
+    [Fact] public void ProvisionsAlsoCloseLeaveOutRegulationsAndWhatIsShown()
+    {
+        Assert.Empty(With(null).AlsoClose("a man left his post", []));
+        static ProvisionUnit U(string doc, string n) => new($"{doc}#{n}", 0, doc, "D", "section", n, "H", false, 1, 0, [0], false);
+        ProvisionUnit[] l = [U("act", "1"), U("regs", "9"), U("act", "2"), U("act", "3"), U("rules", "2"), U("act", "5")];
+        Assert.Equal(["act#1", "act#3", "rules#2"], SearchService.NotShown(l, new HashSet<(string, string)> { ("act", "2") }, u => u.DocId == "regs").Select(u => u.Id));
+    }
 }

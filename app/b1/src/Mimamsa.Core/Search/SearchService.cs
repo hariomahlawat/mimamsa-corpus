@@ -333,10 +333,27 @@ public sealed partial class SearchService
     {
         if (AgentMeaning is not { } meaning || (Provisions ?? AgentProvisions) is not { } pix) return [];
         var units = pix.Units;
-        var own = OwnLawFirst(meaning.TopK(question, MeantDepth, u => MayLead(units[u], _docHidden)), x => _ix.Service[units[x.Unit].Doc], x => GeneralCode(units[x.Unit].Doc), service);
+        var own = OwnLawByMeaning(meaning, units, question, service);
         return LawAndRegulation(own.Where(x => _ix.Docs[units[x.Unit].Doc].DocType != "regulations" || (_ix.Service[units[x.Unit].Doc] ?? service ?? ArmyService) == (service ?? ArmyService)), x => _ix.Docs[units[x.Unit].Doc].DocType == "regulations")
             .Select(x => new ProvisionHit(units[x.Unit], "meaning", x.Score, new[] { "Near in meaning to the question (" + meaning.Description + "); not a legal relevance judgment" })).ToList();
     }
+
+    IEnumerable<(int Unit, double Score)> OwnLawByMeaning(IProvisionMeaning meaning, IReadOnlyList<ProvisionUnit> units, string question, string? service) =>
+        OwnLawFirst(meaning.TopK(question, MeantDepth, u => MayLead(units[u], _docHidden)), x => _ix.Service[units[x.Unit].Doc], x => GeneralCode(units[x.Unit].Doc), service);
+
+    /// The Act or Rules provisions next closest in meaning that the passages shown do not include: a list of headings to look at, not evidence.
+    /// On development questions three of them held the expected provision for 24 of 71 questions whose passages missed it.
+    public const int AlsoCloseShown = 3;
+    public List<ProvisionUnit> AlsoClose(string question, IEnumerable<(string DocId, int Page, int Start, int End)> shown)
+    {
+        if (AgentMeaning is not { } meaning || (Provisions ?? AgentProvisions) is not { } pix || CodeMention.IsMatch(question)) return [];
+        var have = shown.SelectMany(e => ProvisionsAt(e.DocId, e.Page, e.Start, e.End).Select(n => (e.DocId, n))).ToHashSet();
+        var service = AgentServiceOf(question, PhraseServices) ?? ContextService(question, false) ?? ArmyService;
+        return NotShown(OwnLawByMeaning(meaning, pix.Units, question, service).Select(x => pix.Units[x.Unit]).Where(u => !GeneralCode(u.Doc) && (_ix.Service[u.Doc] ?? service) == service),
+            have, u => _ix.Docs[u.Doc].DocType == "regulations");
+    }
+    internal static List<ProvisionUnit> NotShown(IEnumerable<ProvisionUnit> byCloseness, IReadOnlySet<(string, string)> shown, Func<ProvisionUnit, bool> regulation) =>
+        byCloseness.Where(u => !regulation(u) && !shown.Contains((u.DocId, u.Number))).Take(AlsoCloseShown).ToList();
 
     internal static bool MayLead(ProvisionUnit u, Func<string, bool> hidden) => !u.Omitted && !hidden(u.DocId);
     internal static List<T> LawAndRegulation<T>(IEnumerable<T> items, Func<T, bool> regulation)
@@ -404,26 +421,30 @@ public sealed partial class SearchService
     public const double ArmyMatchFloor = 0.3;
     public const string WeakMatchText = "No Army Act, Army Rules or Armed Forces Tribunal Act passage shown here shares the main words of your question. These passages may not answer it.";
 
-    /// With meaning search: a best provision that exceeds the 200th by less than this does not stand out. Set on 186 development
-    /// questions (23 of 71 misses flagged, 12 of 115 hits).
-    public const double StandOutFloor = 0.08;
-    public const string WeakMeaningText = "No provision in this library is clearly closer to your question than many others. These passages may not answer it.";
-    public string WeakText => AgentMeaning is null ? WeakMatchText : WeakMeaningText;
-    double StandsOutBy(string question)
-    {
-        if ((Provisions ?? AgentProvisions) is not { } pix) return 0;
-        var far = AgentMeaning!.TopK(question, 201, u => MayLead(pix.Units[u], _docHidden));
-        var shown = Meant(question, AgentServiceOf(question, PhraseServices) ?? ContextService(question, false));
-        return shown.Count == 0 || far.Count == 0 ? 0 : shown.Max(h => h.Score) - far[^1].Score;
-    }
+    /// With meaning search: below this lead of the first Act or Rules provision over the second, their order says little. No signal tried
+    /// separates hits from misses well (best 0.74 of 1), so the notice states the tie, not an error. On 186 development questions it
+    /// appears on 46 of 71 misses and 37 of 115 hits.
+    public const double ClearLead = 0.01;
+    public const string NearTieText = "Several provisions are about equally close to your question, so their order says little. Read them all before relying on one.";
+    public string WeakText => AgentMeaning is null ? WeakMatchText : NearTieText;
+    bool NearTie(string question) =>
+        NearTie(Meant(question, AgentServiceOf(question, PhraseServices) ?? ContextService(question, false)).Where(h => _ix.Docs[h.Unit.Doc].DocType != "regulations").Select(h => h.Score).ToList());
+    internal static bool NearTie(IReadOnlyList<double> scores) => scores.Count == 0 || scores.Count > 1 && Math.Abs(scores[0] - scores[1]) < ClearLead;
+
+    /// Said when nothing in the question shows a service (no instrument, code, rank word or context) and Army law is shown.
+    public const string NoServiceText = "The question names no service, so Army law is shown. The Navy and the Air Force have their own Acts.";
+    public bool ServiceNotStated(string question, IEnumerable<string> shownDocs) =>
+        AgentMeaning is not null && !CodeMention.IsMatch(question) && NotHeldInstruments(question).Count == 0 && !ServiceWord.IsMatch(question) && !ServiceWordCues(question).Any()
+        && AgentServiceOf(question, PhraseServices) is null && ContextService(question, false) is null
+        && !(NamedInstrument(question, out var named).Count > 0 && named) && shownDocs.Any(IsArmyStatute);
+    static readonly System.Text.RegularExpressions.Regex ServiceWord = new(@"\b(army|navy|naval|air\s+force)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
 
     /// True when a question that names no other service, code or instrument is answered without an Army provision on its words.
     public bool WeakArmyMatch(string question, IEnumerable<(string DocId, string Text)> shown)
     {
+        if (AgentMeaning is not null) return !CodeMention.IsMatch(question) && !(NamedInstrument(question, out var byName).Count > 0 && byName) && NearTie(question);
         if (CodeMention.IsMatch(question) || new[] { ServiceNamed(question), AgentServiceOf(question, PhraseServices) }.Any(v => v is not null && !v.Equals("Army", StringComparison.OrdinalIgnoreCase))) return false;
         if (NamedInstrument(question, out var named) is { } docs && named && !docs.Any(d => IsArmyStatute(_ix.Docs[d].DocId))) return false;
-        // found by meaning, the right provision often shares no word with the question ("hit his commander"): its distance from the rest decides
-        if (AgentMeaning is not null) return StandsOutBy(question) < StandOutFloor;
         var weight = new Dictionary<string, double>(StringComparer.Ordinal);
         foreach (var t in Text.Tokenize(question).Select(t => t.Term).Where(t => t.Length > 2 && !Text.Stopwords.Contains(t) && !t.All(char.IsDigit)).Distinct())
             weight[Text.Stem(t)] = _ix.Idf(_ix.Postings.Df(t));
@@ -608,10 +629,21 @@ public sealed partial class SearchService
                 || ((d.Title ?? "").Contains(m.Groups[1].Value + " " + m.Groups[2].Value, StringComparison.OrdinalIgnoreCase) && (d.Number ?? d.Title ?? "").Contains(key))));
             if (!held) outp.Add(phrase);
         }
+        foreach (var (force, act) in OtherForces)      // a force outside the three services is governed by its own Act
+            if (force.IsMatch(question) && !outp.Any(o => o.StartsWith(act[..^6], StringComparison.OrdinalIgnoreCase)) && _ix.Resolver.ResolveInstrument(act.Replace(",", "").Split(' ').ToList(), hidden).Kind == Mimamsa.Core.Legal.ScopeKind.NotHeld) outp.Add(act);
         foreach (var name in CurrentLaw.ServiceRegulationsNamed(question))
             if (!_ix.Docs.Any(d => !_docHidden(d.DocId) && (d.Title ?? "").Contains(name, StringComparison.OrdinalIgnoreCase))) outp.Add(name);
         return outp.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
+
+    /// Armed forces of the Union outside the Army, Navy and Air Force, with the Act that governs each.
+    static readonly (System.Text.RegularExpressions.Regex Force, string Act)[] OtherForces = new[]
+    {
+        (@"\bcoast\s*guards?\b", "Coast Guard Act, 1978"), (@"\b(border security force|BSF)\b", "Border Security Force Act, 1968"),
+        (@"\b(central reserve police|CRPF)\b", "Central Reserve Police Force Act, 1949"), (@"\b(indo-tibetan border police|ITBP)\b", "Indo-Tibetan Border Police Force Act, 1992"),
+        (@"\b(sashastra seema bal|SSB)\b", "Sashastra Seema Bal Act, 2007"), (@"\b(central industrial security force|CISF)\b", "Central Industrial Security Force Act, 1968"),
+        (@"\bassam rifles\b", "Assam Rifles Act, 2006"),
+    }.Select(x => (new System.Text.RegularExpressions.Regex(x.Item1, System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled), x.Item2)).ToArray();
 
     internal static string? ServiceNamed(string text)
     {
