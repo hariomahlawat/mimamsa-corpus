@@ -29,13 +29,15 @@ public sealed class ResearchAgentHost : IDisposable
     public const double ImprovedManualWeight = 0.5;
     public const int ImprovedJudgments = 2;
 
-    public static AgentOptions OptionsFor(bool synthesis, bool improved, Func<string, bool>? namesProvision, Func<string, IReadOnlyList<string>>? printedWords = null) => improved
-        ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = ImprovedJudgments, KeepLeadProvision = true, NamesProvision = namesProvision, ModelSelects = false, PrintedWords = printedWords ?? Mimamsa.Core.Search.PlainWords.For }
+    public static AgentOptions OptionsFor(bool synthesis, bool improved, Func<string, bool>? namesProvision, Func<string, IReadOnlyList<string>>? printedWords = null, int reserveJudgments = ImprovedJudgments) => improved
+        ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = reserveJudgments, KeepLeadProvision = true, NamesProvision = namesProvision, ModelSelects = false, PrintedWords = printedWords ?? Mimamsa.Core.Search.PlainWords.For }
         : new AgentOptions { SynthesisEnabled = synthesis };
 
     /// R1.1 notices beside an answer and law-status labels on its passages. Off by default until the design is accepted.
     public bool NoticesEnabled { get; }
     public bool SynthesisEnabled { get; }
+    /// R1.1 retrieval experiment settings (development only; defaults are the frozen values).
+    public AgentExperiment Experiment { get; }
     public string? ModelPath { get; }
     public string ModelState { get; private set; } = "none";
     public IssuedPackRegistry Registry { get; } = new();
@@ -47,6 +49,7 @@ public sealed class ResearchAgentHost : IDisposable
     {
         SynthesisEnabled = string.Equals(conf(SynthesisKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
         NoticesEnabled = string.Equals(conf(NoticesKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
+        Experiment = AgentExperiment.From(conf, string.Equals(conf("Mimamsa:Activation:Enabled")?.Trim(), "true", StringComparison.OrdinalIgnoreCase));
         ModelPath = conf(ModelPathKey) is { Length: > 0 } mp ? mp : null;
         _factory = modelFactory;
         _model = new(() =>
@@ -146,7 +149,7 @@ public static partial class Api
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d), d.IsCaseLaw) : null;
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
-            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor), served) { Progress = Stage };
+            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, host.Experiment.ReserveJudgments), served) { Progress = Stage };
             var rc = new RequestContext("r-" + Guid.NewGuid().ToString("N")[..20], p!.UserId, p.SessionId, OutputClass.ORIGINAL_SOURCE_RESEARCH);
             ResearchAnswer? ans;
             try { ans = await host.RunExclusive(() => agent.Ask(rc, q, ctx.RequestAborted), TimeSpan.FromSeconds(90), ctx.RequestAborted); }

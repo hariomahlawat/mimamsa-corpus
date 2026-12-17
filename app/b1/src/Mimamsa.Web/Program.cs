@@ -257,6 +257,10 @@ bool browsePages = conf.GetValue(Api.ProvisionViewKey, false) || Mimamsa.Core.Ma
 bool agentLane = conf.GetValue(Mimamsa.Web.ResearchAgentHost.EnabledKey, false) && conf.GetValue(Mimamsa.Web.ResearchAgentHost.ProvisionLaneKey, true);
 bool agentImproved = agentLane && conf.GetValue(Mimamsa.Web.ResearchAgentHost.ImprovedKey, false);
 // the Manual guides the assistant only where signed-in users may also read it (Manual reader on, its checks passed above)
+// R1.1 retrieval experiments (development only): the agent's statute-lane share and judgment places. Defaults are the
+// frozen values, so nothing changes unless set; any other value is refused with activation (never on a site).
+var agentExp = Mimamsa.Web.AgentExperiment.From(k => conf[k], activationConf);
+if (!agentExp.IsDefault) Console.WriteLine("research agent EXPERIMENT (development only): " + agentExp);
 var agentManual = agentImproved && Api.Manual is not null ? MimlNavigation.FromPrivateUnits(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
 // R1.1: the assistant also finds provisions by meaning (bge-m3, held locally, pinned by SHA-256 with its tokenizer). Off unless a
 // model is configured. A site uses a vector file prepared on a build machine (--build-meaning) and pinned by SHA-256, for the
@@ -300,6 +304,7 @@ var search = new SearchService(index, HiddenVia(appBox))
     AgentProvisions = agentProvisionIndex,
     AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
     AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
+    AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin,
     // R1.1 provision view and Manual reader: the same records for display when no other index is built. Never read by
     // search or the agent, so switching a page on cannot change results or answers.
     BrowseProvisions = provisionIndex is null && !agentLane && browsePages
@@ -602,6 +607,7 @@ if (activationConf)
                 AgentProvisions = agentPix,
                 AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
                 AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
+                AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin,
                 BrowseProvisions = pix is null && !agentLane && browsePages ? ProvisionIndex.Build(ix, false) : null,
                 Glossary = GlossaryFor(pix),
                 RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),
