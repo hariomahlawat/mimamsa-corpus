@@ -5,11 +5,12 @@
 //   Mimamsa:Research:Agent:Experimental:LaneDivisor       statute lane takes max(LaneMin, k / LaneDivisor) of k candidates (default 3)
 //   Mimamsa:Research:Agent:Experimental:LaneMin           (default 2)
 //   Mimamsa:Research:Agent:Experimental:ReserveJudgments  judgment places kept in the shown evidence (default 2)
+//   Mimamsa:Research:Agent:Experimental:MeaningClauses    search by meaning per clause, at most N clauses (default 0 = off)
 // Defaults are the frozen R1.1 values, so an instance without these keys behaves exactly as before. Any non-default value
 // is refused when activation is enabled: an experiment never runs on a site.
 namespace Mimamsa.Web;
 
-public sealed record AgentExperiment(int LaneDivisor, int LaneMin, int ReserveJudgments)
+public sealed record AgentExperiment(int LaneDivisor, int LaneMin, int ReserveJudgments, int MeaningClauses = 0)
 {
     public const string Prefix = "Mimamsa:Research:Agent:Experimental:";
     public static readonly AgentExperiment Default = new(3, 2, ResearchAgentHost.ImprovedJudgments);
@@ -25,11 +26,12 @@ public sealed record AgentExperiment(int LaneDivisor, int LaneMin, int ReserveJu
             return n;
         }
         var e = new AgentExperiment(Get("LaneDivisor", Default.LaneDivisor, 1, 10), Get("LaneMin", Default.LaneMin, 0, 20),
-                                    Get("ReserveJudgments", Default.ReserveJudgments, 0, 6));
+                                    Get("ReserveJudgments", Default.ReserveJudgments, 0, 6), Get("MeaningClauses", 0, 0, 6));
+        if (e.MeaningClauses == 1) throw new InvalidOperationException(Prefix + "MeaningClauses is 0 (off) or from 2 to 6");
         if (activationEnabled && !e.IsDefault)
             throw new InvalidOperationException("AGENT_EXPERIMENT_REFUSED: " + Prefix + "* are development settings and are refused with activation enabled");
         return e;
     }
 
-    public override string ToString() => $"lane 1/{LaneDivisor} (min {LaneMin}), judgment places {ReserveJudgments}";
+    public override string ToString() => $"lane 1/{LaneDivisor} (min {LaneMin}), judgment places {ReserveJudgments}" + (MeaningClauses >= 2 ? $", meaning by clause (max {MeaningClauses})" : "");
 }

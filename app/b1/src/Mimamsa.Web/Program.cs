@@ -304,7 +304,7 @@ var search = new SearchService(index, HiddenVia(appBox))
     AgentProvisions = agentProvisionIndex,
     AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
     AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
-    AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin,
+    AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin, AgentMeaningClauses = agentExp.MeaningClauses,
     // R1.1 provision view and Manual reader: the same records for display when no other index is built. Never read by
     // search or the agent, so switching a page on cannot change results or answers.
     BrowseProvisions = provisionIndex is null && !agentLane && browsePages
@@ -607,7 +607,7 @@ if (activationConf)
                 AgentProvisions = agentPix,
                 AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
                 AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
-                AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin,
+                AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin, AgentMeaningClauses = agentExp.MeaningClauses,
                 BrowseProvisions = pix is null && !agentLane && browsePages ? ProvisionIndex.Build(ix, false) : null,
                 Glossary = GlossaryFor(pix),
                 RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),

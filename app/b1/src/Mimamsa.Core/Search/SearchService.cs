@@ -92,6 +92,11 @@ public sealed partial class SearchService
     /// most of the gap to the provision ranking without lowering the judgment queries.
     public int AgentLaneDivisor { get; init; } = 3;
     public int AgentLaneMin { get; init; } = 2;
+    /// Development experiment (Fable 18 Dec: issue splitting raised recall@10 from 0.34 to 0.52; a perfect splitter about 0.57).
+    /// 0 (default) = off. N >= 2: a question of several clauses is searched by meaning once whole and once per clause (at most
+    /// N clauses, split on sentence and clause punctuation only, no vocabulary), the lists fused by reciprocal rank, and one
+    /// more statute place is kept per extra clause (at most MeantStatutesMax). Refused with activation (AgentExperiment).
+    public int AgentMeaningClauses { get; init; } = 0;
     public int AgentLanePassagesPerProvision { get; init; } = 1;
     /// R1.1 PE-13: the research agent's candidates prefer the service the question concerns (a rank or service noun,
     /// or a named service instrument): same-service material is raised and other services' lowered, in the statute lane
@@ -246,7 +251,7 @@ public sealed partial class SearchService
                 {   // the provisions nearest in meaning lead, then the ordinary lookup, whose best result keeps a place
                     var phrases = AgentPlainWords && (agentService ?? ArmyService) == ArmyService ? PlainWords.For(cueText) : [];
                     var printed = phrases.Count == 0 ? [] : PlainHeadings(pix.Units.Where(u => !_docHidden(u.DocId)), phrases, hits).Take(1).ToList();   // a heading known to say it keeps the first place
-                    var meant = printed.Concat(Meant(cueText, agentService).Where(h => printed.All(x => x.Unit.Id != h.Unit.Id))).Take(MeantStatutes + MeantRegulations).ToList();
+                    var meant = printed.Concat(Meant(cueText, agentService).Where(h => printed.All(x => x.Unit.Id != h.Unit.Id))).Take(MeantLawCap(cueText) + MeantRegulations).ToList();
                     hits = OtherServiceLast(meant.Concat(hits.Where(h => meant.All(x => x.Unit.Id != h.Unit.Id))).ToList(), h => _ix.Service[h.Unit.Doc], agentService ?? ArmyService);
                     if (meant.Count > 0) lane = Math.Min(k, Math.Max(lane, meant.Count + 1));
                 }
@@ -325,7 +330,10 @@ public sealed partial class SearchService
     internal Exception? LaneFault { get; private set; }
     /// How many provisions nearest in meaning lead an answer, and how deep the list is read before another service's provisions are put last.
     /// Three Act or Rules provisions and one regulation: the administrative regulations are long and would otherwise crowd out the law they apply.
-    public const int MeantStatutes = 3, MeantRegulations = 1, MeantDepth = 40;
+    public const int MeantStatutes = 3, MeantRegulations = 1, MeantDepth = 40, MeantStatutesMax = 6;
+    /// Statute places for this question: MeantStatutes, plus one per extra clause under the clause experiment.
+    int MeantLawCap(string question) => AgentMeaningClauses < 2 ? MeantStatutes
+        : Math.Min(MeantStatutesMax, MeantStatutes + Math.Max(0, Clauses(question, AgentMeaningClauses).Count - 1));
 
     /// The provisions nearest in meaning to the question: those of its service (the Army when no other is shown) and those of every
     /// service first, another service's after them, the general criminal codes last. Nothing is excluded.
@@ -334,12 +342,54 @@ public sealed partial class SearchService
         if (AgentMeaning is not { } meaning || (Provisions ?? AgentProvisions) is not { } pix) return [];
         var units = pix.Units;
         var own = OwnLawByMeaning(meaning, units, question, service);
-        return LawAndRegulation(own.Where(x => _ix.Docs[units[x.Unit].Doc].DocType != "regulations" || (_ix.Service[units[x.Unit].Doc] ?? service ?? ArmyService) == (service ?? ArmyService)), x => _ix.Docs[units[x.Unit].Doc].DocType == "regulations")
+        return LawAndRegulation(MeantLawCap(question), own.Where(x => _ix.Docs[units[x.Unit].Doc].DocType != "regulations" || (_ix.Service[units[x.Unit].Doc] ?? service ?? ArmyService) == (service ?? ArmyService)), x => _ix.Docs[units[x.Unit].Doc].DocType == "regulations")
             .Select(x => new ProvisionHit(units[x.Unit], "meaning", x.Score, new[] { "Near in meaning to the question (" + meaning.Description + "); not a legal relevance judgment" })).ToList();
     }
 
     IEnumerable<(int Unit, double Score)> OwnLawByMeaning(IProvisionMeaning meaning, IReadOnlyList<ProvisionUnit> units, string question, string? service) =>
-        OwnLawFirst(meaning.TopK(question, MeantDepth, u => MayLead(units[u], _docHidden)), x => _ix.Service[units[x.Unit].Doc], x => GeneralCode(units[x.Unit].Doc), service);
+        OwnLawFirst(ByMeaning(meaning, units, question), x => _ix.Service[units[x.Unit].Doc], x => GeneralCode(units[x.Unit].Doc), service);
+
+    IReadOnlyList<(int Unit, double Score)> ByMeaning(IProvisionMeaning meaning, IReadOnlyList<ProvisionUnit> units, string question)
+    {
+        Func<int, bool> may = u => MayLead(units[u], _docHidden);
+        var whole = meaning.TopK(question, MeantDepth, may);
+        var clauses = AgentMeaningClauses >= 2 ? Clauses(question, AgentMeaningClauses) : [];
+        if (clauses.Count < 2) return whole;
+        return FuseByRank([whole, .. clauses.Select(c => meaning.TopK(c, MeantDepth, may))], MeantDepth);
+    }
+
+    /// Reciprocal-rank fusion (c = 60); ties keep the first list's order. The fused score is the summed reciprocal rank.
+    internal static List<(int Unit, double Score)> FuseByRank(IReadOnlyList<IReadOnlyList<(int Unit, double Score)>> lists, int k)
+    {
+        var score = new Dictionary<int, double>(); var first = new Dictionary<int, (int, int)>();
+        for (int l = 0; l < lists.Count; l++)
+            for (int r = 0; r < lists[l].Count; r++)
+            {
+                int u = lists[l][r].Unit;
+                score[u] = score.GetValueOrDefault(u) + 1.0 / (60 + r + 1);
+                first.TryAdd(u, (l, r));
+            }
+        return score.OrderByDescending(x => x.Value).ThenBy(x => first[x.Key].Item1).ThenBy(x => first[x.Key].Item2)
+                    .Take(k).Select(x => (x.Key, x.Value)).ToList();
+    }
+
+    /// The clauses of a question, split on punctuation only (sentence ends, semicolons, and commas before a new clause);
+    /// a clause of fewer than three content words joins its neighbour. At most max clauses; one clause means no split.
+    internal static List<string> Clauses(string question, int max)
+    {
+        var parts = System.Text.RegularExpressions.Regex.Split(question, @"(?<=[.?!;:])\s+|;\s*|,\s+(?=(?:and|but|or|also|then|while|whereas|although|and if|if|when|what|whether|can|could|is|are|does|do|who|which|how)\b)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)
+                         .Select(p => p.Trim(' ', ',', ';', ':')).Where(p => p.Length > 0).ToList();
+        var outp = new List<string>();
+        foreach (var p in parts)
+        {
+            if (outp.Count > 0 && ClauseWords(p) < 3) outp[^1] += " " + p;
+            else if (outp.Count > 0 && ClauseWords(outp[^1]) < 3) outp[^1] += " " + p;
+            else outp.Add(p);
+        }
+        while (outp.Count > max) { outp[^2] += " " + outp[^1]; outp.RemoveAt(outp.Count - 1); }
+        return outp.Count < 2 ? [] : outp;
+    }
+    static int ClauseWords(string s) => System.Text.RegularExpressions.Regex.Matches(s, @"[A-Za-z]{4,}").Count;
 
     /// The Act or Rules provisions next closest in meaning that the passages shown do not include: a list of headings to look at, not evidence.
     /// On development questions three of them held the expected provision for 24 of 71 questions whose passages missed it.
@@ -356,10 +406,11 @@ public sealed partial class SearchService
         byCloseness.Where(u => !regulation(u) && !shown.Contains((u.DocId, u.Number))).Take(AlsoCloseShown).ToList();
 
     internal static bool MayLead(ProvisionUnit u, Func<string, bool> hidden) => !u.Omitted && !hidden(u.DocId);
-    internal static List<T> LawAndRegulation<T>(IEnumerable<T> items, Func<T, bool> regulation)
+    internal static List<T> LawAndRegulation<T>(IEnumerable<T> items, Func<T, bool> regulation) => LawAndRegulation(MeantStatutes, items, regulation);
+    internal static List<T> LawAndRegulation<T>(int lawCap, IEnumerable<T> items, Func<T, bool> regulation)
     {
         int law = 0, reg = 0;
-        return items.Where(x => regulation(x) ? ++reg <= MeantRegulations : ++law <= MeantStatutes).ToList();
+        return items.Where(x => regulation(x) ? ++reg <= MeantRegulations : ++law <= lawCap).ToList();
     }
     /// Stable: law of the question's service (the Army when none is shown) or of every service, then the rest.
     internal static IEnumerable<T> OwnLawFirst<T>(IEnumerable<T> items, Func<T, string?> serviceOf, Func<T, bool> general, string? service) =>
