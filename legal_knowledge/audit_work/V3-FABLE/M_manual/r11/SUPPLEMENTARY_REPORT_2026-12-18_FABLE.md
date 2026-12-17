@@ -11,7 +11,7 @@ Branch `claude/v3-fable-corpus-qualification`. Commits of this period: `dd31da58
 | Issue splitting: method frozen, independent 64-question set, comparison at equal budgets | Done (section 2) |
 | Application baseline on the same 64 questions | Done (section 2.4) |
 | Military legal reasoning framework | Committed: `records/MILITARY_LEGAL_REASONING_FRAMEWORK.md` |
-| Forty case studies with research records, references verified | Done (section 3); not yet run through the application |
+| Forty case studies with research records, references verified, run through the application | Done (section 3) |
 | OCR: inventory, second page sample, detector trial | Done (section 4) |
 | Army Rules copy qualification (engineering request) | Committed: `records/ARMY_RULES_1954_COPY_QUALIFICATION.md` |
 | Statement self-audit and engineering's independent check | Done (section 5) |
@@ -112,9 +112,23 @@ The cases could not be completed from the seven texts in these respects (number 
 
 Areas where no fair case could be written from held law: censure of officers, discharge of undesirable soldiers beyond competence and notice, the statutory test for desertion (it is in Manual commentary only), amounts and eligibility for any pension, and the earlier wording for the historical cases.
 
-### 3.4 Use
+### 3.4 The application on the 40 cases (demonstrated; key written by an AI and unvalidated)
 
-The cases are development material. They have not been run through the application in this period. The next step is to run the 40 questions through the assistant and compare its evidence and its silence with each record's provisions, missing information and abstain flag.
+Each case was put to the assistant as its full narrative followed by its questions, as an officer would type it. Replies: `cases/cases_assistant_replies.json` (`f41c171c…`). A reference counts as shown when the provision (Act, Rules) or the stated page (other instruments) is among the six evidence items.
+
+| Measure | Result |
+| --- | --- |
+| Expected references shown | 41 of 302 (0.14); the records expect 7.5 references a case on average, more than the six slots |
+| Cases with every expected reference shown | 0 of 40 |
+| By instrument | Army Act 27 of 114; Army Rules 2 of 62; Regulations 8 of 67; Property Act 4 of 15; Tribunal Act 0 of 23; Entitlement Rules 0 of 21 |
+| By feature | procedural irregularity 2 of 48; historical law 4 of 43; straightforward 6 of 54; all others between 0.12 and 0.19 |
+| Cases where a definitive answer is inappropriate (9) | none drew an abstention, weak-match or not-held notice |
+| Clarifying question asked | never; every record lists missing information |
+| Time | median 15.8 s, longest 32.7 s |
+
+Reading: a narrative with several issues is the normal form of a real problem, and it is where the application is weakest. A long narrative performs worse than a short question (0.14 here against 0.32 on the 64 short questions) because the incidental words of the story dominate the search. This is the strongest evidence in this period for splitting the question into issues before retrieval, for showing results per issue, and for asking for missing facts first.
+
+The cases remain development material; the records are not legally validated.
 
 ## 4. OCR reliability
 
@@ -259,7 +273,7 @@ Disclosure: I wrote the question set and the must-have points; engineering produ
 
 ### 7.3 Reproducible defects, by user impact
 
-1. A multi-issue question never gets all its provisions: 0 of 22 fully covered in six items. Ask any question from the multi-issue group of the 64.
+1. A multi-issue question never gets all its provisions: 0 of 22 short questions and 0 of 40 case narratives fully covered in six items; on the narratives only 0.14 of expected references appear.
 2. Army Rules text is never quotable, so every procedural answer is discovery-only.
 3. OCR text with wrong numbers is shown without warning and marked reliable (section 4.2 examples).
 4. The provision search route returns almost nothing for a plain question (3 of 64).
@@ -268,7 +282,8 @@ Disclosure: I wrote the question set and the must-have points; engineering produ
 7. Rules 173 to 176 have no heading and no status.
 8. The 2008 Entitlement Rules file has 15 pages with no text.
 9. Some rule units carry Manual notes inside the rule text.
-10. No reply asks for the missing fact; the ambiguous questions are answered as if complete.
+10. No reply asks for the missing fact; ambiguous questions and all nine cases needing abstention are answered as if complete.
+11. The Armed Forces Tribunal Act and both Entitlement Rules editions were never shown in 40 cases that needed them 44 times.
 
 ## 8. Corpus gaps, by questions affected
 
