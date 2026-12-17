@@ -259,7 +259,7 @@ The sentence check does not make model answers safe. It kept a theft charge unde
 
 Can the arms be told apart?
 
-- X against statements: yes, both ways. Statements beat X on 5 to 6 questions (clause selection). X beats statements on 3 to 7 (coverage).
+- X against statements: yes, both ways. Statements beat X on 5 to 6 questions (clause selection). X beats statements on 2 to 7 (coverage).
 - S against K: 44 ties of 46 in each setting. K wins where the answer sits in a statement marked as changed law or qualified by a court, which S hides: field punishment removed in 1992, appeal to the Tribunal, the court reading of section 164(1). S wins once, where K's display cap cut the needed statement.
 
 Recommendations sent to engineering:
