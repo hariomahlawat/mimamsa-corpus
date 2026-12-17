@@ -1,0 +1,362 @@
+{
+ "record_kind": "kbuild_metadata_overlays_register",
+ "format": "mimamsa-kbuild-metadata-overlays/1",
+ "owner_decision": "Owner 2026-12-17: \"Proceed with the 28 metadata corrections where supported by the original sources. Do not infer legal applicability or authority status without evidence.\"",
+ "source": "legal_knowledge/audit_work/R11-METADATA/corrections_2026-12-17.jsonl (R1-D018, R1-D019)",
+ "checked": "2026-12-17 at corpus revision 0b5b2384: every row names the held copy (sha256 equal), the record still holds original_value, and the printed words are on the cited page of the held text (24 verbatim; the Navy regulation label and the Pension Regulations Part I cover and preface read on the page)",
+ "rows": [
+  {
+   "doc_id": "c13-g1-ar-post2022-246457",
+   "source_copy_sha256": "7a6c1b75700a461498bd669ca6db600aa7d03772cf9fff8e2495c6e8f02307bf",
+   "field": "issue_date",
+   "original_value": null,
+   "overlay_value": "2023-06-12",
+   "evidence": {
+    "page": 2,
+    "printed": "S.R.O. 19(E); New Delhi, the 12th June, 2023; section 12 of the Air Force Act, 1950"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-246457",
+   "source_copy_sha256": "7a6c1b75700a461498bd669ca6db600aa7d03772cf9fff8e2495c6e8f02307bf",
+   "field": "issuing_authority",
+   "original_value": null,
+   "overlay_value": "Ministry of Defence",
+   "evidence": {
+    "page": 2,
+    "printed": "S.R.O. 19(E); New Delhi, the 12th June, 2023; section 12 of the Air Force Act, 1950"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-246457",
+   "source_copy_sha256": "7a6c1b75700a461498bd669ca6db600aa7d03772cf9fff8e2495c6e8f02307bf",
+   "field": "number",
+   "original_value": null,
+   "overlay_value": "S.R.O. 19(E)",
+   "evidence": {
+    "page": 2,
+    "printed": "S.R.O. 19(E); New Delhi, the 12th June, 2023; section 12 of the Air Force Act, 1950"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-246457",
+   "source_copy_sha256": "7a6c1b75700a461498bd669ca6db600aa7d03772cf9fff8e2495c6e8f02307bf",
+   "field": "title",
+   "original_value": "DMA Part II s.4 Extraordinary 12-06-2023, possible Army Rules amendment (C5C-007)",
+   "overlay_value": "Notification under section 12 of the Air Force Act, 1950: females eligible for enrolment as Agniveervayu",
+   "evidence": {
+    "page": 2,
+    "printed": "S.R.O. 19(E); New Delhi, the 12th June, 2023; section 12 of the Air Force Act, 1950",
+    "title_basis": "descriptive; the instrument prints no title"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-254308",
+   "source_copy_sha256": "1a4c2cb12442d250aa19c70d3a959c382f0706e15d984452f59cc827d1295591",
+   "field": "issue_date",
+   "original_value": null,
+   "overlay_value": "2024-05-17",
+   "evidence": {
+    "page": 3,
+    "printed": "S.R.O 15(E); New Delhi, the 17th May, 2024; regulation 1(1)"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-254308",
+   "source_copy_sha256": "1a4c2cb12442d250aa19c70d3a959c382f0706e15d984452f59cc827d1295591",
+   "field": "issuing_authority",
+   "original_value": null,
+   "overlay_value": "Ministry of Defence",
+   "evidence": {
+    "page": 3,
+    "printed": "S.R.O 15(E); New Delhi, the 17th May, 2024; regulation 1(1)"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-254308",
+   "source_copy_sha256": "1a4c2cb12442d250aa19c70d3a959c382f0706e15d984452f59cc827d1295591",
+   "field": "number",
+   "original_value": null,
+   "overlay_value": "S.R.O. 15(E)",
+   "evidence": {
+    "page": 3,
+    "printed": "S.R.O 15(E); New Delhi, the 17th May, 2024; regulation 1(1)"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-254308",
+   "source_copy_sha256": "1a4c2cb12442d250aa19c70d3a959c382f0706e15d984452f59cc827d1295591",
+   "field": "title",
+   "original_value": "DMA SRO 15(E) 22-05-2024, possible Army Rules amendment (C5C-008)",
+   "overlay_value": "Naval Ceremonial, Conditions of Service and Miscellaneous (Amendment) Regulations, 2024",
+   "evidence": {
+    "page": 3,
+    "printed": "S.R.O 15(E); New Delhi, the 17th May, 2024; regulation 1(1)"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-273809",
+   "source_copy_sha256": "cc4f9d84515223c153769d5cb7e3cffa52955abac99a852048623aaa6f65d5ed",
+   "field": "issue_date",
+   "original_value": null,
+   "overlay_value": "2026-06-24",
+   "evidence": {
+    "page": 2,
+    "printed": "S.R.O. 10(E); New Delhi, the 24th June, 2026"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-273809",
+   "source_copy_sha256": "cc4f9d84515223c153769d5cb7e3cffa52955abac99a852048623aaa6f65d5ed",
+   "field": "issuing_authority",
+   "original_value": null,
+   "overlay_value": "Ministry of Defence",
+   "evidence": {
+    "page": 2,
+    "printed": "S.R.O. 10(E); New Delhi, the 24th June, 2026"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-273809",
+   "source_copy_sha256": "cc4f9d84515223c153769d5cb7e3cffa52955abac99a852048623aaa6f65d5ed",
+   "field": "number",
+   "original_value": null,
+   "overlay_value": "S.R.O. 10(E)",
+   "evidence": {
+    "page": 2,
+    "printed": "S.R.O. 10(E); New Delhi, the 24th June, 2026"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-273809",
+   "source_copy_sha256": "cc4f9d84515223c153769d5cb7e3cffa52955abac99a852048623aaa6f65d5ed",
+   "field": "title",
+   "original_value": "DMA SRO 10(E) 24-06-2026, possible Army Rules amendment (C5C-013)",
+   "overlay_value": "Notification appointing 24 June 2026 for serial number 16 of the Schedule to the Jan Vishwas (Amendment of Provisions) Act, 2026 (Reserve and Auxiliary Air Forces Act, 1952)",
+   "evidence": {
+    "page": 2,
+    "printed": "S.R.O. 10(E); New Delhi, the 24th June, 2026",
+    "title_basis": "descriptive; the instrument prints no title"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bns-comm-252353",
+   "source_copy_sha256": "dfcd5df23fb711f2996959b13ee6ff6bd32ed38be1e1f2d1c820cbba86e2a8c9",
+   "field": "issue_date",
+   "original_value": null,
+   "overlay_value": "2024-02-23",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 850(E); New Delhi, the 23rd February, 2024"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bns-comm-252353",
+   "source_copy_sha256": "dfcd5df23fb711f2996959b13ee6ff6bd32ed38be1e1f2d1c820cbba86e2a8c9",
+   "field": "issuing_authority",
+   "original_value": null,
+   "overlay_value": "Ministry of Home Affairs",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 850(E); New Delhi, the 23rd February, 2024"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bns-comm-252353",
+   "source_copy_sha256": "dfcd5df23fb711f2996959b13ee6ff6bd32ed38be1e1f2d1c820cbba86e2a8c9",
+   "field": "number",
+   "original_value": null,
+   "overlay_value": "S.O. 850(E)",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 850(E); New Delhi, the 23rd February, 2024"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bns-comm-252353",
+   "source_copy_sha256": "dfcd5df23fb711f2996959b13ee6ff6bd32ed38be1e1f2d1c820cbba86e2a8c9",
+   "field": "title",
+   "original_value": "BNS 2023 commencement notification, Gazette Extraordinary 24-02-2024 (C5C-023)",
+   "overlay_value": "Notification appointing 1 July 2024 for the Bharatiya Nyaya Sanhita, 2023, except section 106(2)",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 850(E); New Delhi, the 23rd February, 2024",
+    "title_basis": "descriptive; the instrument prints no title"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bnss-comm-252354",
+   "source_copy_sha256": "0db8a86a0cf41fbf5ee304ee84b8b145da0bd523af510baf351d79d051ef657d",
+   "field": "issue_date",
+   "original_value": null,
+   "overlay_value": "2024-02-23",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 848(E); New Delhi, the 23rd February, 2024"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bnss-comm-252354",
+   "source_copy_sha256": "0db8a86a0cf41fbf5ee304ee84b8b145da0bd523af510baf351d79d051ef657d",
+   "field": "issuing_authority",
+   "original_value": null,
+   "overlay_value": "Ministry of Home Affairs",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 848(E); New Delhi, the 23rd February, 2024"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bnss-comm-252354",
+   "source_copy_sha256": "0db8a86a0cf41fbf5ee304ee84b8b145da0bd523af510baf351d79d051ef657d",
+   "field": "number",
+   "original_value": null,
+   "overlay_value": "S.O. 848(E)",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 848(E); New Delhi, the 23rd February, 2024"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bnss-comm-252354",
+   "source_copy_sha256": "0db8a86a0cf41fbf5ee304ee84b8b145da0bd523af510baf351d79d051ef657d",
+   "field": "title",
+   "original_value": "BNSS 2023 commencement notification, Gazette Extraordinary 24-02-2024 (C5C-021)",
+   "overlay_value": "Notification appointing 1 July 2024 for the Bharatiya Nagarik Suraksha Sanhita, 2023, except the First Schedule entry for section 106(2) of the Bharatiya Nyaya Sanhita",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 848(E); New Delhi, the 23rd February, 2024",
+    "title_basis": "descriptive; the instrument prints no title"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bsa-comm-252352",
+   "source_copy_sha256": "fde9e9722eb4c01375525c2a30442903371913f4199b8cef1d031535d88228e7",
+   "field": "issue_date",
+   "original_value": null,
+   "overlay_value": "2024-02-23",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 849(E); New Delhi, the 23rd February, 2024"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bsa-comm-252352",
+   "source_copy_sha256": "fde9e9722eb4c01375525c2a30442903371913f4199b8cef1d031535d88228e7",
+   "field": "issuing_authority",
+   "original_value": null,
+   "overlay_value": "Ministry of Home Affairs",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 849(E); New Delhi, the 23rd February, 2024"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bsa-comm-252352",
+   "source_copy_sha256": "fde9e9722eb4c01375525c2a30442903371913f4199b8cef1d031535d88228e7",
+   "field": "number",
+   "original_value": null,
+   "overlay_value": "S.O. 849(E)",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 849(E); New Delhi, the 23rd February, 2024"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "c13-g1-bsa-comm-252352",
+   "source_copy_sha256": "fde9e9722eb4c01375525c2a30442903371913f4199b8cef1d031535d88228e7",
+   "field": "title",
+   "original_value": "BSA 2023 commencement notification, Gazette Extraordinary 24-02-2024 (C5C-022)",
+   "overlay_value": "Notification appointing 1 July 2024 for the Bharatiya Sakshya Adhiniyam, 2023",
+   "evidence": {
+    "page": 2,
+    "printed": "S.O. 849(E); New Delhi, the 23rd February, 2024",
+    "title_basis": "descriptive; the instrument prints no title"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "ca01-cda-army-pension-part-i",
+   "source_copy_sha256": "82717d4e0f5137efdb6a3ff6ddea82a2afdbb14ca0fb61b9c3bd64f2a7a1cf76",
+   "field": "doc_type",
+   "original_value": "judgment",
+   "overlay_value": "regulations",
+   "evidence": {
+    "page": [
+     1,
+     3
+    ],
+    "printed": "Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence. Preface para 3: take effect from 1st July, 2008"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "ca01-cda-army-pension-part-i",
+   "source_copy_sha256": "82717d4e0f5137efdb6a3ff6ddea82a2afdbb14ca0fb61b9c3bd64f2a7a1cf76",
+   "field": "effective_date",
+   "original_value": null,
+   "overlay_value": "2008-07-01",
+   "evidence": {
+    "page": [
+     1,
+     3
+    ],
+    "printed": "Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence. Preface para 3: take effect from 1st July, 2008"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "ca01-cda-army-pension-part-i",
+   "source_copy_sha256": "82717d4e0f5137efdb6a3ff6ddea82a2afdbb14ca0fb61b9c3bd64f2a7a1cf76",
+   "field": "issuing_authority",
+   "original_value": null,
+   "overlay_value": "Ministry of Defence",
+   "evidence": {
+    "page": [
+     1,
+     3
+    ],
+    "printed": "Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence. Preface para 3: take effect from 1st July, 2008"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  },
+  {
+   "doc_id": "ca01-cda-army-pension-part-i",
+   "source_copy_sha256": "82717d4e0f5137efdb6a3ff6ddea82a2afdbb14ca0fb61b9c3bd64f2a7a1cf76",
+   "field": "title",
+   "original_value": "(untitled; see curation_note)",
+   "overlay_value": "Pension Regulations for the Army, Part I (2008)",
+   "evidence": {
+    "page": [
+     1,
+     3
+    ],
+    "printed": "Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence. Preface para 3: take effect from 1st July, 2008"
+   },
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+  }
+ ]
+}

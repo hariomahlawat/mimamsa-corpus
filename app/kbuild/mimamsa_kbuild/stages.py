@@ -31,7 +31,7 @@ from . import REPO, VERSION
 from . import build_inputs
 from . import delta as deltamod
 from . import generations as genmod
-from . import completeness_register, held_copies
+from . import completeness_register, held_copies, metadata_overlays
 from . import miml_integration as miml
 from . import page_format
 from . import real_corpus
@@ -110,6 +110,10 @@ def context_issues(ctx: BuildContext) -> list[dict]:
         completeness_register.load_pinned(ctx.spec, INPUT_REPO)
     except BuildRefused as exc:
         out.append({"code": exc.code, "message": exc.message})
+    try:
+        metadata_overlays.load_pinned(ctx.spec, INPUT_REPO)
+    except BuildRefused as exc:
+        out.append({"code": exc.code, "message": exc.message})
     return out
 
 
@@ -133,7 +137,8 @@ def s0_spec(ctx: BuildContext, work: Path) -> None:
         "miml_binding": {"file": miml.BINDING_FILE, "binding_sha256": binding["binding_sha256"],
                          "corpus_revision": binding["corpus_revision"], "spec_pin": binding["spec_pin"]["status"]},
         **({"held_copies_sha256": held_copies.pin(ctx.spec)} if held_copies.pin(ctx.spec) else {}),
-        **({"completeness_register_sha256": completeness_register.pin(ctx.spec)} if completeness_register.pin(ctx.spec) else {})}))
+        **({"completeness_register_sha256": completeness_register.pin(ctx.spec)} if completeness_register.pin(ctx.spec) else {}),
+        **({"metadata_overlays_sha256": metadata_overlays.pin(ctx.spec)} if metadata_overlays.pin(ctx.spec) else {})}))
 
 
 def s0_fresh(ctx: BuildContext) -> bool:
@@ -348,8 +353,9 @@ def collect_inventory(ctx: BuildContext, *, dry_run: bool = False, offline: bool
     page_pin = real_corpus.plan_pin(spec, page_format.TOOL)
     held_pin = held_copies.pin(spec)
     comp_pin = completeness_register.pin(spec)
+    ovl_pin = metadata_overlays.pin(spec)
     wanted = list(LOCAL_INPUTS) + ([PAGE_CONFIG] if page_pin else []) + ([held_copies.CONFIG] if held_pin else []) \
-        + ([completeness_register.CONFIG] if comp_pin else []) \
+        + ([completeness_register.CONFIG] if comp_pin else []) + ([metadata_overlays.CONFIG] if ovl_pin else []) \
         + (real_corpus.CONVERSION_LOCAL_INPUTS if plan else [])
     for name, rel in wanted:
         p = INPUT_REPO / rel
@@ -367,6 +373,8 @@ def collect_inventory(ctx: BuildContext, *, dry_run: bool = False, offline: bool
         _refuse("BUILD_PIN_MISMATCH", f"held-copies register does not hash to the spec pin (tool {held_copies.TOOL})", "S1")
     if comp_pin and next(x for x in local if x["name"] == completeness_register.CONFIG[0])["sha256"] != comp_pin:
         _refuse("BUILD_PIN_MISMATCH", f"completeness register does not hash to the spec pin (tool {completeness_register.TOOL})", "S1")
+    if ovl_pin and next(x for x in local if x["name"] == metadata_overlays.CONFIG[0])["sha256"] != ovl_pin:
+        _refuse("BUILD_PIN_MISMATCH", f"metadata-overlay register does not hash to the spec pin (tool {metadata_overlays.TOOL})", "S1")
     code = build_inputs.code_inventory(INPUT_REPO)
     if dry_run and (ctx.dev_key_path is None or not Path(ctx.dev_key_path).is_file()):
         dev = None   # a dry run never creates a key
@@ -735,9 +743,20 @@ def convert_real(ctx: BuildContext, inp: "Inputs", work: Path) -> dict:
         if sha256_bytes(data) != comp_pin:
             _refuse("BUILD_INPUT_HASH", "cached completeness register does not hash to its pin", "S2")
         established = completeness_register.parse(data, "S2")
+    overlays = None
+    ovl_pin = metadata_overlays.pin(ctx.spec)
+    if ovl_pin:
+        name = metadata_overlays.CONFIG[0]
+        if name not in inp._loc or inp._loc[name]["sha256"] != ovl_pin:
+            _refuse("BUILD_PIN_MISMATCH", f"metadata-overlay register in the S1 inventory is not the spec pin (tool {metadata_overlays.TOOL})", "S2")
+        data = inp.local(name)
+        if sha256_bytes(data) != ovl_pin:
+            _refuse("BUILD_INPUT_HASH", "cached metadata-overlay register does not hash to its pin", "S2")
+        overlays = metadata_overlays.parse(data, "S2")
     files, rep = real_corpus.convert_canonical(plan, reader(c["repo"], c["revision"]), lambda n: str(inp.local_path(n)),
                                                register=inp.register, v7_shas=v7_shas,
-                                               eligible_c16=eligible_c16_keys(g_adms), held=held, established=established)
+                                               eligible_c16=eligible_c16_keys(g_adms), held=held, established=established,
+                                               overlays=overlays)
     v1_files = {p[3:]: (data if isinstance(data, str) else _put_blob(work, inp, data)) for p, data in sorted(files.items())}
     report = {"canonical": rep, "v7": v7_reports,
               "restricted_skipped_before_download": inp.inv["layout"]["restricted_skipped_before_download"],
