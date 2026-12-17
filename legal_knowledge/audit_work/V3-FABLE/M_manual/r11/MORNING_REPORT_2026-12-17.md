@@ -108,6 +108,24 @@ Engineering replaced the phrase table as the main route with search by meaning o
 - Set P is now released to engineering as development material. Sets Q (26) and V (22) stay closed. Formal acceptance sets remain unrun.
 - Written answers are still not assessed; the 26 questions and the rubric are with engineering for the next run.
 
+### Written answers: first assessment (17 December, 26 development questions, two settings)
+
+Engineering ran the 26 questions with written answers on, in the evaluation harness only, on commit 1690f804 in two lettered settings. I graded against the rubric frozen beforehand. I could guess which setting was which from the passages, so this was not blind.
+
+| | Setting A | Setting B |
+|---|---|---|
+| Answers written (of 26) | 7 | 6 |
+| Acceptable | 0 | 1 |
+| Usable with caution | 2 | 3 |
+| Unacceptable | 5 | 2 |
+
+- The written answers are not usable as they stand. Each is one sentence.
+- One answer gives a sentence limit of seven years where the section it cites says one year or three months. One gives a confident yes on a subject the library does not hold. One answers a question on pardon from the section on confirmation and adds a condition that is not in the cited text.
+- The sentence check passed all of these.
+- Better passages did not give better answers: the setting with the better passages has more wrong statements. The fault is in the writing step and its check, not in retrieval.
+- On about half of the questions with no answer, the right provision was the first or second passage, so the model declined where the text answered. Declining was right on the two questions the library cannot answer.
+- The one acceptable answer is a near-verbatim quotation of the governing clause.
+
 ## Verified findings
 
 1. **RC-3 states something untrue about its own library (defect R1-D020, confirmed independently).** The RC-3 library holds all three commencement notifications for the 2023 codes; the RC-3 source at 13767a33 has a fixed sentence saying none is identified (`StatuteRelations.cs` line 98) and a second statement to the same effect (`EvidenceAssessor.cs` line 128). Engineering reported one sentence; the second is put to it.
@@ -161,6 +179,8 @@ Counts are exact-phrase searches on the RC-3 library (5,138 documents).
 Also waiting: 24 pension and disability files approved for ingestion, pending the owner's answer in the engineering session.
 
 ## Recommendations
+
+- Written answers (owner decision PD-AI-02): do not turn them on in the application with the present model and check. If pursued, have the assistant quote the governing clause and name the passage, and check every figure against the cited passage before a sentence is shown.
 
 1. Approve or refuse the private index rebuild, and decide whether the owner-supplied Regulations may count as a comparison source for the leak check. Everything else waits on this.
 2. Have engineering add a plain signal when none of the shown passages is on the point; at present poor results look the same as good ones.
