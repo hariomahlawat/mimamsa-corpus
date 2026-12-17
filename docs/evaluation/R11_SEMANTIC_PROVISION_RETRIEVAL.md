@@ -42,7 +42,7 @@ Reused words do not explain the gain. Of the 110 questions, 87 share no content 
 - All expected answers are Acts or Rules, so effects on questions answered only by Regulations were not measured.
 - Whole-answer runs had no local language model; the application uses one to plan searches. The closed test on the running application measures that.
 - The held-back questions were scored twice for this method (once offline, once for the final build), counts only.
-- No signal tried separates hits from misses well (best area under the curve about 0.74). When the first two provisions are nearly level the reply says so and asks the reader to read them all. It is not an error detector: 46 of 71 development misses and 37 of 115 hits.
+- No signal tried separates hits from misses well (best area under the curve about 0.74), so with meaning search on the reply carries no "may not answer" warning. A notice for nearly tied provisions was tried and removed: in the closed check it appeared on 4 of 17 hits and 3 of 9 others.
 
 ## Independent closed check (separate evaluator, build 1690f804, not blind)
 - 24 unseen plain-English questions: 14 good, 1 mixed, 9 poor (before: 7, 0, 17). Two went backwards. These questions are now development material.
@@ -50,8 +50,13 @@ Reused words do not explain the gain. Of the 110 questions, 87 share no content 
 - Changes made after it: the reply says when no service is stated, and names the governing Act of another force when it is not held. These have not yet had a closed check.
 - Seven passages instead of six recovered 1 more of 159 development questions and was not adopted.
 
+## Second independent closed check (build 15d32246, not blind)
+- 26 further unseen plain-English questions: expected provision in the first three passages on 17, later among the passages on 1, only in the "also close" list on 1, nowhere on 7. Three of the four Army Rules questions were missed.
+- The earlier service set again: 19 of 22 pass (before 15; no longer a clean check of the notices). A new service set: 11 of 14.
+- All 4 questions stating no service carry the line saying so, and all 4 about other forces name the right Act as not held. The Navy shown only by a trade word was missed on both sets.
+
 ## "Also close to your question"
-The reply now lists the next three closest Act or Rules provisions by heading, under the passages. On 159 development questions the passages show the expected provision for 106 and the list alone has it for 15 more. No passage is displaced. The list is not evidence and is not counted as shown.
+The reply now lists the next three closest Act or Rules provisions by heading, under the passages. On 159 development questions the passages show the expected provision for 106 and the list alone has it for 15 more. No passage is displaced. The closed check found less: 1 of 8. The list is not evidence and is not counted as shown.
 
 The Manual's cross-references were tried as a score for provisions one link from the first three. On 186 questions the smallest boost gained 5 and lost 3; larger ones lost more than they gained on the transfer set. Not adopted. Three linked provisions recovered 10 of 71 misses, the next three by rank 24.
 
