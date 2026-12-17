@@ -59,3 +59,28 @@ Preliminary only: the text of pages 47 and 48 seen in the answer test read corre
 - Quote a Guide page that has text, naming the edition and the Guide page number beside the PDF page.
 - Say that earlier guides are not held.
 - Not state that the Guide governs a particular claim.
+
+## 7. Extraction-accuracy result (17 December 2026, night)
+
+The plan in section 4 was carried out on the text the development app serves for this document (per-page text route, method recorded by the app as OCR, none of the pages flagged low confidence).
+
+- **Sample:** 20 pages drawn with a fixed seed (the first eight hex digits of the file hash) from the 137 text pages other than 47 and 48, plus 47 and 48: PDF pages 37, 40, 41, 42, 47, 48, 56, 74, 85, 90, 100, 110, 123, 130, 137, 145, 154, 155, 159, 160, 166, 176.
+- **Reader:** an independent AI reader compared each page's text with its 130-dpi image and applied the pass rule. I then checked one reported number error myself against a 200-dpi image and confirm it. This is AI reading, not human proofreading.
+- **Result: 7 pages pass, 15 fail. The part fails the pass mark (three failing pages).** Read leniently (letter labels not counted as numbers) it is 9 pass, 13 fail.
+- **Where the errors are:**
+  - Contents pages (37, 40, 41, 42): wrong page and paragraph numbers on every one.
+  - Tables and forms (74, 85, 137, 155, 159, 176): cell values lost or wrong; one dropped line; on 176 eight wrong values and a moved row.
+  - Numbers in running text: on 137 a worked example's composite percentage is wrong in the text (confirmed by me); on 100 a letter number has a wrong first digit; on 154 the "at least" and "at most" signs are lost and one became a digit.
+  - Paragraph and sub-paragraph labels (47, 90, 100, 123, 130, 154): for example a third item labelled as a second.
+  - Roman numerals are regularly misread.
+- **Where it is clean:** running prose. Pages 48, 110, 145, 166 have no number error and at most one trivial word difference; 56 and 160 are complete but interleave table columns.
+- **Not flagged by the pipeline:** all 22 pages are served as ordinary confidence, so the confidence flag does not find these pages.
+
+### Recommendation
+
+1. Do not clear the Guide for quotation on the present text. An answer quoting it could carry a wrong percentage or paragraph number with nothing to warn the reader.
+2. Keep it searchable for discovery, as now, with the page image one click away; the image is right where the text is wrong.
+3. If quotation is wanted, the route is a second extraction at higher resolution with table handling, then the same sample re-read plus a fresh sample, and human proofreading of every table, contents and form page. Prose-only pages could be cleared page by page after a human reads them; the per-page-range state asked of engineering makes that possible.
+4. The same check should be run on any OCR document before it is made quotable: the per-page confidence flag did not catch a single failing page here.
+
+Scratch evidence (outside the repository): per-page report, sha256 aee3d29e985844ad2bf28dd99afe29bb2c1d519484d0d46c50fbd1ad942cc361.
