@@ -18,14 +18,15 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
     readonly int _units;
     readonly float[][][] _service;
     readonly bool _servicesKnown;
+    readonly bool _ownsEmbedder;
     (string Text, float[] Vector) _last = ("", []);
     readonly Lock _gate = new();
     public string Description { get; }
     public int Embedded { get; }
     public int Texts => _owner.Length;
 
-    ProvisionMeaning(E5Embedder emb, float[] vec, int[] owner, int units, float[][][] service, string label, int embedded)
-    { _emb = emb; _vec = vec; _owner = owner; _units = units; _service = service; Description = label; Embedded = embedded; _servicesKnown = emb.ModelSha256 == CentredFor; }
+    ProvisionMeaning(E5Embedder emb, float[] vec, int[] owner, int units, float[][][] service, string label, int embedded, bool ownsEmbedder)
+    { _emb = emb; _ownsEmbedder = ownsEmbedder; _vec = vec; _owner = owner; _units = units; _service = service; Description = label; Embedded = embedded; _servicesKnown = emb.ModelSha256 == CentredFor; }
 
     [GeneratedRegex(@"(?=(?<![\w(])\((?:\d{1,2}[A-Z]?|[a-z]{1,2}|[ivx]{1,5})\)\s)")]
     private static partial Regex ClauseStart();
@@ -47,8 +48,8 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
     }
     static string Cut(string s) => s.Length > MaxChars ? s[..MaxChars] : s;
 
-    /// `notes`: the Manual's notes by provision ("s.39" = Army Act, "r.22" = Army Rules); null when none are held.
-    public static ProvisionMeaning Build(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string? cacheDir, string modelLabel, int batch = 16, Action<string>? log = null)
+    /// The texts embedded for a provision index, in order, with the unit each belongs to.
+    public static (List<string> Texts, List<int> Owner) TextsFor(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes)
     {
         var texts = new List<string>(); var owner = new List<int>();
         for (int u = 0; u < pi.Count; u++)
@@ -60,24 +61,70 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
             for (int i = 0; i < Math.Min(n.Length, NoteChars); i += MaxChars)
             { texts.Add(emb.PassagePrefix + unit.Heading + ". " + n.Substring(i, Math.Min(MaxChars, n.Length - i))); owner.Add(u); }
         }
+        return (texts, owner);
+    }
+
+    /// `notes`: the Manual's notes by provision ("s.39" = Army Act, "r.22" = Army Rules); null when none are held.
+    /// `cacheDir`: embeds what the cache lacks (development; start-up waits for it). Use Load on a site.
+    public static ProvisionMeaning Build(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string? cacheDir, string modelLabel, int batch = 16, Action<string>? log = null)
+    {
         string? path = cacheDir is null ? null : Path.Combine(cacheDir, $"meaning-{emb.ModelSha256[..12]}.mvs");
         if (path is not null) Directory.CreateDirectory(cacheDir!);
+        return Embed(pi, emb, notes, path, keepOthers: false, modelLabel, batch, log, ownsEmbedder: true);
+    }
+
+    /// Writes (or extends) a vector file for this index on a build machine, keeping vectors already in it, so one file can serve
+    /// the current generation and the next. Returns the file's SHA-256, which a site pins (Meaning:VectorsSha256).
+    public static string WriteVectors(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string path, int batch = 16, Action<string>? log = null)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+        Embed(pi, emb, notes, path, keepOthers: true, "build", batch, log, ownsEmbedder: false);
+        using var f = File.OpenRead(path);
+        return Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(f));
+    }
+
+    /// For a site: never embeds provision text. The vector file must match its pinned SHA-256 and hold every text of this index;
+    /// otherwise null and why (the assistant then searches by words only). The embedder is shared and is not disposed here.
+    public static (ProvisionMeaning? Meaning, string? Why) Load(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string path, string pinnedSha256, string modelLabel)
+    {
+        if (!File.Exists(path)) return (null, "vector file missing");
+        var bytes = File.ReadAllBytes(path);
+        if (!string.Equals(Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(bytes)), pinnedSha256, StringComparison.OrdinalIgnoreCase))
+            return (null, "vector file does not match its pinned SHA-256");
+        var store = VectorStore.FromBytes(bytes, emb.Dim);
+        if (store.LoadIssue is { } issue) return (null, "vector file " + issue);
+        var (texts, owner) = TextsFor(pi, emb, notes);
+        var keys = texts.Select(t => VectorStore.Key(emb.ModelSha256, MaxTokens, t)).ToArray();
+        int lacking = keys.Count(k => !store.TryGet(k, out _));
+        if (lacking > 0) return (null, $"vector file lacks {lacking} of {texts.Count} texts of this generation");
+        return (Assemble(emb, store, keys, owner, pi.Count, modelLabel, 0, ownsEmbedder: false), null);
+    }
+
+    static ProvisionMeaning Embed(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string? path, bool keepOthers, string modelLabel, int batch, Action<string>? log, bool ownsEmbedder)
+    {
+        var (texts, owner) = TextsFor(pi, emb, notes);
         var store = path is null ? new VectorStore(emb.Dim) : VectorStore.Load(path, emb.Dim);
         var keys = texts.Select(t => VectorStore.Key(emb.ModelSha256, MaxTokens, t)).ToArray();
         var missing = Enumerable.Range(0, texts.Count).Where(i => !store.TryGet(keys[i], out _)).DistinctBy(i => keys[i]).OrderBy(i => texts[i].Length).ToList();
         log?.Invoke($"provision meaning: {texts.Count} texts, {missing.Count} to embed");
+        IEnumerable<UInt128> Kept() => keepOthers ? store.Keys().Concat(keys).Distinct().ToList() : keys.Where(k => store.TryGet(k, out _)).Distinct();
         for (int s = 0, since = 0; s < missing.Count; s += batch)
         {
             var idx = missing.Skip(s).Take(batch).ToList();
             var e = emb.Embed(idx.Select(i => texts[i]).ToList(), MaxTokens);
             for (int j = 0; j < idx.Count; j++) store.Put(keys[idx[j]], e[j]);
-            if (path is not null && (since += idx.Count) >= 1000) { store.Save(path, keys.Where(k => store.TryGet(k, out _)).Distinct()); since = 0; log?.Invoke($"provision meaning: {s + idx.Count}/{missing.Count} embedded"); }
+            if (path is not null && (since += idx.Count) >= 1000) { store.Save(path, Kept()); since = 0; log?.Invoke($"provision meaning: {s + idx.Count}/{missing.Count} embedded"); }
         }
-        if (path is not null && missing.Count > 0) store.Save(path, keys.Distinct());
-        var vec = new float[(long)texts.Count * emb.Dim];
-        for (int i = 0; i < texts.Count; i++) { store.TryGet(keys[i], out var v); Array.Copy(v, 0, vec, (long)i * emb.Dim, emb.Dim); }
+        if (path is not null && (missing.Count > 0 || !File.Exists(path))) store.Save(path, keepOthers ? Kept() : keys.Distinct());
+        return Assemble(emb, store, keys, owner, pi.Count, modelLabel, missing.Count, ownsEmbedder);
+    }
+
+    static ProvisionMeaning Assemble(E5Embedder emb, VectorStore store, UInt128[] keys, List<int> owner, int units, string modelLabel, int embedded, bool ownsEmbedder)
+    {
+        var vec = new float[(long)keys.Length * emb.Dim];
+        for (int i = 0; i < keys.Length; i++) { store.TryGet(keys[i], out var v); Array.Copy(v, 0, vec, (long)i * emb.Dim, emb.Dim); }
         var service = ServiceScenes.Select(g => emb.Embed(g.Select(t => emb.QueryPrefix + t).ToList(), MaxTokens)).ToArray();
-        return new ProvisionMeaning(emb, vec, owner.ToArray(), pi.Count, service, $"{modelLabel} ({emb.Device})", missing.Count);
+        return new ProvisionMeaning(emb, vec, owner.ToArray(), units, service, $"{modelLabel} ({emb.Device})", embedded, ownsEmbedder);
     }
 
     float[] Query(string text)
@@ -128,5 +175,5 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
         return Scenes[top].Service is "navy" or "airforce" && near[top] - near.Where((_, i) => i != top).Max() >= ServiceMargin ? Scenes[top].Service : null;
     }
 
-    public void Dispose() => _emb.Dispose();
+    public void Dispose() { if (_ownsEmbedder) _emb.Dispose(); }
 }
