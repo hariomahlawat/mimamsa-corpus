@@ -1,0 +1,12 @@
+{
+ "branch": "stream-a-mkr2",
+ "decided_by": "owner",
+ "decided_on": "2026-12-17",
+ "decision_text": "Owner approved qualification and development corpus ingestion of the 24 pension and disability files (2026-12-17); earlier approvals of 2026-12-16 unchanged",
+ "not": "not a release candidate, production approval, legal authority promotion or publication; RC-3 is unchanged",
+ "record_kind": "owner_revision_pin",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "revision": "0b5b2384079853918a2793c10bb22dfbdf09d1a4",
+ "revision_status": "pinned_for_local_development",
+ "scope": "the mkr3c selection (5,478 documents, unchanged) plus the 24 files of r11_2026-12-17_pension24 (23 Ministry of Defence / Department of Ex-Servicemen Welfare letters and the Pension Regulations for the Army, Part II, 2008); rules-criminal-courts-court-martial-adjustment-1978 stays out (PD-R11-01)"
+}

@@ -308,7 +308,7 @@ def _build_sample():
 
 def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[str],
                       eligible_c16: frozenset | set = frozenset(), held=None,
-                      established=None) -> tuple[dict[str, bytes | str], dict]:
+                      established=None, overlays=None) -> tuple[dict[str, bytes | str], dict]:
     # eligible_c16: (doc_id, sha256) with an eligible effective admission in a pinned producer generation. Only those
     # v7-candidate copies keep their v1 publication (B01 §5.3, mimamsa_contract.c16.legacy); every other stays STAGED.
     """Canonical HF layout -> v1 layout files {v1 path: bytes, or the sha256 of bytes already in the S1 cache}, plus a report. `read(path)` returns the cached bytes
@@ -331,7 +331,12 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     which leaves every record and the report exactly as without it): a converted copy is set completeness COMPLETE
     only when its (doc_id, sha256) is listed, the listed bytes and page count equal this build's own, and this build's
     own F-2 class is COMPLETE_TAIL (method CQ-1); it is listed under `completeness_established`. A listed doc_id that
-    fails any of these keeps its record unchanged and is listed under `completeness_register_not_applied`."""
+    fails any of these keeps its record unchanged and is listed under `completeness_register_not_applied`.
+
+    `overlays` (a `metadata_overlays.OverlayRegister`, pinned by the spec; None when the spec pins none, which leaves
+    every record and the report exactly as without it): a row is applied to the metadata record before the document
+    record is made, only for its exact source copy and only while the field still holds the row's original value; each
+    row is listed under `metadata_overlays_applied` or `metadata_overlays_not_applied` with the reason."""
     bs = _build_sample()
     from mimamsa_importer.importer import _split_pages
     c = plan["canonical"]
@@ -342,6 +347,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     held_out, held_keys = [], set()
     est_out, est_keys, est_refused, est_text_layer = [], set(), [], []
     derived_by_doc = {}
+    ovl_applied, ovl_refused = [], []
     for did in c["doc_ids"]:
         r = rows.get(did)
         mb = read(f"data/meta/{did}.json") if r else None
@@ -386,7 +392,18 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
             dropped.append({"doc_id": did, "reason": why})
             continue
         h = r["sha256"]
+        ovl_a = []
+        if overlays is not None:
+            # only now, after the verified bytes and the held-copies check: a row for a copy that is dropped or held
+            # stays not_reached instead of being reported as applied (Codex review, PR 146)
+            meta, ovl_a, n = overlays.apply(meta, did, h)
+            ovl_applied += ovl_a
+            ovl_refused += n
         doc = bs.document_record(meta, data, phys, raw, rev)
+        if any(x["field"] == "doc_type" for x in ovl_a):
+            # the shared document_record allowlist omits doc_type; keep the classification's origin on the record that
+            # carries an overlaid doc_type (records without one are unchanged byte for byte)
+            doc["field_origin"]["doc_type"] = meta["field_provenance"]["doc_type"]
         tail = pdf_completeness.classify(data)
         if tail["class"] == pdf_completeness.TRUNCATED:
             pdf_completeness.mark_truncated(doc, tail)
@@ -464,6 +481,9 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
                "completeness_register_not_applied": sorted(est_refused, key=lambda x: x["doc_id"]),
                "completeness_register_text_layer": sorted(est_text_layer, key=lambda x: x["doc_id"]),
                "completeness_register": established.summary(est_keys, est_refused)} if established is not None else {}),
+           **({"metadata_overlays_applied": sorted(ovl_applied, key=lambda x: (x["doc_id"], x["field"])),
+               "metadata_overlays_not_applied": sorted(ovl_refused, key=lambda x: (x["doc_id"], x["field"])),
+               "metadata_overlays": overlays.summary(ovl_applied, ovl_refused)} if overlays is not None else {}),
            "candidates": {"total": len(cands), "a2_outcomes": sum(x["candidate_type"] == "outcome" for x in cands),
                           "a5_graph_edges": sum(x["candidate_type"] == "graph_edge" for x in cands)},
            "research": {"a4_provision_versions": len(a4)},

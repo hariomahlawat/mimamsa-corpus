@@ -1,0 +1,14 @@
+{
+ "base_rows": 8495,
+ "added": [
+  [
+   "<PUBLIC_REFRESH_C>/owner_exception_text_continuous/regulations-army-1987-vol-1.txt",
+   "d4ebd8a0aa2da1b3d6e30c1d2c82dae3cba15260b3d24af74c57c0dd6666b17b"
+  ],
+  [
+   "<PUBLIC_REFRESH_C>/owner_exception_text_continuous/regulations-army-1987-vol-2.txt",
+   "d1be6759b6a642cd4f306f222ba2fac456c5ef34c379443a0c9188c086981435"
+  ]
+ ],
+ "tsv_sha256": "d920111632d62c8fb511ffee3e148a0cb44fc8749165410e7d57a3be737531a9"
+}
