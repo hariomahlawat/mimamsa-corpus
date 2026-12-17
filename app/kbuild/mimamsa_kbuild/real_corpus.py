@@ -28,7 +28,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import REPO, completeness_register, held_copies, pdf_completeness, text_layer
+from . import REPO, completeness_register, held_copies, page_format, pdf_completeness, text_corrections, text_layer
 from .errors import BuildRefused
 from .fsutil import sha256_bytes
 
@@ -308,7 +308,7 @@ def _build_sample():
 
 def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[str],
                       eligible_c16: frozenset | set = frozenset(), held=None,
-                      established=None, overlays=None) -> tuple[dict[str, bytes | str], dict]:
+                      established=None, overlays=None, corrections=None) -> tuple[dict[str, bytes | str], dict]:
     # eligible_c16: (doc_id, sha256) with an eligible effective admission in a pinned producer generation. Only those
     # v7-candidate copies keep their v1 publication (B01 §5.3, mimamsa_contract.c16.legacy); every other stays STAGED.
     """Canonical HF layout -> v1 layout files {v1 path: bytes, or the sha256 of bytes already in the S1 cache}, plus a report. `read(path)` returns the cached bytes
@@ -336,7 +336,12 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     `overlays` (a `metadata_overlays.OverlayRegister`, pinned by the spec; None when the spec pins none, which leaves
     every record and the report exactly as without it): a row is applied to the metadata record before the document
     record is made, only for its exact source copy and only while the field still holds the row's original value; each
-    row is listed under `metadata_overlays_applied` or `metadata_overlays_not_applied` with the reason."""
+    row is listed under `metadata_overlays_applied` or `metadata_overlays_not_applied` with the reason.
+
+    `corrections` (a `text_corrections.CorrectionRegister`, pinned by the spec; None when the spec pins none, which leaves
+    every record and the report exactly as without it): approved TC-1 page corrections replace the extracted page text of
+    the exact copy (verified sha256, and page text hashing to the pinned original) BEFORE the derived record is built;
+    each is listed under `text_corrections_applied` or `text_corrections_not_applied` with the reason."""
     bs = _build_sample()
     from mimamsa_importer.importer import _split_pages
     c = plan["canonical"]
@@ -347,6 +352,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     held_out, held_keys = [], set()
     est_out, est_keys, est_refused, est_text_layer = [], set(), [], []
     derived_by_doc = {}
+    tc_all_applied, tc_all_refused = [], []
     ovl_applied, ovl_refused = [], []
     for did in c["doc_ids"]:
         r = rows.get(did)
@@ -396,6 +402,22 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
             dropped.append({"doc_id": did, "reason": why})
             continue
         h = r["sha256"]
+        tc_applied = []
+        if corrections is not None:
+            # TC-1: approved corrections of this exact copy's page text, before anything is derived from it
+            new_pages, a, n = corrections.apply(did, h, pages_txt, phys)
+            if a and ((did, h) in eligible_c16 or h in v7_shas):
+                # a C16-governed copy is served only with its G06-verified derivative: a corrected text needs a new
+                # admission, so it is not corrected here (reported, never silently)
+                n = n + [{**x, "reason": "C16_GOVERNED_NEEDS_NEW_ADMISSION"} for x in a]; a = []
+            if a:
+                new_text = page_format.render(new_pages).encode("utf-8")
+                if _split_pages(new_text.decode("utf-8")) != new_pages:   # fail closed: the render must round-trip
+                    n = n + [{**x, "reason": "RENDER_ROUNDTRIP"} for x in a]; a = []
+                else:
+                    pages_txt, text = new_pages, new_text
+            tc_applied = a
+            tc_all_applied.extend(a); tc_all_refused.extend(n)
         doc = bs.document_record(meta, data, phys, raw, rev)
         tail = pdf_completeness.classify(data)
         if tail["class"] == pdf_completeness.TRUNCATED:
@@ -436,10 +458,13 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
         if tail["class"] == pdf_completeness.TRUNCATED:
             # V3A-03: text of a copy truncated at source is never offered as a quotation (discovery only)
             d["quoting_permitted"] = False
+        if tc_applied:
+            text_corrections.mark_pages(d, tc_applied, corrections.sha256)
         docs.append(doc)
         derived.append(d)
         # already in the S1 cache: referenced by sha256 (not held in memory for the whole selection)
-        out[f"v1/{text_path}"] = d["text_sha256"]
+        # TC-1: corrected text is not in the S1 cache, so its bytes are written; otherwise referenced by sha256
+        out[f"v1/{text_path}"] = text if tc_applied else d["text_sha256"]
         out[f"v1/originals/{h}.pdf"] = h
         s = {"doc_id": did, "sha256": h, "bytes": len(data), "pages": phys, "doc_type": doc["doc_type"]}
         data = None
@@ -477,6 +502,9 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
            **({"metadata_overlays_applied": sorted(ovl_applied, key=lambda x: (x["doc_id"], x["field"])),
                "metadata_overlays_not_applied": sorted(ovl_refused, key=lambda x: (x["doc_id"], x["field"])),
                "metadata_overlays": overlays.summary(ovl_applied, ovl_refused)} if overlays is not None else {}),
+           **({"text_corrections_applied": sorted(tc_all_applied, key=lambda x: (x["doc_id"], x["page"])),
+               "text_corrections_not_applied": sorted(tc_all_refused, key=lambda x: (x["doc_id"], x["page"])),
+               "text_corrections": corrections.summary(tc_all_applied, tc_all_refused)} if corrections is not None else {}),
            "candidates": {"total": len(cands), "a2_outcomes": sum(x["candidate_type"] == "outcome" for x in cands),
                           "a5_graph_edges": sum(x["candidate_type"] == "graph_edge" for x in cands)},
            "research": {"a4_provision_versions": len(a4)},
