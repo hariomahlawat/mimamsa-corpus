@@ -180,7 +180,7 @@ Also waiting: 24 pension and disability files approved for ingestion, pending th
 
 ## Recommendations
 
-- Written answers (owner decision PD-AI-02): do not turn them on in the application with the present model and check. If pursued, have the assistant quote the governing clause and name the passage, and check every figure against the cited passage before a sentence is shown.
+- Written answers (owner decision PD-AI-02): do not turn them on in the application with the present model and check. If pursued, have the assistant quote the one governing clause and name the passage, so that nothing is combined across passages. A check of figures against the cited passages is not enough: the wrong seven-year figure does appear in another cited passage (the general scale of punishments), so such a check would have passed it. Setting A was meaning search and B words only, as I had guessed.
 
 1. Approve or refuse the private index rebuild, and decide whether the owner-supplied Regulations may count as a comparison source for the leak check. Everything else waits on this.
 2. Have engineering add a plain signal when none of the shown passages is on the point; at present poor results look the same as good ones.
