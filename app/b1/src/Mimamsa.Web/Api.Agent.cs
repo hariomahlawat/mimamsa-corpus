@@ -214,7 +214,7 @@ public static partial class Api
                 editions = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null), d => (d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)),
                 editions_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.EditionSet.Text,
                 code_change = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument, d => s.Search.ClosestIn(d, ans.Question)),
-                weak_match = host.NoticesEnabled && s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? s.Search.WeakText : null,
+                weak_match = host.NoticesEnabled && s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? Mimamsa.Core.Search.SearchService.WeakMatchText : null,
                 also_close = s.Search.AlsoClose(ans.Question, evidence.Select(e => (e.DocId, e.Page, e.Start, e.End))).Where(u => s.VisibleDocument(u.DocId) is not null)
                     .Select(u => new { doc_id = u.DocId, title = u.DocTitle, kind = u.Kind, number = u.Number, heading = u.Heading, page = u.StartPage, link = $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.StartPage}" }),
                 service_note = host.NoticesEnabled && s.Search.ServiceNotStated(ans.Question, evidence.Select(e => e.DocId)) ? Mimamsa.Core.Search.SearchService.NoServiceText : null,

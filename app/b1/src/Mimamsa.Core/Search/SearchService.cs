@@ -421,16 +421,6 @@ public sealed partial class SearchService
     public const double ArmyMatchFloor = 0.3;
     public const string WeakMatchText = "No Army Act, Army Rules or Armed Forces Tribunal Act passage shown here shares the main words of your question. These passages may not answer it.";
 
-    /// With meaning search: below this lead of the first Act or Rules provision over the second, their order says little. No signal tried
-    /// separates hits from misses well (best 0.74 of 1), so the notice states the tie, not an error. On 186 development questions it
-    /// appears on 46 of 71 misses and 37 of 115 hits.
-    public const double ClearLead = 0.01;
-    public const string NearTieText = "Several provisions are about equally close to your question, so their order says little. Read them all before relying on one.";
-    public string WeakText => AgentMeaning is null ? WeakMatchText : NearTieText;
-    bool NearTie(string question) =>
-        NearTie(Meant(question, AgentServiceOf(question, PhraseServices) ?? ContextService(question, false)).Where(h => _ix.Docs[h.Unit.Doc].DocType != "regulations").Select(h => h.Score).ToList());
-    internal static bool NearTie(IReadOnlyList<double> scores) => scores.Count == 0 || scores.Count > 1 && Math.Abs(scores[0] - scores[1]) < ClearLead;
-
     /// Said when nothing in the question shows a service (no instrument, code, rank word or context) and Army law is shown.
     public const string NoServiceText = "The question names no service, so Army law is shown. The Navy and the Air Force have their own Acts.";
     public bool ServiceNotStated(string question, IEnumerable<string> shownDocs) =>
@@ -442,7 +432,7 @@ public sealed partial class SearchService
     /// True when a question that names no other service, code or instrument is answered without an Army provision on its words.
     public bool WeakArmyMatch(string question, IEnumerable<(string DocId, string Text)> shown)
     {
-        if (AgentMeaning is not null) return !CodeMention.IsMatch(question) && !(NamedInstrument(question, out var byName).Count > 0 && byName) && NearTie(question);
+        if (AgentMeaning is not null) return false;   // found by meaning, shared words say nothing; no signal tried told misses from hits (docs/evaluation)
         if (CodeMention.IsMatch(question) || new[] { ServiceNamed(question), AgentServiceOf(question, PhraseServices) }.Any(v => v is not null && !v.Equals("Army", StringComparison.OrdinalIgnoreCase))) return false;
         if (NamedInstrument(question, out var named) is { } docs && named && !docs.Any(d => IsArmyStatute(_ix.Docs[d].DocId))) return false;
         var weight = new Dictionary<string, double>(StringComparer.Ordinal);

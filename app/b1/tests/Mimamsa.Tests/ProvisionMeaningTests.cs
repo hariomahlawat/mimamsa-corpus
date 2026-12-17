@@ -69,12 +69,10 @@ public class ProvisionMeaningTests
     [InlineData("is theft on a ship an offence under the BNS?", null)]   // a criminal code is named
     public void ContextDecidesTheServiceOnlyWhenNothingElseDoes(string q, string? expected) => Assert.Equal(expected, With(new Fake(_ => 0, "navy")).ContextService(q, false));
 
-    [Fact] public void ATieIsSaidOnlyWhenTheFirstTwoAreAboutEquallyClose()
+    [Fact] public void TheSharedWordsWarningIsNotGivenWhenProvisionsAreFoundByMeaning()
     {
-        Assert.True(SearchService.NearTie([0.600, 0.595, 0.4]));
-        Assert.False(SearchService.NearTie([0.600, 0.550]));
-        Assert.False(SearchService.NearTie([0.600]));
-        Assert.True(SearchService.NearTie([]));
+        Assert.True(With(null).WeakArmyMatch("a man smashed up a lorry", []));
+        Assert.False(With(new Fake(_ => 0)).WeakArmyMatch("a man smashed up a lorry", []));
     }
 
     [Theory]
