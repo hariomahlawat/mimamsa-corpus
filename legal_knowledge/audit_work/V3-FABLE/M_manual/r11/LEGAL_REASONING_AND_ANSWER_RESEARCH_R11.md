@@ -232,7 +232,8 @@ Design fixed before running: only the four places already shown are re-ordered.
 - Not yet done: the Manual's notes under the other 22 sections, trial rules 28 to 94, and rules 151 to 163.
 - Later the same day, two more files: 53 statements recording the Manual's notes under some of those offence sections (marked as the Manual's view), and 55 statements on trial rules 28 to 66. Supplement total 207. Same check: 272 quoted phrases, 0 failures. Same limits: single extractor, no legal review.
 - A fourth file the same evening: 47 statements on trial rules 75 to 94 (conduct of the trial, sittings, adjournment, opinions, interpreters, the record). Supplement total 254; 335 quoted phrases, 0 failures. Same limits.
-- Still not done: Manual notes under the remaining offence sections and under the trial rules; rules 98 to 104 and 151 to 163.
+- A fifth file: 30 statements on rules 98 to 104 (counsel, judge-advocate) and 151 to 163 (summary general court-martial). Supplement total 284; 378 quoted phrases, 0 failures. Same limits.
+- Still not done: Manual notes under the remaining offence sections and under the trial rules. The rule-text gaps listed above are now closed.
 
 ## 10. Answer evaluation, batch 1 (17 December; graded blind)
 
