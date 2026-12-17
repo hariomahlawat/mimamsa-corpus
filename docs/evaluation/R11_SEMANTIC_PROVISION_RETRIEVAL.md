@@ -58,10 +58,34 @@ Reused words do not explain the gain. Of the 110 questions, 87 share no content 
 ## "Also close to your question"
 The reply now lists the next three closest Act or Rules provisions by heading, under the passages. On 159 development questions the passages show the expected provision for 106 and the list alone has it for 15 more. No passage is displaced. The closed check found less: 1 of 8. The list is not evidence and is not counted as shown.
 
+Listing first any Army Rule whose heading prints the number of a section shown ("Prescribed Authorities under Section 97") was tried. Offline it took the list from 13 to 15 of 39 development misses; in the application it gained one question and lost one. Not adopted.
+
+Service words learned from the statutes themselves (words only one service's law uses) were tried for questions that show the Navy by a trade word. They recognised no further development question and were noisy. Not adopted.
+
 The Manual's cross-references were tried as a score for provisions one link from the first three. On 186 questions the smallest boost gained 5 and lost 3; larger ones lost more than they gained on the transfer set. Not adopted. Three linked provisions recovered 10 of 71 misses, the next three by rank 24.
 
 ## Written answers (model synthesis), evaluation only
 26 development questions, graded by the separate evaluator (not blind). Words only: 6 written, of which 1 acceptable, 3 usable with caution, 2 unacceptable. Meaning: 7 written, 0, 2 and 5. The rest were abstentions or malformed replies. One answer stated seven years where the governing section says one year or three months; the figure stands in another passage it cited, so the sentence check passed it. Written answers stay off.
 
 ## Configuration
-Off unless `Mimamsa:Research:Agent:Meaning:ModelDir`, `ModelSha256` and `CacheDir` are set together with the improved assistant. Refused with activation on, as any embedding on site is. The vector file (about 62 MB) is prepared in advance; without it the first start takes about 40 minutes. The model file is 569 MB.
+The assistant searches by meaning only when the improved assistant is on and `Mimamsa:Research:Agent:Meaning:ModelDir` and `ModelSha256` are set. Exactly one of two modes applies.
+
+- **Site:** set `VectorsFile`, `VectorsSha256` and `TokenizerSha256`.
+  - The vector file is prepared on a build machine with `Mimamsa.Web --build-meaning <file>`, which prints its SHA-256.
+  - The site never embeds provision text. Only the user's question is embedded, as for the passage semantic layer.
+  - The same file serves the start-up generation and every generation swapped in later. The file is read once, checked against its pin, and must hold every text of that generation.
+  - Otherwise that generation is served by words only, and the reason is logged. For example, a new generation whose text changed needs the file rebuilt (`--build-meaning` extends the file and keeps the old vectors), and the pin updated.
+  - This is the mode for activation sites.
+- **Development:** set `CacheDir`.
+  - Missing vectors are embedded at start-up, and start-up waits for them (about 40 minutes for 15,255 texts on CPU when the cache is empty).
+  - This mode is refused with activation on (SITE_EMBEDDING_REFUSED).
+
+Pins, model and packaging:
+- The model file and its SentencePiece tokenizer are pinned by SHA-256.
+- The model is released once, when the service stops.
+- The vector file is private installation data because it includes Manual notes. It is distributed with the corpus, not with the application package.
+- The 569 MB model is a second model folder beside the language model. Package support for that folder is a follow-up in `build/r1_package.py`.
+
+Check, 17 December, development library R16-mkr3c (5,145 documents):
+- A pinned vector file was written from the development cache: 15,255 texts, 0 embedded, sha256 `c171c5a7…`.
+- A second app served from that file returned identical evidence (text, offsets, also-close list, notices) to the cache-mode app on all 60 development questions.

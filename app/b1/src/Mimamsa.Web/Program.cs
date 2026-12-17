@@ -258,20 +258,32 @@ bool agentLane = conf.GetValue(Mimamsa.Web.ResearchAgentHost.EnabledKey, false) 
 bool agentImproved = agentLane && conf.GetValue(Mimamsa.Web.ResearchAgentHost.ImprovedKey, false);
 // the Manual guides the assistant only where signed-in users may also read it (Manual reader on, its checks passed above)
 var agentManual = agentImproved && Api.Manual is not null ? MimlNavigation.FromPrivateUnits(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
-// R1.1: the assistant also finds provisions by meaning (bge-m3, held locally, pinned by SHA-256). Off unless a model is configured.
-// Never with activation: a site must not embed there (the same rule as the provision hybrid).
-bool meaningOn = agentImproved && !string.IsNullOrEmpty(conf["Mimamsa:Research:Agent:Meaning:ModelDir"]);
-Mimamsa.Hybrid.VerifiedVectors.RefuseProvisionSiteEmbedding(activationConf, meaningOn);
-var agentProvisionIndex = provisionIndex is null && agentLane ? ProvisionIndex.Build(index, false) : null;
-IProvisionMeaning? agentMeaning = null;
-if (meaningOn && (provisionIndex ?? agentProvisionIndex) is { } meaningIndex)
+// R1.1: the assistant also finds provisions by meaning (bge-m3, held locally, pinned by SHA-256 with its tokenizer). Off unless a
+// model is configured. A site uses a vector file prepared on a build machine (--build-meaning) and pinned by SHA-256, for the
+// start-up generation and every generation swapped in later; it never embeds provision text (with activation this is required).
+// CacheDir (development only, refused with activation) embeds what is missing, and start-up waits for it.
+var meaningConf = Mimamsa.Web.MeaningSettings.From(k => conf[k], agentImproved);
+Mimamsa.Web.MeaningSettings.RefuseSiteEmbedding(activationConf, meaningConf);
+var meaningEmbedder = meaningConf is null ? null : meaningConf.Embedder(conf.GetValue("Mimamsa:Hybrid:Threads", 0));
+var meaningNotes = meaningConf is not null && agentManual is not null ? MimlNavigation.NotesByProvision(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
+// the same choice for the start-up generation and for every generation swapped in (null: words only, with the reason logged)
+IProvisionMeaning? MeaningFor(ProvisionIndex? pi, string generationId)
 {
-    var memb = new Mimamsa.Hybrid.E5Embedder(conf["Mimamsa:Research:Agent:Meaning:ModelDir"]!, conf.GetValue("Mimamsa:Hybrid:Threads", 0), false,
-        conf["Mimamsa:Research:Agent:Meaning:ModelSha256"] ?? throw new InvalidOperationException("Mimamsa:Research:Agent:Meaning:ModelSha256 is required when the assistant searches by meaning"),
-        onnxFile: conf["Mimamsa:Research:Agent:Meaning:OnnxFile"] ?? "onnx/model_int8.onnx", pooling: "cls") { QueryPrefix = "", PassagePrefix = "" };
-    agentMeaning = Mimamsa.Hybrid.ProvisionMeaning.Build(meaningIndex, memb, agentManual is null ? null : MimlNavigation.NotesByProvision(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!),
-        conf["Mimamsa:Research:Agent:Meaning:CacheDir"], "bge-m3", log: Console.WriteLine);
+    if (meaningConf is null || meaningEmbedder is null || pi is null) return null;
+    if (meaningConf.CacheDir is { } dir) return Mimamsa.Hybrid.ProvisionMeaning.Build(pi, meaningEmbedder, meaningNotes, dir, "bge-m3", log: Console.WriteLine);
+    var (m, why) = Mimamsa.Hybrid.ProvisionMeaning.Load(pi, meaningEmbedder, meaningNotes, meaningConf.VectorsFile!, meaningConf.VectorsSha256!, "bge-m3");
+    Console.WriteLine(m is null ? $"provision meaning OFF for generation {generationId}: {why}; the assistant searches by words" : $"provision meaning: generation {generationId}, {m.Texts} texts from the pinned vector file");
+    return m;
 }
+if (args.Length >= 2 && args[0] == "--build-meaning")
+{   // build machine only: writes or extends the vector file a site pins, and prints its SHA-256
+    if (activationConf || meaningConf is null || meaningEmbedder is null) { Console.Error.WriteLine("--build-meaning needs the meaning model configured and activation off"); return 2; }
+    var bpi = provisionIndex ?? ProvisionIndex.Build(index, false);
+    Console.WriteLine("vectors sha256 " + Mimamsa.Hybrid.ProvisionMeaning.WriteVectors(bpi, meaningEmbedder, meaningNotes, args[1], log: Console.WriteLine));
+    return 0;
+}
+var agentProvisionIndex = provisionIndex is null && agentLane ? ProvisionIndex.Build(index, false) : null;
+IProvisionMeaning? agentMeaning = MeaningFor(provisionIndex ?? agentProvisionIndex, generation.GenerationId);
 var search = new SearchService(index, HiddenVia(appBox))
 {
     AgentMeaning = agentMeaning,
@@ -360,6 +372,8 @@ builder.WebHost.ConfigureKestrel(k =>
 });
 
 var app = builder.Build();
+// the meaning model is shared by every generation's index; it is released once, when the service stops
+if (meaningEmbedder is not null) app.Lifetime.ApplicationStopping.Register(meaningEmbedder.Dispose);
 var log = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("mimamsa");
 
 // ---- start-up: schemas, single serving instance, policy mirror, bootstrap accounts (test mode only)
@@ -570,8 +584,11 @@ if (activationConf)
             ISemanticScorer? sem = embedder is null ? null : VerifiedScorer(g, ix, embedder, models);
             var box = new System.Runtime.CompilerServices.StrongBox<AppServices?>();
             var pix = ProvisionsFor(ix);
+            var agentPix = pix is null && agentLane ? ProvisionIndex.Build(ix, false) : null;
             var ss = new SearchService(ix, HiddenVia(box))
             {
+                // R1.1: as at start-up, from the pinned vector file (never embedded here); words only when it does not cover this generation
+                AgentMeaning = MeaningFor(pix ?? agentPix, genId),
                 Semantic = sem, Reranker = reranker,
                 Headings = conf.GetValue("Mimamsa:Search:ProvisionHeadings", true) ? ProvisionHeadings.Build(ix) : null,
                 // C16 integration (S3-D x S3-E): the same options as at start-up, including S3-E's Admission/AdmitK
@@ -582,7 +599,7 @@ if (activationConf)
                 CaseNameExactOrder = conf.GetValue("Mimamsa:Search:CaseNameExactOrder", true),
                 Provisions = pix,
                 // as at start-up: without these a swapped-in generation lost the agent's statute lane and the display records
-                AgentProvisions = pix is null && agentLane ? ProvisionIndex.Build(ix, false) : null,
+                AgentProvisions = agentPix,
                 AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
                 AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
                 BrowseProvisions = pix is null && !agentLane && browsePages ? ProvisionIndex.Build(ix, false) : null,
