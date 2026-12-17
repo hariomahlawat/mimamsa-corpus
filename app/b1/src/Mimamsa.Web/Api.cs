@@ -440,7 +440,9 @@ public static partial class Api
                 reasons = h.Reasons, ocr = pg?.Method == "ocr", low_confidence = pg?.LowConfidence ?? false,
                 // V3A-03: the snippet of a copy incomplete at source is discovery only and is never offered as a quotation
                 // R2-B1 (B8): also when the copy's completeness is not established
-                quotable = d.QuotingPermitted, discovery_only = d.DiscoveryOnly,
+                quotable = d.PageQuotable(p.Page), discovery_only = d.DiscoveryOnly,
+                // R1.1 quotation policy: a page with a recorded defect, and a copy quoted with completeness not verified
+                page_restricted = d.PageRestrictedOnly([p.Page]), completeness_not_verified = d.CompletenessNotVerified,
                 source_notice = SourceCompleteness.DiscoveryNotice(d),
                 link = $"/d/{Uri.EscapeDataString(d.DocId)}?p={p.Page}&a={p.PassageId}&copy={d.CopySha[..12]}",
             });

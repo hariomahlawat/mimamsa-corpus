@@ -84,6 +84,15 @@ public sealed record SegmentedDocument(string Text, IReadOnlyList<int> PageOffse
     }
 
     public string ProvisionText(ProvisionSpan p) => Text[p.Start..p.NotesStart];
+    /// The pages whose text overlaps [start, end), in order (R1.1 quotation policy: every page a quotation spans).
+    public IEnumerable<int> PagesSpanned(int start, int end)
+    {
+        for (int i = 0; i < PageOffsets.Count; i++)
+        {
+            int pEnd = i + 1 < PageOffsets.Count ? PageOffsets[i + 1] : Text.Length;
+            if (PageOffsets[i] < end && start < pEnd) yield return PageNumbers[i];
+        }
+    }
     public string NotesText(ProvisionSpan p) => Text[p.NotesStart..p.End];
 }
 

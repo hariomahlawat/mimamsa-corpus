@@ -40,20 +40,24 @@ public static partial class Api
     static object ProvisionDto(ResolvedProvision? r, ProvisionRef pr, AppServices s)
     {
         var vd = r is { Found: true } ? s.VisibleDocument(r.DocId) : null;
+        // R1.1 quotation policy (Codex PR 150): a page with a recorded defect is never offered as a quotation
+        bool pq = vd is not null && (r!.Page is int rp ? vd.PageQuotable(rp) : vd.QuotingPermitted);
+        bool pRestricted = vd is not null && r!.Page is int rp2 && vd.PageRestrictedOnly([rp2]);
         return vd is not null
             ? new { kind = pr.Kind, number = pr.Number, found = true, doc_id = (string?)r!.DocId, copy = (string?)vd.CopySha[..12], instrument = (string?)r.Instrument, heading = r.Heading, page = r.Page,
                     passage_id = r.PassageId, omitted_as_printed = r.Omitted,
                     // Codex review of PR #75: OCR text (QuotingPermitted=false) is never shown as a printed excerpt;
                     // V3A-03: nor is the text of a copy incomplete at source; V3A-02: nor an unbound derivative
-                    excerpt = vd.QuotingPermitted ? r.Excerpt : null,
+                    excerpt = pq ? r.Excerpt : null,
                     // R2-B1: nor text whose permission signals conflict, nor a copy of completeness not established
-                    excerpt_notice = vd.QuotingPermitted || r.Excerpt is null ? null
+                    excerpt_notice = pq || r.Excerpt is null ? null
+                        : pRestricted ? SourceCompleteness.RestrictedPageNotice
                         : vd.QuoteRefusal == SourceCompleteness.RefusalOcr ? "This text includes OCR: read the provision on the original page."
                         : SourceCompleteness.QuoteRefusalNotice(vd),
                     source_incomplete = vd.SourceIncomplete, discovery_only = vd.DiscoveryOnly,
                     // PE-33: the same discovery excerpt Ask shows, under the same rule (AgentDiscoveryAllowed): exact text,
                     // labelled discovery only, never a quotation
-                    discovery_excerpt = !vd.QuotingPermitted && AgentDiscoveryAllowed(vd) ? r.Excerpt : null,
+                    discovery_excerpt = (pRestricted || !vd.QuotingPermitted && AgentDiscoveryAllowed(vd)) ? r.Excerpt : null,
                     link = (string?)$"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}" }
             : new { kind = pr.Kind, number = pr.Number, found = false, doc_id = (string?)null, copy = (string?)null, instrument = (string?)null, heading = (string?)null, page = (int?)null,
                     passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, discovery_only = false, discovery_excerpt = (string?)null, link = (string?)null };
@@ -122,6 +126,8 @@ public static partial class Api
             // V3A-03: neither is the text of a copy incomplete at source; V3A-02: nor an unbound derivative (the refusal names
             // which reason applies).
             else if (!d.QuotingPermitted) { b["quote_available"] = false; b["quote_notice"] = SourceCompleteness.QuoteRefusalNotice(d); }
+            // R1.1 quotation policy (Codex PR 150): nor a passage on a page with a recorded defect
+            else if (!d.PageQuotable(page)) { b["quote_available"] = false; b["quote_notice"] = SourceCompleteness.RestrictedPageNotice; }
             else { b["quote_available"] = true; b["quote"] = passage.Text.Length > 1500 ? passage.Text[..1500] + "…" : passage.Text; }
         }
         return b;

@@ -143,6 +143,10 @@ public sealed class DocumentRecord
     public Dictionary<int, PageRestriction> RestrictedPages { get; } = new();
     /// The page may be offered as a quotation: the document is quotable and the page is not restricted.
     public bool PageQuotable(int page) => QuotingPermitted && !RestrictedPages.ContainsKey(page);
+    /// Every page of a span may be offered as a quotation (a quotation spanning a restricted page is refused).
+    public bool PagesQuotable(IEnumerable<int> pages) => QuotingPermitted && pages.All(p => !RestrictedPages.ContainsKey(p));
+    /// The quotable copy is refused here only because a page is restricted (shown with RestrictedPageNotice).
+    public bool PageRestrictedOnly(IEnumerable<int> pages) => QuotingPermitted && pages.Any(RestrictedPages.ContainsKey);
     /// The serving decision (V3A-02 + V3A-03 + R2-B1, fail closed): text may be offered as a quotation only when every
     /// permission signal that exists permits it (the derivative flag AND, for a C16 copy, the identity) AND the copy is
     /// not discovery-only (incomplete at source, or completeness not established) AND the derivative is bound. Every

@@ -240,6 +240,8 @@ function group(title, list, cls) {
 function item(e) {
   const flags = [
     e.kind === "quotation" ? h("span.chip.chip-quotation", { title: "Issued by the claim verifier as an exact quotation of the served page" }, "Quotation") : null,
+    e.completeness_not_verified ? h("span.chip", { title: "Quoted from a copy whose completeness has not been verified: text may be missing elsewhere in the document." }, "Completeness not verified") : null,
+    e.page_restricted ? h("span.chip.chip-warning", { title: "This page has a recorded text defect: read the original page." }, "Page defect recorded") : null,
     e.text_quality_flagged ? h("span.chip.chip-warning", { title: "OCR or low-confidence text: check the original page" }, "Text quality") : null,
     e.starts_mid_sentence || e.ends_mid_sentence ? h("span.chip", { title: "The excerpt begins or ends mid-sentence" }, "Partial") : null].filter(Boolean);
   const li = h(`li.ask-item.kind-${e.kind}${A.openRef === e.ref ? ".is-open" : ""}`, { id: "ask-" + e.ref, tabindex: "0",

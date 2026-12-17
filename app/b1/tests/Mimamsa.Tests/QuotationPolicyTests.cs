@@ -117,4 +117,28 @@ public class QuotationPolicyTests
         }
         finally { File.Delete(path); }
     }
+    // Codex PR 150 P1: every page a quotation spans is checked, on every surface (Studio, provision view, search, relations)
+    [Fact]
+    public void A_span_touching_a_restricted_page_is_not_quotable_and_says_why()
+    {
+        var d = Doc("x", ShaA);
+        Parse(Register($"[{DocRow("x", ShaA)}]", $$"""[{"doc_id":"x","sha256":"{{ShaA}}","page":2,"reason":"WORDING_DIFFERS_FROM_GAZETTE","evidence":"r.23"}]"""))
+            .Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        Assert.True(d.PagesQuotable([1]));
+        Assert.False(d.PagesQuotable([1, 2]));
+        Assert.True(d.PageRestrictedOnly([1, 2]));
+        Assert.False(d.PageRestrictedOnly([1]));
+        var unq = Doc("y", ShaB);   // not authorised: refused for completeness, not for a page
+        Assert.False(unq.PagesQuotable([1]));
+        Assert.False(unq.PageRestrictedOnly([2]));
+    }
+
+    [Fact]
+    public void Pages_spanned_by_a_provision_cover_each_page_its_text_overlaps()
+    {
+        var seg = new Mimamsa.Core.Search.SegmentedDocument("aaaa" + "bbbb" + "cccc", [0, 4, 8], [41, 42, 43], []);
+        Assert.Equal([41], seg.PagesSpanned(0, 4));
+        Assert.Equal([41, 42, 43], seg.PagesSpanned(3, 9));
+        Assert.Equal([43], seg.PagesSpanned(8, 12));
+    }
 }

@@ -136,6 +136,16 @@ public static partial class ProvisionDossier
     static readonly ConditionalWeakTable<DocumentRecord, SegmentedDocument> Split = new();
 
     /// The provision as printed in the held copy, as paragraphs. Page markers and hard line wraps are removed; no words are.
+    /// Every page the printed text of a provision spans (its start page when it cannot be segmented).
+    public static IReadOnlyList<int> ProvisionPages(DocumentRecord d, ProvisionUnit u)
+    {
+        var seg = Split.GetValue(d, ProvisionSegmenter.Segment);
+        var sp = seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage)
+                 ?? seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase));
+        var pages = sp is null ? [] : seg.PagesSpanned(sp.Start, sp.NotesStart).ToList();
+        return pages.Count == 0 ? [u.StartPage] : pages;
+    }
+
     public static List<string> Paragraphs(DocumentRecord d, ProvisionUnit u)
     {
         var seg = Split.GetValue(d, ProvisionSegmenter.Segment);
