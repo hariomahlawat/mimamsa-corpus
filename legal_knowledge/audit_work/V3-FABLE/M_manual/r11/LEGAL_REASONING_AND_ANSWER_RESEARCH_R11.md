@@ -320,3 +320,47 @@ Recommendations:
 1. Put the Guide part forward for the established completeness check, so that it can be quoted with its page. Keep the Rules annexure pages as pointer-only until re-read.
 2. Re-read pages 20 to 35 with better OCR and a human check. The disease classification there bears directly on aggravation questions.
 3. Until then, the correct app answer to such a question names the document and Guide page and says the text is held for discovery only.
+
+## 12. Answer evaluation, batch 2 (17 December; graded blind)
+
+Engineering sent 148 answers on the same 46 questions with fresh letters. I graded the whole-provision extractive answers for all questions before opening any model answer. Grades file sha256 da1acfcf…c75b (held outside the repository). Model identities for the E05 answers are not yet unblinded.
+
+### 12.1 Whole-provision extractive arm (X2)
+
+X2 shows the first four quoted items whole instead of cutting clauses. It was built after batch 1 on these same questions, so this is development evidence and decides nothing.
+
+| Evidence | A | C | Batch 1 X on the same 45 |
+| --- | --- | --- | --- |
+| As retrieved | 22 | 23 | 19 A |
+| Gold-first | 40 | 5 | 33 A |
+
+- **Selection errors are gone.** Every gain is a clause cut that the whole section repairs (s.120, s.122, s.80, s.20, s.39 with s.38).
+- **What remains on app evidence is retrieval.** 21 of the 23 C are missing provisions; 2 are honest gaps in the library.
+- **Cost is reading.** Median 2,060 characters on app evidence and 3,415 gold-first, maximum 12,046. Unrelated sections ride along in the four.
+- **Next step:** report X2 on a set it was not tuned on, with characters beside the grade, before any decision.
+
+### 12.2 Qwen2.5-7B, full provisions, gold-first evidence
+
+Graded on the sentences the first verifier (V0) kept, as in batch 1. App-evidence answers were not run.
+
+| | A | C | U | Nothing shown |
+| --- | --- | --- | --- | --- |
+| 7B (45 questions) | 9 | 13 | 8 | 15 |
+| 7B under the stricter verifier V1 | 9 | 11 | 7 | 18 |
+| 1.5B, same arm, batch 1 (46) | 4 | 10 | 4 | 28 |
+
+- **More answers, same share of bad ones.** 8 of 30 shown answers are unacceptable.
+- **It fails every trap it answers.** Five U answers take the trap written for the question: the new code for a theft before 1 July 2024, field punishment as available, abstract of evidence equated with summary of evidence, a second petition in place of the Tribunal, a flat yes on Agniveers. The other three invent a hard custody limit, invert the approval condition in s.90, and garble the s.120(3) exception.
+- **The verifier does not measure correctness.** Of 12 written answers with nothing kept, I read five as correct and useful and one as close. It passed the eight above. V1's three rejections were for number words taken from the question, not for a wrong figure.
+- **The unstated-qualifier flag does not track the grade.** Flagged: 6 A, 5 C, 6 U. Unflagged: 3 A, 8 C, 2 U.
+
+### 12.3 Guide to Medical Officers question (E05), two modes
+
+- **As the app behaves (pointer only):** all four extractive and statement arms name the document, edition and page and say the copy is held for discovery only. Graded acceptable. Two unrelated pointers follow the two right ones and should be dropped; the Guide's own page number would help beside the PDF page.
+- **Test only, pages admitted as quotations and labelled so:** X2 acceptable; X and the two statement arms (which fall back to X, since no Guide statements exist) usable with caution, because the second page is cut to one list item; of five model answers, two are usable with caution and three show nothing.
+
+### 12.4 What follows
+
+1. The larger model writes better and is no safer. On this evidence it should stay out of the app, as the owner has ruled.
+2. A verifier worth having checks the answer against the features of the question that make it dangerous (date of the act, omitted or replaced provision, service, rank class). Those checks are deterministic and belong before generation, in the issue-spotting step of section 2.
+3. Whole provisions with a relevance cut-off are the best extractive form seen so far. The remaining loss is retrieval, which is where the engineering effort pays.
