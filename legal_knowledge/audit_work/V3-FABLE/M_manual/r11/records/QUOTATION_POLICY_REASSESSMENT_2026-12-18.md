@@ -51,7 +51,7 @@ I compared the typed compilation with the 1954 Gazette text for the 108 rules th
 | Candidate real differences | 104, in 64 of the 108 rules |
 | Typed word that is not a word the Gazette uses (near-certain typing errors) | 9: rules 4, 35, 39, 46 (two), 51, 110, 154, 188 |
 | Negation or limiting word differs | 11: rules 23, 34, 38, 41 (two), 51, 79, 102, 116, 132, 141 |
-| Number differs | 2: rules 19 and 105 (a third, rule 204, was a false match and is removed) |
+| Number differs | 2: rules 19 and 105 (a third, rule 204, I first removed as a false match and that was wrong: the held copy heads the rule "Section 169" where the Gazette image has 179; see the correction candidates file) |
 | Word present in the Gazette, absent in the typed copy | 25 |
 | Other single-word differences (mostly singular for plural) | 57 |
 
@@ -87,3 +87,18 @@ From the application's own listing, 82 native-text documents marked reliable are
 ## 7. What the policy does not change, as I read it
 
 Stated so that it can be corrected if I have read it too narrowly: acquisition scope and the need for the owner's approval before external downloads; the external-disclosure controls on MIML; formal acceptance sets; release, signing and publication safeguards; AUTH-LEDGER at version 0; and the rule that quotation is not a finding of current applicability.
+
+## 8. Addendum, 18 December: three-way comparison of the Army Rules
+
+The typed copy was compared with two witnesses at once: the 1954 Gazette text and the Manual's text of the same rule. Where both agree against the typed copy, the typed copy is wrong. 132 rules could be aligned (30 could not, mostly rules with tables or later substitution).
+
+- **109 errors in the typed copy**, on 67 pages and in 67 rules, are listed in `ARMY_RULES_CORRECTION_CANDIDATES_2026-12-18.jsonl` with the page in the held copy.
+- **26 change the meaning or a reference.** Examples: rule 23, "not" omitted from the caution (Gazette image read); rule 204, heading cites section 169 for 179 (Gazette image read); rule 54, "defence" for "character"; rule 29, "pension" for "person"; rule 4, "change" for "charge"; rules 128 and 203, "and" for "any"; rule 150, "of" for "or" between two section numbers; rules 80, 86 and 162, a verb missing.
+- 83 are typing errors that leave the sense intact.
+- All are errors in the source copy, a born-digital compilation. None is an extraction error. The held wording must be preserved and the discrepancy recorded beside it.
+- Only rules 23 and 204 were read from the Gazette page image. The other 107 rest on agreement of two texts, one of which is itself OCR.
+- 210 further differences are places where the typed copy and the Manual agree against the Gazette text (Gazette OCR noise or a later amendment); 53 are unresolved.
+
+The same comparison showed defects in the application's provision records for the Rules: a stray footnote digit "1" inside the text in 28 places, the letter "l" for the sub-rule number "(1)" in 20, and the table in rule 13 out of order. These are for engineering.
+
+The commentary in the typed copy: 143 "NOTES" blocks, 35,499 of the copy's 64,246 words. Start and end anchors for each block are in the scratch area (`arq/notes_spans.json`); they are not committed because the notes are Manual commentary.
