@@ -31,9 +31,19 @@ Bind the provision-meaning vectors to the signed corpus release by the same mech
 2. **Signed release record.** One more component entry, `PROVISION_MEANING_PACK`, holds `{path, params path,
    source_digest, result_digest, model_sha256, tokenizer_sha256}`. The files go into the signed file inventory like any
    other release file. **The signature envelope, key handling, canonicalisation and verification algorithm stay as they
-   are.** Only the contents of the signed record grow. A verifier that does not know the component ignores it (to be
-   confirmed against the component-list schema: if the list is closed, adding the type is a contract revision for Codex
-   review, not a signing-format change).
+   are.** Only the contents of the signed record grow.
+
+   **Prerequisite: a contract revision and a compatible verifier.** The component list is closed:
+   `app/contract/schemas/c16/KNOWLEDGE_RELEASE_MANIFEST_SCHEMA.json` defines `$defs.component_kind` as an enum (ORIGINALS
+   … VECTOR_PACK, MODEL_FILE, RULE_PACK) without `PROVISION_MEANING_PACK`, and `COMPONENT_VERIFICATION_SCHEMA.json`
+   restricts the verification kinds in the same way. A verifier enforcing the present contract therefore **rejects** a
+   release carrying the new component; it does not ignore it. Before implementation:
+   - a contract revision that adds `PROVISION_MEANING_PACK` to both enums, with its verification kind and failure
+     policy (proposed: `SERVE_LEXICAL_ONLY`, as for `VECTOR_PACK`);
+   - verifiers (site staging and the installer) updated to accept the revised contract, and a test that a release with
+     the component is refused by the old verifier and accepted by the new one;
+   - both reviewed by Codex before any signed release uses them.
+   The signature envelope, key handling, canonicalisation and signing algorithm remain unchanged.
 3. **Activation staging.** A `VerifyProvisionMeaningPack` sits beside `VerifyVectorPack` with the same check names:
    - trailer and inventory match;
    - keys recomputed from the staged generation's provision index;
