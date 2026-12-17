@@ -215,6 +215,7 @@ public static partial class Api
                 editions_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.EditionSet.Text,
                 code_change = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument, d => s.Search.ClosestIn(d, ans.Question)),
                 weak_match = host.NoticesEnabled && s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? s.Search.WeakText : null,
+                service_note = host.NoticesEnabled && s.Search.ServiceNotStated(ans.Question, evidence.Select(e => e.DocId)) ? Mimamsa.Core.Search.SearchService.NoServiceText : null,
                 code_change_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.Text,
                 unread_pages = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.Unread(evidence.Select(e => e.DocId).Distinct().Select(s.VisibleDocument).OfType<Mimamsa.Core.Generation.DocumentRecord>()),
                 named_elsewhere = !host.NoticesEnabled ? null : s.Search.NamesOutsideStatutes(ans.Question),

@@ -188,6 +188,7 @@ function manualCompare(c) {
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
+  if (r.service_note) add(out, h("p.muted.ask-service", r.service_note));
   if (r.weak_match) add(out, h("div.notice.ask-weak", { role: "status" }, h("strong", "Check these passages. "), r.weak_match));
   add(out, codeChangeNotice(r), editionsNotice(r), unreadNotice(r), namedElsewhere(r), manualCompare(r.manual_compare));
   if (r.abstained || !r.evidence?.length) {

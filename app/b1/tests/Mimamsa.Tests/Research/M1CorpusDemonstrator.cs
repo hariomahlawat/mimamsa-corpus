@@ -144,8 +144,9 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         foreach (var (f, c) in g.Relations.Commencements.Where(x => x.Key is "no:45 of 2023" or "no:46 of 2023" or "no:47 of 2023")) { log.WriteLine($"commencement {f}: {c.Date:yyyy-MM-dd}, excepts {string.Join(",", c.Excepted)}"); Assert.Equal(CurrentLaw.Commencement, c.Date); }
         foreach (var reserve in reserves)
         {
+        string? synthReply = null;
         var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(src, registry), model,
-                                      new AgentOptions { PrintedWords = Environment.GetEnvironmentVariable("MIMAMSA_M1_PLAIN") == "1" ? search.PrintedWordsFor : null, ModelSelects = Environment.GetEnvironmentVariable("MIMAMSA_M1_MODEL_SELECT") != "0", SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve, NamesProvision = search.AgentHeadingNamed ? x => search.NamedByHeading(x) is not null : null, KeepLeadProvision = Environment.GetEnvironmentVariable("MIMAMSA_M1_KEEP_LEAD") == "1" }, src);
+                                      new AgentOptions { PrintedWords = Environment.GetEnvironmentVariable("MIMAMSA_M1_PLAIN") == "1" ? search.PrintedWordsFor : null, ModelSelects = Environment.GetEnvironmentVariable("MIMAMSA_M1_MODEL_SELECT") != "0", SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", OnSynthesisReply = r => synthReply = r, MaxEvidence = int.TryParse(Environment.GetEnvironmentVariable("MIMAMSA_M1_MAX_EVIDENCE"), out var maxEv) ? maxEv : 6, ReserveJudgments = reserve, NamesProvision = search.AgentHeadingNamed ? x => search.NamedByHeading(x) is not null : null, KeepLeadProvision = Environment.GetEnvironmentVariable("MIMAMSA_M1_KEEP_LEAD") == "1" }, src);
         var results = new List<object>();
         int i = 0;
         // MIMAMSA_M1_QUESTIONS: a file with one question per line, replacing the built-in list (answer-level evaluation)
@@ -153,7 +154,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             ? File.ReadAllLines(qf).Where(l => l.Trim().Length > 0).ToArray() : Questions;
         foreach (var q in questions)
         {
-            sw.Restart(); retrieved.Clear();
+            sw.Restart(); retrieved.Clear(); synthReply = null;
             var a = agent.Ask(new RequestContext("m1-" + i, "m1-demo", "m1-session", OutputClass.ORIGINAL_SOURCE_RESEARCH), q);
             var ms = sw.ElapsedMilliseconds;
             log.WriteLine($"Q{i}: {ms} ms; evidence {a.Evidence.Count}; synthesis {a.SynthesisState}; abstained {a.Abstained}");
@@ -165,8 +166,8 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             }
             if (a.Abstained) Assert.Empty(a.Evidence);
             var notHeld = search.NotHeldInstruments(q);   // as the web layer's not_held (Api.Agent)
-            results.Add(new { q, ms, not_held = notHeld, editions = Mimamsa.Core.Statutes.Editions.For(q, a.Evidence.Select(e => e.DocId), g.Documents.Values.Where(d => elig.Visible(d.DocId) is not null)), editions_note = Mimamsa.Core.Statutes.EditionSet.Text,
-                              code_change = Mimamsa.Core.Statutes.CodeChange.For(q, a.Evidence.Select(e => e.DocId), g.Relations, elig.Visible, d => search.ClosestIn(d, q)), weak_match = search.WeakArmyMatch(q, a.Evidence.Select(e => (e.DocId, e.Text))) ? SearchService.WeakMatchText : null, code_change_note = Mimamsa.Core.Statutes.CodeChange.Text,
+            results.Add(new { q, ms, synthesis_reply = synthReply, not_held = notHeld, editions = Mimamsa.Core.Statutes.Editions.For(q, a.Evidence.Select(e => e.DocId), g.Documents.Values.Where(d => elig.Visible(d.DocId) is not null)), editions_note = Mimamsa.Core.Statutes.EditionSet.Text,
+                              code_change = Mimamsa.Core.Statutes.CodeChange.For(q, a.Evidence.Select(e => e.DocId), g.Relations, elig.Visible, d => search.ClosestIn(d, q)), service_note = search.ServiceNotStated(q, a.Evidence.Select(e => e.DocId)), weak_match = search.WeakArmyMatch(q, a.Evidence.Select(e => (e.DocId, e.Text))) ? SearchService.WeakMatchText : null, code_change_note = Mimamsa.Core.Statutes.CodeChange.Text,
                               unread_pages = Mimamsa.Core.Statutes.Editions.Unread(a.Evidence.Select(e => e.DocId).Distinct().Select(elig.Visible).OfType<DocumentRecord>()), named_elsewhere = search.NamesOutsideStatutes(q), manual_compare = Mimamsa.Web.Api.ManualCompare(search, elig.Visible, manual, q), a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
                               evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text,
                                   law_status = Mimamsa.Core.Statutes.LawStatus.ForPassage(e.DocId, e.Text, g.Relations, g.Documents, g.LaterDecisions, t => search.OmittedIn(t), search.ProvisionsAt(e.DocId, e.Page, e.Start, e.End)) }),
