@@ -2,6 +2,8 @@
 
 Status: research finding and recommendation by an AI reviewer. It changes no register entry and no qualification status. The decision belongs to the register authority and the owner.
 
+> **Correction and update, 18 December 2026 (later the same day).** (1) The statement below that no independent print of the Rules is held is wrong: the library holds the Gazette notification of 27 November 1954 with Appendices I to V and about twenty amendment notifications. A comparison of this copy with the Gazette text found 105 candidate word differences in 64 of 108 unamended rules, two more confirmed typing errors (rules 39 and 46), and candidates touching a negation in rules 23, 51 and 79. (2) The owner has authorised conditional quotation of the Rules; the discovery-only alternative in section 7 is withdrawn. See `QUOTATION_POLICY_REASSESSMENT_2026-12-18.md`, section 4.
+
 ## 1. The copy
 
 | Item | Finding |

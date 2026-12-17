@@ -4,6 +4,8 @@ Prepared by an AI researcher. Nothing here is legal validation. Every result is 
 
 Branch `claude/v3-fable-corpus-qualification`. Commits of this period: `dd31da58` (Army Rules copy qualification, reasoning framework) and the commit that adds this report. Working files are in the researcher's scratch area and are named below by folder and SHA-256 prefix; question keys and case-study keys are kept out of the repository.
 
+> **Update, 18 December 2026.** After this report the owner issued the revised corpus and quotation policy (quotation by default, restriction by demonstrated exception). Decisions 1, 2 and 5 in section 9 are settled or reframed by it, the document-level discovery-only recommendations in section 4.5 are withdrawn in favour of passage-level restriction, and the first gap in section 8 is corrected: the 1954 Gazette print of the Army Rules with its appendices is held. See `records/QUOTATION_POLICY_REASSESSMENT_2026-12-18.md`.
+
 ## 1. Work completed
 
 | Item | State |
