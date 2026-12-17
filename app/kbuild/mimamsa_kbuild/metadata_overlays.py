@@ -37,7 +37,11 @@ DOC_TYPES = frozenset({"act", "rules", "regulations", "schedule", "manual", "not
 VERIFICATION = frozenset({"AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION", "HUMAN_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"})
 _SHA = re.compile(r"[0-9a-f]{64}")
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
-_ROW_KEYS = {"doc_id", "source_copy_sha256", "field", "original_value", "overlay_value", "evidence", "verification"}
+_ROW_KEYS = {"doc_id", "source_copy_sha256", "field", "original_value", "overlay_value", "evidence", "verification", "value_basis"}
+# what the overlay value is: the printed words, the printed words with case or spacing normalised, a description
+# composed from printed text (a notification prints no title), or a document type classified from the printed title
+VALUE_BASIS = frozenset({"PRINTED", "PRINTED_NORMALISED", "PRINTED_NORMALISED_CASE", "DESCRIPTIVE_FROM_PRINTED_TEXT",
+                         "CLASSIFIED_FROM_PRINTED_TITLE"})
 
 
 class OverlayRegister:
@@ -69,7 +73,7 @@ class OverlayRegister:
                 fp[r["field"]] = "human" if r["verification"].startswith("HUMAN") else "llm"
                 out["field_provenance"] = fp
                 applied.append({**key, "from": r["original_value"], "to": r["overlay_value"], "evidence": r["evidence"],
-                                "verification": r["verification"]})
+                                "value_basis": r["value_basis"], "verification": r["verification"]})
         return out, applied, refused
 
     def summary(self, applied: list[dict], refused: list[dict]) -> dict:
@@ -117,6 +121,10 @@ def issues(reg) -> list[str]:
         if not (isinstance(ev, dict) and pages and all(isinstance(x, int) and not isinstance(x, bool) and x >= 1 for x in pages)
                 and isinstance(ev.get("printed"), str) and ev["printed"].strip()):
             out.append(f"{w}: evidence must give the page and the printed words")
+        if r["value_basis"] not in VALUE_BASIS:
+            out.append(f"{w}: value_basis must be one of {sorted(VALUE_BASIS)}")
+        elif r["value_basis"] == "DESCRIPTIVE_FROM_PRINTED_TEXT" and r["field"] != "title":
+            out.append(f"{w}: only a title may be a description composed from printed text")
         if r["verification"] not in VERIFICATION:
             out.append(f"{w}: verification must be one of {sorted(VERIFICATION)}")
         keys.append((r.get("doc_id"), r.get("field")))

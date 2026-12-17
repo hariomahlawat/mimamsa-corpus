@@ -22,7 +22,7 @@ V = "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
 
 def _row(doc_id, sha, field="title", orig=None, new="A corrected title", page=1):
     return {"doc_id": doc_id, "source_copy_sha256": sha, "field": field, "original_value": orig, "overlay_value": new,
-            "evidence": {"page": page, "printed": "printed words"}, "verification": V}
+            "evidence": {"page": page, "printed": "printed words"}, "verification": V, "value_basis": "PRINTED"}
 
 
 def _reg(rows):
@@ -109,6 +109,8 @@ def test_apply_does_not_mutate_the_input_and_records_provenance():
     ("duplicate pair", lambda r: r["rows"].append(copy.deepcopy(r["rows"][0]))),
     ("extra key", lambda r: r["rows"][0].update(status="in_force")),
     ("no owner decision", lambda r: r.update(owner_decision="")),
+    ("unknown value basis", lambda r: r["rows"][0].update(value_basis="GUESSED")),
+    ("description outside title", lambda r: r["rows"][0].update(field="number", value_basis="DESCRIPTIVE_FROM_PRINTED_TEXT")),
 ])
 def test_malformed_register_refuses(label, mutate):
     reg = _reg([_row("doc-a", "a" * 64), _row("doc-b", "b" * 64, page=[1, 3])])
@@ -168,5 +170,10 @@ def test_committed_register():
     assert len(reg.rows) == 28 and len({r["doc_id"] for r in reg.rows}) == 7
     assert {r["field"] for r in reg.rows} <= mo.FIELDS and not {r["field"] for r in reg.rows} & {"status", "status_note"}
     assert all(r["verification"] == V for r in reg.rows)
+    desc = {r["doc_id"] for r in reg.rows if r["value_basis"] == "DESCRIPTIVE_FROM_PRINTED_TEXT"}
+    assert len(desc) == 5 and all(r["field"] == "title" for r in reg.rows if r["value_basis"] == "DESCRIPTIVE_FROM_PRINTED_TEXT")
+    for r in reg.rows:   # authority evidence quotes the printed ministry heading
+        if r["field"] == "issuing_authority":
+            assert "MINISTRY" in r["evidence"]["printed"]
     sel = set((SPECS / "mkr3d-0b5b2384.doc-ids.txt").read_text(encoding="utf-8").split())
     assert {r["doc_id"] for r in reg.rows} <= sel

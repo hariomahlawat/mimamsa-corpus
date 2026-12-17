@@ -15,19 +15,21 @@
     "page": 2,
     "printed": "S.R.O. 19(E); New Delhi, the 12th June, 2023; section 12 of the Air Force Act, 1950"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-ar-post2022-246457",
    "source_copy_sha256": "7a6c1b75700a461498bd669ca6db600aa7d03772cf9fff8e2495c6e8f02307bf",
    "field": "issuing_authority",
    "original_value": null,
-   "overlay_value": "Ministry of Defence",
+   "overlay_value": "Ministry of Defence (Department of Military Affairs)",
    "evidence": {
     "page": 2,
-    "printed": "S.R.O. 19(E); New Delhi, the 12th June, 2023; section 12 of the Air Force Act, 1950"
+    "printed": "MINISTRY OF DEFENCE (Department of Military Affairs); S.R.O. 19(E); New Delhi, the 12th June, 2023; section 12 of the Air Force Act, 1950"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED_NORMALISED_CASE"
   },
   {
    "doc_id": "c13-g1-ar-post2022-246457",
@@ -39,7 +41,8 @@
     "page": 2,
     "printed": "S.R.O. 19(E); New Delhi, the 12th June, 2023; section 12 of the Air Force Act, 1950"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-ar-post2022-246457",
@@ -52,7 +55,8 @@
     "printed": "S.R.O. 19(E); New Delhi, the 12th June, 2023; section 12 of the Air Force Act, 1950",
     "title_basis": "descriptive; the instrument prints no title"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "DESCRIPTIVE_FROM_PRINTED_TEXT"
   },
   {
    "doc_id": "c13-g1-ar-post2022-254308",
@@ -64,7 +68,8 @@
     "page": 3,
     "printed": "S.R.O 15(E); New Delhi, the 17th May, 2024; regulation 1(1)"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-ar-post2022-254308",
@@ -74,9 +79,10 @@
    "overlay_value": "Ministry of Defence",
    "evidence": {
     "page": 3,
-    "printed": "S.R.O 15(E); New Delhi, the 17th May, 2024; regulation 1(1)"
+    "printed": "MINISTRY OF DEFENCE; S.R.O 15(E); New Delhi, the 17th May, 2024; regulation 1(1)"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED_NORMALISED_CASE"
   },
   {
    "doc_id": "c13-g1-ar-post2022-254308",
@@ -88,7 +94,8 @@
     "page": 3,
     "printed": "S.R.O 15(E); New Delhi, the 17th May, 2024; regulation 1(1)"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-ar-post2022-254308",
@@ -100,7 +107,8 @@
     "page": 3,
     "printed": "S.R.O 15(E); New Delhi, the 17th May, 2024; regulation 1(1)"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-ar-post2022-273809",
@@ -112,7 +120,8 @@
     "page": 2,
     "printed": "S.R.O. 10(E); New Delhi, the 24th June, 2026"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-ar-post2022-273809",
@@ -122,9 +131,10 @@
    "overlay_value": "Ministry of Defence",
    "evidence": {
     "page": 2,
-    "printed": "S.R.O. 10(E); New Delhi, the 24th June, 2026"
+    "printed": "MINISTRY OF DEFENCE; S.R.O. 10(E); New Delhi, the 24th June, 2026"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED_NORMALISED_CASE"
   },
   {
    "doc_id": "c13-g1-ar-post2022-273809",
@@ -136,7 +146,8 @@
     "page": 2,
     "printed": "S.R.O. 10(E); New Delhi, the 24th June, 2026"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-ar-post2022-273809",
@@ -149,7 +160,8 @@
     "printed": "S.R.O. 10(E); New Delhi, the 24th June, 2026",
     "title_basis": "descriptive; the instrument prints no title"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "DESCRIPTIVE_FROM_PRINTED_TEXT"
   },
   {
    "doc_id": "c13-g1-bns-comm-252353",
@@ -161,7 +173,8 @@
     "page": 2,
     "printed": "S.O. 850(E); New Delhi, the 23rd February, 2024"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-bns-comm-252353",
@@ -171,9 +184,10 @@
    "overlay_value": "Ministry of Home Affairs",
    "evidence": {
     "page": 2,
-    "printed": "S.O. 850(E); New Delhi, the 23rd February, 2024"
+    "printed": "MINISTRY OF HOME AFFAIRS; S.O. 850(E); New Delhi, the 23rd February, 2024"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED_NORMALISED_CASE"
   },
   {
    "doc_id": "c13-g1-bns-comm-252353",
@@ -185,7 +199,8 @@
     "page": 2,
     "printed": "S.O. 850(E); New Delhi, the 23rd February, 2024"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-bns-comm-252353",
@@ -198,7 +213,8 @@
     "printed": "S.O. 850(E); New Delhi, the 23rd February, 2024",
     "title_basis": "descriptive; the instrument prints no title"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "DESCRIPTIVE_FROM_PRINTED_TEXT"
   },
   {
    "doc_id": "c13-g1-bnss-comm-252354",
@@ -210,7 +226,8 @@
     "page": 2,
     "printed": "S.O. 848(E); New Delhi, the 23rd February, 2024"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-bnss-comm-252354",
@@ -220,9 +237,10 @@
    "overlay_value": "Ministry of Home Affairs",
    "evidence": {
     "page": 2,
-    "printed": "S.O. 848(E); New Delhi, the 23rd February, 2024"
+    "printed": "MINISTRY OF HOME AFFAIRS; S.O. 848(E); New Delhi, the 23rd February, 2024"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED_NORMALISED_CASE"
   },
   {
    "doc_id": "c13-g1-bnss-comm-252354",
@@ -234,7 +252,8 @@
     "page": 2,
     "printed": "S.O. 848(E); New Delhi, the 23rd February, 2024"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-bnss-comm-252354",
@@ -247,7 +266,8 @@
     "printed": "S.O. 848(E); New Delhi, the 23rd February, 2024",
     "title_basis": "descriptive; the instrument prints no title"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "DESCRIPTIVE_FROM_PRINTED_TEXT"
   },
   {
    "doc_id": "c13-g1-bsa-comm-252352",
@@ -259,7 +279,8 @@
     "page": 2,
     "printed": "S.O. 849(E); New Delhi, the 23rd February, 2024"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-bsa-comm-252352",
@@ -269,9 +290,10 @@
    "overlay_value": "Ministry of Home Affairs",
    "evidence": {
     "page": 2,
-    "printed": "S.O. 849(E); New Delhi, the 23rd February, 2024"
+    "printed": "MINISTRY OF HOME AFFAIRS; S.O. 849(E); New Delhi, the 23rd February, 2024"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED_NORMALISED_CASE"
   },
   {
    "doc_id": "c13-g1-bsa-comm-252352",
@@ -283,7 +305,8 @@
     "page": 2,
     "printed": "S.O. 849(E); New Delhi, the 23rd February, 2024"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "c13-g1-bsa-comm-252352",
@@ -296,7 +319,8 @@
     "printed": "S.O. 849(E); New Delhi, the 23rd February, 2024",
     "title_basis": "descriptive; the instrument prints no title"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "DESCRIPTIVE_FROM_PRINTED_TEXT"
   },
   {
    "doc_id": "ca01-cda-army-pension-part-i",
@@ -309,9 +333,10 @@
      1,
      3
     ],
-    "printed": "Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence. Preface para 3: take effect from 1st July, 2008"
+    "printed": "Pension Regulations for the Army, Part -I (2008); The Pension Regulations for the Army are divided into two parts"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "CLASSIFIED_FROM_PRINTED_TITLE"
   },
   {
    "doc_id": "ca01-cda-army-pension-part-i",
@@ -320,13 +345,11 @@
    "original_value": null,
    "overlay_value": "2008-07-01",
    "evidence": {
-    "page": [
-     1,
-     3
-    ],
-    "printed": "Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence. Preface para 3: take effect from 1st July, 2008"
+    "page": 3,
+    "printed": "the Regulations contained in this book apply to personnel who are in Army Service on 1st July, 2008 and take effect from that date"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED"
   },
   {
    "doc_id": "ca01-cda-army-pension-part-i",
@@ -335,13 +358,11 @@
    "original_value": null,
    "overlay_value": "Ministry of Defence",
    "evidence": {
-    "page": [
-     1,
-     3
-    ],
-    "printed": "Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence. Preface para 3: take effect from 1st July, 2008"
+    "page": 1,
+    "printed": "GOVERNTMENT OF INDIA MINISTRY OF DEFENCE"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED_NORMALISED_CASE"
   },
   {
    "doc_id": "ca01-cda-army-pension-part-i",
@@ -354,9 +375,11 @@
      1,
      3
     ],
-    "printed": "Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence. Preface para 3: take effect from 1st July, 2008"
+    "printed": "Pension Regulations for the Army, Part -I (2008); The Pension Regulations for the Army are divided into two parts"
    },
-   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION"
+   "verification": "AI_READ_FROM_HELD_COPY_NOT_LEGAL_VALIDATION",
+   "value_basis": "PRINTED_NORMALISED"
   }
- ]
+ ],
+ "review": "Fable 2026-12-18 (rows read, copies not reopened): number and issue_date rows not disputed; notification titles marked DESCRIPTIVE_FROM_PRINTED_TEXT (a notification prints no title); issuing_authority evidence now quotes the printed ministry heading (S.R.O. 19(E) prints the Department, kept); effective_date evidence quotes the printed commencement words and decides no applicability; doc_type judgment->regulations supported."
 }
