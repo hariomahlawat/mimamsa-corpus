@@ -173,3 +173,31 @@ def test_a_page_the_extraction_left_out_is_added_within_the_copy(corpus):
     files_out, rep = _convert(files, corpus["ids"], _tc([_entry("TC-ADD", did, sha, gone, "", "Recovered page text")]))
     assert [x["correction_id"] for x in rep["text_corrections_applied"]] == ["TC-ADD"]
     assert _split_pages(files_out[f"v1/text/{did}.txt"].decode("utf-8"))[gone] == "Recovered page text"
+
+
+def test_propose_pins_the_extraction_hash_when_superseding_a_served_correction(tmp_path):
+    """Codex PR 151: a replacement drafted from a generation that already serves a correction pins the extraction hash
+    that correction pinned (S2 compares with the canonical extraction), and an unnamed overwrite is refused."""
+    import subprocess, sys
+    from mimamsa_importer.importer import _MARKER  # noqa: F401  (the format below must be what _split_pages reads)
+    orig, first = "Rule 4. change warrant", "Rule 4. charge warrant"
+    tree = tmp_path / "tree"; (tree / "data").mkdir(parents=True)
+    text = f"[[page 1]]\n{first}\n"
+    assert _split_pages(text) == {1: first}, "fixture page marker format"
+    (tree / "t.txt").write_text(text, encoding="utf8")
+    sha = "a" * 64
+    (tree / "data/derived_text.jsonl").write_text(json.dumps({"doc_id": "rules-x", "text_path": "t.txt", "source_copy_sha256": sha}) + "\n", encoding="utf8")
+    reg = tmp_path / "reg.json"
+    reg.write_text(json.dumps(_reg([_entry("TC-1", "rules-x", sha, 1, orig, first)])), encoding="utf8")
+    fixed = tmp_path / "fixed.txt"; fixed.write_text("Rule 4. charge, warrant", encoding="utf8")
+    tool = REPO / "tools" / "corrections" / "propose.py"
+    base = [sys.executable, "-I", str(tool), str(tree), "rules-x", "1", str(fixed), "HUMAN_TRANSCRIPTION",
+            "HUMAN_VERIFIED_AGAINST_PAGE_IMAGE", "TC-2", "--register", str(reg)]
+    r = subprocess.run(base, capture_output=True, text=True)
+    assert r.returncode != 0 and "--supersedes" in r.stderr
+    r = subprocess.run(base + ["--supersedes", "TC-1"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    new = next(e for e in json.loads(reg.read_text(encoding="utf8"))["entries"] if e["correction_id"] == "TC-2")
+    assert new["original_page_text_sha256"] == _h(orig) and new["supersedes"] == "TC-1"
+    r = subprocess.run(base[:-3] + ["TC-3", "--register", str(reg), "--supersedes", "TC-9"], capture_output=True, text=True)
+    assert r.returncode != 0 and "TC-9" in r.stderr

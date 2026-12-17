@@ -32,12 +32,25 @@ reg = json.loads(reg_p.read_text(encoding="utf8")) if reg_p.is_file() else {
     "record_kind": "kbuild_text_corrections", "format": "mimamsa-kbuild-text-corrections/1",
     "owner_decision": "2026-12-17 owner standing decision: precompute-first; approved corrections persist in the master corpus",
     "entries": []}
+# Codex PR 151: S2 always compares the pin with the canonical extraction, never with an earlier correction. When the
+# generation already serves a correction of this page (its text is that correction's output), the new entry must pin
+# the extraction hash that correction pinned, and must say which correction it supersedes.
+orig_sha = h(orig)
+same = [e for e in reg["entries"] if e["doc_id"] == a.doc_id and e["page"] == page and e["source_copy_sha256"] == der["source_copy_sha256"]]
+if a.supersedes:
+    prev = next((e for e in reg["entries"] if e["correction_id"] == a.supersedes), None)
+    if prev is None:
+        sys.exit(f"REFUSED: --supersedes {a.supersedes} is not in {reg_p}")
+    if (prev["doc_id"], prev["page"], prev["source_copy_sha256"]) == (a.doc_id, page, der["source_copy_sha256"]):
+        orig_sha = prev["original_page_text_sha256"]
+elif any(e["corrected_page_text_sha256"] == orig_sha for e in same):
+    sys.exit("REFUSED: this page of the generation is an existing correction's output; name it with --supersedes")
 reg["entries"].append({"correction_id": a.correction_id, "doc_id": a.doc_id, "source_copy_sha256": der["source_copy_sha256"],
-                       "page": page, "original_page_text_sha256": h(orig), "corrected_text": fixed,
+                       "page": page, "original_page_text_sha256": orig_sha, "corrected_text": fixed,
                        "corrected_page_text_sha256": h(fixed), "method": a.method, "method_version": "1",
                        "verification": a.verification,
                        "approval": {"state": "PROPOSED", "by": "-", "date": "-", "basis": "-"},
                        "supersedes": a.supersedes, "discrepancies": a.discrepancy})
 reg["entries"].sort(key=lambda e: (e["doc_id"], e["page"], e["correction_id"]))
 reg_p.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf8", newline="\n")
-print(a.correction_id, "PROPOSED", a.doc_id, "p", page, "original", h(orig)[:12], "->", h(fixed)[:12])
+print(a.correction_id, "PROPOSED", a.doc_id, "p", page, "original", orig_sha[:12], "->", h(fixed)[:12])
