@@ -231,7 +231,8 @@ Design fixed before running: only the four places already shown are re-ordered.
 - Kept in a separate dated folder outside the repository, so the 7 December base stays provably older than every question set. These records were written after the answer-evaluation keys existed, so for those 46 questions they are not blind; results are to be reported with and without them.
 - Not yet done: the Manual's notes under the other 22 sections, trial rules 28 to 94, and rules 151 to 163.
 - Later the same day, two more files: 53 statements recording the Manual's notes under some of those offence sections (marked as the Manual's view), and 55 statements on trial rules 28 to 66. Supplement total 207. Same check: 272 quoted phrases, 0 failures. Same limits: single extractor, no legal review.
-- Still not done: Manual notes under the remaining offence sections and under the trial rules; rules 75 to 94, 98 to 104 and 151 to 163.
+- A fourth file the same evening: 47 statements on trial rules 75 to 94 (conduct of the trial, sittings, adjournment, opinions, interpreters, the record). Supplement total 254; 335 quoted phrases, 0 failures. Same limits.
+- Still not done: Manual notes under the remaining offence sections and under the trial rules; rules 98 to 104 and 151 to 163.
 
 ## 10. Answer evaluation, batch 1 (17 December; graded blind)
 
@@ -320,6 +321,12 @@ Recommendations:
 1. Put the Guide part forward for the established completeness check, so that it can be quoted with its page. Keep the Rules annexure pages as pointer-only until re-read.
 2. Re-read pages 20 to 35 with better OCR and a human check. The disease classification there bears directly on aggravation questions.
 3. Until then, the correct app answer to such a question names the document and Guide page and says the text is held for discovery only.
+
+Follow-up the same evening, a trial only (nothing ingested or changed):
+
+- **A person can read pages 20 to 35.** At 130 dpi they are legible by eye. Annexure I is a 1946 headquarters memorandum of instructions to medical officers; Annexure II is the classification of diseases.
+- **Plain OCR does produce text.** The Tesseract already installed, at 300 dpi with no clean-up, gave 590 to 2,530 characters on every one of the 16 pages, at mean word confidence 44 to 76. Thresholding the image made it worse.
+- **So these are low-confidence pages, not empty ones.** The brief already says what to do with them: keep the text, flag the pages for human review, and do not quote from them until read.
 
 ## 12. Answer evaluation, batch 2 (17 December; graded blind)
 
