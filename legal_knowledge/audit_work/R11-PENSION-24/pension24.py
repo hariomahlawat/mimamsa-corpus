@@ -5,7 +5,7 @@ paths only, verification.
     python -I -X utf8 pension24.py upload --work <private dir> --parent <HF commit>
     python -I -X utf8 pension24.py verify --work <private dir> --download-root <fresh dir>
 
---source holds raw/<file>.pdf and, for every file, ocr/<stem>.txt (page-marked text: the PDF text layer where it reads as
+--source holds fetch_log.tsv (the acquisition log: time, file, address, status, type, bytes), raw/<file>.pdf and, for every file, ocr/<stem>.txt (page-marked text: the PDF text layer where it reads as
 text, otherwise Tesseract) and ocr/<stem>.json ({page: {method, conf, chars}}). Source: the Department of Ex-Servicemen
 Welfare site; addresses and fetch times from the acquisition log (one logged request each, 2026-12-16).
 
@@ -113,7 +113,6 @@ L = [
   "Pension Regulations for the Army, Part II (2008)",
   "Defence Services Regulations. Orders issued up to 30.06.2008 are incorporated (title page). The preface states that these regulations supersede the 1961 edition of Parts I and II; Part I (2008) is held separately. No issue date is printed."),
 ]
-FETCH = Path(r"C:/Mimamsa-Scratch/fable-qual/acq4/fetch_log.tsv")
 
 
 def sha(b: bytes) -> str: return hashlib.sha256(b).hexdigest()
@@ -128,7 +127,7 @@ def rows(data: list[dict]) -> bytes:
 def fetch_log(src: Path) -> dict[str, tuple[str, str, int]]:
     """file name -> (fetched_at, address, bytes) for each 200 response; the full sha256 is taken from the file itself."""
     out = {}
-    for r in csv.reader(FETCH.read_text(encoding="utf-8").splitlines(), delimiter="\t"):
+    for r in csv.reader((src / "fetch_log.tsv").read_text(encoding="utf-8").splitlines(), delimiter="\t"):
         if len(r) >= 6 and r[3] == "200" and r[1].endswith(".pdf"): out[r[1]] = (r[0], r[2], int(r[5]))
     return out
 
