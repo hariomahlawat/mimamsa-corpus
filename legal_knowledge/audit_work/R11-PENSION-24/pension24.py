@@ -217,9 +217,9 @@ def main() -> None:
     got = Path(snapshot_download(REPO_ID, repo_type="dataset", revision=rev, local_dir=a.download_root, allow_patterns=list(m), max_workers=4))
     bad = [p for p, (h, n) in m.items() if not (got / p).is_file() or sha((got / p).read_bytes()) != h]
     before, after, attr = tree(par), tree(rev), ".gitattributes"; changed = {p for p, b in before.items() if after.get(p) != b}; attr_ok = True
-    if attr in changed:      # huggingface_hub appends one storage rule per uploaded binary: only that exact append is accepted
+    if attr in changed:      # huggingface_hub appends one storage rule per binary it stored in LFS: only that exact append is accepted
         old, new = (Path(hf_hub_download(REPO_ID, attr, repo_type="dataset", revision=v, local_dir=a.download_root / f"_attr_{v[:8]}")).read_bytes() for v in (par, rev))
-        attr_ok = new.startswith(old) and sorted(x for x in new[len(old):].decode().split("\n") if x) == sorted(f"{p} filter=lfs diff=lfs merge=lfs -text" for p in m if p.endswith(".pdf"))
+        attr_ok = new.startswith(old) and sorted(x for x in new[len(old):].decode().split("\n") if x) == sorted(f"{p} filter=lfs diff=lfs merge=lfs -text" for p in m if p.endswith(".pdf") and after[p][1])   # small files are stored without LFS and get no rule
     v = dict(at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), revision=rev, method="fresh download at the pinned commit compared with the manifest held in git; full tree compared with the parent", files=len(m), mismatched_or_missing=len(bad),
         originals={p: h for p, (h, _) in m.items() if p.startswith("data/raw/")}, parent_paths=len(before), parent_paths_changed_or_missing=len(changed - {attr}), attributes_file_change="none" if attr not in changed else "appended storage rules for the originals only" if attr_ok else "UNEXPECTED",
         added_equals_manifest=set(after) - set(before) == set(m), main_unchanged=head("main") == MAIN, private=True)
