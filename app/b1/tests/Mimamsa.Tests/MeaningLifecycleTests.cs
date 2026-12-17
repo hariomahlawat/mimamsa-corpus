@@ -48,7 +48,7 @@ public class MeaningLifecycleTests
         Assert.Contains("AgentMeaning = MeaningFor(pix ?? agentPix, genId),", program);
         Assert.Contains("MeaningSettings.RefuseSiteEmbedding(activationConf, meaningConf);", program);
         Assert.True(program.IndexOf("MeaningSettings.RefuseSiteEmbedding(", StringComparison.Ordinal) < program.IndexOf("meaningConf.Embedder(", StringComparison.Ordinal));
-        Assert.Contains("ApplicationStopping.Register(meaningEmbedder.Dispose)", program);
+        Assert.Contains("ApplicationStopped.Register(meaningEmbedder.Dispose)", program);
     }
 
     [Fact] public void AVectorFileIsReadFromTheBytesThatWereHashed()

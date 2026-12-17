@@ -372,8 +372,8 @@ builder.WebHost.ConfigureKestrel(k =>
 });
 
 var app = builder.Build();
-// the meaning model is shared by every generation's index; it is released once, when the service stops
-if (meaningEmbedder is not null) app.Lifetime.ApplicationStopping.Register(meaningEmbedder.Dispose);
+// the meaning model is shared by every generation's index; it is released once, after requests have drained (Stopped, not Stopping)
+if (meaningEmbedder is not null) app.Lifetime.ApplicationStopped.Register(meaningEmbedder.Dispose);
 var log = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("mimamsa");
 
 // ---- start-up: schemas, single serving instance, policy mirror, bootstrap accounts (test mode only)
