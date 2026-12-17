@@ -24,7 +24,7 @@ The decision supersedes my earlier recommendations that restricted whole documen
 
 ## 3. Demonstrated integrity defects (passage level)
 
-Machine-readable lists, in the researcher's scratch area, for engineering: `ocr2/passage_restriction_candidates.jsonl` (33 pages) and `arq/typed_vs_gazette_candidates.jsonl` (105 word-level candidates).
+Machine-readable lists, in the researcher's scratch area, for engineering: `ocr2/passage_restriction_candidates.jsonl` (33 pages) and `arq/typed_vs_gazette_candidates.jsonl` (104 word-level candidates; also committed as `ARMY_RULES_TYPED_VS_GAZETTE_CANDIDATES.jsonl`).
 
 | Document | Pages | Defect shown | Recommended handling |
 | --- | --- | --- | --- |
@@ -48,21 +48,23 @@ I compared the typed compilation with the 1954 Gazette text for the 108 rules th
 
 | Measure | Result |
 | --- | --- |
-| Candidate real differences | 105, in 64 of the 108 rules |
+| Candidate real differences | 104, in 64 of the 108 rules |
 | Typed word that is not a word the Gazette uses (near-certain typing errors) | 9: rules 4, 35, 39, 46 (two), 51, 110, 154, 188 |
 | Negation or limiting word differs | 11: rules 23, 34, 38, 41 (two), 51, 79, 102, 116, 132, 141 |
-| Number differs | 3: rules 19, 105, 204 |
+| Number differs | 2: rules 19 and 105 (a third, rule 204, was a false match and is removed) |
 | Word present in the Gazette, absent in the typed copy | 25 |
 | Other single-word differences (mostly singular for plural) | 57 |
 
-Confirmed by reading both texts in context: rule 39 has "provost-martial" where the Gazette has the provost-marshal, and rule 46 has "cote" for vote. With rules 111 and 201 from the earlier record that makes four confirmed.
+**One confirmed material defect.** In rule 23 the caution put to the accused reads in the Gazette page image "You are not obliged to say anything"; the typed copy (its page 41) omits "not". I read the Gazette image myself. The Manual's text and the application's provision unit for rule 23 have the word; the defect is in the page text of the typed copy, which is what a quoted passage would show.
 
-Limits: the Gazette text is itself OCR of a 1954 scan and has its own errors, so each candidate needs the Gazette page image before it is called a defect; a difference may also be an amendment the typed copy does not mark. The candidates in rules 23, 51 and 79 touch a "not" and rule 204 a cross-referenced rule number; those four are the first to check.
+Confirmed by reading both texts in context, sense unaffected: rule 39 "provost-martial"; rule 46 "cote" for vote; "that" for "than" in rules 34, 41 (twice), 116 and 132; "no so tried" in rule 79. With rules 111 and 201 from the earlier record that makes eleven confirmed typing errors besides rule 23.
+
+Limits: the Gazette text is itself OCR of a 1954 scan and has its own errors, so each candidate needs the Gazette page image before it is called a defect; a difference may also be an amendment the typed copy does not mark. The remaining negation candidates (rules 38, 51, 102, 141) read sensibly either way and are low risk; rule 105 is a sub-rule number and may be an amendment.
 
 What this means for conditional quotation of the Rules:
 
 1. It stands: most rules have no candidate or only trivial ones.
-2. The 64 rules with a candidate should carry the compact "typed copy; differences from Gazette print not yet resolved" indicator, and the 14 negation and number candidates should link to the Gazette page.
+2. Rule 23 on page 41 of the typed copy must not be quoted from that page until corrected: quote the Gazette wording or the provision unit, with a defect indicator. The other rules with a candidate carry the compact "typed copy; differences from Gazette print not yet resolved" indicator.
 3. The Gazette notification and the amendment notifications should themselves be quotable as historical instruments with a status indicator. That gives the application the 1954 wording and the appendices, and it is the material for amendment indicators.
 4. The appendices are held after all, inside the Gazette notification.
 
@@ -70,7 +72,7 @@ What this means for conditional quotation of the Rules:
 
 | Order | Task | Why first |
 | --- | --- | --- |
-| 1 | Resolve the 14 negation and number candidates in the Army Rules against the Gazette page images | They can change meaning; small task |
+| 1 | Correct or restrict rule 23 in the typed copy (done as to finding; one word, meaning reversed). Then compare the 97 amended or unaligned rules, which this comparison did not reach, against the Gazette and the amendment notifications | A reversed caution was found in the first 108 rules; the rest are unchecked |
 | 2 | Re-extract the two Entitlement Rules editions and the Guide at higher resolution with table handling, then re-check the 16 plus 8 failing pages and a fresh sample | Pension and disability answers depend on numbers from these pages |
 | 3 | Extract and split pages 9 to 23 of the 2008 Rules file | Text is simply missing |
 | 4 | Link each amendment notification to the rules it changes; mark rules 173 to 176 omitted | Supplies the amendment indicators the policy asks for |
