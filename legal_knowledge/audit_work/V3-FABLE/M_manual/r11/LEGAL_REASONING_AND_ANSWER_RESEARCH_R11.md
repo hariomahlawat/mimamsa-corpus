@@ -226,7 +226,7 @@ Design fixed before running: only the four places already shown are re-ordered.
 ### 9.5 Coverage supplement started (17 December)
 
 - 99 new statements written for the 24 offence sections of the Army Act that had none (35, 36, 39, 40, 41, 43, 44, 46, 47, 48, 51, 52, 53, 55, 56, 57, 58, 61, 62, 64 to 68).
-- 93 rest on the section text; 6 record Manual advice or commentary printed under sections 35 and 36 and are marked as the Manual's view.
-- Check applied: every quoted phrase matched the section text exactly (0 failures of 150 or so quotes). Single extractor only: no second extractor, no examiner pass, no legal review.
+- 94 rest on the section text; 5 record Manual advice or commentary printed under sections 35 and 36 and are marked as the Manual's view.
+- Check applied: every quoted phrase matched the section text exactly (0 failures in 131 quotes). Single extractor only: no second extractor, no examiner pass, no legal review.
 - Kept in a separate dated folder outside the repository, so the 7 December base stays provably older than every question set. These records were written after the answer-evaluation keys existed, so for those 46 questions they are not blind; results are to be reported with and without them.
 - Not yet done: the Manual's notes under the other 22 sections, trial rules 28 to 94, and rules 151 to 163.
