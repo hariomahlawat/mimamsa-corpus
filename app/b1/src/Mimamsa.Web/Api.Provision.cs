@@ -27,11 +27,16 @@ public static partial class Api
             bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
             var pix = ProvisionsOf(s);
             int at = pix is null || !Seen(doc) ? -1 : pix.Units.ToList().FindIndex(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
+            if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var vol) && ProvisionDossier.PrintedBlank(vol, number))
+                return Json(new { state = "blank", notice = $"Paragraph {number} is printed blank in the copy held here." }, 404);
             if (at < 0) return Json(new { state = "unavailable", notice = NotAvailable }, 404);
             var g = s.Generation; var u = pix!.Units[at]; var d = g.Documents[doc];
             var history = ProvisionDossier.History(g, u, Seen);
-            var status = ProvisionDossier.Status(u.Omitted, history, LawStatus.For(doc, g.Relations, g.Documents, Seen), u.Caution);
             var text = ProvisionDossier.Paragraphs(d, u);
+            var status = ProvisionDossier.Status(u.Omitted, history, LawStatus.For(doc, g.Relations, g.Documents, Seen), u.Caution, string.Join("\n", text));
+            // the notified starting date of a whole Act, and whether the notification excepts this section
+            var start = LawStatus.ForPassage(doc, string.Join("\n", text), g.Relations, g.Documents, new Dictionary<string, LaterDecision>(), _ => [], [u.Number], Seen)
+                is { Code: "commencement" or "commencement_excepted" } cm ? cm.Label + ". " + cm.Text.Replace("This passage concerns", "This page concerns") : null;
             object Near(int i) => i >= 0 && i < pix.Units.Count && pix.Units[i].DocId == doc ? ProvisionLink(pix.Units[i]) : null!;
             object Page(string id, int? page) => new { doc_id = id, page, title = g.Documents[id].Title };
 
@@ -52,7 +57,7 @@ public static partial class Api
                 provision = ProvisionLink(u), title = d.Title, doc_id = doc, page = u.StartPage, previous = Near(at - 1), next = Near(at + 1),
                 status = new { code = status.Code, label = status.Label, text = status.Text },
                 text, ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.QuotingPermitted && d.AccessMarking is null,
-                source_notices = ProvisionDossier.SourceNotices(d).Append(ProvisionDossier.LayoutNotice(d)).OfType<string>(),
+                source_notices = ProvisionDossier.SourceNotices(d).Prepend(ProvisionDossier.CommencementNotice(d)).Prepend(start).Prepend(ProvisionDossier.GapNotice(d, u.Number, at + 1 < pix.Units.Count && pix.Units[at + 1].DocId == doc ? pix.Units[at + 1].Number : null)).Append(ProvisionDossier.LayoutNotice(d)).OfType<string>(),
                 prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
                 history = history.Select(h => new
                 {

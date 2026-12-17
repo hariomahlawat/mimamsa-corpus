@@ -42,6 +42,8 @@ public sealed partial class StatuteRelations
     public required IReadOnlyDictionary<string, List<StatuteNotice>> Notices { get; init; }
     public required IReadOnlyList<CommanderTask> CommanderTasks { get; init; }
     public required IReadOnlyDictionary<string, string> TableStatus { get; init; }
+    /// Held Acts repealed by the printed words of another held Act (see RepealsIn).
+    public IReadOnlyDictionary<string, RelationEvidence> EnactedRepeals { get; init; } = new Dictionary<string, RelationEvidence>();
     /// Family -> the date its held commencement notification appoints, and the section numbers it excepts.
     public IReadOnlyDictionary<string, (DateOnly Date, IReadOnlyList<string> Excepted)> Commencements { get; init; } = new Dictionary<string, (DateOnly, IReadOnlyList<string>)>();
 
@@ -188,7 +190,7 @@ public sealed partial class StatuteRelations
 
         return new StatuteRelations
         {
-            Instruments = instruments, FamilyOfDoc = familyOfDoc, Edges = edges, Notices = notices, Commencements = commencements, TableStatus = tableStatus,
+            Instruments = instruments, FamilyOfDoc = familyOfDoc, Edges = edges, Notices = notices, Commencements = commencements, TableStatus = tableStatus, EnactedRepeals = RepealsIn(statutes),
             CommanderTasks = BuildTasks(instruments, g),
         };
     }
@@ -201,6 +203,24 @@ public sealed partial class StatuteRelations
         return docs.Where(d => N(d.Title) is { Length: > 14 } t && said.Contains(t) || Regex.IsMatch(d.Number ?? "", @"^\s*\d+\s+of\s+\d{4}\s*$") && said.Contains(N(d.Number)))
                    .Select(d => d.DocId).ToList();
     }
+
+    /// Held Acts that another held Act repeals by its printed title ("The X Act, 2021 is hereby repealed"), each with that
+    /// Act and the printed words. Only an exact title of a later Act counts; whether the repeal is in force is not decided here.
+    public static Dictionary<string, RelationEvidence> RepealsIn(IEnumerable<DocumentRecord> acts)
+    {
+        var all = acts.Where(d => d.DocType == "act" && Legal.LegalIdentifierResolver.PrimaryRank(d) == 0).OrderBy(d => d.DocId, StringComparer.Ordinal).ToList();
+        static string N(string? s) => Regex.Replace(Regex.Replace((s ?? "").ToLowerInvariant(), "[^a-z0-9]+", " ").Trim(), "^the ", "");
+        static int YearOf(string? t) => Regex.Match(t ?? "", @"\b(1[89]\d\d|20\d\d)\b\D*$") is { Success: true } m ? int.Parse(m.Groups[1].Value) : 0;
+        var byTitle = all.Where(d => YearOf(d.Title) > 0).ToLookup(d => N(d.Title));
+        var found = new Dictionary<string, RelationEvidence>(StringComparer.Ordinal);
+        foreach (var by in all)
+            foreach (var pg in by.Pages.Values.OrderBy(p => p.Page))
+                foreach (Match m in HerebyRepealed().Matches(pg.Text))
+                    foreach (var old in byTitle[N(m.Groups["t"].Value)])
+                        if (old.DocId != by.DocId && YearOf(by.Title) >= YearOf(old.Title)) found.TryAdd(old.DocId, new RelationEvidence(by.DocId, pg.Page, Squash(m.Value)));
+        return found;
+    }
+    [GeneratedRegex(@"\bThe\s+(?<t>[A-Z][^.;:—]{3,160}?,\s*\d{4})\s*(?:\([^)]{1,30}\))?\s*,?\s+is\s+hereby\s+repealed\b")] private static partial Regex HerebyRepealed();
 
     static string Trunc(string s, int n) => s.Length > n ? s[..n] + "…" : s;
 

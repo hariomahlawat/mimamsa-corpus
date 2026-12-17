@@ -54,6 +54,8 @@ public sealed record SegmentedDocument(string Text, IReadOnlyList<int> PageOffse
     public SegmentationDiagnostics Diagnostics { get; init; } = new(0, null, 0, 0, null, null);
     /// The section headings are printed in the margin and are not attached to their sections here.
     public bool MarginHeadings { get; init; }
+    /// Paragraph numbers of a Regulations volume that the held copy prints with no text.
+    public IReadOnlyList<int> Blank { get; init; } = [];
     /// Section numbers that could not be read in such a print.
     public IReadOnlyList<string> Unread { get; init; } = [];
 
@@ -97,6 +99,17 @@ public static partial class ProvisionSegmenter
     private static partial Regex NotesLine();
     [GeneratedRegex(@"(?m)^[ \t]*(?:APPENDIX|THE SCHEDULE|SCHEDULE)\b")]
     private static partial Regex Annex();
+    /// A ministry letter that puts rules into force prints them in an appendix, after its list of addressees ("Copy to").
+    [GeneratedRegex(@"(?m)^[ \t]*Copy[ \t]+to\b")] private static partial Regex CopyTo();
+    [GeneratedRegex(@"(?m)^[ \t]*(?:Appendix|Annexure)\b")] private static partial Regex LetterAppendix();
+
+    /// Where the rules begin and end in such a letter: from its first appendix to the next one. Null for any other document.
+    static (int From, int To)? LetterRules(string text, string docType)
+    {
+        if (docType is not ("rules" or "regulations") || CopyTo().Match(text) is not { Success: true } copy || copy.Index > 6000) return null;
+        if (LetterAppendix().Match(text, copy.Index) is not { Success: true } one || one.Index > copy.Index + 3000) return null;
+        return (one.Index, LetterAppendix().Match(text, one.Index + one.Length) is { Success: true } two ? two.Index : text.Length);
+    }
     [GeneratedRegex(@"\[\[page \d+\]\]")]
     private static partial Regex PageMarker();
 
@@ -171,9 +184,10 @@ public static partial class ProvisionSegmenter
         var text = sb.ToString();
         if (ServiceRegulations.Is(d))
         {
-            var (paras, _) = ServiceRegulations.Split(text, at => numbers[Math.Max(0, offsets.FindLastIndex(o => o <= at))]);
+            var (paras, empty) = ServiceRegulations.Split(text, at => numbers[Math.Max(0, offsets.FindLastIndex(o => o <= at))]);
             return new SegmentedDocument(text, offsets, numbers, paras)
             {
+                Blank = empty,
                 Diagnostics = new(paras.Count, paras.Count > 0 ? int.Parse(Regex.Match(paras[0].Number, @"^\d+").Value) : null, paras.Count, 0,
                                   paras.Count > 0 ? paras[^1].Number : null, paras.Count > 0 ? null : "no_numbered_headings"),
             };
@@ -191,6 +205,8 @@ public static partial class ProvisionSegmenter
                 m.Groups["m"].Success ? int.Parse(m.Groups["m"].Value) : null, h, m.Groups["h"].Index,
                 ParagraphStart(text, m.Index, offsets), !m.Groups["dot"].Success));
         }
+        var letter = LetterRules(text, d.DocType);
+        if (letter is { } lr) cands = cands.Where(c => c.Pos >= lr.From && c.Pos < lr.To).ToList();
         bool Omission(Cand c) => c.Head.StartsWith('[') && Regex.IsMatch(c.Head, @"\]\s*(Omitted|Rep\.)") || c.Head.Contains("Omitted by", StringComparison.Ordinal)
                                  || Regex.IsMatch(c.Head, @"^\[?(Omitted|Cancelled|Deleted)\b", RegexOptions.IgnoreCase);
         bool dash = cands.Count(c => text.IndexOf('—', c.Pos, Math.Min(400, text.Length - c.Pos)) >= 0) >= 10 && d.DocType == "act";
@@ -233,6 +249,8 @@ public static partial class ProvisionSegmenter
             var c = accepted[i];
             int end = i + 1 < accepted.Count ? accepted[i + 1].Pos : text.Length;
             if (i + 1 == accepted.Count && Annex().Match(text, c.Pos + 1) is { Success: true } ax) end = ax.Index;   // last unit stops at the appendices/schedule
+            if (i + 1 == accepted.Count && d.DocType == "act" && GazetteSchedule().Match(text, c.Pos + 1) is { Success: true } gs) end = Math.Min(end, gs.Index);   // "THE FIRST SCHEDULE"
+            if (letter is { } l2) end = Math.Min(end, l2.To);
             int notes = end;
             foreach (var nl in notesLines) if (nl > c.Pos && nl < end) { notes = nl; break; }
             if (d.DocType == "act") notes = end;   // India Code Acts print no NOTES blocks; nothing is moved

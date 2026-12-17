@@ -92,15 +92,16 @@ public static partial class ProvisionDossier
     }
 
     /// What the top line says. Never "in force": absence of a recorded change is stated as exactly that.
-    public static ProvisionStatus Status(bool printedOmitted, IReadOnlyList<ProvisionChange> history, LawStatusLabel? code, string? caution = null)
+    public static ProvisionStatus Status(bool printedOmitted, IReadOnlyList<ProvisionChange> history, LawStatusLabel? code, string? caution = null, string? printed = null)
     {
         if (caution is not null) return new("unverified", "Amendments not verified", caution);
         if (code is { Code: "repealed" }) return new("repealed", "Repealed code", code.Text);
+        if (code is { Code: "repeal_enacted" }) return new("repeal_enacted", code.Label, code.Text);
         var omission = history.LastOrDefault(h => h.Kind is "omission" or "repeal" or "repeal_with_savings");
         if (printedOmitted)
             return new("omitted", "Omitted", omission is null
                 ? "The held text prints this provision as omitted. The instrument that removed it is not recorded here. Earlier events may still be governed by it."
-                : $"Removed by {omission.Instrument}. {omission.When} Earlier events may still be governed by it.");
+                : $"Removed by {omission.Instrument}. {omission.When} {(omission.DateStated || PrintedDate(printed) is not { } on ? "" : $"The held compilation prints {on} as the date. ")}Earlier events may still be governed by it.");
         if (omission is not null && history[^1] == omission)
             return new("conflict", "Records disagree", $"{omission.Instrument} is recorded as removing this provision, but the held text still prints it. Check both before relying on it.");
         var last = history.LastOrDefault(h => Changing.Contains(h.Kind));
@@ -108,6 +109,28 @@ public static partial class ProvisionDossier
             return new("amended", last.Kind == "insertion" ? "Added by amendment" : "Amended", $"Latest change recorded here: {last.Instrument}. {last.When}");
         return new("no_change", "No amendment recorded", "The library records no amendment to this provision. Its amendment history may be incomplete, so this does not confirm it is unchanged.");
     }
+
+    /// The date a compilation prints beside a removed provision ("(w.e.f. 6-9-1992)"), in words. Null when it prints none, or more than one.
+    public static string? PrintedDate(string? text)
+    {
+        var all = WithEffect().Matches(text ?? "").Select(m => (D: int.Parse(m.Groups["d"].Value), M: int.Parse(m.Groups["m"].Value), Y: int.Parse(m.Groups["y"].Value))).Distinct().ToList();
+        return all.Count == 1 && all[0] is var (d, m, y) && m is >= 1 and <= 12 && y >= 1 && d >= 1 && d <= DateTime.DaysInMonth(y, m)
+            ? new DateOnly(y, m, d).ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture) : null;
+    }
+    [GeneratedRegex(@"w\.\s*e\.\s*f\.\s*(?<d>\d{1,2})[-./](?<m>\d{1,2})[-./](?<y>\d{4})", RegexOptions.IgnoreCase)] private static partial Regex WithEffect();
+
+    /// In a scan, numbers missing between this provision and the next were not read: their text stands under this one. Null otherwise.
+    public static string? GapNotice(DocumentRecord d, string number, string? next)
+    {
+        static int N(string? s) => int.TryParse(Regex.Match(s ?? "", @"^\d+").Value, out var n) ? n : 0;
+        int a = N(number), b = N(next);
+        if (a == 0 || b - a < 2 || ServiceRegulations.Is(d) || !d.Pages.Values.Any(p => p.Method == "ocr")) return null;
+        return (b - a == 2 ? $"Number {a + 1} was" : $"Numbers {a + 1} to {b - 1} were") + " not found when this scan was read. That text may appear below as part of this provision. Check the original page.";
+    }
+
+    /// The held Regulations volume prints this paragraph number with no text.
+    public static bool PrintedBlank(DocumentRecord d, string number) =>
+        ServiceRegulations.Is(d) && int.TryParse(number, out var n) && Split.GetValue(d, ProvisionSegmenter.Segment).Blank.Contains(n);
 
     // ---- held text
     static readonly ConditionalWeakTable<DocumentRecord, SegmentedDocument> Split = new();
@@ -120,6 +143,13 @@ public static partial class ProvisionDossier
                  ?? seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase));
         return sp is null ? [] : Paragraphs(seg.ProvisionText(sp));
     }
+
+    /// A Gazette print of an Act that starts on a date still to be notified when it was printed. Null otherwise.
+    public static string? CommencementNotice(DocumentRecord d) => Split.GetValue(d, ProvisionSegmenter.Segment) is { MarginHeadings: true } seg
+        && seg.Provisions.FirstOrDefault(p => p.Number == "1") is { } one && NotifiedStart().IsMatch(seg.ProvisionText(one))
+        ? "Section 1 leaves the starting date of this Act to a Government notification, and this first print cannot show it. Check that the Act and this provision are in force, and from what date."
+        : null;
+    [GeneratedRegex(@"\bcome\s+into\s+force\s+on\s+such\s+dates?\s+as\s+the\s+Central\s+Government\s+may\b", RegexOptions.IgnoreCase)] private static partial Regex NotifiedStart();
 
     /// A copy whose section headings are printed in the margin: what that does to the text shown. Null otherwise.
     public static string? LayoutNotice(DocumentRecord d) => Split.GetValue(d, ProvisionSegmenter.Segment) is { MarginHeadings: true } seg

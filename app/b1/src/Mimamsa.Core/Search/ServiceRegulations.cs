@@ -25,7 +25,7 @@ public static partial class ServiceRegulations
     [GeneratedRegex(@"\(?The following Para", RegexOptions.IgnoreCase)] private static partial Regex Above();
     [GeneratedRegex(@"\b(?:draft|proposed)\s+amendments?\b", RegexOptions.IgnoreCase)] private static partial Regex Draft();
     [GeneratedRegex(@"<<\s*Previous|Next\s*>>")] private static partial Regex Viewer();
-    [GeneratedRegex(@"^\[?\s*\d{1,4}\s*(?:[A-Z](?![A-Za-z]))?\s*\.?\s*(?<h>.{3,200}?)\s*(?:\.\s*[—–\-\ufffd]|[—–\ufffd]|\.(?=\s*\(a\)|\s+[A-Z])|-\s*(?=\(?[A-Z]))")] private static partial Regex HeadingOf();
+    [GeneratedRegex(@"^\[?\s*\d{1,4}\s*(?:[A-Z](?![A-Za-z]))?\s*\.?\s*(?<h>.{3,200}?)\s*(?:\.\s*[—–\-\ufffd]|[—–\ufffd]|\.(?=\s*\(a\)|\s+[A-Z])|-\s*(?=\(?[A-Z])(?![^.—–]{0,120}\.?\s*[—–]|[^.—–]{0,120}\.\s*-))")] private static partial Regex HeadingOf();   // "Black-Listing of ....—": the hyphen of a word does not end the heading
     [GeneratedRegex(@"^[A-Z(\[].{2,160}?(?:\.|—|–|-)")] private static partial Regex HeadingLike();
 
     /// The title without its volume, so the volumes of one set compare equal. Titles naming no volume keep their full text.

@@ -58,7 +58,7 @@ function introView() {
       "When is disability pension payable if the disease was not detected at enrolment?",
       "Is a writ petition in the High Court maintainable against an order of the Armed Forces Tribunal?"].map((q) =>
       h("li", h("button.linklike", { type: "button", onclick: () => ask(q) }, q)))),
-    h("p.muted.small", "An answer takes about a minute on this computer; one question runs at a time. Esc cancels."));
+    h("p.muted.small", "An answer takes from a few seconds to about a minute on this computer; one question runs at a time. Esc cancels."));
 }
 
 async function ask(raw) {
@@ -91,7 +91,7 @@ function elapsed() { const s = Math.floor((Date.now() - A.started) / 1000); retu
 function progressView() {
   const idx = STAGES.findIndex(([k]) => k === A.stage);
   return h("div.ask-progress", { role: "status", "aria-live": "polite" },
-    h("div.ask-progress-head", h("strong", "Researching"), h("span.mono#ask-elapsed", elapsed()), h("span.muted.small", "usually about a minute"),
+    h("div.ask-progress-head", h("strong", "Researching"), h("span.mono#ask-elapsed", elapsed()), h("span.muted.small", "usually less than a minute"),
       h("button.btn.ask-cancel", { type: "button", onclick: () => cancelAsk() }, "Cancel")),
     h("div.ask-bar", { "aria-hidden": "true" }, h("span")),
     h("ol.ask-steps", ...STAGES.map(([k, label], i) => {
@@ -157,7 +157,8 @@ function editionsNotice(r) {
   if (!r.editions?.length) return null;
   return h("div.notice.ask-editions", { role: "note" }, ...r.editions.map((s) => h("div", h("strong", `${s.name}: more than one edition. `), r.editions_note,
     h("ul", ...s.held.map((e) => h("li", h("a", { href: `/d/${encodeURIComponent(e.docId)}` }, `${e.year} edition`), ": ",
-      [e.issueDate ? `issued ${fmtDate(e.issueDate)}` : "issue date not recorded", e.effectiveDate ? `stated to apply from ${fmtDate(e.effectiveDate)}` : null].filter(Boolean).join(", "))),
+      [e.issueDate ? `issued ${fmtDate(e.issueDate)}` : "issue date not recorded", e.effectiveDate ? `stated to apply from ${fmtDate(e.effectiveDate)}` : null].filter(Boolean).join(", "),
+        e.textUsed === false ? ". Its text may not be quoted here, so no passage is taken from it: open it to read it." : null)),
       ...s.notHeld.map((y) => h("li", `${y} edition: not held in this library`))), h("p", s.source))));
 }
 
@@ -206,7 +207,7 @@ function answerView(r) {
   // PE-11: when the model did not tell the passages apart, say so where the passages are, not only in the notes
   if (rel.length && r.selected_by !== "model")
     add(out, h("div.notice.ask-unranked", { role: "note" }, h("strong", "Not sorted by relevance. "),
-      "The local model did not tell these passages apart, so they are in search order. Some may share words with the question without answering it: read each one."));
+      r.selected_by === "search_rank" ? "These passages are in search order. " : "The local model did not tell these passages apart, so they are in search order. ", "Some may share words with the question without answering it: read each one."));
   if (rel.length) add(out, group(r.selected_by === "model" ? "Bearing on the question (local model's choice)" : "Retrieved passages (search order)", rel, ""));
   if (con.length) add(out, group("Possibly contrary or limiting (local model's suggestion, unverified)", con, "contrary"));
   if (r.selected_by !== "model" || !con.length) add(out, h("p.muted.small.ask-nocontrary", r.selected_by === "model"
@@ -245,7 +246,8 @@ function item(e) {
     h("div.ask-item-head", h("span.mono.ref", e.ref), h("span.ask-title", { title: e.title }, e.title)),
     h("div.ask-meta", h("span", [typeLabel(e.doc_type) || e.doc_type, e.issue_date ? fmtDate(e.issue_date) : null].filter(Boolean).join(" · ")), h("span.mono", `p. ${e.page}`), ...flags),
     e.law_status ? h("p.ask-law-status", { role: "note" }, h("strong", e.law_status.label + ". "), e.law_status.text) : null,
-    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence ? " …" : "")));
+    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence ? " …" : "")),
+    e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
   return li;
 }
 

@@ -52,6 +52,11 @@ public static partial class CurrentLaw
         return outp;
     }
 
+    /// Both codes of each pair whose replaced code the question names: the successor first for a question about the present
+    /// position (AfterCommencement), otherwise the code named.
+    public static List<string> CodePairNamed(string question) => Codes.Where(c => c.Name.IsMatch(question))
+        .SelectMany(c => AfterCommencement(question) ? new[] { c.NewDoc, c.OldDoc } : [c.OldDoc, c.NewDoc]).ToList();
+
     /// Held ids of the replaced criminal codes a text names.
     /// A Code of Criminal Procedure named with the year 1898 is the earlier code, which the 1973 code replaced: not reported.
     public static List<string> ReplacedCodesNamed(string text) =>

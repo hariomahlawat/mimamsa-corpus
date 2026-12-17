@@ -9,7 +9,7 @@ namespace Mimamsa.Core.Statutes;
 public sealed record CodePair(string OldDocId, string OldTitle, string NewDocId, string NewTitle, string? Commencement, RelationEvidence? CommencementEvidence,
                               RelationEvidence? Repeal, RelationEvidence? Savings, NamedProvision? OldProvision = null, NamedProvision? NewProvision = null);
 
-/// A provision of one code whose printed heading shares a word with the question. Found by words, not by a correspondence table.
+/// A provision of one code whose whole printed heading is in the question. Found by words, not by a correspondence table.
 public sealed record NamedProvision(string Number, string Heading, int Page);
 
 public static class CodeChange
@@ -22,6 +22,7 @@ public static class CodeChange
         ("act-crpc-1973", "act-bnss-2023", R(@"\b(?:CrPC|Cr\.\s?P\.\s?C|BNSS|Criminal\s+Procedure|(?:Code|law)\s+of\s+Criminal\s+Procedure|Nagarik\s+Suraksha\s+Sanhita)\b")),
         ("act-evidence-1872", "act-bsa-2023", R(@"\b(?:Evidence\s+(?:Act|law)|law\s+of\s+evidence|BSA|Sakshya\s+Adhiniyam)\b")),
     };
+    static bool Same(string a, string b) => string.Equals(Regex.Replace(a, @"\W+", " ").Trim(), Regex.Replace(b, @"\W+", " ").Trim(), StringComparison.OrdinalIgnoreCase);
     static Regex R(string p) => new(p, RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     /// Pairs the question names, or one of whose codes is among the `shown` documents. `visible`: documents the caller may see.
@@ -37,7 +38,10 @@ public static class CodeChange
                 ? l.FirstOrDefault(x => x.Kind == kind && (x.Evidence is null || visible(x.Evidence.DocId) is not null))?.For(id => visible(id) is not null) : null;
             RelationEvidence? E(StatuteNotice? x) => x?.Evidence is { } e ? e.Shown(visible(e.DocId)) : null;
             var c = N(n, "commencement_notification");
-            outp.Add(new CodePair(o, od.Title ?? o, n, nd.Title ?? n, c?.Text, E(c), E(N(o, "repealed_by")), E(N(o, "savings_transitional")), closest?.Invoke(o), closest?.Invoke(n)));
+            // a pair is named only for a question about that code, and only when both codes print the same heading
+            NamedProvision? was = name.IsMatch(question) ? closest?.Invoke(o) : null, now = was is null ? null : closest?.Invoke(n);
+            if (was is null || now is null || !Same(was.Heading, now.Heading)) was = now = null;
+            outp.Add(new CodePair(o, od.Title ?? o, n, nd.Title ?? n, c?.Text, E(c), E(N(o, "repealed_by")), E(N(o, "savings_transitional")), was, now));
         }
         return outp;
     }

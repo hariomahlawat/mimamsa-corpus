@@ -7,7 +7,7 @@ using Mimamsa.Core.Generation;
 
 namespace Mimamsa.Core.Statutes;
 
-/// code: repealed | original_text | commencement | commencement_excepted | status_unsettled | later_decision | names_replaced_code | mentions_omitted
+/// code: repealed | repeal_enacted | original_text | commencement | commencement_excepted | status_unsettled | later_decision | names_replaced_code | mentions_omitted
 public sealed record LawStatusLabel(string Code, string Label, string Text, RelationEvidence? Repeal, RelationEvidence? Savings);
 
 public static class LawStatus
@@ -27,6 +27,13 @@ public static class LawStatus
                 ? "It can still matter for events before the repeal took effect: check the date of the act."
                 : "It can still apply to earlier acts and pending proceedings under the savings provisions: check the date of the act."),
                 rep.Evidence, sav?.Evidence);
+        }
+        if (rel.EnactedRepeals.TryGetValue(docId, out var er))
+        {
+            const string check = " This library does not record the date that repeal takes effect. Check for a commencement notification. The repealed Act can still matter for earlier events and under the savings provisions.";
+            return Ok(er)
+                ? new LawStatusLabel("repeal_enacted", "Repeal to check", $"A later Act held here, {docs.GetValueOrDefault(er.DocId)?.Title ?? "another Act"}, says this Act is repealed (page {er.Page})." + check, er, null)
+                : new LawStatusLabel("repeal_enacted", "Repeal to check", "A later Act is recorded as repealing this one. It cannot be shown here." + check, null, null);
         }
         return docs.TryGetValue(docId, out var d) && IsOriginalText(d.DocType, d.Title,
                    docs.Values.Where(x => x.DocType is "act" or "rules" or "regulations").Select(x => x.Title))

@@ -22,13 +22,15 @@ public sealed class ResearchAgentHost : IDisposable
     public const string NoticesKey = "Mimamsa:Research:Agent:Notices";
     /// R1.1 candidate retrieval for the assistant, switched on as one tested set (default off until the design is frozen):
     /// statute lane first, plain-English words, provision named by heading, leading provision kept, two judgment places, and the
-    /// Manual of Military Law at half weight when the Manual reader is on.
+    /// Manual of Military Law at half weight when the Manual reader is on. The model plans the searches and the passages stand in
+    /// search order: on Fable's blind grades the model's choice was no better (33 of 50 Good against 36), and it told the
+    /// passages apart on 29 of 73 questions only.
     public const string ImprovedKey = "Mimamsa:Research:Agent:Improved";
     public const double ImprovedManualWeight = 0.5;
     public const int ImprovedJudgments = 2;
 
     public static AgentOptions OptionsFor(bool synthesis, bool improved, Func<string, bool>? namesProvision) => improved
-        ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = ImprovedJudgments, KeepLeadProvision = true, NamesProvision = namesProvision }
+        ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = ImprovedJudgments, KeepLeadProvision = true, NamesProvision = namesProvision, ModelSelects = false, PrintedWords = Mimamsa.Core.Search.PlainWords.For }
         : new AgentOptions { SynthesisEnabled = synthesis };
 
     /// R1.1 notices beside an answer and law-status labels on its passages. Off by default until the design is accepted.
@@ -202,14 +204,14 @@ public static partial class Api
                     @ref = e.Ref, doc_id = e.DocId, copy_sha256 = e.CopySha256, title = e.Title, page = e.Page, start = e.Start, end = e.End,
                     text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
-                    text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em,
+                    text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em, continues = e.Continues,
                     law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 }),
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
                 disclosures, timings_ms = ans.TimingsMs,
                 not_held = s.Search.NotHeldInstruments(ans.Question),
-                editions = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null)),
+                editions = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null), d => (d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)),
                 editions_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.EditionSet.Text,
                 code_change = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument, d => s.Search.ClosestIn(d, ans.Question)),
                 weak_match = host.NoticesEnabled && s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? Mimamsa.Core.Search.SearchService.WeakMatchText : null,

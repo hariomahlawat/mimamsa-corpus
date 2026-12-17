@@ -135,7 +135,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         foreach (var reserve in reserves)
         {
         var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(src, registry), model,
-                                      new AgentOptions { ModelSelects = Environment.GetEnvironmentVariable("MIMAMSA_M1_MODEL_SELECT") != "0", SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve, NamesProvision = search.AgentHeadingNamed ? x => search.NamedByHeading(x) is not null : null, KeepLeadProvision = Environment.GetEnvironmentVariable("MIMAMSA_M1_KEEP_LEAD") == "1" }, src);
+                                      new AgentOptions { PrintedWords = Environment.GetEnvironmentVariable("MIMAMSA_M1_PLAIN") == "1" ? PlainWords.For : null, ModelSelects = Environment.GetEnvironmentVariable("MIMAMSA_M1_MODEL_SELECT") != "0", SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve, NamesProvision = search.AgentHeadingNamed ? x => search.NamedByHeading(x) is not null : null, KeepLeadProvision = Environment.GetEnvironmentVariable("MIMAMSA_M1_KEEP_LEAD") == "1" }, src);
         var results = new List<object>();
         int i = 0;
         // MIMAMSA_M1_QUESTIONS: a file with one question per line, replacing the built-in list (answer-level evaluation)

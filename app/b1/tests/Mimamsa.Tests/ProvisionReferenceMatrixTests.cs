@@ -231,19 +231,37 @@ public class PassageNamingNoticeTests
         Assert.Equal((0, false, true), (off.ReserveJudgments, off.KeepLeadProvision, off.NamesProvision is null));
         var on = Mimamsa.Web.ResearchAgentHost.OptionsFor(false, true, _ => true);
         Assert.Equal((2, true, false, false), (on.ReserveJudgments, on.KeepLeadProvision, on.NamesProvision is null, on.SynthesisEnabled));
+        Assert.Equal((true, true), (off.ModelSelects, off.PrintedWords is null));
+        Assert.Equal((false, false), (on.ModelSelects, on.PrintedWords is null));
         Assert.False(Svc.Value.AgentLaneFirst || Svc.Value.AgentPlainWords || Svc.Value.AgentHeadingNamed || Svc.Value.AgentMiml is not null);
     }
 
-    [Fact] public void AClosestHeadingMustShareASubjectWord()
+    [Theory]
+    [InlineData("Under which penal provision is a soldier charged for theft?", "Theft.", true)]
+    [InlineData("Under which penal provision is a soldier charged for theft?", "Theft after preparation made for causing death, hurt or restraint", false)]
+    [InlineData("Which code applies when a soldier is handed to a magistrate for an offence?", "Order for notifying address of previously convicted offender", false)]
+    [InlineData("Is every section of the new penal law in force from the same date?", "Every member of unlawful assembly guilty of offence", false)]
+    [InlineData("Which penal law applies to a soldier?", "Offence.", false)]                 // names no subject: nothing is guessed
+    public void AClosestHeadingMustBeWhollyInTheQuestion(string question, string heading, bool named)
     {
-        static ProvisionUnit U(string h, bool omitted = false) => new("x#s1", 0, "x", "X", "section", "1", h, omitted, 1, 0, [0], false);
-        var theft = SearchService.SubjectStems("Under which penal provision is a soldier charged for theft?");
-        Assert.Equal(new[] { Text.Stem("theft") }, theft);
-        Assert.True(SearchService.NamesSubject(U("Theft."), theft));
-        Assert.False(SearchService.NamesSubject(U("Punishment for murder."), theft));
-        Assert.False(SearchService.NamesSubject(U("Theft.", omitted: true), theft));
-        Assert.Empty(SearchService.SubjectStems("Which penal law applies to a soldier?"));   // names no subject: nothing is guessed
+        ProvisionUnit U(bool omitted) => new("x#s1", 0, "x", "X", "section", "1", heading, omitted, 1, 0, [0], false);
+        Assert.Equal(named, SearchService.NamesSubject(U(false), question));
+        Assert.False(SearchService.NamesSubject(U(true), question));
         Assert.Null(Svc.Value.ClosestIn("act-not-held", "theft"));
+    }
+
+    [Theory]
+    [InlineData("Is theft under the Indian Penal Code?", "Theft.", "Theft", true)]
+    [InlineData("Is theft under the Indian Penal Code?", "Theft", "Snatching", false)]          // the codes do not print the same heading
+    [InlineData("Is theft under the Indian Penal Code?", "Theft", null, false)]                 // found on one side only
+    [InlineData("Who can order the arrest of an officer?", "Arrest", "Arrest", false)]          // the question is not about the code
+    public void ACodePairIsNamedOnlyWhenBothSidesAgree(string q, string was, string? now, bool named)
+    {
+        var rel = new Mimamsa.Core.Statutes.StatuteRelations { Instruments = [], FamilyOfDoc = new Dictionary<string, string>(), Edges = [], CommanderTasks = [],
+            Notices = new Dictionary<string, List<Mimamsa.Core.Statutes.StatuteNotice>>(), TableStatus = new Dictionary<string, string>() };
+        var pair = Assert.Single(Mimamsa.Core.Statutes.CodeChange.For(q, ["act-ipc-1860"], rel, id => new DocumentRecord { DocId = id, DocType = "act", CopySha = new string('0', 64),
+            Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() }, d => (d == "act-ipc-1860" ? was : now) is { } h ? new("1", h, 1) : null));
+        Assert.Equal((named, named), (pair.OldProvision is not null, pair.NewProvision is not null));
     }
 
     [Theory]
@@ -251,6 +269,44 @@ public class PassageNamingNoticeTests
     [InlineData("handed over to the civil police", true)]
     [InlineData("the document was handed to him", false)]
     public void HandingToACivilAuthorityMeansDelivery(string q, bool expected) => Assert.Equal(expected, PlainWords.For(q).Contains("delivery"));
+}
+
+/// R1.1: plain words for what the Army Act's headings print. Wording here is not taken from the development questions.
+public class PlainWordHeadingTests
+{
+    [Theory]
+    [InlineData("The gunner was AWOL for five days.", "absence without leave")]
+    [InlineData("He never reported back to his unit after leave.", "absence without leave")]
+    [InlineData("A sapper slapped a senior JCO.", "striking or threatening superior officers")]
+    [InlineData("The instructor beat a recruit.", "ill-treating a subordinate")]
+    [InlineData("She would not obey the order.", "disobedience to superior officer")]
+    [InlineData("He sold his service pistol.", "making away with equipment")]
+    [InlineData("Is this a case of embezzlement?", "offences in respect of property")]
+    [InlineData("He forged a leave certificate.", "falsifying official documents and false declaration")]
+    [InlineData("Can he be tried twice?", "prohibition of second trial")]
+    [InlineData("Is it too late for him to be tried?", "period of limitation for trial")]
+    [InlineData("He has retired. Can he still be tried? He retired and may be tried.", "liability of offender who ceases to be subject to act")]
+    [InlineData("How long can he be kept under arrest?", "duty of commanding officer in regard to detention")]
+    public void APlainPhraseStandsForThePrintedWords(string q, string printed) => Assert.Contains(printed, PlainWords.For(q));
+
+    [Theory]
+    [InlineData("What is the rate of disability pension?")]
+    [InlineData("Who may grant casual leave?")]
+    [InlineData("What does section 63 say?")]
+    [InlineData("A soldier ran away in the face of the enemy.")]      // offences in relation to the enemy, not desertion
+    public void OtherQuestionsAddNothing(string q) => Assert.Empty(PlainWords.For(q));
+
+    [Fact] public void TheSectionWhoseHeadingPrintsTheWordsLeads()
+    {
+        static ProvisionUnit U(string doc, string n, string h, int first, bool omitted = false) => new(doc + "#s" + n, 0, doc, "X", "section", n, h, omitted, 1, first, [first], false);
+        ProvisionUnit[] units = [U("act-army-1950", "38", "Desertion and aiding desertion", 1), U("act-army-1950", "40", "Striking or threatening superior officers", 2),
+            U("act-army-1950", "75", "Desertion in the field", 3, omitted: true), U("act-air-force-1950", "38", "Desertion and aiding desertion", 4), U("act-army-1950", "113", "Composition of general court-martial", 5),
+            U("act-army-1950", "114", "Composition of district court-martial", 6)];
+        Assert.Equal(["38"], SearchService.PlainHeadings(units, ["desertion"], []).Select(h => h.Unit.Number));      // not the omitted one, not another service's
+        var ranked = new ProvisionHit(units[5], "ranked", 3, []);
+        Assert.Equal(["114", "113"], SearchService.PlainHeadings(units, ["composition of court-martial"], [ranked, ranked]).Select(h => h.Unit.Number));
+        Assert.Empty(SearchService.PlainHeadings(units, [], [ranked]));
+    }
 }
 
 /// R1.1: shape of the research agent's statute lane (SearchService.LanePassages, used by AgentCandidates): one opening
@@ -537,7 +593,7 @@ public class PassageNamingTests
     public void ManualComparedWithTheRule(string q, bool expected) => Assert.Equal(expected, CurrentLaw.ComparesManual(q));
 
     [Theory]
-    [InlineData("govern handing a soldier over to a magistrate", "delivery,delivery of offender")]
+    [InlineData("govern handing a soldier over to a magistrate", "delivery,delivery of offender,delivery to commanding officers")]
     [InlineData("Can pay be cut for absence?", "deductions from pay and allowances,stoppages of pay and allowances,forfeiture of pay and allowances")]
     [InlineData("Can the CO stop his pay?", "deductions from pay and allowances,stoppages of pay and allowances,forfeiture of pay and allowances")]
     [InlineData("What pay does a sepoy draw?", "")]
@@ -591,6 +647,9 @@ public class PassageNamingTests
     [Fact] public void EditionsWorkForAnyInstrumentWhoseRecordNamesThem()
     {
         var d = new[] { Doc("p", "Pension Regulations for the Army, Part I, 2008", "Two editions are known (1961, 2008); check the date."), Doc("q", "Adjustment Rules, 1978", "Gazette text not held.") };
+        var guide = new[] { Doc("g", "Entitlement Rules for Awards, 2023, with the Guide to Medical Officers, 2023", "Two editions are known (2008, 2023); check the date.") };
+        Assert.False(Assert.Single(Assert.Single(Mimamsa.Core.Statutes.Editions.For("What does the Guide to Medical Officers say?", [], guide, _ => false)).Held).TextUsed);
+        Assert.Empty(Mimamsa.Core.Statutes.Editions.For("Is there a guide for medical officers?", [], guide));
         var r = Assert.Single(Mimamsa.Core.Statutes.Editions.For("What do the Pension Regulations and Adjustment Rules say?", Array.Empty<string>(), d));
         Assert.Equal(("Pension Regulations", "1961"), (r.Name, Assert.Single(r.NotHeld)));
         Assert.Contains("the 2008 edition", r.Source);                              // the statement names its record
