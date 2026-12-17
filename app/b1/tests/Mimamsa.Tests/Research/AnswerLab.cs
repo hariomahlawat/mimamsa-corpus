@@ -66,7 +66,7 @@ public static partial class AnswerArms
         var items = new JsonArray();
         foreach (var e in ev)
         {
-            var sents = SentenceBreak().Split(e.Text).Select(s => s.Trim()).Where(s => s.Length > 20).ToList();
+            var sents = SentenceBreak().Split(e.Text).Select(s => s.Trim()).Where(s => s.Length > 20 || (s.Length > 0 && Qualifier().IsMatch(s))).ToList();   // a short exception ("Except in war.") is kept
             if (sents.Count == 0) sents = [e.Text.Trim()];
             // the whole provision when short (a proviso in the next clause is never dropped); otherwise the nearest clause and every
             // clause carrying a condition word, in printed order
@@ -229,5 +229,8 @@ public class AnswerArmsTests
         Assert.Contains("Provided that", (string?)x["candidates"]![0]!["whole"]);
         Assert.DoesNotContain("govern", x.ToJsonString(), StringComparison.OrdinalIgnoreCase);
         Assert.Equal("NOT_HELD", (string?)AnswerArms.Extractive("q", [])["state"]);
+        var longText = "40. Leave.—(1) " + string.Join(" ", Enumerable.Repeat("A person on leave shall report to the unit on the date fixed by the officer.", 18)) + " Except in war.";
+        var lx = AnswerArms.Extractive("when must he report", [E("E1", longText)]);
+        Assert.Contains("Except in war.", lx["candidates"]![0]!["clauses"]!.AsArray().Select(c => (string?)c));
     }
 }
