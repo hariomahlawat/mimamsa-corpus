@@ -98,7 +98,7 @@ Problems, in order of effect on an officer:
 
 - Retrieval for multi-issue questions and for plain-language procedure questions (section 2).
 - No tested way to present a whole provision briefly without dropping its conditions.
-- Statements: 403 supplementary and 284 earlier base records are single-extractor and unchecked; none is human-reviewed; no judgment-derived statements.
+- Statements: all 403 supplementary records are single-extractor and unchecked; 145 base records sit in the human review queue; none is human-reviewed; no judgment-derived statements.
 - Amendment history is not linked to instruments, so "governing version" cannot be answered.
 - OCR documents: the confidence flag does not find pages with wrong numbers; no OCR document should be made quotable on that flag alone.
 - Corpus gaps: Pension Regulations 1961, medical services regulations, leave rules, earlier Guides; Army Rules text remains discovery-only.
