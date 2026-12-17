@@ -116,13 +116,13 @@ public class AnswerLab
         return list;
     }
 
-    static JsonObject Judge(ResearchAgent v0, JsonObject? j, IReadOnlyList<EvidenceItem> ev, string listKey)
+    internal static JsonObject Judge(ResearchAgent v0, JsonObject? j, IReadOnlyList<EvidenceItem> ev, string listKey)
     {
         var byRef = ev.ToDictionary(e => e.Ref, StringComparer.Ordinal);
         var res = new JsonObject();
         if (j is null) { res["state"] = "MALFORMED"; return res; }
         if (j["insufficient"] is JsonValue iv && iv.TryGetValue<bool>(out var ins) && ins) { res["state"] = "ABSTAINED"; return res; }
-        var sents = new JsonArray(); int k0 = 0, k1 = 0;
+        var sents = new JsonArray(); int k0 = 0, k1 = 0; var keptText = new StringBuilder(); var keptCited = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var n in j[listKey] as JsonArray ?? [])
         {
             if (n is not JsonObject so || so["text"] is not JsonValue tv || !tv.TryGetValue<string>(out var text)) continue;
@@ -130,23 +130,25 @@ public class AnswerLab
             text = Regex.Replace(Regex.Replace(text, @"(\[E\d+\])+", ""), @"\s+", " ").Trim();
             bool p0 = v0.SupportedSentence(text, cites, byRef); var (p1, why) = AnswerArms.V1(v0, text, cites, byRef);
             k0 += p0 ? 1 : 0; k1 += p1 ? 1 : 0;
-            sents.Add(new JsonObject { ["text"] = text, ["cites"] = new JsonArray(cites.Select(c => (JsonNode)c).ToArray()), ["v0"] = p0, ["v1"] = p1, ["v1_why"] = why,
-                ["unstated_qualifier_in"] = new JsonArray(AnswerArms.UnstatedQualifiers(text, cites.Where(byRef.ContainsKey).Select(c => byRef[c])).Select(r => (JsonNode)r).ToArray()) });
+            sents.Add(new JsonObject { ["text"] = text, ["cites"] = new JsonArray(cites.Select(c => (JsonNode)c).ToArray()), ["v0"] = p0, ["v1"] = p1, ["v1_why"] = why });
+            if (p0) { keptText.Append(text).Append(' '); foreach (var c in cites.Where(byRef.ContainsKey)) keptCited.Add(c); }
         }
         res["state"] = sents.Count == 0 ? "EMPTY" : "WRITTEN"; res["sentences"] = sents; res["kept_v0"] = k0; res["kept_v1"] = k1;
+        // over the whole kept answer: a cited excerpt's proviso or exception stated in any kept sentence counts as stated
+        res["unstated_qualifier_in"] = new JsonArray(AnswerArms.UnstatedQualifiers(keptText.ToString(), keptCited.Select(c => byRef[c])).Select(r => (JsonNode)r).ToArray());
         return res;
     }
 
     /// Lenient reading of a reply that is not JSON: prose sentences, each with the [E#] tags it carries. Separates a model's
     /// failure to follow the format from what it says; judged with the same V0 and V1.
-    static JsonObject Prose(ResearchAgent v0, string raw, IReadOnlyList<EvidenceItem> ev)
+    internal static JsonObject Prose(ResearchAgent v0, string raw, IReadOnlyList<EvidenceItem> ev)
     {
         var text = Regex.Replace(raw, @"```\w*", " ");
         var arr = new JsonArray();
         foreach (var sent in Regex.Split(text, @"(?<=[.!?](?:\s*\[E\d+\])*)\s+(?=[A-Z(])"))
         {
             var cites = Regex.Matches(sent, @"\[(E\d+)\]").Select(m => m.Groups[1].Value).Distinct().ToList();
-            if (cites.Count == 0 || sent.Trim().Length < 15) continue;
+            if (sent.Trim().Length < 15) continue;   // an uncited sentence is kept, so the checks reject it rather than it vanishing
             arr.Add(new JsonObject { ["text"] = sent.Trim(), ["cites"] = new JsonArray(cites.Select(c => (JsonNode)c).ToArray()) });
         }
         return Judge(v0, new JsonObject { ["sentences"] = arr }, ev, "sentences");
@@ -232,5 +234,18 @@ public class AnswerArmsTests
         var longText = "40. Leave.—(1) " + string.Join(" ", Enumerable.Repeat("A person on leave shall report to the unit on the date fixed by the officer.", 18)) + " Except in war.";
         var lx = AnswerArms.Extractive("when must he report", [E("E1", longText)]);
         Assert.Contains("Except in war.", lx["candidates"]![0]!["clauses"]!.AsArray().Select(c => (string?)c));
+    }
+
+    [Fact] public void AQualifierStatedAnywhereInTheAnswerCountsAndUncitedProseIsRejectedNotDropped()
+    {
+        var v0 = new ResearchAgent((_, _) => [], _ => null, null!, null);
+        var ev = new List<EvidenceItem> { E("E1", "An appeal lies within seven days of the order. Provided that the period may be extended where sufficient cause exists for the delay.") };
+        var both = AnswerLab.Prose(v0, "An appeal lies within seven days of the order. [E1] Provided that sufficient cause exists, the period may be extended for the delay. [E1]", ev);
+        Assert.Empty(both["unstated_qualifier_in"]!.AsArray());
+        var ruleOnly = AnswerLab.Prose(v0, "An appeal lies within seven days of the order. [E1]", ev);
+        Assert.Equal("E1", (string?)ruleOnly["unstated_qualifier_in"]![0]);
+        var mixed = AnswerLab.Prose(v0, "An appeal lies within seven days of the order. [E1] The commanding officer may also cancel the sentence at any time.", ev);
+        Assert.Equal(2, mixed["sentences"]!.AsArray().Count);
+        Assert.Equal(1, (int)mixed["kept_v0"]!);
     }
 }
