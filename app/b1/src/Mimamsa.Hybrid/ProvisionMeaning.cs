@@ -169,10 +169,96 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
     public string? ServiceOf(string question)
     {
         if (!_servicesKnown || string.IsNullOrWhiteSpace(question)) return null;
-        var q = Query(question);
+        var q = Query(WithAbbreviationsSpelt(question));
         var near = _service.Select((g, i) => g.Select(v => (double)System.Numerics.Tensors.TensorPrimitives.Dot<float>(q, v)).OrderDescending().Take(2).Average() - Centre[i]).ToArray();
         int top = Array.IndexOf(near, near.Max());
         return Scenes[top].Service is "navy" or "airforce" && near[top] - near.Where((_, i) => i != top).Max() >= ServiceMargin ? Scenes[top].Service : null;
+    }
+
+    /// General service abbreviations, fixed before the abbreviated development questions were seen (experiment of 17 December 2026).
+    /// Used ONLY to decide the service from context: terse text such as "Hav", "Capt" or "Bde Cdr" otherwise read as another service
+    /// (11 of 90 abbreviated Army questions called Navy or Air Force; 4 with this; the original wording unchanged). Not used for ranking.
+    static readonly Dictionary<string, string> Abbreviations = new(StringComparer.Ordinal)
+    {
+        ["AWL"] = "absent without leave",
+        ["C of I"] = "court of inquiry",
+        ["CoI"] = "court of inquiry",
+        ["COI"] = "court of inquiry",
+        ["S of E"] = "summary of evidence",
+        ["SoE"] = "summary of evidence",
+        ["HOC"] = "hearing of the charge",
+        ["HoC"] = "hearing of the charge",
+        ["AofE"] = "abstract of evidence",
+        ["A of E"] = "abstract of evidence",
+        ["SCM"] = "summary court martial",
+        ["GCM"] = "general court martial",
+        ["DCM"] = "district court martial",
+        ["SGCM"] = "summary general court martial",
+        ["FGCM"] = "field general court martial",
+        ["CO"] = "commanding officer",
+        ["OC"] = "officer commanding",
+        ["JCO"] = "junior commissioned officer",
+        ["NCO"] = "non-commissioned officer",
+        ["OR"] = "other ranks",
+        ["ORs"] = "other ranks",
+        ["FP"] = "field punishment",
+        ["AA"] = "Army Act",
+        ["AR"] = "Army Rules",
+        ["DSR"] = "Defence Service Regulations Regulations for the Army",
+        ["RA"] = "Regulations for the Army",
+        ["Bn"] = "battalion",
+        ["Coy"] = "company",
+        ["Bde"] = "brigade",
+        ["Div"] = "division",
+        ["Regt"] = "regiment",
+        ["Unit"] = "unit",
+        ["JAG"] = "Judge Advocate General",
+        ["DJAG"] = "Deputy Judge Advocate General",
+        ["JA"] = "judge advocate",
+        ["PO"] = "presiding officer",
+        ["COAS"] = "Chief of the Army Staff",
+        ["GOC"] = "general officer commanding",
+        ["GOC-in-C"] = "general officer commanding-in-chief",
+        ["Comd"] = "commander",
+        ["Offr"] = "officer",
+        ["Sep"] = "sepoy",
+        ["Hav"] = "havildar",
+        ["Nk"] = "naik",
+        ["L/Nk"] = "lance naik",
+        ["Sub"] = "subedar",
+        ["Nb Sub"] = "naib subedar",
+        ["MO"] = "medical officer",
+        ["RMB"] = "release medical board",
+        ["IMB"] = "invaliding medical board",
+        ["AFT"] = "Armed Forces Tribunal",
+        ["OA"] = "original application",
+        ["DP"] = "disability pension",
+        ["PCDA"] = "Principal Controller of Defence Accounts",
+        ["PPO"] = "pension payment order",
+        ["ESM"] = "ex-serviceman",
+        ["TA"] = "Territorial Army",
+        ["MP"] = "military police",
+        ["QM"] = "quartermaster",
+        ["Adjt"] = "adjutant",
+        ["2IC"] = "second-in-command",
+        ["IO"] = "investigating officer",
+        ["BNS"] = "Bharatiya Nyaya Sanhita",
+        ["BNSS"] = "Bharatiya Nagarik Suraksha Sanhita",
+        ["BSA"] = "Bharatiya Sakshya Adhiniyam",
+        ["IPC"] = "Indian Penal Code",
+        ["CrPC"] = "Code of Criminal Procedure"
+    };
+    static readonly (string Key, Regex Pattern)[] AbbreviationPatterns = Abbreviations.Keys.OrderByDescending(k => k.Length)
+        .Select(k => (k, new Regex(@"(?<![A-Za-z0-9])" + Regex.Escape(k) + @"(?![A-Za-z0-9])", RegexOptions.CultureInvariant))).ToArray();
+
+    /// The question with the expansions of the abbreviations it uses appended once each, longest abbreviation first (exactly as in
+    /// the experiment): "... (court of inquiry; absent without leave)".
+    public static string WithAbbreviationsSpelt(string question)
+    {
+        var found = new List<string>();
+        foreach (var (k, re) in AbbreviationPatterns)
+            if (re.IsMatch(question) && !found.Contains(Abbreviations[k])) found.Add(Abbreviations[k]);
+        return found.Count == 0 ? question : question + " (" + string.Join("; ", found) + ")";
     }
 
     public void Dispose() { if (_ownsEmbedder) _emb.Dispose(); }
