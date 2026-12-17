@@ -177,3 +177,26 @@ def test_committed_register():
             assert "MINISTRY" in r["evidence"]["printed"]
     sel = set((SPECS / "mkr3d-0b5b2384.doc-ids.txt").read_text(encoding="utf-8").split())
     assert {r["doc_id"] for r in reg.rows} <= sel
+
+
+def test_a_row_for_a_copy_dropped_before_conversion_is_not_reached(corpus):
+    # Codex review (PR 146): the original is missing, so the copy is dropped; its row must not be reported as applied
+    did, sha, meta = corpus["did"], corpus["sha"], corpus["meta"]
+    files = {k: v for k, v in corpus["files"].items() if not (k == meta.get("raw_path"))}
+    assert len(files) == len(corpus["files"]) - 1
+    out, rep = _convert(files, corpus["ids"], _ovl([_row(did, sha, "title", meta.get("title"))]))
+    assert did not in _docs(out) and {"doc_id": did, "reason": "ORIGINAL_NOT_FETCHED_OR_HASH"} in rep["dropped"]
+    assert rep["metadata_overlays_applied"] == [] and rep["metadata_overlays"]["applied"] == 0
+    assert rep["metadata_overlays"]["not_reached"] == [{"doc_id": did, "field": "title"}]
+
+
+def test_an_overlaid_doc_type_keeps_its_ai_origin_on_the_record(corpus):
+    # Codex review (PR 146): document_record's allowlist omits doc_type; an overlaid doc_type still records "llm"
+    did, sha, meta = corpus["did"], corpus["sha"], corpus["meta"]
+    new_type = "regulations" if meta.get("doc_type") != "regulations" else "rules"
+    row = dict(_row(did, sha, "doc_type", meta.get("doc_type"), new_type), value_basis="CLASSIFIED_FROM_PRINTED_TITLE")
+    out, rep = _convert(corpus["files"], corpus["ids"], _ovl([row]))
+    d = _docs(out)[did]
+    assert d["doc_type"] == new_type and d["field_origin"]["doc_type"] == "llm"
+    # records without an overlaid doc_type carry no doc_type origin (unchanged)
+    assert all("doc_type" not in x["field_origin"] for k, x in _docs(out).items() if k != did)

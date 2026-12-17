@@ -360,10 +360,6 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
         if r is None or mb is None:
             continue   # not in the manifest or restricted: accounted in S1 (counts only)
         meta = json.loads(mb)
-        if overlays is not None:
-            meta, a, n = overlays.apply(meta, did, r["sha256"])
-            ovl_applied += a
-            ovl_refused += n
         raw = meta.get("raw_path") or (raw_rows.get(r["sha256"]) or {}).get("raw_path")
         why = None
         if meta.get("sha256") != r["sha256"] or not raw:
@@ -402,6 +398,13 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
             dropped.append({"doc_id": did, "reason": why})
             continue
         h = r["sha256"]
+        ovl_a = []
+        if overlays is not None:
+            # only now, after the verified bytes and the held-copies check: a row for a copy that is dropped or held
+            # stays not_reached instead of being reported as applied (Codex review, PR 146)
+            meta, ovl_a, n = overlays.apply(meta, did, h)
+            ovl_applied += ovl_a
+            ovl_refused += n
         tc_applied = []
         if corrections is not None:
             # TC-1: approved corrections of this exact copy's page text, before anything is derived from it
@@ -419,6 +422,10 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
             tc_applied = a
             tc_all_applied.extend(a); tc_all_refused.extend(n)
         doc = bs.document_record(meta, data, phys, raw, rev)
+        if any(x["field"] == "doc_type" for x in ovl_a):
+            # the shared document_record allowlist omits doc_type; keep the classification's origin on the record that
+            # carries an overlaid doc_type (records without one are unchanged byte for byte)
+            doc["field_origin"]["doc_type"] = meta["field_provenance"]["doc_type"]
         tail = pdf_completeness.classify(data)
         if tail["class"] == pdf_completeness.TRUNCATED:
             pdf_completeness.mark_truncated(doc, tail)
