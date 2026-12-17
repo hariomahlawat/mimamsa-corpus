@@ -1,0 +1,81 @@
+# Proposal: signed provision-meaning vectors for R1.1 (not implemented)
+
+Status: PROPOSAL for review (Codex, owner). Nothing here changes the accepted signing format, exercises production
+signing authority or changes any code. Owner programme 2026-12-17, priority 4: "Prepare the signed-vector integration
+proposal without changing the accepted signing format or exercising production signing authority."
+
+## 1. What is protected today, and what is not
+
+| Component | How a site trusts it today |
+| --- | --- |
+| Corpus generation (documents, texts, candidates) | Signed release record (kbuild S9), staged and verified by activation |
+| Passage vector pack (dense passage search) | A `VECTOR_PACK` component of the signed release. `VectorPackVerifier` runs five checks: trailer, every key recomputed from the generation, source digest equal to the site's, result digest, and a spot re-embed with the installed, verified model. On failure the site serves lexical-only (`DEGRADED_LEXICAL_ONLY`) |
+| Embedding model and tokenizer | Release identity (`model_sha256`, tokenizer path and sha256); the loaded embedder must match (`ModelStaging.LoadedIdentityProblem`) |
+| **Provision-meaning vectors** (`meaning-r16.mvs`, search by meaning in the assistant) | **Only a SHA-256 in site configuration** (`Meaning:VectorsSha256`). `ProvisionMeaning.Load` refuses a missing file, a hash mismatch or a file lacking any text of the generation, and the assistant then searches by words only |
+
+The gap: the provision-meaning pin lives in configuration, not in a signed record. Anyone who can edit the site
+configuration can swap the vectors and their hash together. The checks catch accidental damage, but they do not
+authenticate the vectors to the release.
+
+## 2. Proposal
+
+Bind the provision-meaning vectors to the signed corpus release by the same mechanism as the passage vector pack.
+
+1. **Build machine (kbuild, after S9 inputs are fixed).** `--build-meaning` writes the vector file exactly as now. A
+   params file records the model sha256, tokenizer sha256, max tokens, passage prefix and the text recipe version
+   (`ProvisionMeaning.TextsFor`: provision headings plus Manual-note chunks). Two digests are computed, as
+   `VectorPackVerifier` does for passages:
+   - `source_digest`: the sorted keys `SHA256("<model>|<max tokens>|<text>")[..16]` of every provision-meaning text of the
+     generation;
+   - `result_digest`: the vector file's bytes.
+2. **Signed release record.** One more component entry, `PROVISION_MEANING_PACK`, holds `{path, params path,
+   source_digest, result_digest, model_sha256, tokenizer_sha256}`. The files go into the signed file inventory like any
+   other release file. **The signature envelope, key handling, canonicalisation and verification algorithm stay as they
+   are.** Only the contents of the signed record grow. A verifier that does not know the component ignores it (to be
+   confirmed against the component-list schema: if the list is closed, adding the type is a contract revision for Codex
+   review, not a signing-format change).
+3. **Activation staging.** A `VerifyProvisionMeaningPack` sits beside `VerifyVectorPack` with the same check names:
+   - trailer and inventory match;
+   - keys recomputed from the staged generation's provision index;
+   - source digest equal;
+   - result digest equal;
+   - spot re-embed of a seeded sample of provision texts with the installed, verified model (max-abs difference within
+     the passage pack's tolerance).
+   The evidence is recorded in the staging journal. VERIFIED enables search by meaning for that generation. Any failure
+   leaves the assistant on words only with a content-free reason, as now.
+4. **Web start-up with activation enabled.** The vectors come only from a staged, VERIFIED pack. `Meaning:VectorsFile`
+   and `Meaning:VectorsSha256` remain for development and unactivated sites only, as `VectorsFile` versus `CacheDir`
+   does now. `RefuseSiteEmbedding` is unchanged: a site never embeds provision text.
+
+## 3. Failure behaviour (all already the policy; listed so tests can be written first)
+
+| Input state | Required result |
+| --- | --- |
+| Pack missing | Words only; reason `PROVISION_MEANING_PACK_ABSENT` |
+| File bytes differ from the signed inventory | Words only; `VECTOR_TRAILER` failed |
+| Vectors of an earlier generation (texts lacking) | Words only; source digest differs |
+| Model or tokenizer differs from the release identity | Words only; model identity check fails before any load |
+| Spot re-embed differs beyond tolerance | Words only; `VECTOR_SPOT_REEMBED` failed |
+| Pack verified | Search by meaning on; journal holds the evidence |
+
+The unsigned package of 17 Dec already behaves this way for the configuration pin. See section 5 for the
+missing/corrupt/mismatched tests run against it.
+
+## 4. Cost and risk
+
+- Build: one extra digest pass over about 15,000 keys (seconds); no extra embedding.
+- Site: a spot re-embed of about 20 texts at staging (seconds on CPU); no change to request-time work.
+- Risk: the spot sample must be seeded from the release id, as for passages, so a pack cannot be built to pass a fixed
+  sample.
+
+## 5. Evidence to collect before implementation
+
+- The unsigned package `pkg-r11-85708257` run with the vector file missing, truncated, one byte changed, from another
+  generation, and with a wrong tokenizer pin. The app must answer by words only, with a visible state and no embedding at
+  start-up (see `VERIFY-pkg-r11-*` records).
+- Confirmation from Codex of whether the release component list is closed (section 2.2).
+
+## 6. Decisions required
+
+- Owner: none to prepare. Implementation and any later production signing stay on HOLD until the owner and Codex accept
+  this design.
