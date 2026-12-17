@@ -91,6 +91,23 @@ Caution sent to engineering: its 200 new questions were written from the Act and
 
 Not done: the test of whether the Manual's own search finds the right section from everyday words. The development app was down while engineering's embedding run used the machine.
 
+### Meaning search build: closed check (17 December, engineering commit 1690f804)
+
+Engineering replaced the phrase table as the main route with search by meaning over every provision, using the Manual's notes for matching only. I reran the same 24 unseen questions unchanged and ran a new closed set of 22 service questions. Not blind: one build, known to me.
+
+| Set | Before (f544fa6d) | Now (1690f804) |
+|---|---|---|
+| P, 24 plain-English Army Act questions: Good / Mixed / Poor | 7 / 0 / 17 | 14 / 1 / 9 |
+| P: another service's passage shown | 12 of 24 | 0 of 24 |
+| V, 22 service questions: pass | not run | 15 of 22 |
+
+- The gain is real and did not depend on question wording seen by engineering. Engineering's own held-back figures (64 of 110; 27 of 45) agree with mine (58% and 68%).
+- Two questions went backwards (one Good to Poor, one Good to Mixed).
+- The "may not answer" warning now appears on none of the 9 misses in set P (it was on 12 of 17). A miss looks as confident as a hit.
+- Service set: Navy or Air Force recognised on 13 of 14; Army kept on all 4 attachment or context questions. All 3 questions that state no service show Army law only without saying so. The Coast Guard question is answered from the Navy Act with no notice that the governing Act is not held; that reply would mislead.
+- Set P is now released to engineering as development material. Sets Q (26) and V (22) stay closed. Formal acceptance sets remain unrun.
+- Written answers are still not assessed; the 26 questions and the rubric are with engineering for the next run.
+
 ## Verified findings
 
 1. **RC-3 states something untrue about its own library (defect R1-D020, confirmed independently).** The RC-3 library holds all three commencement notifications for the 2023 codes; the RC-3 source at 13767a33 has a fixed sentence saying none is identified (`StatuteRelations.cs` line 98) and a second statement to the same effect (`EvidenceAssessor.cs` line 128). Engineering reported one sentence; the second is put to it.
