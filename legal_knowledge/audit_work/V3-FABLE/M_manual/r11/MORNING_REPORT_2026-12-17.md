@@ -141,6 +141,22 @@ Engineering ran the 26 questions with written answers on, in the evaluation harn
 - This is a ceiling measured on questions now released; it is not an acceptance result.
 - Engineering then tested this on its development questions (its figures, not checked by me). As an added score the references gain and lose about equally and were not adopted. As a list of three under the answer they recover 6 of 39 and 4 of 32 misses, while simply listing the next three provisions by rank recovers 13 of 39 and 11 of 32. So the references did not prove to be the better bridge in practice; the ceiling did not convert. Engineering is building the plain next-three list. Its parser found 6 to 7 references a question against my 17, so the reference test may be incomplete.
 
+### Second closed check (17 December, engineering commit 15d32246, merged to the release branch)
+
+Three closed sets on one frozen build; not blind. Retrieval is the meaning search of the earlier check; notices and a short "also close" list are new.
+
+| Set | Result |
+|---|---|
+| Q, 26 unseen plain-English questions: expected provision in first three / later / only in the new list / not shown | 17 / 1 / 1 / 7 |
+| V, 22 service questions (seen once before): pass | 19 (was 15) |
+| W, 14 new service questions: pass | 11 |
+
+- A second unseen set confirms the gain: 65% in the first three on Q, 58% on the earlier set, against 29% before meaning search. About one question in three is still missed, and three of the four Army Rules questions are among the misses.
+- The "also close" list held the expected provision on 1 of the 8 questions it was meant to rescue.
+- The near-tie notice appears on 4 of 17 hits and 3 of 9 others. It does not tell a miss from a hit; I have advised dropping it. There is still no working warning for a miss.
+- Questions that name no service now carry a line saying Army law is shown (4 of 4 new questions). Other forces' Acts are named as not held (4 of 4), though Army or Navy sections are still listed beneath.
+- The Navy is not recognised from trade words alone; this failed on both sets. Two further questions had the right service but the provision in fourth place.
+
 ## Verified findings
 
 1. **RC-3 states something untrue about its own library (defect R1-D020, confirmed independently).** The RC-3 library holds all three commencement notifications for the 2023 codes; the RC-3 source at 13767a33 has a fixed sentence saying none is identified (`StatuteRelations.cs` line 98) and a second statement to the same effect (`EvidenceAssessor.cs` line 128). Engineering reported one sentence; the second is put to it.
