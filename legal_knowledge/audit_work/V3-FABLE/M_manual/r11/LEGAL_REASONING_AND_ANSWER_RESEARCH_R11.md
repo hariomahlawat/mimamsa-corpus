@@ -230,3 +230,43 @@ Design fixed before running: only the four places already shown are re-ordered.
 - Check applied: every quoted phrase matched the section text exactly (0 failures in 131 quotes). Single extractor only: no second extractor, no examiner pass, no legal review.
 - Kept in a separate dated folder outside the repository, so the 7 December base stays provably older than every question set. These records were written after the answer-evaluation keys existed, so for those 46 questions they are not blind; results are to be reported with and without them.
 - Not yet done: the Manual's notes under the other 22 sections, trial rules 28 to 94, and rules 151 to 163.
+- Later the same day, two more files: 53 statements recording the Manual's notes under some of those offence sections (marked as the Manual's view), and 55 statements on trial rules 28 to 66. Supplement total 207. Same check: 272 quoted phrases, 0 failures. Same limits: single extractor, no legal review.
+- Still not done: Manual notes under the remaining offence sections and under the trial rules; rules 75 to 94, 98 to 104 and 151 to 163.
+
+## 10. Answer evaluation, batch 1 (17 December; graded blind)
+
+Engineering produced 16 answers for each of 46 development questions: 736 in all. Arms: X (extract from the passages), S (confirmed statements), K (all statement candidates with their standing shown), and two small local models in several settings. Each arm ran on the app's own evidence and on evidence with the right provision placed first. Model answers carried letters only; I do not know which model wrote which. X, S and K were graded before the model answers for each question. The statement arms used the 7 December base only, not the supplement.
+
+Grades: A acceptable, C usable with caution, U unacceptable.
+
+| Arm | App evidence | Right provision first |
+| --- | --- | --- |
+| X extract | 19 A, 27 C | 33 A, 13 C |
+| S confirmed statements | 22 A, 24 C | 31 A, 15 C |
+| K all candidates | 22 A, 24 C | 33 A, 13 C |
+| Small models | 5 A, 40 C, 23 U, 208 nothing shown (of 276) | 8 A, 26 C, 8 U, 142 nothing shown (of 184) |
+
+X, S and K had no unacceptable answer.
+
+Why answers fell short of acceptable:
+
+- **Retrieval is the main loss on the app's evidence.** 16 or 17 of the 24 to 27 cautions in each of X, S and K.
+- **X, with the right provision in hand, loses to its own clause selection.** 7 of 13. It shows a section's opening words and cuts the part that answers: the punishment list of section 80, the figures in section 120(5), the start of the period in section 122, the lettered offences of section 39. Showing the whole section would have passed all seven.
+- **S and K, with the right provision in hand, lose to coverage.** 10 of 15 for S and 8 of 13 for K: no statement exists on the governing point. The supplement in 9.5 is aimed at this.
+- **Small models mostly produce nothing usable.** 350 of 460 answers showed no sentence. Of the 94 that showed one, I graded 13 acceptable, 50 caution and 31 unacceptable.
+
+The sentence check does not make model answers safe. It kept a theft charge under a repealed code, a confirming officer said to be bound to confirm a sentence he thinks too light, a second trial after acquittal said to be allowed, an invented custody limit of 129 days, and the question repeated back as its own answer. It checks that the words occur in a passage. It does not check that the sentence answers the question.
+
+Can the arms be told apart?
+
+- X against statements: yes, both ways. Statements beat X on 5 to 6 questions (clause selection). X beats statements on 3 to 7 (coverage).
+- S against K: 44 ties of 46 in each setting. K wins where the answer sits in a statement marked as changed law or qualified by a court, which S hides: field punishment removed in 1992, appeal to the Tribunal, the court reading of section 164(1). S wins once, where K's display cap cut the needed statement.
+
+Recommendations sent to engineering:
+
+1. Show the whole section in X when it is a lead-in with lettered clauses, or when the answer is in a later sub-section.
+2. Reword the changed-law tag in K. As shown it reads as if the statement were superseded; in fact the statement is current and the Manual's account is what is out of date.
+3. Keep K's cap. S shows 47 near-duplicate statements on rule 22.
+4. One question failed in every arm because neither evidence pack held a page of the 2023 medical guide, though the library holds it.
+
+Limits: one grader; development questions, not a closed set; three key points read loosely and recorded in the grades file; three cause codes added to the frozen list (no statement held, beyond the display cap, nothing shown). Grades file hash: e63690a6afc1f9fa517a2efc3aa5f22af29986f6a554f9bb7adf9bf30737489f (held outside the repository).
