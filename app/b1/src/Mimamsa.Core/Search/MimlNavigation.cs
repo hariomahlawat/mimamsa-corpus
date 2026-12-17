@@ -120,6 +120,15 @@ public sealed class MimlNavigation
         return new MimlNavigation(paras);
     }
 
+    /// The Manual's notes by provision ("s.39", "r.22") from the same private folder, for matching by meaning only.
+    public static IReadOnlyDictionary<string, string> NotesByProvision(string unitsDir)
+    {
+        using var d = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(unitsDir, "provision_units.private.json")));
+        return d.RootElement.EnumerateObject()
+            .Select(kv => (kv.Name, Notes: kv.Value.TryGetProperty("manual_notes", out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String ? v.GetString()! : ""))
+            .Where(x => x.Notes.Length > 0).ToDictionary(x => x.Name, x => x.Notes, StringComparer.Ordinal);
+    }
+
     // RFC 4180 reader (quoted fields, doubled quotes, newlines inside quotes)
     static List<string[]> Csv(string s)
     {

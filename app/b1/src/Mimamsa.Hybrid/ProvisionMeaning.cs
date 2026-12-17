@@ -1,0 +1,132 @@
+// R1.1: finds the provision an everyday question is about by meaning, and the service the question concerns from its context.
+// Chosen by a controlled experiment (docs/evaluation/R11_SEMANTIC_PROVISION_RETRIEVAL.md): each clause of a provision is
+// embedded with the provision's heading; the Manual's notes to an Army Act section or Army Rule, where the installation holds
+// them, are embedded under the same heading. A provision scores its best text. The Manual text is used to match only: it is
+// never returned or logged, and the vector file stays in the installation's private data folder. Runs a model already held
+// locally; nothing is downloaded. Similarity describes wording, never legal relevance or authority.
+using System.Text.RegularExpressions;
+using Mimamsa.Core.Search;
+
+namespace Mimamsa.Hybrid;
+
+public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
+{
+    public const int MaxTokens = 256, ClauseChars = 350, MaxChars = 900, MaxClauses = 14, NoteChars = 5400;
+    readonly E5Embedder _emb;
+    readonly float[] _vec;
+    readonly int[] _owner;
+    readonly int _units;
+    readonly float[][][] _service;
+    readonly bool _servicesKnown;
+    (string Text, float[] Vector) _last = ("", []);
+    readonly Lock _gate = new();
+    public string Description { get; }
+    public int Embedded { get; }
+    public int Texts => _owner.Length;
+
+    ProvisionMeaning(E5Embedder emb, float[] vec, int[] owner, int units, float[][][] service, string label, int embedded)
+    { _emb = emb; _vec = vec; _owner = owner; _units = units; _service = service; Description = label; Embedded = embedded; _servicesKnown = emb.ModelSha256 == CentredFor; }
+
+    [GeneratedRegex(@"(?=(?<![\w(])\((?:\d{1,2}[A-Z]?|[a-z]{1,2}|[ivx]{1,5})\)\s)")]
+    private static partial Regex ClauseStart();
+
+    /// The clauses of a provision, short ones joined, each led by the heading ("Desertion and aiding desertion. (2) Any person ...").
+    public static List<string> Clauses(string heading, string unitText)
+    {
+        var h = heading.Trim();
+        var body = h.Length > 0 && unitText.StartsWith(h, StringComparison.Ordinal) ? unitText[h.Length..].TrimStart('.', ' ') : unitText;
+        var parts = new List<string>(); var cur = "";
+        foreach (var p in ClauseStart().Split(body))
+        {
+            if (cur.Length > 0 && cur.Length + p.Length > ClauseChars) { parts.Add(cur); cur = ""; }
+            cur += p;
+        }
+        parts.Add(cur);
+        var outp = parts.Where(p => p.Trim().Length > 0).Select(p => Cut(h + ". " + p.Trim())).Take(MaxClauses).ToList();
+        return outp.Count > 0 ? outp : [h];
+    }
+    static string Cut(string s) => s.Length > MaxChars ? s[..MaxChars] : s;
+
+    /// `notes`: the Manual's notes by provision ("s.39" = Army Act, "r.22" = Army Rules); null when none are held.
+    public static ProvisionMeaning Build(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string? cacheDir, string modelLabel, int batch = 16, Action<string>? log = null)
+    {
+        var texts = new List<string>(); var owner = new List<int>();
+        for (int u = 0; u < pi.Count; u++)
+        {
+            var unit = pi.Units[u];
+            if (unit.Omitted) continue;
+            foreach (var c in Clauses(unit.Heading, pi.UnitText(u))) { texts.Add(emb.PassagePrefix + c); owner.Add(u); }
+            if (notes is null || SearchService.ManualKey(unit) is not { } key || !notes.TryGetValue(key, out var n) || n.Length <= 40) continue;
+            for (int i = 0; i < Math.Min(n.Length, NoteChars); i += MaxChars)
+            { texts.Add(emb.PassagePrefix + unit.Heading + ". " + n.Substring(i, Math.Min(MaxChars, n.Length - i))); owner.Add(u); }
+        }
+        string? path = cacheDir is null ? null : Path.Combine(cacheDir, $"meaning-{emb.ModelSha256[..12]}.mvs");
+        if (path is not null) Directory.CreateDirectory(cacheDir!);
+        var store = path is null ? new VectorStore(emb.Dim) : VectorStore.Load(path, emb.Dim);
+        var keys = texts.Select(t => VectorStore.Key(emb.ModelSha256, MaxTokens, t)).ToArray();
+        var missing = Enumerable.Range(0, texts.Count).Where(i => !store.TryGet(keys[i], out _)).DistinctBy(i => keys[i]).OrderBy(i => texts[i].Length).ToList();
+        log?.Invoke($"provision meaning: {texts.Count} texts, {missing.Count} to embed");
+        for (int s = 0, since = 0; s < missing.Count; s += batch)
+        {
+            var idx = missing.Skip(s).Take(batch).ToList();
+            var e = emb.Embed(idx.Select(i => texts[i]).ToList(), MaxTokens);
+            for (int j = 0; j < idx.Count; j++) store.Put(keys[idx[j]], e[j]);
+            if (path is not null && (since += idx.Count) >= 1000) { store.Save(path, keys.Where(k => store.TryGet(k, out _)).Distinct()); since = 0; log?.Invoke($"provision meaning: {s + idx.Count}/{missing.Count} embedded"); }
+        }
+        if (path is not null && missing.Count > 0) store.Save(path, keys.Distinct());
+        var vec = new float[(long)texts.Count * emb.Dim];
+        for (int i = 0; i < texts.Count; i++) { store.TryGet(keys[i], out var v); Array.Copy(v, 0, vec, (long)i * emb.Dim, emb.Dim); }
+        var service = ServiceScenes.Select(g => emb.Embed(g.Select(t => emb.QueryPrefix + t).ToList(), MaxTokens)).ToArray();
+        return new ProvisionMeaning(emb, vec, owner.ToArray(), pi.Count, service, $"{modelLabel} ({emb.Device})", missing.Count);
+    }
+
+    float[] Query(string text)
+    {
+        lock (_gate) if (_last.Text == text) return _last.Vector;
+        var v = _emb.Embed(new[] { _emb.QueryPrefix + text }, MaxTokens)[0];
+        lock (_gate) _last = (text, v);
+        return v;
+    }
+
+    public IReadOnlyList<(int Unit, double Score)> TopK(string question, int k, Func<int, bool>? include = null)
+    {
+        if (string.IsNullOrWhiteSpace(question) || k <= 0) return [];
+        var q = Query(question);
+        var best = new float[_units]; Array.Fill(best, float.NegativeInfinity);
+        for (int i = 0; i < _owner.Length; i++)
+        {
+            float s = System.Numerics.Tensors.TensorPrimitives.Dot(q, _vec.AsSpan(i * q.Length, q.Length));
+            if (s > best[_owner[i]]) best[_owner[i]] = s;
+        }
+        return Enumerable.Range(0, _units).Where(u => !float.IsNegativeInfinity(best[u]) && (include is null || include(u)))
+            .OrderByDescending(u => best[u]).ThenBy(u => u).Take(k).Select(u => (u, (double)best[u])).ToList();
+    }
+
+    // ---------------------------------------------------------------- service from context
+    /// Everyday scenes of each service. A question nearer to the scenes of one service than to all others, by a margin, concerns
+    /// that service: "our frigate" or "the glider pilot" names neither the Navy nor the Air Force.
+    static readonly (string? Service, string[] Scenes)[] Scenes =
+    [
+        ("navy", ["a sailor serving in a ship of the Navy", "a naval officer commanding a warship at sea", "life on board a naval vessel: crew, deck, captain of the ship", "a naval dockyard, shore establishment or submarine"]),
+        ("airforce", ["an airman serving in a squadron of the Air Force", "an Air Force officer, pilot of a military aircraft", "life at an air force station: hangar, airfield, flying", "an air force wing, flight crew or aircraft technician"]),
+        ("army", ["a soldier serving in a battalion of the Army", "an Army officer commanding an infantry company", "life in an army unit: barracks, regiment, commanding officer", "an army brigade, jawan or junior commissioned officer"]),
+        (null, ["a person serving in the armed forces", "a man under my command", "a service member charged with an offence", "a military trial or punishment"]),
+    ];
+    static IEnumerable<string[]> ServiceScenes => Scenes.Select(s => s.Scenes);
+    /// Mean nearness of ordinary service-neutral questions to each group, measured for one model; with another model no service is inferred.
+    const string CentredFor = "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6";
+    static readonly double[] Centre = [0.3924, 0.4015, 0.4308, 0.5168];
+    public const double ServiceMargin = 0.04;
+
+    /// "navy" or "airforce" (as the index names services) when the question's context shows it; null otherwise (including the Army, which is the default).
+    public string? ServiceOf(string question)
+    {
+        if (!_servicesKnown || string.IsNullOrWhiteSpace(question)) return null;
+        var q = Query(question);
+        var near = _service.Select((g, i) => g.Select(v => (double)System.Numerics.Tensors.TensorPrimitives.Dot<float>(q, v)).OrderDescending().Take(2).Average() - Centre[i]).ToArray();
+        int top = Array.IndexOf(near, near.Max());
+        return Scenes[top].Service is "navy" or "airforce" && near[top] - near.Where((_, i) => i != top).Max() >= ServiceMargin ? Scenes[top].Service : null;
+    }
+
+    public void Dispose() => _emb.Dispose();
+}

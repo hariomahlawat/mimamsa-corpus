@@ -52,6 +52,8 @@ public sealed partial class SearchService
     public LegalGlossary? Glossary { get; init; }
     /// V3 H1 (Tier B experiment): embedding order fused into the provision list (off when null; never a default).
     public IProvisionSemantic? ProvisionSemantic { get; init; }
+    /// R1.1: the research agent looks for the provisions an everyday question means (null = words only, as before).
+    public IProvisionMeaning? AgentMeaning { get; init; }
     /// V3 Q14: separate "related provisions to check" list from printed cross-references of the top provisions.
     public bool RelatedProvisions { get; init; }
 
@@ -157,7 +159,7 @@ public sealed partial class SearchService
         // the one service the cue's instrument(s) belong to (Army Act or Army Rules -> army); none for a general instrument
         // the service comes from a named instrument, or else from service and rank words only: a procedure cue ("summary of
         // evidence" -> Army Rules) orders the statute lane but does not say which service the question concerns (Codex, #124)
-        string? agentService = !AgentServicePreference ? null : AgentServiceOf(cueText, PhraseServices);
+        string? agentService = !AgentServicePreference ? null : AgentServiceOf(cueText, PhraseServices) ?? ContextService(cueText, cueExplicit);
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -240,7 +242,15 @@ public sealed partial class SearchService
                 }
                 // the Manual predates the successor codes, so fusing it in must not move their provisions back
                 if (successorLead.Count > 0) hits = successorLead.Concat(hits.Where(h => successorLead.All(x => x.Unit.Id != h.Unit.Id))).ToList();
-                if (AgentPlainWords && omittedAsked.Count == 0 && !explicitName && !CitedProvision().IsMatch(cueText) && (agentService is null || agentService.Equals("Army", StringComparison.OrdinalIgnoreCase)))
+                if (AgentMeaning is not null && omittedAsked.Count == 0 && !explicitName && !codeMentioned && !CitedProvision().IsMatch(cueText))
+                {   // the provisions nearest in meaning lead, then the ordinary lookup, whose best result keeps a place
+                    var phrases = AgentPlainWords && (agentService ?? ArmyService) == ArmyService ? PlainWords.For(cueText) : [];
+                    var printed = phrases.Count == 0 ? [] : PlainHeadings(pix.Units.Where(u => !_docHidden(u.DocId)), phrases, hits).Take(1).ToList();   // a heading known to say it keeps the first place
+                    var meant = printed.Concat(Meant(cueText, agentService).Where(h => printed.All(x => x.Unit.Id != h.Unit.Id))).Take(MeantStatutes + MeantRegulations).ToList();
+                    hits = OtherServiceLast(meant.Concat(hits.Where(h => meant.All(x => x.Unit.Id != h.Unit.Id))).ToList(), h => _ix.Service[h.Unit.Doc], agentService ?? ArmyService);
+                    if (meant.Count > 0) lane = Math.Min(k, Math.Max(lane, meant.Count + 1));
+                }
+                else if (AgentPlainWords && omittedAsked.Count == 0 && !explicitName && !CitedProvision().IsMatch(cueText) && (agentService is null || agentService.Equals("Army", StringComparison.OrdinalIgnoreCase)))
                 {   // a plain phrase stands for words a heading prints: the provisions printing them lead, in their ranked order.
                     // A question about a criminal code looks in that code first, and in the Army Act only beside a find there
                     var phrases = PlainWords.For(cueText);
@@ -276,7 +286,7 @@ public sealed partial class SearchService
                 }
                 outp.AddRange(lanePs);
             }
-            catch (Exception) { /* the statute lane is an aid: a lookup failure leaves plain ranking */ }
+            catch (Exception ex) { LaneFault = ex; /* the statute lane is an aid: a lookup failure leaves plain ranking */ }
         }
         // named instrument: statute lane first. Otherwise lane and plain ranking alternate, plain first, so judgments
         // bearing on the question are not pushed below provisions that only share its words (R1-D009).
@@ -308,6 +318,46 @@ public sealed partial class SearchService
         }
         return merged;
     }
+
+    /// The service of a question that shows no other, as the index names services (LegalIdentifierResolver.ServiceLabels).
+    internal const string ArmyService = "army";
+    /// The last statute-lane failure (tests and the evaluation harness read it; answers fall back to plain ranking).
+    internal Exception? LaneFault { get; private set; }
+    /// How many provisions nearest in meaning lead an answer, and how deep the list is read before another service's provisions are put last.
+    /// Three Act or Rules provisions and one regulation: the administrative regulations are long and would otherwise crowd out the law they apply.
+    public const int MeantStatutes = 3, MeantRegulations = 1, MeantDepth = 40;
+
+    /// The provisions nearest in meaning to the question: those of its service (the Army when no other is shown) and those of every
+    /// service first, another service's after them, the general criminal codes last. Nothing is excluded.
+    public List<ProvisionHit> Meant(string question, string? service)
+    {
+        if (AgentMeaning is not { } meaning || (Provisions ?? AgentProvisions) is not { } pix) return [];
+        var units = pix.Units;
+        var own = OwnLawFirst(meaning.TopK(question, MeantDepth, u => MayLead(units[u], _docHidden)), x => _ix.Service[units[x.Unit].Doc], x => GeneralCode(units[x.Unit].Doc), service);
+        return LawAndRegulation(own.Where(x => _ix.Docs[units[x.Unit].Doc].DocType != "regulations" || (_ix.Service[units[x.Unit].Doc] ?? service ?? ArmyService) == (service ?? ArmyService)), x => _ix.Docs[units[x.Unit].Doc].DocType == "regulations")
+            .Select(x => new ProvisionHit(units[x.Unit], "meaning", x.Score, new[] { "Near in meaning to the question (" + meaning.Description + "); not a legal relevance judgment" })).ToList();
+    }
+
+    internal static bool MayLead(ProvisionUnit u, Func<string, bool> hidden) => !u.Omitted && !hidden(u.DocId);
+    internal static List<T> LawAndRegulation<T>(IEnumerable<T> items, Func<T, bool> regulation)
+    {
+        int law = 0, reg = 0;
+        return items.Where(x => regulation(x) ? ++reg <= MeantRegulations : ++law <= MeantStatutes).ToList();
+    }
+    /// Stable: law of the question's service (the Army when none is shown) or of every service, then the rest.
+    internal static IEnumerable<T> OwnLawFirst<T>(IEnumerable<T> items, Func<T, string?> serviceOf, Func<T, bool> general, string? service) =>
+        items.OrderBy(x => general(x) || serviceOf(x) is { } s && s != (service ?? ArmyService) ? 1 : 0);
+
+    /// The service shown only by context ("our frigate"); none when an instrument or criminal code is named.
+    internal string? ContextService(string question, bool instrumentNamed) =>
+        AgentMeaning is null || instrumentNamed || CodeMention.IsMatch(question) || ServiceWordCues(question).Any() ? null : AgentMeaning.ServiceOf(question);
+
+    /// The Manual's key of a provision it annotates ("s.39", "r.22"); null for other instruments.
+    public static string? ManualKey(ProvisionUnit u) => u.DocId == MimlArmyAct ? "s." + u.Number : u.DocId == MimlArmyRules ? "r." + u.Number : null;
+
+    /// Printed words that count as the question's own: PlainWords, or the headings of the provisions nearest in meaning.
+    public IReadOnlyList<string> PrintedWordsFor(string question) => AgentMeaning is null || CodeMention.IsMatch(question) ? PlainWords.For(question)
+        : PlainWords.For(question).Concat(Meant(question, AgentServiceOf(question, PhraseServices) ?? ContextService(question, false)).Select(h => h.Unit.Heading)).Distinct().ToList();
 
     public const int PlainHeadingsShown = 3;
     /// Sections of `doc` (the Army Act unless given) whose printed heading holds every word of one of the `phrases` (PlainWords), at most three: those
@@ -354,11 +404,26 @@ public sealed partial class SearchService
     public const double ArmyMatchFloor = 0.3;
     public const string WeakMatchText = "No Army Act, Army Rules or Armed Forces Tribunal Act passage shown here shares the main words of your question. These passages may not answer it.";
 
+    /// With meaning search: a best provision that exceeds the 200th by less than this does not stand out. Set on 186 development
+    /// questions (23 of 71 misses flagged, 12 of 115 hits).
+    public const double StandOutFloor = 0.08;
+    public const string WeakMeaningText = "No provision in this library is clearly closer to your question than many others. These passages may not answer it.";
+    public string WeakText => AgentMeaning is null ? WeakMatchText : WeakMeaningText;
+    double StandsOutBy(string question)
+    {
+        if ((Provisions ?? AgentProvisions) is not { } pix) return 0;
+        var far = AgentMeaning!.TopK(question, 201, u => MayLead(pix.Units[u], _docHidden));
+        var shown = Meant(question, AgentServiceOf(question, PhraseServices) ?? ContextService(question, false));
+        return shown.Count == 0 || far.Count == 0 ? 0 : shown.Max(h => h.Score) - far[^1].Score;
+    }
+
     /// True when a question that names no other service, code or instrument is answered without an Army provision on its words.
     public bool WeakArmyMatch(string question, IEnumerable<(string DocId, string Text)> shown)
     {
         if (CodeMention.IsMatch(question) || new[] { ServiceNamed(question), AgentServiceOf(question, PhraseServices) }.Any(v => v is not null && !v.Equals("Army", StringComparison.OrdinalIgnoreCase))) return false;
         if (NamedInstrument(question, out var named) is { } docs && named && !docs.Any(d => IsArmyStatute(_ix.Docs[d].DocId))) return false;
+        // found by meaning, the right provision often shares no word with the question ("hit his commander"): its distance from the rest decides
+        if (AgentMeaning is not null) return StandsOutBy(question) < StandOutFloor;
         var weight = new Dictionary<string, double>(StringComparer.Ordinal);
         foreach (var t in Text.Tokenize(question).Select(t => t.Term).Where(t => t.Length > 2 && !Text.Stopwords.Contains(t) && !t.All(char.IsDigit)).Distinct())
             weight[Text.Stem(t)] = _ix.Idf(_ix.Postings.Df(t));

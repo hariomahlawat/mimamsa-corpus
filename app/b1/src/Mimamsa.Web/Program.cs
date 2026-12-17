@@ -258,8 +258,23 @@ bool agentLane = conf.GetValue(Mimamsa.Web.ResearchAgentHost.EnabledKey, false) 
 bool agentImproved = agentLane && conf.GetValue(Mimamsa.Web.ResearchAgentHost.ImprovedKey, false);
 // the Manual guides the assistant only where signed-in users may also read it (Manual reader on, its checks passed above)
 var agentManual = agentImproved && Api.Manual is not null ? MimlNavigation.FromPrivateUnits(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
+// R1.1: the assistant also finds provisions by meaning (bge-m3, held locally, pinned by SHA-256). Off unless a model is configured.
+// Never with activation: a site must not embed there (the same rule as the provision hybrid).
+bool meaningOn = agentImproved && !string.IsNullOrEmpty(conf["Mimamsa:Research:Agent:Meaning:ModelDir"]);
+Mimamsa.Hybrid.VerifiedVectors.RefuseProvisionSiteEmbedding(activationConf, meaningOn);
+var agentProvisionIndex = provisionIndex is null && agentLane ? ProvisionIndex.Build(index, false) : null;
+IProvisionMeaning? agentMeaning = null;
+if (meaningOn && (provisionIndex ?? agentProvisionIndex) is { } meaningIndex)
+{
+    var memb = new Mimamsa.Hybrid.E5Embedder(conf["Mimamsa:Research:Agent:Meaning:ModelDir"]!, conf.GetValue("Mimamsa:Hybrid:Threads", 0), false,
+        conf["Mimamsa:Research:Agent:Meaning:ModelSha256"] ?? throw new InvalidOperationException("Mimamsa:Research:Agent:Meaning:ModelSha256 is required when the assistant searches by meaning"),
+        onnxFile: conf["Mimamsa:Research:Agent:Meaning:OnnxFile"] ?? "onnx/model_int8.onnx", pooling: "cls") { QueryPrefix = "", PassagePrefix = "" };
+    agentMeaning = Mimamsa.Hybrid.ProvisionMeaning.Build(meaningIndex, memb, agentManual is null ? null : MimlNavigation.NotesByProvision(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!),
+        conf["Mimamsa:Research:Agent:Meaning:CacheDir"], "bge-m3", log: Console.WriteLine);
+}
 var search = new SearchService(index, HiddenVia(appBox))
 {
+    AgentMeaning = agentMeaning,
     Semantic = semantic,
     Reranker = reranker,
     // C15 WP2/WP7: provision-heading boost for procedural plain-language queries (see ProvisionHeadings).
@@ -270,7 +285,7 @@ var search = new SearchService(index, HiddenVia(appBox))
     // V3-S1 package); ProvisionIndexNotes (printed NOTES field searchable, NOTES cross-references used) off pending M3.
     Provisions = provisionIndex,
     // R1 research agent statute lane: its own provision index when the UI provision list is off (agent only).
-    AgentProvisions = provisionIndex is null && agentLane ? ProvisionIndex.Build(index, false) : null,
+    AgentProvisions = agentProvisionIndex,
     AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
     AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
     // R1.1 provision view and Manual reader: the same records for display when no other index is built. Never read by

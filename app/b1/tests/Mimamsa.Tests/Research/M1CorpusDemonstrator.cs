@@ -52,9 +52,14 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         var register = RestrictedRegister.LoadRequired(Environment.GetEnvironmentVariable("MIMAMSA_M1_REGISTER"), g.Release.RegisterSha256);
         var elig = new Eligibility(g, new ServingState(), register, vault);
         var ix = SearchIndex.Open(g, Path.Combine(work, "search-index"), new SearchIndexOptions(), s => log.WriteLine(s));
+        var pixm = Environment.GetEnvironmentVariable("MIMAMSA_M1_PROVISION_LANE") == "0" ? null : ProvisionIndex.Build(ix, false);
+        using var meaning = pixm is not null && Environment.GetEnvironmentVariable("MIMAMSA_M1_MEANING_DIR") is { Length: > 0 } md
+            ? ProvisionMeaning.Build(pixm, new E5Embedder(md, onnxFile: "onnx/model_int8.onnx", pooling: "cls") { QueryPrefix = "", PassagePrefix = "" },
+                Environment.GetEnvironmentVariable("MIMAMSA_M1_MEANING_NOTES") is { Length: > 0 } mn ? MimlNavigation.NotesByProvision(mn) : null, Environment.GetEnvironmentVariable("MIMAMSA_M1_MEANING_CACHE"), "bge-m3", log: s => log.WriteLine(s)) : null;
         var search = new SearchService(ix, d => elig.Visible(d) is null)
-        {   // as the web host: the agent's statute lane (off with MIMAMSA_M1_PROVISION_LANE=0)
-            AgentProvisions = Environment.GetEnvironmentVariable("MIMAMSA_M1_PROVISION_LANE") == "0" ? null : ProvisionIndex.Build(ix, false),
+        {
+            AgentMeaning = meaning,   // as the web host: the agent's statute lane (off with MIMAMSA_M1_PROVISION_LANE=0)
+            AgentProvisions = pixm,
             // R1.1 MIML experiment arms (all default to the current shape)
             AgentMiml = Environment.GetEnvironmentVariable("MIMAMSA_M1_MIML_UNITS") is { Length: > 0 } mu ? MimlNavigation.FromPrivateUnits(mu) : null,
             AgentMimlWeight = double.TryParse(Environment.GetEnvironmentVariable("MIMAMSA_M1_MIML_WEIGHT"), System.Globalization.CultureInfo.InvariantCulture, out var mw) ? mw : 1.0,
@@ -98,6 +103,11 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                                   .GroupBy(d => $"v1Quoting={d.DerivativeQuotingPermitted} identityQuoting={d.IdentityQuoting ?? "-"} identityCompleteness={d.IdentityCompleteness ?? "-"} established={d.CompletenessEstablished} bound={d.DerivativeBound} binding={d.TextBinding ?? "-"}")
                                   .OrderByDescending(x => x.Count()))
                 log.WriteLine($"  COMPLETE but not quotable: {grp.Count()} [{grp.Key}] e.g. {grp.First().DocId}");
+            if (Environment.GetEnvironmentVariable("MIMAMSA_M1_UNITS_OUT") is { Length: > 0 } uo && search.AgentProvisions is { } upx)
+            {   // every provision unit as the lookup sees it, for offline retrieval experiments (held-text only, never committed)
+                File.WriteAllText(uo, JsonSerializer.Serialize(upx.Units.Select((u, i) => new { id = u.Id, doc = u.DocId, title = u.DocTitle, kind = u.Kind, number = u.Number, heading = u.Heading, omitted = u.Omitted, text = upx.UnitText(i) })));
+                return;
+            }
             if (Environment.GetEnvironmentVariable("MIMAMSA_M1_PROBE") is { Length: > 0 } probe && search.AgentProvisions is { } pix)
                 foreach (var pq in probe.Split('|'))
                     foreach (var h in pix.Lookup(pq, ix.Resolver, d => elig.Visible(d) is null, 6).Hits)
@@ -135,7 +145,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         foreach (var reserve in reserves)
         {
         var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(src, registry), model,
-                                      new AgentOptions { PrintedWords = Environment.GetEnvironmentVariable("MIMAMSA_M1_PLAIN") == "1" ? PlainWords.For : null, ModelSelects = Environment.GetEnvironmentVariable("MIMAMSA_M1_MODEL_SELECT") != "0", SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve, NamesProvision = search.AgentHeadingNamed ? x => search.NamedByHeading(x) is not null : null, KeepLeadProvision = Environment.GetEnvironmentVariable("MIMAMSA_M1_KEEP_LEAD") == "1" }, src);
+                                      new AgentOptions { PrintedWords = Environment.GetEnvironmentVariable("MIMAMSA_M1_PLAIN") == "1" ? search.PrintedWordsFor : null, ModelSelects = Environment.GetEnvironmentVariable("MIMAMSA_M1_MODEL_SELECT") != "0", SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve, NamesProvision = search.AgentHeadingNamed ? x => search.NamedByHeading(x) is not null : null, KeepLeadProvision = Environment.GetEnvironmentVariable("MIMAMSA_M1_KEEP_LEAD") == "1" }, src);
         var results = new List<object>();
         int i = 0;
         // MIMAMSA_M1_QUESTIONS: a file with one question per line, replacing the built-in list (answer-level evaluation)
@@ -147,6 +157,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             var a = agent.Ask(new RequestContext("m1-" + i, "m1-demo", "m1-session", OutputClass.ORIGINAL_SOURCE_RESEARCH), q);
             var ms = sw.ElapsedMilliseconds;
             log.WriteLine($"Q{i}: {ms} ms; evidence {a.Evidence.Count}; synthesis {a.SynthesisState}; abstained {a.Abstained}");
+            if (Environment.GetEnvironmentVariable("MIMAMSA_M1_TRACE") == "1") log.WriteLine("  meant: " + string.Join(" | ", search.Meant(questions[i], null).Select(h => $"{h.Unit.DocId} {h.Unit.Number} {h.Score:0.000}")) + (search.LaneFault is { } lf ? " FAULT " + lf.GetType().Name + " " + lf.Message : ""));
             foreach (var e in a.Evidence)
             {
                 var d = elig.Visible(e.DocId)!;
