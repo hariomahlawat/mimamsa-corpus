@@ -104,3 +104,17 @@ The separate evaluator rewrote the 90 development questions as a unit officer wo
 - **Adopted:** expansion used only to decide the service. It is never used for ranking.
 - **Not adopted:** expansion appended to the question for ranking.
 - **What did not move:** The rewrites also moved towards the service's own terms. That helps the word ranking (8/17 to 17/35) but leaves meaning ranking about where it was.
+
+## Offline distribution (17 December)
+
+The application package (`app/b1/build/r1_package.py build`) can carry search by meaning, given four inputs together:
+`--meaning-model` (the bge-m3 folder), `--meaning-license`, `--meaning-vectors` (the file written by
+`Mimamsa.Web --build-meaning` on a build machine) and `--meaning-vectors-sha256`, with `--meaning-generation` recorded.
+
+- Only the four files pinned in `app/b1/hybrid/manifests/bge-m3.json` are copied, each checked before and after copying.
+- The vector file is checked against the SHA-256 given. The configuration example then sets `Improved`, the model and
+  tokenizer pins, `VectorsFile` and `VectorsSha256` (site mode; provision text is never embedded on site).
+- `PACKAGE_MANIFEST.json` records the model repo, revision and licence and the vector file, its hash and corpus generation.
+- The vectors belong to one corpus generation. A new corpus needs a new vector file, and the app refuses a file that lacks
+  any provision text of the loaded corpus. Carrying the vectors inside the signed corpus bundle instead is a later step:
+  it touches the corpus signing format, an owner gate.

@@ -10,6 +10,11 @@ Contents (every file is listed in SHA256SUMS; `verify` recomputes them and refus
   bin/web, bin/activation        dotnet publish (win-x64, framework-dependent) of Mimamsa.Web and Mimamsa.Activation,
                                  with the PDF.js 6.5.438 bundle vendored into bin/web/wwwroot/vendor/pdfjs (checked
                                  against its own SHA256SUMS: without it the browser app cannot start)
+  meaning/bge-m3/, meaning/*.mvs  (R1.1, optional, --meaning-model with --meaning-vectors) the search-by-meaning model, each file
+                                 checked against the committed pin app/b1/hybrid/manifests/bge-m3.json, and the provision
+                                 vectors prepared on a build machine with `Mimamsa.Web --build-meaning`, pinned by SHA-256. The
+                                 vectors belong to one corpus generation: a new corpus needs a new vector file (the app refuses
+                                 a file that lacks any provision text of the loaded corpus).
   model/<name>/                  the local research model, checked against its MODEL_SHA256SUMS before copying (the app
                                  also refuses a model whose files do not match), with LICENSE and NOTICE
   installer/                     the Windows development installer and its acceptance scripts (app/installer/windows)
@@ -41,6 +46,26 @@ from c16_s4_offline_kit import REPO, application_release, outside_repo, run, sha
 
 PDFJS_VERSION = "6.5.438"
 MODEL_SUMS = "MODEL_SHA256SUMS"
+MEANING_PIN = REPO / "app" / "b1" / "hybrid" / "manifests" / "bge-m3.json"
+
+
+def meaning_inputs(a) -> tuple[Path, Path, Path, dict] | None:
+    """--meaning-model, --meaning-license, --meaning-vectors and --meaning-vectors-sha256 are given together or not at all."""
+    given = [a.meaning_model, a.meaning_license, a.meaning_vectors, a.meaning_vectors_sha256]
+    if not any(given):
+        return None
+    if not all(given):
+        raise SystemExit("--meaning-model, --meaning-license, --meaning-vectors and --meaning-vectors-sha256 are given together")
+    pin = json.loads(MEANING_PIN.read_text(encoding="utf-8"))
+    model, lic, vec = Path(a.meaning_model).resolve(), Path(a.meaning_license).resolve(), Path(a.meaning_vectors).resolve()
+    for rel, f in pin["files"].items():
+        if not (model / rel).is_file() or sha256(model / rel) != f["sha256"]:
+            raise SystemExit(f"--meaning-model: {rel} is missing or does not match {MEANING_PIN.name}")
+    if not lic.is_file():
+        raise SystemExit("--meaning-license is not a file")
+    if not vec.is_file() or sha256(vec) != a.meaning_vectors_sha256.lower():
+        raise SystemExit("--meaning-vectors is missing or does not match --meaning-vectors-sha256")
+    return model, lic, vec, pin
 DOCS = ["docs/ops/r1/R1_OPERATOR_RUNBOOK.md", "docs/ops/r1/R1_RELEASE_NOTES_DRAFT.md"]
 NOT_CONTAINED = [
     "the corpus: a separately signed release bundle, imported with Mimamsa.Activation (runbook)",
@@ -99,6 +124,7 @@ def build(a) -> int:
     nmodel = check_tree(model, MODEL_SUMS, "the model folder")
     if not lic.is_file():
         raise SystemExit("--model-license is not a file")
+    meaning = meaning_inputs(a)
     commit = run(["git", "rev-parse", "HEAD"]).strip()
     dirty = [x for x in run(["git", "status", "--porcelain", "--untracked-files=no"]).splitlines() if x.strip()]
     if dirty and not a.allow_dirty:
@@ -131,6 +157,30 @@ def build(a) -> int:
         "It is used unmodified. In Mimamsa it plans searches and selects passages only; it does not write answer text\n"
         "unless generated synthesis is switched on, which this release does not do.\n", encoding="utf-8")
 
+    meaning_conf, meaning_manifest = {}, None
+    if meaning:
+        mmodel, mlic, mvec, pin = meaning
+        log("search-by-meaning model (checked against bge-m3.json) and pinned provision vectors")
+        mm = pkg / "meaning" / "bge-m3"
+        for rel in pin["files"]:   # only the pinned files, never anything else lying in the folder
+            (mm / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(mmodel / rel, mm / rel)
+            if sha256(mm / rel) != pin["files"][rel]["sha256"]:
+                raise SystemExit(f"the copied meaning model file {rel} does not match its pin")
+        shutil.copy2(mlic, pkg / "meaning" / "LICENSE")
+        (pkg / "meaning" / "NOTICE").write_text(
+            f"The search-by-meaning model is BAAI bge-m3 in the int8 ONNX conversion {pin['repo']} at revision {pin['revision']},\n"
+            f"licensed {pin['license'].upper()} (see LICENSE). It is used unmodified, to match questions to provisions; it writes no text.\n", encoding="utf-8")
+        shutil.copy2(mvec, pkg / "meaning" / mvec.name)
+        if sha256(pkg / "meaning" / mvec.name) != a.meaning_vectors_sha256.lower():
+            raise SystemExit("the copied vector file does not match --meaning-vectors-sha256")
+        meaning_conf = {"Improved": True, "Meaning": {
+            "ModelDir": "<APP>\\meaning\\bge-m3", "ModelSha256": pin["files"]["onnx/model_int8.onnx"]["sha256"],
+            "TokenizerSha256": pin["files"]["sentencepiece.bpe.model"]["sha256"],
+            "VectorsFile": f"<APP>\\meaning\\{mvec.name}", "VectorsSha256": a.meaning_vectors_sha256.lower()}}
+        meaning_manifest = {"model": {"repo": pin["repo"], "revision": pin["revision"], "license": pin["license"], "files": len(pin["files"])},
+                            "vectors": {"file": mvec.name, "sha256": a.meaning_vectors_sha256.lower(), "corpus_generation": a.meaning_generation}}
+
     log("installer, configuration example and documents")
     shutil.copytree(REPO / "app" / "installer" / "windows", pkg / "installer")
     (pkg / "config").mkdir()
@@ -138,7 +188,7 @@ def build(a) -> int:
         "Mimamsa": {
             "Site": "<DATA>\\site", "RestrictedRegister": "<DATA>\\config\\restricted_material.json",
             "Text": {"Store": "disk", "Dir": "<DATA>\\work\\text-store"}, "Search": {"IndexDir": "<DATA>\\work\\search-index"},
-            "Research": {"Agent": {"Enabled": True, "ModelPath": f"<APP>\\model\\{model.name}", "Synthesis": False}},
+            "Research": {"Agent": {"Enabled": True, "ModelPath": f"<APP>\\model\\{model.name}", "Synthesis": False, **meaning_conf}},
             "Feedback": {"Path": "<DATA>\\feedback\\feedback.jsonl"},
             "Db": "set through the environment or the service configuration, never in this file"}}, indent=2), encoding="utf-8")
     (pkg / "docs").mkdir()
@@ -152,6 +202,7 @@ def build(a) -> int:
         "application_release": app_summary, "pdfjs": {"version": PDFJS_VERSION, "files": npdf},
         "model": {"name": model.name, "files": nmodel, "license": "Apache-2.0"},
         "assistant": {"enabled": True, "generated_synthesis": False},
+        "meaning": meaning_manifest,
         "not_contained": NOT_CONTAINED,
         "prerequisites": ["Windows 10/11 x64", ".NET 10 ASP.NET Core runtime", "PostgreSQL 18", "a signed corpus release bundle",
                           "about 4 GiB free RAM for the local model while the assistant runs"],
@@ -173,6 +224,11 @@ def main(argv=None) -> int:
     b.add_argument("--pdfjs-dist", required=True)
     b.add_argument("--model", required=True)
     b.add_argument("--model-license", required=True)
+    b.add_argument("--meaning-model", help="bge-m3 folder (R1.1 search by meaning); with --meaning-license and the vectors")
+    b.add_argument("--meaning-license")
+    b.add_argument("--meaning-vectors", help="provision vector file from Mimamsa.Web --build-meaning")
+    b.add_argument("--meaning-vectors-sha256")
+    b.add_argument("--meaning-generation", help="corpus generation the vectors were built for (recorded in the manifest)")
     b.add_argument("--configuration", default="Release")
     b.add_argument("--allow-dirty", action="store_true")
     v = sp.add_parser("verify")
