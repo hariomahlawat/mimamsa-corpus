@@ -126,6 +126,20 @@ Engineering ran the 26 questions with written answers on, in the evaluation harn
 - On about half of the questions with no answer, the right provision was the first or second passage, so the model declined where the text answered. Declining was right on the two questions the library cannot answer.
 - The one acceptable answer is a near-verbatim quotation of the governing clause.
 
+### Can the Manual bridge everyday language to the Act? (17 December, measured on the 24 released questions)
+
+| Test | Result |
+|---|---|
+| Manual word search with the question as asked: expected section in first three | 5 of 24 (anywhere in results 9; no results 6) |
+| Question content words found in the section's own text | median 1 of 5 |
+| Sections where the Manual's notes add a missing question word | 3 of 24 |
+| Missed sections reachable in one step through the Manual's cross-references from provisions the build did show | 6 of 10 |
+
+- The Manual's notes are written in the Act's own vocabulary. They do not supply everyday words, so a word list drawn from them would not work; their use is for matching by meaning, which engineering has adopted.
+- The held Manual has no alphabetical subject index, only the arrangement of sections and rules.
+- The Manual's provision references are the systematic asset. Following them one step from the first results reaches most of the sections that meaning search misses, from a pool of about 17 provisions a question. I have suggested engineering add these to the candidates or list them as related provisions, and measure it on development questions.
+- This is a ceiling measured on questions now released; it is not an acceptance result.
+
 ## Verified findings
 
 1. **RC-3 states something untrue about its own library (defect R1-D020, confirmed independently).** The RC-3 library holds all three commencement notifications for the 2023 codes; the RC-3 source at 13767a33 has a fixed sentence saying none is identified (`StatuteRelations.cs` line 98) and a second statement to the same effect (`EvidenceAssessor.cs` line 128). Engineering reported one sentence; the second is put to it.
