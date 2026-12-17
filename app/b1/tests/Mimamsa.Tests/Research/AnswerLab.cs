@@ -98,8 +98,10 @@ public static partial class AnswerArms
         return (true, null);
     }
 
-    public static List<string> UnstatedQualifiers(string answerText, IEnumerable<EvidenceItem> cited)
-        => cited.Where(e => Qualifier().IsMatch(e.Text) && !Qualifier().IsMatch(answerText)).Select(e => e.Ref).Distinct().ToList();
+    /// An excerpt's proviso or exception counts as stated only in the kept sentences that cite that excerpt.
+    public static List<string> UnstatedQualifiers(IReadOnlyDictionary<string, string> keptTextByCite, IReadOnlyDictionary<string, EvidenceItem> byRef)
+        => keptTextByCite.Where(kv => byRef.TryGetValue(kv.Key, out var e) && Qualifier().IsMatch(e.Text) && !Qualifier().IsMatch(kv.Value))
+            .Select(kv => kv.Key).Order(StringComparer.Ordinal).ToList();
 }
 
 public class AnswerLab
@@ -122,7 +124,7 @@ public class AnswerLab
         var res = new JsonObject();
         if (j is null) { res["state"] = "MALFORMED"; return res; }
         if (j["insufficient"] is JsonValue iv && iv.TryGetValue<bool>(out var ins) && ins) { res["state"] = "ABSTAINED"; return res; }
-        var sents = new JsonArray(); int k0 = 0, k1 = 0; var keptText = new StringBuilder(); var keptCited = new SortedSet<string>(StringComparer.Ordinal);
+        var sents = new JsonArray(); int k0 = 0, k1 = 0; var keptByCite = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var n in j[listKey] as JsonArray ?? [])
         {
             if (n is not JsonObject so || so["text"] is not JsonValue tv || !tv.TryGetValue<string>(out var text)) continue;
@@ -131,11 +133,11 @@ public class AnswerLab
             bool p0 = v0.SupportedSentence(text, cites, byRef); var (p1, why) = AnswerArms.V1(v0, text, cites, byRef);
             k0 += p0 ? 1 : 0; k1 += p1 ? 1 : 0;
             sents.Add(new JsonObject { ["text"] = text, ["cites"] = new JsonArray(cites.Select(c => (JsonNode)c).ToArray()), ["v0"] = p0, ["v1"] = p1, ["v1_why"] = why });
-            if (p0) { keptText.Append(text).Append(' '); foreach (var c in cites.Where(byRef.ContainsKey)) keptCited.Add(c); }
+            if (p0) foreach (var c in cites.Where(byRef.ContainsKey)) keptByCite[c] = (keptByCite.GetValueOrDefault(c) ?? "") + text + " ";
         }
         res["state"] = sents.Count == 0 ? "EMPTY" : "WRITTEN"; res["sentences"] = sents; res["kept_v0"] = k0; res["kept_v1"] = k1;
-        // over the whole kept answer: a cited excerpt's proviso or exception stated in any kept sentence counts as stated
-        res["unstated_qualifier_in"] = new JsonArray(AnswerArms.UnstatedQualifiers(keptText.ToString(), keptCited.Select(c => byRef[c])).Select(r => (JsonNode)r).ToArray());
+        // per cited excerpt, over every kept sentence citing it: a rule and its proviso may sit in different sentences
+        res["unstated_qualifier_in"] = new JsonArray(AnswerArms.UnstatedQualifiers(keptByCite, byRef).Select(r => (JsonNode)r).ToArray());
         return res;
     }
 
@@ -259,5 +261,8 @@ public class AnswerArmsTests
         var mixed = AnswerLab.Prose(v0, "An appeal lies within seven days of the order. [E1] The commanding officer may also cancel the sentence at any time.", ev);
         Assert.Equal(2, mixed["sentences"]!.AsArray().Count);
         Assert.Equal(1, (int)mixed["kept_v0"]!);
+        var two = new List<EvidenceItem> { ev[0], E("E2", "Leave may be granted by the commanding officer unless the unit is on active service.") };
+        var other = AnswerLab.Prose(v0, "An appeal lies within seven days of the order. [E1] Leave may be granted by the commanding officer unless the unit is on active service. [E2]", two);
+        Assert.Equal("E1", (string?)other["unstated_qualifier_in"]![0]);   // E2's "unless" does not cover E1's proviso
     }
 }
