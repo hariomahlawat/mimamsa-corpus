@@ -83,16 +83,21 @@ public static partial class AnswerArms
     static readonly string[] NumberWords = [.. Cardinals.Split('|'), "hundred", "thousand", "lakh", "crore", "half", "quarter", "twice", "double", "thrice", "first", "second", "third", "fourth", "fifth"];
     [GeneratedRegex(@"\b(\d+|(?:" + Cardinals + @")(?:[\s-]+(?:" + Cardinals + @"))?)\s+(years?|months?|days?|weeks?|hours?|per\s*cent|percent)\b", RegexOptions.IgnoreCase)] private static partial Regex NumberUnit();
 
-    public static (bool Keep, string? Why) V1(ResearchAgent v0, string text, IReadOnlyList<string> cites, IReadOnlyDictionary<string, EvidenceItem> byRef)
+    /// `question`: number words the question itself uses are not new claims; "one" and ordinals are mostly articles or sequence
+    /// words (Fable 17 Dec: V1's only rejections in the 7B run were "one", "three" and "first" taken from the question).
+    static readonly HashSet<string> NotClaims = ["one", "first", "second", "third", "fourth", "fifth"];
+    public static (bool Keep, string? Why) V1(ResearchAgent v0, string text, IReadOnlyList<string> cites, IReadOnlyDictionary<string, EvidenceItem> byRef, string? question = null)
     {
+        var asked = (question ?? "").ToLowerInvariant();
         if (!v0.SupportedSentence(text, cites, byRef)) return (false, "v0");
         var src = " " + Regex.Replace(string.Join("\n", cites.Distinct().Select(c => byRef[c].Text)).ToLowerInvariant(), @"\s+", " ") + " ";
         var low = text.ToLowerInvariant();
         foreach (var w in NumberWords)
-            if (Regex.IsMatch(low, $@"\b{w}\b") && !Regex.IsMatch(src, $@"\b{w}\b")) return (false, "number word not in cited excerpt: " + w);
+            if (!NotClaims.Contains(w) && !Regex.IsMatch(asked, $@"\b{w}\b") && Regex.IsMatch(low, $@"\b{w}\b") && !Regex.IsMatch(src, $@"\b{w}\b")) return (false, "number word not in cited excerpt: " + w);
         // whole quantities only: "seven days" is not supported by "twenty-seven days" ("seven (7) days" reads as "seven days")
         static string Q(Match m) => Regex.Replace(m.Groups[1].Value, @"[\s-]+", " ") + " " + Regex.Replace(m.Groups[2].Value, @"s$|\s+", "");
         var held = NumberUnit().Matches(Regex.Replace(src, @"\s*\(\d+\)", "")).Select(Q).ToHashSet(StringComparer.Ordinal);
+        held.UnionWith(NumberUnit().Matches(asked).Select(Q));   // a quantity the question itself states (often to be denied)
         foreach (Match m in NumberUnit().Matches(low))
             if (!held.Contains(Q(m))) return (false, "number with unit not in cited excerpt: " + m.Value);
         return (true, null);
@@ -118,7 +123,7 @@ public class AnswerLab
         return list;
     }
 
-    internal static JsonObject Judge(ResearchAgent v0, JsonObject? j, IReadOnlyList<EvidenceItem> ev, string listKey)
+    internal static JsonObject Judge(ResearchAgent v0, JsonObject? j, IReadOnlyList<EvidenceItem> ev, string listKey, string? question = null)
     {
         var byRef = ev.ToDictionary(e => e.Ref, StringComparer.Ordinal);
         var res = new JsonObject();
@@ -130,7 +135,7 @@ public class AnswerLab
             if (n is not JsonObject so || so["text"] is not JsonValue tv || !tv.TryGetValue<string>(out var text)) continue;
             var cites = (so["cites"] as JsonArray ?? []).Select(c => c is JsonValue cv && cv.TryGetValue<string>(out var cs) ? cs : "").ToList();
             text = Regex.Replace(Regex.Replace(text, @"(\[E\d+\])+", ""), @"\s+", " ").Trim();
-            bool p0 = v0.SupportedSentence(text, cites, byRef); var (p1, why) = AnswerArms.V1(v0, text, cites, byRef);
+            bool p0 = v0.SupportedSentence(text, cites, byRef); var (p1, why) = AnswerArms.V1(v0, text, cites, byRef, question);
             k0 += p0 ? 1 : 0; k1 += p1 ? 1 : 0;
             sents.Add(new JsonObject { ["text"] = text, ["cites"] = new JsonArray(cites.Select(c => (JsonNode)c).ToArray()), ["v0"] = p0, ["v1"] = p1, ["v1_why"] = why });
             if (p0) foreach (var c in cites.Where(byRef.ContainsKey)) keptByCite[c] = (keptByCite.GetValueOrDefault(c) ?? "") + text + " ";
@@ -143,7 +148,7 @@ public class AnswerLab
 
     /// Lenient reading of a reply that is not JSON: prose sentences, each with the [E#] tags it carries. Separates a model's
     /// failure to follow the format from what it says; judged with the same V0 and V1.
-    internal static JsonObject Prose(ResearchAgent v0, string raw, IReadOnlyList<EvidenceItem> ev)
+    internal static JsonObject Prose(ResearchAgent v0, string raw, IReadOnlyList<EvidenceItem> ev, string? question = null)
     {
         var text = Regex.Replace(raw, @"```\w*", " ");
         var arr = new JsonArray();
@@ -153,7 +158,7 @@ public class AnswerLab
             if (sent.Trim().Length < 15) continue;   // an uncited sentence is kept, so the checks reject it rather than it vanishing
             arr.Add(new JsonObject { ["text"] = sent.Trim(), ["cites"] = new JsonArray(cites.Select(c => (JsonNode)c).ToArray()) });
         }
-        return Judge(v0, new JsonObject { ["sentences"] = arr }, ev, "sentences");
+        return Judge(v0, new JsonObject { ["sentences"] = arr }, ev, "sentences", question);
     }
 
     /// MIMAMSA_LAB_REJUDGE=<result file>: adds a "prose" judgement to every MALFORMED model answer, from its saved raw reply (no rerun).
@@ -162,7 +167,9 @@ public class AnswerLab
     {
         var file = Environment.GetEnvironmentVariable("MIMAMSA_LAB_REJUDGE");
         if (string.IsNullOrEmpty(file)) return;
-        var packs = JsonNode.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("MIMAMSA_LAB_PACKS")!))!.AsArray().ToDictionary(q => (string)q!["id"]!, q => Pack(q!["reply"]!));
+        var packNodes = JsonNode.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("MIMAMSA_LAB_PACKS")!))!.AsArray();
+        var questions = packNodes.ToDictionary(q => (string)q!["id"]!, q => (string?)q!["question"] ?? (string?)q["reply"]?["question"] ?? "");
+        var packs = packNodes.ToDictionary(q => (string)q!["id"]!, q => Pack(q!["reply"]!));
         var v0 = new ResearchAgent((_, _) => [], _ => null, null!, null);
         var rows = JsonNode.Parse(File.ReadAllText(file))!.AsArray();
         // every saved model answer is judged again from its raw reply with the current checks (no rerun), so runs made under
@@ -173,10 +180,11 @@ public class AnswerLab
                 if (row![arm] is not JsonObject a || (string?)a["raw"] is not { } raw || (string?)a["state"] is "ERROR" or "NOT_HELD") continue;
                 var ev = packs[(string)row["id"]!];
                 var j = ResearchAgent.ParseJson(raw);
-                var fresh = Judge(v0, j, ev, arm == "G2" ? "answer" : "sentences");
+                var question = questions[(string)row["id"]!];
+                var fresh = Judge(v0, j, ev, arm == "G2" ? "answer" : "sentences", question);
                 foreach (var k in new[] { "state", "sentences", "kept_v0", "kept_v1", "unstated_qualifier_in" }) a[k] = fresh[k]?.DeepClone();
                 a.Remove("prose");
-                if ((string?)a["state"] == "MALFORMED") a["prose"] = Prose(v0, raw, ev);
+                if ((string?)a["state"] == "MALFORMED") a["prose"] = Prose(v0, raw, ev, question);
             }
         File.WriteAllText(file, rows.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
     }
@@ -207,7 +215,7 @@ public class AnswerLab
                     string raw; bool failed = false;
                     try { raw = model.Generate(sys, AnswerArms.UserTurn(question, ev, chars), tokens); } catch (Exception e) { raw = "ERROR " + e.GetType().Name + ": " + e.Message; failed = true; }
                     var j = failed ? null : ResearchAgent.ParseJson(raw);
-                    var r = failed ? new JsonObject { ["state"] = "ERROR" } : Judge(v0, j, ev, key); r["raw"] = raw; r["ms"] = sw.ElapsedMilliseconds;
+                    var r = failed ? new JsonObject { ["state"] = "ERROR" } : Judge(v0, j, ev, key, question); r["raw"] = raw; r["ms"] = sw.ElapsedMilliseconds;
                     // a failed call has no usage of its own: never report the previous call's counts
                     var (pt, ot, hit) = failed ? (-1, -1, false) : model switch { Mimamsa.Hybrid.OnnxGenAiModel g => g.LastUsage, LlamaServerModel l => l.LastUsage, _ => (-1, -1, false) };
                     r["prompt_tokens"] = pt; r["output_tokens"] = ot; r["hit_limit"] = hit;
@@ -236,6 +244,10 @@ public class AnswerArmsTests
         var ev27 = new Dictionary<string, EvidenceItem> { ["E1"] = E("E1", "An appeal against the order shall be filed within twenty-seven days of the order being communicated.") };
         Assert.False(AnswerArms.V1(v0, "An appeal against the order must be filed within seven days of the order.", ["E1"], ev27).Keep);
         Assert.True(AnswerArms.V1(v0, "An appeal against the order must be filed within twenty seven days of the order.", ["E1"], ev27).Keep);
+        // the question's own number words and "one"/ordinals are not new claims; a different figure still is
+        Assert.True(AnswerArms.V1(v0, "An appeal against the order must be filed within seven days of the order, in the first instance.", ["E1"], ev).Keep);
+        Assert.True(AnswerArms.V1(v0, "An appeal against the order must be filed within seven days, not three months.", ["E1"], ev, "Is it three months for an appeal against the order?").Keep);
+        Assert.False(AnswerArms.V1(v0, "An appeal against the order must be filed within seven days, or three months.", ["E1"], ev, "How long for an appeal against the order?").Keep);
     }
 
     [Fact] public void ExtractiveShowsShortProvisionsWholeAndNeverNamesOneGoverning()
