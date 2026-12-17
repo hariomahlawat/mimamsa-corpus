@@ -163,10 +163,19 @@ public class AnswerLab
         var packs = JsonNode.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("MIMAMSA_LAB_PACKS")!))!.AsArray().ToDictionary(q => (string)q!["id"]!, q => Pack(q!["reply"]!));
         var v0 = new ResearchAgent((_, _) => [], _ => null, null!, null);
         var rows = JsonNode.Parse(File.ReadAllText(file))!.AsArray();
+        // every saved model answer is judged again from its raw reply with the current checks (no rerun), so runs made under
+        // earlier versions of the checks are scored alike; a malformed reply also gets a prose reading
         foreach (var row in rows)
             foreach (var arm in new[] { "G0", "G1", "G2" })
-                if (row![arm] is JsonObject a && (string?)a["state"] == "MALFORMED" && (string?)a["raw"] is { } raw)
-                    a["prose"] = Prose(v0, raw, packs[(string)row["id"]!]);
+            {
+                if (row![arm] is not JsonObject a || (string?)a["raw"] is not { } raw || (string?)a["state"] is "ERROR" or "NOT_HELD") continue;
+                var ev = packs[(string)row["id"]!];
+                var j = ResearchAgent.ParseJson(raw);
+                var fresh = Judge(v0, j, ev, arm == "G2" ? "answer" : "sentences");
+                foreach (var k in new[] { "state", "sentences", "kept_v0", "kept_v1", "unstated_qualifier_in" }) a[k] = fresh[k]?.DeepClone();
+                a.Remove("prose");
+                if ((string?)a["state"] == "MALFORMED") a["prose"] = Prose(v0, raw, ev);
+            }
         File.WriteAllText(file, rows.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
     }
 
