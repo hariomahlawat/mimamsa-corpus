@@ -171,3 +171,54 @@ The listing's links are broken by one character (underscore for hyphen); the vol
 - The guide is fit for the normal extraction route. The 1982 rules are not: about a fifth of the words are doubtful at this image size, so they need a better OCR pass and a human read before any text is relied on. They stay discovery material until then.
 - Not done: no text extracted for the corpus, no metadata records, nothing uploaded. Qualification and ingestion follow the established route with engineering.
 - Still to settle for the 1982 rules: the compendium reproduces the Ministry's letter of 22 November 1983; whether later amendments to those rules are included has not been checked.
+
+## 9. Retrieval experiments of 17 December (engineering ran them; counts as reported, not re-run here)
+
+Three ideas were tested under control. One was adopted in part, two were dropped.
+
+### 9.1 Service abbreviations
+
+The 90 development questions were rewritten here in officer style with service abbreviations, before the expansion list was seen. Right provision in first place / in the first four:
+
+| Questions | First / in four | Read as Navy or Air Force |
+| --- | --- | --- |
+| Original | 28 / 51 | 3 |
+| Abbreviated rewrites | 27 / 50 | 11 |
+| Expansion list appended to the question | 28 / 48 | 4 |
+| Expansion list used only to decide the service | 27 / 52 | 4 |
+
+- The list does not improve ranking. It does stop terse Army text (rank and court abbreviations) being read as another service.
+- Adopted for the service decision only (PR 142). On the transfer set this changed nothing (38 / 64).
+- Words-only search rose from 8 / 17 to 17 / 35 on the rewrites: an officer's wording uses the Act's own terms.
+
+### 9.2 Checked statements as extra search text
+
+Provenance first: all 468 statement files were last written on 7 December; every question set dates from 16 or 17 December. No statement was written from a test question.
+
+Right provision in the first four, split by whether that provision has statements:
+
+| Set | Baseline | With statements | Has statements | Has none |
+| --- | --- | --- | --- | --- |
+| Development (90) | 51 | 62 | 36 → 49 | 15 → 13 |
+| Transfer (96) | 64 | 73 | 63 → 72 | 2 questions only |
+| Held (110), run once | 65 | 65 | 46 → 50 | 19 → 15 |
+
+- Not adopted. The extra text pulls questions away from provisions that have no statements towards neighbours that have them.
+- The transfer set could not show this: 94 of its 96 questions fall on provisions with statements. A set must be weighted to uncovered provisions to test any coverage-dependent design.
+
+### 9.3 Statements as a tie-breaker inside the four shown
+
+Design fixed before running: only the four places already shown are re-ordered.
+
+| Set | First place, before → after | In four |
+| --- | --- | --- |
+| Development | 28 → 26 | 51 = 51 |
+| Transfer | 38 → 38 | 64 = 64 |
+
+- Dropped. The earlier first-place gain on the held set came from changing which four were shown, not from their order.
+
+### 9.4 What follows
+
+- The statement base is for structured answers, not for retrieval.
+- Coverage is the limit for structured answers: 24 of the 37 offence sections of the Army Act (sections 34 to 70) and about 90 Army Rules, including most trial rules 28 to 94, have no statements.
+- A fresh closed set of 60 questions exists (44 on provisions without statements, 16 with). It is unrun and undisclosed; engineering holds its hash only.
