@@ -178,7 +178,7 @@ A cross-check that is more independent than a second pass on the same image: fiv
 
 The page-level candidates are in `ENTITLEMENT_RULES_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl` (source SHA-256, page, transcription hash, doubt marks, number differences, flags). The transcriptions themselves are in the scratch area for engineering to take into the correction store. They are AI transcriptions: nothing in them is approved text until a person has cleared the doubt marks and number flags.
 
-Remaining for these two files: the Guide, pages 25 to 187 of the 2023 file (163 pages, about 14 batches).
+Correction (18 December, later). The line that stood here called pages 25 to 187 of the 2023 file "the Guide", and the table above says the application lacks text for pages 20 to 24 only. Both were wrong. The page headings show: page 1 covering letter; pages 2 to 19 the Rules; pages 20 to 35 typewritten annexures to the Rules; page 36 the Guide title page; pages 37 to 42 its contents; pages 43 to 187 its text (printed pages 1 to 145). The Guide is therefore pages 36 to 187 (152 pages), as the first qualification record said, and pages 25 to 35 (11 pages) are annexures. The application holds text for 158 of the 187 pages; the 29 it lacks are 20 to 35, 62, 63, 67, 87, 91, 92, 97, 98, 148 to 150, 180 and 187. All 163 remaining pages have since been transcribed; see `VISION_TRANSCRIPTION_PROGRESS_2026-12-18.md`.
 
 ## 7. Files
 
