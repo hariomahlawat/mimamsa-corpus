@@ -138,3 +138,20 @@ Findings:
 | Pension letters 2018 onward | The department's circulars page lists them with direct files; first page covers April 2023 to December 2025 |
 
 Owner decision needed: whether to open the compendium volumes in a browser to confirm contents and, if they are what the listing says, download them (about 5 GB; disk space is short).
+
+### Compendium checked in a browser (17 December, owner approved the check; nothing downloaded)
+
+The listing's links are broken by one character (underscore for hyphen); the volumes open at the corrected address on the same official site, with no login or CAPTCHA.
+
+| Volume | Pages | Contents as printed on its contents page |
+|---|---|---|
+| 1 | 888 | Pension Regulations: Army 2008 Parts I and II; Air Force 1961 Parts I and II; Navy 1964 |
+| 2 | 544 | Entitlement rules 2023 with the 2023 guide; entitlement rules 2008; entitlement rules 1982; Guide to Medical Officers 2002; amendment to chapters VI and VII of that guide |
+| 3 | 1,114 | Government instructions of 1944 and 1965 to 2010 |
+| 4 | 1,166 | Government instructions 2011 to 2023; clarifications on disability pension cases |
+| 5 | 102 | Supreme Court judgments |
+
+- Seen on the page: the 1982 entitlement rules open with the Ministry's letter of 22 November 1983 giving effect from 1 January 1982; the 2002 guide has its title page. Both are scanned images without a text layer and will need OCR. Page images are 842 by 1,200, which is low for OCR; quality must be measured.
+- Not in the compendium: Pension Regulations for the Army 1961. Only the 2008 Army edition is there.
+- True size is about 1.15 GB for all five volumes as page images (the listing's 1.04 GB a volume is wrong). The Army-relevant part not yet held (1982 rules, 2002 guide and its amendment, about 315 pages) is about 80 MB.
+- The publication format is page images in a reader, not a document file. Preserving it means saving each page image with its address and hash.
