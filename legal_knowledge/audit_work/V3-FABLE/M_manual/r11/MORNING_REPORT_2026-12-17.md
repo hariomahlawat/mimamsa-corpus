@@ -72,6 +72,25 @@ A fair test of the phrase table needs questions engineering has not seen. I wrot
 
 A further 43 changed passages (longer quotes) were coded: right provision 2, supporting 18, wrong service 8, irrelevant 15. Quotes now run to the end of the section. The theft question for August 2024 gains a passing passage (the 2023 section, labelled with commencement).
 
+### After the unseen result (owner direction, 17 December)
+
+The unseen result is accepted. Engineering has stopped phrase-list work and is measuring word, meaning-based and combined search over all provisions; the phrase list survives only as a comparison arm.
+
+Prepared and frozen by me, wording undisclosed unless stated:
+
+| Set | Size | Purpose | State | sha256 starts |
+| --- | --- | --- | --- | --- |
+| P | 24 | plain English, Army Act | run once (7 of 24); kept closed for one frozen build | c0d259b9edc3 |
+| Q | 26 | plain English, different provisions, four Army Rules | unrun | 8c15bca2c393 |
+| V | 22 | service identification: Navy, Air Force, none stated, Coast Guard, attached personnel | unrun | 17c38eacb63e |
+| SYN1 | 26 | written answers; development questions, disclosed to engineering | awaiting run | 0fb6539d915e |
+
+The written-answer rubric and my key of required points and traps were frozen before any answer was seen (sha256 starts f390ab97bc23). Each answer is graded on claims, citation support, required points, misleading statements, abstention and usefulness, with an overall verdict of Acceptable, Usable with caution or Unacceptable.
+
+Caution sent to engineering: its 200 new questions were written from the Act and Rules, and questions written while reading a provision tend to reuse its words. I asked for results split by whether a question shares a content word with the expected heading.
+
+Not done: the test of whether the Manual's own search finds the right section from everyday words. The development app was down while engineering's embedding run used the machine.
+
 ## Verified findings
 
 1. **RC-3 states something untrue about its own library (defect R1-D020, confirmed independently).** The RC-3 library holds all three commencement notifications for the 2023 codes; the RC-3 source at 13767a33 has a fixed sentence saying none is identified (`StatuteRelations.cs` line 98) and a second statement to the same effect (`EvidenceAssessor.cs` line 128). Engineering reported one sentence; the second is put to it.
