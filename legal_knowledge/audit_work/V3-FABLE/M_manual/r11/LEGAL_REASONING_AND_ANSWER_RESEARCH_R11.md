@@ -6,7 +6,7 @@ Status: independent research. Nothing here is legal validation, and nothing is p
 
 The project already holds what a structured answer needs, and it is not connected to the assistant.
 
-In early December the Manual work produced 1,839 checked statements of law ("candidates") across ten procedural subjects. Each is one short statement in the project's own words, typed (power, duty, right, condition, exception, step, consequence), tied to an actor, and anchored to an exact quotation from the held Act, Rule or judgment, with a verdict on how well the anchor supports it.
+In early December the Manual work produced 1,902 checked statements (1,684 after retired duplicates; an earlier figure of 1,839 here came from a loader that read three discarded revision files and is withdrawn) of law ("candidates") across ten procedural subjects. Each is one short statement in the project's own words, typed (power, duty, right, condition, exception, step, consequence), tied to an actor, and anchored to an exact quotation from the held Act, Rule or judgment, with a verdict on how well the anchor supports it.
 
 I tested this base against the eight development questions the local model answered in the written-answer run.
 
@@ -18,7 +18,7 @@ I tested this base against the eight development questions the local model answe
 
 Examples: the three-year limit for trial, when it starts, and the offences it does not cover are held as separate statute-confirmed statements; the model gave a flat three years. The ceiling on a summary court martial's sentence is held with both ranks; the model said seven years. Who may pardon is held under the pardon section; the model answered from the confirmation section.
 
-Limits of the base: it covers 128 Army Act sections and 110 Army Rules, but only 12 of the 37 offence sections. 503 statements carry an open question for a competent reader. It was produced by AI extraction with checks, not by a lawyer.
+Limits of the base: it covers 128 Army Act sections and 113 Army Rules, but only 13 of the 37 offence sections (34 to 70). 503 statements carry an open question for a competent reader. It was produced by AI extraction with checks, not by a lawyer.
 
 ## 2. How an adviser works a question, and how to represent it
 
@@ -222,3 +222,11 @@ Design fixed before running: only the four places already shown are re-ordered.
 - The statement base is for structured answers, not for retrieval.
 - Coverage is the limit for structured answers: 24 of the 37 offence sections of the Army Act (sections 34 to 70) and about 90 Army Rules, including most trial rules 28 to 94, have no statements.
 - A fresh closed set of 60 questions exists (44 on provisions without statements, 16 with). It is unrun and undisclosed; engineering holds its hash only.
+
+### 9.5 Coverage supplement started (17 December)
+
+- 99 new statements written for the 24 offence sections of the Army Act that had none (35, 36, 39, 40, 41, 43, 44, 46, 47, 48, 51, 52, 53, 55, 56, 57, 58, 61, 62, 64 to 68).
+- 93 rest on the section text; 6 record Manual advice or commentary printed under sections 35 and 36 and are marked as the Manual's view.
+- Check applied: every quoted phrase matched the section text exactly (0 failures of 150 or so quotes). Single extractor only: no second extractor, no examiner pass, no legal review.
+- Kept in a separate dated folder outside the repository, so the 7 December base stays provably older than every question set. These records were written after the answer-evaluation keys existed, so for those 46 questions they are not blind; results are to be reported with and without them.
+- Not yet done: the Manual's notes under the other 22 sections, trial rules 28 to 94, and rules 151 to 163.
