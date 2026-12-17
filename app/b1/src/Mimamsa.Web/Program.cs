@@ -268,7 +268,9 @@ var agentManual = agentImproved && Api.Manual is not null ? MimlNavigation.FromP
 // CacheDir (development only, refused with activation) embeds what is missing, and start-up waits for it.
 var meaningConf = Mimamsa.Web.MeaningSettings.From(k => conf[k], agentImproved);
 Mimamsa.Web.MeaningSettings.RefuseSiteEmbedding(activationConf, meaningConf);
-var meaningEmbedder = meaningConf is null ? null : meaningConf.Embedder(conf.GetValue("Mimamsa:Hybrid:Threads", 0));
+// R1.1 package fault tests: a missing or damaged model, or a tokenizer that does not match its pin, turns meaning search
+// off (as a missing or mismatched vector file does) instead of stopping the app; configuration errors still refuse above.
+var meaningEmbedder = meaningConf is null ? null : Mimamsa.Web.MeaningSettings.TryEmbedder(meaningConf, conf.GetValue("Mimamsa:Hybrid:Threads", 0), Console.WriteLine);
 var meaningNotes = meaningConf is not null && agentManual is not null ? MimlNavigation.NotesByProvision(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
 // the same choice for the start-up generation and for every generation swapped in (null: words only, with the reason logged)
 IProvisionMeaning? MeaningFor(ProvisionIndex? pi, string generationId)

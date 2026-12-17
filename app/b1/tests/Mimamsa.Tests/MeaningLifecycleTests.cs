@@ -47,7 +47,7 @@ public class MeaningLifecycleTests
         Assert.Contains("IProvisionMeaning? agentMeaning = MeaningFor(provisionIndex ?? agentProvisionIndex, generation.GenerationId);", program);
         Assert.Contains("AgentMeaning = MeaningFor(pix ?? agentPix, genId),", program);
         Assert.Contains("MeaningSettings.RefuseSiteEmbedding(activationConf, meaningConf);", program);
-        Assert.True(program.IndexOf("MeaningSettings.RefuseSiteEmbedding(", StringComparison.Ordinal) < program.IndexOf("meaningConf.Embedder(", StringComparison.Ordinal));
+        Assert.True(program.IndexOf("MeaningSettings.RefuseSiteEmbedding(", StringComparison.Ordinal) < program.IndexOf("MeaningSettings.TryEmbedder(meaningConf", StringComparison.Ordinal));
         Assert.Contains("ApplicationStopped.Register(meaningEmbedder.Dispose)", program);
     }
 
@@ -64,5 +64,14 @@ public class MeaningLifecycleTests
             Assert.NotNull(Mimamsa.Hybrid.VectorStore.FromBytes(bytes, 2).LoadIssue);
         }
         finally { File.Delete(path); }
+    }
+    // Package fault tests (R1.1): a missing model turns meaning search off with the reason logged; the app still starts.
+    [Fact] public void AMissingModelTurnsMeaningOffInsteadOfStoppingTheApp()
+    {
+        var s = new MeaningSettings(Path.Combine(Path.GetTempPath(), "no-model-" + Guid.NewGuid().ToString("N")), new string('a', 64),
+                                    "onnx/model_int8.onnx", new string('b', 64), null, "v.mvs", new string('c', 64));
+        var log = new List<string>();
+        Assert.Null(MeaningSettings.TryEmbedder(s, 1, log.Add));
+        Assert.Contains(log, l => l.StartsWith("provision meaning OFF: meaning model unavailable", StringComparison.Ordinal));
     }
 }
