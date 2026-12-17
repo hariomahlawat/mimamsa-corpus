@@ -139,6 +139,7 @@ Engineering ran the 26 questions with written answers on, in the evaluation harn
 - The held Manual has no alphabetical subject index, only the arrangement of sections and rules.
 - The Manual's provision references are the systematic asset. Following them one step from the first results reaches most of the sections that meaning search misses, from a pool of about 17 provisions a question. I have suggested engineering add these to the candidates or list them as related provisions, and measure it on development questions.
 - This is a ceiling measured on questions now released; it is not an acceptance result.
+- Engineering then tested this on its development questions (its figures, not checked by me). As an added score the references gain and lose about equally and were not adopted. As a list of three under the answer they recover 6 of 39 and 4 of 32 misses, while simply listing the next three provisions by rank recovers 13 of 39 and 11 of 32. So the references did not prove to be the better bridge in practice; the ceiling did not convert. Engineering is building the plain next-three list. Its parser found 6 to 7 references a question against my 17, so the reference test may be incomplete.
 
 ## Verified findings
 
