@@ -79,8 +79,9 @@ public static partial class AnswerArms
     }
 
     // ---- verifier V1: V0 plus number words, number-with-unit phrases, and a flag for an unstated qualifier of a cited excerpt
-    static readonly string[] NumberWords = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "fourteen", "fifteen", "twenty", "thirty", "forty", "fifty", "sixty", "ninety", "hundred", "thousand", "lakh", "half", "twice", "double", "first", "second", "third"];
-    [GeneratedRegex(@"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen|fifteen|twenty|thirty|forty|fifty|sixty|ninety)\s+(years?|months?|days?|weeks?|hours?|per\s*cent|percent)\b", RegexOptions.IgnoreCase)] private static partial Regex NumberUnit();
+    const string Cardinals = "zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety";
+    static readonly string[] NumberWords = [.. Cardinals.Split('|'), "hundred", "thousand", "lakh", "crore", "half", "quarter", "twice", "double", "thrice", "first", "second", "third", "fourth", "fifth"];
+    [GeneratedRegex(@"\b(\d+|(?:" + Cardinals + @")(?:[\s-]+(?:" + Cardinals + @"))?)\s+(years?|months?|days?|weeks?|hours?|per\s*cent|percent)\b", RegexOptions.IgnoreCase)] private static partial Regex NumberUnit();
 
     public static (bool Keep, string? Why) V1(ResearchAgent v0, string text, IReadOnlyList<string> cites, IReadOnlyDictionary<string, EvidenceItem> byRef)
     {
@@ -190,10 +191,12 @@ public class AnswerLab
                 {
                     if (!arms.Contains(arm)) continue;
                     var sw = System.Diagnostics.Stopwatch.StartNew();
-                    string raw; try { raw = model.Generate(sys, AnswerArms.UserTurn(question, ev, chars), tokens); } catch (Exception e) { raw = "ERROR " + e.GetType().Name; }
-                    var j = ResearchAgent.ParseJson(raw);
-                    var r = Judge(v0, j, ev, key); r["raw"] = raw; r["ms"] = sw.ElapsedMilliseconds;
-                    var (pt, ot, hit) = model switch { Mimamsa.Hybrid.OnnxGenAiModel g => g.LastUsage, LlamaServerModel l => l.LastUsage, _ => (-1, -1, false) };
+                    string raw; bool failed = false;
+                    try { raw = model.Generate(sys, AnswerArms.UserTurn(question, ev, chars), tokens); } catch (Exception e) { raw = "ERROR " + e.GetType().Name + ": " + e.Message; failed = true; }
+                    var j = failed ? null : ResearchAgent.ParseJson(raw);
+                    var r = failed ? new JsonObject { ["state"] = "ERROR" } : Judge(v0, j, ev, key); r["raw"] = raw; r["ms"] = sw.ElapsedMilliseconds;
+                    // a failed call has no usage of its own: never report the previous call's counts
+                    var (pt, ot, hit) = failed ? (-1, -1, false) : model switch { Mimamsa.Hybrid.OnnxGenAiModel g => g.LastUsage, LlamaServerModel l => l.LastUsage, _ => (-1, -1, false) };
                     r["prompt_tokens"] = pt; r["output_tokens"] = ot; r["hit_limit"] = hit;
                     if (arm == "G2" && j?["provisions"] is JsonArray pv) r["provisions"] = pv.DeepClone();
                     row[arm] = r;
@@ -202,5 +205,29 @@ public class AnswerLab
             File.WriteAllText(Environment.GetEnvironmentVariable("MIMAMSA_LAB_OUT")!, outp.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
         }
         (model as IDisposable)?.Dispose();
+    }
+}
+
+public class AnswerArmsTests
+{
+    static EvidenceItem E(string r, string t) => new(r, "d", "", "T", 1, 0, t.Length, t, EvidenceRole.RELEVANT, "act", null);
+
+    [Fact] public void V1RejectsANumberOrPeriodTheCitedExcerptDoesNotState()
+    {
+        var v0 = new ResearchAgent((_, _) => [], _ => null, null!, null);
+        var ev = new Dictionary<string, EvidenceItem> { ["E1"] = E("E1", "An appeal against the order shall be filed within seven days of the order being communicated.") };
+        Assert.True(AnswerArms.V1(v0, "An appeal against the order must be filed within seven days of the order.", ["E1"], ev).Keep);
+        var (keep, why) = AnswerArms.V1(v0, "An appeal against the order must be filed within thirteen days of the order.", ["E1"], ev);
+        Assert.False(keep); Assert.Contains("thirteen", why);
+        Assert.False(AnswerArms.V1(v0, "An appeal against the order must be filed within twenty-one days of the order.", ["E1"], ev).Keep);
+    }
+
+    [Fact] public void ExtractiveShowsShortProvisionsWholeAndNeverNamesOneGoverning()
+    {
+        var x = AnswerArms.Extractive("how long to appeal", [E("E1", "12. Appeal.—(1) An appeal lies within seven days. (2) Provided that the period may be extended for sufficient cause.")]);
+        Assert.Equal("CANDIDATES", (string?)x["state"]);
+        Assert.Contains("Provided that", (string?)x["candidates"]![0]!["whole"]);
+        Assert.DoesNotContain("govern", x.ToJsonString(), StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("NOT_HELD", (string?)AnswerArms.Extractive("q", [])["state"]);
     }
 }
