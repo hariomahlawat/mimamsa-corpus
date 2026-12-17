@@ -4,6 +4,16 @@ Fable, working under the owner's instruction to transcribe the remaining Guide p
 
 Method: each page is rendered at 200 dpi as two overlapping halves. A separate reader is given only those two images and no machine text, and copies the page as printed. It marks uncertain readings as `[?…?]` and unreadable ones as `[illegible]`. A Tesseract reading at 400 dpi, never shown to the readers, then flags numbers that differ. Up to this record every page was read by Claude Fable 5.2. Once the Fable allowance ran out, the session moved to Claude Opus 5.5. Each row's `transcribed_by` field says which model read the page.
 
+Before using Opus 5.5 readers, I checked them on the eight degraded born-digital pages from the comparative experiment, which have exact reference text. The results:
+
+| Reader | Numbers wrong or missing | Word error rate | Doubt marks |
+| --- | --- | --- | --- |
+| Opus 5.5 | 0 of 533 | 1.37% | 10 |
+| Fable 5.2 (same pages, same prompt) | 0 of 533 | 1.39% | 41 |
+| Stored application text | 233 of 533 | 26.0% | — |
+
+The residual word error is footer and watermark placement. Opus marks fewer doubts, so the Tesseract number flags matter more for its pages. Eight pages is a small sample. It shows the change of model does not degrade accuracy on this material; it does not prove the two models are equal.
+
 ## 1. Page boundaries of the 2023 file (corrects my earlier report)
 
 | PDF pages | Content |
