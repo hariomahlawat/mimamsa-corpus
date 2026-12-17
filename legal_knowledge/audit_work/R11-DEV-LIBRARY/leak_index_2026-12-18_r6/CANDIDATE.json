@@ -1,0 +1,80 @@
+{
+ "revision": "0b5b2384079853918a2793c10bb22dfbdf09d1a4",
+ "base_rows": 8497,
+ "pension_files": 24,
+ "added": [
+  [
+   "<PUBLIC_REFRESH_D>/text/regulations-pension-army-part-ii-2008.txt",
+   "fecb01c1a7a34bb2728abf38bd14c7bd94b212e3c1a7cec57c2988f48144ebaf"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-1984-07-06-improvable-disability-period-of-award.txt",
+   "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-1998-10-27-definition-of-duty-leave-travel.txt",
+   "da586ad199c814a224f22ec9e3895f75efec4f4fc183ec49243a76c30ae619ce"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2005-09-01-decision-stages-disability-pension.txt",
+   "85314cc68965d8d029abf438a3a5a309e4e0e9afeb49ec8c257f55343e1e3b4b"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2014-09-15-broad-banding-pre-1996-invalided.txt",
+   "e55fd8d522c08c6ebbfb4ee1518178217ea8188ac2608fe036b033e062f9267f"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2014-10-15-appellate-committee-composition.txt",
+   "374e47418f3c49054e644dfac0f097a74b6c4b5cc1a637d21ddc3bbf32cd62e3"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2016-05-17-time-limit-pension-appeals.txt",
+   "b5a664577cdeac4a103e07674a139b5ee31954fcd43f8a97d3fb9efff0e29950"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2016-08-08-calculation-two-types-of-disability.txt",
+   "5fd762312a0d35e725280edca6bbf746db5a0ddf4d2bc5c77a12c29060324e7b"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2017-05-19-disability-element-retained-in-service.txt",
+   "a0178e0d2ff2339184ddd756bd9ceb6642ae8a07e32ca4b46793b414ee5853a4"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2017-06-29-nana-court-orders.txt",
+   "bf249213d678d7d393ceb1bd1df1b73a7166eeeb5b493a9b058e0f6691b9c06a"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2017-09-04-7cpc-pension-casualty-awards.txt",
+   "735105198960bf29dccccaac11591c42aa8fa5da15db52300e8699b1de2da160"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2020-10-05-family-pension-rates-pra-part-i.txt",
+   "aad2659ce60878a78048395273e5912788a0964a25c2b68b27d0f22e7d5757e2"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2021-01-28-second-appeal-processing-er-2008.txt",
+   "791cecb11d763bdfd8b77ec44705e68a1bf8b4fca2dd5083838a72bcfb36037e"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2023-12-27-rounding-broad-banding-disability.txt",
+   "110153327185954cae33081872a1409b538cf15e8c17cfe6ed3985eb0fd055da"
+  ],
+  [
+   "<PUBLIC_REFRESH_D>/text/xorder-mod-desw-2025-04-30-constant-attendant-allowance.txt",
+   "7abb6cf5efdced26e57b20892057350b8afa257f4a90e24d992b9bfb68ee8b3a"
+  ]
+ ],
+ "not_added_pension_files": [
+  "xorder-mod-desw-2001-01-31-5cpc-casualty-pensionary-awards",
+  "xorder-mod-desw-2001-02-07-5cpc-medical-board-findings-modalities",
+  "xorder-mod-desw-2009-05-04-6cpc-casualty-awards-pre-2006",
+  "xorder-mod-desw-2009-05-05-6cpc-disability-pension-post-2006",
+  "xorder-mod-desw-2010-01-19-disability-war-injury-element-revision",
+  "xorder-mod-desw-2011-02-15-special-benefits-death-disability-pre-2006",
+  "xorder-mod-desw-2012-05-25-er-2008-appellate-committee",
+  "xorder-mod-desw-2021-06-17-corrigendum-delegation-service-hq",
+  "xorder-mod-desw-2021-09-02-5cpc-casualty-awards-para-4-1"
+ ],
+ "total_rows": 8512,
+ "tsv_sha256": "c533bfbd054c867468fb354afbab900bc8ca9a29b7bf90db92042d7bbfe2414a"
+}
