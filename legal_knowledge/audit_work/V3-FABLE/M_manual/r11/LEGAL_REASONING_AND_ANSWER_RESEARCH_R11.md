@@ -155,3 +155,19 @@ The listing's links are broken by one character (underscore for hyphen); the vol
 - Not in the compendium: Pension Regulations for the Army 1961. Only the 2008 Army edition is there.
 - True size is about 1.15 GB for all five volumes as page images (the listing's 1.04 GB a volume is wrong). The Army-relevant part not yet held (1982 rules, 2002 guide and its amendment, about 315 pages) is about 80 MB.
 - The publication format is page images in a reader, not a document file. Preserving it means saving each page image with its address and hash.
+
+### Compendium volume 2 pages acquired (17 December, owner approved)
+
+- 328 page images saved unchanged outside the repository: front matter and contents (file pages 1 to 14), entitlement rules 1982 (229 to 268), Guide to Medical Officers 2002 (269 to 448), amendment to its chapters VI and VII (449 to 542). 90.1 MB. One request every two seconds, 328 requests, all answered 200, none retried.
+- Every saved file re-hashed against the manifest: 328 of 328 match. Manifest with address, time, size and SHA-256 for each page: `records/DESW_COMPENDIUM_VOL2_PAGES_MANIFEST.jsonl`. Tool: `tools/fetch_desw_compendium_pages.py`.
+- The site's robots.txt answers 403 to every client, so there is no file to follow; only the listed pages were requested.
+- OCR sample (Tesseract, 11 pages):
+
+| Part | Mean word confidence | Words below 60 |
+|---|---|---|
+| Entitlement rules 1982 (typewritten letter and appendix, 4 pages sampled) | 72 to 83 | 12% to 27% |
+| Guide 2002 and amendment (printed, 7 pages sampled) | 92 to 95 | 0% to 5% |
+
+- The guide is fit for the normal extraction route. The 1982 rules are not: about a fifth of the words are doubtful at this image size, so they need a better OCR pass and a human read before any text is relied on. They stay discovery material until then.
+- Not done: no text extracted for the corpus, no metadata records, nothing uploaded. Qualification and ingestion follow the established route with engineering.
+- Still to settle for the 1982 rules: the compendium reproduces the Ministry's letter of 22 November 1983; whether later amendments to those rules are included has not been checked.
