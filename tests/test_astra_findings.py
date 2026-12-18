@@ -98,7 +98,53 @@ def test_approval_is_attributable_and_keeps_history(tmp_path):
     assert _approve(tmp_path, rp, ["TC-nope"], "Owner").returncode == 1 and rp.read_bytes() == before
     assert _approve(tmp_path, rp, [cid], "Owner").returncode == 0
     out = json.loads(rp.read_text(encoding="utf8"))["entries"]
-    assert [e["correction_id"] for e in out] == [cid, "TC-exp-1"]                    # the EXPERIMENT entry is untouched
+    assert [e["correction_id"] for e in out] == [cid, "TC-exp-1"]                    # the EXPERIMENT entry is kept
+    assert next(e for e in out if e["correction_id"] == "TC-exp-1")["approval"]["state"] == "EXPERIMENT"
     a = next(e for e in out if e["correction_id"] == cid)
+    assert a["supersedes"] == "TC-exp-1"                                            # Codex PR 159: explicitly superseded
+    assert issues(json.loads(rp.read_text(encoding="utf8"))) == []                   # the loader accepts the register
     assert a["approval"] == {"state": "APPROVED", "by": "Owner", "date": "2026-12-19", "basis": "test decision"}
     assert _approve(tmp_path, rp, [cid], "Owner").returncode == 1                    # never twice
+
+
+def _entry(cid, state, text, orig_sha, sup=None):
+    return {"correction_id": cid, "doc_id": "doc-a", "source_copy_sha256": SHA, "page": 1, "original_page_text_sha256": orig_sha,
+            "corrected_text": text, "corrected_page_text_sha256": sha(text.encode("utf8")), "method": "CLAUDE_VISION_TRANSCRIPTION",
+            "method_version": "v", "verification": "INDEPENDENT_AI_READER_AGAINST_PAGE_IMAGE",
+            "approval": {"state": state, "by": "Owner" if state == "APPROVED" else "-", "date": "-", "basis": "-"},
+            "supersedes": sup, "discrepancies": []}
+
+
+def test_a_pending_proposal_does_not_hide_the_approved_correction(tmp_path):
+    """Codex PR 159: only an APPROVED replacement retires its predecessor."""
+    reg, *_ = _map(tmp_path, [F(1, 1, "VERIFIED")])
+    cid, orig = reg["entries"][0]["correction_id"], reg["entries"][0]["original_page_text_sha256"]
+    rp = tmp_path / "register.json"
+    rp.write_text(json.dumps({"record_kind": "kbuild_text_corrections", "format": "mimamsa-kbuild-text-corrections/1",
+                              "owner_decision": "t", "entries": [_entry("TC-A", "APPROVED", "approved text", orig),
+                                                                 _entry("TC-B", "PROPOSED", "pending text", orig, "TC-A")]}),
+                  encoding="utf8")
+    assert _approve(tmp_path, rp, [cid], "Owner").returncode == 0
+    reg2 = json.loads(rp.read_text(encoding="utf8"))
+    assert next(e for e in reg2["entries"] if e["correction_id"] == cid)["supersedes"] == "TC-A" and issues(reg2) == []
+
+
+def test_a_page_served_from_a_correction_is_pinned_to_its_original_extraction(tmp_path):
+    """Codex PR 159: the proposal pins the predecessor's original hash and supersedes it; unresolvable -> queued."""
+    t, b = _setup(tmp_path)
+    served = "Rule 1. Earlier corrected text."
+    (t / "text/doc-a.txt").write_text(f"[[page 1]]\n{served}\n" + "".join(f"[[page {n}]]\nR{n}\n" for n in range(2, 6)), encoding="utf8")
+    (t / "data/derived_text.jsonl").write_text(json.dumps({"doc_id": "doc-a", "text_path": "text/doc-a.txt",
+                                                           "pages": [{"page": 1, "ocr_engine": "tc1-corrected"}]}) + "\n", encoding="utf8")
+    prev = _entry("TC-prev", "APPROVED", served, "f" * 64)
+    rp = tmp_path / "register.json"
+    rp.write_text(json.dumps({"record_kind": "kbuild_text_corrections", "format": "mimamsa-kbuild-text-corrections/1",
+                              "owner_decision": "t", "entries": [prev]}), encoding="utf8")
+    (tmp_path / "f.jsonl").write_text(json.dumps(F(1, 1, "VERIFIED")) + "\n", encoding="utf8")
+    for reg_args, out in (([], "o1"), (["--register", str(rp)], "o2")):
+        subprocess.run([sys.executable, str(TOOL), "map", str(t), str(b), str(tmp_path / "f.jsonl"), str(tmp_path / out), *reg_args],
+                       check=True, capture_output=True)
+    q1 = (tmp_path / "o1/review_queue.jsonl").read_text(encoding="utf8")
+    assert "SERVED_TEXT_IS_A_CORRECTION_NOT_IN_REGISTER" in q1
+    [e] = json.loads((tmp_path / "o2/proposed_corrections.json").read_text(encoding="utf8"))["entries"]
+    assert e["original_page_text_sha256"] == "f" * 64 and e["supersedes"] == "TC-prev"

@@ -5,7 +5,7 @@ permanent text corrections; keep experimental corrections isolated until verifie
 correction history.
 
 usage:
-  astra_findings.py map <generation S4 tree> <batch package dir> <findings.jsonl> <out dir>
+  astra_findings.py map <generation S4 tree> <batch package dir> <findings.jsonl> <out dir> [--register <register.json>]
   astra_findings.py approve <register.json> <out dir>/proposed_corrections.json --ids ID [ID ...]
                     --by <approver> --date YYYY-MM-DD --basis <decision reference>
 
@@ -27,15 +27,22 @@ Mapping rules (agreed with Fable, LEDGER 18 Dec):
     page correction). Annotations do not block a page.
 Proposed entries are TC-1 PROPOSED with verification INDEPENDENT_AI_READER_AGAINST_PAGE_IMAGE: they are not applied by
 any build until approved. EXPERIMENT entries are untouched by this tool and stay confined to "-exp-" builds.
-`approve` copies chosen proposals into the register as APPROVED with by/date/basis, refuses an unverified entry, an
-approver who is the transcription's reader, and an entry whose pinned original text is already superseded; earlier
-entries are never edited or removed (an approval that replaces a correction names it in `supersedes`).
+When the generation already serves a TC-1 correction of a page (its text is that correction's output), the proposal pins
+the original extraction hash that correction pinned and names it in `supersedes` (as propose.py --supersedes); the
+register (--register) resolves it, and an unresolvable corrected page is queued, never pinned to corrected text.
+`approve` copies chosen proposals into the register as APPROVED with by/date/basis and explicitly supersedes the page's
+single live entry (APPROVED or EXPERIMENT; only an APPROVED replacement retires an entry, as the loader counts it). It
+refuses an unverified entry, an approver who is the transcription's reader, a pin that differs from the live entry's,
+an ambiguous page, and any result the loader's own check (text_corrections.issues) rejects; earlier entries are never
+edited or removed.
 """
 import argparse, collections, hashlib, json, sys
 from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[2] / "app" / p) for p in ("importer", "contract")]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "app" / "kbuild"))
 from mimamsa_importer.importer import _split_pages  # noqa: E402
+from mimamsa_kbuild.text_corrections import PAGE_ENGINE, issues  # noqa: E402
 
 h = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()  # noqa: E731
 INDEPENDENT = "INDEPENDENT_AI_READER_AGAINST_PAGE_IMAGE"
@@ -52,7 +59,8 @@ def is_edition(f):
     return "edition_or_amendment" in (f.get("error_origin"), f.get("discrepancy_type"))
 
 
-def map_batch(tree: Path, batch: Path, findings: Path, out: Path) -> dict:
+def map_batch(tree: Path, batch: Path, findings: Path, out: Path, register: Path | None = None) -> dict:
+    known = json.loads(register.read_text(encoding="utf8"))["entries"] if register else None
     docs = {}
     for l in (tree / "data/documents.jsonl").open(encoding="utf8"):
         d = json.loads(l); docs[d["doc_id"]] = d
@@ -120,16 +128,25 @@ def map_batch(tree: Path, batch: Path, findings: Path, out: Path) -> dict:
         orig = (_split_pages((tree / der[key[0]]["text_path"]).read_text(encoding="utf8")) or {}).get(key[1], "")
         if h(text) == h(orig):
             enqueue(key, "SAME_AS_SERVED_TEXT", ids); continue
+        # Codex PR 159: a page served from a TC-1 correction is pinned to that correction's original extraction
+        pin, sup = h(orig), None
+        corrected = any(pg.get("page") == key[1] and pg.get("ocr_engine") == PAGE_ENGINE for pg in der[key[0]].get("pages", []))
+        prev = [e for e in (known or []) if (e["doc_id"], e["page"], e["source_copy_sha256"]) == (key[0], key[1], d["source_copy"]["sha256"])
+                and e["corrected_page_text_sha256"] == h(orig)]
+        if prev:
+            pin, sup = prev[-1]["original_page_text_sha256"], prev[-1]["correction_id"]
+        elif corrected:
+            enqueue(key, "SERVED_TEXT_IS_A_CORRECTION_NOT_IN_REGISTER", ids); continue
         reviewers = sorted({f.get("reviewer") or "-" for f in fs})
         proposed.append({
             "correction_id": f"TC-{key[0]}-p{key[1]:04d}-{h(text)[:8]}", "doc_id": key[0],
-            "source_copy_sha256": d["source_copy"]["sha256"], "page": key[1], "original_page_text_sha256": h(orig),
+            "source_copy_sha256": d["source_copy"]["sha256"], "page": key[1], "original_page_text_sha256": pin,
             "corrected_text": text, "corrected_page_text_sha256": h(text),
             "method": "CLAUDE_VISION_TRANSCRIPTION_RECONCILED"
             if any(f["verification_status"] == "VERIFIED_WITH_CORRECTIONS" for f in fs) else "CLAUDE_VISION_TRANSCRIPTION",
             "method_version": f"reader {c.get('reader', '-')}; verifier {', '.join(reviewers)}"[:64],
             "verification": INDEPENDENT, "approval": {"state": "PROPOSED", "by": "-", "date": "-", "basis": "-"},
-            "supersedes": None,
+            "supersedes": sup,
             "discrepancies": [f"{f.get('batch_id')} {f.get('finding_id')}: {f['verification_status']}"
                               + (f" {f.get('discrepancy_type')}" if f.get("discrepancy_type") else "") for f in fs][:20]})
     out.mkdir(parents=True, exist_ok=True)
@@ -159,17 +176,27 @@ def approve(register: Path, proposed: Path, ids: list[str], by: str, date: str, 
         if e["verification"] != INDEPENDENT: problems.append(f"{cid}: not independently verified"); continue
         reader = e["method_version"].split(";")[0].replace("reader", "").strip()
         if reader and reader.lower() in by.lower(): problems.append(f"{cid}: the approver is the transcription's reader"); continue
-        live = [x for x in reg["entries"] if (x["doc_id"], x["page"]) == (e["doc_id"], e["page"])
-                and x["approval"]["state"] == "APPROVED"]
-        replaced = {x["supersedes"] for x in reg["entries"] if x.get("supersedes")}
-        live = [x for x in live if x["correction_id"] not in replaced]
-        if any(x["corrected_page_text_sha256"] == e["corrected_page_text_sha256"] for x in live):
-            problems.append(f"{cid}: the same text is already approved"); continue
-        if live and e["original_page_text_sha256"] != live[-1]["original_page_text_sha256"]:
-            problems.append(f"{cid}: pinned original differs from the approved correction it would replace"); continue
+        # Codex PR 159: live as the loader counts it: APPROVED or EXPERIMENT, not retired by an APPROVED replacement
+        retired = {x["supersedes"] for x in reg["entries"] if x.get("supersedes") and x["approval"]["state"] == "APPROVED"}
+        live = [x for x in reg["entries"] if (x["doc_id"], x["page"], x["source_copy_sha256"]) == (e["doc_id"], e["page"], e["source_copy_sha256"])
+                and x["approval"]["state"] in ("APPROVED", "EXPERIMENT") and x["correction_id"] not in retired]
+        if len(live) > 1:
+            problems.append(f"{cid}: the page has {len(live)} live entries; resolve them first"); continue
+        prev = live[0] if live else None
+        if prev is None and e.get("supersedes"):
+            problems.append(f"{cid}: names {e['supersedes']} as predecessor, which is not live in this register"); continue
+        if prev is not None:
+            if e.get("supersedes") not in (None, prev["correction_id"]):
+                problems.append(f"{cid}: names {e['supersedes']} but the live entry is {prev['correction_id']}"); continue
+            if prev["approval"]["state"] == "APPROVED" and prev["corrected_page_text_sha256"] == e["corrected_page_text_sha256"]:
+                problems.append(f"{cid}: the same text is already approved"); continue
+            if e["original_page_text_sha256"] != prev["original_page_text_sha256"]:
+                problems.append(f"{cid}: pinned original differs from the live entry it would replace"); continue
         entry = dict(e, approval={"state": "APPROVED", "by": by, "date": date, "basis": basis},
-                     supersedes=live[-1]["correction_id"] if live else None)
+                     supersedes=prev["correction_id"] if prev else None)
         reg["entries"].append(entry)   # history is kept: earlier entries are never edited or removed
+    if not problems:
+        problems = [f"register check: {x}" for x in issues(reg)]   # never write a register the loader refuses
     if problems:
         print("REFUSED (register unchanged):", *problems, sep="\n  "); return 1
     reg["entries"].sort(key=lambda x: (x["doc_id"], x["page"], x["correction_id"]))
@@ -179,7 +206,11 @@ def approve(register: Path, proposed: Path, ids: list[str], by: str, date: str, 
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "map":
-        print(json.dumps(map_batch(*map(Path, sys.argv[2:6])), indent=1)); sys.exit(0)
+        rest = sys.argv[2:]
+        reg_arg = None
+        if "--register" in rest:
+            i = rest.index("--register"); reg_arg = Path(rest[i + 1]); del rest[i:i + 2]
+        print(json.dumps(map_batch(*map(Path, rest[:4]), register=reg_arg), indent=1)); sys.exit(0)
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["approve"]); ap.add_argument("register"); ap.add_argument("proposed")
     ap.add_argument("--ids", nargs="+", required=True); ap.add_argument("--by", required=True)
     ap.add_argument("--date", required=True); ap.add_argument("--basis", required=True)
