@@ -1,0 +1,206 @@
+"""Preserve Fable's 18 Dec vision-transcription working archives (set a, set b = later superset) on the private HF dataset, additively.
+
+    stage    rebuild a deterministic filtered archive from Fable's preserved zip; write INNER_MANIFEST.csv,
+             HELD.csv and HF_STAGED_MANIFEST.csv (no network)
+    --check  rebuild in memory and compare with the committed manifests (no network)
+    upload   one additive HF commit, parent_commit pinned to the live head; refuses existing paths
+    verify   re-download every staged path at the new commit into a fresh dir; SHA-256 + tree diff vs parent
+
+Source archives: <DATA>/fable-preserved/<dir>/fable_vision_transcription_work.zip (SETS; sha256 as in Fable's
+ARCHIVE.sha256). Select with FABLE_VISION_SET=a|b (default a). Records for set b go in the b/ subfolder.
+
+Held back (not uploaded; recorded in HELD.csv; owner decision PD-HF-01): the owner-supplied typed Regulations for the
+Army copy and the files that carry its wording. That copy is held under local custody and is not on HF.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import os
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SETS = {  # set -> (preserved archive dir, archive sha256, HF folder suffix, records subfolder)
+    "a": ("vision-2026-12-18", "788224f21dcd92fcd81d1fe43c58756726f66e8d9434e3b1663c881cd6c372cf", "2026-12-18", ""),
+    "b": ("vision-2026-12-18b", "4b4cdc50529b2af11c164d7169fc497d8920c02dbfac8de5dc91b5924b0651c4", "2026-12-18b", "b"),
+    "e": ("vision-2026-12-18c", "d3e0afb1988ea6943f619ab67cdefd997a3c9c3d70246abeafb2d28a9b2b27de", "2026-12-18c", "e"),
+}
+SET = os.environ.get("FABLE_VISION_SET", "a")
+_DIR, SRC_SHA, _SUFFIX, _SUB = SETS[SET]
+OUT = HERE.parent / _SUB if _SUB else HERE.parent
+REPO = HERE.parents[3]
+HF_REPO = "hariomahlawat/mimamsa-corpus"
+SRC = Path(f"E:/Mimamsa-Data/fable-preserved/{_DIR}/fable_vision_transcription_work.zip")
+STAGE = Path(os.environ.get("FABLE_VISION_STAGE", "C:/Mimamsa-Scratch/fable-vision-hf-stage"))
+PREFIX = f"derived/fable-vision-transcriptions/{_SUFFIX}/"
+HELD = {
+    "ocrx/src/regulations-army-1987-vol-1.pdf": "owner-supplied typed Regulations for the Army (local custody; not on HF)",
+    "ocrx/prod/V/opcal_nd_r049.txt": "transcription of a Regulations for the Army page",
+    "ocrx/prod/V/opcal_nd_r071.txt": "transcription of a Regulations for the Army page",
+    "ocrx/prod/notes/opcal.md": "notes quoting Regulations for the Army wording",
+}
+FIXED_TIME = (2026, 12, 18, 0, 0, 0)
+README = f"""# {PREFIX}
+
+Working archive of the Fable session's development-time vision transcriptions (18 Dec 2026): OCR-comparison
+transcriptions (ocrx), Army Rules 1954 Gazette examination (arq), grading by arm (grade_y) and the 2023
+Entitlement Rules working copy (acq4, official copy from desw.gov.in retrieved 2026-12-16).
+
+- Status: development research material. Not source authentication, not legal validation, not an AUTH-LEDGER
+  transaction. Candidate transcriptions are PROPOSED until reviewed; they do not change any corpus text.
+- work.zip is rebuilt deterministically from Fable's preserved archive (sha256 {SRC_SHA}) with
+  {len(HELD)} files held back under local custody (listed in HELD.csv in GitHub). INNER_MANIFEST.csv lists every
+  member with its SHA-256.
+- Tool and records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/.
+""" + ("""- Set b is a later superset of set a (2026-12-18/, unchanged): adds the kd/hph judgment batches, Gazette page
+  classifications, the Batch 001 builder and the 2008 Entitlement Rules working copy (desw.gov.in).
+""" if SET == "b" else """- Archive c (set e) is a cumulative superset of 2026-12-18/ and 2026-12-18b/ (both unchanged): all 1,566 scanned
+  judgment pages (k000-k194), 222 P&H first and last pages (h-prefix), their notes and batch lists, the P&H source PDFs
+  and the batch builders.
+""" if SET == "e" else "")
+
+
+def sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def csv_text(rows, fields) -> str:
+    s = io.StringIO()
+    w = csv.DictWriter(s, fieldnames=fields, lineterminator="\n")
+    w.writeheader()
+    w.writerows(rows)
+    return s.getvalue()
+
+
+def read_csv(p: Path):
+    return list(csv.DictReader(p.open(encoding="utf-8")))
+
+
+def build():
+    raw = SRC.read_bytes()
+    if sha(raw) != SRC_SHA:
+        sys.exit(f"source archive sha mismatch: {SRC}")
+    OUT.mkdir(parents=True, exist_ok=True)
+    zin = zipfile.ZipFile(io.BytesIO(raw))
+    members = sorted(n for n in zin.namelist() if not n.endswith("/"))
+    missing = sorted(set(HELD) - set(members))
+    if missing:
+        sys.exit(f"held paths not in archive: {missing}")
+    buf = io.BytesIO()
+    inner, held = [], []
+    with zipfile.ZipFile(buf, "w") as zout:
+        for n in members:
+            b = zin.read(n)
+            if n in HELD:
+                held.append({"path": n, "bytes": len(b), "sha256": sha(b), "reason": HELD[n]})
+                continue
+            zi = zipfile.ZipInfo(n, FIXED_TIME)
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            zout.writestr(zi, b, compresslevel=6)
+            inner.append({"path": n, "bytes": len(b), "sha256": sha(b)})
+    inner_csv = csv_text(inner, ["path", "bytes", "sha256"]).encode()
+    files = {PREFIX + "work.zip": buf.getvalue(), PREFIX + "INNER_MANIFEST.csv": inner_csv,
+             PREFIX + "README.md": README.encode()}
+    sums = "".join(f"{sha(b)}  {p[len(PREFIX):]}\n" for p, b in sorted(files.items())).encode()
+    files[PREFIX + "SHA256SUMS"] = sums
+    return files, inner_csv, held
+
+
+def stage():
+    files, inner_csv, held = build()
+    rows = []
+    for p, b in sorted(files.items()):
+        f = STAGE / p
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(b)
+        rows.append({"hf_path": p, "bytes": len(b), "sha256": sha(b)})
+    (OUT / "INNER_MANIFEST.csv").write_bytes(inner_csv)
+    (OUT / "HELD.csv").write_text(csv_text(held, ["path", "bytes", "sha256", "reason"]), encoding="utf-8")
+    (OUT / "HF_STAGED_MANIFEST.csv").write_text(csv_text(rows, ["hf_path", "bytes", "sha256"]), encoding="utf-8")
+    print("staged", len(rows), "members", inner_csv.count(b"\n") - 1, "held", len(held))
+
+
+def check() -> int:
+    files, inner_csv, held = build()
+    staged = {r["hf_path"]: r for r in read_csv(OUT / "HF_STAGED_MANIFEST.csv")}
+    ok = staged.keys() == files.keys() and all(staged[p]["sha256"] == sha(b) for p, b in files.items())
+    ok &= (OUT / "INNER_MANIFEST.csv").read_bytes().replace(b"\r\n", b"\n") == inner_csv  # git may check out CRLF
+    ok &= len(read_csv(OUT / "HELD.csv")) == len(held)
+    print(("OK  " if ok else "DIFF"), "staged files rebuild byte for byte")
+    bad = not ok
+    if (OUT / "HF_VERIFICATION.csv").exists():
+        ver = {r["hf_path"]: r for r in read_csv(OUT / "HF_VERIFICATION.csv")}
+        v = all(ver.get(p, {}).get("downloaded_sha256") == r["sha256"] and ver[p]["result"] == "MATCH"
+                for p, r in staged.items()) and ver["<tree-diff vs parent>"]["result"] == "ONLY_STAGED_PATHS_ADDED_NONE_REMOVED"
+        print(("OK  " if v else "FAIL"), "HF_VERIFICATION.csv vs staged manifest")
+        bad |= not v
+    return int(bad)
+
+
+def upload():
+    from huggingface_hub import CommitOperationAdd, HfApi
+    sys.path.insert(0, str(REPO / "scripts"))
+    from hf_protect import assert_additive
+    if (OUT / "HF_COMMITS.csv").exists():
+        sys.exit("commit already recorded")
+    rows = read_csv(OUT / "HF_STAGED_MANIFEST.csv")
+    local = [(STAGE / r["hf_path"], r["hf_path"]) for r in rows]
+    for (lp, _), r in zip(local, rows):
+        if sha(lp.read_bytes()) != r["sha256"]:
+            sys.exit(f"staged file changed: {lp}")
+    a = HfApi()
+    head = a.dataset_info(HF_REPO).sha
+    existing = set(a.list_repo_files(HF_REPO, repo_type="dataset", revision=head))
+    clash = [r["hf_path"] for r in rows if r["hf_path"] in existing]
+    if clash:
+        sys.exit(f"refusing: {len(clash)} target paths exist at {head}: {clash[:5]}")
+    assert_additive(a, HF_REPO, local, revision=head)
+    ops = [CommitOperationAdd(path_in_repo=rp, path_or_fileobj=str(lp)) for lp, rp in local]
+    msg = f"R1.1: preserve Fable vision-transcription working archive ({_SUFFIX})"
+    desc = (f"Additive only: new path {PREFIX}; nothing overwritten or deleted. {len(HELD)} files held back under local "
+            "custody. Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/.")
+    info = a.create_commit(HF_REPO, operations=ops, commit_message=msg, commit_description=desc,
+                           repo_type="dataset", parent_commit=head)
+    rec = [{"label": f"R11-FABLE-VISION-HF-{SET}", "hf_commit": info.oid, "parent_commit": head, "files_added": len(ops),
+            "bytes_added": sum(int(r["bytes"]) for r in rows), "message": msg}]
+    (OUT / "HF_COMMITS.csv").write_text(csv_text(rec, list(rec[0].keys())), encoding="utf-8")
+    print(info.oid, "parent", head)
+
+
+def verify():
+    from huggingface_hub import HfApi, hf_hub_download
+    c = read_csv(OUT / "HF_COMMITS.csv")[0]
+    rows = read_csv(OUT / "HF_STAGED_MANIFEST.csv")
+    a = HfApi()
+    tmp = Path(tempfile.mkdtemp(prefix="verify_fvh_", dir=str(STAGE.parent)))
+    res = []
+    for r in rows:
+        f = Path(hf_hub_download(HF_REPO, r["hf_path"], repo_type="dataset", revision=c["hf_commit"], local_dir=str(tmp)))
+        got = sha(f.read_bytes())
+        res.append({"hf_commit": c["hf_commit"], "hf_path": r["hf_path"], "expected_sha256": r["sha256"],
+                    "downloaded_sha256": got, "bytes": f.stat().st_size,
+                    "result": "MATCH" if got == r["sha256"] and f.stat().st_size == int(r["bytes"]) else "MISMATCH"})
+    now = set(a.list_repo_files(HF_REPO, repo_type="dataset", revision=c["hf_commit"]))
+    before = set(a.list_repo_files(HF_REPO, repo_type="dataset", revision=c["parent_commit"]))
+    added, removed = now - before, before - now
+    staged = {r["hf_path"] for r in rows}
+    res.append({"hf_commit": c["hf_commit"], "hf_path": "<tree-diff vs parent>", "expected_sha256": "",
+                "downloaded_sha256": "", "bytes": len(added),
+                "result": "ONLY_STAGED_PATHS_ADDED_NONE_REMOVED" if added == staged and not removed
+                else f"UNEXPECTED added={len(added)} removed={len(removed)}"})
+    (OUT / "HF_VERIFICATION.csv").write_text(csv_text(res, list(res[0].keys())), encoding="utf-8")
+    bad = [r for r in res if r["result"] not in ("MATCH", "ONLY_STAGED_PATHS_ADDED_NONE_REMOVED")]
+    print("verified", len(res), "problems", len(bad), "tmp", tmp)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "--check"
+    if cmd == "--check":
+        sys.exit(check())
+    sys.exit({"stage": stage, "upload": upload, "verify": verify}[cmd]())
