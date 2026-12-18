@@ -308,7 +308,7 @@ def _build_sample():
 
 def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[str],
                       eligible_c16: frozenset | set = frozenset(), held=None,
-                      established=None, overlays=None, corrections=None) -> tuple[dict[str, bytes | str], dict]:
+                      established=None, overlays=None, corrections=None, c16_g06=None) -> tuple[dict[str, bytes | str], dict]:
     # eligible_c16: (doc_id, sha256) with an eligible effective admission in a pinned producer generation. Only those
     # v7-candidate copies keep their v1 publication (B01 §5.3, mimamsa_contract.c16.legacy); every other stays STAGED.
     """Canonical HF layout -> v1 layout files {v1 path: bytes, or the sha256 of bytes already in the S1 cache}, plus a report. `read(path)` returns the cached bytes
@@ -352,7 +352,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     held_out, held_keys = [], set()
     est_out, est_keys, est_refused, est_text_layer = [], set(), [], []
     derived_by_doc = {}
-    tc_all_applied, tc_all_refused = [], []
+    tc_all_applied, tc_all_refused, tc_c16_rebound = [], [], []
     ovl_applied, ovl_refused = [], []
     for did in c["doc_ids"]:
         r = rows.get(did)
@@ -405,11 +405,17 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
             meta, ovl_a, n = overlays.apply(meta, did, h)
             ovl_applied += ovl_a
             ovl_refused += n
-        tc_applied = []
+        tc_applied, tc_c16_exp = [], None
         if corrections is not None:
             # TC-1: approved corrections of this exact copy's page text, before anything is derived from it
             new_pages, a, n = corrections.apply(did, h, pages_txt, phys)
-            if a and ((did, h) in eligible_c16 or h in v7_shas):
+            g06 = (c16_g06 or {}).get((did, h))
+            if (a and corrections.experiment and (did, h) in eligible_c16 and g06 is not None
+                    and hashlib.sha256(text).hexdigest() == g06 and all(x["state"] == text_corrections.EXPERIMENT for x in a)):
+                # PD-EXP-01: an isolated -exp- development build applies EXPERIMENT corrections to a C16-governed copy
+                # that serves exactly its G06-verified derivative; the record is marked EXPERIMENT_UNVERIFIED (below)
+                tc_c16_exp = g06
+            elif a and ((did, h) in eligible_c16 or h in v7_shas):
                 # a C16-governed copy is served only with its G06-verified derivative: a corrected text needs a new
                 # admission, so it is not corrected here (reported, never silently)
                 n = n + [{**x, "reason": "C16_GOVERNED_NEEDS_NEW_ADMISSION"} for x in a]; a = []
@@ -467,6 +473,10 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
             d["quoting_permitted"] = False
         if tc_applied:
             text_corrections.mark_pages(d, tc_applied, corrections.sha256)
+        if tc_applied and tc_c16_exp is not None:
+            text_corrections.mark_c16_experiment(d, tc_c16_exp)
+            tc_c16_rebound.append({"doc_id": did, "sha256": h, "g06_derivative_sha256": tc_c16_exp,
+                                   "served_text_sha256": d["text_sha256"], "pages": sorted({x["page"] for x in tc_applied})})
         docs.append(doc)
         derived.append(d)
         # already in the S1 cache: referenced by sha256 (not held in memory for the whole selection)
@@ -511,7 +521,9 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
                "metadata_overlays": overlays.summary(ovl_applied, ovl_refused)} if overlays is not None else {}),
            **({"text_corrections_applied": sorted(tc_all_applied, key=lambda x: (x["doc_id"], x["page"])),
                "text_corrections_not_applied": sorted(tc_all_refused, key=lambda x: (x["doc_id"], x["page"])),
-               "text_corrections": corrections.summary(tc_all_applied, tc_all_refused)} if corrections is not None else {}),
+               "text_corrections": corrections.summary(tc_all_applied, tc_all_refused),
+               **({"c16_experiment_rebound": sorted(tc_c16_rebound, key=lambda x: (x["doc_id"], x["sha256"]))}
+                  if tc_c16_rebound else {})} if corrections is not None else {}),
            "candidates": {"total": len(cands), "a2_outcomes": sum(x["candidate_type"] == "outcome" for x in cands),
                           "a5_graph_edges": sum(x["candidate_type"] == "graph_edge" for x in cands)},
            "research": {"a4_provision_versions": len(a4)},

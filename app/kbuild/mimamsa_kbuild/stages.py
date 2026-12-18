@@ -775,7 +775,9 @@ def convert_real(ctx: BuildContext, inp: "Inputs", work: Path) -> dict:
     files, rep = real_corpus.convert_canonical(plan, reader(c["repo"], c["revision"]), lambda n: str(inp.local_path(n)),
                                                register=inp.register, v7_shas=v7_shas,
                                                eligible_c16=eligible_c16_keys(g_adms), held=held, established=established,
-                                               overlays=overlays, corrections=corrections)
+                                               overlays=overlays, corrections=corrections,
+                                               c16_g06={(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]): g06_bound_derivative(a)
+                                                        for a in effective_admissions(g_adms) if a.get("application_eligible") is True})
     v1_files = {p[3:]: (data if isinstance(data, str) else _put_blob(work, inp, data)) for p, data in sorted(files.items())}
     report = {"canonical": rep, "v7": v7_reports,
               "restricted_skipped_before_download": inp.inv["layout"]["restricted_skipped_before_download"],
@@ -997,7 +999,8 @@ def _accounting(ctx: BuildContext, inp: "Inputs", docs: list[dict], pop: dict, s
     V3A-02: an eligible copy whose served v1 text is not its G06-verified derivative (`g06_binding` over
     `derived_text`) is declared quarantined, SERVED_TEXT_NOT_G06_BOUND."""
     g = inp.generation
-    unbound = {(r[0], r[1]) for r in g06_binding(derived_text or [], pop.get("admissions", []))["unbound"]} if g is not None else set()
+    exp = text_corrections.experimental(ctx.spec)   # PD-EXP-01
+    unbound = {(r[0], r[1]) for r in g06_binding(derived_text or [], pop.get("admissions", []), exp)["unbound"]} if g is not None else set()
     try:
         reg = source_accounting(
             release_id=ctx.spec["release"]["release_id"], v1_docs=docs, shipped_original_shas=shipped, g06_unbound=unbound,
@@ -1033,15 +1036,19 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
     c16[ACCOUNTING_FILE] = _accounting(ctx, inp, recs["documents"], pop, set(originals), unresolved, "S4", recs["derived_text"])
     # V3A-02: which derivative each eligible copy serves, against the derivative its G06 receipt verified (audit record,
     # not shipped); unbound copies are declared quarantined above and S5 re-checks the reference site
-    binding = g06_binding(recs["derived_text"], pop.get("admissions", [])) if inp.generation is not None else {"bound": [], "unbound": []}
+    exp = text_corrections.experimental(ctx.spec)   # PD-EXP-01: -exp- development builds only
+    binding = g06_binding(recs["derived_text"], pop.get("admissions", []), exp) if inp.generation is not None else {"bound": [], "unbound": []}
     write_bytes(work / "G06_BINDING.json", json_pretty({
         "rule": "an eligible copy is served only if its served v1 derived text is exactly its effective G06 receipt's derivative_sha256",
         "bound": len(binding["bound"]), "unbound": len(binding["unbound"]),
         "unbound_copies": [{"doc_id": d, "sha256": s, "served_text_sha256": t, "g06_derivative_sha256": g}
                            for d, s, t, g in binding["unbound"]],
+        **({"experiment_rebound": [{"doc_id": d, "sha256": s, "served_text_sha256": t, "g06_derivative_sha256": g,
+                                    "marking": text_corrections.C16_EXPERIMENT_VALUE} for d, s, t, g in binding["experiment_rebound"]]}
+           if exp else {}),
         # R2-B1 (owner decisions B1/B8): the application's quotation gate measured over the bound copies (audit only)
         "quote_permission": quote_permission_audit(recs["derived_text"], pop.get("identities", []), pop.get("admissions", []),
-                                                   recs["documents"]) if inp.generation is not None else None}))
+                                                   recs["documents"], exp) if inp.generation is not None else None}))
     for name, hashes in inp.v7_sets().items():   # 2.1 CS1-CS5: one file per declared V7_REFERENCE source
         c16[accounting.candidate_set_path(f"v7:{name}")] = accounting.candidate_set_bytes(hashes)
     write_release_tree(work / "tree", release_manifest_template=inp.template, spec=ctx.spec, defaults=inp.defaults, register=inp.register,
@@ -1071,11 +1078,13 @@ def _sign_copy(tree: Path, dst: Path, key_path, ctx: BuildContext | None = None,
     return pub
 
 
-def site_g06_binding(gdir: Path) -> dict:
+def site_g06_binding(gdir: Path, experiment: bool = False) -> dict:
     """V3A-02, S5: the reference site's ACTUAL selection, read back from the materialised generation (not from the
     importer's report): for every served C16 copy, each servable derived text the generation serves for it must hash
     to the derivative the copy's effective G06 receipt verified, as named in the materialised, digest-checked
-    corpus-v2/admissions.jsonl. Returns {"checked": n, "issues": [...]}; any issue refuses S5."""
+    corpus-v2/admissions.jsonl. Returns {"checked": n, "issues": [...]}; any issue refuses S5.
+    PD-EXP-01: with `experiment` and a development-mode import only, an EXPERIMENT_UNVERIFIED corrected record that names
+    exactly the copy's G06 derivative is accepted when its own file hashes to its text_sha256 (counted "experiment_rebound")."""
     gen = json.loads((gdir / "generation.json").read_text(encoding="utf-8"))
     c16 = gen.get("c16")
     if not c16:
@@ -1096,7 +1105,8 @@ def site_g06_binding(gdir: Path) -> dict:
                                           "reason": "materialised admissions absent or not the generation's digest"}]}
     eff = {(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]): a for a in effective_admissions(adms)}
     ok_der = set(gen["servable"].get("derived_text", [])) | set((gen.get("locally_excluded") or {}).get("derived_text", []))
-    checked = 0
+    exp = experiment and gen.get("import_mode") == "development"
+    checked = rebound = 0
     for t in parse_jsonl((gdir / "records" / "derived_text.jsonl").read_bytes()) if (gdir / "records" / "derived_text.jsonl").is_file() else []:
         did = f"{t['doc_id']}@{t['pipeline']['name']}/{t['pipeline']['version']}"
         key = (t["doc_id"], t["source_copy_sha256"])
@@ -1107,10 +1117,14 @@ def site_g06_binding(gdir: Path) -> dict:
         der = g06_bound_derivative(a) if a else None
         f = gdir / "derived" / f"{t['text_sha256']}.txt"
         actual = sha256_file(f) if f.is_file() else None
+        m = text_corrections.c16_experiment_g06(t) if exp else None
+        if m is not None and der is not None and m == der and actual == t["text_sha256"]:
+            rebound += 1
+            continue
         if der is None or t["text_sha256"] != der or actual != der:
             issues.append({"code": "BUILD_G06_BINDING", "doc_id": t["doc_id"],
                            "reason": "a served C16 copy's selected derived text is not its G06-verified derivative"})
-    return {"checked": checked, "issues": issues}
+    return {"checked": checked, "issues": issues, **({"experiment_rebound": rebound} if exp else {})}
 
 
 def s5_ref_import(ctx: BuildContext, work: Path) -> None:
@@ -1129,7 +1143,7 @@ def s5_ref_import(ctx: BuildContext, work: Path) -> None:
     if not res.activated:
         _refuse("BUILD_REF_IMPORT_REFUSED", "the reference site refused the bundle: " + "; ".join(res.refused_reasons), "S5")
     c16 = res.c16 or {}
-    binding = site_g06_binding(site / "generations" / res.release_id)
+    binding = site_g06_binding(site / "generations" / res.release_id, text_corrections.experimental(ctx.spec))
     if binding["issues"]:
         _refuse("BUILD_G06_BINDING", "the reference site serves a C16 copy text that its G06 receipt did not verify", "S5", binding["issues"])
     # the copies S4 declared unbound must be the ones the site quarantined for it (never served)

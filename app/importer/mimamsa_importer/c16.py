@@ -522,6 +522,27 @@ def _c16_not_served_reason(c: dict) -> str:
 
 # ----------------------------------------------------------------------------------------------- the stage
 
+# PD-EXP-01 (owner, 18 Dec 2026): markers written by the build (mimamsa_kbuild.text_corrections) on an EXPERIMENT
+# correction of a C16-governed copy; honoured only for a -exp- release imported in development mode.
+EXPERIMENT_MARK = "-exp-"
+C16_EXPERIMENT_TOOL = "c16_experiment"
+C16_EXPERIMENT_G06_TOOL = "c16_experiment_g06"
+C16_EXPERIMENT_VALUE = "EXPERIMENT_UNVERIFIED"
+
+
+def experiment_release(release_id, mode: str) -> bool:
+    """An isolated development measurement release: development import and a release_id marked -exp-."""
+    return mode != "production" and isinstance(release_id, str) and EXPERIMENT_MARK in release_id
+
+
+def experiment_g06(t: dict) -> str | None:
+    """The G06 derivative an EXPERIMENT_UNVERIFIED corrected derived_text record replaces (None otherwise)."""
+    tools = (t.get("pipeline") or {}).get("tools") or {}
+    g = tools.get(C16_EXPERIMENT_G06_TOOL)
+    return g if (tools.get(C16_EXPERIMENT_TOOL) == C16_EXPERIMENT_VALUE and isinstance(g, str) and len(g) == 64
+                 and all(c in "0123456789abcdef" for c in g)) else None
+
+
 def _served_text_unbound(adm: dict, served: set | None) -> bool:
     """IR-1 (owner decision D-3 B, 2026-12-08): G06 must bind the derivative actually served. True when the v1 layer
     serves a text for this copy whose sha256 is not the effective G06 receipt's derivative_sha256 (or G06 names none).

@@ -108,8 +108,10 @@ public sealed class DocumentRecord
     public bool DerivativeQuotingPermitted { get; set; } = true;
     /// V3A-02: how the served derivative is bound. G06_BOUND: a served C16 copy whose derivative is exactly the one its
     /// effective G06 receipt verified; NOT_C16_GOVERNED: a v1 copy without C16 governance; null: no derivative loaded;
-    /// UNBOUND: never served (GenerationStore removes the document).
+    /// UNBOUND: never served (GenerationStore removes the document); EXPERIMENT_UNVERIFIED (PD-EXP-01, -exp- development
+    /// generations only): an unverified experimental correction of the G06 derivative, served for discovery, never quoted.
     public string? TextBinding { get; set; }
+    public const string ExperimentUnverified = "EXPERIMENT_UNVERIFIED";
     /// V3A-02: the served derived text is the bound derivative (or there is no derived text, so nothing of it is offered).
     public bool DerivativeBound => DerivativeTextSha is null || TextBinding is "G06_BOUND" or "NOT_C16_GOVERNED";
     /// V3A-03: the copy is known to be incomplete or damaged at source (SourceCompleteness.IsIncomplete).

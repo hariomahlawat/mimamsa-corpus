@@ -18,6 +18,7 @@ from pathlib import Path
 
 from mimamsa_contract.c16 import canonical, digests
 
+from .text_corrections import c16_experiment_g06
 from .fsutil import files_under, link_or_copy, sha256_bytes, sha256_file, write_bytes
 
 INTEGRITY_FORMAT = "mimamsa-kbuild-integrity-register/0 (proposed contract 2.1 addition; not yet in the contract)"
@@ -85,25 +86,35 @@ def g06_bound_derivative(admission: dict) -> str | None:
     return d if isinstance(d, str) else None
 
 
-def g06_binding(derived_text: list[dict], admissions: list[dict]) -> dict:
+def g06_binding(derived_text: list[dict], admissions: list[dict], experiment: bool = False) -> dict:
     """V3A-02 (build side of D-3 IR-1): for every copy with an ELIGIBLE effective admission, the text the release
     actually serves for it (the v1 derived_text records of that (doc_id, sha256)) must be exactly the derivative its
     G06 receipt verified. Returns {"bound": [...], "unbound": [...]} of [doc_id, sha256, served text sha256s, G06
     derivative]; a copy that serves no text has nothing to bind and is in neither list. The build declares the
     unbound copies quarantined (the site importer quarantines them, C16_SERVED_TEXT_NOT_G06_BOUND) and S5 re-checks
-    the reference site's served texts against the same rule."""
+    the reference site's served texts against the same rule.
+    PD-EXP-01: with `experiment` (an isolated -exp- development build only) an EXPERIMENT_UNVERIFIED corrected record
+    stands for the G06 derivative it names (text_corrections.c16_experiment_g06); the copy is bound only when that is
+    exactly its G06 derivative, and it is also listed in "experiment_rebound" [doc_id, sha256, corrected text sha256s, G06]."""
     elig = {(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]): a for a in effective_admissions(admissions)
             if a.get("application_eligible") is True}
     served: dict[tuple, set] = {}
+    rebound: dict[tuple, set] = {}
     for t in derived_text:
         key = (t.get("doc_id"), t.get("source_copy_sha256"))
         if key in elig:
-            served.setdefault(key, set()).add(t.get("text_sha256"))
-    out = {"bound": [], "unbound": []}
+            s, m = t.get("text_sha256"), (c16_experiment_g06(t) if experiment else None)
+            if m is not None:
+                rebound.setdefault(key, set()).add(s)
+                s = m
+            served.setdefault(key, set()).add(s)
+    out = {"bound": [], "unbound": [], **({"experiment_rebound": []} if experiment else {})}
     for key in sorted(served):
         der = g06_bound_derivative(elig[key])
-        row = [key[0], key[1], sorted(served[key]), der]
-        out["bound" if der is not None and served[key] == {der} else "unbound"].append(row)
+        ok = der is not None and served[key] == {der}
+        out["bound" if ok else "unbound"].append([key[0], key[1], sorted(served[key]), der])
+        if ok and key in rebound:
+            out["experiment_rebound"].append([key[0], key[1], sorted(rebound[key]), der])
     return out
 
 
@@ -127,7 +138,7 @@ def _identity_quoting(ident: dict | None, served: str) -> str:
 
 
 def quote_permission_audit(derived_text: list[dict], identities: list[dict], admissions: list[dict],
-                           documents: list[dict] | None = None) -> dict:
+                           documents: list[dict] | None = None, experiment: bool = False) -> dict:
     """R2-B1 (owner decisions B1 and B8, 2026-12-10), build-side audit of the application's quotation gate (audit
     record only; the application decides at load, DocumentRecord.QuotingPermitted). For every G06-bound eligible copy:
     the v1 derived_text quoting flag against the identity's permission (`_identity_quoting`). A conflict is a v1 flag
@@ -135,7 +146,7 @@ def quote_permission_audit(derived_text: list[dict], identities: list[dict], adm
     it with QUOTE_PERMISSION_CONFLICT. Also counts the completeness classes (v1 source_copy.completeness and identity
     representation.completeness): anything but COMPLETE on both is discovery-only (SOURCE_COMPLETENESS_NOT_ESTABLISHED
     or, for a known-incomplete copy, SOURCE_INCOMPLETE)."""
-    bound = {(d, s): served[0] for d, s, served, _ in g06_binding(derived_text, admissions)["bound"]}
+    bound = {(d, s): served[0] for d, s, served, _ in g06_binding(derived_text, admissions, experiment)["bound"]}
     by_key: dict[tuple, list] = {}
     for i in identities:
         by_key.setdefault((i.get("doc_id"), (i.get("source_copy") or {}).get("sha256")), []).append(i)

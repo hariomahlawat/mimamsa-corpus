@@ -782,6 +782,9 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
     verified_derivs = _VerifiedDerivatives(store)
     item_document = {"documents": verified_doc_items, "derived_text": {}, "candidates": {}}
     served_texts: dict[tuple, set] = {}     # (doc_id, source copy sha256) -> verified served text sha256s (C16 IR-1)
+    from .c16 import experiment_g06, experiment_release
+    exp_release = experiment_release(manifest.get("release_id"), mode)   # PD-EXP-01
+    exp_rebound: list[list] = []
     for rec_id, t in _records(store, manifest, "derived_text_jsonl"):
         key = (t["source_copy_sha256"], t["pipeline"]["name"], t["pipeline"]["version"], t["text_sha256"])
         reasons = []
@@ -821,7 +824,12 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
         else:
             res.verified["derived_text"].append(did)
             item_document["derived_text"][did] = [t["doc_id"], t["source_copy_sha256"]]
-            served_texts.setdefault((t["doc_id"], t["source_copy_sha256"]), set()).add(t["text_sha256"])
+            # PD-EXP-01: an EXPERIMENT_UNVERIFIED corrected text stands for the G06 derivative it names, in a -exp-
+            # development import only (c16 still binds it to that copy's own G06 receipt); recorded in generation.json
+            m = experiment_g06(t) if exp_release else None
+            if m is not None:
+                exp_rebound.append([t["doc_id"], t["source_copy_sha256"], t["text_sha256"], m])
+            served_texts.setdefault((t["doc_id"], t["source_copy_sha256"]), set()).add(m or t["text_sha256"])
             # pages are not kept for the whole corpus: an anchor check re-reads (and re-verifies) them through a small LRU
             verified_derivs.add(key, rec_id, t["text_path"])
 
@@ -958,6 +966,12 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
                                    "derived": "derived/<text_sha256>.txt", "research": sorted(research)}}
     # C16-CP1-04: the verification mode is recorded so staging can refuse a development-signed release in production
     generation["import_mode"] = "production" if mode == "production" else "development"
+    # PD-EXP-01: the corrected C16 texts this experimental generation serves in place of G06 derivatives (only copies the
+    # C16 stage actually served: a marker naming another derivative left its copy quarantined and is not recorded)
+    served_c16 = {(c["doc_id"], c["sha256"]) for c in (res.c16 or {}).get("copies", []) if c.get("served")}
+    exp_rebound = [r for r in exp_rebound if (r[0], r[1]) in served_c16]
+    if exp_rebound:
+        generation["c16_experiment"] = {"marking": "EXPERIMENT_UNVERIFIED", "rebound": sorted(exp_rebound)}
     if stage_only:
         generation["activation"] = ACTIVATION_JOURNAL
     if delta_info is not None:   # C16 S4-01: what was imported (the signed DELTA) and the base it was applied to

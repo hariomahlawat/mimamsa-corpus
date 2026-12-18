@@ -141,6 +141,11 @@ public sealed partial class GenerationStore
         // from the materialised, digest-checked corpus-v2/identities.jsonl; unverified = UNKNOWN for every copy.
         var identities = c16Served is null ? null : IdentityRecords(gdir, gen, c16Served, Issue);
         var unboundDocs = new HashSet<string>(StringComparer.Ordinal);
+        // PD-EXP-01 (owner, 18 Dec 2026): in a -exp- release imported in development mode only, an EXPERIMENT_UNVERIFIED
+        // corrected text that names exactly the copy's G06 derivative is served in its place, for discovery only
+        // (TextBinding EXPERIMENT_UNVERIFIED: never quoted, never used by the agent). Production loads never take it.
+        var experimentRelease = S(gen["import_mode"]) == "development" && (S(gen["release_id"]) ?? gid).Contains("-exp-", StringComparison.Ordinal);
+        var experimentText = new Dictionary<string, string>(StringComparer.Ordinal);   // "doc|copy" -> corrected text sha256
         if (c16Served is not null)
         {
             foreach (var t in Jsonl(Path.Combine(gdir, "records", "derived_text.jsonl")))
@@ -149,6 +154,13 @@ public sealed partial class GenerationStore
                 var did = $"{tdoc}@{S(t["pipeline"]?["name"])}/{S(t["pipeline"]?["version"])}";
                 if (tdoc is null || tcopy is null || !okDer.Contains(did) || !c16Served.Contains(tdoc + "|" + tcopy)) continue;
                 if (g06!.TryGetValue(tdoc + "|" + tcopy, out var bound) && bound is not null && bound == S(t["text_sha256"])) continue;
+                if (experimentRelease && bound is not null && S(t["pipeline"]?["tools"]?["c16_experiment"]) == "EXPERIMENT_UNVERIFIED"
+                    && S(t["pipeline"]?["tools"]?["c16_experiment_g06"]) == bound && S(t["text_sha256"]) is { } xs
+                    && !experimentText.ContainsKey(tdoc + "|" + tcopy))
+                {
+                    experimentText[tdoc + "|" + tcopy] = xs;
+                    continue;
+                }
                 okDer.Remove(did);
                 unboundDocs.Add(tdoc);
             }
@@ -233,7 +245,8 @@ public sealed partial class GenerationStore
             var key = doc.DocId + "|" + doc.CopySha;
             doc.TextBinding = doc.DerivativeTextSha is null ? null
                 : c16Served is null || !c16Served.Contains(key) ? "NOT_C16_GOVERNED"
-                : g06!.TryGetValue(key, out var b) && b is not null && b == doc.DerivativeTextSha ? "G06_BOUND" : "UNBOUND";
+                : g06!.TryGetValue(key, out var b) && b is not null && b == doc.DerivativeTextSha ? "G06_BOUND"
+                : experimentText.TryGetValue(key, out var x) && x == doc.DerivativeTextSha ? DocumentRecord.ExperimentUnverified : "UNBOUND";
             if (doc.TextBinding == "UNBOUND") { docs.Remove(doc.DocId); unboundDocs.Add(doc.DocId); Issue("C16_SERVED_TEXT_NOT_G06_BOUND"); continue; }
             // R2-B1: a served C16 copy always carries its identity signals (UNKNOWN when they cannot be read), so the
             // quotation gate (DocumentRecord.QuotingPermitted) requires them to permit; a v1 copy has none.

@@ -231,6 +231,32 @@ def load_pinned(spec: dict, repo: Path, stage: str = "S0") -> CorrectionRegister
     return parse(data, stage, experimental(spec))
 
 
+# PD-EXP-01 (owner, 18 Dec 2026): in an isolated -exp- development build only, EXPERIMENT corrections may be applied to a
+# C16-governed copy whose served text is exactly its G06-verified derivative. The corrected derived record names that
+# derivative (C16_EXPERIMENT_G06) and is marked EXPERIMENT_UNVERIFIED; every G06 gate (S4, S5, site importer, application
+# load) accepts the corrected text in place of the derivative only for a -exp- release imported in development mode, and
+# the application never offers it as a quotation. The admission, its G06 receipt and the identity are not changed.
+C16_EXPERIMENT_TOOL = "c16_experiment"
+C16_EXPERIMENT_G06_TOOL = "c16_experiment_g06"
+C16_EXPERIMENT_VALUE = "EXPERIMENT_UNVERIFIED"
+
+
+def c16_experiment_g06(derived: dict) -> str | None:
+    """The G06 derivative an EXPERIMENT_UNVERIFIED corrected record replaces (None for any other record)."""
+    tools = (derived.get("pipeline") or {}).get("tools") or {}
+    g = tools.get(C16_EXPERIMENT_G06_TOOL)
+    return g if tools.get(C16_EXPERIMENT_TOOL) == C16_EXPERIMENT_VALUE and isinstance(g, str) and _SHA.fullmatch(g) else None
+
+
+def mark_c16_experiment(derived: dict, g06_derivative: str) -> None:
+    """PD-EXP-01: marks a corrected C16-governed record (discovery only: never quoted, never verified evidence)."""
+    derived["quoting_permitted"] = False
+    derived["evidence_fidelity"] = "AUTOMATED_CANDIDATE_NOT_VERIFIED"
+    tools = derived["pipeline"].setdefault("tools", {})
+    tools[C16_EXPERIMENT_TOOL] = C16_EXPERIMENT_VALUE
+    tools[C16_EXPERIMENT_G06_TOOL] = g06_derivative
+
+
 def mark_pages(derived: dict, applied: list[dict], register_sha: str) -> None:
     """Records the applied corrections on the derived record within the v1 contract: the page's ocr_engine names TC-1
     (the method field keeps the extraction method), and pipeline.tools names the register."""
