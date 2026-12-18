@@ -112,7 +112,7 @@ No passage needs to be blocked once the correction display exists. "VERIFIED_WIT
 
 ## The 46-row review (18 December, evening)
 
-- **Package:** `MIMAMSA_Army_Rules_46_Review.zip`, sha256 `a437f4fc08043b71551f905f001019ac13b6c09e3e2d78375e84ee2a2fa61ba1`. It is preserved unchanged in the private data area.
+- **Package:** `MIMAMSA_Army_Rules_46_Review.zip`, sha256 `a437f4fc08043b71551f905f001019ac13b6c09e3e2d78375e84ee2a2fa61ba1`. It is preserved unchanged in the private data area and on the private HF dataset at `verification/astra/batch_001_owner_review_army_rules_46/`, commit 23005aa0a0bd019de780f646d8bf40550d988235. Opus re-downloaded it at that commit and found 0 mismatches. Fable then checked that the size (1,479,716 bytes) and the listed sha256 match the local copy.
 - **What it holds:** one decision for each of the 46 rows, with 46 image extracts.
 - **Coverage:** every row matched. On 41 rows it agrees with this register.
 
