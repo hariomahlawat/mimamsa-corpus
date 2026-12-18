@@ -13,7 +13,7 @@ P2 = "4. Effect of rules.\nNothing shall render invalid any change, warrant, ord
 P3 = "Rule 5. Charge.\nThe charge shall be read. The charge shall be read."
 
 
-def _run(tmp: Path, findings: list[dict], *flags: str):
+def _run(tmp: Path, findings: list[dict], *flags: str, p2: str | None = None):
     t = tmp / "S4/tree"; (t / "data").mkdir(parents=True); (t / "text").mkdir()
     doc = {"doc_id": "rules-army-rules-1954", "doc_type": "rules",
            "source_copy": {"sha256": HELD, "completeness": "COMPLETE"},
@@ -22,7 +22,7 @@ def _run(tmp: Path, findings: list[dict], *flags: str):
     (t / "data/documents.jsonl").write_text(json.dumps(doc) + "\n", encoding="utf8")
     (t / "data/derived_text.jsonl").write_text(json.dumps({"doc_id": doc["doc_id"], "quoting_permitted": True,
                                                            "text_path": "text/rules-army-rules-1954.txt"}) + "\n", encoding="utf8")
-    (t / "text/rules-army-rules-1954.txt").write_bytes(f"[[page 2]]\n{P2}\n[[page 3]]\n{P3}\n".encode("utf8"))
+    (t / "text/rules-army-rules-1954.txt").write_bytes(f"[[page 2]]\n{p2 or P2}\n[[page 3]]\n{P3}\n".encode("utf8"))
     (tmp / "cand.jsonl").write_text("", encoding="utf8")
     (tmp / "arq.jsonl").write_text("".join(json.dumps(dict(doc_id=doc["doc_id"], source_copy_sha256=HELD,
                                                            severity="changes_meaning_or_reference", **f)) + "\n"
@@ -102,3 +102,14 @@ def test_reconciliation_overlay_row_with_several_readings_withholds_each(tmp_pat
     reg = _run(tmp_path, [], "--passages", "--reconciliation", _recon(tmp_path / "x", rows))
     assert [P2[q["start"]:q["end"]] for q in reg["passage_restrictions"]] == ["Effect of", "proceedings or document"]
     assert reg["page_restrictions"] == []
+
+
+def test_a_merged_union_longer_than_the_loader_limit_is_split_into_bounded_chunks(tmp_path):
+    """Codex PR 157: [0,1500) and [1000,2500) must not become one [0,2500) entry that QuotationPolicy.Parse refuses."""
+    long = "".join(f"w{i:04d} " for i in range(500))                 # 3,000 characters of unique words
+    a, b = long[0:1500].strip(), long[1000:2500].strip()
+    reg = _run(tmp_path, [{"page": 2, "provision": "r.4", "original_context": a},
+                          {"page": 2, "provision": "r.4", "original_context": b}], "--passages", p2=long)
+    qs = [(q["start"], q["end"]) for q in reg["passage_restrictions"]]
+    assert qs == [(0, 2000), (2000, len(b) + 1000)]
+    assert all(e - s <= 2000 for s, e in qs)

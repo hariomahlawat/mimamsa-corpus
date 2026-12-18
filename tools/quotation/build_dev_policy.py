@@ -224,7 +224,11 @@ for q in passages:   # overlapping findings on one page become one withheld span
         m = merged[-1]; m["end"] = max(m["end"], q["end"])
         if q["evidence"] not in m["evidence"]: m["evidence"] += " | " + q["evidence"]
     else: merged.append(dict(q))
-passages = merged
+MAX_SPAN = 2000   # QuotationPolicy.MaxPassageCodePoints: the loader refuses a longer entry
+passages = []
+for m in merged:  # Codex PR 157: a union longer than the loader's limit becomes contiguous, disjoint chunks within it
+    for s in range(m["start"], m["end"], MAX_SPAN):
+        passages.append(dict(m, start=s, end=min(s + MAX_SPAN, m["end"])))
 reg = {"format": "mimamsa-quotation-policy/2" if PASSAGES else "mimamsa-quotation-policy/1",
        "owner_decision": "2026-12-17 owner: quotation by default, restriction by demonstrated exception; discovery-only "
                          "exceptional with a recorded reason; Army Rules 1954 conditionally quotable; quotation does not "
