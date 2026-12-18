@@ -576,6 +576,12 @@ function docHeader(d, tab) {
     body.push(h("div.notice", { role: "note", "data-source-completeness": "NOT_ESTABLISHED" }, chip("warning", "Completeness not established: discovery only"),
       " ", d.source_completeness.notice || "The completeness of this copy has not been established. Do not quote it or infer from it what the whole document decides."));
   }
+  else if (notVerifiedSource(d)) {
+    // R1.1 owner policy 2026-12-17: quotable by authorisation, but the completeness of the copy is not verified
+    marks.push(h("span.prov-k.prov-warn", "Quotable: completeness not verified"));
+    body.push(h("div.notice", { role: "note", "data-source-completeness": "NOT_VERIFIED" }, chip("warning", "Completeness not verified"),
+      " ", d.source_completeness.notice || "Completeness of this copy not verified: quotations are exact from the held copy; nothing about the whole document is inferred from it."));
+  }
   else if (d.source_completeness?.completeness_established && d.source_completeness?.quotation_permitted) {
     marks.push(h("span.prov-k.prov-quotation", { title: d.source_completeness.label || "" }, "Quotable: all pages present"));
     body.push(h("div.notice.info", { role: "note", "data-source-completeness": "ESTABLISHED" }, d.source_completeness.label || "All pages of this copy are present, checked against its own printed page numbering."));
@@ -610,6 +616,11 @@ function docHeader(d, tab) {
 /** R2-B1 (B8): discovery-only because completeness is not established (server projection only; absent = not this case). */
 function notEstablishedSource(d) {
   return !incompleteSource(d) && d?.source_completeness?.use === "DISCOVERY_ONLY";
+}
+
+/** R1.1 owner policy 2026-12-17: quotable under an authorisation while completeness is not verified (server projection). */
+function notVerifiedSource(d) {
+  return !incompleteSource(d) && !notEstablishedSource(d) && d?.source_completeness?.completeness_not_verified === true;
 }
 
 /** V3A-03: the copy is incomplete at source (server projection; the raw completeness field is only a fallback). */
@@ -752,9 +763,16 @@ async function showText(tab, vw) {
     const why = incompleteSource(tab.doc) ? "held copy incomplete at source" : "completeness of held copy not established";
     e.clipboardData.setData("text/plain", `${sel}\n[Copied from ${tab.doc.title || tab.docId}: ${why}; discovery only, not a quotation]`);
   });
+  // R1.1 owner policy 2026-12-17: text copied from an authorised copy whose completeness is not verified keeps that qualifier
+  else if (notVerifiedSource(tab.doc)) box.addEventListener("copy", (e) => {
+    const sel = String(window.getSelection() || "");
+    if (!sel || !e.clipboardData) return;
+    e.preventDefault();
+    e.clipboardData.setData("text/plain", `${sel}\n[Copied from ${tab.doc.title || tab.docId}: completeness not verified; exact from the held copy, nothing about the whole document is inferred]`);
+  });
   const from = Math.max(1, tab.page - 2), to = Math.min(tab.doc.copy.page_count, tab.page + 12);
   add(box, h("p.muted", { style: "font-family:var(--font-ui);font-size:13px" }, "Extracted text (automated, not verified). Page markers are physical pages of the original. ",
-    quotableText(tab.doc) ? "" : incompleteSource(tab.doc) ? "This copy is incomplete at source: its text is for discovery only and is not offered as a quotation."
+    quotableText(tab.doc) ? (notVerifiedSource(tab.doc) ? "Completeness of this copy not verified: quotations are exact from the held copy; nothing about the whole document is inferred from it." : "") : incompleteSource(tab.doc) ? "This copy is incomplete at source: its text is for discovery only and is not offered as a quotation."
       : tab.doc.source_completeness?.quote_refusal === "QUOTE_PERMISSION_CONFLICT" ? "The quotation permissions recorded for this text disagree or are incomplete: it is not offered as a quotation; quote from the original page."
       : tab.doc.source_completeness?.quote_refusal === "SOURCE_COMPLETENESS_NOT_ESTABLISHED" ? "The completeness of this copy has not been established: its text is for discovery only and is not offered as a quotation."
       : tab.doc.source_completeness?.quote_refusal === "TEXT_NOT_BOUND" || (tab.doc.quoting_permitted === true && !quotableText(tab.doc)) ? "This text is not bound to the derivative its admission receipt verified: for search only; quote from the original page."

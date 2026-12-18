@@ -201,4 +201,15 @@ public class QuotationPolicyTests
         var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "research.js"));
         Assert.Contains("pg.page_restricted ?", js);
     }
+    // Codex PR 150: the document reader shows the not-verified indicator and keeps it on copied text
+    [Fact]
+    public void TheReaderShowsAndCopiesTheCompletenessIndicator()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Completeness.cs"));
+        Assert.Contains("completeness_not_verified = d.CompletenessNotVerified,", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "research.js"));
+        Assert.Contains("\"data-source-completeness\": \"NOT_VERIFIED\"", js);
+        Assert.Contains("else if (notVerifiedSource(tab.doc)) box.addEventListener(\"copy\"", js);
+        Assert.Contains("completeness not verified; exact from the held copy", js);
+    }
 }

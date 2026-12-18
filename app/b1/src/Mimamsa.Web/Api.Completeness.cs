@@ -38,6 +38,8 @@ public static partial class Api
         // R2-B1 (B8): discovery-only also when completeness is not established
         use = d.DiscoveryOnly ? SourceCompleteness.DiscoveryOnly : "QUOTE_AND_CITE_SUBJECT_TO_OTHER_LABELS",
         completeness_established = d.CompletenessEstablished,
+        // R1.1 owner policy 2026-12-17: quotable under a QuotationPolicy authorisation, completeness not verified
+        completeness_not_verified = d.CompletenessNotVerified,
         identity_completeness = d.IdentityCompleteness,
         quotation_permitted = d.QuotingPermitted,
         quote_refusal = d.QuoteRefusal,
