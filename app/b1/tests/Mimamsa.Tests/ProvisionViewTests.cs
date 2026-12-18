@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json.Nodes;
 using Mimamsa.Core.Generation;
 using Mimamsa.Core.Manual;
+using Mimamsa.Core.Search;
 using Mimamsa.Core.Statutes;
 using Xunit;
 
@@ -166,6 +167,22 @@ public class ProvisionDossierTests
         Assert.Equal(new[] { "s.69", "s.70", "r.22", "r.23", "r.24" }, ManualReader.ProvisionsNamed("See AA ss. 69 and 70, and AR 22 to 24. See IPC s. 302."));
         Assert.Equal(new[] { "516 and 526", "9" }, ManualReader.RegulationsParas("See Regs\nfor the Army paras 516 and 526; Regs Army para 9. See para 4 above."));
     }
+    [Fact] public void AWithheldPassageOnOnePageDoesNotMaskTheSameWordsOnAnother()
+    {   // Codex PR 157: provision text is masked per source page before paragraphs are merged
+        var d = Act("act-x", "The Synthetic Act, 2020",
+            "1. Short title.—(1) This Act is alpha forbidden beta.\n",
+            "(2) Gamma forbidden delta.\n2. Next.—(1) Other text.\n");
+        int s = d.Pages[1].Text.IndexOf("forbidden", StringComparison.Ordinal);
+        d.RestrictedPassages[1] = [new PassageRestriction(s, s + 9, "TEXT_DIFFERS_FROM_PAGE_IMAGE", "e")];
+        var u = new ProvisionUnit("act-x#s1", 0, "act-x", "The Synthetic Act, 2020", "s", "1", "Short title", false, 1, 0, new[] { 0 }, false);
+        var plain = ProvisionDossier.Paragraphs(d, u);
+        Assert.Contains(plain, p => p.Contains("Gamma forbidden delta"));      // the provision spans both pages
+        var q = ProvisionDossier.QuotableParagraphs(d, u);
+        var all = string.Join("\n", q);
+        Assert.Contains("alpha [passage withheld:", all);                       // page 1's defective word withheld
+        Assert.Contains("(2) Gamma forbidden delta.", all);                     // page 2's same word kept
+        Assert.Equal(plain.Count, q.Count);
+    }
 }
 
 /// The synthetic site prints no section the splitter accepts, so page content is checked on the real library, not here.
@@ -183,4 +200,5 @@ public class ProvisionViewHttpTests(ResearchLayerServiceFixture f)
         }
         Assert.Equal(HttpStatusCode.Unauthorized, (await f.Anon().GetAsync("/api/provision?doc=syn-s-act&number=17")).StatusCode);
     }
+
 }

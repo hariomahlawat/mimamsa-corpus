@@ -59,7 +59,7 @@ public static partial class Api
                 provision = ProvisionLink(u), title = d.Title, doc_id = doc, page = u.StartPage, previous = Near(at - 1), next = Near(at + 1),
                 status = new { code = status.Code, label = status.Label, text = status.Text },
                 // R1.1 (owner 18 Dec 2026): a withheld passage on any page of the provision is masked; the rest is quoted
-                text = text.Select(t => spanned.Aggregate(t, (acc, pg) => d.QuoteText(pg, acc))).ToList(),
+                text = ProvisionDossier.QuotableParagraphs(d, u),   // Codex PR 157: masked per source page
                 passage_withheld_notice = spanned.Any(d.PageHasWithheldPassage) ? SourceCompleteness.PassageWithheldNotice : null,
                 ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.PagesQuotable(spanned) && d.AccessMarking is null,
                 page_restricted_notice = d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null, completeness_not_verified = d.CompletenessNotVerified,
