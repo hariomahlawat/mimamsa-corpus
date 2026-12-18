@@ -1,0 +1,2 @@
+label,hf_commit,parent_commit,files_added,bytes_added,message
+R11-FABLE-VISION-HF-b,1aa405645345fb235fea11ae79fa0abdc7d3ff39,63a899f23be158bb79a957f0d61ce68a6dabcaca,4,243382817,R1.1: preserve Fable vision-transcription working archive (2026-12-18b)

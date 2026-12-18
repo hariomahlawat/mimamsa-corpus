@@ -771,7 +771,7 @@ def convert_real(ctx: BuildContext, inp: "Inputs", work: Path) -> dict:
         data = inp.local(name)
         if sha256_bytes(data) != tc_pin:
             _refuse("BUILD_INPUT_HASH", "cached text-correction register does not hash to its pin", "S2")
-        corrections = text_corrections.parse(data, "S2")
+        corrections = text_corrections.parse(data, "S2", text_corrections.experimental(ctx.spec))
     files, rep = real_corpus.convert_canonical(plan, reader(c["repo"], c["revision"]), lambda n: str(inp.local_path(n)),
                                                register=inp.register, v7_shas=v7_shas,
                                                eligible_c16=eligible_c16_keys(g_adms), held=held, established=established,

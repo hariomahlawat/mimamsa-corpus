@@ -1,0 +1,37 @@
+{
+ "stats": {
+  "manual_9grams": 395658,
+  "removed_by_public_class": {
+   "JUDGMENT_SC_SCR_REPRODUCTION_BODY": 740,
+   "C5_DOCUMENTED_PRIMARY_PRIMARY_GAZETTE_ARCHIVAL_FACSIMILE": 24574,
+   "C5_DOCUMENTED_PRIMARY_PRIMARY_GAZETTE_GOVERNMENT_HOSTED_SCAN": 297,
+   "HELD_CORPUS_SECTIONS": 88047,
+   "HELD_CORPUS_TEXT_OCR": 67,
+   "INDIACODE_ACT_TEXT_EDITORIAL_NOTES_EXCLUDED": 2706,
+   "INDIACODE_RULES_COMPILATION_EDITORIAL_NOTES_EXCLUDED": 8223,
+   "HELD_CORPUS_TEXT": 15725,
+   "HELD_CORPUS_TEXT_REFRESHED": 1545,
+   "R2_ACQ3_DOCUMENTED_OFFICIAL_COPY_TEXT": 701,
+   "R2_ACQ4_DOCUMENTED_OFFICIAL_COPY_TEXT": 31514,
+   "OWNER_EXCEPTION_REGULATIONS_ARMY_TEXT": 569
+  },
+  "surviving_9grams": 220950,
+  "surviving_by_region": {
+   "BODY": 206284,
+   "APPENDIX_FORMS": 11376,
+   "GENERAL_INDEX": 3290
+  },
+  "renditions_indexed": 8
+ },
+ "pin_entry": {
+  "disclosure_index": {
+   "manifest_sha256": "a73a23c62c304e1ac9a7a7584babfa08842a3c5a77f5e9fac43ee81bbf5cf7e8",
+   "artifact_sha256": "28d4ebb934dc9a6fa949078bec71690957a25b02cabbe281cfa30b980cdff8e0",
+   "key_commitment": "9e5e34df157a73a2cdc7b75e9670d60b71f16ad011e63f8d62e493120b9bd489",
+   "source_inventory_sha256": "6a4a754753ebe5adb676d3eaa7dcb07c8b4b443dfe54bd4560227dd21661f651",
+   "coverage_entries": 220950,
+   "coverage_renditions": 8,
+   "attestation": "BUILT_BY_TOOL"
+  }
+ }
+}

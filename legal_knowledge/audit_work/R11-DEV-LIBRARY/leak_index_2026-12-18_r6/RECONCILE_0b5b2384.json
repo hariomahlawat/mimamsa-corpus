@@ -1,0 +1,29 @@
+{
+ "result": "PASS",
+ "counts": {
+  "corpus_texts": 5513,
+  "decided_without_text": 48,
+  "eligible": 5465,
+  "ineligible": {
+   "access_marking": 3,
+   "c5_provenance_undocumented": 31,
+   "host_not_allow_listed": 13
+  },
+  "inventory_corpus_text_docs": 5465,
+  "inventory_rows": 8512,
+  "missing": 0,
+  "not_in_scope": 3047,
+  "obsolete": {
+   "now_ineligible": 0,
+   "superseded_version": 0,
+   "withdrawn": 0
+  },
+  "restricted": 1,
+  "restricted_in_inventory": 0,
+  "stale": 0,
+  "unresolved": {}
+ },
+ "fail_codes": [],
+ "public_inventory_sha256": "35601c4558c942f2072aa9c037947980909229c8938ff5613de2629708199073",
+ "corpus_revision": "0b5b2384079853918a2793c10bb22dfbdf09d1a4"
+}
