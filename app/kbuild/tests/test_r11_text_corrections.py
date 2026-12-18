@@ -233,3 +233,53 @@ def test_propose_drafts_a_page_the_extraction_omitted(tmp_path):
     e = json.loads(reg.read_text(encoding="utf8"))["entries"][0]
     assert e["page"] == 2 and e["original_page_text_sha256"] == _h("")
     r = run(3, "TC-2"); assert r.returncode != 0 and "not a page" in r.stderr
+
+
+# Section 14 (owner directive 18 Dec, via Fable): provisional candidates are measured in an isolated development build only
+def _exp(e):
+    e["verification"] = tc.UNVERIFIED
+    e["approval"]["state"] = tc.EXPERIMENT
+    return e
+
+
+def _spec(release_id, signing="DEVELOPMENT"):
+    spec = json.loads((SPECS / "mkr3d-0b5b2384.spec.json").read_text(encoding="utf-8"))
+    spec["release"].update(release_id=release_id, signing_mode=signing)
+    return spec
+
+
+def test_only_an_isolated_development_build_is_experimental():
+    assert tc.experimental(_spec("R16-mkr3d-EXP-x"))
+    assert not tc.experimental(_spec("R16-mkr3d-0b5b2384-20261217-b9663081"))
+    assert not tc.experimental(_spec("R16-mkr3d-EXP-x", signing="PRODUCTION"))
+
+
+def test_experiment_entries_refuse_any_other_build():
+    data = json.dumps(_reg([_exp(_entry("TC-X1", "d", "a" * 64, 1, "old", "new"))])).encode()
+    with pytest.raises(BuildRefused) as exc:
+        tc.parse(data, "S2")
+    assert exc.value.code == "BUILD_TEXT_CORRECTIONS" and "EXPERIMENT" in exc.value.message
+    reg = tc.parse(data, "S2", experiment=True)
+    assert reg.experiment and not reg.not_live
+
+
+def test_experiment_entries_apply_in_the_isolated_build_and_are_marked(corpus):
+    did, sha, page, orig = corpus["did"], corpus["sha"], corpus["page"], corpus["pages"][corpus["page"]]
+    data = json.dumps(_reg([_exp(_entry("TC-X1", did, sha, page, orig, orig + " vision"))])).encode()
+    files, rep = _convert(corpus["files"], corpus["ids"], tc.parse(data, "S2", experiment=True))
+    assert _split_pages(files[f"v1/text/{did}.txt"].decode("utf-8"))[page] == orig + " vision"
+    assert rep["text_corrections_applied"][0]["state"] == tc.EXPERIMENT and rep["text_corrections"]["experiment"] is True
+
+
+def test_proposed_entries_stay_unapplied_in_the_isolated_build_too(corpus):
+    did, sha, page, orig = corpus["did"], corpus["sha"], corpus["page"], corpus["pages"][corpus["page"]]
+    e = _entry("TC-P1", did, sha, page, orig, orig + " proposed", state="PROPOSED")
+    e["verification"] = tc.UNVERIFIED
+    reg = tc.parse(json.dumps(_reg([e])).encode(), "S2", experiment=True)
+    assert reg.not_live == [{"correction_id": "TC-P1", "reason": "NOT_APPROVED"}]
+
+
+def test_an_unverified_entry_still_cannot_be_approved():
+    e = _entry("TC-U1", "d", "a" * 64, 1, "old", "new")
+    e["verification"] = tc.UNVERIFIED
+    assert any("independent verification" in m for m in tc.issues(_reg([e])))

@@ -13,7 +13,8 @@ Each entry corrects ONE page of ONE exact source copy and records its whole prov
   corrected_text, corrected_page_text_sha256,
   method, method_version       how the corrected text was produced (e.g. CLAUDE_VISION_TRANSCRIPTION_RECONCILED),
   verification                 who or what checked it against the page image; an agent's own recheck is not independent,
-  approval                     {state: APPROVED | PROPOSED, by, date, basis}; only APPROVED entries are applied,
+  approval                     {state: APPROVED | PROPOSED | EXPERIMENT, by, date, basis}; only APPROVED entries are
+                               applied, except EXPERIMENT entries in an isolated development measurement build (below),
   supersedes                   the correction_id this one replaces, or null (correction history),
   discrepancies                discrepancies in the ORIGINAL source recorded separately (never silently corrected).
 
@@ -26,6 +27,10 @@ Rules (fail closed, never silently):
     replacement leaves its predecessor live until it is approved);
   - corrected_text must hash to corrected_page_text_sha256 and must not contain a page marker;
   - text that may not be published in the public repository is refused at parse time (Regulations, Manual wording).
+  - EXPERIMENT entries (provisional candidates, e.g. unverified vision transcriptions measured before any approval) are
+    applied ONLY by an isolated development build: spec release signing_mode DEVELOPMENT and a release_id containing
+    "-EXP-". Any other spec that pins a register containing an EXPERIMENT entry is refused (fail closed), so provisional
+    text can never reach a release or signed production build. EXPERIMENT is not approval and records no verification.
 The raw original and its extracted text are never modified (they stay in the canonical dataset; this register pins the
 original page text by hash). Withdrawing a correction is removing (or superseding) its entry and re-pinning.
 """
@@ -47,7 +52,9 @@ METHODS = frozenset({"HUMAN_TRANSCRIPTION", "CLAUDE_VISION_TRANSCRIPTION", "CLAU
 VERIFICATIONS = frozenset({"HUMAN_VERIFIED_AGAINST_PAGE_IMAGE", "INDEPENDENT_AI_READER_AGAINST_PAGE_IMAGE",
                            "AUTOMATED_RECONCILIATION_TWO_INDEPENDENT_READINGS", "NOT_INDEPENDENTLY_VERIFIED"})
 UNVERIFIED = "NOT_INDEPENDENTLY_VERIFIED"   # may be recorded (PROPOSED) but never approved
-STATES = frozenset({"APPROVED", "PROPOSED"})
+STATES = frozenset({"APPROVED", "PROPOSED", "EXPERIMENT"})
+EXPERIMENT = "EXPERIMENT"
+EXPERIMENT_MARK = "-EXP-"
 # never committed to the public repository (owner disclosure rules): such corrections need the private store (not v1)
 _NO_PUBLIC_TEXT = re.compile(r"^(regulations-|miml|mml-|manual-)")
 _SHA = re.compile(r"[0-9a-f]{64}")
@@ -63,8 +70,9 @@ def _sha(s: str) -> str:
 
 
 class CorrectionRegister:
-    def __init__(self, reg: dict, sha256: str):
+    def __init__(self, reg: dict, sha256: str, experiment: bool = False):
         self.sha256 = sha256
+        self.experiment = experiment
         self.entries = reg["entries"]
         # Codex PR 151: only an APPROVED replacement retires its predecessor, so the page keeps its approved correction
         # while the replacement is under review.
@@ -74,7 +82,9 @@ class CorrectionRegister:
         for e in self.entries:
             if e["correction_id"] in superseded:
                 self.not_live.append({"correction_id": e["correction_id"], "reason": "SUPERSEDED"})
-            elif e["approval"]["state"] != "APPROVED":
+            elif e["approval"]["state"] == EXPERIMENT and not experiment:
+                self.not_live.append({"correction_id": e["correction_id"], "reason": "EXPERIMENT_ONLY"})
+            elif e["approval"]["state"] not in ("APPROVED", EXPERIMENT):
                 self.not_live.append({"correction_id": e["correction_id"], "reason": "NOT_APPROVED"})
             else:
                 self._live.setdefault((e["doc_id"], e["page"]), []).append(e)
@@ -101,11 +111,11 @@ class CorrectionRegister:
                     out[page] = e["corrected_text"]
                     applied.append({**r, "source_copy_sha256": sha256, "original_page_text_sha256": e["original_page_text_sha256"],
                                     "corrected_page_text_sha256": e["corrected_page_text_sha256"], "method": e["method"],
-                                    "verification": e["verification"]})
+                                    "verification": e["verification"], "state": e["approval"]["state"]})
         return out, applied, refused
 
     def summary(self, applied: list[dict], refused: list[dict]) -> dict:
-        return {"tool": TOOL, "sha256": self.sha256, "entries": len(self.entries), "applied": len(applied),
+        return {"tool": TOOL, "sha256": self.sha256, "experiment": self.experiment, "entries": len(self.entries), "applied": len(applied),
                 "not_applied": len(refused), "not_live": self.not_live}
 
 
@@ -155,7 +165,7 @@ def issues(reg) -> list[str]:
         a = e["approval"]
         if not (isinstance(a, dict) and set(a) == {"state", "by", "date", "basis"} and a.get("state") in STATES
                 and all(isinstance(a.get(k), str) and a[k].strip() for k in ("by", "date", "basis"))):
-            out.append(f"{w}: approval must be {{state (APPROVED|PROPOSED), by, date, basis}}")
+            out.append(f"{w}: approval must be {{state (APPROVED|PROPOSED|EXPERIMENT), by, date, basis}}")
         if isinstance(a, dict) and a.get("state") == "APPROVED" and e["verification"] == UNVERIFIED:
             out.append(f"{w}: an approved correction needs independent verification against the page image")
         if not (e["supersedes"] is None or isinstance(e["supersedes"], str)):
@@ -168,7 +178,7 @@ def issues(reg) -> list[str]:
     if not out:
         superseded = {e["supersedes"] for e in ents if e["supersedes"] and e["approval"]["state"] == "APPROVED"}
         for e in ents:
-            if e["correction_id"] in superseded or e["approval"]["state"] != "APPROVED":
+            if e["correction_id"] in superseded or e["approval"]["state"] == "PROPOSED":
                 continue
             k = (e["doc_id"], e["source_copy_sha256"], e["page"])
             if k in live_pages:
@@ -177,7 +187,13 @@ def issues(reg) -> list[str]:
     return out
 
 
-def parse(data: bytes, stage: str = "S0") -> CorrectionRegister:
+def experimental(spec: dict) -> bool:
+    """An isolated development measurement build: development signing and a release_id marked -EXP-."""
+    rel = spec.get("release") or {}
+    return rel.get("signing_mode") == "DEVELOPMENT" and EXPERIMENT_MARK in str(rel.get("release_id") or "")
+
+
+def parse(data: bytes, stage: str = "S0", experiment: bool = False) -> CorrectionRegister:
     try:
         reg = json.loads(data.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -185,7 +201,10 @@ def parse(data: bytes, stage: str = "S0") -> CorrectionRegister:
     bad = issues(reg)
     if bad:
         raise BuildRefused("BUILD_TEXT_CORRECTIONS", bad[0], stage, [{"message": m} for m in bad])
-    return CorrectionRegister(reg, hashlib.sha256(data).hexdigest())
+    if not experiment and any(e["approval"]["state"] == EXPERIMENT for e in reg["entries"]):
+        raise BuildRefused("BUILD_TEXT_CORRECTIONS", "the register holds EXPERIMENT entries: accepted only by an isolated "
+                           f"development build (signing_mode DEVELOPMENT, release_id containing {EXPERIMENT_MARK})", stage)
+    return CorrectionRegister(reg, hashlib.sha256(data).hexdigest(), experiment)
 
 
 def pin(spec: dict) -> str | None:
@@ -209,7 +228,7 @@ def load_pinned(spec: dict, repo: Path, stage: str = "S0") -> CorrectionRegister
     data = f.read_bytes()
     if hashlib.sha256(data).hexdigest() != p:
         raise BuildRefused("BUILD_PIN_MISMATCH", f"text-correction register does not hash to the spec pin (tool {TOOL})", stage)
-    return parse(data, stage)
+    return parse(data, stage, experimental(spec))
 
 
 def mark_pages(derived: dict, applied: list[dict], register_sha: str) -> None:
