@@ -170,4 +170,62 @@ public class C16V3a02G06BindingTests
         Assert.Equal(quotable, proj["quoting_permitted"]!.GetValue<bool>());
         Assert.Equal(binding, proj["text_binding"]?.GetValue<string>());
     }
+
+    // PD-EXP-01 (owner, 18 Dec 2026): a -exp- development generation may serve an EXPERIMENT_UNVERIFIED corrected text
+    // that names exactly the copy's G06 derivative, for discovery only (never quoted). Every other case is refused.
+    static void MarkExperiment(string site, string g06, string releaseId, string importMode)
+    {
+        var gdir = GDir(site);
+        var recPath = Path.Combine(gdir, "records", "derived_text.jsonl");
+        var rows = ReadJsonl(recPath);
+        var a = rows.Single(r => r["doc_id"]!.GetValue<string>() == DocA);
+        a["pipeline"]!["tools"] = new JsonObject { ["c16_experiment"] = "EXPERIMENT_UNVERIFIED", ["c16_experiment_g06"] = g06 };
+        WriteJsonl(recPath, rows);
+        var genPath = Path.Combine(gdir, "generation.json");
+        var gen = JsonNode.Parse(File.ReadAllText(genPath))!.AsObject();
+        gen["release_id"] = releaseId; gen["import_mode"] = importMode;
+        File.WriteAllText(genPath, gen.ToJsonString());
+    }
+
+    [Theory]
+    [InlineData("memory")]
+    [InlineData("disk")]
+    public void AnExperimentGenerationServesTheMarkedCorrectionForDiscoveryOnly(string store)
+    {
+        var site = CopySite();
+        try
+        {
+            var (bound, sub) = SubstituteSelection(site);
+            MarkExperiment(site, bound, "R16-b01-exp-1-20261218-00000002", "development");
+            var opts = store == "memory" ? TextStoreOptions.Memory : new TextStoreOptions { Store = "disk", Dir = Path.Combine(site, "ts") };
+            var g = GenerationStore.Load(site, text: opts);
+            var a = g.Documents[DocA];
+            Assert.Equal(sub, a.DerivativeTextSha);
+            Assert.Equal(DocumentRecord.ExperimentUnverified, a.TextBinding);
+            Assert.False(a.DerivativeBound);
+            Assert.False(a.QuotingPermitted);
+            Assert.Equal(SourceCompleteness.RefusalUnbound, a.QuoteRefusal);
+            Assert.DoesNotContain("C16_SERVED_TEXT_NOT_G06_BOUND", g.LoadIssues.Keys);
+            var proj = JsonSerializer.SerializeToNode(Api.DerivativeProjection(a))!;
+            Assert.Equal("EXPERIMENT_UNVERIFIED", proj["text_binding"]!.GetValue<string>());
+            Assert.False(proj["quoting_permitted"]!.GetValue<bool>());
+        }
+        finally { TestDirs.Delete(site); }
+    }
+
+    [Theory]
+    [InlineData("R16-b01-e2e-20261218-00000002", "development", true)]    // not an experiment release
+    [InlineData("R16-b01-exp-1-20261218-00000002", "production", true)]   // production import
+    [InlineData("R16-b01-exp-1-20261218-00000002", "development", false)] // marker names another derivative
+    public void EveryOtherMarkedCorrectionIsRefused(string releaseId, string importMode, bool namesBound)
+    {
+        var site = CopySite();
+        try
+        {
+            var (bound, _) = SubstituteSelection(site);
+            MarkExperiment(site, namesBound ? bound : new string('b', 64), releaseId, importMode);
+            AssertRefused(GenerationStore.Load(site), "C16_SERVED_TEXT_NOT_G06_BOUND");
+        }
+        finally { TestDirs.Delete(site); }
+    }
 }
