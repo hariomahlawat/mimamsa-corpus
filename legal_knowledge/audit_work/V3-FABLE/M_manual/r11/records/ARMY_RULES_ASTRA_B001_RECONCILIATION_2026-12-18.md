@@ -56,6 +56,15 @@ The partly corroborated pair is r.80(2). Its "if nay" error was corroborated, an
 
 **Attributable to a later amendment: r.54(4).** The typed copy omits "or abstract". S.R.O. 17(E) of 1993, item 13, omits those words wherever they occur in rule 54, so the typed wording matches the amended rule. No correction is needed. The historical 1954 wording should carry an amendment indicator.
 
+**Owner determination, 18 December 2026 (later the same day).** The owner stated that the typed copy is correct for r.201 and r.80(2).
+
+- Both differences are recorded as AMENDMENT_ATTRIBUTABLE_PER_OWNER.
+- The typed wording is treated as the current text, so these two items get no correction and no restriction.
+- The 1954 Gazette wording is historical and needs an amendment indicator.
+- The amending instrument is not held in the corpus. It should be recorded when it is found.
+
+The separate "if nay" typing error in r.80(2) remains a proposed correction. With this change, the genuinely new meaning-changing findings that need correction come down to r.160(3) only.
+
 ## P0: the caution to the accused (r.23(3))
 
 - **The defect:** the typed copy reads "You are obliged to say anything". The 1954 Gazette page reads "You are not obliged to say anything". The typed wording reverses the caution.
