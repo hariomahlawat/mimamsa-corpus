@@ -264,6 +264,8 @@ bool agentImproved = agentLane && conf.GetValue(Mimamsa.Web.ResearchAgentHost.Im
 // frozen values, so nothing changes unless set; any other value is refused with activation (never on a site).
 var agentExp = Mimamsa.Web.AgentExperiment.From(k => conf[k], activationConf);
 if (!agentExp.IsDefault) Console.WriteLine("research agent EXPERIMENT (development only): " + agentExp);
+var bm25B = Mimamsa.Web.SearchExperiment.Bm25B(k => conf[k], activationConf);
+if (bm25B != Mimamsa.Core.Search.SearchIndex.DefaultB) { Mimamsa.Core.Search.SearchIndex.SetExperimentalB(bm25B); Console.WriteLine($"passage search EXPERIMENT (development only): BM25 b {bm25B}"); }
 var agentManual = agentImproved && Api.Manual is not null ? MimlNavigation.FromPrivateUnits(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
 // R1.1: the assistant also finds provisions by meaning (bge-m3, held locally, pinned by SHA-256 with its tokenizer). Off unless a
 // model is configured. A site uses a vector file prepared on a build machine (--build-meaning) and pinned by SHA-256, for the
