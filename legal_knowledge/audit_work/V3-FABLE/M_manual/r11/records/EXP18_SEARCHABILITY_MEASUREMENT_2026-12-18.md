@@ -40,6 +40,23 @@ Applied versus not applied, counted at document level: the not-applied part of S
    - **10 not in the served text.** Several are probe artefacts: parts of words split at line ends ("crosse", "finement") and printed page numbers. One is a printed misspelling kept as printed. The rest are not yet examined.
 4. Set 1 needs exp18b, which covers the C16 documents.
 
+## exp18b (C16 documents corrected; port 5398), measured by Fable on 19 December
+
+exp18b adds the 1,540 corrected pages of the 196 C16-governed copies, mostly from AFT Guwahati. Those copies are served as EXPERIMENT_UNVERIFIED with quoting disabled.
+
+Set 1:
+
+| Probes | 5399 | 5398 | Gained | Lost |
+| --- | --- | --- | --- | --- |
+| LOST, 126 | page 1 | page 78 | 77 | 0 |
+| CONTROL, 150 | page 76 | page 73 | 4 | 7 |
+
+Opus reports Set 2 on 5398 as identical to 5399.
+
+Of the 48 LOST misses that remain, 46 are pages ranked below 25 although the search returned 25 passages. The control losses show the same passage-length ranking effect as exp18. This is the case for the passage-split experiment (exp18c), which is to be judged on both sets, LOST and CONTROL together.
+
+**Combined result.** Across both builds, 269 of 384 terms that were unfindable become findable at page level, up from 18. The cost is a loss of 7 control hits in each set.
+
 ## Limits
 
 - These are token probes, not user questions.
