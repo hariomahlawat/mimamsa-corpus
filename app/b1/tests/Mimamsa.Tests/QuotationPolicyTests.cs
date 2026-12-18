@@ -196,7 +196,8 @@ public class QuotationPolicyTests
     public void TheReaderEndpointsCarryThePageRestriction()
     {
         var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.cs"));
-        Assert.Contains("quotable = d.PageQuotable(x.Page) && d.AccessMarking is null,", api);
+        Assert.Contains("quotable = d.PageQuotable(t.x.Page) && d.AccessMarking is null,", api);
+        Assert.Contains("passage_withheld_notice", api);   // passage restrictions (R1.1, 18 Dec) keep the page quotable
         Assert.Contains("quotation_permitted = d.PageQuotable(page),", api);
         var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "research.js"));
         Assert.Contains("pg.page_restricted ?", js);

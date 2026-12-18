@@ -58,7 +58,10 @@ public static partial class Api
             {
                 provision = ProvisionLink(u), title = d.Title, doc_id = doc, page = u.StartPage, previous = Near(at - 1), next = Near(at + 1),
                 status = new { code = status.Code, label = status.Label, text = status.Text },
-                text, ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.PagesQuotable(spanned) && d.AccessMarking is null,
+                // R1.1 (owner 18 Dec 2026): a withheld passage on any page of the provision is masked; the rest is quoted
+                text = ProvisionDossier.QuotableParagraphs(d, u),   // Codex PR 157: masked per source page
+                passage_withheld_notice = spanned.Any(d.PageHasWithheldPassage) ? SourceCompleteness.PassageWithheldNotice : null,
+                ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.PagesQuotable(spanned) && d.AccessMarking is null,
                 page_restricted_notice = d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null, completeness_not_verified = d.CompletenessNotVerified,
                 source_notices = ProvisionDossier.SourceNotices(d).Prepend(ProvisionDossier.CommencementNotice(d)).Prepend(start).Prepend(ProvisionDossier.GapNotice(d, u.Number, at + 1 < pix.Units.Count && pix.Units[at + 1].DocId == doc ? pix.Units[at + 1].Number : null)).Append(ProvisionDossier.LayoutNotice(d))
                     // Codex PR 150: the page-defect notice is shown with the text (provision.js renders source_notices)
@@ -76,7 +79,7 @@ public static partial class Api
                 judgments = cited.Select(x => new
                 {
                     doc_id = x.d.DocId, title = x.d.Title, court = x.d.Judicial?.Court, date = x.d.IssueDate, page = x.c.Page, mentions = x.c.Mentions,
-                    quote = x.d.QuotableText && x.d.AccessMarking is null ? x.c.Quote : null,
+                    quote = x.d.AccessMarking is null ? x.d.QuotableExcerpt(x.c.Page, x.c.Quote) : null,   // Codex PR 157: masked
                 }),
                 judgments_note = "Found automatically. A citation does not show how the court treated the provision, and other judgments may cite it.",
                 not_held = notHeld,

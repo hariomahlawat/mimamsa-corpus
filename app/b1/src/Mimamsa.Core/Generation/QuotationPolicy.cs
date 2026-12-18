@@ -12,6 +12,14 @@
 //   page image, or a negation missing against the Gazette) is not offered as a quotation; the page stays searchable and
 //   openable, with the reason, so the reader goes to the original page.
 //
+//   passage restrictions (format /2, owner direction 18 Dec 2026: "Restrict only the demonstrably defective passage
+//   wherever technically feasible. A defective passage must not suppress an otherwise useful answer or prevent quotation
+//   from unaffected portions of the document."): an exact span of an exact page, pinned to that page's text by SHA-256 and
+//   located by code-point offsets (no wording is stored in the register). The page stays quotable; every quotation of it
+//   passes through DocumentRecord.QuoteText, which replaces only the defective span with a marker naming the reason and the
+//   original page. When the page text no longer hashes to the pin, the span cannot be located safely and the entry falls
+//   back to a whole-page restriction (reported).
+//
 // The register file is pinned by SHA-256; a file that does not hash to the pin, or is not well formed, refuses start-up.
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
@@ -19,10 +27,14 @@ using System.Text.Json.Nodes;
 namespace Mimamsa.Core.Generation;
 
 public sealed record PageRestriction(string Reason, string Evidence);
+/// A defective span of one page's text (UTF-16 indexes into PageText.Text) withheld from quotation.
+public sealed record PassageRestriction(int Start, int End, string Reason, string Evidence);
 
 public sealed class QuotationPolicy
 {
     public const string Format = "mimamsa-quotation-policy/1";
+    public const string FormatPassages = "mimamsa-quotation-policy/2";
+    public const int MaxPassageCodePoints = 2000;
     /// Bases a document authorisation may record (each names the owner decision it rests on).
     public static readonly IReadOnlySet<string> Bases = new HashSet<string>(StringComparer.Ordinal)
     {
@@ -36,12 +48,15 @@ public sealed class QuotationPolicy
 
     public sealed record DocEntry(string DocId, string Sha256, string Basis);
     public sealed record PageEntry(string DocId, string Sha256, int Page, string Reason, string Evidence);
+    public sealed record PassageEntry(string DocId, string Sha256, int Page, string PageTextSha256, int Start, int End, string Reason, string Evidence);
 
     public string Sha256 { get; }
     public IReadOnlyList<DocEntry> Documents { get; }
     public IReadOnlyList<PageEntry> Pages { get; }
+    public IReadOnlyList<PassageEntry> Passages { get; }
 
-    QuotationPolicy(string sha, List<DocEntry> docs, List<PageEntry> pages) { Sha256 = sha; Documents = docs; Pages = pages; }
+    QuotationPolicy(string sha, List<DocEntry> docs, List<PageEntry> pages, List<PassageEntry> passages)
+    { Sha256 = sha; Documents = docs; Pages = pages; Passages = passages; }
 
     public static QuotationPolicy Load(string path, string expectedSha256)
     {
@@ -56,7 +71,8 @@ public sealed class QuotationPolicy
     {
         static InvalidOperationException Bad(string m) => new("QUOTATION_POLICY_INVALID: " + m);
         var root = JsonNode.Parse(bytes) as JsonObject ?? throw Bad("not an object");
-        if (root["format"]?.GetValue<string>() != Format) throw Bad("format must be " + Format);
+        var format = root["format"]?.GetValue<string>();
+        if (format != Format && format != FormatPassages) throw Bad($"format must be {Format} or {FormatPassages}");
         if (root["owner_decision"]?.GetValue<string>() is not { Length: > 0 }) throw Bad("owner_decision is required");
         static string Str(JsonNode? n, string k, int i) => n?[k] is JsonValue v && v.TryGetValue<string>(out var s) && s.Length > 0 ? s : throw Bad($"{k} missing at {i}");
         static string Sha(JsonNode? n, int i) { var s = Str(n, "sha256", i); return s.Length == 64 && s.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f') ? s : throw Bad($"sha256 at {i} must be lower-case 64-hex"); }
@@ -79,10 +95,33 @@ public sealed class QuotationPolicy
             if (!seenP.Add((e.DocId, e.Sha256, e.Page))) throw Bad($"duplicate page {e.DocId} p{e.Page} at {i}");
             pages.Add(e); i++;
         }
-        return new QuotationPolicy(sha, docs, pages);
+        var passages = new List<PassageEntry>(); i = 0;
+        if (root["passage_restrictions"] is not null && format != FormatPassages) throw Bad("passage_restrictions need format " + FormatPassages);
+        static int Int(JsonNode? n, string k, int i) => n?[k] is JsonValue v && v.TryGetValue<int>(out var x) ? x : throw Bad($"{k} at {i} must be an integer");
+        foreach (var n in root["passage_restrictions"] as JsonArray ?? (format == FormatPassages ? throw Bad("passage_restrictions must be a list") : new JsonArray()))
+        {
+            int page = Int(n, "page", i), start = Int(n, "start", i), end = Int(n, "end", i);
+            if (page < 1) throw Bad($"page at {i} must be a positive integer");
+            if (start < 0 || end <= start || end - start > MaxPassageCodePoints) throw Bad($"span at {i} must satisfy 0 <= start < end and end - start <= {MaxPassageCodePoints}");
+            var pts = Str(n, "page_text_sha256", i);
+            if (pts.Length != 64 || !pts.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f')) throw Bad($"page_text_sha256 at {i} must be lower-case 64-hex");
+            var e = new PassageEntry(Str(n, "doc_id", i), Sha(n, i), page, pts, start, end, Str(n, "reason", i), Str(n, "evidence", i));
+            if (!Reasons.Contains(e.Reason)) throw Bad($"reason {e.Reason} at {i} is not recognised");
+            if (seenP.Contains((e.DocId, e.Sha256, e.Page))) throw Bad($"passage at {i} is on a page the register already restricts whole");
+            passages.Add(e); i++;
+        }
+        return new QuotationPolicy(sha, docs, pages, passages);
     }
 
-    public sealed record Outcome(int Authorised, int Restricted, IReadOnlyList<string> NotApplied);
+    /// UTF-16 index of a code-point offset in `text` (-1 when the offset is past the end).
+    static int Utf16Index(string text, int codePoints)
+    {
+        int cp = 0, k = 0;
+        while (cp < codePoints && k < text.Length) { k += char.IsHighSurrogate(text[k]) && k + 1 < text.Length && char.IsLowSurrogate(text[k + 1]) ? 2 : 1; cp++; }
+        return cp == codePoints ? k : -1;
+    }
+
+    public sealed record Outcome(int Authorised, int Restricted, IReadOnlyList<string> NotApplied, int PassagesRestricted = 0);
 
     /// Applies the register to the documents of one generation. An entry applies only to the exact copy it names; a
     /// document authorisation applies only where completeness is the sole refusal. Returns what was and was not applied.
@@ -103,6 +142,47 @@ public sealed class QuotationPolicy
             if (!d.Pages.ContainsKey(e.Page)) { notApplied.Add($"{e.DocId} p{e.Page}: NO_SUCH_PAGE"); continue; }
             d.RestrictedPages[e.Page] = new PageRestriction(e.Reason, e.Evidence); r++;
         }
-        return new Outcome(a, r, notApplied);
+        int pr = 0;
+        var touched = new HashSet<DocumentRecord>();
+        foreach (var e in Passages)
+        {
+            var where = $"{e.DocId} p{e.Page} [{e.Start},{e.End})";
+            if (!documents.TryGetValue(e.DocId, out var d)) { notApplied.Add($"{where}: NOT_IN_GENERATION"); continue; }
+            if (d.CopySha != e.Sha256) { notApplied.Add($"{where}: SOURCE_COPY_DIFFERS"); continue; }
+            if (!d.Pages.TryGetValue(e.Page, out var pt)) { notApplied.Add($"{where}: NO_SUCH_PAGE"); continue; }
+            if (d.RestrictedPages.ContainsKey(e.Page)) { notApplied.Add($"{where}: PAGE_ALREADY_RESTRICTED"); continue; }
+            var text = pt.Text;
+            var textSha = Convert.ToHexString(SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(text))).ToLowerInvariant();
+            int s0 = textSha == e.PageTextSha256 ? Utf16Index(text, e.Start) : -1, s1 = s0 < 0 ? -1 : Utf16Index(text, e.End);
+            if (s0 < 0 || s1 < 0)
+            {   // the span cannot be located in this text: the safe side is the whole page (reported, never silent)
+                d.RestrictedPages[e.Page] = new PageRestriction(e.Reason, e.Evidence + " (passage pin did not match the page text: whole page restricted)");
+                d.RestrictedPassages.Remove(e.Page);
+                notApplied.Add($"{where}: {(textSha != e.PageTextSha256 ? "PAGE_TEXT_DIFFERS" : "SPAN_OUTSIDE_TEXT")}_WHOLE_PAGE_RESTRICTED"); r++;
+                continue;
+            }
+            if (!d.RestrictedPassages.TryGetValue(e.Page, out var list)) d.RestrictedPassages[e.Page] = list = new List<PassageRestriction>();
+            list.Add(new PassageRestriction(s0, s1, e.Reason, e.Evidence)); pr++;
+            touched.Add(d);
+        }
+        // Codex PR 157: masking and the QuotePage offset map assume disjoint spans; merge overlapping entries per page
+        // (the union is withheld; the first reason is shown, every evidence kept)
+        foreach (var d in touched)
+            foreach (var page in d.RestrictedPassages.Keys.ToList())
+            {
+                var merged = new List<PassageRestriction>();
+                foreach (var sp in d.RestrictedPassages[page].OrderBy(x => x.Start).ThenBy(x => x.End))
+                {
+                    if (merged.Count > 0 && sp.Start < merged[^1].End)
+                    {
+                        var m = merged[^1];
+                        merged[^1] = m with { End = Math.Max(m.End, sp.End),
+                                              Evidence = m.Evidence.Contains(sp.Evidence) ? m.Evidence : m.Evidence + " | " + sp.Evidence };
+                    }
+                    else merged.Add(sp);
+                }
+                d.RestrictedPassages[page] = merged;
+            }
+        return new Outcome(a, r, notApplied, pr);
     }
 }

@@ -153,7 +153,8 @@ public static partial class Api
             }
             AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)) && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d), d.IsCaseLaw,
-                               d.RestrictedPages.Count == 0 ? null : d.RestrictedPages.Keys.ToHashSet()) : null;
+                               d.RestrictedPages.Count == 0 ? null : d.RestrictedPages.Keys.ToHashSet(),
+                               d.RestrictedPassages.Count == 0 ? null : d.QuoteText) : null;
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
             var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, host.Experiment.ReserveJudgments), served) { Progress = Stage };
@@ -212,7 +213,10 @@ public static partial class Api
                 evidence = evidence.Select(e => new
                 {
                     @ref = e.Ref, doc_id = e.DocId, copy_sha256 = e.CopySha256, title = e.Title, page = e.Page, start = e.Start, end = e.End,
-                    text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
+                    // R1.1 (owner 18 Dec 2026): a withheld passage is masked in the evidence text; the rest is quoted
+                    text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } ed ? ed.QuoteText(e.Page, e.Text, e.Start) : e.Text,
+                    passage_withheld = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } wd && wd.QuoteText(e.Page, e.Text, e.Start) != e.Text,
+                    role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
                     text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em, continues = e.Continues,
                     completeness_not_verified = s.Generation.Documents.GetValueOrDefault(e.DocId) is { CompletenessNotVerified: true },

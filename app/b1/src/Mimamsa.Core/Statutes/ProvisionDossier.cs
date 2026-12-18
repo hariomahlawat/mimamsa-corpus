@@ -154,6 +154,29 @@ public static partial class ProvisionDossier
         return sp is null ? [] : Paragraphs(seg.ProvisionText(sp));
     }
 
+    /// The provision's paragraphs fit to offer as a quotation: each page's slice of the held text is masked by its exact
+    /// source offset on that page (DocumentRecord.QuoteText) before paragraphs are merged, so a withheld passage on one
+    /// page never masks wording on another (Codex PR 157). Unaffected text is identical to Paragraphs(d, u).
+    public static List<string> QuotableParagraphs(DocumentRecord d, ProvisionUnit u)
+    {
+        var seg = Split.GetValue(d, ProvisionSegmenter.Segment);
+        var sp = seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage)
+                 ?? seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase));
+        if (sp is null) return [];
+        if (d.RestrictedPassages.Count == 0) return Paragraphs(seg.ProvisionText(sp));
+        var sb = new System.Text.StringBuilder();
+        for (int i = 0; i < seg.PageOffsets.Count; i++)
+        {
+            int pStart = seg.PageOffsets[i], pEnd = i + 1 < seg.PageOffsets.Count ? seg.PageOffsets[i + 1] : seg.Text.Length;
+            int a = Math.Max(sp.Start, pStart), b = Math.Min(sp.NotesStart, pEnd);
+            if (a >= b) continue;
+            int page = seg.PageNumbers[i], textEnd = pStart + (d.Pages.TryGetValue(page, out var pt) ? pt.Text.Length : 0);
+            int c = Math.Min(b, textEnd);   // the segmenter appends a newline after a page: it is not page text
+            sb.Append(c > a ? d.QuoteText(page, seg.Text[a..c], a - pStart) : "").Append(seg.Text[Math.Max(a, c)..b]);
+        }
+        return Paragraphs(sb.ToString());
+    }
+
     /// A Gazette print of an Act that starts on a date still to be notified when it was printed. Null otherwise.
     public static string? CommencementNotice(DocumentRecord d) => Split.GetValue(d, ProvisionSegmenter.Segment) is { MarginHeadings: true } seg
         && seg.Provisions.FirstOrDefault(p => p.Number == "1") is { } one && NotifiedStart().IsMatch(seg.ProvisionText(one))

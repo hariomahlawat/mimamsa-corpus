@@ -130,11 +130,14 @@ public static partial class Api
             if (b - a > 79) b = a + 79;
             var pages = d.Pages.Values.Where(x => x.Page >= a && x.Page <= b).OrderBy(x => x.Page)
                 // R1.1 quotation policy (Fable on 5396): each page says whether it may be quoted, and why not when restricted
-                .Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, ocr = x.Method == "ocr", text = x.Text,
-                                   quotable = d.PageQuotable(x.Page) && d.AccessMarking is null,
-                                   page_restricted = d.RestrictedPages.GetValueOrDefault(x.Page)?.Reason,
-                                   restriction_notice = d.PageRestrictedOnly([x.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
-                                   passages = d.Passages.Where(ps => ps.Page == x.Page).Select(ps => new { id = ps.PassageId, start = ps.CharStart, end = ps.CharEnd, para = ps.ParagraphLabel }) });
+                .Select(x => (x, q: d.QuotePage(x.Page)))
+                // R1.1 (owner 18 Dec 2026): a withheld passage is replaced by its marker; anchors are mapped to the marked text
+                .Select(t => new { page = t.x.Page, method = t.x.Method, low_confidence = t.x.LowConfidence, ocr = t.x.Method == "ocr", text = t.q.Text,
+                                   quotable = d.PageQuotable(t.x.Page) && d.AccessMarking is null,
+                                   page_restricted = d.RestrictedPages.GetValueOrDefault(t.x.Page)?.Reason,
+                                   restriction_notice = d.PageRestrictedOnly([t.x.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
+                                   passage_withheld_notice = d.PageHasWithheldPassage(t.x.Page) ? SourceCompleteness.PassageWithheldNotice : null,
+                                   passages = d.Passages.Where(ps => ps.Page == t.x.Page).Select(ps => new { id = ps.PassageId, start = t.q.Map(ps.CharStart), end = t.q.Map(ps.CharEnd), para = ps.ParagraphLabel }) });
             return Json(new { doc_id = d.DocId, copy_sha256 = d.CopySha, page_count = d.PageCount, from = a, to = b,
                               derivative = DerivativeProjection(d),
                               text_pages = d.Pages.Keys.Order().ToArray(), text_reliability = TextReliabilityDto(d),
@@ -436,12 +439,17 @@ public static partial class Api
             var p = ix.Passages[h.PassageIndex];
             var d = ix.Docs[ix.DocOf(h.PassageIndex)];
             if (!docs.ContainsKey(d.DocId)) docs[d.DocId] = DocSummary(d, s, ctx);
-            var sn = Snippets.Build(p.Text, terms, r.HighlightPhrases);
+            // R1.1 (Codex PR 157): mask a withheld passage by its source offset before the snippet is formatted
+            var srcText = d.QuoteText(p.Page, p.Text, p.CharStart);
+            var sn = Snippets.Build(srcText, terms, r.HighlightPhrases);
             d.Pages.TryGetValue(p.Page, out var pg);
             passages.Add(new
             {
                 doc_id = d.DocId, passage_id = p.PassageId, page = p.Page, paragraph_label = p.ParagraphLabel, tier = h.Tier,
-                snippet = sn.Text, highlights = sn.Highlights, truncated_start = sn.TruncatedStart, truncated_end = sn.TruncatedEnd,
+                // R1.1 (owner 18 Dec 2026): only a withheld passage is masked; highlights are dropped from a masked snippet
+                snippet = sn.Text, highlights = sn.Highlights,
+                truncated_start = sn.TruncatedStart, truncated_end = sn.TruncatedEnd,
+                passage_withheld_notice = ReferenceEquals(srcText, p.Text) || srcText == p.Text ? null : SourceCompleteness.PassageWithheldNotice,
                 reasons = h.Reasons, ocr = pg?.Method == "ocr", low_confidence = pg?.LowConfidence ?? false,
                 // V3A-03: the snippet of a copy incomplete at source is discovery only and is never offered as a quotation
                 // R2-B1 (B8): also when the copy's completeness is not established
@@ -546,7 +554,7 @@ public static partial class Api
         // R1.1 quotation policy (Codex PR 150): nor an anchor on a page of the source copy with a recorded defect
         anchors = c.Anchors.Select(a => (SourceQuotable(c, s) && !AnchorRestricted(c, s, a.CopySha, a.Page)) || a.Quote is null
             ? new { copy = a.CopySha, page = a.Page, page_only = a.PageOnly, passage_id = a.PassageId,
-                    extractor_quote = a.Quote, quote_note = a.Quote is null ? null : "Text quoted by the extractor; open the original page to read the source." }
+                    extractor_quote = a.Quote is null ? null : QuoteOf(c, s, a.Page, a.Quote), quote_note = a.Quote is null ? null : "Text quoted by the extractor; open the original page to read the source." }
             : new { copy = a.CopySha, page = a.Page, page_only = a.PageOnly, passage_id = a.PassageId,
                     extractor_quote = (string?)null, quote_note = (string?)(SourceQuotable(c, s) ? SourceCompleteness.RestrictedPageNotice
                                                                                         : SourceIncompleteOf(c, s) ? SourceCompleteness.QuoteNotice
@@ -569,6 +577,9 @@ public static partial class Api
     static bool AnchorRestricted(Candidate c, AppServices s, string? copy, int page) =>
         s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is { } d && d.RestrictedPages.ContainsKey(page)
         && (copy is null || d.CopySha.StartsWith(copy, StringComparison.Ordinal) || copy.StartsWith(d.CopySha, StringComparison.Ordinal));
+    /// R1.1 (owner 18 Dec 2026): an extractor quotation with any withheld passage of its source page masked.
+    static string QuoteOf(Candidate c, AppServices s, int page, string quote) =>
+        s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is { } d ? d.QuoteText(page, quote) : quote;
     static bool SourceQuotable(Candidate c, AppServices s) => s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is not { DiscoveryOnly: true };
     static bool SourceIncompleteOf(Candidate c, AppServices s) => s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is { SourceIncomplete: true };
 

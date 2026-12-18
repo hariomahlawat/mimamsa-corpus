@@ -141,6 +141,126 @@ public sealed class DocumentRecord
     public bool CompletenessNotVerified => QuotationAuthorisation is not null && !CompletenessEstablished && !SourceIncomplete;
     /// R1.1 owner policy 2026-12-17: pages of this exact copy with a demonstrated defect; not offered as quotations.
     public Dictionary<int, PageRestriction> RestrictedPages { get; } = new();
+    /// R1.1 owner direction 18 Dec 2026: defective spans of otherwise quotable pages (QuotationPolicy passage restrictions).
+    /// The page stays quotable; QuoteText withholds only these spans.
+    public Dictionary<int, List<PassageRestriction>> RestrictedPassages { get; } = new();
+    /// The page has a withheld passage (shown with SourceCompleteness.PassageWithheldNotice when a quote touches it).
+    public bool PageHasWithheldPassage(int page) => RestrictedPassages.ContainsKey(page);
+    /// Text of `page` fit to offer as a quotation: `text` (the page text, or an excerpt of it) with every restricted span
+    /// replaced by a marker naming the reason and the original page, including a span cut by the excerpt's edges. An excerpt
+    /// is located in the page text by its first occurrence; text that cannot be located is masked by the defective
+    /// wording itself wherever it occurs (fail closed). Unaffected wording is returned unchanged.
+    public string QuoteText(int page, string text, int? sourceStart = null)
+    {
+        if (!RestrictedPassages.TryGetValue(page, out var spans) || spans.Count == 0 || string.IsNullOrEmpty(text)) return text;
+        var full = Pages.TryGetValue(page, out var pt) ? pt.Text : null;
+        // Codex PR 157: locate the excerpt by its source offset when the caller has one; otherwise only when it occurs
+        // exactly once on the page. An ambiguous or reformatted excerpt (collapsed whitespace, joined hard wraps) is
+        // masked by the withheld wording itself, whitespace-insensitively, wherever it occurs.
+        int at = -1;
+        if (full is not null && sourceStart is int s0 && s0 >= 0 && s0 + text.Length <= full.Length
+            && string.CompareOrdinal(full, s0, text, 0, text.Length) == 0) at = s0;
+        else if (full is not null)
+        {
+            int first = full.IndexOf(text, StringComparison.Ordinal);
+            if (first >= 0 && full.IndexOf(text, first + 1, StringComparison.Ordinal) < 0) at = first;
+        }
+        if (at >= 0)
+        {
+            var sb = new System.Text.StringBuilder(text);
+            foreach (var sp in spans.OrderByDescending(x => x.Start))
+            {
+                int a = Math.Max(sp.Start, at) - at, b = Math.Min(sp.End, at + text.Length) - at;
+                if (a < b) { sb.Remove(a, b - a); sb.Insert(a, Marker(page, sp.Reason)); }
+            }
+            return sb.ToString();
+        }
+        // Codex PR 157: not located verbatim (by verified offset or a single occurrence); a stored quotation truncated with
+        // "…" (graph, dossier rows) is then masked without its truncation marks, so a withheld span cut at the excerpt's
+        // edge is still recognised, and the marks are restored. Text that is itself located is never reinterpreted.
+        if (text.Length > 1 && (text[0] == '…' || text[^1] == '…'))
+        {
+            bool lead = text[0] == '…', trail = text[^1] == '…';
+            var core = text[(lead ? 1 : 0)..(trail ? ^1 : ^0)];
+            if (core.Length > 0) return (lead ? "…" : "") + QuoteText(page, core, null) + (trail ? "…" : "");
+        }
+        var outText = text;
+        foreach (var sp in spans)
+        {
+            if (full is null || sp.End > full.Length) continue;
+            var bad = full[sp.Start..sp.End];
+            var words = bad.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (words.Length == 0) continue;
+            var marker = Marker(page, sp.Reason);
+            outText = System.Text.RegularExpressions.Regex.Replace(outText,
+                string.Join(@"\s+", words.Select(System.Text.RegularExpressions.Regex.Escape)), _ => marker);
+            // a span cut by the excerpt's start or end (compared with whitespace collapsed)
+            var nb = Collapse(bad);
+            int head = EdgeCut(Collapse(outText), nb, fromStart: true), tail = EdgeCut(Collapse(outText), nb, fromStart: false);
+            if (head > 0) outText = marker + outText[RawLength(outText, head, fromStart: true)..];
+            if (tail > 0) outText = outText[..^RawLength(outText, tail, fromStart: false)] + marker;
+        }
+        return outText;
+    }
+    static string Collapse(string s) => System.Text.RegularExpressions.Regex.Replace(s, @"\s+", " ");
+    /// Longest cut (at least 4 non-space characters) of the withheld wording that the excerpt starts with (its tail
+    /// cut) or ends with (its head cut), in collapsed-whitespace characters; 0 when none.
+    static int EdgeCut(string ne, string nb, bool fromStart)
+    {
+        for (int k = Math.Min(nb.Length - 1, ne.Length); k >= 4; k--)
+        {
+            var cut = fromStart ? nb[^k..] : nb[..k];
+            if (cut.Count(c => c != ' ') < 4) continue;
+            if (fromStart ? ne.StartsWith(cut, StringComparison.Ordinal) : ne.EndsWith(cut, StringComparison.Ordinal)) return k;
+        }
+        return 0;
+    }
+    /// Raw characters of s covering n collapsed-whitespace characters from its start (or end).
+    static int RawLength(string s, int n, bool fromStart)
+    {
+        int raw = 0, norm = 0; bool inWs = false;
+        for (int i = 0; i < s.Length && norm < n; i++, raw++)
+        {
+            char c = fromStart ? s[i] : s[s.Length - 1 - i];
+            bool ws = char.IsWhiteSpace(c);
+            if (!(ws && inWs)) norm++;
+            inWs = ws;
+        }
+        if (fromStart) while (raw < s.Length && inWs && char.IsWhiteSpace(s[raw])) raw++;
+        return raw;
+    }
+    /// The whole page text fit for quotation (QuoteText) and a map from an offset in the stored page text to the same
+    /// place in the returned text, so passage anchors stay aligned after a withheld span is replaced by its marker.
+    public (string Text, Func<int, int> Map) QuotePage(int page)
+    {
+        var text = Pages[page].Text;
+        if (!RestrictedPassages.TryGetValue(page, out var spans) || spans.Count == 0) return (text, x => x);
+        var ordered = spans.OrderBy(x => x.Start).ToList();
+        var shifts = new List<(int End, int Delta)>(); int delta = 0;
+        foreach (var sp in ordered) { delta += Marker(page, sp.Reason).Length - (sp.End - sp.Start); shifts.Add((sp.End, delta)); }
+        int Map(int x)
+        {
+            int d = 0;
+            foreach (var (sp, (end, dl)) in ordered.Zip(shifts))
+            {
+                if (x >= end) d = dl;
+                else if (x > sp.Start) return sp.Start + (d) ;   // inside a withheld span: its marker's start
+                else break;
+            }
+            return x + d;
+        }
+        return (QuoteText(page, text), Map);
+    }
+    /// A stored quotation of this document (citation anchor, graph edge, assessment evidence) fit to return: null when the
+    /// document is not quotable or the page is restricted whole; a withheld passage is masked (QuoteText). Without a page
+    /// the passage cannot be placed, so a document with passage restrictions returns null (fail closed). Codex PR 157.
+    public string? QuotableExcerpt(int? page, string? quote)
+    {
+        if (quote is null || !QuotingPermitted) return null;
+        if (page is not int p) return RestrictedPassages.Count == 0 && RestrictedPages.Count == 0 ? quote : null;
+        return PageQuotable(p) ? QuoteText(p, quote) : null;
+    }
+    static string Marker(int page, string reason) => $"[passage withheld: {SourceCompleteness.PassageReason(reason)}; read page {page} of the original]";
     /// The page may be offered as a quotation: the document is quotable and the page is not restricted.
     public bool PageQuotable(int page) => QuotingPermitted && !RestrictedPages.ContainsKey(page);
     /// Every page of a span may be offered as a quotation (a quotation spanning a restricted page is refused).
