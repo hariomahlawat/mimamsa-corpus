@@ -68,3 +68,26 @@ def test_every_other_case_is_quarantined(tmp_path, monkeypatch, release, marker)
 def test_a_production_import_never_honours_the_marker():
     assert c16.experiment_release(EXP, "development") and not c16.experiment_release(EXP, "production")
     assert not c16.experiment_release("R16-b01-synthetic-20261218-00000001", "development")
+
+
+def test_the_parity_rule_accepts_only_the_experiment_record():
+    """C16 S4-02 parity (PD-EXP-01 rule): removing exactly c16_experiment must give the reference's bytes, for a -exp-
+    development generation whose recorded copies both importers served; anything else still fails."""
+    import json
+    from mimamsa_importer import parity
+    k = "generations/R16-b01-exp-1-20261218-00000001/generation.json"
+    base = {"release_id": "R16-b01-exp-1-20261218-00000001", "import_mode": "development", "x": 1}
+    ser = lambda g: json.dumps(g, indent=1, sort_keys=True).encode()
+    rec = {"marking": "EXPERIMENT_UNVERIFIED", "rebound": [["d1", "s1", "t", "g"]]}
+    served = {"c16": {"copies": [{"doc_id": "d1", "sha256": "s1", "served": True}]}}
+    ta, tb = {k: ser(base)}, {k: ser(dict(base, c16_experiment=rec))}
+    assert parity.experiment_problems(served, served, ta, tb) == ([["d1", "s1"]], [])
+    # anything else in the record differs
+    assert parity.experiment_problems(served, served, ta, {k: ser(dict(base, x=2, c16_experiment=rec))})[1]
+    # not an experiment release, or a production import
+    for g in (dict(base, release_id="R16-b01-synthetic-20261218-00000001"), dict(base, import_mode="production")):
+        assert parity.experiment_problems(served, served, {k: ser(g)}, {k: ser(dict(g, c16_experiment=rec))})[1]
+    # the recorded copy is not served by the reference
+    assert parity.experiment_problems({"c16": {"copies": []}}, served, ta, tb)[1]
+    # another file differs
+    assert parity.experiment_problems(served, served, dict(ta, other=b"a"), dict(tb, other=b"b"))[1]

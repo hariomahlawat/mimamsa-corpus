@@ -432,6 +432,42 @@ def _g06_tree(ta: dict, tb: dict, q: set, withdrawn: set | None = None) -> list[
 _Q = re.compile(r"-\d{12,}$")
 
 
+# PD-EXP-01 (owner, 18 Dec 2026), versioned expected difference: in a "-exp-" release imported in development mode, the
+# streaming importer records the EXPERIMENT_UNVERIFIED corrected C16 texts it served in place of their G06 derivatives
+# (generation.json "c16_experiment"); the frozen reference has no G06 check and serves the same copies without the record.
+# The difference is accepted only when removing exactly that key from each differing generation.json gives the
+# reference's bytes (the importer's serialisation: indent 1, sorted keys), the generation is a -exp- development one, and
+# every recorded copy is served in both ImportResults. Nothing else may differ.
+EXP_RULE = "c16-pd-exp-01-experiment-record/1"
+
+
+def experiment_problems(a: dict, b: dict, ta: dict, tb: dict) -> tuple[list, list[str]]:
+    import json
+    keys = sorted(k for k in set(ta) | set(tb) if ta.get(k) != tb.get(k))
+    served_a = {(c["doc_id"], c["sha256"]) for c in (a.get("c16") or {}).get("copies", []) if c.get("served")}
+    served_b = {(c["doc_id"], c["sha256"]) for c in (b.get("c16") or {}).get("copies", []) if c.get("served")}
+    problems, rebound = [], []
+    if not keys:
+        return rebound, ["no difference"]
+    for k in keys:
+        if not re.fullmatch(r"generations/[^/]+/generation\.json", k) or k not in ta or k not in tb:
+            problems.append(f"{k}: not a generation record present on both sides")
+            continue
+        g = json.loads(tb[k])
+        rec = g.pop("c16_experiment", None)
+        if rec is None or g.get("import_mode") != "development" or "-exp-" not in str(g.get("release_id")):
+            problems.append(f"{k}: not a -exp- development generation with an experiment record")
+            continue
+        if json.dumps(g, indent=1, sort_keys=True).encode() != ta[k]:
+            problems.append(f"{k}: differs beyond the experiment record")
+            continue
+        for r in rec.get("rebound") or []:
+            if (r[0], r[1]) not in served_a or (r[0], r[1]) not in served_b:
+                problems.append(f"{k}: recorded copy {r[0]} is not served on both sides")
+            rebound.append(r[:2])
+    return rebound, problems
+
+
 def _tree(root: Path) -> dict[str, bytes]:
     out = {}
     if not root.exists():
@@ -495,8 +531,11 @@ def checked(run_new, bundle, site, kw):
             if t.get("SITE_OPERATION.lock") == b"":
                 del t["SITE_OPERATION.lock"]
         if ta != tb:
-            keys = sorted(k for k in set(ta) | set(tb) if ta.get(k) != tb.get(k))
-            raise ParityError(f"site trees differ: {keys[:10]}")
+            rebound, problems = experiment_problems(a, b, ta, tb)
+            if problems:
+                keys = sorted(k for k in set(ta) | set(tb) if ta.get(k) != tb.get(k))
+                raise ParityError(f"site trees differ: {keys[:10]} ({EXP_RULE}: {problems[:3]})")
+            APPLIED.append({"rule": EXP_RULE, "copies": sorted(map(tuple, rebound))})
         return new
     finally:
         _rmtree(scratch)
