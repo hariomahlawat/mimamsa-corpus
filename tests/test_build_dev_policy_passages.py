@@ -93,3 +93,12 @@ def test_reconciliation_row_without_a_treatment_refuses_the_build(tmp_path):
     with pytest.raises(subprocess.CalledProcessError) as e:
         _run(tmp_path, [], "--passages", "--reconciliation", _recon(tmp_path / "x", rows))
     assert "REFUSED" in e.value.stderr and not (tmp_path / "out.json").exists()
+
+
+def test_reconciliation_overlay_row_with_several_readings_withholds_each(tmp_path):
+    rows = [{"typed_pdf_page": 2, "provision": "r.4", "recommended_treatment": "SOURCE_ATTRIBUTED_CORRECTION_DISPLAY",
+             "astra_typed_reading": "Effect of / proceedings or document", "astra_gazette_reading": "x / y"}]
+    (tmp_path / "x").mkdir()
+    reg = _run(tmp_path, [], "--passages", "--reconciliation", _recon(tmp_path / "x", rows))
+    assert [P2[q["start"]:q["end"]] for q in reg["passage_restrictions"]] == ["Effect of", "proceedings or document"]
+    assert reg["page_restrictions"] == []

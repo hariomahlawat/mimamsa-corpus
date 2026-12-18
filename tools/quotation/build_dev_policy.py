@@ -202,13 +202,14 @@ if RECON and ARMY_RULES in docs:
               f"show the Gazette reading with attribution; withheld until the app can display it. Typed wording preserved. "
               f"Astra Batch 001 and Fable (AI readers); not human legal validation.")[:1000]
         entry = {"doc_id": ARMY_RULES, "sha256": held, "page": pg, "reason": "WORDING_DIFFERS_FROM_GAZETTE", "evidence": ev}
-        r = (c.get("astra_typed_reading") or "").strip()
+        readings = [r.strip() for r in (c.get("astra_typed_reading") or "").split(" / ") if r.strip()]   # " / ": several readings
         body = page_bodies(ARMY_RULES).get(pg) if PASSAGES else None
-        span = locate(body, r) if (r and body is not None) else None
-        if PASSAGES and span:
-            passages.append({**entry, "page_text_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
-                             "start": span[0], "end": span[1]})
-            recon_log.append((pg, prov, treat, "passage"))
+        spans = [locate(body, r) if body is not None else None for r in readings]
+        if PASSAGES and spans and all(spans):   # every reading located exactly once: withhold each, keep the rest
+            for sp in spans:
+                passages.append({**entry, "page_text_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+                                 "start": sp[0], "end": sp[1]})
+            recon_log.append((pg, prov, treat, f"{len(spans)} passage(s)"))
         else:
             if PASSAGES: unlocated.append((ARMY_RULES, pg))
             pages.append(entry); recon_log.append((pg, prov, treat, "WHOLE_PAGE"))
