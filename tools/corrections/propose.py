@@ -23,8 +23,15 @@ ap.add_argument("--discrepancy", action="append", default=[])
 a = ap.parse_args()
 tree, page = Path(a.tree), int(a.page)
 der = next(json.loads(l) for l in (tree / "data/derived_text.jsonl").open(encoding="utf8") if f'"doc_id": "{a.doc_id}"' in l)
-pages = _split_pages((tree / der["text_path"]).read_text(encoding="utf8"))
-orig = pages[page]
+pages = _split_pages((tree / der["text_path"]).read_text(encoding="utf8")) or {}
+# Codex PR 151: a page the extraction omitted is drafted against the empty text (as apply() and the vision importer
+# treat it), provided the source copy has that page.
+if page not in pages:
+    doc = next((json.loads(l) for l in (tree / "data/documents.jsonl").open(encoding="utf8") if f'"doc_id": "{a.doc_id}"' in l), None)
+    physical = (doc or {}).get("source_copy", {}).get("page_count")
+    if not (isinstance(physical, int) and 1 <= page <= physical):
+        sys.exit(f"REFUSED: page {page} is not a page of {a.doc_id} (source copy has {physical} pages)")
+orig = pages.get(page, "")
 fixed = Path(a.corrected).read_bytes().decode("utf-8")
 h = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()  # noqa: E731
 reg_p = Path(a.register)

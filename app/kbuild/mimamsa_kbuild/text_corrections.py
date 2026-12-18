@@ -22,7 +22,8 @@ Rules (fail closed, never silently):
     extracted hashes to original_page_text_sha256. Another copy, edition or a changed extraction is not touched and is
     reported (SOURCE_COPY_DIFFERS, ORIGINAL_TEXT_DIFFERS, NO_SUCH_PAGE). A page the extraction left out counts as the
     empty text: an entry pinning sha256("") adds it, within the copy's physical pages (coverage of missing pages);
-  - a PROPOSED entry is reported, never applied; a superseded entry is never applied;
+  - a PROPOSED entry is reported, never applied; an entry superseded by an APPROVED entry is never applied (a PROPOSED
+    replacement leaves its predecessor live until it is approved);
   - corrected_text must hash to corrected_page_text_sha256 and must not contain a page marker;
   - text that may not be published in the public repository is refused at parse time (Regulations, Manual wording).
 The raw original and its extracted text are never modified (they stay in the canonical dataset; this register pins the
@@ -65,7 +66,9 @@ class CorrectionRegister:
     def __init__(self, reg: dict, sha256: str):
         self.sha256 = sha256
         self.entries = reg["entries"]
-        superseded = {e["supersedes"] for e in self.entries if e["supersedes"]}
+        # Codex PR 151: only an APPROVED replacement retires its predecessor, so the page keeps its approved correction
+        # while the replacement is under review.
+        superseded = {e["supersedes"] for e in self.entries if e["supersedes"] and e["approval"]["state"] == "APPROVED"}
         self._live = {}
         self.not_live = []
         for e in self.entries:
@@ -163,7 +166,7 @@ def issues(reg) -> list[str]:
         if isinstance(e, dict) and isinstance(e.get("supersedes"), str) and e["supersedes"] not in ids:
             out.append(f"entries[{i}]: supersedes an unknown correction_id")
     if not out:
-        superseded = {e["supersedes"] for e in ents if e["supersedes"]}
+        superseded = {e["supersedes"] for e in ents if e["supersedes"] and e["approval"]["state"] == "APPROVED"}
         for e in ents:
             if e["correction_id"] in superseded or e["approval"]["state"] != "APPROVED":
                 continue

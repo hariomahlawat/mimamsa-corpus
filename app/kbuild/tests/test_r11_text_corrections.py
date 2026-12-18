@@ -201,3 +201,35 @@ def test_propose_pins_the_extraction_hash_when_superseding_a_served_correction(t
     assert new["original_page_text_sha256"] == _h(orig) and new["supersedes"] == "TC-1"
     r = subprocess.run(base[:-3] + ["TC-3", "--register", str(reg), "--supersedes", "TC-9"], capture_output=True, text=True)
     assert r.returncode != 0 and "TC-9" in r.stderr
+
+
+def test_a_proposed_replacement_leaves_the_approved_correction_live():
+    """Codex PR 151: only an approved replacement retires its predecessor."""
+    did, sha = "rules-x", "a" * 64
+    orig, first, second = "Rule 4. change", "Rule 4. charge", "Rule 4. charge."
+    reg = _tc([_entry("TC-1", did, sha, 1, orig, first),
+               _entry("TC-2", did, sha, 1, orig, second, state="PROPOSED", supersedes="TC-1")])
+    out, applied, _ = reg.apply(did, sha, {1: orig})
+    assert out[1] == first and [a["correction_id"] for a in applied] == ["TC-1"]
+    reg2 = _tc([_entry("TC-1", did, sha, 1, orig, first), _entry("TC-2", did, sha, 1, orig, second, supersedes="TC-1")])
+    out2, applied2, _ = reg2.apply(did, sha, {1: orig})
+    assert out2[1] == second and [a["correction_id"] for a in applied2] == ["TC-2"]
+
+
+def test_propose_drafts_a_page_the_extraction_omitted(tmp_path):
+    """Codex PR 151: a page within the source copy but absent from the extracted text is drafted against empty text."""
+    import subprocess, sys
+    tree = tmp_path / "tree"; (tree / "data").mkdir(parents=True)
+    (tree / "t.txt").write_text("[[page 1]]\nRule 1.\n", encoding="utf8")
+    sha = "a" * 64
+    (tree / "data/derived_text.jsonl").write_text(json.dumps({"doc_id": "rules-x", "text_path": "t.txt", "source_copy_sha256": sha}) + "\n", encoding="utf8")
+    (tree / "data/documents.jsonl").write_text(json.dumps({"doc_id": "rules-x", "source_copy": {"page_count": 2}}) + "\n", encoding="utf8")
+    fixed = tmp_path / "f.txt"; fixed.write_text("Rule 2.", encoding="utf8")
+    reg = tmp_path / "reg.json"
+    tool = REPO / "tools" / "corrections" / "propose.py"
+    run = lambda pg, cid: subprocess.run([sys.executable, "-I", str(tool), str(tree), "rules-x", str(pg), str(fixed), "HUMAN_TRANSCRIPTION",
+                                         "HUMAN_VERIFIED_AGAINST_PAGE_IMAGE", cid, "--register", str(reg)], capture_output=True, text=True)
+    r = run(2, "TC-1"); assert r.returncode == 0, r.stderr
+    e = json.loads(reg.read_text(encoding="utf8"))["entries"][0]
+    assert e["page"] == 2 and e["original_page_text_sha256"] == _h("")
+    r = run(3, "TC-2"); assert r.returncode != 0 and "not a page" in r.stderr
