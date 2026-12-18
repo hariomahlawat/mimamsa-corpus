@@ -77,14 +77,19 @@ The separate "if nay" typing error in r.80(2) remains a proposed correction. Wit
 - **Status:** CORROBORATED_PENDING_HUMAN_REVIEW, misleading_if_quoted = true.
 - **Recommendation to Opus Engineering:** a passage-level restriction on the typed r.23(3) passage, effective immediately in development builds. It should show a notice pointing to the Gazette page. Do not silently insert "not" into the typed copy. Any correction needs the agreed approval route.
 
-## Restriction recommendations (passage level)
+## Recommended treatment (revised after the owner's instruction "don't restrict anything unnecessarily")
 
-misleading_if_quoted = true is set for:
+- **Passage restriction: r.23(3) only.** The caution is reversed, and a reader cannot see that from the typed text.
+- **Annotation showing the Gazette reading next to the typed text: all other discrepancy rows (41).** The typed passage stays quotable.
+- **Amendment status indicator: r.160(3)** ("or abstract" omitted in 1993).
+- **No treatment: r.54(4), r.201 and r.80(2).** These are attributable to amendments.
 
-- the 23 corroborated meaning-changing items;
-- the two new meaning-changing items (r.201 and r.80(2));
-- the r.160(3) amendment item;
-- the 10 meaning-changing items Astra did not sample. These remain Fable-only proposals.
+Two borderline items are marked `owner_question`:
+
+- r.54(5): typed "as to his defence", Gazette "as to his character";
+- r.204: typed "Section 169", Gazette "Section 179".
+
+Both read naturally, so the error is invisible to a reader. Annotation is proposed for them.
 
 Every row is a proposal. None is a verified correction, and none is integrated.
 
