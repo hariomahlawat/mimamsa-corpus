@@ -59,6 +59,16 @@ public static class SourceCompleteness
     /// restricted page.
     public const string NotVerifiedCitationQualifier = " [completeness not verified]";
     public const string NotVerifiedNotice = "Completeness of this copy not verified: quotations are exact from the held copy; nothing about the whole document is inferred from it.";
+    public const string PassageWithheldNotice = "A passage of this page has a recorded text defect and is withheld from the quotation (marked in the text): read the original page for it. The rest of the page is quoted.";
+    /// Plain words for a recorded defect reason, used in the withheld-passage marker.
+    public static string PassageReason(string reason) => reason switch
+    {
+        "NUMBERS_DIFFER_FROM_PAGE_IMAGE" => "numbers in the stored text differ from the page image",
+        "WORDING_DIFFERS_FROM_GAZETTE" => "wording differs from the Gazette",
+        "TEXT_DIFFERS_FROM_PAGE_IMAGE" => "stored text differs from the page image",
+        "TABLE_STRUCTURE_LOST" => "table structure lost in the stored text",
+        _ => "recorded text defect",
+    };
     public const string RestrictedPageNotice = "This page has a recorded text defect and is not offered as a quotation: read the original page.";
     public const string UnboundQuoteNotice = "This text is not bound to the derivative its admission receipt verified: it is not offered as a quotation; quote from the original page.";
 

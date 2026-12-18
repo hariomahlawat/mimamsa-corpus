@@ -141,6 +141,67 @@ public sealed class DocumentRecord
     public bool CompletenessNotVerified => QuotationAuthorisation is not null && !CompletenessEstablished && !SourceIncomplete;
     /// R1.1 owner policy 2026-12-17: pages of this exact copy with a demonstrated defect; not offered as quotations.
     public Dictionary<int, PageRestriction> RestrictedPages { get; } = new();
+    /// R1.1 owner direction 18 Dec 2026: defective spans of otherwise quotable pages (QuotationPolicy passage restrictions).
+    /// The page stays quotable; QuoteText withholds only these spans.
+    public Dictionary<int, List<PassageRestriction>> RestrictedPassages { get; } = new();
+    /// The page has a withheld passage (shown with SourceCompleteness.PassageWithheldNotice when a quote touches it).
+    public bool PageHasWithheldPassage(int page) => RestrictedPassages.ContainsKey(page);
+    /// Text of `page` fit to offer as a quotation: `text` (the page text, or an excerpt of it) with every restricted span
+    /// replaced by a marker naming the reason and the original page, including a span cut by the excerpt's edges. An excerpt
+    /// is located in the page text by its first occurrence; text that cannot be located is masked by the defective
+    /// wording itself wherever it occurs (fail closed). Unaffected wording is returned unchanged.
+    public string QuoteText(int page, string text)
+    {
+        if (!RestrictedPassages.TryGetValue(page, out var spans) || spans.Count == 0 || string.IsNullOrEmpty(text)) return text;
+        var full = Pages.TryGetValue(page, out var pt) ? pt.Text : null;
+        int at = full is null ? -1 : full.IndexOf(text, StringComparison.Ordinal);
+        var sb = new System.Text.StringBuilder(text);
+        if (at >= 0)
+        {
+            foreach (var sp in spans.OrderByDescending(x => x.Start))
+            {
+                int a = Math.Max(sp.Start, at) - at, b = Math.Min(sp.End, at + text.Length) - at;
+                if (a < b) { sb.Remove(a, b - a); sb.Insert(a, Marker(page, sp.Reason)); }
+            }
+            return sb.ToString();
+        }
+        var outText = text;
+        foreach (var sp in spans)
+        {
+            if (full is null || sp.End > full.Length) continue;
+            var bad = full[sp.Start..sp.End];
+            if (bad.Length > 0) outText = outText.Replace(bad, Marker(page, sp.Reason), StringComparison.Ordinal);
+            for (int k = Math.Min(bad.Length - 1, outText.Length); k >= 4; k--)   // a span cut by the excerpt's start or end
+            {
+                if (outText.StartsWith(bad[^k..], StringComparison.Ordinal)) { outText = Marker(page, sp.Reason) + outText[k..]; break; }
+                if (outText.EndsWith(bad[..k], StringComparison.Ordinal)) { outText = outText[..^k] + Marker(page, sp.Reason); break; }
+            }
+        }
+        return outText;
+    }
+    /// The whole page text fit for quotation (QuoteText) and a map from an offset in the stored page text to the same
+    /// place in the returned text, so passage anchors stay aligned after a withheld span is replaced by its marker.
+    public (string Text, Func<int, int> Map) QuotePage(int page)
+    {
+        var text = Pages[page].Text;
+        if (!RestrictedPassages.TryGetValue(page, out var spans) || spans.Count == 0) return (text, x => x);
+        var ordered = spans.OrderBy(x => x.Start).ToList();
+        var shifts = new List<(int End, int Delta)>(); int delta = 0;
+        foreach (var sp in ordered) { delta += Marker(page, sp.Reason).Length - (sp.End - sp.Start); shifts.Add((sp.End, delta)); }
+        int Map(int x)
+        {
+            int d = 0;
+            foreach (var (sp, (end, dl)) in ordered.Zip(shifts))
+            {
+                if (x >= end) d = dl;
+                else if (x > sp.Start) return sp.Start + (d) ;   // inside a withheld span: its marker's start
+                else break;
+            }
+            return x + d;
+        }
+        return (QuoteText(page, text), Map);
+    }
+    static string Marker(int page, string reason) => $"[passage withheld: {SourceCompleteness.PassageReason(reason)}; read page {page} of the original]";
     /// The page may be offered as a quotation: the document is quotable and the page is not restricted.
     public bool PageQuotable(int page) => QuotingPermitted && !RestrictedPages.ContainsKey(page);
     /// Every page of a span may be offered as a quotation (a quotation spanning a restricted page is refused).

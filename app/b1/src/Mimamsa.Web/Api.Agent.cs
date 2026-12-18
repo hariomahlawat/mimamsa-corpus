@@ -212,7 +212,10 @@ public static partial class Api
                 evidence = evidence.Select(e => new
                 {
                     @ref = e.Ref, doc_id = e.DocId, copy_sha256 = e.CopySha256, title = e.Title, page = e.Page, start = e.Start, end = e.End,
-                    text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
+                    // R1.1 (owner 18 Dec 2026): a withheld passage is masked in the evidence text; the rest is quoted
+                    text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } ed ? ed.QuoteText(e.Page, e.Text) : e.Text,
+                    passage_withheld = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } wd && wd.QuoteText(e.Page, e.Text) != e.Text,
+                    role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
                     text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em, continues = e.Continues,
                     completeness_not_verified = s.Generation.Documents.GetValueOrDefault(e.DocId) is { CompletenessNotVerified: true },

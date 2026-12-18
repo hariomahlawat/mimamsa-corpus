@@ -2,7 +2,7 @@
 demonstrated exception") for one built generation. Deterministic: same inputs, same bytes.
 
 usage: build_dev_policy.py <generation S4 tree> <fable passage candidates.jsonl> <out.json> [army rules candidates.jsonl]
-                          [--inspected <inspected copies .json>]
+                          [--inspected <inspected copies .json>] [--passages]
 
 Every page restriction is pinned to the exact copy that was inspected, never to whatever copy the generation holds:
 a candidate's own source_copy_sha256, else its entry in the --inspected map (config/quotation/inspected_copies_*.json),
@@ -25,11 +25,20 @@ Page restrictions (demonstrated defects only):
     copy with a discrepancy of severity changes_meaning_or_reference. Errors in the source copy; the held wording is
     preserved and the page is shown as discovery with the restriction notice. Typing errors whose sense is unaffected
     and spelling variants are not restricted (quotation by default).
+Passage restrictions (--passages; owner 2026-12-18: "Restrict only the demonstrably defective passage wherever
+technically feasible"): a finding that records the exact held wording (the Army Rules comparison's original_context, the
+p41 caution) is located on the pinned page body, split exactly as the app splits the derivative ([[page N]] markers), and
+emitted as a mimamsa-quotation-policy/2 passage pinned to the page text's SHA-256 with code-point offsets. Only that
+wording is withheld; the rest of the page stays quotable. A finding whose wording is not found exactly once on the page
+stays a whole-page restriction (listed PASSAGE_NOT_LOCATED). Findings without recorded wording (Fable's page candidates)
+stay whole-page.
 """
-import json, sys
+import hashlib, json, re, sys
 from pathlib import Path
 
 args = sys.argv[1:]
+PASSAGES = "--passages" in args
+if PASSAGES: args.remove("--passages")
 inspected = {}
 if "--inspected" in args:
     i = args.index("--inspected"); inspected = json.loads(Path(args[i + 1]).read_text(encoding="utf8"))["copies"]
@@ -39,9 +48,39 @@ ARMY_RULES_HELD = "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a
 docs = {}
 for line in (tree / "data/documents.jsonl").open(encoding="utf8"):
     d = json.loads(line); docs[d["doc_id"]] = d
-quoting = {}
+quoting, text_path = {}, {}
 for line in (tree / "data/derived_text.jsonl").open(encoding="utf8"):
     t = json.loads(line); quoting.setdefault(t["doc_id"], []).append(bool(t.get("quoting_permitted")))
+    text_path.setdefault(t["doc_id"], t.get("text_path"))   # the app serves the first derivative per document
+MARK = re.compile(r"^\[\[page (\d+)\]\]\n", re.M)
+
+
+def page_bodies(did, _cache={}):
+    """Page bodies exactly as GenerationStore.PageSpans splits the derivative (one trailing newline dropped)."""
+    if did not in _cache:
+        rel = text_path.get(did); f = tree / rel if rel else None
+        allt = f.read_text(encoding="utf-8-sig") if f and f.is_file() else ""
+        marks, out = list(MARK.finditer(allt)), {}
+        for i, m in enumerate(marks):
+            end = marks[i + 1].start() if i + 1 < len(marks) else len(allt)
+            if end > m.end() and allt[end - 1] == "\n": end -= 1
+            out[int(m.group(1))] = allt[m.end():end]
+        _cache[did] = out
+    return _cache[did]
+
+
+def locate(body, wording):
+    """(start, end) code-point span of wording found exactly once in body, else None. Tiers: exact; whitespace-tolerant;
+    punctuation-tolerant (the comparison recorded context words with punctuation removed: 'change warrant order' for
+    'change, warrant, order'). Each tier must hit exactly once; an ambiguous or absent wording is not located."""
+    if not wording or not wording.strip(): return None
+    words = wording.split()
+    hits = []
+    for pat in (re.escape(wording), r"\s+".join(map(re.escape, words)),
+                r"(?<!\w)" + r"[\W_]+".join(re.escape(re.sub(r"^\W+|\W+$", "", w) or w) for w in words) + r"(?!\w)"):
+        hits = [m.span() for m in re.finditer(pat, body)]
+        if len(hits) == 1: break
+    return hits[0] if len(hits) == 1 and 0 < hits[0][1] - hits[0][0] <= 2000 else None
 
 ARMY_RULES = "rules-army-rules-1954"
 auth = []
@@ -68,12 +107,29 @@ def pinned(did, sha, page):
     return False
 
 
+passages, unlocated = [], []
+
+
+def restrict(entry, wording):
+    """Withhold only the located wording when --passages; else (or when not located) restrict the page."""
+    if PASSAGES:
+        body = page_bodies(entry["doc_id"]).get(entry["page"])
+        span = locate(body, wording) if body is not None else None
+        if span:
+            passages.append({"doc_id": entry["doc_id"], "sha256": entry["sha256"], "page": entry["page"],
+                             "page_text_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+                             "start": span[0], "end": span[1], "reason": entry["reason"], "evidence": entry["evidence"]})
+            return
+        unlocated.append((entry["doc_id"], entry["page"]))
+    pages.append(entry)
+
+
 if ARMY_RULES in docs and pinned(ARMY_RULES, ARMY_RULES_HELD, 41):
-    pages.append({"doc_id": ARMY_RULES, "sha256": ARMY_RULES_HELD, "page": 41,
+    restrict({"doc_id": ARMY_RULES, "sha256": ARMY_RULES_HELD, "page": 41,
                   "reason": "WORDING_DIFFERS_FROM_GAZETTE",
                   "evidence": "r.23(3) caution: held copy (page image and text) omits 'not' before 'obliged to say anything'; "
                               "S.R.O. 484 of 27 Nov 1954 Gazette page image prints it. Error in the source copy, not extraction; "
-                              "wording preserved. Later amendments not excluded."})
+                              "wording preserved. Later amendments not excluded."}, "You are obliged to say anything")
 for line in cand_path.open(encoding="utf8"):
     c = json.loads(line); did = c["doc_id"]
     if did not in docs: continue
@@ -90,24 +146,50 @@ if len(args) > 3 and ARMY_RULES in docs:
         c = json.loads(line)
         if c["doc_id"] != ARMY_RULES or c["severity"] != "changes_meaning_or_reference": continue
         if c["source_copy_sha256"] != held: continue   # pinned to the exact copy compared
-        byp.setdefault(int(c["page"]), []).append(c["provision"])
-    for pg, provs in sorted(byp.items()):
+        byp.setdefault(int(c["page"]), []).append(c)
+    for pg, cs in sorted(byp.items()):
         if not pinned(ARMY_RULES, held, pg): continue
+        if PASSAGES:
+            body = page_bodies(ARMY_RULES).get(pg)
+            spans = [locate(body, c.get("original_context")) if body is not None else None for c in cs]
+            if all(spans):   # every finding on the page located: withhold each passage, keep the rest of the page
+                for c, sp in zip(cs, spans):
+                    restrict({"doc_id": ARMY_RULES, "sha256": held, "page": pg, "reason": "WORDING_DIFFERS_FROM_GAZETTE",
+                              "evidence": f"Held copy differs in meaning or reference from S.R.O. 484 of 1954 (Gazette page image) "
+                                          f"at {c['provision']}. Error in the source copy, not extraction; wording preserved."},
+                             c["original_context"])
+                continue
+            unlocated.append((ARMY_RULES, pg))
+        provs = [c["provision"] for c in cs]
         pages.append({"doc_id": ARMY_RULES, "sha256": held, "page": pg, "reason": "WORDING_DIFFERS_FROM_GAZETTE",
                       "evidence": "Held copy differs in meaning or reference from S.R.O. 484 of 1954 (Gazette page image) at "
                                   + ", ".join(sorted(set(provs))) + ". Error in the source copy, not extraction; wording preserved."})
 seen = set(); pages = [p for p in pages if not ((p["doc_id"], p["page"]) in seen or seen.add((p["doc_id"], p["page"])))]
 pages.sort(key=lambda p: (p["doc_id"], p["page"]))
-reg = {"format": "mimamsa-quotation-policy/1",
+whole = {(p["doc_id"], p["page"]) for p in pages}
+passages = [q for q in passages if (q["doc_id"], q["page"]) not in whole]   # a page restricted whole needs no passage
+passages.sort(key=lambda q: (q["doc_id"], q["page"], q["start"]))
+merged = []
+for q in passages:   # overlapping findings on one page become one withheld span
+    if merged and (merged[-1]["doc_id"], merged[-1]["page"]) == (q["doc_id"], q["page"]) and q["start"] < merged[-1]["end"]:
+        m = merged[-1]; m["end"] = max(m["end"], q["end"])
+        if q["evidence"] not in m["evidence"]: m["evidence"] += " | " + q["evidence"]
+    else: merged.append(dict(q))
+passages = merged
+reg = {"format": "mimamsa-quotation-policy/2" if PASSAGES else "mimamsa-quotation-policy/1",
        "owner_decision": "2026-12-17 owner: quotation by default, restriction by demonstrated exception; discovery-only "
                          "exceptional with a recorded reason; Army Rules 1954 conditionally quotable; quotation does not "
                          "establish applicability. Development register; B8 (2026-12-10) interplay recorded for owner confirmation.",
        "generation_source": str(tree.parent.parent.name), "document_authorisations": auth, "page_restrictions": pages}
+if PASSAGES: reg["passage_restrictions"] = passages
 out.write_text(json.dumps(reg, ensure_ascii=False, indent=1, sort_keys=False) + "\n", encoding="utf8", newline="\n")
-import collections, hashlib
+import collections
 print(out, hashlib.sha256(out.read_bytes()).hexdigest())
 print("authorised", len(auth), dict(collections.Counter((docs[a['doc_id']]['doc_type'], a['basis'][16:30]) for a in auth)))
 print("pages", len(pages), dict(collections.Counter(p["reason"] for p in pages)))
+if PASSAGES:
+    print("passages", len(passages), "on", len({(q['doc_id'], q['page']) for q in passages}), "pages")
+    if unlocated: print("PASSAGE_NOT_LOCATED (kept whole-page):", sorted(set(unlocated)))
 if reinspect:
     print("NEEDS_REINSPECTION (not transferred to the generation's copy):", len(reinspect))
     for r in reinspect: print("  ", json.dumps(r))

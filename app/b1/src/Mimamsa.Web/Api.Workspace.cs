@@ -48,7 +48,7 @@ public static partial class Api
                     passage_id = r.PassageId, omitted_as_printed = r.Omitted,
                     // Codex review of PR #75: OCR text (QuotingPermitted=false) is never shown as a printed excerpt;
                     // V3A-03: nor is the text of a copy incomplete at source; V3A-02: nor an unbound derivative
-                    excerpt = pq ? r.Excerpt : null,
+                    excerpt = pq && r.Excerpt is not null && r.Page is int xp ? vd.QuoteText(xp, r.Excerpt) : pq ? r.Excerpt : null,
                     // R2-B1: nor text whose permission signals conflict, nor a copy of completeness not established
                     excerpt_notice = pq || r.Excerpt is null ? null
                         : pRestricted ? SourceCompleteness.RestrictedPageNotice
@@ -132,7 +132,12 @@ public static partial class Api
             else if (!d.QuotingPermitted) { b["quote_available"] = false; b["quote_notice"] = SourceCompleteness.QuoteRefusalNotice(d); }
             // R1.1 quotation policy (Codex PR 150): nor a passage on a page with a recorded defect
             else if (!d.PageQuotable(page)) { b["quote_available"] = false; b["quote_notice"] = SourceCompleteness.RestrictedPageNotice; }
-            else { b["quote_available"] = true; b["quote"] = passage.Text.Length > 1500 ? passage.Text[..1500] + "…" : passage.Text; }
+            else
+            {   // R1.1 (owner 18 Dec 2026): a withheld passage is masked; the rest of the passage is quoted
+                var qt = d.QuoteText(page, passage.Text);
+                b["quote_available"] = true; b["quote"] = qt.Length > 1500 ? qt[..1500] + "…" : qt;
+                if (qt != passage.Text) b["quote_notice"] = SourceCompleteness.PassageWithheldNotice;
+            }
         }
         return b;
     }
