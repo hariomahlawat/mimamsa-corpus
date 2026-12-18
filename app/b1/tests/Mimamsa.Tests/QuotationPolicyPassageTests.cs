@@ -175,4 +175,20 @@ public class QuotationPolicyPassageTests
         var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Agent.cs"));
         Assert.Contains("d.RestrictedPassages.Count == 0 ? null : d.QuoteText) : null;", api);
     }
+
+    [Fact]
+    public void Overlapping_spans_are_merged_so_every_defective_character_is_withheld()
+    {   // Codex PR 157: [2,9) and [4,6) used to leave "678" visible and cut into the inner marker
+        const string t = "0123456789 suffix";
+        var d = Doc(t);
+        var o = Parse(Register($"[{Row(2, 9, Hex(t))},{Row(4, 6, Hex(t))}]")).Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        Assert.Equal(2, o.PassagesRestricted);
+        Assert.Single(d.RestrictedPassages[1]);
+        var marker = "[passage withheld: numbers in the stored text differ from the page image; read page 1 of the original]";
+        Assert.Equal("01" + marker + "9 suffix", d.QuoteText(1, t));
+        var (qt, map) = d.QuotePage(1);
+        Assert.Equal("01" + marker + "9 suffix", qt);
+        Assert.Equal(qt.IndexOf("9 suffix", StringComparison.Ordinal), map(9));
+        Assert.Equal(2, map(5));                                   // inside the withheld span: the marker's start
+    }
 }

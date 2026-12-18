@@ -143,6 +143,7 @@ public sealed class QuotationPolicy
             d.RestrictedPages[e.Page] = new PageRestriction(e.Reason, e.Evidence); r++;
         }
         int pr = 0;
+        var touched = new HashSet<DocumentRecord>();
         foreach (var e in Passages)
         {
             var where = $"{e.DocId} p{e.Page} [{e.Start},{e.End})";
@@ -162,7 +163,26 @@ public sealed class QuotationPolicy
             }
             if (!d.RestrictedPassages.TryGetValue(e.Page, out var list)) d.RestrictedPassages[e.Page] = list = new List<PassageRestriction>();
             list.Add(new PassageRestriction(s0, s1, e.Reason, e.Evidence)); pr++;
+            touched.Add(d);
         }
+        // Codex PR 157: masking and the QuotePage offset map assume disjoint spans; merge overlapping entries per page
+        // (the union is withheld; the first reason is shown, every evidence kept)
+        foreach (var d in touched)
+            foreach (var page in d.RestrictedPassages.Keys.ToList())
+            {
+                var merged = new List<PassageRestriction>();
+                foreach (var sp in d.RestrictedPassages[page].OrderBy(x => x.Start).ThenBy(x => x.End))
+                {
+                    if (merged.Count > 0 && sp.Start < merged[^1].End)
+                    {
+                        var m = merged[^1];
+                        merged[^1] = m with { End = Math.Max(m.End, sp.End),
+                                              Evidence = m.Evidence.Contains(sp.Evidence) ? m.Evidence : m.Evidence + " | " + sp.Evidence };
+                    }
+                    else merged.Add(sp);
+                }
+                d.RestrictedPassages[page] = merged;
+            }
         return new Outcome(a, r, notApplied, pr);
     }
 }
