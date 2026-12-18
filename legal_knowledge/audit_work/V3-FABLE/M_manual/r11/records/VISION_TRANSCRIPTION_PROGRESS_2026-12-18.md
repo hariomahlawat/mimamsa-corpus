@@ -137,14 +137,26 @@ I ranked these 195 by:
 2. then High Court and Supreme Court documents;
 3. then density of numbers and pension, disability, percentage and amount terms.
 
-**Transcribed so far:** 1,096 pages from 135 documents, in `SCANNED_JUDGMENT_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`.
+**All 195 ranked documents are transcribed:** 1,566 pages, in `SCANNED_JUDGMENT_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`. Each page was read once, by Claude Opus 5.5, from the page image. These are AI transcriptions and have not been independently verified.
 
-- The first 120 ranked documents are complete.
-- Documents 120 to 139 are in progress.
+On these pages, the stored text lacks 16,076 of 298,876 words (5.4%) and 2,264 of 24,565 numbers (9.2%). This is a bag-of-words count against the vision text: it measures loss, not the exact error. The transcriptions carry 148 doubt marks.
 
-On these pages, the stored text lacks 13,588 of 232,018 words (5.9%) and 2,065 of 20,022 numbers (10.3%). This is a bag-of-words count against the vision text: it measures loss, not the exact error. The transcriptions carry 131 doubt marks.
+Readers copied apparent misprints as printed and listed them in the batch notes. Examples are a year printed 2027 where 2017 is meant, a citation printed "(2008) 8 SCC 6481", and order sheets saying a matter "could be heard today" where "not" appears to be missing. Two different readers, working on different pages of one document, found that last wording on seven pages. These are candidate published-source defects. They are not corrections, and none has been verified.
 
 The highest-risk 60 pages are in Verification Batch 002 (`verification/BATCH_002/`), with the Punjab and Haryana identity items.
+
+**Durable copies on Hugging Face.** Engineering uploaded four sets to the private corpus dataset. Each was re-downloaded at its own commit and compared by SHA-256:
+
+| Set | Dataset path | HF commit |
+| --- | --- | --- |
+| Preservation archive a | `derived/fable-vision-transcriptions/2026-12-18/` | `63a899f23be158bb79a957f0d61ce68a6dabcaca` |
+| Preservation archive b | `derived/fable-vision-transcriptions/2026-12-18b/` | `1aa405645345fb235fea11ae79fa0abdc7d3ff39` |
+| Verification Batch 001 | `derived/verification/batch_001/` (comparison part in `sealed/`) | `a0c75705ccf984931eaeabc9f8206c6759e9ba69` |
+| Verification Batch 002 | `derived/verification/batch_002/` (comparison part in `sealed/`) | `1fe3166dbd850bbafc7c6a8cf12209ce0669445f` |
+
+- I checked the Batch 002 checksum file on the dataset myself: it matches the four zip hashes in `verification/BATCH_002/ZIP_SHA256SUMS.txt`.
+- In archives a and b the work zip was rebuilt without four files held back for owner decision PD-HF-01, so its outer hash differs from my local zip. Each archive's `INNER_MANIFEST.csv` lists the original hash of every member.
+- Transcriptions made after archive b are going into preservation archive c, for a further upload.
 
 **Gazette pages not transcribed earlier (section 3).** All 77 have now been classified from the image, in `GAZETTE_REMAINING_PAGE_CLASSIFICATION_2026-12-18.jsonl`. The `ai_description_not_source_text` field is the reader's description, not Gazette text.
 
