@@ -182,4 +182,13 @@ public class QuotationPolicyTests
         Assert.Contains("p.page_restricted", js);
         Assert.Contains("p.completeness_not_verified", js);
     }
+    // Codex PR 150: Commander shows the page-defect warning, not the completeness message, beside a restricted-page excerpt
+    [Fact]
+    public void CommanderDiscoveryExcerptsOfARestrictedPageSayWhy()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Workspace.cs"));
+        Assert.Contains("page_restricted = pRestricted,", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "workspace.js"));
+        Assert.Contains("it.discovery_excerpt ? h(\"div\", it.page_restricted", js);
+    }
 }

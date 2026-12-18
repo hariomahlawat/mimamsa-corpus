@@ -53,7 +53,9 @@ export async function commanderPage(main, nav, id) {
             onclick: go(nav, `/g?doc=${encodeURIComponent(it.doc_id)}&section=${encodeURIComponent(it.number)}`) }, "Relationships in the graph")),
         it.excerpt ? h("div", it.completeness_not_verified ? h("p.muted.small", chip("warning", "Completeness not verified"), " Quoted from a copy whose completeness has not been verified: check the original for anything missing elsewhere.") : null,
               h("blockquote.ws-excerpt", it.excerpt))
-          : it.discovery_excerpt ? h("div", h("p.muted.small", chip("warning", "Discovery only"), " Exact text from a copy whose completeness is not established: not a quotation. Check the original page."),
+          : it.discovery_excerpt ? h("div", it.page_restricted
+              ? h("p.muted.small", chip("warning", "Page defect recorded"), " ", it.excerpt_notice || "This page has a recorded text defect and is not offered as a quotation: read the original page.")
+              : h("p.muted.small", chip("warning", "Discovery only"), " Exact text from a copy whose completeness is not established: not a quotation. Check the original page."),
               h("blockquote.ws-excerpt.discovery", it.discovery_excerpt))
           : it.excerpt_notice ? h("p.muted.ws-na", it.excerpt_notice) : null)
     : h("li.ws-prov.unavailable", { "data-provision": `${it.kind} ${it.number}` }, h("span.num", `${it.kind} ${it.number}`), h("span.muted", " not available in this library"));

@@ -57,12 +57,14 @@ public static partial class Api
                     source_incomplete = vd.SourceIncomplete, discovery_only = vd.DiscoveryOnly,
                     // Codex PR 150: an excerpt quoted under the policy's authorisation carries the completeness indicator
                     completeness_not_verified = pq && vd.CompletenessNotVerified,
+                    // Codex PR 150: a discovery excerpt shown because the page has a recorded defect (not for completeness)
+                    page_restricted = pRestricted,
                     // PE-33: the same discovery excerpt Ask shows, under the same rule (AgentDiscoveryAllowed): exact text,
                     // labelled discovery only, never a quotation
                     discovery_excerpt = (pRestricted || !vd.QuotingPermitted && AgentDiscoveryAllowed(vd)) ? r.Excerpt : null,
                     link = (string?)$"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}" }
             : new { kind = pr.Kind, number = pr.Number, found = false, doc_id = (string?)null, copy = (string?)null, instrument = (string?)null, heading = (string?)null, page = (int?)null,
-                    passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, discovery_only = false, completeness_not_verified = false, discovery_excerpt = (string?)null, link = (string?)null };
+                    passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, discovery_only = false, completeness_not_verified = false, page_restricted = false, discovery_excerpt = (string?)null, link = (string?)null };
     }
 
     static object FormHits(string query, AppServices s)
