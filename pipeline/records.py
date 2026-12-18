@@ -33,7 +33,8 @@ REFERENCE_FIELDS = ("dc.identifier.notification_reference", "dc.identifier.regul
 # "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)" -> title, number, repealing instrument
 REPEAL_TITLE = re.compile(r"^(?P<title>.+?),?\s+(?P<no>\d+)\s+of\s+(?P<year>\d{4})\s*,?\s*\(Rep\.,\s*(?P<by>[^)]+)\)\s*$")
 EXTRACT_FIELDS = ("relevance", "statutes_cited", "topics", "page_count", "text_method", "text_path", "text_quality", "needs_ocr", "pages_without_text",
-                  "ocr_confidence", "ocr_low_confidence_pages", "access_marking")
+                  "ocr_confidence", "ocr_low_confidence_pages", "access_marking",
+                  "pages_ocr_required", "ocr_pages")   # Codex PR 158: keep pending page-OCR requests and page provenance
 
 
 def md(rec: dict, key: str) -> str | None:

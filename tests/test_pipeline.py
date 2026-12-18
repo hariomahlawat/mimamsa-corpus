@@ -1,6 +1,7 @@
 """Phase 2 pipeline tests. Section data comes from the recorded real India Code pages."""
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -284,14 +285,114 @@ def test_low_confidence_pages_are_listed_not_hidden(corpus, monkeypatch):
     records.build_indiacode(corpus)
     extract.run(corpus)
     monkeypatch.setattr(ocr, "tesseract_version", lambda: "tesseract (test)")
-    monkeypatch.setattr(ocr, "ocr_page", lambda pdf, i, cache, langs, dpi: {
+    monkeypatch.setattr(ocr, "ocr_page", lambda pdf, i, cache, langs, dpi, src=None: {
         "page": i + 1, "text": "readable text" if i == 0 else "g@rb1e", "confidence": 91.0 if i == 0 else 42.0,
         "words": 2})
     stats = ocr.run(corpus)
     meta = load(corpus, "meta/act-army-1950-hi.json")
     assert meta["ocr_low_confidence_pages"] == [2, 3] and meta["text_quality"] == "suspect"
-    assert stats["low_confidence_pages"] == 2
+    assert stats["docs"]["act-army-1950-hi"]["low_confidence_pages"] == 2   # other fixture documents may add their own
     assert "p.2 (42)" in (corpus.reports / "ocr_review.md").read_text()
+
+
+# ------------------------------------------------- page-level OCR fallback (section 12, 18 Dec 2026)
+from pipeline import text_quality  # noqa: E402
+
+
+def test_fallback_flags_are_layer_defects_only():
+    """Control, private-use and (cid:NN) glyphs and ink-without-text send a page to OCR; vocabulary-type signals
+    (dotted form leaders, place-name lists) do not, because the text layer is right there."""
+    broken = "".join(chr(c) for c in range(1, 9)) * 40 + ENGLISH
+    assert "control_chars" in text_quality.page_verdict(broken)["flags"]
+    pua = "".join(chr(0xE000 + i % 50) for i in range(300)) + ENGLISH
+    assert "private_use" in text_quality.page_verdict(pua)["flags"]
+    assert "cid_glyphs" in text_quality.page_verdict("(cid:12)(cid:40)(cid:7) " * 30)["flags"]
+    leaders = "Schedule\n" + "\n".join(f"Form {i} " + "." * 60 + f" {i}" for i in range(40))
+    names = "\n".join(["Kanpur Lucknow Allahabad Meerut Agra Bareilly Jhansi Varanasi Gorakhpur Mathura"] * 12)
+    for text in (leaders, names):
+        flags = text_quality.page_verdict(text)["flags"]
+        assert not set(flags) & set(extract.OCR_FALLBACK_FLAGS), flags
+
+
+def test_a_lost_header_line_keeps_the_body_text_layer():
+    """Measured on Fable's screen: header-only pages have at most 0.22 broken glyphs and 35+ common words; lost pages
+    median 0.78 and 5. Only a substantially lost layer is replaced; a header-only loss is listed as partial."""
+    header_only = "\x01\x02\x03\x04 " * 30 + "\n" + ENGLISH * 3
+    m = text_quality.page_verdict(header_only)["metrics"]
+    assert "control_chars" in text_quality.page_verdict(header_only)["flags"] and not extract.layer_lost(m)
+    lost = "\x01\x02\x03\x04\x05" * 200 + " the court"
+    assert extract.layer_lost(text_quality.page_verdict(lost)["metrics"])
+
+
+def _scan_page(doc, text):
+    src = pymupdf.open()
+    page = src.new_page()
+    page.insert_textbox(pymupdf.Rect(60, 60, 540, 700), text, fontsize=13)
+    pix = page.get_pixmap(dpi=200)
+    out = doc.new_page(width=page.rect.width, height=page.rect.height)
+    out.insert_image(out.rect, pixmap=pix)
+
+
+def _act_with_scanned_page_2(corpus):
+    records.build_indiacode(corpus)
+    act = load(corpus, "meta/act-army-1950.json")
+    doc = pymupdf.open()
+    p1 = doc.new_page()
+    p1.insert_textbox(pymupdf.Rect(50, 50, 550, 780), "Chapter one keeps its layer.\n\n" + ENGLISH, fontsize=10)
+    _scan_page(doc, "Armed Forces Tribunal Act, 2007\n\n" + ENGLISH)
+    p3 = doc.new_page()
+    p3.insert_textbox(pymupdf.Rect(50, 50, 550, 780), "Chapter three keeps its layer.\n\n" + ENGLISH, fontsize=10)
+    raw = corpus.raw_file(act["raw_path"])
+    doc.save(raw)
+    act["sha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
+    (corpus.meta / "act-army-1950.json").write_text(json.dumps(act))
+    return act
+
+
+def test_extract_lists_a_scanned_page_inside_a_native_pdf(corpus):
+    _act_with_scanned_page_2(corpus)
+    stats = extract.run(corpus, ["act-army-1950"], redo=True)
+    meta = load(corpus, "meta/act-army-1950.json")
+    assert meta["text_method"] == "pdf_text" and meta["needs_ocr"] is False
+    assert meta["pages_ocr_required"] == [2] and meta["pages_without_text"] == [2]
+    assert stats["pages_ocr_required"] == 1 and stats["ocr_fallback_pages"]["act-army-1950"] == {"2": ["image_only"]}
+    assert validate.run(corpus, check_files=False)["errors"] == []
+
+
+def test_extract_sends_a_mostly_broken_document_to_whole_document_ocr(corpus, monkeypatch):
+    records.build_indiacode(corpus)
+    monkeypatch.setattr(extract, "ocr_fallback", lambda page, text: ["control_chars"])
+    extract.run(corpus, ["act-army-1950"], redo=True)
+    meta = load(corpus, "meta/act-army-1950.json")
+    assert meta["needs_ocr"] is True and meta["text_method"] is None and meta["pages_ocr_required"] == []
+
+
+@pytest.mark.skipif(ocr.tesseract_version() is None, reason="tesseract not installed")
+def test_ocr_reads_only_the_listed_page_and_keeps_the_text_layer_elsewhere(corpus, monkeypatch):
+    act = _act_with_scanned_page_2(corpus)
+    extract.run(corpus, ["act-army-1950"], redo=True)
+    before = (corpus.root / load(corpus, "meta/act-army-1950.json")["text_path"]).read_text()
+    stats = ocr.run(corpus, ["act-army-1950"], workers=1, langs="eng", dpi=200)
+    assert stats["errors"] == [] and stats["documents"] == 1 and stats["pages"] == 1
+    meta = load(corpus, "meta/act-army-1950.json")
+    assert meta["text_method"] == "mixed" and meta["ocr_pages"] == [2] and meta["ocr_confidence"] > 80
+    assert meta["pages_without_text"] == [] and meta["needs_ocr"] is False
+    text = (corpus.root / meta["text_path"]).read_text()
+    pages = re.split(r"\[\[page \d+\]\]\n", text)[1:]
+    old = re.split(r"\[\[page \d+\]\]\n", before)[1:]
+    assert len(pages) == 3 and pages[0] == old[0] and pages[2] == old[2]      # text layer kept, byte for byte
+    assert "Armed Forces Tribunal Act, 2007" in pages[1] and "court-martial" in pages[1]
+    cache = json.loads((corpus.data / "ocr" / "act-army-1950" / "page-0002.json").read_text())
+    assert cache["source_sha256"] == act["sha256"]
+    assert validate.run(corpus, check_files=False)["errors"] == []
+    # A rerun of extract does not undo the OCR; a cache record from another file is not reused.
+    assert extract.run(corpus, ["act-army-1950"])["kept_ocr"] == 1
+    calls = []
+    real = ocr.subprocess.run
+    monkeypatch.setattr(ocr.subprocess, "run", lambda cmd, **k: (calls.append(cmd), real(cmd, **k))[1])
+    ocr.ocr_page(corpus.raw_file(act["raw_path"]), 1, corpus.data / "ocr" / "act-army-1950" / "page-0002.json",
+                 "eng", 200, "0" * 64)
+    assert calls, "a cache record pinned to another file must be recomputed"
 
 
 # ------------------------------------------------- repealed central Acts
@@ -589,3 +690,38 @@ def test_high_court_title_is_split_into_case_number_and_parties(corpus):
     assert d["parties"] == {"petitioner": ["NIKHIL MANDAL"], "respondent": ["UNION OF INDIA & ORS."]}
     assert d["judges"] == [] and d["outcome"] is None and d["court"] == "High Court of Delhi"
     assert validate.run(corpus)["errors"] == []
+
+
+# Codex PR 158 (P1): a mixed document whose OCR pages read poorly is not rejected for lack of keywords
+@pytest.mark.parametrize("method,conf,status", [("mixed", 20.0, "not_checked"), ("ocr", 20.0, "not_checked")])
+def test_a_poorly_read_mixed_judgment_is_kept_for_a_person(tmp_path, method, conf, status):
+    paths = Paths.default(tmp_path)
+    paths.meta.mkdir(parents=True); (paths.data / "text").mkdir()
+    (paths.data / "text/sc-x.txt").write_text("[[page 1]]\nA tax dispute between a company and the revenue.\n", encoding="utf-8")
+    meta = {"doc_id": "sc-x", "doc_type": "judgment", "title": "X", "text_path": "data/text/sc-x.txt",
+            "text_method": method, "ocr_confidence": conf, "relations": [], "sha256": "0" * 64,
+            "source_url": "https://example.invalid/x.pdf", "retrieved_at": "2026-12-18T00:00:00Z", "raw_path": "data/raw/x.pdf",
+            "statutes_cited": [], "topics": []}
+    (paths.meta / "sc-x.json").write_text(json.dumps(meta), encoding="utf-8")
+    judgments.run(paths)
+    assert json.loads((paths.meta / "sc-x.json").read_text(encoding="utf-8"))["relevance"]["status"] == status
+    assert (paths.data / "text/sc-x.txt").exists()   # nothing removed
+
+
+# Codex PR 158 (P2): with a source hash, only a cache entry pinned to that exact copy is reused
+def test_page_ocr_cache_needs_the_exact_source_pin(tmp_path, monkeypatch):
+    cache = tmp_path / "page-0001.json"
+    def reread(*a, **k):
+        raise RuntimeError("re-read")
+    monkeypatch.setattr(ocr.pymupdf, "open", reread)
+    cache.write_text(json.dumps({"page": 1, "text": "old", "source_sha256": "a" * 64}), encoding="utf-8")
+    assert ocr.ocr_page(tmp_path / "x.pdf", 0, cache, "eng", 300, "a" * 64)["text"] == "old"
+    for pin in (None, "b" * 64):   # unpinned (pre-change) or another copy: recomputed, never reused
+        cache.write_text(json.dumps({"page": 1, "text": "old", **({"source_sha256": pin} if pin else {})}), encoding="utf-8")
+        with pytest.raises(RuntimeError, match="re-read"):
+            ocr.ocr_page(tmp_path / "x.pdf", 0, cache, "eng", 300, "a" * 64)
+
+
+# Codex PR 158 (P2): rebuilding records keeps pending page-OCR requests and page provenance
+def test_records_rebuild_keeps_page_ocr_fields():
+    assert {"pages_ocr_required", "ocr_pages"} <= set(records.EXTRACT_FIELDS)

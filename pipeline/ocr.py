@@ -1,4 +1,7 @@
-"""Stage 'ocr': Tesseract OCR for documents the extract stage marked needs_ocr.
+"""Stage 'ocr': Tesseract OCR for documents the extract stage marked needs_ocr, and for single pages it listed in
+pages_ocr_required (a broken or missing text layer on some pages of a native PDF). For those, only the listed pages
+are read; the other pages keep their text layer and the document becomes text_method "mixed", with ocr_pages naming
+the OCR pages. Each page cache record carries the raw file's sha256 and is not reused for a different file.
 
 Every page is rendered from the raw PDF and read with Tesseract. Per-page results are cached in
 data/ocr/<doc_id>/page-NNNN.json, so a killed run resumes where it stopped. Pages whose mean word
@@ -19,7 +22,7 @@ from pathlib import Path
 import pymupdf
 
 from .common import Paths, write_json
-from .extract import MARKING, devanagari_share
+from .extract import MARKING, devanagari_share, page_text
 
 LANGS = "hin+eng"
 DPI = 300
@@ -116,9 +119,12 @@ def merge_numbers(base: list[dict], alt: list[dict]) -> int:
     return replaced
 
 
-def ocr_page(pdf_path: Path, index: int, cache: Path, langs: str, dpi: int) -> dict:
+def ocr_page(pdf_path: Path, index: int, cache: Path, langs: str, dpi: int, source_sha: str | None = None) -> dict:
     if cache.exists():
-        return json.loads(cache.read_text(encoding="utf-8"))
+        hit = json.loads(cache.read_text(encoding="utf-8"))
+        # Codex PR 158: with a source hash, only an entry pinned to that exact copy is reused (unpinned entries re-read)
+        if source_sha is None or hit.get("source_sha256") == source_sha:
+            return hit
     with pymupdf.open(pdf_path) as pdf:
         png = render_png(pdf[index], dpi)
     def read(order: str) -> list[dict]:
@@ -135,12 +141,43 @@ def ocr_page(pdf_path: Path, index: int, cache: Path, langs: str, dpi: int) -> d
         number_fixes = merge_numbers(base, read(f"{parts[1]}+{parts[0]}"))
     text, conf, words = words_to_text(base)
     res = {"page": index + 1, "text": text, "confidence": conf, "words": words, "langs": langs, "dpi": dpi,
-           "number_fixes": number_fixes}
+           "number_fixes": number_fixes, "source_sha256": source_sha}
     cache.parent.mkdir(parents=True, exist_ok=True)
     tmp = cache.with_suffix(".part")
     tmp.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, cache)
     return res
+
+
+def _ocr_pages_only(paths: Paths, meta: dict, pdf_path: Path, n: int, cache_dir: Path, workers: int, langs: str,
+                    dpi: int, threshold: float, redo: bool) -> dict:
+    """OCR the pages listed in pages_ocr_required; keep the text layer of every other page; update meta in place."""
+    want = sorted(p for p in meta["pages_ocr_required"] if 1 <= p <= n)
+    if redo:
+        for p in want:
+            (cache_dir / f"page-{p:04d}.json").unlink(missing_ok=True)
+    src = meta.get("sha256")
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        read = list(pool.map(lambda p: ocr_page(pdf_path, p - 1, cache_dir / f"page-{p:04d}.json", langs, dpi, src), want))
+    by_page = {r["page"]: r for r in read}
+    with pymupdf.open(pdf_path) as pdf:
+        texts = [by_page[i + 1]["text"] if i + 1 in by_page else page_text(pdf[i])[0] for i in range(n)]
+    full = "\n".join(f"[[page {i + 1}]]\n{t}\n" for i, t in enumerate(texts))
+    target = paths.text / f"{meta['doc_id']}.txt"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(full, encoding="utf-8")
+    confs = [r["confidence"] for r in read if r["confidence"] is not None]
+    low = [r["page"] for r in read if r["confidence"] is not None and r["confidence"] < threshold]
+    blank_ocr = {r["page"] for r in read if r["words"] == 0}
+    kept_blank = [p for p in (meta.get("pages_without_text") or []) if p not in by_page]
+    meta.update({
+        "text_method": "mixed", "text_path": f"data/text/{meta['doc_id']}.txt", "needs_ocr": False, "ocr_pages": want,
+        "ocr_confidence": round(sum(confs) / len(confs), 1) if confs else None, "ocr_low_confidence_pages": low,
+        "pages_without_text": sorted(set(kept_blank) | blank_ocr),
+        "text_quality": "suspect" if low else meta.get("text_quality"),
+    })
+    meta.setdefault("field_provenance", {})["text_method"] = "rule"
+    return {"pages": read, "low": low}
 
 
 def run(paths: Paths, only: list[str] | None = None, *, workers: int = 4, langs: str = LANGS, dpi: int = DPI,
@@ -152,7 +189,9 @@ def run(paths: Paths, only: list[str] | None = None, *, workers: int = 4, langs:
     review: list[str] = []
     for path in sorted(paths.meta.glob("*.json")):
         meta = json.loads(path.read_text(encoding="utf-8"))
-        wanted = meta.get("needs_ocr") or (redo and meta.get("text_method") == "ocr")
+        partial = (bool(meta.get("pages_ocr_required")) and not meta.get("needs_ocr")
+                   and (meta.get("text_method") == "pdf_text" or (redo and meta.get("text_method") == "mixed")))
+        wanted = meta.get("needs_ocr") or (redo and meta.get("text_method") == "ocr") or partial
         if not wanted or (only and meta["doc_id"] not in only) or meta.get("mime_type") != "application/pdf":
             continue
         doc_id = meta["doc_id"]
@@ -160,11 +199,28 @@ def run(paths: Paths, only: list[str] | None = None, *, workers: int = 4, langs:
         with pymupdf.open(pdf_path) as pdf:
             n = len(pdf)
         cache_dir = paths.data / "ocr" / doc_id
+        if partial:
+            try:
+                res = _ocr_pages_only(paths, meta, pdf_path, n, cache_dir, workers, langs, dpi, threshold, redo)
+            except Exception as e:
+                stats["errors"].append(f"{doc_id}: {type(e).__name__}: {e}")
+                continue
+            write_json(path, meta)
+            stats["documents"] += 1
+            stats["pages"] += len(res["pages"])
+            stats["low_confidence_pages"] += len(res["low"])
+            stats["docs"][doc_id] = {"pages": len(res["pages"]), "mixed": True, "mean_confidence": meta["ocr_confidence"],
+                                     "low_confidence_pages": len(res["low"])}
+            if res["low"]:
+                review.append(f"## {doc_id} — {meta['title']}\n\nOCR pages {meta['ocr_pages']}; below {threshold:.0f}: "
+                              + ", ".join(f"p.{p['page']} ({p['confidence']:.0f})" for p in res["pages"] if p["page"] in res["low"]) + "\n")
+            continue
         if redo and cache_dir.exists():
             shutil.rmtree(cache_dir)
         try:
             with ThreadPoolExecutor(max_workers=workers) as pool:
-                pages = list(pool.map(lambda i: ocr_page(pdf_path, i, cache_dir / f"page-{i + 1:04d}.json", langs, dpi),
+                src = meta.get("sha256")
+                pages = list(pool.map(lambda i: ocr_page(pdf_path, i, cache_dir / f"page-{i + 1:04d}.json", langs, dpi, src),
                                       range(n)))
         except Exception as e:
             stats["errors"].append(f"{doc_id}: {type(e).__name__}: {e}")
