@@ -137,7 +137,16 @@ I ranked these 195 by:
 2. then High Court and Supreme Court documents;
 3. then density of numbers and pension, disability, percentage and amount terms.
 
-**Transcribed so far:** 60 documents, 517 pages, in `SCANNED_JUDGMENT_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`. On these pages, the stored text lacks 8,114 of 117,753 words (6.9%) and 1,198 of 10,551 numbers (11.4%). This is a bag-of-words count against the vision text: it measures loss, not the exact error. The transcriptions carry 55 doubt marks and 1 illegible mark. The remaining 135 documents are listed in the scratch ranking.
+**Transcribed so far:** 80 documents, 663 pages, in `SCANNED_JUDGMENT_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`. On these pages, the stored text lacks 10,730 of 148,062 words (7.2%) and 1,532 of 12,987 numbers (11.8%). This is a bag-of-words count against the vision text: it measures loss, not the exact error. The transcriptions carry 90 doubt marks. The remaining 115 documents are listed in the scratch ranking.
+
+**Gazette pages not transcribed earlier (section 3).** All 77 have now been classified from the image, in `GAZETTE_REMAINING_PAGE_CLASSIFICATION_2026-12-18.jsonl`. The `ai_description_not_source_text` field is the reader's description, not Gazette text.
+
+- 6 are blank.
+- 1 is English only: a note listing the principal rules and the amending notifications. It is now transcribed.
+- 27 are Hindi or bilingual pages of the Army Rules amendments themselves. Their English text was already transcribed from the facing pages; I checked that the amended rules each page names (for example the 1993 changes to rules 16A, 22, 59A and 170, and the new Forms 1-A and 1-B) are present in the English transcription. They are deferred as duplicates.
+- 43 are Hindi or bilingual pages of unrelated Ministry of Defence recruitment rules printed in the same Gazette issue. They are deferred as outside scope. Any English on them (mostly running heads) has been transcribed.
+
+No page was found to carry Army Rules material that exists only in Hindi, so no Hindi transcription was needed. This is an AI classification and has not been independently verified.
 
 ## 6. Fresh-60 results by arm (key released by engineering after the grades were fixed)
 
