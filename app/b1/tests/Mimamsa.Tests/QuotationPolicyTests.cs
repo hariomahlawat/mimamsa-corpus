@@ -142,4 +142,13 @@ public class QuotationPolicyTests
         Assert.Equal([41, 42, 43], seg.PagesSpanned(3, 9));
         Assert.Equal([43], seg.PagesSpanned(8, 12));
     }
+    // Codex PR 150: the Commander excerpt of an authorised copy carries the completeness indicator, rendered by workspace.js
+    [Fact]
+    public void CommanderExcerptsCarryTheCompletenessIndicator()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Workspace.cs"));
+        Assert.Contains("completeness_not_verified = pq && vd.CompletenessNotVerified", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "workspace.js"));
+        Assert.Contains("it.completeness_not_verified ?", js);
+    }
 }
