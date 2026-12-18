@@ -104,7 +104,7 @@ The owner agreed that the 1954 Gazette is right on r.23(3) and on rule 54. The o
 | r.204 heading | A heading slip. Rule 203 sits under s.169 (execution of imprisonment) and rule 204 under s.179 (pardon and remission). The typed body of rule 204 itself says "section 179", and Army Act s.179 names "the prescribed officer". | Annotation only. |
 | r.160(3) | The current text omits "or abstract", by S.R.O. 17(E) of 1993, item 29. The typed copy missed this amendment, and the Gazette's "summary of abstract" is a misprint. | Amendment status note. |
 | r.201 | The Gazette's "confirming officer" is retained (owner, superseding the earlier note). The commanding officer and the confirming officer can be different officers. "Commanding officer" could point to the wrong authority for a petition after confirmation. Consistent with Army Act s.164(2), which refers to an officer superior in command to the one who confirmed. | Same as r.23(3). |
-| r.80(2) "under jurisdiction" | The owner says the typed copy is current. | None. |
+| r.80(2) "under jurisdiction" | The owner decided later the same day to use the Gazette's "officers under instruction". The typed wording is a slip: the compilation's own note to rule 80 refers to officers under instructions. | Same as r.23(3). |
 | r.54(4) "or abstract" | Explained by the 1993 amendment, item 13. | None. |
 | The other 40 rows | The Gazette reading is supported by two independent readings; these are typed-copy slips. | Annotation that shows the Gazette reading. |
 
@@ -123,7 +123,7 @@ The five differences:
    - the review chose the Gazette independently;
    - the typed compilation contradicts itself. Its note 2 to rule 80 (typed PDF p126) says the officers under instructions should be present in closed court, and a note at p81 also refers to them. "Under jurisdiction" appears only in r.80(2).
 
-   The treatment stays NONE until the owner decides.
+   **Owner decision (later):** use the Gazette wording. Treatment: SOURCE_ATTRIBUTED_CORRECTION_DISPLAY.
 2. **r.54(4) "character".** The review cites an India Code copy reading "defence". That PDF is byte-identical to the held typed copy (sha256 `48f52219…`), so it is the same document and not independent evidence. The same compilation gives the parallel provision at p155 as "witnesses as to his character". No held amendment changes these words, so the owner-concurred Gazette reading stands.
 3. **r.54 "or abstract".** The review's open question is answered by S.R.O. 17(E) of 1993, item 13. The typed omission is the amended text.
 4. **r.160(3).** Both agree that the Gazette's "summary of abstract" is a misprint. As a further point, item 29 of the same 1993 notification later omitted "or abstract", so the right reading depends on the date in issue.
