@@ -110,6 +110,27 @@ The owner agreed that the 1954 Gazette is right on r.23(3) and on rule 54. The o
 
 No passage needs to be blocked once the correction display exists. "VERIFIED_WITH_CORRECTIONS" for r.23(3) and r.54(4) rests on the owner's concurrence and is a technical check, not legal validation. Production integration still follows the approval and signing route, which remains on HOLD.
 
+## The 46-row review (18 December, evening)
+
+- **Package:** `MIMAMSA_Army_Rules_46_Review.zip`, sha256 `a437f4fc08043b71551f905f001019ac13b6c09e3e2d78375e84ee2a2fa61ba1`. It is preserved unchanged in the private data area.
+- **What it holds:** one decision for each of the 46 rows, with 46 image extracts.
+- **Coverage:** every row matched. On 41 rows it agrees with this register.
+
+The five differences:
+
+1. **r.80(2) "under instruction".** The review chooses the Gazette reading, whereas the owner's earlier note keeps the typed copy. Fable recommends the Gazette reading and puts the point to the owner, on three grounds:
+   - the 1954 Gazette image reads "instruction";
+   - the review chose the Gazette independently;
+   - the typed compilation contradicts itself. Its note 2 to rule 80 (typed PDF p126) says the officers under instructions should be present in closed court, and a note at p81 also refers to them. "Under jurisdiction" appears only in r.80(2).
+
+   The treatment stays NONE until the owner decides.
+2. **r.54(4) "character".** The review cites an India Code copy reading "defence". That PDF is byte-identical to the held typed copy (sha256 `48f52219…`), so it is the same document and not independent evidence. The same compilation gives the parallel provision at p155 as "witnesses as to his character". No held amendment changes these words, so the owner-concurred Gazette reading stands.
+3. **r.54 "or abstract".** The review's open question is answered by S.R.O. 17(E) of 1993, item 13. The typed omission is the amended text.
+4. **r.160(3).** Both agree that the Gazette's "summary of abstract" is a misprint. As a further point, item 29 of the same 1993 notification later omitted "or abstract", so the right reading depends on the date in issue.
+5. **r.23(1) article "the".** The review keeps both variants for retrieval. This is compatible with annotation.
+
+**Practice point adopted from the review.** A correction display must quote the Gazette passage verbatim, from the Gazette transcription. It must not splice a corrected fragment into the typed text.
+
 ## Files
 
 - `ARMY_RULES_ASTRA_B001_RECONCILIATION_2026-12-18.jsonl`: one row per Astra pair (36), plus one row per unsampled Fable meaning-changing record (10), giving 46 rows. Each row carries:
