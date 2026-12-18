@@ -9,7 +9,8 @@ the exact copies a generation serves. The screen is NATIVE_TEXT_INTEGRITY_SCREEN
 
 The gate reads the raw PyMuPDF text layer, as pipeline.extract does at ingestion. For every page it sends, the served
 page text of the generation is also checked (Fable review, 18 Dec): a page whose raw layer is lost but whose served
-text is sound (control and private-use characters under 2%, 30 or more letters) is reported as
+text is sound (control and private-use characters under 2%, 30 or more letters, and at least half the document's median
+readable words per page, so a clean header above a lost page does not pass) is reported as
 RAW_LAYER_LOST_SERVED_TEXT_SOUND. At ingestion such a page is rightly sent to OCR (the extractor's own text would be
 junk), but in the existing corpus it is already recovered and is neither a loss nor a vision-queue candidate.
 """
@@ -51,11 +52,15 @@ def served_pages(tree: Path, text_path: str) -> dict[int, str]:
     return out
 
 
-def served_sound(text: str | None) -> bool:
+WORD = re.compile(r"[A-Za-z]{2,}")
+
+
+def served_sound(text: str | None, median_words: float = 0.0) -> bool:
     if not text:
         return False
     bad = sum(1 for c in text if (unicodedata.category(c) in ("Cc", "Co") and c not in "\n\t\r") or c == "\ufffd")
-    return bad / len(text) < 0.02 and sum(c.isalpha() for c in text) >= 30
+    return (bad / len(text) < 0.02 and sum(c.isalpha() for c in text) >= 30
+            and len(WORD.findall(text)) >= 0.5 * median_words)   # coverage: a clean header alone does not pass
 
 
 def main(tree: Path, screen: Path, out: Path, control_n: int = 2000) -> int:
@@ -95,8 +100,10 @@ def main(tree: Path, screen: Path, out: Path, control_n: int = 2000) -> int:
                 gate = [f for f in flags if not f.startswith("partial:")]
                 if gate and served is None:
                     served = served_pages(tree, text_paths[doc_id]) if text_paths.get(doc_id) else {}
+                    counts = sorted(len(WORD.findall(t)) for t in served.values())
+                    median = counts[len(counts) // 2] if counts else 0
                 res.append({"doc_id": doc_id, "page": page, "finding": finding, "gate": gate, "partial": partial,
-                            "served_sound": bool(gate) and served_sound((served or {}).get(page))})
+                            "served_sound": bool(gate) and served_sound((served or {}).get(page), median)})
     summary = {}
     for finding in sorted({r["finding"] for r in res}):
         sel = [r for r in res if r["finding"] == finding]

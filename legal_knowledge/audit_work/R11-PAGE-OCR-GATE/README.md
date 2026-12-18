@@ -24,7 +24,7 @@ others from the text layer, and sets `text_method: mixed` (schema fields added).
 | Short page, little ink | 40 | 14 | 0 | keep |
 | Hindi legacy encoding | 40 | 29 | 9 | not scored |
 | Other heuristic flag, not examined | 244 | 0 | 0 | not scored |
-| All other pages (not flagged by Fable) | 68,975 | 327 (310 with sound served text) | 1 | keep |
+| All other pages (not flagged by Fable) | 68,975 | 327 (245 with sound served text) | 1 | keep |
 
 - Recall on Fable's 435 lost English pages: 95.4% sent, 99.3% sent or listed; 3 missed (identifiers in the JSON).
 - Pages Fable did not flag: 327 of 68,975 sent (0.47%). **Correction (Fable review, 18 Dec):** an earlier version of
@@ -32,13 +32,16 @@ others from the text layer, and sets `text_method: mixed` (schema fields added).
   existing corpus. Their raw PyMuPDF layer is font-encoded junk, but the text the generation serves for them is sound;
   Fable's screen read the served text and rightly passed them. Fable's Tesseract check of 12 such pages: the served text
   recovers 96-100% of Tesseract's words on 11.
-- The validator now checks the served text of every page it sends (control or private-use characters under 2%, at least
-  30 letters). Of the 327: 310 are RAW_LAYER_LOST_SERVED_TEXT_SOUND and 17 (`image_only`, near-empty pages) are not.
-  Rate of sent pages whose served text is unsound: 0.02%.
-- At ingestion the gate is still right for those 310 pages: `pipeline/extract.py` reads the same raw PyMuPDF layer and
-  would store the junk. In the existing corpus they are already recovered: they are not vision-queue candidates.
-- The soundness check detects garbage, not missing words. CWP-15171-2024 p5 passes it, but Fable's Tesseract
-  comparison recovered 13 of 36 words. It is listed for a person to look at.
+- The validator now checks the served text of every page it sends: control or private-use characters under 2%, at
+  least 30 letters, and (Fable's second review) at least half the document's median readable words per page, so a clean
+  header or stamp above a lost page does not pass. With the coverage test, none of Fable's 435 lost pages or 48
+  non-English pages counts as recovered (23 and 24 had passed the first, cruder check on a short clean header).
+  Of the 327 unflagged pages sent: 245 have sound served text (RAW_LAYER_LOST_SERVED_TEXT_SOUND: 242 control-character
+  pages and 3 `image_only`); 82 do not (28 control-character pages and 54 near-empty `image_only` pages). The 28 are
+  review leads (some may simply be short closing pages below the document median); they are identified in the JSON.
+- At ingestion the gate is still right for those 245 pages: `pipeline/extract.py` reads the same raw PyMuPDF layer and
+  would store the junk. In the existing corpus the 245 are already recovered and are not vision-queue candidates.
+- CWP-15171-2024 p5 (Fable's Tesseract comparison: 13 of 36 words) now fails the coverage test and is a review lead.
 - Blank and short pages sent (`image_only`) are harmless: OCR of a near-empty page adds nothing wrong.
 
 ## Not done here
