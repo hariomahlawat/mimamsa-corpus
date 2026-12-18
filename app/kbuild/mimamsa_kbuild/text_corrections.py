@@ -29,7 +29,7 @@ Rules (fail closed, never silently):
   - text that may not be published in the public repository is refused at parse time (Regulations, Manual wording).
   - EXPERIMENT entries (provisional candidates, e.g. unverified vision transcriptions measured before any approval) are
     applied ONLY by an isolated development build: spec release signing_mode DEVELOPMENT and a release_id containing
-    "-EXP-". Any other spec that pins a register containing an EXPERIMENT entry is refused (fail closed), so provisional
+    "-exp-". Any other spec that pins a register containing an EXPERIMENT entry is refused (fail closed), so provisional
     text can never reach a release or signed production build. EXPERIMENT is not approval and records no verification.
 The raw original and its extracted text are never modified (they stay in the canonical dataset; this register pins the
 original page text by hash). Withdrawing a correction is removing (or superseding) its entry and re-pinning.
@@ -54,7 +54,7 @@ VERIFICATIONS = frozenset({"HUMAN_VERIFIED_AGAINST_PAGE_IMAGE", "INDEPENDENT_AI_
 UNVERIFIED = "NOT_INDEPENDENTLY_VERIFIED"   # may be recorded (PROPOSED) but never approved
 STATES = frozenset({"APPROVED", "PROPOSED", "EXPERIMENT"})
 EXPERIMENT = "EXPERIMENT"
-EXPERIMENT_MARK = "-EXP-"
+EXPERIMENT_MARK = "-exp-"   # release ids are lower case (BUILD_SPEC_SCHEMA)
 # never committed to the public repository (owner disclosure rules): such corrections need the private store (not v1)
 _NO_PUBLIC_TEXT = re.compile(r"^(regulations-|miml|mml-|manual-)")
 _SHA = re.compile(r"[0-9a-f]{64}")
@@ -188,7 +188,7 @@ def issues(reg) -> list[str]:
 
 
 def experimental(spec: dict) -> bool:
-    """An isolated development measurement build: development signing and a release_id marked -EXP-."""
+    """An isolated development measurement build: development signing and a release_id marked -exp-."""
     rel = spec.get("release") or {}
     return rel.get("signing_mode") == "DEVELOPMENT" and EXPERIMENT_MARK in str(rel.get("release_id") or "")
 

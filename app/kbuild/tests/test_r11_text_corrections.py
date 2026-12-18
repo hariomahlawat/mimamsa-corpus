@@ -249,9 +249,9 @@ def _spec(release_id, signing="DEVELOPMENT"):
 
 
 def test_only_an_isolated_development_build_is_experimental():
-    assert tc.experimental(_spec("R16-mkr3d-EXP-x"))
+    assert tc.experimental(_spec("R16-mkr3d-exp-18-20261218-0123abcd"))
     assert not tc.experimental(_spec("R16-mkr3d-0b5b2384-20261217-b9663081"))
-    assert not tc.experimental(_spec("R16-mkr3d-EXP-x", signing="PRODUCTION"))
+    assert not tc.experimental(_spec("R16-mkr3d-exp-18-20261218-0123abcd", signing="PRODUCTION"))
 
 
 def test_experiment_entries_refuse_any_other_build():

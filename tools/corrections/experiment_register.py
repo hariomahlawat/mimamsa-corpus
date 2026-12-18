@@ -10,7 +10,7 @@ its transcription_sha256. An entry is written only when:
   - the doc may carry public text (TC-1 refuses Regulations and Manual sources) and the text holds no page marker;
   - the transcription differs from the page text this generation extracted (pinned by its sha256; "" for a missing page).
 Every entry is state EXPERIMENT, verification NOT_INDEPENDENTLY_VERIFIED: never an approval. The register is accepted
-only by a spec with signing_mode DEVELOPMENT and a release_id containing -EXP- (text_corrections.experimental); any
+only by a spec with signing_mode DEVELOPMENT and a release_id containing -exp- (text_corrections.experimental); any
 other build that pins it is refused. Skipped rows are listed on stdout with the reason. Deterministic: same inputs,
 same bytes. The register holds transcribed judgment text: keep it local; do not commit it.
 """
