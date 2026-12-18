@@ -206,4 +206,19 @@ public class QuotationPolicyPassageTests
         d.RestrictedPages[2] = new PageRestriction("TEXT_DIFFERS_FROM_PAGE_IMAGE", "e");
         Assert.Null(d.QuotableExcerpt(2, "Page two is unaffected."));    // a page restricted whole is not quoted
     }
+
+    [Fact]
+    public void A_truncated_stored_quotation_still_has_a_span_cut_at_its_edge_withheld()
+    {   // Codex PR 157: the graph stores whitespace-collapsed quotes cut at 400 characters with "…"
+        const string t = "Applicant\nserved in QA-20/2023 for twelve years.";
+        var d = Doc(t);
+        int s = t.IndexOf("QA-20", StringComparison.Ordinal);
+        Parse(Register($"[{Row(s, s + 10, Hex(t))}]")).Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        var stored = "Applicant served in QA-20/2" + "…";               // collapsed, truncated inside the withheld span
+        var q = d.QuotableExcerpt(1, stored)!;
+        Assert.DoesNotContain("QA-20", q);
+        Assert.StartsWith("Applicant served in [passage withheld:", q);
+        Assert.EndsWith("…", q);
+        Assert.Equal("…for twelve years.", d.QuotableExcerpt(1, "…for twelve years."));   // unaffected wording kept
+    }
 }

@@ -153,6 +153,14 @@ public sealed class DocumentRecord
     public string QuoteText(int page, string text, int? sourceStart = null)
     {
         if (!RestrictedPassages.TryGetValue(page, out var spans) || spans.Count == 0 || string.IsNullOrEmpty(text)) return text;
+        // Codex PR 157: a stored quotation truncated with "…" (graph, dossier rows) is masked without its truncation marks,
+        // so a withheld span cut at the excerpt's edge is still recognised; the marks are restored afterwards
+        if (text.Length > 1 && (text[0] == '…' || text[^1] == '…'))
+        {
+            bool lead = text[0] == '…', trail = text[^1] == '…';
+            var core = text[(lead ? 1 : 0)..(trail ? ^1 : ^0)];
+            if (core.Length > 0) return (lead ? "…" : "") + QuoteText(page, core, null) + (trail ? "…" : "");
+        }
         var full = Pages.TryGetValue(page, out var pt) ? pt.Text : null;
         // Codex PR 157: locate the excerpt by its source offset when the caller has one; otherwise only when it occurs
         // exactly once on the page. An ambiguous or reformatted excerpt (collapsed whitespace, joined hard wraps) is
