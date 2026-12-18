@@ -57,6 +57,7 @@ def test_ambiguous_wording_keeps_the_whole_page_restricted(tmp_path):
     assert [p["page"] for p in reg["page_restrictions"] if p["page"] != 41] == [3]   # found twice: not located, page restricted whole
 
 
+
 def _recon(tmp: Path, rows: list[dict]) -> str:
     p = tmp / "recon.jsonl"
     p.write_text("".join(json.dumps(dict(doc_id="rules-army-rules-1954", typed_source_copy_sha256=HELD,
@@ -64,24 +65,21 @@ def _recon(tmp: Path, rows: list[dict]) -> str:
     return str(p)
 
 
-def test_reconciliation_rows_from_astra_are_withheld_by_their_typed_reading(tmp_path):
-    rows = [{"typed_pdf_page": 3, "provision": "r.5(3)", "category": "NEW_BY_ASTRA", "misleading_if_quoted": True,
-             "astra_typed_reading": "The charge shall"},                       # two words, twice on the page: both withheld
-            {"typed_pdf_page": 2, "provision": "r.4", "category": "NEW_BY_ASTRA", "misleading_if_quoted": False,
-             "astra_typed_reading": "Effect"},                                  # not misleading: quotation by default
-            {"typed_pdf_page": 2, "provision": "r.4", "category": "CORROBORATED", "misleading_if_quoted": True,
-             "astra_typed_reading": "Nothing"}]                                 # already restricted from the comparison
+def test_reconciliation_withholds_only_the_overlay_rows_and_lifts_the_rest(tmp_path):
+    rows = [{"typed_pdf_page": 3, "provision": "r.5", "recommended_treatment": "SOURCE_ATTRIBUTED_CORRECTION_DISPLAY",
+             "astra_typed_reading": "Charge.", "astra_gazette_reading": "Charges."},
+            {"typed_pdf_page": 2, "provision": "r.4", "recommended_treatment": "ANNOTATION_SHOW_GAZETTE_READING",
+             "astra_typed_reading": "change"},
+            {"typed_pdf_page": 2, "provision": "r.4", "recommended_treatment": "NONE", "astra_typed_reading": "order"}]
     (tmp_path / "x").mkdir()
     reg = _run(tmp_path, [R4], "--passages", "--reconciliation", _recon(tmp_path / "x", rows))
-    got = [(q["page"], (P2 if q["page"] == 2 else P3)[q["start"]:q["end"]]) for q in reg["passage_restrictions"]]
-    assert got == [(2, "render invalid any change, warrant, order, proceedings"), (3, "The charge shall"), (3, "The charge shall")]
-    assert [p["page"] for p in reg["page_restrictions"] if p["page"] != 41] == []
+    assert [(q["page"], P3[q["start"]:q["end"]]) for q in reg["passage_restrictions"]] == [(3, "Charge.")]
+    assert reg["page_restrictions"] == []   # the comparison's r.4 passage and the built-in p41 entry are lifted
 
 
-def test_reconciliation_one_word_reading_found_twice_restricts_the_page(tmp_path):
-    rows = [{"typed_pdf_page": 3, "provision": "r.5", "category": "NEW_BY_ASTRA", "misleading_if_quoted": True,
-             "astra_typed_reading": "charge"}]
+def test_reconciliation_overlay_row_not_located_restricts_the_page(tmp_path):
+    rows = [{"typed_pdf_page": 3, "provision": "r.5", "recommended_treatment": "SOURCE_ATTRIBUTED_CORRECTION_DISPLAY",
+             "astra_typed_reading": "The charge shall be read"}]          # twice on the page
     (tmp_path / "x").mkdir()
     reg = _run(tmp_path, [], "--passages", "--reconciliation", _recon(tmp_path / "x", rows))
-    assert [p["page"] for p in reg["page_restrictions"] if p["page"] != 41] == [3]
-    assert reg["passage_restrictions"] == []
+    assert [p["page"] for p in reg["page_restrictions"]] == [3] and reg["passage_restrictions"] == []
