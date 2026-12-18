@@ -12,7 +12,7 @@ Status: an AI reconciliation by Fable. It is not human legal review, and no corr
   - `stage1.jsonl` (138 observation records);
   - `SHA256SUMS.txt`;
   - `index.html`.
-- **Where it is kept:** the original is stored byte-for-byte, with a checksum file for the extracted members, in the private data area (`verification/astra_b001_source_review/`). It is not committed here because it holds binaries and page images; a private HF upload is requested from Opus.
+- **Where it is kept:** the original is stored byte-for-byte, with a checksum file for the extracted members, in the private data area (`verification/astra_b001_source_review/`). It is not committed here because it holds binaries and page images. It has been uploaded unchanged to the private HF dataset at `verification/astra/batch_001_source_review/`, commit e9e50391fae5d8a0d3231ea9d087348e8e663df1, with INNER_MANIFEST.csv, README.md and SHA256SUMS alongside it. Opus Engineering re-downloaded it at that pinned commit and reported 0 mismatches.
 - **Coverage of the 138 records:**
 
   | Document | Records |
