@@ -83,7 +83,7 @@ sealed class ServedEvidenceSource(AppServices s, HttpContext ctx) : IClaimEviden
         if (d is null || d.CopySha != copySha256 || !d.Pages.TryGetValue(page, out var pt)) return null;
         bool servable = !s.BoundaryExcludedNow(ctx, d.DocId, d.CopySha);
         // review B1: the app's single quotation gate (OCR derivative, discovery-only, unbound, identity) plus the marking
-        return new SourcePage(d.DocId, d.CopySha, page, pt.Text, servable, d.QuotingPermitted && d.AccessMarking is null, d.Title ?? d.DocId,
+        return new SourcePage(d.DocId, d.CopySha, page, pt.Text, servable, d.PageQuotable(page) && d.AccessMarking is null, d.Title ?? d.DocId,
                               pt.LowConfidence || pt.Method == "ocr");
     }
 }
@@ -99,6 +99,12 @@ public static partial class Api
     internal static bool AgentDiscoveryAllowed(Mimamsa.Core.Generation.DocumentRecord d) =>
         !d.QuotingPermitted && d.DiscoveryOnly && !d.SourceIncomplete && d.DerivativeQuotingPermitted && !d.QuotePermissionConflict
         && d.DerivativeBound && d.AccessMarking is null;
+
+    /// Discovery text of this page may be delivered: the copy is discovery-only (AgentDiscoveryAllowed), or it is quotable
+    /// and this page carries a recorded defect (QuotationPolicy page restriction; Fable on 5396: without this, a restricted
+    /// page in the evidence withheld the whole reply as "sources changed").
+    internal static bool DiscoveryDeliverable(Mimamsa.Core.Generation.DocumentRecord d, int page) =>
+        AgentDiscoveryAllowed(d) || d.AccessMarking is null && d.PageRestrictedOnly([page]);
 
     static void MapAgent(WebApplication app, ResearchAgentHost host)
     {
@@ -146,7 +152,8 @@ public static partial class Api
                 return s.Search.AgentCandidates(query, k, Admit, q).Select(pi => ix.Passages[pi]).ToList();
             }
             AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)) && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
-                ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d), d.IsCaseLaw) : null;
+                ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d), d.IsCaseLaw,
+                               d.RestrictedPages.Count == 0 ? null : d.RestrictedPages.Keys.ToHashSet()) : null;
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
             var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, host.Experiment.ReserveJudgments), served) { Progress = Stage };
@@ -165,7 +172,7 @@ public static partial class Api
             // owner 2026-12-15: the FULL discovery-eligibility predicate is re-evaluated at delivery (visible, same copy,
             // AgentDiscoveryAllowed, not boundary-excluded), then the text identity and servability of the served page
             bool DiscoveryStillEligible(EvidenceItem e) =>
-                s.VisibleDocument(e.DocId) is { } dv && dv.CopySha == e.CopySha256 && AgentDiscoveryAllowed(dv)
+                s.VisibleDocument(e.DocId) is { } dv && dv.CopySha == e.CopySha256 && DiscoveryDeliverable(dv, e.Page)
                 && !s.BoundaryExcludedNow(ctx, dv.DocId, dv.CopySha)
                 && ResearchAgent.DiscoveryTextMatches(served, e.DocId, e.CopySha256, e.Page, e.Start, e.End, e.Text);
             bool discoveryOk = evidence.Where(e => e.Kind == EvidenceKind.DISCOVERY).All(DiscoveryStillEligible);
@@ -208,6 +215,8 @@ public static partial class Api
                     text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
                     text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em, continues = e.Continues,
+                    completeness_not_verified = s.Generation.Documents.GetValueOrDefault(e.DocId) is { CompletenessNotVerified: true },
+                    page_restricted = s.Generation.Documents.GetValueOrDefault(e.DocId)?.RestrictedPages.GetValueOrDefault(e.Page)?.Reason,
                     law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 }),
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },

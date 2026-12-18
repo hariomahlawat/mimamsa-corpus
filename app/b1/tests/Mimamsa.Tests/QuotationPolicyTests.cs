@@ -1,0 +1,215 @@
+// R1.1 owner policy 2026-12-17: "Quotation by default, restriction by demonstrated exception". The source-pinned register
+// lifts only the completeness-not-established refusal for an exact copy, never any other refusal; whole-work inference
+// still needs established completeness; restricted pages of an exact copy are not offered as quotations.
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json.Nodes;
+using Mimamsa.Core.Generation;
+using Mimamsa.Web;
+
+namespace Mimamsa.Tests;
+
+public class QuotationPolicyTests
+{
+    static readonly string ShaA = new('a', 64), ShaB = new('c', 64);
+    const string Basis = "OWNER_2026-12-17_ARMY_RULES_CONDITIONAL_QUOTATION";
+
+    static DocumentRecord Doc(string id, string sha, string? completeness = "NOT_CHECKED", bool v1Flag = true, string? integrity = null)
+    {
+        var d = new DocumentRecord
+        {
+            DocId = id, DocType = "rules", CopySha = sha, Provenance = new JsonObject(), Restriction = new JsonObject(), FieldOrigin = new JsonObject(),
+            StatusAxes = integrity is null ? new JsonObject() : new JsonObject { ["source_integrity"] = new JsonObject { ["value"] = integrity } },
+            Completeness = completeness, DerivativeId = id + "@p/1", DerivativeTextSha = new string('b', 64), DerivativeQuotingPermitted = v1Flag,
+            TextBinding = "NOT_C16_GOVERNED",
+        };
+        d.Pages[1] = new PageText(1, "Rule 1. text", "pdf_text", false, null);
+        d.Pages[2] = new PageText(2, "Rule 23. text", "pdf_text", false, null);
+        return d;
+    }
+
+    static byte[] Register(string docs, string pages = "[]") => Encoding.UTF8.GetBytes(
+        $$"""{"format":"mimamsa-quotation-policy/1","owner_decision":"2026-12-17 quotation by default","document_authorisations":{{docs}},"page_restrictions":{{pages}}}""");
+    static string DocRow(string id, string sha, string basis = Basis) => $$"""{"doc_id":"{{id}}","sha256":"{{sha}}","basis":"{{basis}}","evidence":"owner policy"}""";
+    static QuotationPolicy Parse(byte[] b) => QuotationPolicy.Parse(b, Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant());
+
+    [Fact]
+    public void An_authorised_unchecked_copy_is_quoted_with_the_indicator_but_supports_no_whole_work_inference()
+    {
+        var d = Doc("rules-army-1954", ShaA);
+        Assert.False(d.QuotingPermitted);
+        Assert.Equal(SourceCompleteness.RefusalNotEstablished, d.QuoteRefusal);
+        var o = Parse(Register($"[{DocRow("rules-army-1954", ShaA)}]")).Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        Assert.Equal(1, o.Authorised);
+        Assert.True(d.QuotingPermitted);
+        Assert.Null(d.QuoteRefusal);   // the refusal reason agrees with the serving decision (Codex PR 150)
+        Assert.False(d.DiscoveryOnly);
+        Assert.True(d.CompletenessNotVerified);
+        Assert.False(d.WholeWorkInferencePermitted);
+        Assert.Equal(SourceCompleteness.NotVerifiedNotice, SourceCompleteness.DiscoveryNotice(d));
+        Assert.Equal("Rule [completeness not verified]", SourceCompleteness.Qualify("Rule", d));
+        Assert.Equal(SourceCompleteness.NotEstablishedOutcomesWithheld, SourceCompleteness.OutcomesWithheldNotice(d));
+    }
+
+    [Theory]
+    [InlineData("TRUNCATED_AT_SOURCE", true, null, "SOURCE_INCOMPLETE")]
+    [InlineData("NOT_CHECKED", false, null, "OCR_TEXT")]
+    [InlineData("NOT_CHECKED", true, "MISMATCH", "SOURCE_INCOMPLETE")]
+    [InlineData("COMPLETE", true, null, "ALREADY_QUOTABLE")]
+    public void No_other_refusal_is_lifted(string completeness, bool v1Flag, string? integrity, string reason)
+    {
+        var d = Doc("x", ShaA, completeness, v1Flag, integrity);
+        bool before = d.QuotingPermitted;
+        var o = Parse(Register($"[{DocRow("x", ShaA)}]")).Apply(new Dictionary<string, DocumentRecord> { ["x"] = d });
+        Assert.Equal(0, o.Authorised);
+        Assert.Contains($"x: {reason}", o.NotApplied);
+        Assert.Equal(before, d.QuotingPermitted);
+        Assert.Null(d.QuotationAuthorisation);
+    }
+
+    [Fact]
+    public void An_entry_for_another_copy_applies_to_nothing()
+    {
+        var d = Doc("x", ShaB);
+        var o = Parse(Register($"[{DocRow("x", ShaA)}]", $$"""[{"doc_id":"x","sha256":"{{ShaA}}","page":2,"reason":"WORDING_DIFFERS_FROM_GAZETTE","evidence":"r.23"}]"""))
+            .Apply(new Dictionary<string, DocumentRecord> { ["x"] = d });
+        Assert.Equal((0, 0), (o.Authorised, o.Restricted));
+        Assert.Equal(["x: SOURCE_COPY_DIFFERS", "x p2: SOURCE_COPY_DIFFERS"], o.NotApplied);
+        Assert.False(d.QuotingPermitted);
+        Assert.Empty(d.RestrictedPages);
+    }
+
+    [Fact]
+    public void A_restricted_page_is_not_quotable_and_other_pages_are()
+    {
+        var d = Doc("x", ShaA);
+        var o = Parse(Register($"[{DocRow("x", ShaA)}]", $$"""[{"doc_id":"x","sha256":"{{ShaA}}","page":2,"reason":"WORDING_DIFFERS_FROM_GAZETTE","evidence":"r.23 'not'"},{"doc_id":"x","sha256":"{{ShaA}}","page":9,"reason":"WORDING_DIFFERS_FROM_GAZETTE","evidence":"none"}]"""))
+            .Apply(new Dictionary<string, DocumentRecord> { ["x"] = d });
+        Assert.Equal((1, 1), (o.Authorised, o.Restricted));
+        Assert.Equal(["x p9: NO_SUCH_PAGE"], o.NotApplied);
+        Assert.True(d.PageQuotable(1));
+        Assert.False(d.PageQuotable(2));
+        Assert.Equal("WORDING_DIFFERS_FROM_GAZETTE", d.RestrictedPages[2].Reason);
+    }
+
+    [Theory]
+    [InlineData("""{"format":"other","owner_decision":"x","document_authorisations":[],"page_restrictions":[]}""")]
+    [InlineData("""{"format":"mimamsa-quotation-policy/1","document_authorisations":[],"page_restrictions":[]}""")]
+    [InlineData("""{"format":"mimamsa-quotation-policy/1","owner_decision":"x","document_authorisations":[{"doc_id":"x","sha256":"AA","basis":"OWNER_2026-12-17_ARMY_RULES_CONDITIONAL_QUOTATION","evidence":"e"}],"page_restrictions":[]}""")]
+    [InlineData("""{"format":"mimamsa-quotation-policy/1","owner_decision":"x","document_authorisations":[{"doc_id":"x","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","basis":"I_SAY_SO","evidence":"e"}],"page_restrictions":[]}""")]
+    [InlineData("""{"format":"mimamsa-quotation-policy/1","owner_decision":"x","document_authorisations":[],"page_restrictions":[{"doc_id":"x","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","page":0,"reason":"WORDING_DIFFERS_FROM_GAZETTE","evidence":"e"}]}""")]
+    public void A_malformed_register_is_refused(string json) =>
+        Assert.StartsWith("QUOTATION_POLICY_INVALID", Assert.Throws<InvalidOperationException>(() => Parse(Encoding.UTF8.GetBytes(json))).Message);
+
+    [Fact]
+    public void The_pin_and_activation_are_enforced()
+    {
+        var path = Path.GetTempFileName();
+        try
+        {
+            var b = Register("[]"); File.WriteAllBytes(path, b);
+            var sha = Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant();
+            Func<string, string?> Conf(string? f, string? s) => k => k == QuotationPolicySettings.FileKey ? f : k == QuotationPolicySettings.ShaKey ? s : null;
+            Assert.Null(QuotationPolicySettings.Load(Conf(null, null), activationEnabled: true));
+            Assert.NotNull(QuotationPolicySettings.Load(Conf(path, sha), activationEnabled: false));
+            Assert.StartsWith("QUOTATION_POLICY_PIN", Assert.Throws<InvalidOperationException>(() => QuotationPolicySettings.Load(Conf(path, ShaA), false)).Message);
+            Assert.StartsWith("QUOTATION_POLICY_PIN", Assert.Throws<InvalidOperationException>(() => QuotationPolicySettings.Load(Conf(path, null), false)).Message);
+            Assert.StartsWith("QUOTATION_POLICY_REFUSED", Assert.Throws<InvalidOperationException>(() => QuotationPolicySettings.Load(Conf(path, sha), true)).Message);
+        }
+        finally { File.Delete(path); }
+    }
+    // Codex PR 150 P1: every page a quotation spans is checked, on every surface (Studio, provision view, search, relations)
+    [Fact]
+    public void A_span_touching_a_restricted_page_is_not_quotable_and_says_why()
+    {
+        var d = Doc("x", ShaA);
+        Parse(Register($"[{DocRow("x", ShaA)}]", $$"""[{"doc_id":"x","sha256":"{{ShaA}}","page":2,"reason":"WORDING_DIFFERS_FROM_GAZETTE","evidence":"r.23"}]"""))
+            .Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        Assert.True(d.PagesQuotable([1]));
+        Assert.False(d.PagesQuotable([1, 2]));
+        Assert.True(d.PageRestrictedOnly([1, 2]));
+        Assert.False(d.PageRestrictedOnly([1]));
+        var unq = Doc("y", ShaB);   // not authorised: refused for completeness, not for a page
+        Assert.False(unq.PagesQuotable([1]));
+        Assert.False(unq.PageRestrictedOnly([2]));
+    }
+
+    [Fact]
+    public void Pages_spanned_by_a_provision_cover_each_page_its_text_overlaps()
+    {
+        var seg = new Mimamsa.Core.Search.SegmentedDocument("aaaa" + "bbbb" + "cccc", [0, 4, 8], [41, 42, 43], []);
+        Assert.Equal([41], seg.PagesSpanned(0, 4));
+        Assert.Equal([41, 42, 43], seg.PagesSpanned(3, 9));
+        Assert.Equal([43], seg.PagesSpanned(8, 12));
+    }
+    // Codex PR 150: the Commander excerpt of an authorised copy carries the completeness indicator, rendered by workspace.js
+    [Fact]
+    public void CommanderExcerptsCarryTheCompletenessIndicator()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Workspace.cs"));
+        Assert.Contains("completeness_not_verified = pq && vd.CompletenessNotVerified", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "workspace.js"));
+        Assert.Contains("it.completeness_not_verified ?", js);
+    }
+    // Fable on 5396: a restricted page of a quotable copy is delivered as discovery text, not treated as a changed source
+    [Fact]
+    public void ARestrictedPageOfAQuotableCopyIsDeliverableAsDiscovery()
+    {
+        var d = Doc("x", ShaA);
+        Parse(Register($"[{DocRow("x", ShaA)}]", $$"""[{"doc_id":"x","sha256":"{{ShaA}}","page":2,"reason":"WORDING_DIFFERS_FROM_GAZETTE","evidence":"r.23"}]"""))
+            .Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        Assert.True(Api.DiscoveryDeliverable(d, 2));
+        Assert.False(Api.DiscoveryDeliverable(d, 1));   // quotable page: delivered as a quotation, not as discovery
+        var plain = Doc("y", ShaB);                      // not authorised: discovery-only as before
+        Assert.Equal(Api.AgentDiscoveryAllowed(plain), Api.DiscoveryDeliverable(plain, 1));
+    }
+    // Codex PR 150: the provision view shows the page-defect notice through source_notices, which provision.js renders
+    [Fact]
+    public void TheProvisionViewShowsThePageDefectNotice()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Provision.cs"));
+        Assert.Contains(".Append(d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null).OfType<string>()", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "provision.js"));
+        Assert.Contains("source_notices", js);
+    }
+    // Codex PR 150: extractor anchors on a restricted page are not quoted; search shows both policy indicators
+    [Fact]
+    public void AnchorsAndSearchPassagesHonourThePolicy()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.cs"));
+        Assert.Contains("(SourceQuotable(c, s) && !AnchorRestricted(c, s, a.CopySha, a.Page)) || a.Quote is null", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "research.js"));
+        Assert.Contains("p.page_restricted", js);
+        Assert.Contains("p.completeness_not_verified", js);
+    }
+    // Codex PR 150: Commander shows the page-defect warning, not the completeness message, beside a restricted-page excerpt
+    [Fact]
+    public void CommanderDiscoveryExcerptsOfARestrictedPageSayWhy()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Workspace.cs"));
+        Assert.Contains("page_restricted = pRestricted,", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "workspace.js"));
+        Assert.Contains("it.discovery_excerpt ? h(\"div\", it.page_restricted", js);
+    }
+    // Fable on 5396 (check g): the reader's text and citation endpoints carry the page restriction
+    [Fact]
+    public void TheReaderEndpointsCarryThePageRestriction()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.cs"));
+        Assert.Contains("quotable = d.PageQuotable(x.Page) && d.AccessMarking is null,", api);
+        Assert.Contains("quotation_permitted = d.PageQuotable(page),", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "research.js"));
+        Assert.Contains("pg.page_restricted ?", js);
+    }
+    // Codex PR 150: the document reader shows the not-verified indicator and keeps it on copied text
+    [Fact]
+    public void TheReaderShowsAndCopiesTheCompletenessIndicator()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Completeness.cs"));
+        Assert.Contains("completeness_not_verified = d.CompletenessNotVerified,", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "research.js"));
+        Assert.Contains("\"data-source-completeness\": \"NOT_VERIFIED\"", js);
+        Assert.Contains("else if (notVerifiedSource(tab.doc)) box.addEventListener(\"copy\"", js);
+        Assert.Contains("completeness not verified; exact from the held copy", js);
+    }
+}

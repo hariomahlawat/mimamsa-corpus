@@ -129,7 +129,11 @@ public static partial class Api
             int a = Math.Max(1, from ?? 1), b = Math.Min(d.PageCount, to ?? (a + 39));
             if (b - a > 79) b = a + 79;
             var pages = d.Pages.Values.Where(x => x.Page >= a && x.Page <= b).OrderBy(x => x.Page)
+                // R1.1 quotation policy (Fable on 5396): each page says whether it may be quoted, and why not when restricted
                 .Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, ocr = x.Method == "ocr", text = x.Text,
+                                   quotable = d.PageQuotable(x.Page) && d.AccessMarking is null,
+                                   page_restricted = d.RestrictedPages.GetValueOrDefault(x.Page)?.Reason,
+                                   restriction_notice = d.PageRestrictedOnly([x.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
                                    passages = d.Passages.Where(ps => ps.Page == x.Page).Select(ps => new { id = ps.PassageId, start = ps.CharStart, end = ps.CharEnd, para = ps.ParagraphLabel }) });
             return Json(new { doc_id = d.DocId, copy_sha256 = d.CopySha, page_count = d.PageCount, from = a, to = b,
                               derivative = DerivativeProjection(d),
@@ -160,7 +164,8 @@ public static partial class Api
             // V3A-03: the citation of a copy incomplete at source carries the qualifier in the copied text itself
             return Json(new { legal = QualifiedCitationFor(d, page, para), internal_reference = LegalCitation.InternalReference(d.DocId, d.CopySha, page, rel) + " " + permalink,
                               permalink, ocr_page = ocr, ocr_note = ocr ? "OCR text: for search only. Quote from the original page." : null,
-                              quotation_permitted = d.QuotingPermitted, completeness_note = SourceCompleteness.DiscoveryNotice(d),
+                              quotation_permitted = d.PageQuotable(page), completeness_note = SourceCompleteness.DiscoveryNotice(d),
+                              restriction_notice = d.PageRestrictedOnly([page]) ? SourceCompleteness.RestrictedPageNotice : null,
                               source_completeness = CompletenessDto(d, s, ctx) });
         });
 
@@ -181,7 +186,7 @@ public static partial class Api
                               current_copy = r.State == "CITED_COPY_ELIGIBLE_NOT_CURRENT" ? r.CurrentCopy : null,
                               copy_pages = held?.PageCount, first_release = held?.FirstRelease,
                               text_available = r.State == "CITED_COPY_ELIGIBLE",
-                              quotation_permitted = cur?.QuotingPermitted ?? false,
+                              quotation_permitted = cur?.PageQuotable(page) ?? false,   // R1.1: a restricted page is not quotable
                               source_completeness = cur is null ? null : CompletenessDto(cur, s, ctx) });
         });
 
@@ -440,7 +445,10 @@ public static partial class Api
                 reasons = h.Reasons, ocr = pg?.Method == "ocr", low_confidence = pg?.LowConfidence ?? false,
                 // V3A-03: the snippet of a copy incomplete at source is discovery only and is never offered as a quotation
                 // R2-B1 (B8): also when the copy's completeness is not established
-                quotable = d.QuotingPermitted, discovery_only = d.DiscoveryOnly,
+                quotable = d.PageQuotable(p.Page), discovery_only = d.DiscoveryOnly,
+                // R1.1 quotation policy: a page with a recorded defect, and a copy quoted with completeness not verified
+                page_restricted = d.PageRestrictedOnly([p.Page]), completeness_not_verified = d.CompletenessNotVerified,
+                restriction_notice = d.PageRestrictedOnly([p.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
                 source_notice = SourceCompleteness.DiscoveryNotice(d),
                 link = $"/d/{Uri.EscapeDataString(d.DocId)}?p={p.Page}&a={p.PassageId}&copy={d.CopySha[..12]}",
             });
@@ -535,11 +543,13 @@ public static partial class Api
         extractor = new { name = c.Extractor["name"]?.GetValue<string>(), version = c.Extractor["version"]?.GetValue<string>(), commit = c.Extractor["artefact_commit"]?.GetValue<string>() },
         payload = UserPayload(c.Payload),
         // V3A-03: no extractor quotation is passed on from a source copy incomplete at source
-        anchors = c.Anchors.Select(a => SourceQuotable(c, s) || a.Quote is null
+        // R1.1 quotation policy (Codex PR 150): nor an anchor on a page of the source copy with a recorded defect
+        anchors = c.Anchors.Select(a => (SourceQuotable(c, s) && !AnchorRestricted(c, s, a.CopySha, a.Page)) || a.Quote is null
             ? new { copy = a.CopySha, page = a.Page, page_only = a.PageOnly, passage_id = a.PassageId,
                     extractor_quote = a.Quote, quote_note = a.Quote is null ? null : "Text quoted by the extractor; open the original page to read the source." }
             : new { copy = a.CopySha, page = a.Page, page_only = a.PageOnly, passage_id = a.PassageId,
-                    extractor_quote = (string?)null, quote_note = (string?)(SourceIncompleteOf(c, s) ? SourceCompleteness.QuoteNotice
+                    extractor_quote = (string?)null, quote_note = (string?)(SourceQuotable(c, s) ? SourceCompleteness.RestrictedPageNotice
+                                                                                        : SourceIncompleteOf(c, s) ? SourceCompleteness.QuoteNotice
                                                                                         : SourceCompleteness.NotEstablishedQuoteNotice) }),
         source_incomplete = SourceIncompleteOf(c, s),
         source_discovery_only = !SourceQuotable(c, s),
@@ -556,6 +566,9 @@ public static partial class Api
 
     /// False when the candidate's source copy is discovery-only (incomplete at source, or, R2-B1 B8, completeness not
     /// established): its extractor quotations are not passed on.
+    static bool AnchorRestricted(Candidate c, AppServices s, string? copy, int page) =>
+        s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is { } d && d.RestrictedPages.ContainsKey(page)
+        && (copy is null || d.CopySha.StartsWith(copy, StringComparison.Ordinal) || copy.StartsWith(d.CopySha, StringComparison.Ordinal));
     static bool SourceQuotable(Candidate c, AppServices s) => s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is not { DiscoveryOnly: true };
     static bool SourceIncompleteOf(Candidate c, AppServices s) => s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is { SourceIncomplete: true };
 

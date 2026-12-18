@@ -132,7 +132,21 @@ public sealed class DocumentRecord
     public bool CompletenessEstablished => SourceCompleteness.IsEstablished(Completeness, SourceCompleteness.IntegrityValue(StatusAxes),
         IdentityCompleteness, IdentityRequired);
     /// V3A-03 + R2-B1 (B8): the copy is served for discovery only: incomplete at source, or completeness not established.
-    public bool DiscoveryOnly => SourceIncomplete || !CompletenessEstablished;
+    public bool DiscoveryOnly => SourceIncomplete || (!CompletenessEstablished && QuotationAuthorisation is null);
+    /// R1.1 owner policy 2026-12-17 (QuotationPolicy): the recorded basis on which this exact copy is quoted although its
+    /// completeness is not established; null when none. It never lifts any other refusal, and whole-work inference still
+    /// needs established completeness.
+    public string? QuotationAuthorisation { get; set; }
+    /// Quoted under a QuotationPolicy authorisation: completeness not verified (shown as a compact indicator).
+    public bool CompletenessNotVerified => QuotationAuthorisation is not null && !CompletenessEstablished && !SourceIncomplete;
+    /// R1.1 owner policy 2026-12-17: pages of this exact copy with a demonstrated defect; not offered as quotations.
+    public Dictionary<int, PageRestriction> RestrictedPages { get; } = new();
+    /// The page may be offered as a quotation: the document is quotable and the page is not restricted.
+    public bool PageQuotable(int page) => QuotingPermitted && !RestrictedPages.ContainsKey(page);
+    /// Every page of a span may be offered as a quotation (a quotation spanning a restricted page is refused).
+    public bool PagesQuotable(IEnumerable<int> pages) => QuotingPermitted && pages.All(p => !RestrictedPages.ContainsKey(p));
+    /// The quotable copy is refused here only because a page is restricted (shown with RestrictedPageNotice).
+    public bool PageRestrictedOnly(IEnumerable<int> pages) => QuotingPermitted && pages.Any(RestrictedPages.ContainsKey);
     /// The serving decision (V3A-02 + V3A-03 + R2-B1, fail closed): text may be offered as a quotation only when every
     /// permission signal that exists permits it (the derivative flag AND, for a C16 copy, the identity) AND the copy is
     /// not discovery-only (incomplete at source, or completeness not established) AND the derivative is bound. Every
@@ -142,7 +156,7 @@ public sealed class DocumentRecord
     public bool QuotableText => QuotingPermitted;
     /// Whole-work inference (disposition, absence of a provision or record) may rest on this copy only when it is not
     /// discovery-only. Discovery (search, navigation) is unaffected.
-    public bool WholeWorkInferencePermitted => !DiscoveryOnly;
+    public bool WholeWorkInferencePermitted => !SourceIncomplete && CompletenessEstablished;
     /// Why quotation is refused, or null when it is permitted. Non-null exactly when QuotingPermitted is false. Fixed
     /// precedence (SourceCompleteness.RefusalOrder): SOURCE_INCOMPLETE, TEXT_NOT_BOUND, OCR_TEXT,
     /// QUOTE_PERMISSION_CONFLICT, SOURCE_COMPLETENESS_NOT_ESTABLISHED.
@@ -150,7 +164,8 @@ public sealed class DocumentRecord
         : !DerivativeBound ? SourceCompleteness.RefusalUnbound
         : !DerivativeQuotingPermitted ? SourceCompleteness.RefusalOcr
         : QuotePermissionConflict ? SourceCompleteness.RefusalConflict
-        : !CompletenessEstablished ? SourceCompleteness.RefusalNotEstablished : null;
+        // Codex PR 150: a QuotationPolicy authorisation lifts exactly this refusal, so the reason agrees with QuotingPermitted
+        : !CompletenessEstablished && QuotationAuthorisation is null ? SourceCompleteness.RefusalNotEstablished : null;
     /// Verified copy links from this incomplete copy to complete copies of the same work (never merged; never quotable here).
     public List<CopyLink> CompleteCopies { get; } = new();
     public Dictionary<int, PageText> Pages { get; } = new();

@@ -55,3 +55,4 @@ legal_knowledge/audit_work/R11-REGS-ARMY/*.json -text
 # Official-files upload: manifest hashes are recorded, so these bytes must not change on checkout.
 legal_knowledge/audit_work/R11-OFFICIAL-SIX/*.tsv -text
 legal_knowledge/audit_work/R11-OFFICIAL-SIX/*.json -text
+config/quotation/*.json -text

@@ -117,7 +117,7 @@ public static partial class Api
             // V3A-03: no finding about a whole work rests on a copy incomplete at source
             // R2-B1 (B8): nor on a copy whose completeness is not established (a missing document is not a held copy here)
             bool Incomplete(string id) => s.Generation.Documents.GetValueOrDefault(id) is { SourceIncomplete: true };
-            bool NotEstablished(string id) => s.Generation.Documents.GetValueOrDefault(id) is { SourceIncomplete: false, DiscoveryOnly: true };
+            bool NotEstablished(string id) => s.Generation.Documents.GetValueOrDefault(id) is { SourceIncomplete: false, WholeWorkInferencePermitted: false };   // R1.1: a copy quoted under QuotationPolicy still supports no whole-work finding
             Assessment Q(Assessment x, params string?[] subject) => EvidenceAssessor.QualifyIncompleteSources(x, Incomplete, subject, NotEstablished);
             if (kind == "procedure") return task is null ? Json(new { error = "task is required" }, 400) : Json(AssessmentDto(Q(a.Procedure(task)), s));
             if (doc is null || section is null) return Json(new { error = "doc and section are required" }, 400);

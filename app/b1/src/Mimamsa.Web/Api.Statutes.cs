@@ -41,7 +41,7 @@ public static partial class Api
         e is null ? null : s.VisibleDocument(e.DocId) is null
             ? new { doc_id = (string?)null, page = (int?)null, quote = (string?)null, title = (string?)null, resolution = "COPY_NOT_AVAILABLE_IN_THIS_INSTALLATION" }
             // V3A-03 (and the OCR rule): a quotation is passed on only where the source copy permits quoting
-            : new { doc_id = (string?)e.DocId, page = (int?)e.Page, quote = s.VisibleDocument(e.DocId)!.QuotingPermitted ? (string?)e.Quote : null,
+            : new { doc_id = (string?)e.DocId, page = (int?)e.Page, quote = s.VisibleDocument(e.DocId)!.PageQuotable(e.Page) ? (string?)e.Quote : null,
                     title = s.Generation.Documents[e.DocId].Title, resolution = "RESOLVED_TO_VERIFIED_COPY" };
 
     static void MapStatutes(WebApplication app)

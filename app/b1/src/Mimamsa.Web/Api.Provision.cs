@@ -33,6 +33,8 @@ public static partial class Api
             var g = s.Generation; var u = pix!.Units[at]; var d = g.Documents[doc];
             var history = ProvisionDossier.History(g, u, Seen);
             var text = ProvisionDossier.Paragraphs(d, u);
+            // R1.1 quotation policy (Codex PR 150): quotable only when every page the provision spans may be quoted
+            var spanned = ProvisionDossier.ProvisionPages(d, u);
             var status = ProvisionDossier.Status(u.Omitted, history, LawStatus.For(doc, g.Relations, g.Documents, Seen), u.Caution, string.Join("\n", text));
             // the notified starting date of a whole Act, and whether the notification excepts this section
             var start = LawStatus.ForPassage(doc, string.Join("\n", text), g.Relations, g.Documents, new Dictionary<string, LaterDecision>(), _ => [], [u.Number], Seen)
@@ -56,8 +58,11 @@ public static partial class Api
             {
                 provision = ProvisionLink(u), title = d.Title, doc_id = doc, page = u.StartPage, previous = Near(at - 1), next = Near(at + 1),
                 status = new { code = status.Code, label = status.Label, text = status.Text },
-                text, ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.QuotingPermitted && d.AccessMarking is null,
-                source_notices = ProvisionDossier.SourceNotices(d).Prepend(ProvisionDossier.CommencementNotice(d)).Prepend(start).Prepend(ProvisionDossier.GapNotice(d, u.Number, at + 1 < pix.Units.Count && pix.Units[at + 1].DocId == doc ? pix.Units[at + 1].Number : null)).Append(ProvisionDossier.LayoutNotice(d)).OfType<string>(),
+                text, ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.PagesQuotable(spanned) && d.AccessMarking is null,
+                page_restricted_notice = d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null, completeness_not_verified = d.CompletenessNotVerified,
+                source_notices = ProvisionDossier.SourceNotices(d).Prepend(ProvisionDossier.CommencementNotice(d)).Prepend(start).Prepend(ProvisionDossier.GapNotice(d, u.Number, at + 1 < pix.Units.Count && pix.Units[at + 1].DocId == doc ? pix.Units[at + 1].Number : null)).Append(ProvisionDossier.LayoutNotice(d))
+                    // Codex PR 150: the page-defect notice is shown with the text (provision.js renders source_notices)
+                    .Append(d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null).OfType<string>(),
                 prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
                 history = history.Select(h => new
                 {

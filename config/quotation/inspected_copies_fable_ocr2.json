@@ -1,0 +1,51 @@
+{
+ "format": "mimamsa-inspected-copies/1",
+ "purpose": "Pins each Fable passage-restriction candidate to the exact source copy inspected, so a page restriction is never transferred to a different (replacement) copy.",
+ "candidates_file": "fable-qual/ocr2/passage_restriction_candidates.jsonl",
+ "copies": {
+  "aft-guw-1036": {
+   "sha256": "f2ee2cf087fb375a31d28e5d25d4fecbe3ca34fefe355e32d8be973f1545108d",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "aft-guw-1043": {
+   "sha256": "8b94cdb8c4e3b87bec724d5c741b75a1429660d0a61cfc9a28e37e2bff8f6b38",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "aft-guw-393": {
+   "sha256": "7bb3228de7490502ceaa5d4bcb6e19efb91db2994ac55f5a1fea07bfd09e0d14",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "aft-guw-790": {
+   "sha256": "177fe7d0a67d80f2aeba42f271f8e402b44e092d304c7cbdec8abdd08cee1908",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "aft-guw-809": {
+   "sha256": "43d4d27ad27953c149d7b356bcc3b3ce0c16913ba71353690a193a470f049ad6",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "aft-guw-928": {
+   "sha256": "267bd0dc328ddea19d733749e7369b3a7a47bbf7f30027968b65ca842d8b54cd",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "aft-guw-945": {
+   "sha256": "10cc84775b8b7303aa58ad47b54f19134cd6baf8157fcda09db9f85861158a2c",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "hc-jkl-2025-wp-c-440-2024-jkhc020009792024-1-2025-11-25": {
+   "sha256": "3abc29b68f4c7f68ea4164c44c3ad40534f9951d59fd95294949254dff353590",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "hc-ph-2024-cwp-26257-2024-phhc011368052024-1-2024-11-29": {
+   "sha256": "3ab471f741c0e23a25c5926deeaf95e82e00be21b40154ced24920903c701b67",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "rules-entitlement-casualty-pensionary-awards-2008": {
+   "sha256": "e268b638ffcace899ba896dc9898a75b2068192a5efaa25c08778145df824d21",
+   "basis": "sha256 of the copy Fable compared with its page images (fable-qual/ocr2/<doc_id>.pdf)"
+  },
+  "rules-entitlement-casualty-pension-disability-2023": {
+   "sha256": "68bd4f3b1b8a648ffa91c68e770a290598795ab1cae1b145070451a7fd3a13e6",
+   "basis": "the single DESW copy (official, retrieved 2026-12-16; 187 pages incl. the Guide) Fable compared; the only copy of this document held"
+  }
+ }
+}
