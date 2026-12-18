@@ -36,6 +36,19 @@ public sealed record MeaningSettings(string ModelDir, string ModelSha256, string
             throw new InvalidOperationException("SITE_EMBEDDING_REFUSED: " + Prefix + "CacheDir embeds provision text on site; with activation enabled use a vector file prepared with --build-meaning (" + Prefix + "VectorsFile and VectorsSha256)");
     }
 
+    /// The pinned model, or null (meaning search off, with the reason logged) when the model cannot be loaded or its
+    /// tokenizer does not match the pin. The assistant then searches by words, as with a missing vector file.
+    public static Mimamsa.Hybrid.E5Embedder? TryEmbedder(MeaningSettings s, int threads, Action<string> log)
+    {
+        try { return s.Embedder(threads); }
+        catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException or ArgumentException
+                                      or Microsoft.ML.OnnxRuntime.OnnxRuntimeException)
+        {
+            log($"provision meaning OFF: meaning model unavailable ({ex.GetType().Name}: {ex.Message}); the assistant searches by words");
+            return null;
+        }
+    }
+
     /// The pinned model, with its tokenizer checked where pinned.
     public Mimamsa.Hybrid.E5Embedder Embedder(int threads)
     {
