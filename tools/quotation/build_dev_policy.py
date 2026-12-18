@@ -2,6 +2,12 @@
 demonstrated exception") for one built generation. Deterministic: same inputs, same bytes.
 
 usage: build_dev_policy.py <generation S4 tree> <fable passage candidates.jsonl> <out.json> [army rules candidates.jsonl]
+                          [--inspected <inspected copies .json>]
+
+Every page restriction is pinned to the exact copy that was inspected, never to whatever copy the generation holds:
+a candidate's own source_copy_sha256, else its entry in the --inspected map (config/quotation/inspected_copies_*.json),
+else it is not emitted. When the generation holds a different (replacement) copy, the restriction is not transferred:
+the defect was not demonstrated on that copy (quotation by default) and the page is listed as NEEDS_REINSPECTION.
 
 Document authorisations (each an exact doc_id + sha256 of the built generation):
   - rules-army-rules-1954: OWNER_2026-12-17_ARMY_RULES_CONDITIONAL_QUOTATION (owner: conditional quotation with
@@ -23,7 +29,13 @@ Page restrictions (demonstrated defects only):
 import json, sys
 from pathlib import Path
 
-tree, cand_path, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+args = sys.argv[1:]
+inspected = {}
+if "--inspected" in args:
+    i = args.index("--inspected"); inspected = json.loads(Path(args[i + 1]).read_text(encoding="utf8"))["copies"]
+    del args[i:i + 2]
+tree, cand_path, out = Path(args[0]), Path(args[1]), Path(args[2])
+ARMY_RULES_HELD = "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727"  # copy compared with S.R.O. 484 of 1954
 docs = {}
 for line in (tree / "data/documents.jsonl").open(encoding="utf8"):
     d = json.loads(line); docs[d["doc_id"]] = d
@@ -43,9 +55,21 @@ for did in sorted(docs):
     auth.append({"doc_id": did, "sha256": sc["sha256"], "basis": basis,
                  "evidence": "owner policy 2026-12-17; completeness not established is the only recorded refusal"})
 
-pages = []
-if ARMY_RULES in docs:
-    pages.append({"doc_id": ARMY_RULES, "sha256": docs[ARMY_RULES]["source_copy"]["sha256"], "page": 41,
+pages, reinspect = [], []
+
+
+def pinned(did, sha, page):
+    """True when the generation holds the inspected copy; otherwise record the page for re-inspection."""
+    if sha and docs[did]["source_copy"]["sha256"] == sha:
+        return True
+    reinspect.append({"doc_id": did, "page": page, "inspected_sha256": sha,
+                      "generation_sha256": docs[did]["source_copy"]["sha256"],
+                      "reason": "INSPECTED_COPY_NOT_IN_GENERATION" if sha else "INSPECTED_COPY_UNKNOWN"})
+    return False
+
+
+if ARMY_RULES in docs and pinned(ARMY_RULES, ARMY_RULES_HELD, 41):
+    pages.append({"doc_id": ARMY_RULES, "sha256": ARMY_RULES_HELD, "page": 41,
                   "reason": "WORDING_DIFFERS_FROM_GAZETTE",
                   "evidence": "r.23(3) caution: held copy (page image and text) omits 'not' before 'obliged to say anything'; "
                               "S.R.O. 484 of 27 Nov 1954 Gazette page image prints it. Error in the source copy, not extraction; "
@@ -54,18 +78,21 @@ for line in cand_path.open(encoding="utf8"):
     c = json.loads(line); did = c["doc_id"]
     if did not in docs: continue
     num = "numbers" in c["defect"] and not c["defect"].startswith("numbers none")
-    pages.append({"doc_id": did, "sha256": docs[did]["source_copy"]["sha256"], "page": int(c["page"]),
+    sha = c.get("source_copy_sha256") or (inspected.get(did) or {}).get("sha256")
+    if not pinned(did, sha, int(c["page"])): continue
+    pages.append({"doc_id": did, "sha256": sha, "page": int(c["page"]),
                   "reason": "NUMBERS_DIFFER_FROM_PAGE_IMAGE" if num else "TEXT_DIFFERS_FROM_PAGE_IMAGE",
                   "evidence": "Fable passage candidate: " + c["evidence"] + "; " + c["defect"][:160]})
-if len(sys.argv) > 4 and ARMY_RULES in docs:
-    held = docs[ARMY_RULES]["source_copy"]["sha256"]
+if len(args) > 3 and ARMY_RULES in docs:
+    held = ARMY_RULES_HELD
     byp = {}
-    for line in Path(sys.argv[4]).open(encoding="utf8"):
+    for line in Path(args[3]).open(encoding="utf8"):
         c = json.loads(line)
         if c["doc_id"] != ARMY_RULES or c["severity"] != "changes_meaning_or_reference": continue
         if c["source_copy_sha256"] != held: continue   # pinned to the exact copy compared
         byp.setdefault(int(c["page"]), []).append(c["provision"])
     for pg, provs in sorted(byp.items()):
+        if not pinned(ARMY_RULES, held, pg): continue
         pages.append({"doc_id": ARMY_RULES, "sha256": held, "page": pg, "reason": "WORDING_DIFFERS_FROM_GAZETTE",
                       "evidence": "Held copy differs in meaning or reference from S.R.O. 484 of 1954 (Gazette page image) at "
                                   + ", ".join(sorted(set(provs))) + ". Error in the source copy, not extraction; wording preserved."})
@@ -81,3 +108,6 @@ import collections, hashlib
 print(out, hashlib.sha256(out.read_bytes()).hexdigest())
 print("authorised", len(auth), dict(collections.Counter((docs[a['doc_id']]['doc_type'], a['basis'][16:30]) for a in auth)))
 print("pages", len(pages), dict(collections.Counter(p["reason"] for p in pages)))
+if reinspect:
+    print("NEEDS_REINSPECTION (not transferred to the generation's copy):", len(reinspect))
+    for r in reinspect: print("  ", json.dumps(r))
