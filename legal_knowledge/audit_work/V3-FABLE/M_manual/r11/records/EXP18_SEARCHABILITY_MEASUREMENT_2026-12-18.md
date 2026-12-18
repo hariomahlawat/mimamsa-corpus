@@ -70,6 +70,28 @@ All counts are page hits. They match Opus's run.
 
 The passage split is a partial remedy only. Set 2 CONTROL stays below the baseline's 82. The likely remaining cause is BM25 length normalisation. Any change to it affects ranking across the whole corpus, so it must be judged on development question sets as well as on these probes (see below).
 
+## BM25 b grid on exp18c (pre-registered in PR 164; development sets only), 19 December
+
+- **Rule, fixed in advance:** adopt a value of b only if both conditions hold:
+  - no development set is worse than mkr3d;
+  - both CONTROL probe sets are at or above mkr3d.
+
+  Among the values that pass, the largest LOST gain wins.
+- **Development sets:** fresh-60 (Y, 70 expected provisions) and QUESTIONS_M (61). Formal acceptance sets were not run.
+- **Scorer:** `devret.py`. It counts an expected Army Act or Army Rules provision as found when a passage from its page is in the top 10 or top 25.
+
+| Point | Y prov@10 / @25 | M prov@10 / @25 | Set 1 LOST / CONTROL (page) | Set 2 LOST / CONTROL (page) |
+| --- | --- | --- | --- | --- |
+| mkr3d (5396) | 9 / 16 | 24 / 39 | 1 / 75 | 17 / 82 |
+| exp18c, b 0.75 | 7 / 16 | 21 / 36 | 82 / 76 | 190 / 78 |
+| exp18c, b 0.6 | 8 / 16 | 21 / 38 | 81 / 76 | 190 / 77 |
+| exp18c, b 0.5 | 8 / 16 | 21 / 38 | 81 / 76 | 190 / 77 |
+| exp18c, b 0.4 | 9 / 16 | 21 / 40 | 80 / 78 | 190 / 78 |
+
+**Result: no b is adopted.** Set 2 CONTROL stays below 82 at every point, and M@10 stays below mkr3d (21 against 24). Lowering b partly recovers M@25 and Y@10, but does not restore the baseline.
+
+Open question: is the development-set loss caused by the corrected text (exp18 and exp18b) or by the passage split (exp18c)? exp18b is to be scored on Y and M next.
+
 ## Limits
 
 - These are token probes, not user questions.
