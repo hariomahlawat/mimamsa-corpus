@@ -29,6 +29,14 @@ OCR_SHARE = 0.5                  # more than half the pages without text = the d
 COMMON_EN = {"the", "of", "and", "to", "in", "or", "any", "be", "by", "a", "is", "shall", "for", "such", "under"}
 # Page-verdict flags that send one page of a text-layer document to OCR (see module docstring).
 OCR_FALLBACK_FLAGS = ("control_chars", "private_use", "cid_glyphs", "image_only")
+# A broken-glyph page is replaced by OCR only when its layer is substantially lost: at least LOST_SHARE of its characters
+# are control/private-use glyphs, or fewer than MIN_COMMON_HITS common English words survive. A page that loses only a
+# running header (case number, neutral citation) keeps its intact body text; it is reported, not replaced. Measured on
+# Fable's 18 Dec screen of the mkr3d copies: lost pages median 0.78 broken share and 5 common words; header-only pages at
+# most 0.22 and at least 35 (tools/text_quality/validate_page_gate.py).
+LOST_SHARE = 0.25
+MIN_COMMON_HITS = 30
+GLYPH_FLAGS = ("control_chars", "private_use", "cid_glyphs")
 # A marking counts only when it stands alone on a line of the first two pages, not as a word in a sentence.
 MARKING = re.compile(r"^[ \t]*(for official use only|restricted|confidential|secret)[ \t]*$", re.I | re.M)
 
@@ -63,7 +71,16 @@ def ocr_fallback(page, text: str) -> list[str]:
     cover = image_cover_of(page)
     few = len(re.sub(r"\s", "", text)) < MIN_CHARS
     verdict = page_verdict(text, cover, ink_share(page) if few and cover < IMAGE_COVER else None)
-    return [f for f in OCR_FALLBACK_FLAGS if f in verdict["flags"]]
+    flags = [f for f in OCR_FALLBACK_FLAGS if f in verdict["flags"]]
+    if flags and all(f in GLYPH_FLAGS for f in flags) and not layer_lost(verdict["metrics"]):
+        return ["partial:" + f for f in flags]       # some glyphs lost, body largely intact: listed, not replaced
+    return flags
+
+
+def layer_lost(m: dict) -> bool:
+    """True when a broken-glyph page has lost its text, not just a header line (see LOST_SHARE)."""
+    broken = (m.get("control", 0) + m.get("pua", 0)) / max(m.get("chars", 0), 1)
+    return broken >= LOST_SHARE or m.get("forward_hits", 0) < MIN_COMMON_HITS or m.get("cid", 0) >= 30
 
 
 def devanagari_share(text: str) -> float:
@@ -74,18 +91,20 @@ def devanagari_share(text: str) -> float:
 def extract_document(paths: Paths, meta: dict) -> dict:
     """Extract one document; returns the fields to merge into its metadata."""
     with pymupdf.open(paths.raw_file(meta["raw_path"])) as pdf:
-        pages, dropped, fallback = [], 0, {}
+        pages, dropped, fallback, partial = [], 0, {}, []
         for i, page in enumerate(pdf):
             text, d = page_text(page)
             pages.append(text)
             dropped += d
             flags = ocr_fallback(page, text)
-            if flags:
+            if flags and not flags[0].startswith("partial:"):
                 fallback[i + 1] = flags
+            elif flags:
+                partial.append(i + 1)
     n = len(pages)
     empty = [i + 1 for i, t in enumerate(pages) if len(re.sub(r"\s", "", t)) < MIN_CHARS_PER_PAGE]
     out = {"page_count": n or None, "pages_without_text": empty, "watermark_chars_dropped": dropped,
-           "ocr_fallback_flags": fallback}
+           "ocr_fallback_flags": fallback, "partial_layer_loss": partial}
     if n == 0 or len(empty) / n > OCR_SHARE or len(fallback) / n > OCR_SHARE:
         return {**out, "text_method": None, "text_path": None, "text_quality": None, "needs_ocr": True,
                 "access_marking": None, "pages_ocr_required": []}
@@ -120,7 +139,7 @@ def _extract_one(args):
 def run(paths: Paths, only: list[str] | None = None, redo: bool = False, workers: int = 4) -> dict:
     stats = {"extracted": 0, "unchanged": 0, "needs_ocr": 0, "kept_ocr": 0, "suspect": 0, "not_pdf": 0, "errors": [],
              "marked": [], "watermark_chars_dropped": 0,
-             "pages_ocr_required": 0, "ocr_fallback_pages": {}}
+             "pages_ocr_required": 0, "ocr_fallback_pages": {}, "partial_layer_loss_pages": {}}
     todo: dict[str, tuple] = {}
     for path in sorted(paths.meta.glob("*.json")):
         meta = json.loads(path.read_text(encoding="utf-8"))
@@ -157,6 +176,9 @@ def run(paths: Paths, only: list[str] | None = None, redo: bool = False, workers
         stats["watermark_chars_dropped"] += res.pop("watermark_chars_dropped", 0)
         res.pop("devanagari_share", None)
         flags = res.pop("ocr_fallback_flags", {})
+        partial = res.pop("partial_layer_loss", [])
+        if partial:                                  # for vision transcription or review; the text layer is kept
+            stats["partial_layer_loss_pages"][doc_id] = partial
         if res["pages_ocr_required"]:
             stats["pages_ocr_required"] += len(res["pages_ocr_required"])
             stats["ocr_fallback_pages"][doc_id] = {str(k): v for k, v in flags.items()}

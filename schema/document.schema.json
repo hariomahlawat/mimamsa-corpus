@@ -424,6 +424,24 @@
       },
       "uniqueItems": true
     },
+    "pages_ocr_required": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true,
+      "description": "Pages whose PDF text layer failed the per-page check (control, private-use or (cid:NN) glyphs, or printed ink with no text): the OCR stage reads these pages and the document becomes text_method 'mixed'."
+    },
+    "ocr_pages": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true,
+      "description": "Pages whose stored text came from OCR in a 'mixed' document (pinned to the raw file sha256 in each page's OCR cache record)."
+    },
     "provides_sections_for": {
       "oneOf": [
         {
