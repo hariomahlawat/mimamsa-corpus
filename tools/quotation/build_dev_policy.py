@@ -2,7 +2,7 @@
 demonstrated exception") for one built generation. Deterministic: same inputs, same bytes.
 
 usage: build_dev_policy.py <generation S4 tree> <fable passage candidates.jsonl> <out.json> [army rules candidates.jsonl]
-                          [--inspected <inspected copies .json>] [--passages]
+                          [--inspected <inspected copies .json>] [--passages] [--reconciliation <Astra reconciliation .jsonl>]
 
 Every page restriction is pinned to the exact copy that was inspected, never to whatever copy the generation holds:
 a candidate's own source_copy_sha256, else its entry in the --inspected map (config/quotation/inspected_copies_*.json),
@@ -32,6 +32,9 @@ emitted as a mimamsa-quotation-policy/2 passage pinned to the page text's SHA-25
 wording is withheld; the rest of the page stays quotable. A finding whose wording is not found exactly once on the page
 stays a whole-page restriction (listed PASSAGE_NOT_LOCATED). Findings without recorded wording (Fable's page candidates)
 stay whole-page.
+Reconciliation (--reconciliation; Astra Batch 001 reconciled by Fable, records/ARMY_RULES_ASTRA_B001_RECONCILIATION_*.jsonl):
+rows Astra added that are misleading_if_quoted are withheld by their astra_typed_reading; rows already in the comparison
+only gain the Gazette page pointer (r.23(3)). Not misleading, or a different copy: nothing is restricted.
 """
 import hashlib, json, re, sys
 from pathlib import Path
@@ -43,6 +46,9 @@ inspected = {}
 if "--inspected" in args:
     i = args.index("--inspected"); inspected = json.loads(Path(args[i + 1]).read_text(encoding="utf8"))["copies"]
     del args[i:i + 2]
+RECON = None
+if "--reconciliation" in args:
+    i = args.index("--reconciliation"); RECON = args[i + 1]; del args[i:i + 2]
 tree, cand_path, out = Path(args[0]), Path(args[1]), Path(args[2])
 ARMY_RULES_HELD = "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727"  # copy compared with S.R.O. 484 of 1954
 docs = {}
@@ -164,6 +170,45 @@ if len(args) > 3 and ARMY_RULES in docs:
         pages.append({"doc_id": ARMY_RULES, "sha256": held, "page": pg, "reason": "WORDING_DIFFERS_FROM_GAZETTE",
                       "evidence": "Held copy differs in meaning or reference from S.R.O. 484 of 1954 (Gazette page image) at "
                                   + ", ".join(sorted(set(provs))) + ". Error in the source copy, not extraction; wording preserved."})
+recon_log = []
+if RECON and ARMY_RULES in docs:
+    # Fable's reconciliation of Astra Batch 001 with the comparison (records/ARMY_RULES_ASTRA_B001_RECONCILIATION_*.jsonl).
+    # Rows already in the comparison (category CORROBORATED / NOT_SAMPLED_BY_ASTRA) are restricted above from their
+    # original_context; only the P0 caution gains the Gazette page pointer. Rows Astra added (NEW_BY_ASTRA,
+    # CORROBORATED_PLUS_NEW_BY_ASTRA, GAZETTE_MISPRINT_..., any other) that are misleading_if_quoted are restricted here
+    # from astra_typed_reading (" / " separates several readings; a reading equal to the comparison's span is skipped).
+    # A reading of two or more words found more than once is withheld at every occurrence on the page (the finding names
+    # that held wording); a one-word reading found more than once, or a reading not found, restricts the whole page.
+    held = ARMY_RULES_HELD
+    for line in Path(RECON).open(encoding="utf8"):
+        c = json.loads(line)
+        if c.get("doc_id") != ARMY_RULES or c.get("misleading_if_quoted") is not True: continue
+        if c.get("typed_source_copy_sha256") != held: continue
+        pg = int(c["typed_pdf_page"]); prov = c.get("provision") or c.get("fable_provision") or "?"
+        ev = (f"Astra Batch 001 (independent AI reader, page images; reconciled by Fable, not human legal review) at {prov}: "
+              f"{c.get('note') or ''} Gazette {c.get('gazette_doc_id')} PDF page {c.get('gazette_pdf_page')}. "
+              f"Error or unincorporated change in the source copy, not extraction; held wording preserved.")[:1000]
+        if c.get("category") in ("CORROBORATED", "NOT_SAMPLED_BY_ASTRA"):
+            if pg == 41 and prov.startswith("r.23"):   # P0: point the notice at the Gazette page image
+                for q in passages + pages:
+                    if q["doc_id"] == ARMY_RULES and q["page"] == 41 and "PDF page" not in q["evidence"]:
+                        q["evidence"] += f" Gazette {c.get('gazette_doc_id')} PDF page {c.get('gazette_pdf_page')}."
+            continue
+        if not pinned(ARMY_RULES, held, pg): continue
+        entry = {"doc_id": ARMY_RULES, "sha256": held, "page": pg, "reason": "WORDING_DIFFERS_FROM_GAZETTE", "evidence": ev}
+        readings = [r.strip() for r in (c.get("astra_typed_reading") or "").split(" / ") if r.strip()]
+        readings = [r for r in readings if r != (c.get("fable_original_span") or "").strip()]
+        body = page_bodies(ARMY_RULES).get(pg) if PASSAGES else None
+        for r in readings or [None]:
+            spans = [m.span() for m in re.finditer(r"\s+".join(map(re.escape, r.split())), body)] if (r and body) else []
+            if PASSAGES and (len(spans) == 1 or (len(spans) > 1 and len(r.split()) >= 2)):
+                for s, e in spans:
+                    passages.append({**entry, "page_text_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+                                     "start": s, "end": e})
+                recon_log.append((pg, prov, r, len(spans)))
+            else:
+                if PASSAGES: unlocated.append((ARMY_RULES, pg))
+                pages.append(entry); recon_log.append((pg, prov, r, "WHOLE_PAGE"))
 seen = set(); pages = [p for p in pages if not ((p["doc_id"], p["page"]) in seen or seen.add((p["doc_id"], p["page"])))]
 pages.sort(key=lambda p: (p["doc_id"], p["page"]))
 whole = {(p["doc_id"], p["page"]) for p in pages}
@@ -190,6 +235,7 @@ print("pages", len(pages), dict(collections.Counter(p["reason"] for p in pages))
 if PASSAGES:
     print("passages", len(passages), "on", len({(q['doc_id'], q['page']) for q in passages}), "pages")
     if unlocated: print("PASSAGE_NOT_LOCATED (kept whole-page):", sorted(set(unlocated)))
+for r in recon_log: print("reconciliation", r)
 if reinspect:
     print("NEEDS_REINSPECTION (not transferred to the generation's copy):", len(reinspect))
     for r in reinspect: print("  ", json.dumps(r))
