@@ -153,14 +153,6 @@ public sealed class DocumentRecord
     public string QuoteText(int page, string text, int? sourceStart = null)
     {
         if (!RestrictedPassages.TryGetValue(page, out var spans) || spans.Count == 0 || string.IsNullOrEmpty(text)) return text;
-        // Codex PR 157: a stored quotation truncated with "…" (graph, dossier rows) is masked without its truncation marks,
-        // so a withheld span cut at the excerpt's edge is still recognised; the marks are restored afterwards
-        if (text.Length > 1 && (text[0] == '…' || text[^1] == '…'))
-        {
-            bool lead = text[0] == '…', trail = text[^1] == '…';
-            var core = text[(lead ? 1 : 0)..(trail ? ^1 : ^0)];
-            if (core.Length > 0) return (lead ? "…" : "") + QuoteText(page, core, null) + (trail ? "…" : "");
-        }
         var full = Pages.TryGetValue(page, out var pt) ? pt.Text : null;
         // Codex PR 157: locate the excerpt by its source offset when the caller has one; otherwise only when it occurs
         // exactly once on the page. An ambiguous or reformatted excerpt (collapsed whitespace, joined hard wraps) is
@@ -182,6 +174,15 @@ public sealed class DocumentRecord
                 if (a < b) { sb.Remove(a, b - a); sb.Insert(a, Marker(page, sp.Reason)); }
             }
             return sb.ToString();
+        }
+        // Codex PR 157: not located verbatim (by verified offset or a single occurrence); a stored quotation truncated with
+        // "…" (graph, dossier rows) is then masked without its truncation marks, so a withheld span cut at the excerpt's
+        // edge is still recognised, and the marks are restored. Text that is itself located is never reinterpreted.
+        if (text.Length > 1 && (text[0] == '…' || text[^1] == '…'))
+        {
+            bool lead = text[0] == '…', trail = text[^1] == '…';
+            var core = text[(lead ? 1 : 0)..(trail ? ^1 : ^0)];
+            if (core.Length > 0) return (lead ? "…" : "") + QuoteText(page, core, null) + (trail ? "…" : "");
         }
         var outText = text;
         foreach (var sp in spans)

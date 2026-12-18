@@ -221,4 +221,16 @@ public class QuotationPolicyPassageTests
         Assert.EndsWith("…", q);
         Assert.Equal("…for twelve years.", d.QuotableExcerpt(1, "…for twelve years."));   // unaffected wording kept
     }
+
+    [Fact]
+    public void A_located_passage_that_itself_ends_with_an_ellipsis_keeps_its_offset()
+    {   // Codex PR 157: the source offset is tried before an ellipsis is read as a truncation mark
+        const string first = "Held: the appeal is allowed.…";
+        const string t = first + " " + first;
+        var d = Doc(t);
+        int s = t.LastIndexOf("appeal", StringComparison.Ordinal);
+        Parse(Register($"[{Row(s, s + 6, Hex(t))}]")).Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        Assert.Equal(first, d.QuoteText(1, first, 0));                       // the unrestricted first occurrence
+        Assert.DoesNotContain("appeal", d.QuoteText(1, first, first.Length + 1));   // the restricted second one
+    }
 }
