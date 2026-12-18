@@ -1,24 +1,24 @@
 {
- "format": "miml-index-pins-1",
- "note": "V3A-05. Committed pins of the PRIVATE MIML index manifests (hashes and counts only; no wording, no key). Strict checks (miml_disclosure_check.py check, miml_leak_guard.py scan, miml_release_gate.py, kbuild S8) refuse any index whose manifest SHA-256 is not pinned here. Development library (owner decision 2026-12-16): both indexes rebuilt by the repository tools with BUILT_BY_TOOL manifests over the 2026-12-10 r3 list plus seven texts at corpus revision 89fe0f3d: five eligible official files, and both Regulations for the Army volumes by owner exception (TSV sha256 d7c4b751fec6fc128f561059d7eef760acbb6aa2d2fc26237c46e8797a20fe03). The previous indexes and manifests are preserved in the store under *.2026-12-10-r3.json. Record: legal_knowledge/audit_work/R11-DEV-LIBRARY/leak_index_2026-12-16/RECORD.md. Second rebuild the same day (current pins): the two Regulations volumes are listed a second time as continuous text, the same words without [[page N]] markers, because the gate reads a PDF across page breaks (TSV sha256 d920111632d62c8fb511ffee3e148a0cb44fc8749165410e7d57a3be737531a9). No document was added. The first rebuild is preserved as *.2026-12-16-r4.json. Record: legal_knowledge/audit_work/R11-DEV-LIBRARY/leak_index_2026-12-16_r5/RECORD.md.",
- "pins": {
-  "disclosure_index": {
-   "manifest_sha256": "320f6bb4c4d5582ebc323b857b7cb84445d32aee17e839eeb61b55fb5c025649",
-   "artifact_sha256": "ff0d9db8388c4e27efa2692a4d1c5eb76bede4bca2b77678a77b1014c89bb126",
-   "key_commitment": "e24a794b260a674f24a782f7b9792cb1a6534b415581f5fd2f07bb209d27e87d",
-   "source_inventory_sha256": "6a4a754753ebe5adb676d3eaa7dcb07c8b4b443dfe54bd4560227dd21661f651",
-   "coverage_entries": 220957,
-   "coverage_renditions": 8,
-   "attestation": "BUILT_BY_TOOL"
-  },
-  "fingerprints": {
-   "manifest_sha256": "d5ee749827f8770f9a8f4cb4b07d1334b00cd337d53fc371a401adba7f4b2d9c",
-   "artifact_sha256": "63f5e052e85b30e57c1f8da13c59c3536eb78c15c9b1e51a838f73add75bc4f9",
-   "key_commitment": "c57faca660660bf8429013705d1ce636feac31662cb781efae15b0f3c589d4b5",
-   "source_inventory_sha256": "6a4a754753ebe5adb676d3eaa7dcb07c8b4b443dfe54bd4560227dd21661f651",
-   "coverage_entries": 246086,
-   "coverage_renditions": 8,
-   "attestation": "BUILT_BY_TOOL"
+  "format": "miml-index-pins-1",
+  "note": "V3A-05. Committed pins of the PRIVATE MIML index manifests (hashes and counts only; no wording, no key). Strict checks (miml_disclosure_check.py check, miml_leak_guard.py scan, miml_release_gate.py, kbuild S8) refuse any index whose manifest SHA-256 is not pinned here. Development library (owner decision 2026-12-16): both indexes rebuilt by the repository tools with BUILT_BY_TOOL manifests over the 2026-12-10 r3 list plus seven texts at corpus revision 89fe0f3d: five eligible official files, and both Regulations for the Army volumes by owner exception (TSV sha256 d7c4b751fec6fc128f561059d7eef760acbb6aa2d2fc26237c46e8797a20fe03). The previous indexes and manifests are preserved in the store under *.2026-12-10-r3.json. Record: legal_knowledge/audit_work/R11-DEV-LIBRARY/leak_index_2026-12-16/RECORD.md. Second rebuild the same day (current pins): the two Regulations volumes are listed a second time as continuous text, the same words without [[page N]] markers, because the gate reads a PDF across page breaks (TSV sha256 d920111632d62c8fb511ffee3e148a0cb44fc8749165410e7d57a3be737531a9). No document was added. The first rebuild is preserved as *.2026-12-16-r4.json. Record: legal_knowledge/audit_work/R11-DEV-LIBRARY/leak_index_2026-12-16_r5/RECORD.md. Third rebuild 2026-12-18 (current pins): the 15 public-eligible texts of the 24 owner-approved pension and disability files at corpus revision 0b5b2384 added by the unchanged rule (the other 9 are ineligible and get no exception); TSV sha256 c533bfbd054c867468fb354afbab900bc8ca9a29b7bf90db92042d7bbfe2414a; previous indexes preserved under *.2026-12-16-r5.json. Record: legal_knowledge/audit_work/R11-DEV-LIBRARY/leak_index_2026-12-18_r6/RECORD.md.",
+  "pins": {
+    "disclosure_index": {
+      "manifest_sha256": "a73a23c62c304e1ac9a7a7584babfa08842a3c5a77f5e9fac43ee81bbf5cf7e8",
+      "artifact_sha256": "28d4ebb934dc9a6fa949078bec71690957a25b02cabbe281cfa30b980cdff8e0",
+      "key_commitment": "9e5e34df157a73a2cdc7b75e9670d60b71f16ad011e63f8d62e493120b9bd489",
+      "source_inventory_sha256": "6a4a754753ebe5adb676d3eaa7dcb07c8b4b443dfe54bd4560227dd21661f651",
+      "coverage_entries": 220950,
+      "coverage_renditions": 8,
+      "attestation": "BUILT_BY_TOOL"
+    },
+    "fingerprints": {
+      "manifest_sha256": "bdd1725339533f4af90f54748ae5d7ada7a4fbbf55e05305c92ec9c2fbf9504b",
+      "artifact_sha256": "8115f4f53d6995460fb2366bb1e14987c62156d7dd29b66d054ad000d80c3215",
+      "key_commitment": "f243b1af7a42e0ce61d316e51950f3c3e09d0a3fe5b24ee0e79e738e73972327",
+      "source_inventory_sha256": "6a4a754753ebe5adb676d3eaa7dcb07c8b4b443dfe54bd4560227dd21661f651",
+      "coverage_entries": 246084,
+      "coverage_renditions": 8,
+      "attestation": "BUILT_BY_TOOL"
+    }
   }
- }
 }
