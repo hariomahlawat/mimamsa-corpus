@@ -171,3 +171,17 @@ def test_the_predecessor_is_the_live_entry_not_the_last_historical_match(tmp_pat
     assert e["supersedes"] == "TC-A" and e["original_page_text_sha256"] == "f" * 64
     assert _approve(tmp_path, rp, [e["correction_id"]], "Owner").returncode == 0
     assert issues(json.loads(rp.read_text(encoding="utf8"))) == []
+
+
+def test_a_finding_that_fails_its_pin_blocks_the_whole_page(tmp_path):
+    """Codex PR 159: a page is not proposed from its remaining findings while one of them awaits review."""
+    reg, ann, rc, q = _map(tmp_path, [
+        F(1, 1, "VERIFIED"),
+        F(2, 1, "VERIFIED_WITH_CORRECTIONS", candidate_text="twice", proposed_corrected_text="once",
+          candidate_transcription_sha256="0" * 64),                                   # candidate pin fails
+        F(3, 3, "VERIFIED"), F(4, 3, "VERIFIED", source_image_sha256="9" * 64),         # image pin fails
+        F(5, 4, "VERIFIED")])
+    assert [e["page"] for e in reg["entries"]] == [4]
+    assert {(x["page"], x["reason"]) for x in q} == {
+        (1, "CANDIDATE_NOT_THE_ONE_SENT"), (1, "PAGE_HAS_A_FINDING_THAT_FAILED_ITS_PIN"),
+        (3, "PAGE_IMAGE_NOT_THE_ONE_SENT"), (3, "PAGE_HAS_A_FINDING_THAT_FAILED_ITS_PIN")}

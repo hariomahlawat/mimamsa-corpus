@@ -71,6 +71,7 @@ def map_batch(tree: Path, batch: Path, findings: Path, out: Path, register: Path
              for c in json.loads((batch / "03_CLAUDE_TRANSCRIPTIONS/candidate_index.json").read_text(encoding="utf8"))}
     rows = [json.loads(l) for l in findings.open(encoding="utf8") if l.strip()]
     pages, annotations, restrict, queue = collections.defaultdict(list), [], [], []
+    blocked = set()   # Codex PR 159: a finding that fails its image or candidate pin blocks its whole page
 
     def enqueue(key, reason, ids):
         queue.append({"doc_id": key[0], "page": key[1], "reason": reason, "finding_ids": ids})
@@ -81,9 +82,9 @@ def map_batch(tree: Path, batch: Path, findings: Path, out: Path, register: Path
         if d is None or d["source_copy"]["sha256"] != f["source_copy_sha256"]:
             enqueue(key, "COPY_NOT_IN_GENERATION", [fid]); continue
         if c is None or c["source_image_sha256"] != f["source_image_sha256"]:
-            enqueue(key, "PAGE_IMAGE_NOT_THE_ONE_SENT", [fid]); continue
+            enqueue(key, "PAGE_IMAGE_NOT_THE_ONE_SENT", [fid]); blocked.add(key); continue
         if f.get("candidate_transcription_sha256") not in (None, c["candidate_transcription_sha256"]):
-            enqueue(key, "CANDIDATE_NOT_THE_ONE_SENT", [fid]); continue
+            enqueue(key, "CANDIDATE_NOT_THE_ONE_SENT", [fid]); blocked.add(key); continue
         if is_source_defect(f):
             annotations.append({"doc_id": key[0], "source_copy_sha256": f["source_copy_sha256"], "page": key[1],
                                 "finding_id": fid, "kind": "SOURCE_DEFECT", "discrepancy_type": f.get("discrepancy_type"),
@@ -104,6 +105,8 @@ def map_batch(tree: Path, batch: Path, findings: Path, out: Path, register: Path
     proposed = []
     for key, fs in sorted(pages.items()):
         ids = [f.get("finding_id") for f in fs]
+        if key in blocked:   # no partial-page proposal while another finding on the page awaits review
+            enqueue(key, "PAGE_HAS_A_FINDING_THAT_FAILED_ITS_PIN", ids); continue
         bad = sorted({"EDITION_OR_AMENDMENT" if is_edition(f) else f["verification_status"]
                       for f in fs if is_edition(f) or f["verification_status"] in QUEUE_STATUS})
         if bad:
