@@ -155,10 +155,12 @@ The next 80 highest-risk pages, from 43 documents, are in Verification Batch 003
 | Preservation archive b | `derived/fable-vision-transcriptions/2026-12-18b/` | `1aa405645345fb235fea11ae79fa0abdc7d3ff39` |
 | Verification Batch 001 | `derived/verification/batch_001/` (comparison part in `sealed/`) | `a0c75705ccf984931eaeabc9f8206c6759e9ba69` |
 | Verification Batch 002 | `derived/verification/batch_002/` (comparison part in `sealed/`) | `1fe3166dbd850bbafc7c6a8cf12209ce0669445f` |
+| Preservation archive c (cumulative; all 1,566 judgment pages) | `derived/fable-vision-transcriptions/2026-12-18c/` | `38af6438621588a5477082218d35e987e81cb2e9` |
+| Verification Batch 003 | `derived/verification/batch_003/` (comparison part in `sealed/`) | `cb75362bee2ef6391fc345922d7ff66c65b4be82` |
 
-- I checked the Batch 002 checksum file on the dataset myself: it matches the four zip hashes in `verification/BATCH_002/ZIP_SHA256SUMS.txt`.
+- I checked the Batch 002 and Batch 003 checksum files on the dataset myself: they match the zip hashes in `verification/BATCH_002/` and `verification/BATCH_003/`.
 - In archives a and b the work zip was rebuilt without four files held back for owner decision PD-HF-01, so its outer hash differs from my local zip. Each archive's `INNER_MANIFEST.csv` lists the original hash of every member.
-- Transcriptions made after archive b are going into preservation archive c, for a further upload.
+- Archive c (local zip sha256 `d3e0afb1…`, 6,229 files, restoration test 0 mismatches) supersedes a and b as the complete copy. On the dataset it holds 6,226 members, because the held-back files are excluded.
 
 **Gazette pages not transcribed earlier (section 3).** All 77 have now been classified from the image, in `GAZETTE_REMAINING_PAGE_CLASSIFICATION_2026-12-18.jsonl`. The `ai_description_not_source_text` field is the reader's description, not Gazette text.
 
