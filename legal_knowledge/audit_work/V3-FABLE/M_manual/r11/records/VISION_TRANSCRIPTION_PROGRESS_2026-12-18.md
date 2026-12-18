@@ -137,7 +137,7 @@ I ranked these 195 by:
 2. then High Court and Supreme Court documents;
 3. then density of numbers and pension, disability, percentage and amount terms.
 
-**Transcribed so far:** 40 documents, 384 pages, in `SCANNED_JUDGMENT_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`. On these pages, the stored text lacks 6,087 of 88,277 words (6.9%) and 864 of 8,014 numbers (10.8%). This is a bag-of-words count against the vision text: it measures loss, not the exact error. The remaining 155 documents are listed in the scratch ranking.
+**Transcribed so far:** 60 documents, 517 pages, in `SCANNED_JUDGMENT_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`. On these pages, the stored text lacks 8,114 of 117,753 words (6.9%) and 1,198 of 10,551 numbers (11.4%). This is a bag-of-words count against the vision text: it measures loss, not the exact error. The transcriptions carry 55 doubt marks and 1 illegible mark. The remaining 135 documents are listed in the scratch ranking.
 
 ## 6. Fresh-60 results by arm (key released by engineering after the grades were fixed)
 
