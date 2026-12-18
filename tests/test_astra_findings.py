@@ -1,0 +1,104 @@
+"""Owner point 7 (18 Dec 2026): independent verification findings become PROPOSED TC-1 corrections, annotations,
+restriction candidates or review items by the agreed rules; approval is a separate, attributable step that keeps history."""
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOL = ROOT / "tools/corrections/astra_findings.py"
+sys.path[:0] = [str(ROOT / "app/kbuild")]
+from mimamsa_kbuild.text_corrections import issues  # noqa: E402
+
+SHA, IMG = "c" * 64, "d" * 64
+sha = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
+CAND = {1: "Rule 1. The officer shall not be tried twice.", 2: "Rule 2. Pension of Rs. 3,500 per month.",
+        3: "Rule 3. Notice in 30 days.", 4: "Rule 4. Text.", 5: "Rule 5. Text. Text."}
+
+
+def _setup(tmp: Path):
+    t = tmp / "S4/tree"; (t / "data").mkdir(parents=True); (t / "text").mkdir()
+    (t / "data/documents.jsonl").write_text(json.dumps({"doc_id": "doc-a", "source_copy": {"sha256": SHA, "page_count": 5}}) + "\n", encoding="utf8")
+    (t / "data/derived_text.jsonl").write_text(json.dumps({"doc_id": "doc-a", "text_path": "text/doc-a.txt"}) + "\n", encoding="utf8")
+    (t / "text/doc-a.txt").write_text("".join(f"[[page {n}]]\nR{n} garbled 0CR\n" for n in CAND), encoding="utf8")
+    b = tmp / "batch"; (b / "03_CLAUDE_TRANSCRIPTIONS/P").mkdir(parents=True)
+    idx = []
+    for n, txt in CAND.items():
+        f = b / f"03_CLAUDE_TRANSCRIPTIONS/P/doc-a_p{n}.txt"; f.write_bytes(txt.encode("utf8"))
+        idx.append({"document_id": "doc-a", "physical_page_number": n, "source_image_sha256": IMG, "reader": "claude-opus-5-5",
+                    "candidate_transcription_file": f"03_CLAUDE_TRANSCRIPTIONS/P/doc-a_p{n}.txt",
+                    "candidate_transcription_sha256": sha(txt.encode("utf8"))})
+    (b / "03_CLAUDE_TRANSCRIPTIONS/candidate_index.json").write_text(json.dumps(idx), encoding="utf8")
+    return t, b
+
+
+def F(i, page, status, **kw):
+    return dict({"batch_id": "BATCH_002", "finding_id": f"B002-F{i:05d}", "document_id": "doc-a", "source_copy_sha256": SHA,
+                 "physical_page_number": page, "source_image_sha256": IMG, "candidate_transcription_sha256": None,
+                 "verification_method": "blind_visual_reading", "verification_status": status, "reviewer": "Astra",
+                 "review_date": "2026-12-19"}, **kw)
+
+
+def _map(tmp, findings):
+    t, b = _setup(tmp)
+    (tmp / "f.jsonl").write_text("".join(json.dumps(f) + "\n" for f in findings), encoding="utf8")
+    subprocess.run([sys.executable, str(TOOL), "map", str(t), str(b), str(tmp / "f.jsonl"), str(tmp / "out")], check=True,
+                   capture_output=True, text=True)
+    o = tmp / "out"
+    rd = lambda n: [json.loads(l) for l in (o / n).read_text(encoding="utf8").splitlines()]  # noqa: E731
+    return json.loads((o / "proposed_corrections.json").read_text(encoding="utf8")), rd("annotations.jsonl"), \
+        rd("restriction_candidates.jsonl"), rd("review_queue.jsonl")
+
+
+def test_the_agreed_rules(tmp_path):
+    reg, ann, rc, q = _map(tmp_path, [
+        F(1, 1, "VERIFIED"),
+        F(2, 2, "VERIFIED_WITH_CORRECTIONS", candidate_text="Rs. 3,500", proposed_corrected_text="Rs. 3,000",
+          discrepancy_type="numerical"),
+        F(3, 3, "VERIFIED"), F(4, 3, "UNRESOLVED"),                                   # one queued finding queues the page
+        F(5, 4, "SOURCE_DEFECT", misleading_if_quoted=True, original_ocr_text="R4 garbled"),
+        F(6, 4, "VERIFIED"),                                                          # a source defect does not block it
+        F(7, 5, "VERIFIED_WITH_CORRECTIONS", candidate_text="Text.", proposed_corrected_text="Test."),   # ambiguous
+        F(8, 1, "SOURCE_DEFECT"),                                                     # flag absent (Batches 001-002)
+        F(9, 2, "VERIFIED", source_copy_sha256="e" * 64)])                            # another copy: never mapped
+    got = {e["page"]: e for e in reg["entries"]}
+    assert sorted(got) == [1, 2, 4]
+    assert got[1]["corrected_text"] == CAND[1] and got[1]["method"] == "CLAUDE_VISION_TRANSCRIPTION"
+    assert got[2]["corrected_text"] == "Rule 2. Pension of Rs. 3,000 per month."
+    assert got[2]["method"] == "CLAUDE_VISION_TRANSCRIPTION_RECONCILED"
+    assert all(e["approval"]["state"] == "PROPOSED" and e["verification"] == "INDEPENDENT_AI_READER_AGAINST_PAGE_IMAGE"
+               for e in reg["entries"])
+    assert issues(reg) == []                                                         # the kbuild loader accepts it
+    assert [a["finding_id"] for a in ann] == ["B002-F00005", "B002-F00008"]
+    assert [(r["page"], r["wording"]) for r in rc] == [(4, "R4 garbled")]
+    assert {(x["page"], x["reason"]) for x in q} == {(3, "UNRESOLVED"), (5, "CORRECTION_NOT_LOCATED"),
+                                                     (1, "SOURCE_DEFECT_MISLEADING_FLAG_ABSENT"), (2, "COPY_NOT_IN_GENERATION")}
+
+
+def _approve(tmp, reg_path, ids, by):
+    return subprocess.run([sys.executable, str(TOOL), "approve", str(reg_path), str(tmp / "out/proposed_corrections.json"),
+                           "--ids", *ids, "--by", by, "--date", "2026-12-19", "--basis", "test decision"],
+                          capture_output=True, text=True)
+
+
+def test_approval_is_attributable_and_keeps_history(tmp_path):
+    reg, *_ = _map(tmp_path, [F(1, 1, "VERIFIED")])
+    cid = reg["entries"][0]["correction_id"]
+    exp = {"correction_id": "TC-exp-1", "doc_id": "doc-a", "source_copy_sha256": SHA, "page": 1,
+           "original_page_text_sha256": reg["entries"][0]["original_page_text_sha256"], "corrected_text": "x",
+           "corrected_page_text_sha256": sha(b"x"), "method": "CLAUDE_VISION_TRANSCRIPTION", "method_version": "v",
+           "verification": "NOT_INDEPENDENTLY_VERIFIED", "approval": {"state": "EXPERIMENT", "by": "-", "date": "-", "basis": "-"},
+           "supersedes": None, "discrepancies": []}
+    rp = tmp_path / "register.json"
+    rp.write_text(json.dumps({"record_kind": "kbuild_text_corrections", "format": "mimamsa-kbuild-text-corrections/1",
+                              "owner_decision": "t", "entries": [exp]}), encoding="utf8")
+    before = rp.read_bytes()
+    assert _approve(tmp_path, rp, [cid], "claude-opus-5-5 session").returncode == 1 and rp.read_bytes() == before
+    assert _approve(tmp_path, rp, ["TC-nope"], "Owner").returncode == 1 and rp.read_bytes() == before
+    assert _approve(tmp_path, rp, [cid], "Owner").returncode == 0
+    out = json.loads(rp.read_text(encoding="utf8"))["entries"]
+    assert [e["correction_id"] for e in out] == [cid, "TC-exp-1"]                    # the EXPERIMENT entry is untouched
+    a = next(e for e in out if e["correction_id"] == cid)
+    assert a["approval"] == {"state": "APPROVED", "by": "Owner", "date": "2026-12-19", "basis": "test decision"}
+    assert _approve(tmp_path, rp, [cid], "Owner").returncode == 1                    # never twice
