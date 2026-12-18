@@ -4,6 +4,13 @@ Uses the PDF's text layer only. A document without a usable text layer is marked
 no text file (bad text is never kept silently); the OCR stage will handle those. A text layer that
 exists but does not read as the expected language is kept and marked text_quality = suspect.
 
+A text layer is also judged page by page (pipeline.text_quality.page_verdict). A page whose layer is
+broken (control, private-use or "(cid:NN)" glyphs: fonts without a Unicode map) or which carries printed ink
+but no text (a scanned page inside a native PDF) is listed in pages_ocr_required; the OCR stage reads only
+those pages and the document becomes text_method "mixed". The other pages keep their text layer.
+Other quality signals (vocabulary, letter-spacing) are not grounds for OCR: they also fire on dotted form
+leaders and place-name lists, where the text layer is right.
+
 Slanted text is dropped: India Code stamps a diagonal "IndiaCode" watermark on every page at
 download, and legal text is never set at an angle.
 """
@@ -15,10 +22,13 @@ import re
 import pymupdf
 
 from .common import Paths, write_json
+from .text_quality import IMAGE_COVER, MIN_CHARS, image_cover_of, ink_share, page_verdict
 
 MIN_CHARS_PER_PAGE = 80          # fewer printable characters than this = the page has no usable text
 OCR_SHARE = 0.5                  # more than half the pages without text = the document needs OCR
 COMMON_EN = {"the", "of", "and", "to", "in", "or", "any", "be", "by", "a", "is", "shall", "for", "such", "under"}
+# Page-verdict flags that send one page of a text-layer document to OCR (see module docstring).
+OCR_FALLBACK_FLAGS = ("control_chars", "private_use", "cid_glyphs", "image_only")
 # A marking counts only when it stands alone on a line of the first two pages, not as a word in a sentence.
 MARKING = re.compile(r"^[ \t]*(for official use only|restricted|confidential|secret)[ \t]*$", re.I | re.M)
 
@@ -48,6 +58,14 @@ def reads_as_english(text: str) -> bool:
     return sum(w in COMMON_EN for w in words) / len(words) >= 0.12
 
 
+def ocr_fallback(page, text: str) -> list[str]:
+    """Flags (from OCR_FALLBACK_FLAGS) for which this page's text layer is replaced by OCR; [] = keep it."""
+    cover = image_cover_of(page)
+    few = len(re.sub(r"\s", "", text)) < MIN_CHARS
+    verdict = page_verdict(text, cover, ink_share(page) if few and cover < IMAGE_COVER else None)
+    return [f for f in OCR_FALLBACK_FLAGS if f in verdict["flags"]]
+
+
 def devanagari_share(text: str) -> float:
     letters = [ch for ch in text if ch.isalpha()]
     return sum("ऀ" <= ch <= "ॿ" for ch in letters) / len(letters) if letters else 0.0
@@ -56,17 +74,21 @@ def devanagari_share(text: str) -> float:
 def extract_document(paths: Paths, meta: dict) -> dict:
     """Extract one document; returns the fields to merge into its metadata."""
     with pymupdf.open(paths.raw_file(meta["raw_path"])) as pdf:
-        pages, dropped = [], 0
-        for page in pdf:
+        pages, dropped, fallback = [], 0, {}
+        for i, page in enumerate(pdf):
             text, d = page_text(page)
             pages.append(text)
             dropped += d
+            flags = ocr_fallback(page, text)
+            if flags:
+                fallback[i + 1] = flags
     n = len(pages)
     empty = [i + 1 for i, t in enumerate(pages) if len(re.sub(r"\s", "", t)) < MIN_CHARS_PER_PAGE]
-    out = {"page_count": n or None, "pages_without_text": empty, "watermark_chars_dropped": dropped}
-    if n == 0 or len(empty) / n > OCR_SHARE:
+    out = {"page_count": n or None, "pages_without_text": empty, "watermark_chars_dropped": dropped,
+           "ocr_fallback_flags": fallback}
+    if n == 0 or len(empty) / n > OCR_SHARE or len(fallback) / n > OCR_SHARE:
         return {**out, "text_method": None, "text_path": None, "text_quality": None, "needs_ocr": True,
-                "access_marking": None}
+                "access_marking": None, "pages_ocr_required": []}
     full = "\n".join(f"[[page {i + 1}]]\n{t}\n" for i, t in enumerate(pages))
     sample = "\n".join(pages)
     lang = meta.get("language")
@@ -83,7 +105,8 @@ def extract_document(paths: Paths, meta: dict) -> dict:
     target.write_text(full, encoding="utf-8")
     marking = MARKING.search("\n".join(pages[:2]))
     return {**out, "text_method": "pdf_text", "text_path": rel, "text_quality": quality, "needs_ocr": False,
-            "access_marking": marking.group(1) if marking else None, "devanagari_share": round(deva, 2)}
+            "access_marking": marking.group(1) if marking else None, "devanagari_share": round(deva, 2),
+            "pages_ocr_required": sorted(fallback)}
 
 
 def _extract_one(args):
@@ -96,7 +119,8 @@ def _extract_one(args):
 
 def run(paths: Paths, only: list[str] | None = None, redo: bool = False, workers: int = 4) -> dict:
     stats = {"extracted": 0, "unchanged": 0, "needs_ocr": 0, "kept_ocr": 0, "suspect": 0, "not_pdf": 0, "errors": [],
-             "marked": [], "watermark_chars_dropped": 0}
+             "marked": [], "watermark_chars_dropped": 0,
+             "pages_ocr_required": 0, "ocr_fallback_pages": {}}
     todo: dict[str, tuple] = {}
     for path in sorted(paths.meta.glob("*.json")):
         meta = json.loads(path.read_text(encoding="utf-8"))
@@ -105,7 +129,7 @@ def run(paths: Paths, only: list[str] | None = None, redo: bool = False, workers
         if meta.get("mime_type") != "application/pdf":
             stats["not_pdf"] += 1
             continue
-        if meta.get("text_method") == "ocr":         # already read by the OCR stage; do not undo that
+        if meta.get("text_method") in ("ocr", "mixed"):   # already read by the OCR stage; do not undo that
             stats["kept_ocr"] += 1
             continue
         done = meta.get("needs_ocr") is not None and (meta.get("needs_ocr") or
@@ -132,6 +156,10 @@ def run(paths: Paths, only: list[str] | None = None, redo: bool = False, workers
             continue
         stats["watermark_chars_dropped"] += res.pop("watermark_chars_dropped", 0)
         res.pop("devanagari_share", None)
+        flags = res.pop("ocr_fallback_flags", {})
+        if res["pages_ocr_required"]:
+            stats["pages_ocr_required"] += len(res["pages_ocr_required"])
+            stats["ocr_fallback_pages"][doc_id] = {str(k): v for k, v in flags.items()}
         stale = paths.text / f"{meta['doc_id']}.txt"
         if res["needs_ocr"] and stale.exists():
             stale.unlink()
