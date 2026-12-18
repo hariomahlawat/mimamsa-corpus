@@ -56,7 +56,7 @@ The partly corroborated pair is r.80(2). Its "if nay" error was corroborated, an
 
 **Attributable to a later amendment: r.54(4).** The typed copy omits "or abstract". S.R.O. 17(E) of 1993, item 13, omits those words wherever they occur in rule 54, so the typed wording matches the amended rule. No correction is needed. The historical 1954 wording should carry an amendment indicator.
 
-**Owner determination, 18 December 2026 (later the same day).** The owner stated that the typed copy is correct for r.201 and r.80(2).
+**Owner determination, 18 December 2026 (later the same day; for r.201, superseded, see Resolutions).** The owner stated that the typed copy is correct for r.201 and r.80(2).
 
 - Both differences are recorded as AMENDMENT_ATTRIBUTABLE_PER_OWNER.
 - The typed wording is treated as the current text, so these two items get no correction and no restriction.
@@ -103,7 +103,8 @@ The owner agreed that the 1954 Gazette is right on r.23(3) and on rule 54. The o
 | r.54(4), last words | The Gazette's "as to his character" is correct. This is the procedure after a guilty plea, where witnesses are heard in mitigation. Published copies of rule 54 read "character". The 1993 amendment to rule 54 concerns only "or abstract". | Same as r.23(3). |
 | r.204 heading | A heading slip. Rule 203 sits under s.169 (execution of imprisonment) and rule 204 under s.179 (pardon and remission). The typed body of rule 204 itself says "section 179", and Army Act s.179 names "the prescribed officer". | Annotation only. |
 | r.160(3) | The current text omits "or abstract", by S.R.O. 17(E) of 1993, item 29. The typed copy missed this amendment, and the Gazette's "summary of abstract" is a misprint. | Amendment status note. |
-| r.201, r.80(2) | The owner says the typed copy is current. | None. |
+| r.201 | The Gazette's "confirming officer" is retained (owner, superseding the earlier note). The commanding officer and the confirming officer can be different officers. "Commanding officer" could point to the wrong authority for a petition after confirmation. Consistent with Army Act s.164(2), which refers to an officer superior in command to the one who confirmed. | Same as r.23(3). |
+| r.80(2) "under jurisdiction" | The owner says the typed copy is current. | None. |
 | r.54(4) "or abstract" | Explained by the 1993 amendment, item 13. | None. |
 | The other 40 rows | The Gazette reading is supported by two independent readings; these are typed-copy slips. | Annotation that shows the Gazette reading. |
 
