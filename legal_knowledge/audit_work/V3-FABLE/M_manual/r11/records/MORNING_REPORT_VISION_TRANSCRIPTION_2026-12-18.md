@@ -93,6 +93,16 @@ None by me. Engineering holds the following as PROPOSED or restricted, not appli
 - **Quotation:** every evidence item is now a quotation; before, about half were discovery-only.
 - **Speed:** median reply time is 0.3 s, against 9.6 s with the planner.
 
+**After engineering's fix (PR 150, 5396 restarted with the same settings), I re-ran all 104:**
+
+- 0 empty replies (was 14), and 0 "sources changed" notices.
+- The 16 items from restricted Army Rules pages are now shown as discovery text, each with page_restricted set to the reason code (WORDING_DIFFERS_FROM_GAZETTE) and the page-defect notice.
+- **Act and Rules provisions found:** 52/160 on the questions (5393 had 51) and 27/176 on the cases (5393 had 29).
+- **Other expected instruments found** on the cases: 27/52 (5393 had 28).
+- **Median reply time:** 0.5 s on the questions and 1.4 s on the cases.
+
+So the drop in provisions found was the defect. Retrieval on the planner-off build is level with the planner build. It is not better.
+
 **Fresh-60 by arm:**
 
 | Arm | Against the app's evidence pack (A/C/N) | Against the gold provisions (A/C/N) |
@@ -131,7 +141,7 @@ Records are in this folder; each row names the source copy SHA-256, the page, th
 
 ## 11. Outstanding dependencies
 
-- Engineering: fix the 5396 restriction defect, then re-run the 104 replies.
+- The 5396 restriction defect is fixed (PR 150) and re-measured (section 7). PR 150 still needs acceptance by the usual route.
 - Engineering: decide how proposed transcriptions enter a build.
 - A competent person to clear the PROPOSED rows before any are applied.
 
