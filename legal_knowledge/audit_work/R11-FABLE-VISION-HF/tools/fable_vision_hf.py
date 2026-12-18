@@ -147,7 +147,8 @@ def stage():
         f.write_bytes(b)
         rows.append({"hf_path": p, "bytes": len(b), "sha256": sha(b)})
     (OUT / "INNER_MANIFEST.csv").write_bytes(inner_csv)
-    (OUT / "HELD.csv").write_text(csv_text(held, ["path", "bytes", "sha256", "reason"]), encoding="utf-8")
+    if held:   # set g holds nothing back: no header-only CSV (audit CSVs must carry data rows)
+        (OUT / "HELD.csv").write_text(csv_text(held, ["path", "bytes", "sha256", "reason"]), encoding="utf-8")
     (OUT / "HF_STAGED_MANIFEST.csv").write_text(csv_text(rows, ["hf_path", "bytes", "sha256"]), encoding="utf-8")
     print("staged", len(rows), "members", inner_csv.count(b"\n") - 1, "held", len(held))
 
@@ -157,7 +158,7 @@ def check() -> int:
     staged = {r["hf_path"]: r for r in read_csv(OUT / "HF_STAGED_MANIFEST.csv")}
     ok = staged.keys() == files.keys() and all(staged[p]["sha256"] == sha(b) for p, b in files.items())
     ok &= (OUT / "INNER_MANIFEST.csv").read_bytes().replace(b"\r\n", b"\n") == inner_csv  # git may check out CRLF
-    ok &= len(read_csv(OUT / "HELD.csv")) == len(held)
+    ok &= len(read_csv(OUT / "HELD.csv")) == len(held) if held else not (OUT / "HELD.csv").exists()
     print(("OK  " if ok else "DIFF"), "staged files rebuild byte for byte")
     bad = not ok
     if (OUT / "HF_VERIFICATION.csv").exists():
