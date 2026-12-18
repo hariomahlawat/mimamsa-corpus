@@ -1,0 +1,75 @@
+{
+ "source_key": "ER2008",
+ "document_id": "rules-entitlement-casualty-pensionary-awards-2008",
+ "title": "Entitlement Rules for Casualty Pensionary Awards to Armed Forces Personnel, 2008",
+ "number": null,
+ "doc_type": "rules",
+ "issuing_authority": "Ministry of Defence",
+ "issue_date": "2010-01-18",
+ "effective_date": "2008-01-01",
+ "original_filename": "er2008_desw.pdf",
+ "source_copy_sha256": "e268b638ffcace899ba896dc9898a75b2068192a5efaa25c08778145df824d21",
+ "page_count": 23,
+ "source_url": "https://desw.gov.in/sites/default/files/ER-2008.pdf",
+ "retrieved_at": "2026-12-16T14:12:59Z",
+ "corpus_provenance": {
+  "source_url": "https://desw.gov.in/sites/default/files/ER-2008.pdf",
+  "retrieved_at": "2026-12-16T14:12:59Z",
+  "acquisition_channel": "CRAWLER",
+  "source_system": "official_copies",
+  "source_record_id": null,
+  "original_filename": "ER-2008.pdf",
+  "aliases": [],
+  "hf": {
+   "path": "data/raw/official_copies/2010/e268b638ffcace899ba896dc9898a75b2068192a5efaa25c08778145df824d21.pdf",
+   "repo": "hariomahlawat/mimamsa-corpus",
+   "revision": "89fe0f3d87ee905699a652b9703b5541405feb81"
+  },
+  "release_id": "R16-mkr3c-89fe0f3d-20261216-df58eee5",
+  "generation": "R16-mkr3c-89fe0f3d-20261216-df58eee5",
+  "pipeline": {
+   "id": "rules-entitlement-casualty-pensionary-awards-2008@mimamsa-corpus-text/1.0.0",
+   "name": "mimamsa-corpus-text",
+   "version": "1.0.0",
+   "text_sha256": "e6a5a3e1d0f9836a7c154ec9588d5a4aee8d8d0fb346fc4fbae1282a75ddaf20"
+  },
+  "access_marking": null,
+  "publication_history": [
+   {
+    "channel": "RELEASE_ACTIVATION",
+    "release_id": "R16-mkr3c-89fe0f3d-20261216-df58eee5",
+    "actor": null
+   }
+  ]
+ },
+ "text_method": "ocr",
+ "corpus_status_label": "Corpus status (display-only summary from the crawler metadata; not legal applicability)",
+ "edition_and_publication_details": "Three editions are known (1982, 2008, 2023); which applies turns on the date of the case and needs a legal reviewer. Not marked as current: a letter of 21 September 2023 issued a 2023 edition. Circulated by departmental letter of 18 January 2010; Gazette publication not established.",
+ "pages_in_batch": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23
+ ],
+ "scope_note": "All pages of the held file.",
+ "printed_page_numbers": "not established in this batch; physical PDF page numbers are used throughout"
+}

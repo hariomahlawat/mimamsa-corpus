@@ -1,0 +1,80 @@
+{
+ "source_key": "AR_TYPED",
+ "document_id": "rules-army-rules-1954",
+ "title": "Army Rules,1954",
+ "number": null,
+ "doc_type": "rules",
+ "issuing_authority": "Ministry of Defence",
+ "issue_date": "1954-11-27",
+ "effective_date": null,
+ "original_filename": "rules-army-rules-1954.pdf",
+ "source_copy_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+ "page_count": 214,
+ "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+ "retrieved_at": "2026-11-21T14:23:11+00:00",
+ "corpus_provenance": {
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+  "retrieved_at": "2026-11-21T14:23:11+00:00",
+  "acquisition_channel": "CRAWLER",
+  "source_system": "indiacode",
+  "source_record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+  "original_filename": "armyrules1954.pdf",
+  "aliases": [],
+  "hf": {
+   "path": "data/raw/indiacode/0000/48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727.pdf",
+   "repo": "hariomahlawat/mimamsa-corpus",
+   "revision": "89fe0f3d87ee905699a652b9703b5541405feb81"
+  },
+  "release_id": "R16-mkr3c-89fe0f3d-20261216-df58eee5",
+  "generation": "R16-mkr3c-89fe0f3d-20261216-df58eee5",
+  "pipeline": {
+   "id": "rules-army-rules-1954@mimamsa-corpus-text/1.0.0",
+   "name": "mimamsa-corpus-text",
+   "version": "1.0.0",
+   "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976"
+  },
+  "access_marking": null,
+  "publication_history": [
+   {
+    "channel": "RELEASE_ACTIVATION",
+    "release_id": "R16-mkr3c-89fe0f3d-20261216-df58eee5",
+    "actor": null
+   }
+  ]
+ },
+ "text_method": "pdf_text",
+ "corpus_status_label": "Corpus status (display-only summary from the crawler metadata; not legal applicability)",
+ "edition_and_publication_details": "Listed as not repealed on India Code (read 2026-11-21)",
+ "pages_in_batch": [
+  2,
+  5,
+  7,
+  8,
+  9,
+  10,
+  41,
+  52,
+  67,
+  91,
+  102,
+  104,
+  117,
+  121,
+  123,
+  125,
+  131,
+  145,
+  146,
+  148,
+  154,
+  155,
+  161,
+  179,
+  182,
+  186,
+  195,
+  212
+ ],
+ "scope_note": "Typed compilation of the Army Rules, 1954 held in the corpus; pages carrying the 33 discrepancies.",
+ "printed_page_numbers": "not established in this batch; physical PDF page numbers are used throughout"
+}
