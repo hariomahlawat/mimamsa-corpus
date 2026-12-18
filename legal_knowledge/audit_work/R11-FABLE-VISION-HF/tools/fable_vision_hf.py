@@ -32,7 +32,12 @@ SETS = {  # set -> (preserved archive dir, archive sha256, HF folder suffix, rec
     "b": ("vision-2026-12-18b", "4b4cdc50529b2af11c164d7169fc497d8920c02dbfac8de5dc91b5924b0651c4", "2026-12-18b", "b"),
     "g": ("vision-2026-12-18", "788224f21dcd92fcd81d1fe43c58756726f66e8d9434e3b1663c881cd6c372cf", "2026-12-18-regs-army-vol1", "g"),
     "e": ("vision-2026-12-18c", "d3e0afb1988ea6943f619ab67cdefd997a3c9c3d70246abeafb2d28a9b2b27de", "2026-12-18c", "e"),
+    # set h: Astra's returned Batch 001 source review (owner-run ChatGPT), preserved unchanged (Fable request 18 Dec)
+    "h": ("astra_b001_source_review", "04b14b14840d52c20a80ae3d049d6ea442524dfd8a49da15468171103ae0ba56", "", "astra-b001"),
+    # set i: the owner's review of the 46 Army Rules reconciliation rows, preserved unchanged (Fable request 18 Dec)
+    "i": ("army_rules_46_review", "a437f4fc08043b71551f905f001019ac13b6c09e3e2d78375e84ee2a2fa61ba1", "", "army-rules-46-review"),
 }
+ZIP_SETS = {"h", "i"}   # sets that preserve a returned ZIP unchanged, with a member manifest
 SET = os.environ.get("FABLE_VISION_SET", "a")
 _DIR, SRC_SHA, _SUFFIX, _SUB = SETS[SET]
 OUT = HERE.parent / _SUB if _SUB else HERE.parent
@@ -41,6 +46,12 @@ HF_REPO = "hariomahlawat/mimamsa-corpus"
 SRC = Path(f"E:/Mimamsa-Data/fable-preserved/{_DIR}/fable_vision_transcription_work.zip")
 STAGE = Path(os.environ.get("FABLE_VISION_STAGE", "C:/Mimamsa-Scratch/fable-vision-hf-stage"))
 PREFIX = f"derived/fable-vision-transcriptions/{_SUFFIX}/"
+if SET == "h":
+    SRC = Path("E:/Mimamsa-Data/verification/astra_b001_source_review/original/MIMAMSA_Astra_B001_Source_Review.zip")
+    PREFIX = "verification/astra/batch_001_source_review/"
+if SET == "i":
+    SRC = Path("E:/Mimamsa-Data/verification/army_rules_46_review/original/MIMAMSA_Army_Rules_46_Review.zip")
+    PREFIX = "verification/astra/batch_001_owner_review_army_rules_46/"
 HELD = {
     "ocrx/src/regulations-army-1987-vol-1.pdf": "owner-supplied typed Regulations for the Army (local custody; not on HF)",
     "ocrx/prod/V/opcal_nd_r049.txt": "transcription of a Regulations for the Army page",
@@ -82,6 +93,38 @@ transcriptions and notes of its pages, released from local custody after owner d
 - Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/g/ (paths and hashes only; no wording).
 """
 
+if SET == "h":
+    README = f"""# {PREFIX}
+
+Astra's returned review of Verification Batch 001 (Astra: OpenAI ChatGPT run by the owner in the owner's own
+environment), preserved byte for byte as received: {SRC.name} (sha256 {SRC_SHA}).
+
+- Contents (INNER_MANIFEST.csv lists every member with its SHA-256): 174 page-image crops of the Entitlement Rules
+  2008 and 2023, the typed Army Rules 1954 copy and the S.R.O. 484 of 1954 Gazette, all public sources already held in
+  this dataset; stage1.jsonl (138 findings, all UNRESOLVED), mapping.csv, pairs.csv, index.html, SHA256SUMS.txt.
+- Check before upload: no Manual of Military Law wording, no classification marking ("secret" occurs only in
+  "Secretary"), no restricted-register document.
+- Status: an AI reviewer's findings. Not source authentication, not legal validation, not human review, not an
+  AUTH-LEDGER transaction; no corpus text is changed by it. Reconciliation: GitHub
+  legal_knowledge/audit_work/V3-FABLE/M_manual/r11/records/ARMY_RULES_ASTRA_B001_RECONCILIATION_2026-12-18.md.
+- Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/astra-b001/.
+"""
+if SET == "i":
+    README = f"""# {PREFIX}
+
+The owner's review of the 46 Army Rules 1954 rows reconciled from Astra Batch 001 (typed copy against the S.R.O. 484
+of 1954 Gazette), preserved byte for byte as received: {SRC.name} (sha256 {SRC_SHA}).
+
+- Contents (INNER_MANIFEST.csv lists every member with its SHA-256): 46 page-image crops of the typed Army Rules 1954
+  copy and the 1954 Gazette (public sources held in this dataset); decisions.jsonl and decisions.csv (one owner
+  decision per row, with links to public official sources); index.html (no scripts).
+- Check before upload: no Manual of Military Law wording, no classification marking, no restricted-register document.
+- Status: the owner's review decisions on display treatment. Not source authentication, not legal validation by a
+  Legal Reviewer, not an AUTH-LEDGER transaction; no corpus text is changed by it. Reconciliation: GitHub
+  legal_knowledge/audit_work/V3-FABLE/M_manual/r11/records/ (Fable, commit 8986d10b).
+- Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/army-rules-46-review/.
+"""
+
 
 def sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
@@ -105,6 +148,13 @@ def build():
         sys.exit(f"source archive sha mismatch: {SRC}")
     OUT.mkdir(parents=True, exist_ok=True)
     zin = zipfile.ZipFile(io.BytesIO(raw))
+    if SET in ZIP_SETS:  # the returned ZIP unchanged, with a member manifest
+        inner = [{"path": i.filename, "bytes": i.file_size, "sha256": sha(zin.read(i.filename))}
+                 for i in sorted(zin.infolist(), key=lambda i: i.filename) if not i.filename.endswith("/")]
+        inner_csv = csv_text(inner, ["path", "bytes", "sha256"]).encode()
+        files = {PREFIX + SRC.name: raw, PREFIX + "INNER_MANIFEST.csv": inner_csv, PREFIX + "README.md": README.encode()}
+        files[PREFIX + "SHA256SUMS"] = "".join(f"{sha(b)}  {p[len(PREFIX):]}\n" for p, b in sorted(files.items())).encode()
+        return files, inner_csv, []
     members = sorted(n for n in zin.namelist() if not n.endswith("/"))
     missing = sorted(set(HELD) - set(members))
     if missing:
@@ -158,7 +208,7 @@ def check() -> int:
     staged = {r["hf_path"]: r for r in read_csv(OUT / "HF_STAGED_MANIFEST.csv")}
     ok = staged.keys() == files.keys() and all(staged[p]["sha256"] == sha(b) for p, b in files.items())
     ok &= (OUT / "INNER_MANIFEST.csv").read_bytes().replace(b"\r\n", b"\n") == inner_csv  # git may check out CRLF
-    ok &= len(read_csv(OUT / "HELD.csv")) == len(held) if held else not (OUT / "HELD.csv").exists()
+    ok &= (len(read_csv(OUT / "HELD.csv")) == len(held)) if held else not (OUT / "HELD.csv").exists()
     print(("OK  " if ok else "DIFF"), "staged files rebuild byte for byte")
     bad = not ok
     if (OUT / "HF_VERIFICATION.csv").exists():
@@ -192,6 +242,14 @@ def upload():
     msg = f"R1.1: preserve Fable vision-transcription working archive ({_SUFFIX})"
     desc = (f"Additive only: new path {PREFIX}; nothing overwritten or deleted. {len(HELD)} files held back under local "
             "custody (set g releases them: owner decision PD-HF-01). Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/.")
+    if SET == "h":
+        msg = "R1.1: preserve Astra's Batch 001 source review unchanged"
+        desc = (f"Additive only: new path {PREFIX}; nothing overwritten or deleted. AI review findings, not authentication "
+                "or legal validation. Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/astra-b001/.")
+    if SET == "i":
+        msg = "R1.1: preserve the owner's 46-row Army Rules review unchanged"
+        desc = (f"Additive only: new path {PREFIX}; nothing overwritten or deleted. Owner display-treatment decisions, not "
+                "authentication or legal validation. Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/army-rules-46-review/.")
     info = a.create_commit(HF_REPO, operations=ops, commit_message=msg, commit_description=desc,
                            repo_type="dataset", parent_commit=head)
     rec = [{"label": f"R11-FABLE-VISION-HF-{SET}", "hf_commit": info.oid, "parent_commit": head, "files_added": len(ops),
