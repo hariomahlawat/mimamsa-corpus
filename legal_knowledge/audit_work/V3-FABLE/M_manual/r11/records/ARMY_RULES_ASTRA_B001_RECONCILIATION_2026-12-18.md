@@ -56,7 +56,7 @@ The partly corroborated pair is r.80(2). Its "if nay" error was corroborated, an
 
 **Attributable to a later amendment: r.54(4).** The typed copy omits "or abstract". S.R.O. 17(E) of 1993, item 13, omits those words wherever they occur in rule 54, so the typed wording matches the amended rule. No correction is needed. The historical 1954 wording should carry an amendment indicator.
 
-**Owner determination, 18 December 2026 (later the same day; for r.201, superseded, see Resolutions).** The owner stated that the typed copy is correct for r.201 and r.80(2).
+**Owner determination, 18 December 2026 (later the same day; superseded for both r.201 and r.80(2), where the owner adopted the Gazette wording, see Resolutions).** The owner stated that the typed copy is correct for r.201 and r.80(2).
 
 - Both differences are recorded as AMENDMENT_ATTRIBUTABLE_PER_OWNER.
 - The typed wording is treated as the current text, so these two items get no correction and no restriction.
