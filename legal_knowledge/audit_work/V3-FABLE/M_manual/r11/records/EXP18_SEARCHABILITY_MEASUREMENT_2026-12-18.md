@@ -57,6 +57,19 @@ Of the 48 LOST misses that remain, 46 are pages ranked below 25 although the sea
 
 **Combined result.** Across both builds, 269 of 384 terms that were unfindable become findable at page level, up from 18. The cost is a loss of 7 control hits in each set.
 
+## exp18c (exp18b plus passages split at about 1,000 characters; port 5397), measured by Fable on 19 December
+
+| Set | Probes | exp18b (5398) | exp18c (5397) |
+| --- | --- | --- | --- |
+| 1 | LOST | 78 | 82 |
+| 1 | CONTROL | 73 | 76 |
+| 2 | LOST | 191 | 190 |
+| 2 | CONTROL | 78 | 78 |
+
+All counts are page hits. They match Opus's run.
+
+The passage split is a partial remedy only. Set 2 CONTROL stays below the baseline's 82. The likely remaining cause is BM25 length normalisation. Any change to it affects ranking across the whole corpus, so it must be judged on development question sets as well as on these probes (see below).
+
 ## Limits
 
 - These are token probes, not user questions.
