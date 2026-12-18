@@ -79,7 +79,7 @@ public static partial class Api
                 judgments = cited.Select(x => new
                 {
                     doc_id = x.d.DocId, title = x.d.Title, court = x.d.Judicial?.Court, date = x.d.IssueDate, page = x.c.Page, mentions = x.c.Mentions,
-                    quote = x.d.QuotableText && x.d.AccessMarking is null ? x.c.Quote : null,
+                    quote = x.d.AccessMarking is null ? x.d.QuotableExcerpt(x.c.Page, x.c.Quote) : null,   // Codex PR 157: masked
                 }),
                 judgments_note = "Found automatically. A citation does not show how the court treated the provision, and other judgments may cite it.",
                 not_held = notHeld,

@@ -242,6 +242,15 @@ public sealed class DocumentRecord
         }
         return (QuoteText(page, text), Map);
     }
+    /// A stored quotation of this document (citation anchor, graph edge, assessment evidence) fit to return: null when the
+    /// document is not quotable or the page is restricted whole; a withheld passage is masked (QuoteText). Without a page
+    /// the passage cannot be placed, so a document with passage restrictions returns null (fail closed). Codex PR 157.
+    public string? QuotableExcerpt(int? page, string? quote)
+    {
+        if (quote is null || !QuotingPermitted) return null;
+        if (page is not int p) return RestrictedPassages.Count == 0 && RestrictedPages.Count == 0 ? quote : null;
+        return PageQuotable(p) ? QuoteText(p, quote) : null;
+    }
     static string Marker(int page, string reason) => $"[passage withheld: {SourceCompleteness.PassageReason(reason)}; read page {page} of the original]";
     /// The page may be offered as a quotation: the document is quotable and the page is not restricted.
     public bool PageQuotable(int page) => QuotingPermitted && !RestrictedPages.ContainsKey(page);

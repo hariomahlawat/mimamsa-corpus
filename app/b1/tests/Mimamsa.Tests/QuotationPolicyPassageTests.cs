@@ -191,4 +191,19 @@ public class QuotationPolicyPassageTests
         Assert.Equal(qt.IndexOf("9 suffix", StringComparison.Ordinal), map(9));
         Assert.Equal(2, map(5));                                   // inside the withheld span: the marker's start
     }
+
+    [Fact]
+    public void Stored_quotations_from_anchors_and_edges_are_masked_or_withheld()
+    {   // Codex PR 157: citing-judgment quotes (provision dossier), graph edges and assessment evidence
+        var d = Applied(out _);
+        var q = d.QuotableExcerpt(1, "In QA-20/2023 the applicant served 12 years.");
+        Assert.NotNull(q);
+        Assert.DoesNotContain("QA-20/2023", q);
+        Assert.Contains("[passage withheld:", q);
+        Assert.Equal("Page two is unaffected.", d.QuotableExcerpt(2, "Page two is unaffected."));
+        Assert.Null(d.QuotableExcerpt(null, "In QA-20/2023"));            // no page: cannot be placed, fail closed
+        Assert.Null(d.QuotableExcerpt(1, null));
+        d.RestrictedPages[2] = new PageRestriction("TEXT_DIFFERS_FROM_PAGE_IMAGE", "e");
+        Assert.Null(d.QuotableExcerpt(2, "Page two is unaffected."));    // a page restricted whole is not quoted
+    }
 }
