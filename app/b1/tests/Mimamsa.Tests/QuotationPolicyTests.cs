@@ -42,6 +42,7 @@ public class QuotationPolicyTests
         var o = Parse(Register($"[{DocRow("rules-army-1954", ShaA)}]")).Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
         Assert.Equal(1, o.Authorised);
         Assert.True(d.QuotingPermitted);
+        Assert.Null(d.QuoteRefusal);   // the refusal reason agrees with the serving decision (Codex PR 150)
         Assert.False(d.DiscoveryOnly);
         Assert.True(d.CompletenessNotVerified);
         Assert.False(d.WholeWorkInferencePermitted);

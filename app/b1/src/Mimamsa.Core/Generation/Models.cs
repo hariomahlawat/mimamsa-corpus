@@ -164,7 +164,8 @@ public sealed class DocumentRecord
         : !DerivativeBound ? SourceCompleteness.RefusalUnbound
         : !DerivativeQuotingPermitted ? SourceCompleteness.RefusalOcr
         : QuotePermissionConflict ? SourceCompleteness.RefusalConflict
-        : !CompletenessEstablished ? SourceCompleteness.RefusalNotEstablished : null;
+        // Codex PR 150: a QuotationPolicy authorisation lifts exactly this refusal, so the reason agrees with QuotingPermitted
+        : !CompletenessEstablished && QuotationAuthorisation is null ? SourceCompleteness.RefusalNotEstablished : null;
     /// Verified copy links from this incomplete copy to complete copies of the same work (never merged; never quotable here).
     public List<CopyLink> CompleteCopies { get; } = new();
     public Dictionary<int, PageText> Pages { get; } = new();
