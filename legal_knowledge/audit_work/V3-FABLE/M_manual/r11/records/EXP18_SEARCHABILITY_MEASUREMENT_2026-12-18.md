@@ -90,7 +90,24 @@ The passage split is a partial remedy only. Set 2 CONTROL stays below the baseli
 
 **Result: no b is adopted.** Set 2 CONTROL stays below 82 at every point, and M@10 stays below mkr3d (21 against 24). Lowering b partly recovers M@25 and Y@10, but does not restore the baseline.
 
-Open question: is the development-set loss caused by the corrected text (exp18 and exp18b) or by the passage split (exp18c)? exp18b is to be scored on Y and M next.
+**Cause separated (exp18b, b 0.75, port 5398).** On both development sets, exp18b scores the same as mkr3d:
+
+| Build | Y prov@10 / @25 | M prov@10 / @25 |
+| --- | --- | --- |
+| mkr3d | 9 / 16 | 24 / 39 |
+| exp18b | 9 / 16 | 24 / 39 |
+
+Only one provision's rank moves between the two, from 24 to 25. So:
+
+- The corrected text costs nothing on the development questions.
+- The loss seen with exp18c comes from the global passage split. For example, r.30 and r.116 drop out of the top 25 only in exp18c.
+
+**Recommendation.** Keep the exp18b design: corrected text, standard passages, b 0.75. Treat the small Set 2 CONTROL dip (82 to 78) separately, by remedies limited to the transcribed pages:
+
+- keep paragraph breaks in the transcriptions;
+- or split passages only on corrected pages, leaving native-text passages unchanged.
+
+Judge any such remedy by the same rule.
 
 ## Limits
 
