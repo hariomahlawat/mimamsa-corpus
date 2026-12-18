@@ -439,15 +439,17 @@ public static partial class Api
             var p = ix.Passages[h.PassageIndex];
             var d = ix.Docs[ix.DocOf(h.PassageIndex)];
             if (!docs.ContainsKey(d.DocId)) docs[d.DocId] = DocSummary(d, s, ctx);
-            var sn = Snippets.Build(p.Text, terms, r.HighlightPhrases);
+            // R1.1 (Codex PR 157): mask a withheld passage by its source offset before the snippet is formatted
+            var srcText = d.QuoteText(p.Page, p.Text, p.CharStart);
+            var sn = Snippets.Build(srcText, terms, r.HighlightPhrases);
             d.Pages.TryGetValue(p.Page, out var pg);
             passages.Add(new
             {
                 doc_id = d.DocId, passage_id = p.PassageId, page = p.Page, paragraph_label = p.ParagraphLabel, tier = h.Tier,
                 // R1.1 (owner 18 Dec 2026): only a withheld passage is masked; highlights are dropped from a masked snippet
-                snippet = d.QuoteText(p.Page, sn.Text), highlights = d.QuoteText(p.Page, sn.Text) == sn.Text ? sn.Highlights : [],
+                snippet = sn.Text, highlights = sn.Highlights,
                 truncated_start = sn.TruncatedStart, truncated_end = sn.TruncatedEnd,
-                passage_withheld_notice = d.QuoteText(p.Page, sn.Text) == sn.Text ? null : SourceCompleteness.PassageWithheldNotice,
+                passage_withheld_notice = ReferenceEquals(srcText, p.Text) || srcText == p.Text ? null : SourceCompleteness.PassageWithheldNotice,
                 reasons = h.Reasons, ocr = pg?.Method == "ocr", low_confidence = pg?.LowConfidence ?? false,
                 // V3A-03: the snippet of a copy incomplete at source is discovery only and is never offered as a quotation
                 // R2-B1 (B8): also when the copy's completeness is not established

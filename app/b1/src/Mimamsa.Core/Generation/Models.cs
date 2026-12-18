@@ -150,14 +150,24 @@ public sealed class DocumentRecord
     /// replaced by a marker naming the reason and the original page, including a span cut by the excerpt's edges. An excerpt
     /// is located in the page text by its first occurrence; text that cannot be located is masked by the defective
     /// wording itself wherever it occurs (fail closed). Unaffected wording is returned unchanged.
-    public string QuoteText(int page, string text)
+    public string QuoteText(int page, string text, int? sourceStart = null)
     {
         if (!RestrictedPassages.TryGetValue(page, out var spans) || spans.Count == 0 || string.IsNullOrEmpty(text)) return text;
         var full = Pages.TryGetValue(page, out var pt) ? pt.Text : null;
-        int at = full is null ? -1 : full.IndexOf(text, StringComparison.Ordinal);
-        var sb = new System.Text.StringBuilder(text);
+        // Codex PR 157: locate the excerpt by its source offset when the caller has one; otherwise only when it occurs
+        // exactly once on the page. An ambiguous or reformatted excerpt (collapsed whitespace, joined hard wraps) is
+        // masked by the withheld wording itself, whitespace-insensitively, wherever it occurs.
+        int at = -1;
+        if (full is not null && sourceStart is int s0 && s0 >= 0 && s0 + text.Length <= full.Length
+            && string.CompareOrdinal(full, s0, text, 0, text.Length) == 0) at = s0;
+        else if (full is not null)
+        {
+            int first = full.IndexOf(text, StringComparison.Ordinal);
+            if (first >= 0 && full.IndexOf(text, first + 1, StringComparison.Ordinal) < 0) at = first;
+        }
         if (at >= 0)
         {
+            var sb = new System.Text.StringBuilder(text);
             foreach (var sp in spans.OrderByDescending(x => x.Start))
             {
                 int a = Math.Max(sp.Start, at) - at, b = Math.Min(sp.End, at + text.Length) - at;
@@ -170,14 +180,45 @@ public sealed class DocumentRecord
         {
             if (full is null || sp.End > full.Length) continue;
             var bad = full[sp.Start..sp.End];
-            if (bad.Length > 0) outText = outText.Replace(bad, Marker(page, sp.Reason), StringComparison.Ordinal);
-            for (int k = Math.Min(bad.Length - 1, outText.Length); k >= 4; k--)   // a span cut by the excerpt's start or end
-            {
-                if (outText.StartsWith(bad[^k..], StringComparison.Ordinal)) { outText = Marker(page, sp.Reason) + outText[k..]; break; }
-                if (outText.EndsWith(bad[..k], StringComparison.Ordinal)) { outText = outText[..^k] + Marker(page, sp.Reason); break; }
-            }
+            var words = bad.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+            if (words.Length == 0) continue;
+            var marker = Marker(page, sp.Reason);
+            outText = System.Text.RegularExpressions.Regex.Replace(outText,
+                string.Join(@"\s+", words.Select(System.Text.RegularExpressions.Regex.Escape)), _ => marker);
+            // a span cut by the excerpt's start or end (compared with whitespace collapsed)
+            var nb = Collapse(bad);
+            int head = EdgeCut(Collapse(outText), nb, fromStart: true), tail = EdgeCut(Collapse(outText), nb, fromStart: false);
+            if (head > 0) outText = marker + outText[RawLength(outText, head, fromStart: true)..];
+            if (tail > 0) outText = outText[..^RawLength(outText, tail, fromStart: false)] + marker;
         }
         return outText;
+    }
+    static string Collapse(string s) => System.Text.RegularExpressions.Regex.Replace(s, @"\s+", " ");
+    /// Longest cut (at least 4 non-space characters) of the withheld wording that the excerpt starts with (its tail
+    /// cut) or ends with (its head cut), in collapsed-whitespace characters; 0 when none.
+    static int EdgeCut(string ne, string nb, bool fromStart)
+    {
+        for (int k = Math.Min(nb.Length - 1, ne.Length); k >= 4; k--)
+        {
+            var cut = fromStart ? nb[^k..] : nb[..k];
+            if (cut.Count(c => c != ' ') < 4) continue;
+            if (fromStart ? ne.StartsWith(cut, StringComparison.Ordinal) : ne.EndsWith(cut, StringComparison.Ordinal)) return k;
+        }
+        return 0;
+    }
+    /// Raw characters of s covering n collapsed-whitespace characters from its start (or end).
+    static int RawLength(string s, int n, bool fromStart)
+    {
+        int raw = 0, norm = 0; bool inWs = false;
+        for (int i = 0; i < s.Length && norm < n; i++, raw++)
+        {
+            char c = fromStart ? s[i] : s[s.Length - 1 - i];
+            bool ws = char.IsWhiteSpace(c);
+            if (!(ws && inWs)) norm++;
+            inWs = ws;
+        }
+        if (fromStart) while (raw < s.Length && inWs && char.IsWhiteSpace(s[raw])) raw++;
+        return raw;
     }
     /// The whole page text fit for quotation (QuoteText) and a map from an offset in the stored page text to the same
     /// place in the returned text, so passage anchors stay aligned after a withheld span is replaced by its marker.

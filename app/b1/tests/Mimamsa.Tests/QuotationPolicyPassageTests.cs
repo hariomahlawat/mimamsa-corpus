@@ -134,4 +134,45 @@ public class QuotationPolicyPassageTests
         var page = $$"""[{"doc_id":"aft-x","sha256":"{{ShaA}}","page":1,"reason":"TABLE_STRUCTURE_LOST","evidence":"e"}]""";
         Assert.Throws<InvalidOperationException>(() => Parse(Register($"[{Row(3, 13, Hex(Stored))}]", pages: page)));
     }
+
+    // Codex PR 157 (P1): a snippet or provision text whose whitespace was reformatted still has the span withheld
+    [Fact]
+    public void A_reformatted_excerpt_still_has_the_wording_withheld()
+    {
+        const string page = "In QA-20/\n  2023 the applicant served 12 years.";
+        var d = Doc(page);
+        var o = Parse(Register($"[{Row(3, 17, Hex(page))}]")).Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        Assert.Equal(1, o.PassagesRestricted);
+        var q = d.QuoteText(1, "In QA-20/ 2023 the applicant served 12 years.");        // collapsed whitespace
+        Assert.DoesNotContain("QA-20", q); Assert.DoesNotContain("2023", q);
+        Assert.EndsWith("the applicant served 12 years.", q);
+        Assert.DoesNotContain("2023", d.QuoteText(1, "QA-20/ 2023 the"));
+        Assert.DoesNotContain("QA-20", d.QuoteText(1, "In QA-20/"));                    // cut at the excerpt's end
+    }
+
+    // Codex PR 157 (P2): a repeated excerpt is located by its source offset, not its first occurrence
+    [Fact]
+    public void A_repeated_excerpt_is_masked_only_at_the_restricted_occurrence()
+    {
+        const string page = "Held: the appeal is allowed. Held: the appeal is allowed.";
+        int second = page.LastIndexOf("Held", StringComparison.Ordinal);
+        var d = Doc(page);
+        Parse(Register($"[{Row(second + 10, second + 16, Hex(page))}]")).Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        const string ex = "Held: the appeal is allowed.";
+        Assert.Equal(ex, d.QuoteText(1, ex, 0));                                         // the unrestricted occurrence
+        Assert.Contains("[passage withheld:", d.QuoteText(1, ex, second));               // the restricted one
+        Assert.Contains("[passage withheld:", d.QuoteText(1, ex));                       // no offset: never shown unmasked
+        Assert.Contains("[passage withheld:", d.QuoteText(1, ex, 5));                    // a wrong offset is not trusted
+    }
+
+    // Codex PR 157 (P1): synthesis and its support checks read the masked evidence
+    [Fact]
+    public void Synthesis_reads_policy_masked_evidence()
+    {
+        var agent = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Core", "Research", "Agent", "ResearchAgent.cs"));
+        Assert.Contains("var synthInput = evidence.Select(x => _doc(x.DocId)?.Quote is { } q ? x with { Text = q(x.Page, x.Text, x.Start) } : x).ToList();", agent);
+        Assert.Contains("Synthesise(question, synthInput, ct, disclosures)", agent);
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Agent.cs"));
+        Assert.Contains("d.RestrictedPassages.Count == 0 ? null : d.QuoteText) : null;", api);
+    }
 }

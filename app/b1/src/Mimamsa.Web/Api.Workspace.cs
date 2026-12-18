@@ -134,7 +134,7 @@ public static partial class Api
             else if (!d.PageQuotable(page)) { b["quote_available"] = false; b["quote_notice"] = SourceCompleteness.RestrictedPageNotice; }
             else
             {   // R1.1 (owner 18 Dec 2026): a withheld passage is masked; the rest of the passage is quoted
-                var qt = d.QuoteText(page, passage.Text);
+                var qt = d.QuoteText(page, passage.Text, passage.CharStart);
                 b["quote_available"] = true; b["quote"] = qt.Length > 1500 ? qt[..1500] + "…" : qt;
                 if (qt != passage.Text) b["quote_notice"] = SourceCompleteness.PassageWithheldNotice;
             }

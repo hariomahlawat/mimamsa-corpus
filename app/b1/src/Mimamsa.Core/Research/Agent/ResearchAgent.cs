@@ -78,7 +78,9 @@ public sealed record EvidenceItem(string Ref, string DocId, string CopySha256, s
 /// (no other refusal), so search shows it as discovery text and the agent may show labelled discovery excerpts.
 /// RestrictedPages (R1.1 owner policy): pages of a quotable copy with a recorded text defect, shown as discovery only.
 public sealed record AgentDoc(string DocId, string CopySha, string? Title, string? DocType, string? IssueDate, bool Quotable = true, bool DiscoveryAllowed = false, bool IsCaseLaw = false,
-                             IReadOnlySet<int>? RestrictedPages = null);
+                             IReadOnlySet<int>? RestrictedPages = null, Func<int, string, int?, string>? Quote = null);
+// Quote (R1.1, owner 18 Dec 2026): the document's passage-level quotation mask (page, text, source offset); synthesis and
+// its support checks read the masked text, so withheld wording is never relied on or repeated (Codex PR 157).
 
 public sealed record SynthesisSentence(string Text, IReadOnlyList<string> Cites);
 
@@ -240,7 +242,8 @@ public sealed partial class ResearchAgent
             disclosures.Add("Passages marked as possibly contrary or limiting were suggested by the local model; the label itself is not verified.");
 
         // 6. optional synthesis layer (PD-AI-02)
-        var (synth, dropped, state) = Synthesise(question, evidence, ct, disclosures);
+        var synthInput = evidence.Select(x => _doc(x.DocId)?.Quote is { } q ? x with { Text = q(x.Page, x.Text, x.Start) } : x).ToList();
+        var (synth, dropped, state) = Synthesise(question, synthInput, ct, disclosures);
         t["synthesis"] = sw.ElapsedMilliseconds;
 
         disclosures.Add("Research aid only, not legal advice: passages are exact text from held sources; currency, amendments, applicability and later treatment are not checked.");
