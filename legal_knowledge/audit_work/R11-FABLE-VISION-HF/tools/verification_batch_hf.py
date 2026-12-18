@@ -124,10 +124,11 @@ def verify():
     (OUT / "HF_VERIFICATION.csv").write_text(csv_text(res, list(res[0].keys())), encoding="utf-8")
     bad = [r for r in res if r["result"] not in ("MATCH", "ONLY_STAGED_PATHS_ADDED_NONE_REMOVED")]
     print("verified", len(res), "problems", len(bad), "tmp", tmp)
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "--check"
     if cmd == "--check":
         sys.exit(check())
-    {"stage": stage, "upload": upload, "verify": verify}[cmd]()
+    sys.exit({"stage": stage, "upload": upload, "verify": verify}[cmd]())
