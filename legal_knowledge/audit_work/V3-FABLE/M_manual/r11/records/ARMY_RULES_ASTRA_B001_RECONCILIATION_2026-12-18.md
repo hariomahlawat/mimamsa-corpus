@@ -93,6 +93,22 @@ Both read naturally, so the error is invisible to a reader. Annotation is propos
 
 Every row is a proposal. None is a verified correction, and none is integrated.
 
+## Resolutions (18 December, after the owner's review)
+
+The owner agreed that the 1954 Gazette is right on r.23(3) and on rule 54. The owner asked Fable to resolve the remaining items using judgement and public sources.
+
+| Provision | Resolution | Treatment |
+| --- | --- | --- |
+| r.23(3) caution | The Gazette's "not obliged" is correct. It is supported by Astra p26, Fable's vision reading, the Gazette OCR and the Manual. No held amendment touches it. A Supreme Court headnote describes the caution in the same terms. | Show the Gazette reading, with a visible note that the typed copy omits "not". The typed original stays viewable. Restrict only in builds that cannot show the correction. |
+| r.54(4), last words | The Gazette's "as to his character" is correct. This is the procedure after a guilty plea, where witnesses are heard in mitigation. Published copies of rule 54 read "character". The 1993 amendment to rule 54 concerns only "or abstract". | Same as r.23(3). |
+| r.204 heading | A heading slip. Rule 203 sits under s.169 (execution of imprisonment) and rule 204 under s.179 (pardon and remission). The typed body of rule 204 itself says "section 179", and Army Act s.179 names "the prescribed officer". | Annotation only. |
+| r.160(3) | The current text omits "or abstract", by S.R.O. 17(E) of 1993, item 29. The typed copy missed this amendment, and the Gazette's "summary of abstract" is a misprint. | Amendment status note. |
+| r.201, r.80(2) | The owner says the typed copy is current. | None. |
+| r.54(4) "or abstract" | Explained by the 1993 amendment, item 13. | None. |
+| The other 40 rows | The Gazette reading is supported by two independent readings; these are typed-copy slips. | Annotation that shows the Gazette reading. |
+
+No passage needs to be blocked once the correction display exists. "VERIFIED_WITH_CORRECTIONS" for r.23(3) and r.54(4) rests on the owner's concurrence and is a technical check, not legal validation. Production integration still follows the approval and signing route, which remains on HOLD.
+
 ## Files
 
 - `ARMY_RULES_ASTRA_B001_RECONCILIATION_2026-12-18.jsonl`: one row per Astra pair (36), plus one row per unsampled Fable meaning-changing record (10), giving 46 rows. Each row carries:
