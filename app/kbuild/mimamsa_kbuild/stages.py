@@ -1021,6 +1021,14 @@ def _c16_derivative_texts(inp: "Inputs", pop: dict, derived_text: list[dict]) ->
     return {f"text/{s}.txt": inp.derivatives[s] for s in sorted(need - shipped) if s in inp.derivatives}
 
 
+def s4_g06_binding(derived_text: list[dict], admissions: list[dict], has_generation: bool, experiment: bool) -> dict:
+    """G06_BINDING's binding: `g06_binding` when a producer generation is pinned; otherwise nothing is C16-governed (an
+    experiment build still lists an empty experiment_rebound; Codex PR 161)."""
+    if has_generation:
+        return g06_binding(derived_text, admissions, experiment)
+    return {"bound": [], "unbound": [], **({"experiment_rebound": []} if experiment else {})}
+
+
 def s4_bundle(ctx: BuildContext, work: Path) -> None:
     inp = Inputs(ctx)
     recs = inp.v1_records()
@@ -1037,7 +1045,7 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
     # V3A-02: which derivative each eligible copy serves, against the derivative its G06 receipt verified (audit record,
     # not shipped); unbound copies are declared quarantined above and S5 re-checks the reference site
     exp = text_corrections.experimental(ctx.spec)   # PD-EXP-01: -exp- development builds only
-    binding = g06_binding(recs["derived_text"], pop.get("admissions", []), exp) if inp.generation is not None else {"bound": [], "unbound": []}
+    binding = s4_g06_binding(recs["derived_text"], pop.get("admissions", []), inp.generation is not None, exp)
     write_bytes(work / "G06_BINDING.json", json_pretty({
         "rule": "an eligible copy is served only if its served v1 derived text is exactly its effective G06 receipt's derivative_sha256",
         "bound": len(binding["bound"]), "unbound": len(binding["unbound"]),

@@ -12,7 +12,7 @@ import pytest
 from mimamsa_contract.restricted import load_register
 from mimamsa_kbuild import real_corpus, text_corrections as tc
 from mimamsa_kbuild.release import g06_binding, quote_permission_audit
-from mimamsa_kbuild.stages import site_g06_binding
+from mimamsa_kbuild.stages import s4_g06_binding, site_g06_binding
 from test_r11_text_corrections import _derived, _entry, _reg, corpus  # noqa: F401  (fixture)
 from test_v3a02_g06_binding import _adm, _dt, _substitute_on_disk, bound_site, synthetic_register  # noqa: F401  (fixtures)
 
@@ -92,6 +92,12 @@ def test_g06_binding_accepts_the_marker_only_in_an_experiment_build():
     assert out["experiment_rebound"] == [["d1", s1, [x], a]]
     plain = g06_binding(dts, adms)
     assert [r[:2] for r in plain["unbound"]] == [["d1", s1], ["d2", s2]] and "experiment_rebound" not in plain
+
+
+def test_an_experiment_build_without_producer_generations_binds_nothing():
+    """Codex PR 161: S4 of a -exp- build with no pinned producer generation must not fail on experiment_rebound."""
+    assert s4_g06_binding([], [], False, True) == {"bound": [], "unbound": [], "experiment_rebound": []}
+    assert s4_g06_binding([], [], False, False) == {"bound": [], "unbound": []}
 
 
 def test_the_quote_audit_never_counts_an_experiment_copy_quotable():
