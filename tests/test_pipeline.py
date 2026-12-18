@@ -285,13 +285,13 @@ def test_low_confidence_pages_are_listed_not_hidden(corpus, monkeypatch):
     records.build_indiacode(corpus)
     extract.run(corpus)
     monkeypatch.setattr(ocr, "tesseract_version", lambda: "tesseract (test)")
-    monkeypatch.setattr(ocr, "ocr_page", lambda pdf, i, cache, langs, dpi: {
+    monkeypatch.setattr(ocr, "ocr_page", lambda pdf, i, cache, langs, dpi, src=None: {
         "page": i + 1, "text": "readable text" if i == 0 else "g@rb1e", "confidence": 91.0 if i == 0 else 42.0,
         "words": 2})
     stats = ocr.run(corpus)
     meta = load(corpus, "meta/act-army-1950-hi.json")
     assert meta["ocr_low_confidence_pages"] == [2, 3] and meta["text_quality"] == "suspect"
-    assert stats["low_confidence_pages"] == 2
+    assert stats["docs"]["act-army-1950-hi"]["low_confidence_pages"] == 2   # other fixture documents may add their own
     assert "p.2 (42)" in (corpus.reports / "ocr_review.md").read_text()
 
 
@@ -690,3 +690,38 @@ def test_high_court_title_is_split_into_case_number_and_parties(corpus):
     assert d["parties"] == {"petitioner": ["NIKHIL MANDAL"], "respondent": ["UNION OF INDIA & ORS."]}
     assert d["judges"] == [] and d["outcome"] is None and d["court"] == "High Court of Delhi"
     assert validate.run(corpus)["errors"] == []
+
+
+# Codex PR 158 (P1): a mixed document whose OCR pages read poorly is not rejected for lack of keywords
+@pytest.mark.parametrize("method,conf,status", [("mixed", 20.0, "not_checked"), ("ocr", 20.0, "not_checked")])
+def test_a_poorly_read_mixed_judgment_is_kept_for_a_person(tmp_path, method, conf, status):
+    paths = Paths.default(tmp_path)
+    paths.meta.mkdir(parents=True); (paths.data / "text").mkdir()
+    (paths.data / "text/sc-x.txt").write_text("[[page 1]]\nA tax dispute between a company and the revenue.\n", encoding="utf-8")
+    meta = {"doc_id": "sc-x", "doc_type": "judgment", "title": "X", "text_path": "data/text/sc-x.txt",
+            "text_method": method, "ocr_confidence": conf, "relations": [], "sha256": "0" * 64,
+            "source_url": "https://example.invalid/x.pdf", "retrieved_at": "2026-12-18T00:00:00Z", "raw_path": "data/raw/x.pdf",
+            "statutes_cited": [], "topics": []}
+    (paths.meta / "sc-x.json").write_text(json.dumps(meta), encoding="utf-8")
+    judgments.run(paths)
+    assert json.loads((paths.meta / "sc-x.json").read_text(encoding="utf-8"))["relevance"]["status"] == status
+    assert (paths.data / "text/sc-x.txt").exists()   # nothing removed
+
+
+# Codex PR 158 (P2): with a source hash, only a cache entry pinned to that exact copy is reused
+def test_page_ocr_cache_needs_the_exact_source_pin(tmp_path, monkeypatch):
+    cache = tmp_path / "page-0001.json"
+    def reread(*a, **k):
+        raise RuntimeError("re-read")
+    monkeypatch.setattr(ocr.pymupdf, "open", reread)
+    cache.write_text(json.dumps({"page": 1, "text": "old", "source_sha256": "a" * 64}), encoding="utf-8")
+    assert ocr.ocr_page(tmp_path / "x.pdf", 0, cache, "eng", 300, "a" * 64)["text"] == "old"
+    for pin in (None, "b" * 64):   # unpinned (pre-change) or another copy: recomputed, never reused
+        cache.write_text(json.dumps({"page": 1, "text": "old", **({"source_sha256": pin} if pin else {})}), encoding="utf-8")
+        with pytest.raises(RuntimeError, match="re-read"):
+            ocr.ocr_page(tmp_path / "x.pdf", 0, cache, "eng", 300, "a" * 64)
+
+
+# Codex PR 158 (P2): rebuilding records keeps pending page-OCR requests and page provenance
+def test_records_rebuild_keeps_page_ocr_fields():
+    assert {"pages_ocr_required", "ocr_pages"} <= set(records.EXTRACT_FIELDS)

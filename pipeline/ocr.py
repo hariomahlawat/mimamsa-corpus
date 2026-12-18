@@ -122,7 +122,8 @@ def merge_numbers(base: list[dict], alt: list[dict]) -> int:
 def ocr_page(pdf_path: Path, index: int, cache: Path, langs: str, dpi: int, source_sha: str | None = None) -> dict:
     if cache.exists():
         hit = json.loads(cache.read_text(encoding="utf-8"))
-        if source_sha is None or hit.get("source_sha256") in (None, source_sha):
+        # Codex PR 158: with a source hash, only an entry pinned to that exact copy is reused (unpinned entries re-read)
+        if source_sha is None or hit.get("source_sha256") == source_sha:
             return hit
     with pymupdf.open(pdf_path) as pdf:
         png = render_png(pdf[index], dpi)
@@ -218,7 +219,8 @@ def run(paths: Paths, only: list[str] | None = None, *, workers: int = 4, langs:
             shutil.rmtree(cache_dir)
         try:
             with ThreadPoolExecutor(max_workers=workers) as pool:
-                pages = list(pool.map(lambda i: ocr_page(pdf_path, i, cache_dir / f"page-{i + 1:04d}.json", langs, dpi),
+                src = meta.get("sha256")
+                pages = list(pool.map(lambda i: ocr_page(pdf_path, i, cache_dir / f"page-{i + 1:04d}.json", langs, dpi, src),
                                       range(n)))
         except Exception as e:
             stats["errors"].append(f"{doc_id}: {type(e).__name__}: {e}")

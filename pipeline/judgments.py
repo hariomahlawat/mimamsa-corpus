@@ -194,7 +194,8 @@ def run(paths: Paths) -> dict:
             counts = keyword_counts(text)
             status = classify(counts)
             note = None
-            if (status == "rejected" and meta.get("text_method") == "ocr"
+            # Codex PR 158: a mixed document (page-level OCR) is guarded too: its keywords may sit on a poorly read page
+            if (status == "rejected" and meta.get("text_method") in ("ocr", "mixed")
                     and (meta.get("ocr_confidence") is None or meta["ocr_confidence"] < OCR_TRUST)):
                 # a scan read too poorly to trust "no keyword found": keep it for a person to look at
                 status, note = "not_checked", f"OCR confidence below {OCR_TRUST:.0f}: cannot tell from this text"
