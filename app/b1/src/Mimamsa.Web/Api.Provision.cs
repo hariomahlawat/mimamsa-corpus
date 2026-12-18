@@ -60,7 +60,9 @@ public static partial class Api
                 status = new { code = status.Code, label = status.Label, text = status.Text },
                 text, ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.PagesQuotable(spanned) && d.AccessMarking is null,
                 page_restricted_notice = d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null, completeness_not_verified = d.CompletenessNotVerified,
-                source_notices = ProvisionDossier.SourceNotices(d).Prepend(ProvisionDossier.CommencementNotice(d)).Prepend(start).Prepend(ProvisionDossier.GapNotice(d, u.Number, at + 1 < pix.Units.Count && pix.Units[at + 1].DocId == doc ? pix.Units[at + 1].Number : null)).Append(ProvisionDossier.LayoutNotice(d)).OfType<string>(),
+                source_notices = ProvisionDossier.SourceNotices(d).Prepend(ProvisionDossier.CommencementNotice(d)).Prepend(start).Prepend(ProvisionDossier.GapNotice(d, u.Number, at + 1 < pix.Units.Count && pix.Units[at + 1].DocId == doc ? pix.Units[at + 1].Number : null)).Append(ProvisionDossier.LayoutNotice(d))
+                    // Codex PR 150: the page-defect notice is shown with the text (provision.js renders source_notices)
+                    .Append(d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null).OfType<string>(),
                 prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
                 history = history.Select(h => new
                 {

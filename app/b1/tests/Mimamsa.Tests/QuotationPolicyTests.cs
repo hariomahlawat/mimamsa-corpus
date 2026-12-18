@@ -163,4 +163,13 @@ public class QuotationPolicyTests
         var plain = Doc("y", ShaB);                      // not authorised: discovery-only as before
         Assert.Equal(Api.AgentDiscoveryAllowed(plain), Api.DiscoveryDeliverable(plain, 1));
     }
+    // Codex PR 150: the provision view shows the page-defect notice through source_notices, which provision.js renders
+    [Fact]
+    public void TheProvisionViewShowsThePageDefectNotice()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Provision.cs"));
+        Assert.Contains(".Append(d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null).OfType<string>()", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "provision.js"));
+        Assert.Contains("source_notices", js);
+    }
 }
