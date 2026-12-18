@@ -9,8 +9,11 @@
 Source archives: <DATA>/fable-preserved/<dir>/fable_vision_transcription_work.zip (SETS; sha256 as in Fable's
 ARCHIVE.sha256). Select with FABLE_VISION_SET=a|b (default a). Records for set b go in the b/ subfolder.
 
-Held back (not uploaded; recorded in HELD.csv; owner decision PD-HF-01): the owner-supplied typed Regulations for the
-Army copy and the files that carry its wording. That copy is held under local custody and is not on HF.
+Held back from sets a-e (recorded in HELD.csv; owner decision PD-HF-01): the owner-supplied typed Regulations for the
+Army copy and the files that carry its wording. Set g releases exactly those held files, unchanged, to their own HF
+folder after the owner approved PD-HF-01 on 18 Dec 2026 ("Upload the typed Regulations for the Army, Volume 1, and its
+associated transcriptions to the existing private Hugging Face dataset, subject to confirmation that the documents are
+unrestricted"). The originals stay in local custody.
 """
 from __future__ import annotations
 
@@ -27,6 +30,7 @@ HERE = Path(__file__).resolve().parent
 SETS = {  # set -> (preserved archive dir, archive sha256, HF folder suffix, records subfolder)
     "a": ("vision-2026-12-18", "788224f21dcd92fcd81d1fe43c58756726f66e8d9434e3b1663c881cd6c372cf", "2026-12-18", ""),
     "b": ("vision-2026-12-18b", "4b4cdc50529b2af11c164d7169fc497d8920c02dbfac8de5dc91b5924b0651c4", "2026-12-18b", "b"),
+    "g": ("vision-2026-12-18", "788224f21dcd92fcd81d1fe43c58756726f66e8d9434e3b1663c881cd6c372cf", "2026-12-18-regs-army-vol1", "g"),
     "e": ("vision-2026-12-18c", "d3e0afb1988ea6943f619ab67cdefd997a3c9c3d70246abeafb2d28a9b2b27de", "2026-12-18c", "e"),
 }
 SET = os.environ.get("FABLE_VISION_SET", "a")
@@ -62,6 +66,21 @@ Entitlement Rules working copy (acq4, official copy from desw.gov.in retrieved 2
   judgment pages (k000-k194), 222 P&H first and last pages (h-prefix), their notes and batch lists, the P&H source PDFs
   and the batch builders.
 """ if SET == "e" else "")
+if SET == "g":
+    README = f"""# {PREFIX}
+
+The owner-supplied typed Regulations for the Army, 1987, Volume 1 (PDF, 154 pages) and the Fable session's
+transcriptions and notes of its pages, released from local custody after owner decision PD-HF-01 (18 Dec 2026).
+
+- Files are byte-for-byte the members held back from the 2026-12-18 archive (sha256 {SRC_SHA}), at their archive
+  paths. The PDF has the same bytes as the owner's copy in local custody.
+- Restriction check before upload: no classification marking on the document; the words "restricted", "secret" and
+  "confidential" occur only in regulation text (e.g. "Annual Confidential Reports"); not in the restricted-material
+  register. The owner designated the two typed DSR volumes authoritative (16 Dec 2026).
+- Status: development research material. Not source authentication, not legal validation, not an AUTH-LEDGER
+  transaction. Transcriptions are PROPOSED until reviewed and change no corpus text.
+- Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/g/ (paths and hashes only; no wording).
+"""
 
 
 def sha(b: bytes) -> str:
@@ -90,6 +109,14 @@ def build():
     missing = sorted(set(HELD) - set(members))
     if missing:
         sys.exit(f"held paths not in archive: {missing}")
+    if SET == "g":  # release exactly the held members, unchanged
+        files = {PREFIX + n: zin.read(n) for n in sorted(HELD)}
+        inner = [{"path": n, "bytes": len(zin.read(n)), "sha256": sha(zin.read(n))} for n in sorted(HELD)]
+        inner_csv = csv_text(inner, ["path", "bytes", "sha256"]).encode()
+        files[PREFIX + "INNER_MANIFEST.csv"] = inner_csv
+        files[PREFIX + "README.md"] = README.encode()
+        files[PREFIX + "SHA256SUMS"] = "".join(f"{sha(b)}  {p[len(PREFIX):]}\n" for p, b in sorted(files.items())).encode()
+        return files, inner_csv, []
     buf = io.BytesIO()
     inner, held = [], []
     with zipfile.ZipFile(buf, "w") as zout:
@@ -163,7 +190,7 @@ def upload():
     ops = [CommitOperationAdd(path_in_repo=rp, path_or_fileobj=str(lp)) for lp, rp in local]
     msg = f"R1.1: preserve Fable vision-transcription working archive ({_SUFFIX})"
     desc = (f"Additive only: new path {PREFIX}; nothing overwritten or deleted. {len(HELD)} files held back under local "
-            "custody. Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/.")
+            "custody (set g releases them: owner decision PD-HF-01). Records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/.")
     info = a.create_commit(HF_REPO, operations=ops, commit_message=msg, commit_description=desc,
                            repo_type="dataset", parent_commit=head)
     rec = [{"label": f"R11-FABLE-VISION-HF-{SET}", "hf_commit": info.oid, "parent_commit": head, "files_added": len(ops),
