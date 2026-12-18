@@ -137,7 +137,14 @@ I ranked these 195 by:
 2. then High Court and Supreme Court documents;
 3. then density of numbers and pension, disability, percentage and amount terms.
 
-**Transcribed so far:** 80 documents, 663 pages, in `SCANNED_JUDGMENT_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`. On these pages, the stored text lacks 10,730 of 148,062 words (7.2%) and 1,532 of 12,987 numbers (11.8%). This is a bag-of-words count against the vision text: it measures loss, not the exact error. The transcriptions carry 90 doubt marks. The remaining 115 documents are listed in the scratch ranking.
+**Transcribed so far:** 872 pages from 108 documents, in `SCANNED_JUDGMENT_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`.
+
+- The first 100 ranked documents are complete.
+- Eight of the next twenty are in progress.
+
+On these pages, the stored text lacks 12,547 of 193,446 words (6.5%) and 1,830 of 17,055 numbers (10.7%). This is a bag-of-words count against the vision text: it measures loss, not the exact error. The transcriptions carry 128 doubt marks.
+
+The highest-risk 60 pages are in Verification Batch 002 (`verification/BATCH_002/`), with the Punjab and Haryana identity items.
 
 **Gazette pages not transcribed earlier (section 3).** All 77 have now been classified from the image, in `GAZETTE_REMAINING_PAGE_CLASSIFICATION_2026-12-18.jsonl`. The `ai_description_not_source_text` field is the reader's description, not Gazette text.
 
