@@ -8,7 +8,11 @@ namespace Mimamsa.Core.Search;
 
 public sealed class SearchIndex
 {
-    public const double K1 = 1.2, B = 0.75;
+    public const double K1 = 1.2, DefaultB = 0.75;
+    /// BM25 length normalisation for passage search. DefaultB unless a development instance sets an experiment value
+    /// (SearchExperiment, refused with activation) once at start-up, before any query.
+    public static double B { get; private set; } = DefaultB;
+    public static void SetExperimentalB(double b) => B = b;
     internal readonly record struct Posting(int P, int[] Pos);
 
     public IReadOnlyList<Passage> Passages => _passages;
