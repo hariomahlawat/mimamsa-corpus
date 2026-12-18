@@ -42,7 +42,10 @@ others from the text layer, and sets `text_method: mixed` (schema fields added).
 - Fable's check of the 28 (Tesseract at 300 dpi against the 5396 served text; 20 fetched): 19 hold 98-100% of
   Tesseract's words and fail only the median-based coverage test (17 short last pages, 3 first pages of about 106
   words); 1 is a real loss (CWP-15171-2024 p5, 13 of 36 words). 8 pages in 6 P&H 2026 documents could not be fetched
-  from 5396 (404). Net, among the 327 unflagged pages the gate sends: one real loss found in the served text. The
+  from 5396 (404): the site quarantines them at import (C16 verdict QUARANTINED, codes C16_IMAGE_CLASS_INLINE_IMAGE,
+  C16_IMAGE_EMPTY_LIST_CONTRADICTED, C16_SUBJECT_NOT_SERVABLE: the identity record lists no images but the PDF holds
+  inline images), so their text is not served at all (29 copies in this class on mkr3d). Fail-closed by design, not a
+  serving defect; they need a corrected identity record and re-admission. Net, among the 327 unflagged pages the gate sends: one real loss found in the served text. The
   median-based coverage test over-reports short first and last pages; an OCR word-count comparison would not.
 - At ingestion the gate is still right for those 245 pages: `pipeline/extract.py` reads the same raw PyMuPDF layer and
   would store the junk. In the existing corpus the 245 are already recovered and are not vision-queue candidates.
