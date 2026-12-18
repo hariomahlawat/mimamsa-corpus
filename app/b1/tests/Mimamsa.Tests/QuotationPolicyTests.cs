@@ -151,4 +151,16 @@ public class QuotationPolicyTests
         var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "workspace.js"));
         Assert.Contains("it.completeness_not_verified ?", js);
     }
+    // Fable on 5396: a restricted page of a quotable copy is delivered as discovery text, not treated as a changed source
+    [Fact]
+    public void ARestrictedPageOfAQuotableCopyIsDeliverableAsDiscovery()
+    {
+        var d = Doc("x", ShaA);
+        Parse(Register($"[{DocRow("x", ShaA)}]", $$"""[{"doc_id":"x","sha256":"{{ShaA}}","page":2,"reason":"WORDING_DIFFERS_FROM_GAZETTE","evidence":"r.23"}]"""))
+            .Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+        Assert.True(Api.DiscoveryDeliverable(d, 2));
+        Assert.False(Api.DiscoveryDeliverable(d, 1));   // quotable page: delivered as a quotation, not as discovery
+        var plain = Doc("y", ShaB);                      // not authorised: discovery-only as before
+        Assert.Equal(Api.AgentDiscoveryAllowed(plain), Api.DiscoveryDeliverable(plain, 1));
+    }
 }

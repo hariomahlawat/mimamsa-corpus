@@ -97,6 +97,12 @@ public static partial class Api
         !d.QuotingPermitted && d.DiscoveryOnly && !d.SourceIncomplete && d.DerivativeQuotingPermitted && !d.QuotePermissionConflict
         && d.DerivativeBound && d.AccessMarking is null;
 
+    /// Discovery text of this page may be delivered: the copy is discovery-only (AgentDiscoveryAllowed), or it is quotable
+    /// and this page carries a recorded defect (QuotationPolicy page restriction; Fable on 5396: without this, a restricted
+    /// page in the evidence withheld the whole reply as "sources changed").
+    internal static bool DiscoveryDeliverable(Mimamsa.Core.Generation.DocumentRecord d, int page) =>
+        AgentDiscoveryAllowed(d) || d.AccessMarking is null && d.PageRestrictedOnly([page]);
+
     static void MapAgent(WebApplication app, ResearchAgentHost host)
     {
         app.MapGet("/api/research/agent/status", async (HttpContext ctx, AppServices s) =>
@@ -163,7 +169,7 @@ public static partial class Api
             // owner 2026-12-15: the FULL discovery-eligibility predicate is re-evaluated at delivery (visible, same copy,
             // AgentDiscoveryAllowed, not boundary-excluded), then the text identity and servability of the served page
             bool DiscoveryStillEligible(EvidenceItem e) =>
-                s.VisibleDocument(e.DocId) is { } dv && dv.CopySha == e.CopySha256 && AgentDiscoveryAllowed(dv)
+                s.VisibleDocument(e.DocId) is { } dv && dv.CopySha == e.CopySha256 && DiscoveryDeliverable(dv, e.Page)
                 && !s.BoundaryExcludedNow(ctx, dv.DocId, dv.CopySha)
                 && ResearchAgent.DiscoveryTextMatches(served, e.DocId, e.CopySha256, e.Page, e.Start, e.End, e.Text);
             bool discoveryOk = evidence.Where(e => e.Kind == EvidenceKind.DISCOVERY).All(DiscoveryStillEligible);
