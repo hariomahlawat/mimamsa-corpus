@@ -27,6 +27,7 @@ HERE = Path(__file__).resolve().parent
 SETS = {  # set -> (preserved archive dir, archive sha256, HF folder suffix, records subfolder)
     "a": ("vision-2026-12-18", "788224f21dcd92fcd81d1fe43c58756726f66e8d9434e3b1663c881cd6c372cf", "2026-12-18", ""),
     "b": ("vision-2026-12-18b", "4b4cdc50529b2af11c164d7169fc497d8920c02dbfac8de5dc91b5924b0651c4", "2026-12-18b", "b"),
+    "e": ("vision-2026-12-18c", "d3e0afb1988ea6943f619ab67cdefd997a3c9c3d70246abeafb2d28a9b2b27de", "2026-12-18c", "e"),
 }
 SET = os.environ.get("FABLE_VISION_SET", "a")
 _DIR, SRC_SHA, _SUFFIX, _SUB = SETS[SET]
@@ -57,7 +58,10 @@ Entitlement Rules working copy (acq4, official copy from desw.gov.in retrieved 2
 - Tool and records: GitHub legal_knowledge/audit_work/R11-FABLE-VISION-HF/.
 """ + ("""- Set b is a later superset of set a (2026-12-18/, unchanged): adds the kd/hph judgment batches, Gazette page
   classifications, the Batch 001 builder and the 2008 Entitlement Rules working copy (desw.gov.in).
-""" if SET == "b" else "")
+""" if SET == "b" else """- Archive c (set e) is a cumulative superset of 2026-12-18/ and 2026-12-18b/ (both unchanged): all 1,566 scanned
+  judgment pages (k000-k194), 222 P&H first and last pages (h-prefix), their notes and batch lists, the P&H source PDFs
+  and the batch builders.
+""" if SET == "e" else "")
 
 
 def sha(b: bytes) -> str:
