@@ -148,3 +148,26 @@ def test_a_page_served_from_a_correction_is_pinned_to_its_original_extraction(tm
     assert "SERVED_TEXT_IS_A_CORRECTION_NOT_IN_REGISTER" in q1
     [e] = json.loads((tmp_path / "o2/proposed_corrections.json").read_text(encoding="utf8"))["entries"]
     assert e["original_page_text_sha256"] == "f" * 64 and e["supersedes"] == "TC-prev"
+
+
+def test_the_predecessor_is_the_live_entry_not_the_last_historical_match(tmp_path):
+    """Codex PR 159: an EXPERIMENT approved unchanged leaves two entries with the same corrected text; register order is
+    not chronological. The proposal must supersede the live APPROVED entry, and approval must then accept it."""
+    t, b = _setup(tmp_path)
+    served = "Rule 1. Earlier corrected text."
+    (t / "text/doc-a.txt").write_text(f"[[page 1]]\n{served}\n" + "".join(f"[[page {n}]]\nR{n}\n" for n in range(2, 6)), encoding="utf8")
+    (t / "data/derived_text.jsonl").write_text(json.dumps({"doc_id": "doc-a", "text_path": "text/doc-a.txt",
+                                                           "pages": [{"page": 1, "ocr_engine": "tc1-corrected"}]}) + "\n", encoding="utf8")
+    rp = tmp_path / "register.json"
+    rp.write_text(json.dumps({"record_kind": "kbuild_text_corrections", "format": "mimamsa-kbuild-text-corrections/1",
+                              "owner_decision": "t", "entries": [_entry("TC-A", "APPROVED", served, "f" * 64, "TC-exp"),
+                                                                 _entry("TC-exp", "EXPERIMENT", served, "f" * 64)]}),
+                  encoding="utf8")
+    assert issues(json.loads(rp.read_text(encoding="utf8"))) == []
+    (tmp_path / "f.jsonl").write_text(json.dumps(F(1, 1, "VERIFIED")) + "\n", encoding="utf8")
+    subprocess.run([sys.executable, str(TOOL), "map", str(t), str(b), str(tmp_path / "f.jsonl"), str(tmp_path / "out"),
+                    "--register", str(rp)], check=True, capture_output=True)
+    [e] = json.loads((tmp_path / "out/proposed_corrections.json").read_text(encoding="utf8"))["entries"]
+    assert e["supersedes"] == "TC-A" and e["original_page_text_sha256"] == "f" * 64
+    assert _approve(tmp_path, rp, [e["correction_id"]], "Owner").returncode == 0
+    assert issues(json.loads(rp.read_text(encoding="utf8"))) == []

@@ -131,10 +131,12 @@ def map_batch(tree: Path, batch: Path, findings: Path, out: Path, register: Path
         # Codex PR 159: a page served from a TC-1 correction is pinned to that correction's original extraction
         pin, sup = h(orig), None
         corrected = any(pg.get("page") == key[1] and pg.get("ocr_engine") == PAGE_ENGINE for pg in der[key[0]].get("pages", []))
-        prev = [e for e in (known or []) if (e["doc_id"], e["page"], e["source_copy_sha256"]) == (key[0], key[1], d["source_copy"]["sha256"])
-                and e["corrected_page_text_sha256"] == h(orig)]
+        live = live_entries(known or [], key[0], key[1], d["source_copy"]["sha256"])
+        prev = [e for e in live if e["corrected_page_text_sha256"] == h(orig)]
+        if len(live) > 1:
+            enqueue(key, "REGISTER_HAS_SEVERAL_LIVE_ENTRIES", ids); continue
         if prev:
-            pin, sup = prev[-1]["original_page_text_sha256"], prev[-1]["correction_id"]
+            pin, sup = prev[0]["original_page_text_sha256"], prev[0]["correction_id"]
         elif corrected:
             enqueue(key, "SERVED_TEXT_IS_A_CORRECTION_NOT_IN_REGISTER", ids); continue
         reviewers = sorted({f.get("reviewer") or "-" for f in fs})
@@ -164,6 +166,14 @@ def map_batch(tree: Path, batch: Path, findings: Path, out: Path, register: Path
     return summary
 
 
+def live_entries(entries: list[dict], doc_id: str, page: int, copy_sha: str) -> list[dict]:
+    """Entries the loader applies for one (doc, copy, page): APPROVED or EXPERIMENT, not retired by an APPROVED
+    replacement (Codex PR 159). Register order is not chronological, so history is never chosen by position."""
+    retired = {x["supersedes"] for x in entries if x.get("supersedes") and x["approval"]["state"] == "APPROVED"}
+    return [x for x in entries if (x["doc_id"], x["page"], x["source_copy_sha256"]) == (doc_id, page, copy_sha)
+            and x["approval"]["state"] in ("APPROVED", "EXPERIMENT") and x["correction_id"] not in retired]
+
+
 def approve(register: Path, proposed: Path, ids: list[str], by: str, date: str, basis: str) -> int:
     reg = json.loads(register.read_text(encoding="utf8"))
     props = {e["correction_id"]: e for e in json.loads(proposed.read_text(encoding="utf8"))["entries"]}
@@ -177,9 +187,7 @@ def approve(register: Path, proposed: Path, ids: list[str], by: str, date: str, 
         reader = e["method_version"].split(";")[0].replace("reader", "").strip()
         if reader and reader.lower() in by.lower(): problems.append(f"{cid}: the approver is the transcription's reader"); continue
         # Codex PR 159: live as the loader counts it: APPROVED or EXPERIMENT, not retired by an APPROVED replacement
-        retired = {x["supersedes"] for x in reg["entries"] if x.get("supersedes") and x["approval"]["state"] == "APPROVED"}
-        live = [x for x in reg["entries"] if (x["doc_id"], x["page"], x["source_copy_sha256"]) == (e["doc_id"], e["page"], e["source_copy_sha256"])
-                and x["approval"]["state"] in ("APPROVED", "EXPERIMENT") and x["correction_id"] not in retired]
+        live = live_entries(reg["entries"], e["doc_id"], e["page"], e["source_copy_sha256"])
         if len(live) > 1:
             problems.append(f"{cid}: the page has {len(live)} live entries; resolve them first"); continue
         prev = live[0] if live else None
