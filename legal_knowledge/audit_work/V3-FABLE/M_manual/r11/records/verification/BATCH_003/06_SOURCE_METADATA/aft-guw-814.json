@@ -1,0 +1,19 @@
+{
+ "document_id": "aft-guw-814",
+ "set": "J",
+ "title": "UOI & Others",
+ "doc_type": "order",
+ "issuing_authority": "AFT Regional Bench Guwahati",
+ "court": "Armed Forces Tribunal",
+ "source_copy_sha256": "aa81b11660b3eab8aabbc7a99f55824c8905f044240059276e5e0e9296e32817",
+ "page_count": 10,
+ "pages_in_batch": [
+  3,
+  4,
+  6
+ ],
+ "source_url": "https://aftrbghy.nic.in/judgement/OA-14 of 2021.pdf",
+ "retrieved_at": "2026-11-27T00:05:45Z",
+ "text_method": "ocr",
+ "printed_page_numbers": "not established; physical PDF page numbers are used"
+}

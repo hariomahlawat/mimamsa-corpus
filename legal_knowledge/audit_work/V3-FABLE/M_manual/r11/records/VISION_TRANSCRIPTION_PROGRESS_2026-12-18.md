@@ -145,6 +145,8 @@ Readers copied apparent misprints as printed and listed them in the batch notes.
 
 The highest-risk 60 pages are in Verification Batch 002 (`verification/BATCH_002/`), with the Punjab and Haryana identity items.
 
+The next 80 highest-risk pages, from 43 documents, are in Verification Batch 003 (`verification/BATCH_003/`). Selection used the same risk score, excluded every page already in Batches 001 and 002, and took at most 3 pages per document. Its Part B lists 523 discrepancies: 40 critical (a negation or modal word differs), 462 material and 21 routine. From this batch on, each finding carries `misleading_if_quoted`, so that a published-source defect can be kept quotable with a visible note unless the verifier marks it misleading.
+
 **Durable copies on Hugging Face.** Engineering uploaded four sets to the private corpus dataset. Each was re-downloaded at its own commit and compared by SHA-256:
 
 | Set | Dataset path | HF commit |
