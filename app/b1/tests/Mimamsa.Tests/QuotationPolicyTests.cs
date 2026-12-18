@@ -172,4 +172,14 @@ public class QuotationPolicyTests
         var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "provision.js"));
         Assert.Contains("source_notices", js);
     }
+    // Codex PR 150: extractor anchors on a restricted page are not quoted; search shows both policy indicators
+    [Fact]
+    public void AnchorsAndSearchPassagesHonourThePolicy()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.cs"));
+        Assert.Contains("(SourceQuotable(c, s) && !AnchorRestricted(c, s, a.CopySha, a.Page)) || a.Quote is null", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "research.js"));
+        Assert.Contains("p.page_restricted", js);
+        Assert.Contains("p.completeness_not_verified", js);
+    }
 }

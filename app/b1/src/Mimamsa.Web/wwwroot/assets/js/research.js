@@ -287,6 +287,8 @@ function renderResults() {
       const i = idx++;
       const states = [];
       if (p.discovery_only) states.push(chip("warning", "Discovery only", p.source_notice || "This copy is incomplete at source: do not quote it."));
+      if (p.page_restricted) states.push(chip("warning", "Page defect recorded", p.restriction_notice || "This page has a recorded text defect: read the original page."));
+      if (p.completeness_not_verified) states.push(chip("warning", "Completeness not verified", "Quoted from a copy whose completeness has not been verified: check the original for anything missing elsewhere."));
       if (p.ocr) states.push(chip("warning", "OCR", "OCR text: for search only. Quote from the original page."));
       if (p.low_confidence) states.push(chip("warning", "Low OCR confidence"));
       const reason = p.tier === "identifier" ? chip("checked", "Identifier", p.reasons.join("; "))
