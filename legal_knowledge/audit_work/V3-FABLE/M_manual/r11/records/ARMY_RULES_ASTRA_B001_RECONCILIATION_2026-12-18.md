@@ -1,0 +1,94 @@
+# Army Rules 1954: reconciling Astra's Batch 001 review with Fable's discrepancy records, 18 December 2026
+
+Status: an AI reconciliation by Fable. It is not human legal review, and no correction is approved. Astra's observations are treated as preliminary independent evidence. All 138 of Astra's records are themselves marked UNRESOLVED, with the reason "Incomplete page coverage. No Part B comparison.", and none of them is a clearance.
+
+## Astra's evidence, preserved unchanged
+
+- **Package:** `MIMAMSA_Astra_B001_Source_Review.zip`, sha256 `04b14b14840d52c20a80ae3d049d6ea442524dfd8a49da15468171103ae0ba56`, 5,338,878 bytes.
+- **Contents:** 179 files:
+  - 174 PNG extracts;
+  - `pairs.csv` (36 paired Gazette-to-typed comparisons);
+  - `mapping.csv`;
+  - `stage1.jsonl` (138 observation records);
+  - `SHA256SUMS.txt`;
+  - `index.html`.
+- **Where it is kept:** the original is stored byte-for-byte, with a checksum file for the extracted members, in the private data area (`verification/astra_b001_source_review/`). It is not committed here because it holds binaries and page images; a private HF upload is requested from Opus.
+- **Coverage of the 138 records:**
+
+  | Document | Records |
+  | --- | --- |
+  | Entitlement Rules 2023 | 50 |
+  | 1954 Gazette (S.R.O. 484) | 37 |
+  | Army Rules typed copy | 28 |
+  | Entitlement Rules 2008 | 23 |
+
+## Method
+
+1. Each of Astra's 36 pairs was matched to Fable's 132 Army Rules discrepancy records (`ARMY_RULES_CORRECTION_CANDIDATES_V2`, of which 33 are meaning-changing). Matching used the typed-copy page, then the wording on both sides. 16 pairs were matched by hand.
+2. Every pair without a match was checked by Fable against Astra's image extract.
+3. Each affected rule was searched for in Fable's vision transcriptions of the 21 Army Rules amendment notifications held. Gazette wording was not substituted for typed wording anywhere.
+
+## Results
+
+| Outcome | Pairs | Meaning-changing |
+| --- | --- | --- |
+| Corroborated: Astra independently observed the same difference as a Fable record | 30 (+1 partly) | 23 of Fable's 33, plus 1 partly (see note) |
+| New, found by Astra only | 3 (+ part of r.80(2)) | 2 (r.201, r.80(2)) |
+| Attributable to a later amendment (no defect) | 1 | 0 |
+| Gazette misprint, and an amendment the typed copy did not take in | 1 | yes, if read as current |
+| Disagreement on what the page says | 0 | none |
+
+The partly corroborated pair is r.80(2). Its "if nay" error was corroborated, and its "under jurisdiction" error is new.
+
+**Fable's meaning-changing records not sampled by Astra: 10.** Astra's sample did not include them, so they are neither corroborated nor contradicted. They are r.61, r.62 (of/on), r.80 ("shall"), r.105 (sub-rule number), r.128, r.178 (or/of), r.204 (section number), r.13 (two items) and r.72.
+
+**Genuinely new findings: 5.** Four come from Astra and one from this reconciliation:
+
+1. **r.201 (new, meaning-changing).** The typed copy reads "commanding officer" where the 1954 Gazette reads "confirming officer". This is the prescribed officer for section 164(2). No held notification amends r.201. Notifications not held could not be checked, so this needs human review.
+2. **r.80(2) (new, meaning-changing).** The typed copy reads "officers under jurisdiction" where the Gazette reads "officers under instruction". This governs who may be present in closed court. S.R.O. 55 of 1985 inserted r.80-A but does not amend r.80(2), and no other held notification does. Needs human review.
+3. **r.11 (new, sense unaffected).** The typed copy omits "those" in the phrase "not less than those of".
+4. **r.23(1) (new, sense unaffected).** The typed copy omits "the" before "evidence of the witnesses".
+5. **r.160(3) (new, from the reconciliation).**
+   - Astra's pair shows the 1954 Gazette printing "summary of abstract". This is an apparent misprint, and the Gazette wording must not be substituted.
+   - S.R.O. 17(E) of 1993, item 29, omits "or abstract" from r.160(3).
+   - The typed copy still reads "summary or abstract", so it has not taken in the 1993 amendment here, although it has done so for r.54.
+   - Needs human review. Do not quote the typed r.160(3) as current text without an amendment indicator.
+
+**Attributable to a later amendment: r.54(4).** The typed copy omits "or abstract". S.R.O. 17(E) of 1993, item 13, omits those words wherever they occur in rule 54, so the typed wording matches the amended rule. No correction is needed. The historical 1954 wording should carry an amendment indicator.
+
+## P0: the caution to the accused (r.23(3))
+
+- **The defect:** the typed copy reads "You are obliged to say anything". The 1954 Gazette page reads "You are not obliged to say anything". The typed wording reverses the caution.
+- **Evidence:**
+  - Astra's extract p26, an independent visual reading of the Gazette image;
+  - Fable's vision transcription of the same Gazette page;
+  - the Gazette OCR text;
+  - the Manual provision text.
+- **Amendments:** no held amending notification touches rule 23.
+- **Status:** CORROBORATED_PENDING_HUMAN_REVIEW, misleading_if_quoted = true.
+- **Recommendation to Opus Engineering:** a passage-level restriction on the typed r.23(3) passage, effective immediately in development builds. It should show a notice pointing to the Gazette page. Do not silently insert "not" into the typed copy. Any correction needs the agreed approval route.
+
+## Restriction recommendations (passage level)
+
+misleading_if_quoted = true is set for:
+
+- the 23 corroborated meaning-changing items;
+- the two new meaning-changing items (r.201 and r.80(2));
+- the r.160(3) amendment item;
+- the 10 meaning-changing items Astra did not sample. These remain Fable-only proposals.
+
+Every row is a proposal. None is a verified correction, and none is integrated.
+
+## Files
+
+- `ARMY_RULES_ASTRA_B001_RECONCILIATION_2026-12-18.jsonl`: one row per Astra pair (36), plus one row per unsampled Fable meaning-changing record (10), giving 46 rows. Each row carries:
+  - both readings;
+  - Astra's image id;
+  - Fable's record index;
+  - category, materiality and outcome;
+  - misleading_if_quoted.
+
+## Limits
+
+- The 21 held amending notifications are not a complete amendment history of the Army Rules. The new r.201 and r.80(2) findings stay open until the notifications not held are checked.
+- Matching and checking were done by Fable, the same agent that made the original records. Only Astra's observations are independent.
