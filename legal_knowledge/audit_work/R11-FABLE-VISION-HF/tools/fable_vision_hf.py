@@ -125,7 +125,7 @@ def check() -> int:
     files, inner_csv, held = build()
     staged = {r["hf_path"]: r for r in read_csv(OUT / "HF_STAGED_MANIFEST.csv")}
     ok = staged.keys() == files.keys() and all(staged[p]["sha256"] == sha(b) for p, b in files.items())
-    ok &= (OUT / "INNER_MANIFEST.csv").read_bytes() == inner_csv
+    ok &= (OUT / "INNER_MANIFEST.csv").read_bytes().replace(b"\r\n", b"\n") == inner_csv  # git may check out CRLF
     ok &= len(read_csv(OUT / "HELD.csv")) == len(held)
     print(("OK  " if ok else "DIFF"), "staged files rebuild byte for byte")
     bad = not ok
