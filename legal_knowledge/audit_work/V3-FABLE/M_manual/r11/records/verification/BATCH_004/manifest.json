@@ -1,0 +1,2358 @@
+{
+ "batch_id": "BATCH_004",
+ "created": "2026-12-18T21:12:16",
+ "documents": {
+  "notification-army-2nd-amendment-rules-1965-s-r-o-215-1965": {
+   "set": "G",
+   "source_copy_sha256": "be7fefc966764bb0041d24289b7fcc0173c047115b7965dff9f2a2d0588172b1",
+   "pages_in_batch": [
+    2
+   ]
+  },
+  "notification-army-amendment-rules-1979-s-r-o-188-1979": {
+   "set": "G",
+   "source_copy_sha256": "7edc4de1f9a78b51746dcb688393eda415ce819852a0d63955baba7984f0384d",
+   "pages_in_batch": [
+    6,
+    8,
+    9
+   ]
+  },
+  "notification-army-amendment-rules-1982-s-r-o-246-1982": {
+   "set": "G",
+   "source_copy_sha256": "d283767e91508eb9239ca8291904d381a94dc27abb5275a3870b318b57d3d868",
+   "pages_in_batch": [
+    12
+   ]
+  },
+  "notification-army-amendment-rules-1987-s-r-o-169-1987": {
+   "set": "G",
+   "source_copy_sha256": "eaa233f8c70ae0b9ba15b7fc26154f98d61a4c3812e87a4779d0838c9befa682",
+   "pages_in_batch": [
+    5
+   ]
+  },
+  "notification-army-amendment-rules-1989-s-r-o-332-1989": {
+   "set": "G",
+   "source_copy_sha256": "31fedb68e25a1ffa999b8d809b6138b272275c0acc1abd9f5da502564b485147",
+   "pages_in_batch": [
+    12
+   ]
+  },
+  "notification-army-amendment-rules-1993-s-r-o-17-e-1993": {
+   "set": "G",
+   "source_copy_sha256": "e9bf2114ab633716ea954db6e100be858e45949384f9fc0667364308bff46912",
+   "pages_in_batch": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  "notification-army-first-amendment-rules-1961-s-r-o-205-1961": {
+   "set": "G",
+   "source_copy_sha256": "0b4c5b72ea3de650a97d573af317ed6147c62539a1890a64c5797eaf4f60da6d",
+   "pages_in_batch": [
+    2
+   ]
+  },
+  "notification-army-rules-1954-s-r-o-484-1954": {
+   "set": "G",
+   "source_copy_sha256": "c5ef95a9d553685aa655f041b71d8360d6272e2775a19a3d6e7273c6cbd0aca6",
+   "pages_in_batch": [
+    4,
+    5,
+    6,
+    8,
+    13,
+    14,
+    15,
+    18,
+    20,
+    21,
+    29,
+    33,
+    39,
+    40,
+    48,
+    53,
+    55,
+    57,
+    58,
+    64,
+    71,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86
+   ]
+  }
+ },
+ "files": [
+  {
+   "path": "01_ORIGINAL_SOURCES/G/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965.pdf",
+   "role": "original_source_pdf",
+   "part": "A0",
+   "sha256": "be7fefc966764bb0041d24289b7fcc0173c047115b7965dff9f2a2d0588172b1",
+   "bytes": 114952,
+   "document_id": "notification-army-2nd-amendment-rules-1965-s-r-o-215-1965"
+  },
+  {
+   "path": "06_SOURCE_METADATA/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965.json",
+   "role": "source_metadata",
+   "part": "A0",
+   "sha256": "413b8ad03970ad7e02ac4325f29e445555c67cd596b7e93c8c950f9f24cae258",
+   "bytes": 652,
+   "document_id": "notification-army-2nd-amendment-rules-1965-s-r-o-215-1965"
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965__pdf_p002__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "b29cfc932ed033f52932faccd14b2298d9b2142b547ae7c88fe47952f0a51cfc",
+   "bytes": 122429,
+   "document_id": "notification-army-2nd-amendment-rules-1965-s-r-o-215-1965",
+   "physical_page_number": 2,
+   "dpi": 300
+  },
+  {
+   "path": "01_ORIGINAL_SOURCES/G/notification-army-amendment-rules-1979-s-r-o-188-1979.pdf",
+   "role": "original_source_pdf",
+   "part": "A0",
+   "sha256": "7edc4de1f9a78b51746dcb688393eda415ce819852a0d63955baba7984f0384d",
+   "bytes": 866906,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979"
+  },
+  {
+   "path": "06_SOURCE_METADATA/notification-army-amendment-rules-1979-s-r-o-188-1979.json",
+   "role": "source_metadata",
+   "part": "A0",
+   "sha256": "dddf9a30fa4fcc3b62c05d1c892a63234b625fc42faf1c4809100945392a47c5",
+   "bytes": 657,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979"
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p006__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "6e0e82e4338939fb7426584e1b2b009409b74dfaef1b556705071ad95b5b86b3",
+   "bytes": 306490,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 6,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p008__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "1aca4e83890d48b07df86827aa3e2ad1e6ed690aaf3ee8a255232641c5785a6c",
+   "bytes": 342209,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 8,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p009__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "3e6e70367b0768293891a543593b15a536a267e21ae5cbaf3a8292f223c52bb9",
+   "bytes": 260673,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 9,
+   "dpi": 300
+  },
+  {
+   "path": "01_ORIGINAL_SOURCES/G/notification-army-amendment-rules-1982-s-r-o-246-1982.pdf",
+   "role": "original_source_pdf",
+   "part": "A0",
+   "sha256": "d283767e91508eb9239ca8291904d381a94dc27abb5275a3870b318b57d3d868",
+   "bytes": 862174,
+   "document_id": "notification-army-amendment-rules-1982-s-r-o-246-1982"
+  },
+  {
+   "path": "06_SOURCE_METADATA/notification-army-amendment-rules-1982-s-r-o-246-1982.json",
+   "role": "source_metadata",
+   "part": "A0",
+   "sha256": "4771a9db2fdeecd1e035d2c435c7cb4678bca9dfa9817e421ac30e015d58b915",
+   "bytes": 646,
+   "document_id": "notification-army-amendment-rules-1982-s-r-o-246-1982"
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1982-s-r-o-246-1982/notification-army-amendment-rules-1982-s-r-o-246-1982__pdf_p012__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "0a9562bad34922dc50f9d26f8e1c8c6b9f1068cf81c6ee0586f1d8850d33b978",
+   "bytes": 231562,
+   "document_id": "notification-army-amendment-rules-1982-s-r-o-246-1982",
+   "physical_page_number": 12,
+   "dpi": 300
+  },
+  {
+   "path": "01_ORIGINAL_SOURCES/G/notification-army-amendment-rules-1987-s-r-o-169-1987.pdf",
+   "role": "original_source_pdf",
+   "part": "A0",
+   "sha256": "eaa233f8c70ae0b9ba15b7fc26154f98d61a4c3812e87a4779d0838c9befa682",
+   "bytes": 457546,
+   "document_id": "notification-army-amendment-rules-1987-s-r-o-169-1987"
+  },
+  {
+   "path": "06_SOURCE_METADATA/notification-army-amendment-rules-1987-s-r-o-169-1987.json",
+   "role": "source_metadata",
+   "part": "A0",
+   "sha256": "551ca3d05706959607d050045df217d60aa08ba5324925f041fd6f50f931138a",
+   "bytes": 644,
+   "document_id": "notification-army-amendment-rules-1987-s-r-o-169-1987"
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1987-s-r-o-169-1987/notification-army-amendment-rules-1987-s-r-o-169-1987__pdf_p005__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "6760ffccc4015a9d1af9ae78ef851d7c3d45b7550a4806202443c21c7c6c4c84",
+   "bytes": 313469,
+   "document_id": "notification-army-amendment-rules-1987-s-r-o-169-1987",
+   "physical_page_number": 5,
+   "dpi": 300
+  },
+  {
+   "path": "01_ORIGINAL_SOURCES/G/notification-army-amendment-rules-1989-s-r-o-332-1989.pdf",
+   "role": "original_source_pdf",
+   "part": "A0",
+   "sha256": "31fedb68e25a1ffa999b8d809b6138b272275c0acc1abd9f5da502564b485147",
+   "bytes": 645527,
+   "document_id": "notification-army-amendment-rules-1989-s-r-o-332-1989"
+  },
+  {
+   "path": "06_SOURCE_METADATA/notification-army-amendment-rules-1989-s-r-o-332-1989.json",
+   "role": "source_metadata",
+   "part": "A0",
+   "sha256": "20b14add0a27d003bc22e564dac166e4685113eab2609e18d70c2eecf25e97ef",
+   "bytes": 646,
+   "document_id": "notification-army-amendment-rules-1989-s-r-o-332-1989"
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1989-s-r-o-332-1989/notification-army-amendment-rules-1989-s-r-o-332-1989__pdf_p012__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "2b94c881548101e92b6d0859916a551b577c6eb33c07fa403a2f46337d0acbd1",
+   "bytes": 117869,
+   "document_id": "notification-army-amendment-rules-1989-s-r-o-332-1989",
+   "physical_page_number": 12,
+   "dpi": 300
+  },
+  {
+   "path": "01_ORIGINAL_SOURCES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993.pdf",
+   "role": "original_source_pdf",
+   "part": "A0",
+   "sha256": "e9bf2114ab633716ea954db6e100be858e45949384f9fc0667364308bff46912",
+   "bytes": 1592603,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993"
+  },
+  {
+   "path": "06_SOURCE_METADATA/notification-army-amendment-rules-1993-s-r-o-17-e-1993.json",
+   "role": "source_metadata",
+   "part": "A0",
+   "sha256": "33246a78aaa038e9be3da5eccfb7223e4190c1eb07b0aeae03767204685023ad",
+   "bytes": 710,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993"
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p012__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "1d64f0f4089ca3d969feba41a2ffedb807a44c874079b61c1c3b755874c93952",
+   "bytes": 363925,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 12,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p013__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "9cafc68c1af1f6c9dc9c82d29b1af3aaa41d60f774b46d4bf23108405d7308d0",
+   "bytes": 285142,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 13,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p014__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "305cfe3c1543fde98ad29623bdf6bc38b8525ab80daa53a15b436b01341904a5",
+   "bytes": 306711,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 14,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p015__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "a31eb6ae1feccda9d2c74cd26acdbfb7dfbddefe9d250066679c37fdac5582be",
+   "bytes": 298665,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 15,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p016__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "00703c9c5b0b34171ecef1f44dbcdba624dc6b2aaa93c784720a3af8be15f07c",
+   "bytes": 486455,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 16,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p017__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "950402fe7ad68c38e6dbded24bf9f743ed8a8580f0fae0b668164f5361cb48c5",
+   "bytes": 313911,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 17,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p018__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "650d92a056f4d2f61421c756bf80c65a8cabbe297ee2e6f2235e9a1c45ef67a8",
+   "bytes": 286601,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 18,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p019__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "fad4a507f7280dd5ff60cbf3caf23f75f908541b6bbd0e4eaa655c7dd2d39a69",
+   "bytes": 400894,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 19,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p020__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "8aed07db855c7b05d6786f9ee070378a9a3a19b10c82f69f3f859d8254424fc9",
+   "bytes": 269303,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 20,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p021__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "2f5047abc0041b2fdb24144a882572cafdf8b9686b5b1ecd820621c87cf9ffe7",
+   "bytes": 128299,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 21,
+   "dpi": 300
+  },
+  {
+   "path": "01_ORIGINAL_SOURCES/G/notification-army-first-amendment-rules-1961-s-r-o-205-1961.pdf",
+   "role": "original_source_pdf",
+   "part": "A0",
+   "sha256": "0b4c5b72ea3de650a97d573af317ed6147c62539a1890a64c5797eaf4f60da6d",
+   "bytes": 165477,
+   "document_id": "notification-army-first-amendment-rules-1961-s-r-o-205-1961"
+  },
+  {
+   "path": "06_SOURCE_METADATA/notification-army-first-amendment-rules-1961-s-r-o-205-1961.json",
+   "role": "source_metadata",
+   "part": "A0",
+   "sha256": "67ba36fc451fcc2e83b6295b7446980cbf18636cc35cb0009ebe225b4dede9e4",
+   "bytes": 656,
+   "document_id": "notification-army-first-amendment-rules-1961-s-r-o-205-1961"
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-first-amendment-rules-1961-s-r-o-205-1961/notification-army-first-amendment-rules-1961-s-r-o-205-1961__pdf_p002__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "6e2090299e0525bb96bec8fb5d9b3d0740390e558708a0a0678a265ddc045ef0",
+   "bytes": 202778,
+   "document_id": "notification-army-first-amendment-rules-1961-s-r-o-205-1961",
+   "physical_page_number": 2,
+   "dpi": 300
+  },
+  {
+   "path": "01_ORIGINAL_SOURCES/G/notification-army-rules-1954-s-r-o-484-1954.pdf",
+   "role": "original_source_pdf",
+   "part": "A0",
+   "sha256": "c5ef95a9d553685aa655f041b71d8360d6272e2775a19a3d6e7273c6cbd0aca6",
+   "bytes": 5032579,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954"
+  },
+  {
+   "path": "06_SOURCE_METADATA/notification-army-rules-1954-s-r-o-484-1954.json",
+   "role": "source_metadata",
+   "part": "A0",
+   "sha256": "3a04936a1dacac03572c737ecb66bffb767e3b792cd447cb0d9f6594c2577bed",
+   "bytes": 870,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954"
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p004__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "25e77cda9e36f9a89735351e63810247540c7494cdbc0caa69af51fe5e8a0b54",
+   "bytes": 136155,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 4,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p005__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "d426d811cc26c27a7fe47ca2adbf3915627dc8c151b2b32b0976b8178d871d9c",
+   "bytes": 133262,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 5,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p006__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "5884aa45bcbd116c98cab3b4898e65dcac14d381a2f803edba1a107d1af37166",
+   "bytes": 100183,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 6,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p008__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "fddd05e35bdf7c4bf7e8ace2d7b234776ca5ff80fe424772c8fd7e5b68c77c7d",
+   "bytes": 209410,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 8,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p013__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "ecd512e0a7a094f6642de2c91271f6e14fb0fc72dc5f343eb845ee7fefb4ab1b",
+   "bytes": 245875,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 13,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p014__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "8a0f649fe44293e7b6757f80606c611caaa357284243b7747835ce396ba73bde",
+   "bytes": 245423,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 14,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p015__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "6116a9f04cf0ada726cd57aa25c6aa07a9af940eea5f792c3e65a18ca37130a5",
+   "bytes": 220333,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 15,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p018__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "e7ff1e7c4255336c269a12d944c20437b07ce35a6a995e6d5b45c321bf934977",
+   "bytes": 231917,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 18,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p020__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "8756264d2d511b184699c628ed0d8b1565edfac47e678352f0a28a0bac8f68dd",
+   "bytes": 126319,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 20,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p021__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "cd79a8879c663ab96f1d9b392d7d66b5bf3f03574a04ade6c83f7c185383ac77",
+   "bytes": 241684,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 21,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p029__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "48decd406a48fdace4d1b3f0d99d3d10fe7375f3f24ff1450491c712d082d82c",
+   "bytes": 251382,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 29,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p033__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "67a2f7e7e8566dc84caf352687eebb4d4104a435de5e5260d465169cf44374c2",
+   "bytes": 236346,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 33,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p039__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "6b1edfd624f92205d8db4a701d7938d672a1302b5180d56b48117e47e685b036",
+   "bytes": 117092,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 39,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p040__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "34e489697c5545974c5f7089e4046a77d6e1b402ccc64e8d278ce8b04b63952e",
+   "bytes": 220469,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 40,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p048__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "54312d14364d73d90da95aed800fc4dae9595acdbdb2a87a34b5bb13a2dd52d2",
+   "bytes": 225128,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 48,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p053__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "529e5f11a2a4a61e6aeca8a04929586c4dd05a065b74ad1f1edb525edf7fa433",
+   "bytes": 118651,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 53,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p055__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "a181ca7b4f51885769a8457ababf051481f19580b1d1605f11e35111304512a5",
+   "bytes": 206486,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 55,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p057__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "d14f8ac9f1965cfb9f91dbaafebc22fc6a2e6cc163417b92577529b3f6f53519",
+   "bytes": 120230,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 57,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p058__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "67f2d1430fbaeba0a2fec4bed00a9af2f79730852ecf73e45db877083e4f39d3",
+   "bytes": 80830,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 58,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p064__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "41c0ac38f62e64e52baf223bf9ff40adce77de54aa853584840803565e2cb0d6",
+   "bytes": 248242,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 64,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p071__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "00caacebca2f6db3eb2c7a02d1c0cdd511db449bc374a6015270e57b3e96f055",
+   "bytes": 92418,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 71,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p073__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "c679dc96d00d7da114db7ee9e0b51832c2ed063c88a964696eac9a9fb5cedc1f",
+   "bytes": 64407,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 73,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p074__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "74fceb7fb80c3f16ed14a25476007a56530497245348daab9d27c32dd8ff524b",
+   "bytes": 78409,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 74,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p075__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "c6aa4c8c018f6d02ce80aef84550c70a569af816d114704ed88a8fb117410d8f",
+   "bytes": 161556,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 75,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p076__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "532af311a0874084448aea66c328a4a80b6a003c6a3a5d634f367a699e82b2bd",
+   "bytes": 151570,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 76,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p077__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "f591afe48323e4241e0758ea4f3b7be9414f0734fc80ed27e7f8f3d27b2a71ea",
+   "bytes": 113593,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 77,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p078__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "927a7fff46884ff25117bc540308de563c333c8eefccc11f2efa57b33fb3c704",
+   "bytes": 112415,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 78,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p079__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "13c3d8944db0a2d72fe2887f45247d578e4f28e66f706c7e195196b158ef0b85",
+   "bytes": 109363,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 79,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p080__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "3923d7253e6a701ec977cd222141d88629f8f03ecfdf305a4786e076d7738159",
+   "bytes": 98371,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 80,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p081__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "bd1f33ecb28c628e42f40b396f7aaf288a320a4836cabe9a50f3341b4260596d",
+   "bytes": 112171,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 81,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p082__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "e9c5484f1f4b9d48e7e78765d95107a165e6c16937a35964242b2bdb57c929f7",
+   "bytes": 118725,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 82,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p083__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "777a2e5c6496b3cc63168fc7dff029749b15b2ec522e9a498610442472c9c389",
+   "bytes": 96356,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 83,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p084__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "2c15b11101fb97421be675a1aafc9fb7db95891dd2e6c4a1d3aece7cd69ff83c",
+   "bytes": 140815,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 84,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p085__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "231c8bbd5441afdbe894527526fb87d0990dfbc02241289cba7d22e7202c663a",
+   "bytes": 190305,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 85,
+   "dpi": 300
+  },
+  {
+   "path": "02_PAGE_IMAGES/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p086__full_300dpi.png",
+   "role": "page_image_full",
+   "part": "A_G",
+   "sha256": "98cf81bd1f8dc54bf5d5c9b32d6cfa1231649bd5f1d8559e672f47a236764145",
+   "bytes": 69343,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 86,
+   "dpi": 300
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965__pdf_p002__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "23af15e84182e7419881528c5c009f73d981648ccbce82858cca9e93968a213e",
+   "bytes": 3271,
+   "document_id": "notification-army-2nd-amendment-rules-1965-s-r-o-215-1965",
+   "physical_page_number": 2,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965__pdf_p002__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "04274025307e35abbc19ddf5cc72b5096877b780356766339507ed1cc647794a",
+   "bytes": 3246,
+   "document_id": "notification-army-2nd-amendment-rules-1965-s-r-o-215-1965",
+   "physical_page_number": 2
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965/notification-army-2nd-amendment-rules-1965-s-r-o-215-1965__pdf_p002__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "ffcb989c35c8a04f887850b0bdfe0f8e1377b4b82628776f130a73fa54eace9c",
+   "bytes": 3340,
+   "document_id": "notification-army-2nd-amendment-rules-1965-s-r-o-215-1965",
+   "physical_page_number": 2,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p006__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "35bb96500786cb18e77afcdd7481ff7c939690bdb724509c8df8b5ed1f2b2270",
+   "bytes": 4265,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 6,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p006__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "6d42378e2b4ad0adbf198f71a392f3398f6268123484d46614290b4f2ce0365e",
+   "bytes": 4317,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 6
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p006__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "cb3d82f3868228833aa51d780014fc342f52aeac89e7cd4bf0afb0c15d0f71e7",
+   "bytes": 5117,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 6,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p008__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "34d7757ece940ccdd2b0e9c274cbbc467af988868e68e6b242573d82a15d8bd8",
+   "bytes": 6070,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 8,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p008__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "c0b0f81c79d4f7e3f375a011bd46dab20f22952153922f311ad179b0638c7bd3",
+   "bytes": 6096,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 8
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p008__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "87cd574d98ec51877a543c2e31c6233987a957a15fa20432b88b575b9fbdb5d9",
+   "bytes": 6128,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 8,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p009__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "1e3ce88b9918b62c60c58a507c2990951e5df623c21443a6308ab0dd030975b3",
+   "bytes": 2449,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 9,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p009__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "85a62f1ee7e47fd959d57c66d67743ed825bff79992f59ff3eb0993f9053c54a",
+   "bytes": 2430,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 9
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1979-s-r-o-188-1979/notification-army-amendment-rules-1979-s-r-o-188-1979__pdf_p009__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "fdb52fba72ce831bc8ecec3bfcf236b737568d9e5f25f887899f62854805c97e",
+   "bytes": 4385,
+   "document_id": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+   "physical_page_number": 9,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1982-s-r-o-246-1982/notification-army-amendment-rules-1982-s-r-o-246-1982__pdf_p012__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "02b16fad8bc5917c3187c9ad5637f4eb46050aab7a579965d2f253c308e147db",
+   "bytes": 899,
+   "document_id": "notification-army-amendment-rules-1982-s-r-o-246-1982",
+   "physical_page_number": 12,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1982-s-r-o-246-1982/notification-army-amendment-rules-1982-s-r-o-246-1982__pdf_p012__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "d3658f9606e934ce248b5bbc12de8ed538c6dc40ef1c2c36041a7a9921d119ac",
+   "bytes": 863,
+   "document_id": "notification-army-amendment-rules-1982-s-r-o-246-1982",
+   "physical_page_number": 12
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1982-s-r-o-246-1982/notification-army-amendment-rules-1982-s-r-o-246-1982__pdf_p012__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "1c6b8f247e0fdfba2956ec0a89422d961117894e21ebc9dbfe8bad3fa877e18d",
+   "bytes": 3429,
+   "document_id": "notification-army-amendment-rules-1982-s-r-o-246-1982",
+   "physical_page_number": 12,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1987-s-r-o-169-1987/notification-army-amendment-rules-1987-s-r-o-169-1987__pdf_p005__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "681c5bbebdb8e136be833b51e700501880f81ab8d67960da43d8c7be8210218b",
+   "bytes": 3194,
+   "document_id": "notification-army-amendment-rules-1987-s-r-o-169-1987",
+   "physical_page_number": 5,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1987-s-r-o-169-1987/notification-army-amendment-rules-1987-s-r-o-169-1987__pdf_p005__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "2962c292fd22b38ee3cd0842f13a50838c01d973a9e77c48c083216b379fa90d",
+   "bytes": 3090,
+   "document_id": "notification-army-amendment-rules-1987-s-r-o-169-1987",
+   "physical_page_number": 5
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1987-s-r-o-169-1987/notification-army-amendment-rules-1987-s-r-o-169-1987__pdf_p005__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "21f90561b96014231d6f5f2ab9d6130984873e67ce691fc30f33a65a5feb98d2",
+   "bytes": 4808,
+   "document_id": "notification-army-amendment-rules-1987-s-r-o-169-1987",
+   "physical_page_number": 5,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1989-s-r-o-332-1989/notification-army-amendment-rules-1989-s-r-o-332-1989__pdf_p012__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "682b64e41d5d05de1d124e038a1b2fdf8e2e874d2a32b286ddd37847d9eaa68f",
+   "bytes": 1800,
+   "document_id": "notification-army-amendment-rules-1989-s-r-o-332-1989",
+   "physical_page_number": 12,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1989-s-r-o-332-1989/notification-army-amendment-rules-1989-s-r-o-332-1989__pdf_p012__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "eb555f76a4db72c19fab6a558bd8ba324ce0004fd4b3a5c32d21e33d8c7c1252",
+   "bytes": 1794,
+   "document_id": "notification-army-amendment-rules-1989-s-r-o-332-1989",
+   "physical_page_number": 12
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1989-s-r-o-332-1989/notification-army-amendment-rules-1989-s-r-o-332-1989__pdf_p012__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "7ddbbd405d373bd03342d1d977cd4010d250c2a2988f5d39a9358215536f9e6e",
+   "bytes": 1850,
+   "document_id": "notification-army-amendment-rules-1989-s-r-o-332-1989",
+   "physical_page_number": 12,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p012__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "821451d37f1998d9ea5b8ca0ff2e64ee1f925ac4198c8b862f76bd7aa8575d2d",
+   "bytes": 2645,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 12,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p012__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "bba127872919cd65f36d34cbf647f23a2a369d7cf80d562c13b9aa3c74adf406",
+   "bytes": 2682,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 12
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p012__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "d18810d39b30596176e05c93113484f86b32ddcae50479ea31b261f6ddbfb19e",
+   "bytes": 3773,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 12,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p013__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "e8e2dbee9b70bd160e0672aeb748d62bd34bf2b0ce8fcdbdf7385706d80e88bb",
+   "bytes": 4172,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 13,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p013__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "f767b1c1a370ca0da3d54699b4fc4fa969dea61c201323a315c00b5484f72009",
+   "bytes": 4268,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 13
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p013__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "03aea27470247ef88d8c8d41bf4574c8049f039cdc70ad6673977ca7252d8a95",
+   "bytes": 4341,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 13,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p014__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "22da8425931e01d183e905c245820dd51e20d9e1d04f253bb8bc58ee69d62a5d",
+   "bytes": 4845,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 14,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p014__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "5e89dcd9b2ab296125e84618ee109d6044f6229f58e61253f97ce1b9f351ca23",
+   "bytes": 4923,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 14
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p014__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "740ec71c25ae5ac661b119292065ecd061abe779614aaa68dda67df329bb1d82",
+   "bytes": 4989,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 14,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p015__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "84d77d2e36ef3fe27d3f5352819a277ce152fa704e0e6be4f5520f758ff48922",
+   "bytes": 4901,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 15,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p015__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "4b7ace9a33f93e8cc2d91754eef1c6ff402b03b7d27dffa8eefd5af5673a4412",
+   "bytes": 4922,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 15
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p015__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "c369483a7e93295d52dd229d0dd66652c54314c1314f12b5df6d0d5185f13454",
+   "bytes": 5057,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 15,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p016__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "e373df5c985351ecbd56b39699205c86e3c7e664a5b608feb00185c46d0e43c1",
+   "bytes": 5088,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 16,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p016__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "a6fed38567967dad6742e5da65a2167470d131a5dafdb6c1b5f17007e25409ec",
+   "bytes": 5198,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 16
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p016__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "1841eb2fb0f650cfd9df124282aeffdd5829ae06592a5af10a3bc86e27e60055",
+   "bytes": 5218,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 16,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p017__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "b4e6beb6272f84e6ac515eb5f02e6d9c2356a8b9daa6c596062539e63910500f",
+   "bytes": 4971,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 17,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p017__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "dc234c3519639ac24cc18284115c62b9cb8c413225c1eb23c72a6347eca29ee0",
+   "bytes": 5080,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 17
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p017__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "2e330cb10139197e51fbf2f15ce6c886352b3fcbd7474d80aeeecc0db91cc507",
+   "bytes": 5202,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 17,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p018__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "f82fe693ec57953377e985007f3a13df99298cdcf4c05969056bbdbc12fef5bf",
+   "bytes": 5090,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 18,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p018__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "27032de22edc897389f80b03d555fccc484a5b24951581dcb064f274cd13b0f8",
+   "bytes": 5219,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 18
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p018__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "deef9db363a0dba40fc21879011224112c63d8b69d30292b6f9a2412e4bebd1c",
+   "bytes": 5453,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 18,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p019__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "354f7d89dafff56177a0cf20bd4b0a521e03cb980b815800238f04853a039177",
+   "bytes": 4204,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 19,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p019__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "09510bf2dce35203c41e8d155c8c245e2e42370cb80a5300de29e30f1caff252",
+   "bytes": 4050,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 19
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p019__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "d6e9da8303da8d741a7ea08968f08a279b198cdc08ffe2c22e4aee476114b158",
+   "bytes": 4560,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 19,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p020__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "98e9829633a7ca63ea92d94473547a0e3e88d42cce7d549f64b6362908e40a4a",
+   "bytes": 3937,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 20,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p020__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "299040347c92003282b19a9fdcffd425d2b67be78e3d382c4396353f5a4c5442",
+   "bytes": 3364,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 20
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p020__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "380d04df09c391881f603470ada2847bffed26d751e9f6a6a732906013f239d9",
+   "bytes": 3842,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 20,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p021__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "e00998d399260e727f4403f7728e5375cff9ea2dde4fd40bb8a7435f1a1eeb97",
+   "bytes": 1599,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 21,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p021__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "2d82876811fbde3ee1b46134d827e5d482da368ec902c3875af87c4500236476",
+   "bytes": 1560,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 21
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-amendment-rules-1993-s-r-o-17-e-1993/notification-army-amendment-rules-1993-s-r-o-17-e-1993__pdf_p021__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "fcee006d13e936d359ed26f3cfbb7e532eddb92a3f03b6b8ebafc64bc372def4",
+   "bytes": 1654,
+   "document_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993",
+   "physical_page_number": 21,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-first-amendment-rules-1961-s-r-o-205-1961/notification-army-first-amendment-rules-1961-s-r-o-205-1961__pdf_p002__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "a197299deefbeb5cce22bdef96472cf6bd924e13c83190351c484162ccb4f82c",
+   "bytes": 3495,
+   "document_id": "notification-army-first-amendment-rules-1961-s-r-o-205-1961",
+   "physical_page_number": 2,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-first-amendment-rules-1961-s-r-o-205-1961/notification-army-first-amendment-rules-1961-s-r-o-205-1961__pdf_p002__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "96356af89e85ed8749882d6e00b2b734d1b8277a55b9f8ebd3c9d4ced4c34dff",
+   "bytes": 3496,
+   "document_id": "notification-army-first-amendment-rules-1961-s-r-o-205-1961",
+   "physical_page_number": 2
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-first-amendment-rules-1961-s-r-o-205-1961/notification-army-first-amendment-rules-1961-s-r-o-205-1961__pdf_p002__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "aa1fd70dacfd915198b3df53ff2800dd468f8e623f667c26a7469e7b68e8e126",
+   "bytes": 3575,
+   "document_id": "notification-army-first-amendment-rules-1961-s-r-o-205-1961",
+   "physical_page_number": 2,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p004__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "a7f6367a426847d727f13a1ee1c8ef9fa75f46ebe23ddb1fbecb03e193bd1224",
+   "bytes": 2107,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 4,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p004__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "ccc8190cb885ae1c17574d60b2defd6755be7d99f1983d11ee0e3e73342b65f6",
+   "bytes": 2231,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 4
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p004__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "c876bb0eeb3749b7f21cebf9f2cc60793ae673688cba21465681f509f4939642",
+   "bytes": 2249,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 4,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p005__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "c1de334c9db309d4705593bf1d94f9c1312a4d30e79500df03a97a86b2fcaab0",
+   "bytes": 2117,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 5,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p005__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "b9a4a9a39c696fd3b368f3d130c3f7cbe044d5f25b3813a3384b5ac0920528fc",
+   "bytes": 2306,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 5
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p005__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "26db4fd3bf9a6d4de2714a5f8946e4cc72dd7de32f68d38858bef6fe48476484",
+   "bytes": 2254,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 5,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p006__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "6a61821fdfde7247a5eb6c830f7fe5993495f218f73078537a752767ae2b6424",
+   "bytes": 2417,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 6,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p006__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "9c89b8af49ce276deab4f96ddaffb0e1117577eaf08f83e1f20d3834518833fd",
+   "bytes": 2551,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 6
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p006__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "e0735b810b649ed46dad9606c0b86c91bbd90ed02e8d07626dc284347ae59463",
+   "bytes": 2695,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 6,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p008__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "641c057aff73abb29e80323f5e033e75ed7a3a94e39845e5f735f1d94f6dde8d",
+   "bytes": 2999,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 8,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p008__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "9ed02fa2383fb22a3e8dc3beae2c4df3379b933449d0c0eb73cd2b2f8dba0670",
+   "bytes": 3008,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 8
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p008__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "cf69d496fc76a108ae049c2ff4fb85ed94f3b575dba84f3eb350632076afd373",
+   "bytes": 3069,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 8,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p013__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "c510d1c84f54b1dd0f8fe89b6009a598500c31148c3a103829b77c244eb59821",
+   "bytes": 3457,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 13,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p013__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "a987f619dc181c2f6eefe34ac99c4c347d4c3cfced09fee0dbce83464abf03c0",
+   "bytes": 3467,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 13
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p013__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "68a52d2d5439345ac1a098fb9db963fe1aed4c1bad67e66b17a554b2b4e4e585",
+   "bytes": 3523,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 13,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p014__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "c7f52d8e214cb8c1129f886d78f57a3075a6caf757562e2037f8a0b3d1557ade",
+   "bytes": 3631,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 14,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p014__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "42286ecc6ce2f839c506c1131702a6924b60eb06975b8d2c29d1f93af654c6fc",
+   "bytes": 3628,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 14
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p014__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "94da49df190cf08f6e4f494d51941d44bf75ed8f85adcd3d2a84943a06611c1b",
+   "bytes": 3719,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 14,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p015__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "6ecba554652fb2f3ce694d403d6a361da4f4615d0bb511553d40fb79a68197f1",
+   "bytes": 3191,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 15,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p015__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "58e4754606e041fba1355b863e6461d41cf0dd6307ce6ee4b371b17f4183bfac",
+   "bytes": 3192,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 15
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p015__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "91d49def81c37fa76fc7e96f53055a379b61567a4bb08243bdd9c25b78a87ed1",
+   "bytes": 3247,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 15,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p018__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "c3dfd56cf2c2c1442b8b19529c66499383c8bea5e2a7e3d327ad2967c4fa5cdb",
+   "bytes": 3540,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 18,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p018__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "7402fd3976077f8193b9959b5dcc89b4e62715ae01dc9e7ed521e4655c7b7d69",
+   "bytes": 3343,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 18
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p018__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "fe5c4879f11f8e75b5adc609435836a697ed10d927efd69172e79488e1f68d45",
+   "bytes": 3561,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 18,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p020__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "704b030092b40f67d0359be83d83792ea335dd23f4873c7c399011cbec2f9265",
+   "bytes": 3425,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 20,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p020__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "e42736658316db8fa31789cf7fa158c2707eefd1ed37e26c04e3b7ba02c3394e",
+   "bytes": 3435,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 20
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p020__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "40d10456674b15a0c6ebe4de15ff10c44d6830ef786550fc858ad096f4046e17",
+   "bytes": 3578,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 20,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p021__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "bfc35e8664cae7b7a0545fbd94778d4954b58d5313d661813e615b2ea3572b4f",
+   "bytes": 3299,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 21,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p021__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "ea93fdde5a8a4757fae8d63338e3c14c0078fecd3dffa7c6a266f2b5f45a8530",
+   "bytes": 3299,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 21
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p021__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "e7fe033ddf769362c953a1b5a8925c078e87a20f653e7acc93cd0e891fe3ebbb",
+   "bytes": 3366,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 21,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p029__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "dd9c2564317e5966e6478b24672004d2ed0d4ebfef3157abaa1f76aa677ccc91",
+   "bytes": 3441,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 29,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p029__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "05dd5b17d4c4ccbf452154fc87da414ca21360e55eef7fdd1d32fe4f8ec50d9c",
+   "bytes": 3048,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 29
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p029__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "c4b59df834358f193e62b39fb41a5b6158f39fcd5b574b24aecfb63752d9baa0",
+   "bytes": 3511,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 29,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p033__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "71c9f490552fb293d8b8c14d61fae80a3fff6ce3588ae951033a07bfafb824b7",
+   "bytes": 3473,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 33,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p033__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "e6a36e97ca29f50346772c3c19bd9bca54ca9d6dba90bab3c9daa3c71a84dc72",
+   "bytes": 3471,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 33
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p033__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "b8323bc97ea38f88578af143f2b3bc1c5db03cbc3d059a0fac93f5993e7c84fb",
+   "bytes": 3549,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 33,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p039__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "0160ac3bd2d39bac67966892f431ef50b6c917a87072f323f13ac30516b843a6",
+   "bytes": 3366,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 39,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p039__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "dd7100afb473f4829b742f70f6ec9eb5adf98e46fcb705e72ad95ff2605b43fb",
+   "bytes": 3407,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 39
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p039__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "c63a058efc8f94a68cec4f95b9e09bebe04aff37c7eabae17e40e35ba2dd1748",
+   "bytes": 3485,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 39,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p040__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "243c536daa4437c2eb57f53400e77444d7ac34d24b743eadcc8d3e7f8dbb82e3",
+   "bytes": 3196,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 40,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p040__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "aeab6929ef94a284578d294739c45662c3d9b85b40d664311f27016fb8436d68",
+   "bytes": 3217,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 40
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p040__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "be49e831a78fe538e0f725dd443ba8af6d376f591630114b844df8f792585788",
+   "bytes": 3282,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 40,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p048__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "77db853dab54768e9d37c7a012e8612be17622a082acc7b024b2a7c4413e7d88",
+   "bytes": 3303,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 48,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p048__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "9f652cc738e07d4d46797b4662314c672f0ebecea163b2245bd7a6efec592ef5",
+   "bytes": 3312,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 48
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p048__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "fae5f1c083e32257092e3b383780571599a46b9af765a756efe2516cf8b0df63",
+   "bytes": 3371,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 48,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p053__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "0826a3cebba2be78ee58c01ce3a5f095c2e0c04200b37891ccd0d8273c798d6a",
+   "bytes": 1610,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 53,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p053__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "f8e9d642936c8693a1dc8c66d61c774f7dee0b0cc8a8e808cdbcb754aeb014e8",
+   "bytes": 1468,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 53
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p053__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "7fa70eb7229dbcb352f92d572fa2197643f1d7cdad0908ad74bd489ebff371ec",
+   "bytes": 1538,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 53,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p055__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "6f918bcd715795313a4a803fab70bb564ef3f8929b8131ed7cd707f10c25b91b",
+   "bytes": 2886,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 55,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p055__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "3059c3da6908cd85c9bb9512cfa2454cc22209ce9b105cdce5aa6c116c038823",
+   "bytes": 2905,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 55
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p055__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "2059f1ea542f76a967ed94d031503db52979563cb1c0168ca3c4ac851c8d4f24",
+   "bytes": 2989,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 55,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p057__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "ceac555cecc94e9ceb8656d36e175e4af245f59c63a888425d5dbf63f37be741",
+   "bytes": 3329,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 57,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p057__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "24ae14cfd53aa5f3543ff3f726d2d9ce6d57f5d6626fa0a5186562e716c28727",
+   "bytes": 3339,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 57
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p057__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "e95e4c0028f197ac8b55243e735db216fb14a5a8155265c190ce39e429dfd50f",
+   "bytes": 3383,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 57,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p058__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "54357a085c87c7f507eee34bea1fbbc783f97df1372877aab94d154ece3a619a",
+   "bytes": 2363,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 58,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p058__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "b4a6f42aa765d7625fca7eb6c70bee4232fd466cef41db93ad6d57440b43658c",
+   "bytes": 2537,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 58
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p058__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "61ce7c17c9aec94f507cafb6312d4d25e15a9497e727a3c648f93f3d9cccc10e",
+   "bytes": 2349,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 58,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p064__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "92e1e0651ebd3f9656d80397371deec599da45086845069c24bf2d8ff0f1ae71",
+   "bytes": 4693,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 64,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p064__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "94fbe3a944a83a6c6f3a397087f5681e552f6a2610dc03bc12ce3f3ce1e036fc",
+   "bytes": 4720,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 64
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p064__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "0a209a0c69512a424f20d43484f1a919159c4786cdaf3795d53be02f25c3ff6c",
+   "bytes": 4223,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 64,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p071__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "d928fa18b5d3a7da45e12d1408209a12e46eccd3868bb41a005001db58661dc9",
+   "bytes": 3466,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 71,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p071__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "84e802fc656f4d0dd838b7571d259d2405781eb2e4433fa0d807ed59f91f2aef",
+   "bytes": 3474,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 71
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p071__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "846c7890c12d8a66db30b21b64b978d3cacfe05322ce4d19ba26df155f144123",
+   "bytes": 3520,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 71,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p073__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "ce42b04e5c680d9bc3f3f922c7ea2847fe29870f3f89a6e8fe8142c65833edfa",
+   "bytes": 2140,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 73,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p073__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "62e999bd61c301c7bf957fb2b596abc9afe216d17648ed4131700da7a90b4e18",
+   "bytes": 2049,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 73
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p073__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "1488afcc39b190516514b8bebe0832f79065f35101bee4dd637d5c52abaa1901",
+   "bytes": 2052,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 73,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p074__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "597093179b1084d8083b97185db6d74fe84efb94514a2c54a83f10455d4c59be",
+   "bytes": 1775,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 74,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p074__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "3ca3f4dadad652110a5f766bceaadc7b3a0f538e0221436590a99fd78e34532d",
+   "bytes": 926,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 74
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p074__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "b185f921bdd7518bfe92566e7c865a42281dcc643317664380efb5231650a8b9",
+   "bytes": 1735,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 74,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p075__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "50da5beb3d9811b42e8ae169f33bcecc4f165e82208a93a5464741d881dd64a5",
+   "bytes": 3227,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 75,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p075__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "1ca3a4e0f25e20c9042373a57fa0bbffacecfd65f9600656ab181d045dd91705",
+   "bytes": 2793,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 75
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p075__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "bfa5599b33e18bf806306405f23e3b63ab67891c498b60a3c75ad36b015d8f8e",
+   "bytes": 3074,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 75,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p076__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "63aedbc8e9358afc2ab9aeb901b645de65caf5061194eada789c21ce7f70d3ac",
+   "bytes": 2925,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 76,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p076__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "6febf51f519a403055e443611588204eaa5378f451e58573a980c9fef0bc549c",
+   "bytes": 2400,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 76
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p076__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "6efaf82d0d937a8ad97f5681c8328ba00a7f468898e591ebc7f368d0495e0201",
+   "bytes": 2893,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 76,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p077__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "8e9fd9ff0708118f2e5dfd8fcab13ed5d3063fe7e4ea20821130ad1ddbb27c9c",
+   "bytes": 2041,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 77,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p077__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "418d67b9ba4ec13c157daff8855c6aa3a3681c49cd04ec1d2510bbecb0aa33f1",
+   "bytes": 1775,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 77
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p077__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "7c364c39536b2039b72d8e846a8081598bf059e87e24dadebc0ec9a3556a35ac",
+   "bytes": 1912,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 77,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p078__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "37246712632f95e4f75c268ea402dea06b04a217dc1aa1b0ce84d84ca7211028",
+   "bytes": 2282,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 78,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p078__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "7d88a3dbc26704773d9a253f52188d3f492067b2b7fceb9405eaa67c2cb7cd2d",
+   "bytes": 1631,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 78
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p078__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "8bf9dc6b80c5dd47a40dcabc992c4e32e8c0320216b5d620ef1e9364daef8100",
+   "bytes": 2168,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 78,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p079__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "de15eaaf040b7cade3110a88bddc79cb793d4d664cc262cc7eb7dcb8dc87d6d1",
+   "bytes": 2082,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 79,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p079__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "a3f7950939fe8c9d91b703ac5fa4893a3e837ed3130316af0ede8316b083c7f6",
+   "bytes": 1568,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 79
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p079__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "4c4ae9cf0c4b43ccc0aafbf0190b99b776c9dde8031c162c11b301368355746b",
+   "bytes": 2030,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 79,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p080__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "fb087c733515af294beda9a206622d50e27dca7f31ebb95318e7e6824ea8f045",
+   "bytes": 1606,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 80,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p080__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "4993fbe81b3c28d09f3e46292cb15e94084027f979a718f3f99b76b5e3eb0869",
+   "bytes": 1606,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 80
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p080__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "0085d0ee3b98a42e64bdc2c290ff545c1e99570834a691432c7358b401d0259c",
+   "bytes": 1663,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 80,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p081__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "0884b97a40bbbb53bc0c64c90455543365a2f61e8b0a63afcba370d6f064cad8",
+   "bytes": 1942,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 81,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p081__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "20957a52b342ff77b5fbec547bbc7b64b4db74556761129084955bc4b59e496c",
+   "bytes": 1857,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 81
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p081__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "a7280ecbdc3414dd70c1c6e732d11daae6cb905e789a4741a8af9093a0da9d9e",
+   "bytes": 1907,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 81,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p082__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "4b550269916abfb0dc68eee06a8aaff63f277c8ce7e01000262ba9819934911f",
+   "bytes": 2064,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 82,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p082__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "43cd7b489ef05c51d9493ded137c5d4d2ab94a4c86d018dd8ef5af22ce4886fd",
+   "bytes": 1789,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 82
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p082__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "7ff24f9548e7aea2a4770b44590e2ab50ab8e905b503ab74f28c8df90d8f1522",
+   "bytes": 1839,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 82,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p083__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "1ed15fd82d9ae44ef89eebc89a63761af952e337d73ac9dcef83ce8bc90b353d",
+   "bytes": 1724,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 83,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p083__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "da820aa9520ed4dee73ae8fc7c1bbd87809840225c44d16fa078c95b2cf3e4b9",
+   "bytes": 1478,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 83
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p083__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "98e64f225bea9ddd2a414813e27d1593753b1437d459b1c1295f7671c147b3c2",
+   "bytes": 1615,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 83,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p084__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "bd6d2fdda418f4521c6726f6b1228a88273e2eb36339abb32593468f13e81032",
+   "bytes": 2091,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 84,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p084__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "91ea6a022ce4aaf01137f6eead756520975839a97db0292264d2f66a293b026d",
+   "bytes": 2131,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 84
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p084__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "d3e83c6df51e0aa8665d98d952bee31805bdcb612af9fe7e8f1329439fe35d34",
+   "bytes": 2223,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 84,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p085__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "14d05a7fa12d7610f001e13ec82086f74eb28b5e22105ef9ab5399c2ae94bc1d",
+   "bytes": 3461,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 85,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p085__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "c88a42796742bd837240356619fecb9e1534ce7594558ed177d3f4d4c5da6b2b",
+   "bytes": 3082,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 85
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p085__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "d0eac7000d6dbbafff2d0fc540318a031af2f384133e611272fc2f3e0fa44107",
+   "bytes": 3226,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 85,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p086__claude.txt",
+   "role": "candidate_transcription",
+   "part": "B",
+   "sha256": "0e9ef5f90ed1df7b9324734752917e1c01504c7c27b193fc3fc38916502c80f3",
+   "bytes": 2411,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 86,
+   "reader": "claude-fable-5-2"
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p086__app_text.txt",
+   "role": "existing_application_text",
+   "part": "B",
+   "sha256": "cf4eb4022b380986569b75adca8981f0ec5075fccb785f9ea1e7b0f40557dc6e",
+   "bytes": 2110,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 86
+  },
+  {
+   "path": "04_EXISTING_OCR/G/notification-army-rules-1954-s-r-o-484-1954/notification-army-rules-1954-s-r-o-484-1954__pdf_p086__tesseract.txt",
+   "role": "tesseract_text",
+   "part": "B",
+   "sha256": "73d59779bae8514e036432a79146490423248d9521a6260712b31f8634b1f6b1",
+   "bytes": 2251,
+   "document_id": "notification-army-rules-1954-s-r-o-484-1954",
+   "physical_page_number": 86,
+   "method": "tesseract 5.3.0 eng, 400 dpi, autocontrast, psm 4"
+  },
+  {
+   "path": "05_DISCREPANCIES/discrepancies.jsonl",
+   "role": "discrepancies",
+   "part": "B",
+   "sha256": "2434750e5565e02f5f4a8500d9ce964cf5b2322fca1ff3dc596f0b670584a8d4",
+   "bytes": 139872
+  },
+  {
+   "path": "05_DISCREPANCIES/EXCEPTION_QUEUE.csv",
+   "role": "exception_queue",
+   "part": "B",
+   "sha256": "8504303d85c794b50f9ffcc834c520411576a68cfc33bfe475583b9642089356",
+   "bytes": 33623
+  },
+  {
+   "path": "03_CLAUDE_TRANSCRIPTIONS/candidate_index.json",
+   "role": "candidate_index",
+   "part": "B",
+   "sha256": "7a973b71760699d64e8db1fd150f3de0c0d20d335d181f74ee1f31f9dff613d1",
+   "bytes": 42575
+  },
+  {
+   "path": "07_VERIFICATION_TEMPLATES/verification_finding.schema.json",
+   "role": "template_schema",
+   "part": "A0",
+   "sha256": "325a05f41e9e3afdc45dd51a96cc0eee7779228e91227feefc722bab2618cde8",
+   "bytes": 3314
+  },
+  {
+   "path": "07_VERIFICATION_TEMPLATES/stage1_blind_reading_template.jsonl",
+   "role": "template",
+   "part": "A0",
+   "sha256": "33905f10db0bcfd00cc4dd19388291d10c6dc1fcfddcb705a575c358bfe4988a",
+   "bytes": 46035
+  },
+  {
+   "path": "07_VERIFICATION_TEMPLATES/stage1_blind_reading_template.csv",
+   "role": "template",
+   "part": "A0",
+   "sha256": "2a005a2aa4288b7b50af9fa7928acb2c85708b6a2ffc11d383575a6e02ad8a3c",
+   "bytes": 13397
+  }
+ ],
+ "counts": {
+  "documents": 8,
+  "set_P_documents": 0,
+  "set_J_documents": 0,
+  "pages": 53,
+  "discrepancies": 323,
+  "by_materiality": {
+   "A_routine": 62,
+   "B_material": 234,
+   "C_critical": 27
+  }
+ }
+}

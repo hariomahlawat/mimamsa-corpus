@@ -1,0 +1,173 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Mimamsa verification finding",
+ "type": "object",
+ "required": [
+  "batch_id",
+  "document_id",
+  "source_copy_sha256",
+  "physical_page_number",
+  "source_image_sha256",
+  "verification_method",
+  "verification_status",
+  "reviewer",
+  "review_date"
+ ],
+ "properties": {
+  "batch_id": {
+   "const": "BATCH_004"
+  },
+  "finding_id": {
+   "type": "string"
+  },
+  "document_id": {
+   "type": "string"
+  },
+  "source_copy_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "physical_page_number": {
+   "type": "integer"
+  },
+  "printed_page_number": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "source_image_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "candidate_transcription_sha256": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "discrepancy_id": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "B001-Dnnnnn from 05_DISCREPANCIES when the finding answers a recorded discrepancy"
+  },
+  "verification_method": {
+   "enum": [
+    "blind_visual_reading",
+    "comparison_after_blind_reading",
+    "targeted_discrepancy_examination",
+    "other"
+   ]
+  },
+  "independently_observed_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "candidate_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "original_ocr_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "discrepancy_type": {
+   "enum": [
+    null,
+    "numerical",
+    "missing_word",
+    "missing_line",
+    "negation_or_modal",
+    "structure_or_table",
+    "doubtful_reading",
+    "illegible",
+    "cross_reference",
+    "source_publication_defect",
+    "edition_or_amendment",
+    "other"
+   ]
+  },
+  "error_origin": {
+   "enum": [
+    null,
+    "existing_ocr",
+    "candidate_transcription",
+    "published_source",
+    "edition_or_amendment",
+    "undetermined"
+   ]
+  },
+  "materiality": {
+   "enum": [
+    null,
+    "A_routine",
+    "B_material",
+    "C_critical"
+   ]
+  },
+  "proposed_corrected_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "evidence_location": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "page region, line, table row/column"
+  },
+  "verification_status": {
+   "enum": [
+    "VERIFIED",
+    "VERIFIED_WITH_CORRECTIONS",
+    "PARTIALLY_VERIFIED",
+    "UNRESOLVED",
+    "SOURCE_DEFECT",
+    "HUMAN_REVIEW_REQUIRED"
+   ]
+  },
+  "unresolved_reason": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "reviewer": {
+   "type": "string"
+  },
+  "review_date": {
+   "type": "string",
+   "format": "date"
+  },
+  "remarks": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "misleading_if_quoted": {
+   "type": [
+    "boolean",
+    "null"
+   ],
+   "description": "For SOURCE_DEFECT findings: true only if quoting the passage as printed would make a legal proposition misleading; false if a visible note suffices; null if not judged"
+  },
+  "observed_identity": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "description": "Set P only: case_numbers (list), bench (list of judges as printed), decision_date (as printed), parties (petitioner, respondent)"
+  }
+ }
+}
