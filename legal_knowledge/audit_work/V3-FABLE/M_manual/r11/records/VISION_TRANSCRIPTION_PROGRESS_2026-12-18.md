@@ -120,15 +120,24 @@ These are errors in the source copy, not extraction errors. Under the fidelity r
 
 ## 5. Remaining OCR corpus: what actually needs work
 
-The inventory shows 316 judgments and orders with OCR pages (2,237 pages). Of these, 121 Punjab and Haryana High Court judgments are born-digital PDFs that were OCR'd anyway. I compared one such page with its stored text: the text is accurate, so these are not a priority. That leaves 195 genuinely scanned documents (1,566 pages, mostly Guwahati Tribunal orders).
+The inventory shows 316 judgments and orders with OCR pages (2,237 pages).
 
-I ranked them by:
+**Correction.** An earlier version of this section called 121 Punjab and Haryana High Court judgments "born-digital". That was wrong. Engineering checked the raw files: they have no PDF text layer, so they are image-only scans of typeset judgments. My basis had been one page whose stored text matched the image.
+
+I then measured a sample of 25 pages from four documents. Three are P&H judgments (17 pages) and one is a Guwahati Tribunal order (8 pages). The file is `HC_SCAN_SAMPLE_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`.
+
+- **P&H pages:** stored text lacks 41 of 5,137 words (0.8%) and 19 of 483 numbers (3.9%). Almost every number difference is in one place: the neutral-citation stamp printed in the margin beside the QR code, which the stored text garbles on every page (for example "PHHG" for PHHC). The body text matched. The neutral citation therefore cannot be taken from the stored text of these files.
+- **Guwahati order in the sample:** stored text lacks 92 of 2,041 words (4.5%) and 16 of 221 numbers (7.2%).
+
+So the P&H scans are a low priority for body-text correction. Their margin citation needs reading from the image. The 195 documents ranked as scanned (1,566 pages, mostly Guwahati Tribunal orders) remain the priority.
+
+I ranked these 195 by:
 
 1. low-confidence pages first;
 2. then High Court and Supreme Court documents;
 3. then density of numbers and pension, disability, percentage and amount terms.
 
-The first 18 documents (181 pages) are rendered, and 55 pages are transcribed. The rest are listed in the scratch ranking.
+**Transcribed so far:** 40 documents, 384 pages, in `SCANNED_JUDGMENT_TRANSCRIPTION_CANDIDATES_2026-12-18.jsonl`. On these pages, the stored text lacks 6,087 of 88,277 words (6.9%) and 864 of 8,014 numbers (10.8%). This is a bag-of-words count against the vision text: it measures loss, not the exact error. The remaining 155 documents are listed in the scratch ranking.
 
 ## 6. Fresh-60 results by arm (key released by engineering after the grades were fixed)
 
