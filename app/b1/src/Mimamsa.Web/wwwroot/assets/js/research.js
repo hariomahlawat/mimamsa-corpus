@@ -773,7 +773,8 @@ async function showText(tab, vw) {
   let target = null;
   for (const pg of data.pages) {
     add(box, h("div.pg-divider", { id: `tp-${pg.page}` }, `Page ${pg.page}`, pg.ocr ? h("span.chip.chip-warning.ocr-note", "OCR text: for search only. Quote from the original page.") : null,
-      pg.low_confidence ? h("span.chip.chip-warning.ocr-note", "Low OCR confidence") : null));
+      pg.low_confidence ? h("span.chip.chip-warning.ocr-note", "Low OCR confidence") : null,
+      pg.page_restricted ? h("span.chip.chip-warning.ocr-note", { title: pg.restriction_notice || "" }, "Page defect recorded: do not quote; read the original page") : null));
     let cursor = 0;
     const sp = !tab.copy && tab.span && pg.page === tab.page && tab.span.end <= pg.text.length ? tab.span : null;
     const parts = sp ? [{ id: null, start: 0, end: sp.start }, { id: null, start: sp.start, end: sp.end, quote: true }, { id: null, start: sp.end, end: pg.text.length }]
@@ -852,7 +853,7 @@ export async function copyCitation(internal) {
     const c = await api(`/api/documents/${encodeURIComponent(tab.docId)}/citation?page=${tab.page}${para ? `&para=${encodeURIComponent(para)}` : ""}`);
     const text = internal ? c.internal_reference : c.legal;
     const ok = await copyText(text);
-    toast(ok ? `${internal ? "Internal reference" : "Legal citation"} copied${c.completeness_note ? ". " + c.completeness_note : c.ocr_note && !internal ? ". " + c.ocr_note : ""}` : "Copy was blocked by the browser");
+    toast(ok ? `${internal ? "Internal reference" : "Legal citation"} copied${c.restriction_notice ? ". " + c.restriction_notice : c.completeness_note ? ". " + c.completeness_note : c.ocr_note && !internal ? ". " + c.ocr_note : ""}` : "Copy was blocked by the browser");
     window.__mimamsaLastCopy = text;
   } catch (e) { toast(e.message); }
 }

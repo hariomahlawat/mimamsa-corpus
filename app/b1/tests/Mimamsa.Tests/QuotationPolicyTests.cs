@@ -191,4 +191,14 @@ public class QuotationPolicyTests
         var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "workspace.js"));
         Assert.Contains("it.discovery_excerpt ? h(\"div\", it.page_restricted", js);
     }
+    // Fable on 5396 (check g): the reader's text and citation endpoints carry the page restriction
+    [Fact]
+    public void TheReaderEndpointsCarryThePageRestriction()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.cs"));
+        Assert.Contains("quotable = d.PageQuotable(x.Page) && d.AccessMarking is null,", api);
+        Assert.Contains("quotation_permitted = d.PageQuotable(page),", api);
+        var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "research.js"));
+        Assert.Contains("pg.page_restricted ?", js);
+    }
 }

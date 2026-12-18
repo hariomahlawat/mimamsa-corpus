@@ -129,7 +129,11 @@ public static partial class Api
             int a = Math.Max(1, from ?? 1), b = Math.Min(d.PageCount, to ?? (a + 39));
             if (b - a > 79) b = a + 79;
             var pages = d.Pages.Values.Where(x => x.Page >= a && x.Page <= b).OrderBy(x => x.Page)
+                // R1.1 quotation policy (Fable on 5396): each page says whether it may be quoted, and why not when restricted
                 .Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, ocr = x.Method == "ocr", text = x.Text,
+                                   quotable = d.PageQuotable(x.Page) && d.AccessMarking is null,
+                                   page_restricted = d.RestrictedPages.GetValueOrDefault(x.Page)?.Reason,
+                                   restriction_notice = d.PageRestrictedOnly([x.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
                                    passages = d.Passages.Where(ps => ps.Page == x.Page).Select(ps => new { id = ps.PassageId, start = ps.CharStart, end = ps.CharEnd, para = ps.ParagraphLabel }) });
             return Json(new { doc_id = d.DocId, copy_sha256 = d.CopySha, page_count = d.PageCount, from = a, to = b,
                               derivative = DerivativeProjection(d),
@@ -160,7 +164,8 @@ public static partial class Api
             // V3A-03: the citation of a copy incomplete at source carries the qualifier in the copied text itself
             return Json(new { legal = QualifiedCitationFor(d, page, para), internal_reference = LegalCitation.InternalReference(d.DocId, d.CopySha, page, rel) + " " + permalink,
                               permalink, ocr_page = ocr, ocr_note = ocr ? "OCR text: for search only. Quote from the original page." : null,
-                              quotation_permitted = d.QuotingPermitted, completeness_note = SourceCompleteness.DiscoveryNotice(d),
+                              quotation_permitted = d.PageQuotable(page), completeness_note = SourceCompleteness.DiscoveryNotice(d),
+                              restriction_notice = d.PageRestrictedOnly([page]) ? SourceCompleteness.RestrictedPageNotice : null,
                               source_completeness = CompletenessDto(d, s, ctx) });
         });
 
@@ -181,7 +186,7 @@ public static partial class Api
                               current_copy = r.State == "CITED_COPY_ELIGIBLE_NOT_CURRENT" ? r.CurrentCopy : null,
                               copy_pages = held?.PageCount, first_release = held?.FirstRelease,
                               text_available = r.State == "CITED_COPY_ELIGIBLE",
-                              quotation_permitted = cur?.QuotingPermitted ?? false,
+                              quotation_permitted = cur?.PageQuotable(page) ?? false,   // R1.1: a restricted page is not quotable
                               source_completeness = cur is null ? null : CompletenessDto(cur, s, ctx) });
         });
 
