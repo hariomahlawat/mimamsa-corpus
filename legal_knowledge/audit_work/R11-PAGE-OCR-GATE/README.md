@@ -24,15 +24,23 @@ others from the text layer, and sets `text_method: mixed` (schema fields added).
 | Short page, little ink | 40 | 14 | 0 | keep |
 | Hindi legacy encoding | 40 | 29 | 9 | not scored |
 | Other heuristic flag, not examined | 244 | 0 | 0 | not scored |
-| All other pages (not flagged by Fable) | 68,975 | 327 | 1 | keep |
+| All other pages (not flagged by Fable) | 68,975 | 327 (310 with sound served text) | 1 | keep |
 
 - Recall on Fable's 435 lost English pages: 95.4% sent, 99.3% sent or listed; 3 missed (identifiers in the JSON).
-- Pages Fable did not flag: 327 of 68,975 sent (0.47%). In the 2,000-page random sample (seed 20261218) every
-  control-character page had a body broken share of 0.54-0.93: real losses the screen missed, not false positives.
-  The 57 `image_only` hits are cover or scanned pages whose native layer is near empty (checked: a 1,100-character
-  served page had a 78-character native layer).
+- Pages Fable did not flag: 327 of 68,975 sent (0.47%). **Correction (Fable review, 18 Dec):** an earlier version of
+  this record called the 270 control-character pages "real losses the screen missed". They are not losses in the
+  existing corpus. Their raw PyMuPDF layer is font-encoded junk, but the text the generation serves for them is sound;
+  Fable's screen read the served text and rightly passed them. Fable's Tesseract check of 12 such pages: the served text
+  recovers 96-100% of Tesseract's words on 11.
+- The validator now checks the served text of every page it sends (control or private-use characters under 2%, at least
+  30 letters). Of the 327: 310 are RAW_LAYER_LOST_SERVED_TEXT_SOUND and 17 (`image_only`, near-empty pages) are not.
+  Rate of sent pages whose served text is unsound: 0.02%.
+- At ingestion the gate is still right for those 310 pages: `pipeline/extract.py` reads the same raw PyMuPDF layer and
+  would store the junk. In the existing corpus they are already recovered: they are not vision-queue candidates.
+- The soundness check detects garbage, not missing words. CWP-15171-2024 p5 passes it, but Fable's Tesseract
+  comparison recovered 13 of 36 words. It is listed for a person to look at.
 - Blank and short pages sent (`image_only`) are harmless: OCR of a near-empty page adds nothing wrong.
 
 ## Not done here
 - The existing corpus is not re-OCR'd by this gate: the vision transcriptions supersede Tesseract for those pages.
-- The 270 additional control-character pages are leads for the vision transcription queue, not corrections.
+- Review lead: CWP-15171-2024 p5 (short served text against the page image).
