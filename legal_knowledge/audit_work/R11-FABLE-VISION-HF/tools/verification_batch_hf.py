@@ -1,4 +1,4 @@
-"""Mirror a Verification Batch (VERIFICATION_BATCH=001|002|003; its zips + two index files) to the private HF dataset, additively, unchanged.
+"""Mirror a Verification Batch (VERIFICATION_BATCH=001|002|003|004; its zips + two index files) to the private HF dataset, additively, unchanged.
 
     stage    write c/HF_STAGED_MANIFEST.csv from the local zips (no network; the bytes are uploaded as they are)
     --check  local zips still match the committed manifest; verification record consistent (no network)
@@ -8,6 +8,10 @@
 The sealed comparison zip (B) goes in its own folder so a blind reviewer can be given A0-A3 without it.
 Screened 18 Dec 2026 (001, 002 and 003): no restricted-register hits, no MIML or Regulations for the Army material
 (002, 003: Regulations mentioned only inside public AFT judgments).
+Batch 004 (PD-MIML-02, set G: 53 Army Rules Gazette pages of 8 notifications) screened 18 Dec 2026: no restricted-register
+doc_id or sha256 hit, no Manual, MML or Regulations file; its 8 PDFs are byte-identical to the corpus's archive.org
+Gazette of India copies. Gazette text only (owner PD-MIML-02: public statutory wording is not restricted because a
+textbook reproduces it); no Manual comparison is included.
 """
 from __future__ import annotations
 
@@ -23,14 +27,15 @@ from fable_vision_hf import HF_REPO, csv_text, read_csv  # noqa: E402
 import os  # noqa: E402
 
 REPO = HERE.parents[3]
-BATCH = os.environ.get("VERIFICATION_BATCH", "001")  # 001 -> records c/, 002 -> d/, 003 -> f/
-OUT = HERE.parent / {"001": "c", "002": "d", "003": "f"}[BATCH]
+BATCH = os.environ.get("VERIFICATION_BATCH", "001")  # 001 -> records c/, 002 -> d/, 003 -> f/, 004 -> j/
+OUT = HERE.parent / {"001": "c", "002": "d", "003": "f", "004": "j"}[BATCH]
 SRC = Path(f"E:/Mimamsa-Data/verification/MIMAMSA_VERIFICATION_BATCH_{BATCH}_ZIP")
 PREFIX = f"derived/verification/batch_{BATCH}/"
 SEALED = f"MIMAMSA_VERIFICATION_BATCH_{BATCH}__B_COMPARISON_SEALED.zip"
 _PARTS = {"001": ["A0_SOURCES_AND_TEMPLATES", "A1_ENTITLEMENT_RULES", "A2_GUIDE_TO_MEDICAL_OFFICERS", "A3_ARMY_RULES"],
           "002": ["A0_SOURCES_AND_TEMPLATES", "A_P_PAGE_IMAGES", "A_J_PAGE_IMAGES"],
-          "003": ["A0_SOURCES_AND_TEMPLATES", "A_J_PAGE_IMAGES"]}[BATCH]
+          "003": ["A0_SOURCES_AND_TEMPLATES", "A_J_PAGE_IMAGES"],
+          "004": ["A0_SOURCES_AND_TEMPLATES", "A_G_PAGE_IMAGES"]}[BATCH]
 FILES = [f"MIMAMSA_VERIFICATION_BATCH_{BATCH}__{x}.zip" for x in _PARTS] + [SEALED, "ZIP_PARTS.json", "ZIP_SHA256SUMS.txt"]
 
 
