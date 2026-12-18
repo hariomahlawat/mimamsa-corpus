@@ -181,6 +181,7 @@ if RECON and ARMY_RULES in docs:
     # ANNOTATION_SHOW_GAZETTE_READING, AMENDMENT_STATUS_INDICATOR and NONE restrict nothing: the typed passage stays
     # quotable (annotation display is not implemented yet and is listed, not restricted). A reading not found exactly once
     # restricts the page (listed PASSAGE_NOT_LOCATED).
+    TREATMENTS = {"SOURCE_ATTRIBUTED_CORRECTION_DISPLAY", "ANNOTATION_SHOW_GAZETTE_READING", "AMENDMENT_STATUS_INDICATOR", "NONE"}
     held = ARMY_RULES_HELD
     pages = [q for q in pages if q["doc_id"] != ARMY_RULES]
     passages = [q for q in passages if q["doc_id"] != ARMY_RULES]
@@ -190,8 +191,11 @@ if RECON and ARMY_RULES in docs:
         if c.get("doc_id") != ARMY_RULES or c.get("typed_source_copy_sha256") != held: continue
         pg = int(c["typed_pdf_page"]); prov = c.get("provision") or c.get("fable_provision") or "?"
         treat = c.get("recommended_treatment")
+        if treat not in TREATMENTS:   # fail closed: an untreated row must not become quotable by default
+            sys.exit(f"REFUSED: reconciliation row p{pg} {prov} has recommended_treatment {treat!r}; "
+                     f"expected one of {sorted(TREATMENTS)}")
         if treat != "SOURCE_ATTRIBUTED_CORRECTION_DISPLAY":
-            recon_log.append((pg, prov, treat or "NO_TREATMENT_RECORDED", "not restricted")); continue
+            recon_log.append((pg, prov, treat, "not restricted")); continue
         if not pinned(ARMY_RULES, held, pg): continue
         ev = (f"Typed copy differs from Gazette {c.get('gazette_doc_id')} (PDF page {c.get('gazette_pdf_page')}) at {prov}: "
               f"typed '{c.get('astra_typed_reading')}', Gazette '{c.get('astra_gazette_reading')}'. Owner-reviewed treatment: "

@@ -83,3 +83,13 @@ def test_reconciliation_overlay_row_not_located_restricts_the_page(tmp_path):
     (tmp_path / "x").mkdir()
     reg = _run(tmp_path, [], "--passages", "--reconciliation", _recon(tmp_path / "x", rows))
     assert [p["page"] for p in reg["page_restrictions"]] == [3] and reg["passage_restrictions"] == []
+
+
+def test_reconciliation_row_without_a_treatment_refuses_the_build(tmp_path):
+    rows = [{"typed_pdf_page": 2, "provision": "r.4", "category": "CORROBORATED", "misleading_if_quoted": True,
+             "astra_typed_reading": "change"}]                                  # no recommended_treatment (older file)
+    (tmp_path / "x").mkdir()
+    import pytest
+    with pytest.raises(subprocess.CalledProcessError) as e:
+        _run(tmp_path, [], "--passages", "--reconciliation", _recon(tmp_path / "x", rows))
+    assert "REFUSED" in e.value.stderr and not (tmp_path / "out.json").exists()
