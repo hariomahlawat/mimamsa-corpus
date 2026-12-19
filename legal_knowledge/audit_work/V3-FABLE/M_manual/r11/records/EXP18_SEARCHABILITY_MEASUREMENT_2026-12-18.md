@@ -109,6 +109,28 @@ Only one provision's rank moves between the two, from 24 to 25. So:
 
 Judge any such remedy by the same rule.
 
+## exp18d (exp18b plus 1,000-character split on corrected pages only; port 5397), 19 December
+
+| Build | Y prov@10 / @25 | M prov@10 / @25 | Set 1 LOST / CONTROL | Set 2 LOST / CONTROL |
+| --- | --- | --- | --- | --- |
+| mkr3d | 9 / 16 | 24 / 39 | 1 / 75 | 17 / 82 |
+| exp18b | 9 / 16 | 24 / 39 | 78 / 73 | 191 / 78 |
+| exp18d | 9 / 16 | 24 / 38 | 82 / 78 | 191 / 79 |
+
+Probe counts are page hits; my run matches Opus's.
+
+**Verdict under the pre-registered rule: fails, narrowly.**
+- Set 2 CONTROL is 79 against the baseline's 82.
+- M@25 is 38 against 39. The one development loss is M38 s.91, which moves from rank 24 to 26. It was already at rank 25 in exp18b.
+
+**Diagnosis (preliminary; not part of the rule).** Six Set 2 CONTROL probes are found by mkr3d but not by exp18d, and three are found only by exp18d. In all six losses:
+- the term is still on the corrected page;
+- each single-word query matches 38 to 152 passages.
+
+So these are rank-cut-off effects: the term now also appears on other, newly searchable pages, which compete for the top 25. No text is lost. The CONTROL condition therefore cannot reach the baseline exactly once lost text becomes searchable elsewhere.
+
+Changing the rule after seeing results would be post-hoc. That needs a decision outside this measurement.
+
 ## Limits
 
 - These are token probes, not user questions.
