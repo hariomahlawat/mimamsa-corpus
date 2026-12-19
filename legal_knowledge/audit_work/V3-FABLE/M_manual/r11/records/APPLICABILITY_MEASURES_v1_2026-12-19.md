@@ -355,3 +355,27 @@ The earlier blind sample had already confirmed that 50 of 50 quoted clauses are 
 **Dev density:** 110 notes in 65 of 104 replies; 88 in the first six, which is 14% of first-six items.
 
 **Verdict:** C2 passes its source audit and is cleared for its single K/Q run.
+
+## Notes combination T′+S+R′+X: re-used K/Q confirmation (19 December)
+
+**Setup:** table 494cb99f, a merge of d61ce9a5 and f83856a5 with 398 notes. Run on bin-A3g, Applicability 5, port 5397.
+
+**Results:**
+- Replies: kq_A3TSRX.json, sha d8495f60…; 40 items, 0 errors. Evidence is identical to the reference in 40 of 40.
+- **Noted items:** exactly the union of the T′+S+R′ and X runs. There are 61 items (27 + 34); none is noted by both.
+- **Judgements:** carried over from the stage runs.
+
+| Measure | Value |
+| --- | --- |
+| False qualification | **0** |
+| Helpful notes | 12 (T 1, S 3, R′ 1, X 7) |
+| True but unhelpful | 49 |
+| Noted items in the first six | 47 of 240 (20%) |
+
+**Density:**
+- On dev, 14% of first-six items carry a note.
+- On K/Q, 20% do. K/Q is built around traps, which is why its rate is higher.
+
+**Verdict:**
+- The combination is consistent with its stages and safe.
+- **It is the applicability-notes candidate** to go into a frozen whole build together with S-D. C2 is to be added if its single K/Q run passes.
