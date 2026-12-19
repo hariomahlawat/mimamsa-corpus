@@ -133,6 +133,44 @@ Readings:
 - **D3** (per-instrument statistics) fails the gate: Z @6 is 51 against mkr3d's 52. It also loses four keyed provisions against E2 and recovers none of the three.
 - **Page-level scoring of E2 itself:** E2 is already below mkr3d on Z @6 (76 against 78). The registered `score_ask` measure ties (52 against 52).
 
+## Root cause found by Opus, and D6 scored by Fable (19 December)
+
+**Root cause (Opus).** The provision-meaning vectors for every exp18* build were re-embedded from scratch. The same text then receives slightly different vectors:
+- Of 15,321 common texts, only 432 have identical vectors.
+- The median cosine between the two versions of a text is 0.985.
+
+That alone reorders the statute lane.
+
+**D6.** D6 is E2 with mkr3d's vector file reused, plus only the 155 texts that mkr3d lacked. On D6, C21, Z40 and Z62 are byte-identical to mkr3d.
+
+**Correction to earlier sections of this record.** The original text above is kept.
+- The seven keyed gains, the three keyed losses and the "78 of 104 items changed" all came from this vector noise, not from the corrected text.
+- The earlier reading ("neutral to mildly positive", "+4 at @6") is withdrawn.
+
+**D6 against mkr3d: the clean effect of E2's corpus change on the research view.**
+- **Changes:** 9 of 104 evidence sets differ, each by one or two items. Only one involves a corrected page (Z31, a Gazette notification page).
+- **Keyed effect:** D6 loses C08 s.38 and s.39 (Army Act page 19) and gains no keyed provision.
+
+| Measure | mkr3d | E2 | D6 |
+| --- | --- | --- | --- |
+| Y prov@10 / @25 | 9 / 16 | 9 / 16 | 9 / 16 |
+| M prov@10 / @25 | 24 / 39 | 25 / 38 | 25 / 38 |
+| Cases @3 / @6 (score_ask) | 23 / 27 | 23 / 31 | 22 / 26 |
+| Z @3 / @6 (score_ask) | 43 / 52 | 45 / 52 | 43 / 52 |
+| Cases @3 / @6 (page level) | 45 / 56 | 45 / 57 | 44 / 54 |
+| Z @3 / @6 (page level) | 64 / 78 | 65 / 76 | 65 / 78 |
+| Issues covered (of 115) | 46 | 46 | 46 |
+| Harm (cases / Z) | 3 / 0 | 3 / 0 | 3 / 0 |
+| Original CONTROL Set 1 / 2 | 75 / 82 | 92 / 95 | 92 / 95 |
+| Frequency-adjusted CONTROL | 70 / 79 | 80 / 91 | 80 / 91 |
+| LOST Set 1 / 2 | 1 / 17 | 99 / 211 | 99 / 211 |
+
+**Reading:**
+- **Index-level effect:** E2's corpus change is large and positive for searchability (LOST and CONTROL).
+- **Research-view effect:** small and slightly negative on cases (C08, desertion: s.38 and s.39 lost).
+- **Product defect (Opus to pursue, with its own pre-registration):** meaning vectors should not depend on what else is embedded in the same run.
+- **Comparisons:** every future comparison must hold the vector file fixed, apart from new texts.
+
 ## Reading
 
 - **On these keys**, exp18d is neutral to mildly positive: +4 at @6 on the case studies, +2 at @3 on Z, and no net loss.
