@@ -121,3 +121,29 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 - T′ changes only how a note is presented. It removes no note and adds none, and it states only something checkable in the passage. It cannot raise false qualification above T's 0, so a separate K/Q run is not needed.
 - T′ does not tell the useful case (field punishment, where the omitted sections are the point) from the incidental cases. In both, the reader sees the same accurate wording. The "true but unhelpful" share is therefore reduced in salience, not in count.
 - **Recommendation:** T′ replaces T as the stage-T rendering. This is a presentation choice, recorded here, with no new gate.
+
+## A3 stage S (service notes), source audit and one-shot fresh K/Q run (19 December)
+
+**Source audit:**
+- The table, re-frozen as e8675db5…, has 2 notes, one for the Air Force Act and one for the Navy Act.
+- Fable read the Navy note "subject to it" as inexact, because s.2(1) says "subject to naval law". Opus then made a general re-freeze: the object of the note is now taken from s.2's own clause.
+- A blind reader checked both notes against s.2 (p11 of each Act): **2 of 2 TRUE**.
+
+**K/Q run:**
+- Run on 5397, once.
+- Replies: kq_A3S.json, sha 2da45e32…; 40 items, 0 errors. The evidence is identical to the stage-T run in 40 of 40.
+- Judgement is blind AI judgement under rubric ef34625b plus A3-2, recorded in judged_S.json. It is not legal review.
+
+| Measure | Result |
+| --- | --- |
+| Air Force or Navy passages shown / noted | 10 / **10**, all in K04 (Army captain) and K09 (Army havildar) |
+| Notes in the first six | 4 of 240 |
+| Keyed service traps shown | 1 of 19 (K09, AFA s.82), noted |
+| Judged class of noted items | MISLEADING 4 (3 service, 1 personnel category), IRRELEVANT 6, APPLICABLE 0 |
+| **False qualification** | **0** |
+| Note correctly warns (qualified-misleading) | 3 of 3 service-misleading items |
+| True but unhelpful | 7 (the note is right but the passage is simply irrelevant) |
+
+**Verdict: stage S PASSES its safety gates.** Source truth is 2 of 2, false qualification is 0, and density is low. Every Air Force passage shown for an Army question is now flagged.
+
+**Limit:** the note qualifies but does not remove. Ten Air Force passages still take room in two Army case studies, four of them in the first six. The precision problem (irrelevant items) is outside v3's notes-only design. A later registration could rank wrong-service passages below the same-service ones, which is demotion rather than exclusion; that would be an owner-level design choice under direction 6.
