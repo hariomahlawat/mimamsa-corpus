@@ -83,6 +83,26 @@ The remaining candidates (untested) are:
 - the global passage count, through IDF;
 - corrected-page passages taking candidate slots before the research view selects its evidence.
 
+## D1: candidate-pool logging (mkr3d on 5398, exp18e on 5397; PR 167 binaries), 19 December
+
+Fable ran all 104 cases and Z questions on both instances.
+
+**Logging changes nothing.** The evidence is identical to that of 5396 and of the earlier exp18e run, for all 104 items.
+
+Fable's own aggregation of the candidate logs over the 78 items whose shown evidence differs:
+
+| Where the pool differs | Items |
+| --- | --- |
+| Only the statute lane, lookup tier (the provision index) | 69 |
+| The statute lane and the plain ranking | 8 |
+| The plain ranking only | 1 |
+
+Corrected pages appear in only 4 exp18e pools and in the shown evidence of only 1 item.
+
+This confirms Opus's mechanism across the whole set, not just for C21, Z40 and Z62. The corrected Entitlement Rules text yields 110 more provision units (15,528 against 15,638). The provision lookup computes its BM25 statistics and its meaning-rank fusion over all units, so adding units to one instrument reorders the Army Act and Army Rules sections.
+
+The seven keyed gains and the three keyed losses come from the same mechanism. Separating the units by instrument would remove both.
+
 ## Reading
 
 - **On these keys**, exp18d is neutral to mildly positive: +4 at @6 on the case studies, +2 at @3 on Z, and no net loss.
