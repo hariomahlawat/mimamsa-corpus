@@ -34,3 +34,23 @@ The reader found a category limit in **10 of 40 GENERAL units (25%)**:
 3. **Sub-section provisos** (AA s.119, s.120) are missed when the first sentence is general.
 
 The question-side audit is still in progress and is recorded separately.
+
+## Question-side audit: Opus's person_category.py (sha c2084950…) on the 104 development questions
+
+- **Reference:** question-only annotations written by a separate AI reader from question text alone, without keys or Opus's script. Frozen as annotations.json, sha 3f11e0bb…. This is self-audit within the same model family.
+
+| Outcome | Items |
+| --- | --- |
+| Opus category overlaps the annotation | 30 |
+| Both UNKNOWN | 21 |
+| Opus UNKNOWN, annotation known | 47 |
+| **Opus category disjoint from the annotation (wrong)** | **6** |
+
+- **Wrong-category rate:** 6 of the 36 items where Opus commits to a category = **17%**, against a gate of ≤ 2%. **FAILS.**
+- **UNKNOWN rate:** 65%, above the 50% level at which PREREG_A says the mechanism is effectively inert.
+
+The six errors share one pattern. An officer named in a role is taken as the person in question:
+- **Roles mistaken for the person:** a Major, Lieutenant Colonel, Brigadier or Captain who is counsel, the commanding officer or another authority (C09, C12, C27, C33, C34), and "a major" who conducts a trial (Z32).
+- **The real person's title is missed:** these are titles the extractor does not recognise as persons, such as "Ex-Naik", "Ex-Havildar", "Recruit" and "Havildar (Clerk)".
+
+**Verdict:** the question side fails too. No A0 or A1 arm may run until both audits pass on new versions, each checked on a new sample or a new question set.
