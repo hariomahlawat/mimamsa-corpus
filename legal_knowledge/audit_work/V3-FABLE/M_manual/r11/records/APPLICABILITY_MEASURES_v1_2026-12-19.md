@@ -190,3 +190,18 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 - R′ **passes its safety gates**: source 29/29, false qualification 0, low density.
 - Its benefit is **close to nil**. Most notes restate the proceeding of a provision that is already relevant. Heading-derived notes do not reach the real proceeding-misleading cases.
 - The proceeding dimension, the largest misleading class on dev (25 of 63), **needs a different source signal**. That means a provision-side map of which proceeding each operative provision governs, such as AFT s.15 for applications and AA s.80 for officers' punishments without trial. Building it is a statute-structure research task, to be registered separately.
+
+## Owner decision PD-A-SVC-01 (19 December 2026): Army is the default service
+
+**The owner's words, in Fable's session:** "army should be considered default when navy and airforce is not mentioned."
+
+**Recorded meaning:**
+- When a question names neither the Navy nor the Air Force, the Army is the service in question.
+- In that case, Air Force Act and Navy Act provisions may be ranked below Army and tri-service evidence. This is demotion, not exclusion: they stay available and keep their service note.
+- A question that names the Navy or the Air Force is not affected.
+
+**Engineering:** Opus is to register the arm (S-D). Fable is to pre-register its gate before any result:
+- the original retrieval measures show no keyed loss on the development sets;
+- the applicability measures v1 are reported;
+- a K/Q confirmation run is reported as a re-used run;
+- H/P stays sealed for a frozen whole candidate.
