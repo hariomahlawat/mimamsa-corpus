@@ -311,3 +311,30 @@ Both arms ran on bin-A (local/a-arms 8427f5a1), with the PREREG_R amendments R-a
 **R2 FAILS.** Its replies are identical to L1+F1 on every item. The cap never triggers on these sets.
 
 **Reading:** fusion trades the plain questions against the case studies. A length-aware variant could be a new pre-registered idea, but it is not adopted here. For example, it could fuse only when the question has three or more clauses.
+
+## R1+R2 and R3 against L1+F1, development sets (19 December)
+
+R3 applies R1 only to questions with three or more clauses. Its registration was disclosed as motivated by R1's result, so a development PASS would be weak evidence and the H/P one-shot would decide.
+
+| Measure | L1+F1 | R1+R2 | R3 |
+| --- | --- | --- | --- |
+| Keyed in first six, cases / Z (v2) | 29 / 64 | 36 / 59 | 36 / **64** |
+| Cases @6 / Z @6 (score_ask) | 26 / 52 | 28 / 46 | 28 / **50** |
+| Section issues, all shown | 37 | 44 | 44 |
+| Keyed losses, any position | — | 2 | **1** (C04 s.47) |
+| Sibling harm, all shown (cases / Z) | 7 / 2 | 6 / 1 | 6 / 1 |
+| Y / M | 9/16, 25/38 | equal | equal |
+
+**R1+R2:** scores identical to R1. Twelve replies differ in content but not in any keyed measure. FAILS, as R1 does.
+
+**R3 FAILS narrowly** on two conditions:
+- one keyed loss at any position (C04 s.47);
+- Z @6 falls from 52 to 50 on the original measure. Z questions with three or more clauses are still fused.
+
+Every other condition passes:
+- keyed in the first six rises by 7;
+- section issues rise from 37 to 44;
+- sibling harm falls;
+- procedure is 14/27 and remedies 9/14, against 11 and 5.
+
+Under the pre-registration discipline the gate is not relaxed. The narrow fail goes to the owner. If the owner allows it by exception, the H/P one-shot would still decide.
