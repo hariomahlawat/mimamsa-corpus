@@ -115,7 +115,13 @@ def pdf_pages(data: bytes) -> int | None:
         return None
 
 
-def passages_for(page: int, body: str, scale: int = 1):
+# PD-SEG-01 (owner-approved 19 Dec 2026): pages whose text a TC-1 correction replaced are cut into passages of at most
+# 1,000 chars (x scale), at the last line end, else sentence end, after 400 chars. Transcriptions join lines into long
+# paragraphs, and under BM25 longer passages lose rank. Every other page keeps the original rule below unchanged.
+CORRECTED_PAGE_SPLIT = dict(split=1000, min_cut=400, sentence=True)
+
+
+def passages_for(page: int, body: str, scale: int = 1, split: int = 2400, min_cut: int = 600, sentence: bool = False):
     """Paragraph-sized spans with exact offsets into the page text (blank-line blocks, merged to >= 500 chars,
     split at line ends above 2,400 chars; sized so a 1,000-page judgment stays under the contract's 1 MiB record cap)."""
     blocks, pos = [], 0
@@ -128,15 +134,19 @@ def passages_for(page: int, body: str, scale: int = 1):
         pos = m.end()
     merged = []
     for b in blocks:
-        if merged and (merged[-1][1] - merged[-1][0] < 500 * scale) and (b[1] - merged[-1][0] <= 2400 * scale):
+        if merged and (merged[-1][1] - merged[-1][0] < 500 * scale) and (b[1] - merged[-1][0] <= split * scale):
             merged[-1][1] = b[1]
         else:
             merged.append(b)
     out = []
     for s, e in merged:
-        while e - s > 2400 * scale:
-            cut = body.rfind("\n", s + 600 * scale, s + 2400 * scale)
-            cut = cut if cut > s else s + 2400 * scale
+        while e - s > split * scale:
+            lo, hi = s + min_cut * scale, s + split * scale
+            cut = body.rfind("\n", lo, hi)
+            if cut <= s and sentence:
+                cut = body.rfind(". ", lo, hi)
+                cut = cut + 1 if cut > s else hi
+            cut = cut if cut > s else hi
             out.append((s, cut))
             s = cut
             while s < e and body[s] in " \n\t":
@@ -240,7 +250,8 @@ def document_record(meta, data: bytes, pages: int, hf_path: str, revision: str):
     return rec
 
 
-def derived_record(meta, h: str, text: bytes, pages_txt: dict, phys: int, text_path: str, scale: int = 1):
+def derived_record(meta, h: str, text: bytes, pages_txt: dict, phys: int, text_path: str, scale: int = 1,
+                   corrected_pages: frozenset = frozenset()):
     low = set(meta.get("ocr_low_confidence_pages") or [])
     ocr = meta.get("text_method") == "ocr"
     pages, passages = [], []
@@ -250,7 +261,7 @@ def derived_record(meta, h: str, text: bytes, pages_txt: dict, phys: int, text_p
                       "char_count": len(body), "ocr_engine": None,
                       "ocr_mean_confidence": None, "low_confidence": n in low, "has_word_boxes": False,
                       "text_sha256": sha(body.encode("utf-8"))})
-        passages += passages_for(n, body, scale)
+        passages += passages_for(n, body, scale, **(CORRECTED_PAGE_SPLIT if n in corrected_pages else {}))
     return {"contract_version": "1.0.0", "record_kind": "derived_text", "source_copy_sha256": h, "doc_id": meta["doc_id"],
             "pipeline": {"name": PIPELINE["name"], "version": PIPELINE["version"],
                          "tools": {"corpus_text_method": str(meta.get("text_method"))}},

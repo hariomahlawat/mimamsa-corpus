@@ -33,6 +33,8 @@ from .errors import BuildRefused
 from .fsutil import sha256_bytes
 
 PLAN_TOOL = "mimamsa_kbuild.fetch_plan"
+# PD-SEG-01: named in the tools of a derived record whose corrected pages use the shorter passage split
+CORRECTED_PAGE_PASSAGES_TOOL = "corrected-page-passages/1 (split 1000)"
 PLAN_FORMAT = "mimamsa-kbuild-fetch-plan/1"
 V7_SET_PREFIX = "v7/candidate_sets/"
 ADDITION_PATH = re.compile(r"data/manifest_additions/[A-Za-z0-9._-]+_(?:raw_)?manifest\.csv")
@@ -463,16 +465,18 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
                                                  "original; it is not independently established and is never served on the v1 path"}
             staged_v7.append(did)
         text_path = f"text/{did}.txt"
-        d = bs.derived_record(meta, h, text, pages_txt, phys, text_path)
+        corrected = frozenset(x["page"] for x in tc_applied)   # PD-SEG-01: shorter passages on corrected pages only
+        d = bs.derived_record(meta, h, text, pages_txt, phys, text_path, corrected_pages=corrected)
         scale = 1
         while len(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()) > 950_000 and scale < 8:
             scale *= 2
-            d = bs.derived_record(meta, h, text, pages_txt, phys, text_path, scale)
+            d = bs.derived_record(meta, h, text, pages_txt, phys, text_path, scale, corrected_pages=corrected)
         if tail["class"] == pdf_completeness.TRUNCATED:
             # V3A-03: text of a copy truncated at source is never offered as a quotation (discovery only)
             d["quoting_permitted"] = False
         if tc_applied:
             text_corrections.mark_pages(d, tc_applied, corrections.sha256)
+            d["pipeline"]["tools"]["corrected_page_passages"] = CORRECTED_PAGE_PASSAGES_TOOL
         if tc_applied and tc_c16_exp is not None:
             text_corrections.mark_c16_experiment(d, tc_c16_exp)
             tc_c16_rebound.append({"doc_id": did, "sha256": h, "g06_derivative_sha256": tc_c16_exp,
