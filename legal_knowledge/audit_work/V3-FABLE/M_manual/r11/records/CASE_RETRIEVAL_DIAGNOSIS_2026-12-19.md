@@ -338,3 +338,38 @@ Every other condition passes:
 - procedure is 14/27 and remedies 9/14, against 11 and 5.
 
 Under the pre-registration discipline the gate is not relaxed. The narrow fail goes to the owner. If the owner allows it by exception, the H/P one-shot would still decide.
+
+## Owner item 2: why R3 loses AA s.47 in C04 and drops Z @6 from 52 to 50 (diagnosis, 19 December)
+
+**What changed in the first six (section level, v2).**
+
+| Item | Lost | Gained | Replaced by |
+| --- | --- | --- | --- |
+| C04 ("scuffle at the guard room", 3 questions) | **s.47 (ill-treating a subordinate)**, the only keyed Act section shown. It drops out of the shown set entirely. | — | **Five** Regulations passages: Vol I p135, p97, and Vol II p120 **twice** (two passages from one page), p44, p131 (a canteen board) |
+| Z27 (73 words) | s.84 | — | s.20 (dismissal or reduction by the Chief of the Army Staff) |
+| Z48 (40 words) | s.122 (and s.130) | — | Regulations passages (p94 on disease due to neglect, p137 on subscriptions) and s.146 |
+| Z56 | — | r.147 | — |
+| Z63 | — | r.181/182 | — |
+
+- On Z the first six is net 0 at section level (2 lost, 2 gained).
+- score_ask counts the two losses (52 → 50) but not the gains. The gains are passages that do not start at the provision number.
+
+**Mechanism (demonstrated from the replies; the arithmetic follows from the registered design).** R3 fuses rankings by reciprocal rank (k = 60). Each ranking counts equally, one for the whole question and one per clause.
+- A passage ranked first in **any single clause** scores 1/61 ≈ 0.0164.
+- That beats a passage ranked second or lower **only** by the whole question (1/62 or less).
+- So with three or more clauses, the whole-question ranking is outvoted.
+- The top hit of a minor clause, often a Regulations passage that matches one phrase, displaces provisions the whole question found.
+- In C04 the whole question ranked s.47 fourth. Clause tops outranked it, and the refill pushed it past the last shown place.
+- A second, separate defect: two passages from the same Regulations page both take places (C04, Vol II p120).
+
+**Practical effect for an officer reading the reply:**
+- In C04 the reply no longer shows the central offence provision, s.47, for ill-treatment of a subordinate. It shows five Regulations passages instead, two of them about unrelated matters such as canteen administration.
+- In Z27 a dismissal power replaces the summary-punishment provision.
+- In Z48 two irrelevant Regulations passages enter the first six.
+- Against this, R3 brings relevant procedure and remedy provisions into the first six in many case studies (procedure 11 → 14 of 27, remedies 5 → 9 of 14).
+
+**General remedies (proposals only; each would need its own pre-registration; none tuned to these items):**
+1. **Weight the whole-question ranking** equal to the sum of the clause weights, so a single clause cannot outvote it.
+2. **Protect the whole question's top statutory hits.** A passage that the whole question ranks in its top three statutory items keeps a first-six place.
+3. **One passage per page** in the shown set, unless the page holds two different provisions.
+4. **Corroboration for fused-in Regulations passages.** A passage that only one clause ranks, and that the whole question does not rank in its top 25, may fill places 7–10 but not the first six.
