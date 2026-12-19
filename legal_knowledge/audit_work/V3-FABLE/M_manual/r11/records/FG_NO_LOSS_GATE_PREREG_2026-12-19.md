@@ -54,3 +54,21 @@ Each measure is computed separately for F and for G:
 - Two keyed refs (r.172 and s.169A) are absent from the provision-page index. Neither site can be credited for them, so the effect is the same for both.
 - AI-authored set and key, with Fable self-audit. This is not independent legal verification.
 - One run only. Any result is final for PD-L1-01.
+
+## Frozen sites (supplied by Opus; appended before any F/G run)
+
+Both sites share:
+- **Binary:** bin-L1F1-frozen, built from b29544182a1ded6540766876c087cc56a8cc2b5d.
+  - Web dll cc66eb56fc4a55e4…, Core dll ce90d4653a690afa…, all-dll digest d5ff1c1fa6d72d49….
+- **Site:** exp18e.
+- **Vectors:** c4da2e708a7121c4….
+- **Policy:** 7b29f67b7d0d3f25….
+- **Settings:** planner off.
+- **Freeze file:** FREEZE_L1F1.md, sha 02a695fe. The design is unchanged from d90aa994.
+
+| Site | Port | Settings | Serve script sha |
+| --- | --- | --- | --- |
+| L1+F1 | 5397 | ClauseCap 10, MeaningAdmissible 1, other switches off | 48489297… |
+| D6fb (baseline) | 5399 | all experiment switches off | f67e6851… |
+
+- D6fb must reproduce the D6 replies scored earlier on the development sets before F/G runs. If it does not, the original D6 binary serves the baseline, and the difference is reported before F/G.
