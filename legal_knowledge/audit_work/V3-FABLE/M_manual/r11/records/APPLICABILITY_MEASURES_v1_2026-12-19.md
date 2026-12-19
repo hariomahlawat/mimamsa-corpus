@@ -293,3 +293,10 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 **Conditions before freezing for K/Q:**
 - Opus makes a general fix: a footnote mark such as "N[" or "N[(" is never read as a unit number.
 - Fable runs a mechanical attribution check (quote under its unit heading) on **all** notes in the new table.
+
+**S-D: remaining checks** (served on 5399, bin-A3g, ServiceDemote=1)
+- **Y/M (devret):** identical to L1+F1 (Y 9/16, M 25/38). S-D lives only in the research agent, which completes the registered gate: **S-D PASSES**.
+- **Re-used K/Q confirmation** (kq_SD2.json, sha 61796a41…): **no reply reordered**, and the item sets are identical.
+  - The two Army problems in which Air Force Act text crowded the first six (K04, K09) both mention the Air Force in their facts, for example an Air Force station or Air Force personnel involved.
+  - Under the owner's rule ("when navy and airforce are not mentioned specifically, army is the default"), demotion therefore correctly does not apply. The service notes from stage S remain the protection in those cases.
+- **Open design point (for the owner, not changed here):** naming another service in the facts is not the same as the person in question belonging to it. Distinguishing the two needs person-level service inference, which failed its audits in streams 5 v1 and v2. The literal rule is the safe reading until such inference passes an audit.
