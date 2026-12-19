@@ -373,3 +373,28 @@ Under the pre-registration discipline the gate is not relaxed. The narrow fail g
 2. **Protect the whole question's top statutory hits.** A passage that the whole question ranks in its top three statutory items keeps a first-six place.
 3. **One passage per page** in the shown set, unless the page holds two different provisions.
 4. **Corroboration for fused-in Regulations passages.** A passage that only one clause ranks, and that the whole question does not rank in its top 25, may fill places 7–10 but not the first six.
+
+## V1: batch-1 (batch-independent) meaning vectors on the frozen L1+F1 binary, development sets (19 December)
+
+V1 runs the same binary and settings as L1+F1. Only the vector file changes: the batch-1 build, sha 50175e55…, with the same 15,476 keys.
+
+| Measure | L1+F1 (vectors c4da2e70) | V1 |
+| --- | --- | --- |
+| Y / M | 9/16, 25/38 | equal |
+| Cases @6 / Z @6 (score_ask) | 26 / 52 | **29 / 53** |
+| Keyed shown, cases / Z (v2, all shown) | 37 / 67 | **43 / 71** |
+| Keyed in the first six, cases / Z (v2) | 29 / 64 | 33 / 64 |
+| Section issues, all shown | 37 | 42 |
+| Sibling harm, all shown (cases / Z) | 7 / 2 | 5 / 2 |
+| Keyed gains / losses, all shown | — | 15 / **5** (C12 s.26, C39 s.145, Z07 s.40, Z48 s.43, Z59 r.11) |
+| Replies differing | — | 97 of 104 |
+
+**Verdict under PREREG_V: FAILS the zero-keyed-loss condition** (5 losses). Every other original measure improves or holds.
+
+**Reading:**
+- Re-embedding changes almost every reply.
+- We showed earlier that re-embedding alone moves keyed items both ways (the "vector noise" withdrawal of 19 December). So V1's individual gains and losses are not attributable to a better model of meaning.
+- V1's value is reproducibility: the same text gets the same vector in any build.
+- Its net effect here is +10 keyed shown and +3 / +1 on the original @6 measures. That is positive, but it is one sample of re-embedding.
+
+**Narrow fail:** goes to the owner. Adopting V1 would make future builds reproducible, at the cost of five specific keyed losses on the development sets.
