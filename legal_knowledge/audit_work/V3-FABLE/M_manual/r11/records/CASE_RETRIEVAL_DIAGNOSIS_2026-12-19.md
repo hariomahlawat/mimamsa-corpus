@@ -287,3 +287,27 @@ Both arms were registered before any L3 result. They give identical outcomes on 
 - Z falls below D6 on the original measure, and Z05 loses s.26.
 - They also inherit L3's wrong swaps, such as s.80 to s.74 (cashiering of officers) in sepoy cases. No measure counts these.
 - The L3 part's apparent cut in case harm comes partly from those swaps removing sibling items. It is not a gain in correctness.
+
+## Stream 7 (first six): R1 and R2 against the L1+F1 reference, development sets (19 December)
+
+Both arms ran on bin-A (local/a-arms 8427f5a1), with the PREREG_R amendments R-a to R-e.
+
+| Measure | L1+F1 | R1 (clause fusion) | R2 (diversity cap) |
+| --- | --- | --- | --- |
+| Keyed in first six, cases / Z (v2) | 29 / 64 | 36 / **59** | 29 / 64 |
+| Cases @6 / Z @6 (score_ask) | 26 / 52 | 28 / **46** | 26 / 52 |
+| Section issues, all shown | 37 | 44 | 37 |
+| Keyed losses, any position (v2) | — | **2** (C04 s.47, Z44 s.70) | 0 |
+| Sibling harm, all shown (cases / Z) | 7 / 2 | 6 / 1 | 7 / 2 |
+| Y / M | 9/16, 25/38 | equal | equal |
+
+**R1 FAILS.**
+- Keyed losses are not zero.
+- Z @6 falls from 52 to 46.
+- The net gain in keyed provisions in the first six is +2 (cases +7, Z −5), below the +3 required.
+- It does help the case studies: in the first six, 11 provisions are gained and 9 lost. In particular, the procedure facet rises from 11/27 to 14/27 and remedies from 5/14 to 9/14.
+- It hurts the short Z questions. Fusing in clause rankings displaces whole-question hits that were already right.
+
+**R2 FAILS.** Its replies are identical to L1+F1 on every item. The cap never triggers on these sets.
+
+**Reading:** fusion trades the plain questions against the case studies. A length-aware variant could be a new pre-registered idea, but it is not adopted here. For example, it could fuse only when the question has three or more clauses.
