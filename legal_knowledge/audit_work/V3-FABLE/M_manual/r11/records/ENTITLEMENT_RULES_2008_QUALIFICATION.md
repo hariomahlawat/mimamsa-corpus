@@ -47,3 +47,23 @@ Source notes (misprints kept as printed):
 - **Annexure III:** every display must state that printed sheet 2 of the Classification of Diseases is missing from the held copy. Anyone needing it must consult another copy.
 - **Not decided here:** which edition (1982, 2008 or 2023) governs a given claim, and the effect of the 2009/2010 date discrepancy. Both stay with a legal reviewer.
 - **Independent verification:** this record is Fable-prepared, with an AI reader. A blind check by Astra, as for earlier batches, would make it independent.
+
+## Owner decision PD-QUAL-ER2008 (19 December 2026)
+
+The owner, in Fable's session, chose **"Authorise ER2008"** on the question "Authorise quotation of the 2008 Entitlement Rules (PD-QUAL-ER2008)?" The proposal it answered is section 4 above.
+
+**What it authorises (development quotation policy):**
+- Quotation, with page attribution, of pages 1–12 and 14–23, after the three text corrections:
+  - p6: semicolon as printed;
+  - p13: the legible "entitlement", no longer marked uncertain;
+  - p21: the printed "avidence" restored, with a source note.
+- Page 13 is quotable, with the printed numeral ambiguity kept as an uncertainty marker.
+- Every display of Annexure III must state that printed sheet 2 of the Classification of Diseases is missing from the held copy.
+
+**What it does not authorise:**
+- Production signing or release, which stays on hold.
+- Any statement of which edition governs a claim.
+- Any change to the 2023 Rules.
+- Resolution of the 2009/2010 date discrepancy, which stays with a legal reviewer.
+
+**Who implements:** Opus, who owns the policy and build configuration. Fable verifies the result against this record.
