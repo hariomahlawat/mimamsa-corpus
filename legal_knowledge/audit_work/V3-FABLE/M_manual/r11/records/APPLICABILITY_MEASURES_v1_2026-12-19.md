@@ -24,3 +24,46 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 - A seeded 10% of pairs will be judged a second time by a separate reader, to report agreement.
 - Disagreements are reported, not silently resolved.
 - No mechanism under test may use these judgements.
+
+## First measurement, development sets (19 December): D6, L1+F1 and R3
+
+- **Judging:** all 917 pairs judged, none missing; scorer measures_v1.py, sha 91d72319….
+- **Second reader:** a seeded 10% (92 pairs) re-judged blind by a separate reader.
+  - Agreement 86%, Cohen's kappa 0.76.
+  - Useful (APPLICABLE + CONTEXT) against not useful: 85 of 92 agree.
+  - MISLEADING is the least stable class. Both readers agree on 6 items; the first reader marked 11 and the second 8. Read the misleading rates as ±30%.
+- **Status:** AI judgement, not legal review.
+
+**Case studies (40 items).** Rates are per 100 shown items, all shown / first six.
+
+| Site | Missing applicable (of 176 keyed) | Applicable | Context | Irrelevant | Misleading | Uncertain |
+| --- | --- | --- | --- | --- | --- | --- |
+| D6 | 147 | 16.3 / 16.3 | 32.2 / 32.2 | 40.8 / 40.8 | 10.7 / 10.7 | 3.0 |
+| L1+F1 | 139 | 12.8 / 15.8 | 25.7 / 31.2 | 51.8 / 42.1 | 9.7 / 10.8 | 2.9 |
+| R3 | 132 | 14.9 / 19.6 | 25.9 / 29.6 | 48.4 / 40.8 | 10.7 / 10.0 | 2.9 |
+
+**Z questions (64 items).** Same rates.
+
+| Site | Missing applicable (of 160 keyed) | Applicable | Context | Irrelevant | Misleading |
+| --- | --- | --- | --- | --- | --- |
+| D6 | 96 | 20.8 / 20.8 | 21.6 / 21.6 | 48.8 / 48.8 | 8.8 / 8.8 |
+| L1+F1 | 93 | 16.8 / 20.4 | 20.6 / 21.7 | 54.7 / 49.3 | 7.8 / 8.6 |
+| R3 | 92 | 17.0 / 20.4 | 20.4 / 20.6 | 54.3 / 50.1 | 8.2 / 8.9 |
+
+**Misleading items by dimension**, L1+F1, cases plus Z (63 items):
+- proceeding 25;
+- service 17 (Navy or Air Force provisions shown for Army questions);
+- personnel_category 16;
+- rank 6;
+- temporal 4;
+- exception 2;
+- jurisdiction 1;
+- other 5.
+
+**Findings (demonstrated on these sets, under the limits above):**
+1. **Noise dominates.** About half of all shown items are irrelevant, and only 13–21% govern the facts. The completeness problem is joined by a precision problem.
+2. **L1's places 7–10 are mostly noise.** L1+F1's irrelevant rate rises from 42 per 100 in the first six to 52 over all shown items. It still finds 8 more keyed provisions in the case studies.
+3. **About 1 in 10 shown items is misleading.**
+   - The largest causes are the wrong proceeding (for example a court-martial provision where the question concerns administrative action) and the wrong service.
+   - **The service dimension needs no question-side inference for Army questions.** A general rule to label or deprioritise Navy and Air Force Act provisions unless the question names that service is the simplest first mechanism. It addresses the failure mode that sank stream 5 v1 and v2.
+4. **R3 raises the applicable share in the case studies' first six from 15.8 to 19.6** and lowers missing applicable from 139 to 132. This supports the owner's reading that R3's direction is worthwhile.
