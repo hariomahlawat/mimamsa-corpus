@@ -78,3 +78,30 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 - **Result: 31/31 notes are source-true. Stage T passes its source audit.** This is AI reading, not legal review.
 - **Observation:** six notes copy "ibid." from the source, for example "Rep. by s. 31, ibid.". They are faithful, but read on their own they don't say which Act. Suggested change: expand "ibid." to the Act named in the preceding footnote. That is a wording change, so it would require a re-freeze.
 - **Still to come:** the false-qualification and K/Q judgement (A3-2, A3-3), which waits for Opus to serve the frozen stage T.
+
+## A3 stage T: one-shot fresh K/Q run (19 December)
+
+**Setup:**
+- Binary bin-A3 97e1cad3, Applicability 3, facts_table_T bd8c812e, port 5397. Only Fable queried it.
+- Script kq_ask.py, sha 4bde76aa…. Its first launch failed with a missing module before any question was asked; it was rerun unchanged with the path set, as happened at F/G.
+- Replies: kq_A3T.json, sha e9dd2096…; 40 items, 0 errors.
+- Judgements: judged_T.json, sha 8f551ba3…. A blind AI judge applied rubric ef34625b plus A3-2. This is AI judgement, not legal review.
+
+| Measure | Result |
+| --- | --- |
+| Shown items / items with a T note | 334 / 5 (1.5%); first six 4 of 240 |
+| Notes source-true (audit) | 31/31 (table) |
+| False qualification (note would make an officer wrongly doubt an APPLICABLE provision) | **0** (1 noted item APPLICABLE; gate ≤ 2%) |
+| Note density, A3-3 | Far below 50%: **passes** |
+| Note correctly warns (qualified-misleading or limiting) | 1 of 5: K01, field punishment, ss.75–76 |
+| True but unhelpful | **4 of 5** |
+| Temporal traps in the key that were shown with the omitted provision in the passage | 2 (K01 ss.75–76, Q03 r.25); both noted |
+
+**Verdict: stage T PASSES its safety gates.** That is source truth 31/31, false qualification 0 and density low.
+
+**Benefit and caveat:**
+- The benefit is small but real: the field-punishment warning, where officers most need it.
+- Four of five notes are true but beside the point. A note on the cancelled rr.172–176 rides on the r.177 court-of-inquiry passage, which prints the "Cancelled" line. A note on omitted r.25 rides on the r.26 passage beneath it.
+- Mechanism: a note attaches when the passage merely overlaps the omitted unit's line.
+- Suggested refinement, as a new freeze: attach a T note only when the omitted unit is the passage's main unit, or when the omitted unit's own operative text (not only its cancellation line) is in the passage. Otherwise show it low-key, as "this page also records…".
+- Caveat: only 5 notes, so these rates are indicative.
