@@ -379,3 +379,20 @@ The earlier blind sample had already confirmed that 50 of 50 quoted clauses are 
 **Verdict:**
 - The combination is consistent with its stages and safe.
 - **It is the applicability-notes candidate** to go into a frozen whole build together with S-D. C2 is to be added if its single K/Q run passes.
+
+**C2: single K/Q run** (5398; table 84bc272a only; bin-A3h)
+- Replies: kq_C2.json, sha 1360c446…, 40 items, 0 errors. Evidence was identical in 40 of 40.
+- Judgement: blind AI judgement, recorded in judged_C2.json.
+
+| Measure | Result |
+| --- | --- |
+| Notes / first six | 52 / 41 |
+| Class of noted items | APPLICABLE 13, CONTEXT 11, MISLEADING 8 (proceeding 4), IRRELEVANT 20 |
+| **False qualification** | **0** |
+| Note helps | 7 |
+| True but unhelpful | 45 |
+| Proceeding and jurisdiction traps shown with a note | 4 of 12. This is the first note stage to reach them. |
+
+**A3-3:** 13 noted APPLICABLE items against an estimated 45–55 APPLICABLE items among those shown. That is under 50%, so it passes.
+
+**Verdict:** **C2 passes**. Its benefit sits on the proceeding dimension (four of eight misleading items noted were proceeding cases), and its density is the highest of the passing stages. C2 joins the notes candidate.
