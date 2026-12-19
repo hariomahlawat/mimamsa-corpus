@@ -269,3 +269,21 @@ Port 5398, D6 vectors (c4da2e70). Scored with the same measures as the L arms.
 So no general guard removes the harm item without losing gains. Any rule that dropped exactly C24's rule 177 would be tuning to this question set.
 
 **Verdict:** L1 fails the pre-registered harm condition narrowly, by one item that Fable reads as context. Under the pre-registration discipline, the gate is not relaxed here. The narrow fail goes to the owner, with this evidence. If the owner accepts L1, F1 travels with it as a correctness rule. The fresh F/G set stays unrun until the design is frozen; it would be the independent check of L1's gains.
+
+## L1+L3n and L1+L3w: completing the record (19 December)
+
+Both arms were registered before any L3 result. They give identical outcomes on these sets.
+
+| Measure, all shown | D6 | L1 | L1+L3n / L1+L3w |
+| --- | --- | --- | --- |
+| Z @6 (score_ask, original) | 52 | 52 | **51** |
+| Cases @6 (score_ask) | 26 | 26 | 28 |
+| Page-level issues (v3) | 46 | 52 | 54 |
+| Section-level issues (v2) | 29 | 38 | 41 |
+| Section-level harm, cases / Z (v2) | 6 / 2 | 7 / 2 | 4 / **3** |
+| Keyed losses (v2) | — | 0 | 1 (Z05 s.26) |
+
+**Verdict: both fail.**
+- Z falls below D6 on the original measure, and Z05 loses s.26.
+- They also inherit L3's wrong swaps, such as s.80 to s.74 (cashiering of officers) in sepoy cases. No measure counts these.
+- The L3 part's apparent cut in case harm comes partly from those swaps removing sibling items. It is not a gain in correctness.
