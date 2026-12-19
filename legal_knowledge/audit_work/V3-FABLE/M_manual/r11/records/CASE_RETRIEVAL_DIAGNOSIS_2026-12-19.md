@@ -100,3 +100,30 @@ The measures, and remedies to pre-register:
    - **Gate:** issue coverage on cases and Z; Y and M; the per-item keyed gains and losses; item count.
    - **Unaffected:** index-level measures, because the index does not change.
 3. **Exceptions:** surface provisos and exceptions attached to a shown provision (from provision records), rather than searching for them.
+
+## L0: larger candidate pool (24 hits per query and 24 candidates; statute lane 5 to 8; still 6 shown), scored by Fable against D6 on 19 December
+
+**Baseline:** D6, which is E2's corpus with carried-over vectors (sha c4da2e70). The rule is PREREG_L with Fable's seven amendments.
+**Scorers:** `facet_slot.py` (sha256 218effbc…) adds facet coverage and slot share. `gate_cz.py` is unchanged.
+
+| Measure | D6 | L0 |
+| --- | --- | --- |
+| Y prov@10 / @25 | 9 / 16 | 9 / 16 |
+| M prov@10 / @25 | 25 / 38 | 25 / 38 |
+| Cases @3 / @6 (score_ask) | 22 / 26 | 22 / **23** |
+| Z @3 / @6 (score_ask) | 43 / 52 | 43 / **51** |
+| Z @6, page level | 78 | **76** |
+| Issues covered (of 115) | 46 | **45** |
+| Keyed gains / losses | — | 1 / 6 |
+| Sibling harm (cases / Z) | 3 / 0 | 3 / 0 |
+| Original CONTROL Set 1 / 2 | 92 / 95 | 92 / 95 (unchanged, as required) |
+| Frequency-adjusted CONTROL | 80 / 91 | 80 / 91 (unchanged, as required) |
+| Judgment share of the shown slots | 28% | **33%** |
+
+Keyed changes:
+- The one gain is C02 s.81.
+- The six losses are C27 s.43 and s.44, C28 s.94 and s.97, and Z25 s.105 and s.106.
+
+**Verdict: L0 fails.** Issue coverage falls, keyed losses exceed gains / 3, and cases and Z both fall below the baseline.
+
+A larger pool admits more judgments, which displace Act sections from the six shown slots. More candidates without per-issue allocation therefore makes the evidence worse. This supports L1 (per-clause lanes with their own slots) over simply widening the pool.
