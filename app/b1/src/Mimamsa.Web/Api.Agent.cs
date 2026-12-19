@@ -139,6 +139,7 @@ public static partial class Api
             if (q.Length is < 3 or > 1000) return Json(new { error = "question must be 3 to 1000 characters" }, 400);
             var ix = s.Search.Index;
             var notQuotable = new HashSet<string>(StringComparer.Ordinal);
+            var candTrace = CandidateLog.Path is null ? null : new List<object>();   // D1 diagnostic (development only)
             IReadOnlyList<Mimamsa.Core.Generation.Passage> Retrieve(string query, int k)
             {
                 // statute lane (provision index) then plain passage ranking; the same admission rule for both (review B1)
@@ -149,7 +150,12 @@ public static partial class Api
                     if (!(d.QuotingPermitted && d.AccessMarking is null) && !AgentDiscoveryAllowed(d)) { notQuotable.Add(d.DocId); return false; }
                     return true;
                 }
-                return s.Search.AgentCandidates(query, k, Admit, q).Select(pi => ix.Passages[pi]).ToList();
+                s.Search.AgentTrace?.Clear();
+                var pis = s.Search.AgentCandidates(query, k, Admit, q);
+                candTrace?.Add(new { query, k, hits = pis.Select((pi, i) => new { rank = i + 1, doc = ix.Passages[pi].DocId, page = ix.Passages[pi].Page,
+                    pid = ix.Passages[pi].PassageId, chars = ix.Passages[pi].CharEnd - ix.Passages[pi].CharStart,
+                    tier = s.Search.AgentTrace?.GetValueOrDefault(pi) }).ToList() });
+                return pis.Select(pi => ix.Passages[pi]).ToList();
             }
             AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)) && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d), d.IsCaseLaw,
@@ -205,6 +211,10 @@ public static partial class Api
             if (notQuotable.Count > 0)
                 disclosures.Add($"{notQuotable.Count} matching document(s) were not used because their text may not be quoted or excerpted here (for example OCR-derived, incomplete at source or marked); open them from search to read the source.");
             await s.Identity.AuditAsync(p.UserId, "research_ask", rc.ResponseId, $"evidence {evidence.Count} synthesis {synthState}");
+            // D1 diagnostic (development only): what the reply actually carries, after the delivery barrier
+            if (candTrace is not null)
+                CandidateLog.Append(new { at = DateTimeOffset.UtcNow, question = q, queries = candTrace, abstained,
+                    shown = evidence.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, role = e.Role.ToString() }).ToList() });
             return Json(new
             {
                 response_id = rc.ResponseId, question = ans.Question, queries = ans.Queries, planned_by = ans.PlannedBy,

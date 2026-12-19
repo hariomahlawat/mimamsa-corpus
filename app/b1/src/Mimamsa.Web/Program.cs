@@ -264,6 +264,8 @@ bool agentImproved = agentLane && conf.GetValue(Mimamsa.Web.ResearchAgentHost.Im
 // frozen values, so nothing changes unless set; any other value is refused with activation (never on a site).
 var agentExp = Mimamsa.Web.AgentExperiment.From(k => conf[k], activationConf);
 if (!agentExp.IsDefault) Console.WriteLine("research agent EXPERIMENT (development only): " + agentExp);
+var candLog = Mimamsa.Web.CandidateLog.From(k => conf[k], activationConf);
+if (candLog is not null) { Mimamsa.Web.CandidateLog.Enable(candLog); Console.WriteLine("research agent DIAGNOSTIC (development only): candidate pools logged to " + candLog); }
 var bm25B = Mimamsa.Web.SearchExperiment.Bm25B(k => conf[k], activationConf);
 if (bm25B != Mimamsa.Core.Search.SearchIndex.DefaultB) { Mimamsa.Core.Search.SearchIndex.SetExperimentalB(bm25B); Console.WriteLine($"passage search EXPERIMENT (development only): BM25 b {bm25B}"); }
 var bm25AvgLen = Mimamsa.Web.SearchExperiment.Bm25AvgLen(k => conf[k], activationConf);
@@ -330,6 +332,7 @@ var search = new SearchService(index, HiddenVia(appBox))
     AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
     AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
     AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin,
+    AgentTrace = candLog is null ? null : new Dictionary<int, string>(),   // D1 diagnostic: lane of each candidate (development only)
     // R1.1 provision view and Manual reader: the same records for display when no other index is built. Never read by
     // search or the agent, so switching a page on cannot change results or answers.
     BrowseProvisions = provisionIndex is null && !agentLane && browsePages
@@ -637,6 +640,7 @@ if (activationConf)
                 AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
                 AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
                 AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin,
+                AgentTrace = candLog is null ? null : new Dictionary<int, string>(),   // D1 diagnostic: lane of each candidate (development only)
                 BrowseProvisions = pix is null && !agentLane && browsePages ? ProvisionIndex.Build(ix, false) : null,
                 Glossary = GlossaryFor(pix),
                 RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),
