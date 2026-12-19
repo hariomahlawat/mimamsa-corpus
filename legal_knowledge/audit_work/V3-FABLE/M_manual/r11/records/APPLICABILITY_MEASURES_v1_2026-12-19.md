@@ -300,3 +300,17 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
   - The two Army problems in which Air Force Act text crowded the first six (K04, K09) both mention the Air Force in their facts, for example an Air Force station or Air Force personnel involved.
   - Under the owner's rule ("when navy and airforce are not mentioned specifically, army is the default"), demotion therefore correctly does not apply. The service notes from stage S remain the protection in those cases.
 - **Open design point (for the owner, not changed here):** naming another service in the facts is not the same as the person in question belonging to it. Distinguishing the two needs person-level service inference, which failed its audits in streams 5 v1 and v2. The literal rule is the safe reading until such inference passes an audit.
+
+**Stage X re-extraction (extractor 5f710636), table f83856a5…, 336 notes. Six dropped against 11ee572b, none added.**
+
+The footnote-mark defect is fixed generally: a digit followed by "[" is never read as a unit number, and a proviso counts only inside its unit's own span.
+
+**All-notes mechanical attribution check** (Fable, self-audit):
+- **First pass:** in 298 of 336 notes, a quoted occurrence lies under its unit's own heading.
+- **Looser heading match on the remaining 38:** 36 lie under their own unit heading, with no other unit heading in between. They had failed only because of heading formats such as IPC "228A." and AR rules without a dash.
+- **Last two (AR r.15A and r.16A):** their headings do not parse. The text content matches the units: release of officers on medical-board findings, and officers' retirement ages.
+- **Result:** 336 of 336 attributed, two of them by content.
+
+The earlier blind sample had already confirmed that 50 of 50 quoted clauses are verbatim and genuine provisos or exceptions.
+
+**Verdict:** stage X (f83856a5) **passes its source audit** and is cleared to freeze for dev density and the single K/Q run.
