@@ -398,3 +398,28 @@ V1 runs the same binary and settings as L1+F1. Only the vector file changes: the
 - Its net effect here is +10 keyed shown and +3 / +1 on the original @6 measures. That is positive, but it is one sample of re-embedding.
 
 **Narrow fail:** goes to the owner. Adopting V1 would make future builds reproducible, at the cost of five specific keyed losses on the development sets.
+
+## R4: weighted whole question, protected top-3 statute hits, one passage per provision-page; development sets (19 December)
+
+**Arm:** bin-A3 97e1cad3 with ClauseFusion 9 on L1+F1 settings, port 5399. Replies sha 2e1d9045…, 104 items, 0 errors.
+
+| Measure | L1+F1 | R3 | R4 |
+| --- | --- | --- | --- |
+| Y / M | 9/16, 25/38 | equal | equal |
+| Cases @6 / Z @6 (score_ask) | 26 / 52 | 28 / 50 | 28 / **49** |
+| Keyed shown, all (cases / Z) | 37 / 67 | — | 43 / 69 |
+| Keyed in first six (cases / Z) | 29 / 64 | 36 / 63 | 33 / 62 |
+| Sibling harm (cases / Z) | 7 / 2 | — | 6 / 1 |
+| Keyed losses, all shown | — | 1 | **4** (C12 s.26, C15 r.34, C27 r.8, Z28 s.146) |
+| Keyed losses, first six | — | — | 5, including **C04 s.47 and Z27 s.84, the two R3 losses R4 was designed to fix** |
+
+**Verdict under PREREG_R4: FAILS.**
+- There are keyed losses (4 all-shown), and Z@6 falls from 52 to 49, which is worse than R3.
+- In the first six, R4 is also behind R3: 33 against 36 in cases.
+
+**Reading:**
+- Protecting the whole question's top three statutory hits did not keep C04 s.47 or Z27 s.84 in the first six.
+- Weighting the whole question by clause count lowered Z@6 further.
+- R4 keeps some of R3's procedure gains (C13 r.116, C18 r.147, C24 r.22, Z63 r.182), but not without losses.
+- Not adoptable. The H/P set stays sealed.
+- Diagnosing why the protection rule did not hold s.47 needs Opus's per-question logs: whether s.47 was in the whole-question top three, and the first-six assembly order.
