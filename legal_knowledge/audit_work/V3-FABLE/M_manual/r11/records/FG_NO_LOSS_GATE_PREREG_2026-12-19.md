@@ -83,3 +83,28 @@ Both sites share:
 - **Sibling harm:** cases 6 → 7, Z 2 → 2.
 - **Y and M:** equal to D6.
 - **Against L1 alone,** four replies differ (C08, C32, C34, Z64). In C08 the s.38 gain that L1 showed does not appear. F1 frees a meaning slot, and the reorder drops s.38 below the cap. This is noted here and was not acted on. The design stays frozen.
+
+## Result of the one-shot F/G run (19 December)
+
+The first launch failed on a module-path error before any item was asked, so nothing was consumed. It was rerun with the module path set. The frozen scripts were unchanged: fg_ask abe362c0…, fg_gate fb89bd83…, and FREEZE_L1F1 02a695fe.
+- Both sites answered all 48 items, with 0 transport errors and 0 abstentions.
+
+| Measure | D6fb | L1+F1 |
+| --- | --- | --- |
+| F keyed shown (of 54) | 16 | 17 |
+| F keyed in first six | 16 | 16 |
+| F issues covered (of 46) | 18 | 19 |
+| F sibling harm | 1 | 1 |
+| G keyed shown (of 24) | 8 | 8 |
+| G keyed in first six | 8 | 8 |
+| G issues covered (of 17) | 7 | 7 |
+| G sibling harm | 0 | 0 |
+
+- Keyed gains: 1 (F12 s.54). Keyed losses: 0.
+
+**VERDICT: PASS (no loss).** Under PD-L1-01, L1+F1 becomes the development reference, by owner exception. The original pre-registered FAIL on sibling harm stays on record (32015bb3, a4348caa, 0b3b2fea).
+
+**Reading of the result:**
+- **No harm:** the fresh set confirms L1+F1 does no harm.
+- **Small benefit:** it confirms only a small benefit. On the development sets L1+F1 gained 11 keyed provisions. On the fresh set it gained 1 of 78 keyed provisions, and the plain-question set did not change at all. The development gains therefore generalise weakly.
+- **Coverage still low:** about 31% of fresh keyed AA/AR provisions are shown at all (25 of 78). The first-six problem (stream 7) and recall remain the main gaps.
