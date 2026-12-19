@@ -225,3 +225,24 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 - A K/Q confirmation run, labelled **re-used**: the number of service-trap passages remaining in the first six.
 
 **H/P stays sealed for a frozen whole candidate.**
+
+## T′+S+R′ notes combination: re-used K/Q confirmation (19 December)
+
+**Run:** table d61ce9a5, bin-A3d, Applicability 5, on 5397. Replies kq_A3C.json, sha 2057e930…; 40 items, 0 errors. This is the **fourth run on K/Q, so it is re-used, not fresh**.
+
+**Results:**
+- The evidence is identical to the reference in 40 of 40 replies.
+- The noted items are **exactly the union** of the three single-stage runs: 27 notes, the same 27 items.
+- Note texts are identical to the stage runs except for the 5 T notes, which now carry the audited T′ prefix "The same passage also prints:".
+- Judgements therefore carry over from the stage runs without re-judging:
+
+| Measure | Result |
+| --- | --- |
+| Notes / shown | 27 / 334, of which 20 / 240 in the first six (8%) |
+| False qualification | **0** |
+| Notes that help | 5 (T 1, S 3, R′ 1) |
+| True but unhelpful | 22 |
+
+**Verdict:** the combination is safe and consistent with its parts. The benefit is modest. Most of it comes from the service notes and the single field-punishment warning.
+
+**Candidate for the frozen whole build (notes):** T′+S+R′ (d61ce9a5). Stage X is to follow if it passes.
