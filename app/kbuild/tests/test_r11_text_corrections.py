@@ -283,3 +283,43 @@ def test_an_unverified_entry_still_cannot_be_approved():
     e = _entry("TC-U1", "d", "a" * 64, 1, "old", "new")
     e["verification"] = tc.UNVERIFIED
     assert any("independent verification" in m for m in tc.issues(_reg([e])))
+
+
+# ---- PD-SEG-01 (owner-approved 19 Dec 2026): shorter passages on corrected pages only ----------------------------------
+def _bs():
+    return real_corpus._build_sample()
+
+
+def test_the_original_passage_rule_is_unchanged_for_uncorrected_pages():
+    bs = _bs()
+    long_para = ("word " * 700).strip()                  # 3,499 chars, no line end: the original hard cut at 2,400
+    lines = "\n".join(f"line {i} " + "x" * 90 for i in range(60))
+    for body in (long_para, lines, "short page", "a\n\nb\n\n" + lines):
+        default = bs.passages_for(3, body)
+        assert default == bs.passages_for(3, body, 1, split=2400, min_cut=600, sentence=False)
+    assert [p["char_end"] - p["char_start"] for p in bs.passages_for(3, long_para)][0] == 2400
+
+
+def test_a_corrected_page_is_cut_at_most_1000_chars_at_line_or_sentence_ends():
+    bs = _bs()
+    sentences = " ".join(f"Sentence {i} of a long transcribed paragraph that joins the printed lines." for i in range(60))
+    ps = bs.passages_for(5, sentences, **bs.CORRECTED_PAGE_SPLIT)
+    assert len(ps) > 1 and all(p["char_end"] - p["char_start"] <= 1000 for p in ps)
+    assert all(sentences[p["char_end"] - 1] == "." for p in ps[:-1])          # cut after a full stop, not mid-word
+    assert all(sentences[p["char_start"]:p["char_end"]].strip() for p in ps)
+
+
+def test_only_the_corrected_page_gets_the_shorter_passages(corpus):
+    did, sha, page, orig = corpus["did"], corpus["sha"], corpus["page"], corpus["pages"][corpus["page"]]
+    fixed = " ".join(f"Clause {i} of the corrected page, transcribed as one paragraph." for i in range(80))
+    files, _ = _convert(corpus["files"], corpus["ids"], _tc([_entry("TC-S", did, sha, page, orig, fixed)]))
+    d, base = _derived(files)[did], _derived(corpus["base"][0])
+    mine = [p for p in d["passages"] if p["page"] == page]
+    assert len(mine) > 2 and all(p["char_end"] - p["char_start"] <= 1000 for p in mine)
+    assert [p for p in d["passages"] if p["page"] != page] == [p for p in base[did]["passages"] if p["page"] != page]
+    assert d["pipeline"]["tools"]["corrected_page_passages"] == real_corpus.CORRECTED_PAGE_PASSAGES_TOOL
+    assert len(real_corpus.CORRECTED_PAGE_PASSAGES_TOOL) <= 64
+    assert "corrected_page_passages" not in base[did]["pipeline"]["tools"]
+    for k, v in _derived(files).items():
+        if k != did:
+            assert v == base[k]
