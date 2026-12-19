@@ -78,7 +78,9 @@ public sealed record EvidenceItem(string Ref, string DocId, string CopySha256, s
 /// (no other refusal), so search shows it as discovery text and the agent may show labelled discovery excerpts.
 /// RestrictedPages (R1.1 owner policy): pages of a quotable copy with a recorded text defect, shown as discovery only.
 public sealed record AgentDoc(string DocId, string CopySha, string? Title, string? DocType, string? IssueDate, bool Quotable = true, bool DiscoveryAllowed = false, bool IsCaseLaw = false,
-                             IReadOnlySet<int>? RestrictedPages = null, Func<int, string, int?, string>? Quote = null);
+                             IReadOnlySet<int>? RestrictedPages = null, Func<int, string, int?, string>? Quote = null,
+                             Func<IEnumerable<int>, IReadOnlyList<string>>? NoticesFor = null);
+// NoticesFor (owner PD-QUAL-ER2008, 19 Dec 2026): fixed page notices shown with every display of the pages they name.
 // Quote (R1.1, owner 18 Dec 2026): the document's passage-level quotation mask (page, text, source offset); synthesis and
 // its support checks read the masked text, so withheld wording is never relied on or repeated (Codex PR 157).
 
@@ -228,6 +230,14 @@ public sealed partial class ResearchAgent
         evidence = evidence.OrderBy(At).Select((x, i) => x with { Ref = "E" + (i + 1), Continues = continues.Contains((x.DocId, x.Page, x.Start)) }).ToList();
         if (restrictedShown && evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.RestrictedPages?.Contains(x.Page) == true))
             disclosures.Add(Generation.SourceCompleteness.RestrictedPageNotice);
+        // owner PD-QUAL-ER2008: a page notice (e.g. a printed sheet missing from the held copy) goes with every shown page it names
+        foreach (var g in evidence.Select(x => (x.DocId, x.Page)).Distinct()
+                     .SelectMany(k => (_doc(k.DocId)?.NoticesFor?.Invoke([k.Page]) ?? []).Select(n => (k.DocId, k.Page, n)))
+                     .GroupBy(x => (x.DocId, x.n)))
+        {
+            var pages = g.Select(x => x.Page).Distinct().OrderBy(p => p).ToList();
+            disclosures.Add($"{_doc(g.Key.DocId)?.Title ?? g.Key.DocId}, page{(pages.Count > 1 ? "s" : "")} {string.Join(", ", pages)}: {g.Key.n}");
+        }
         if (evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.Quotable == false))
             disclosures.Add("Passages marked \"discovery only\" come from documents whose completeness has not been established. They are the exact text of the held copy, but they are not quotations: check the original document before relying on or citing them.");
         t["verify"] = sw.ElapsedMilliseconds; sw.Restart();

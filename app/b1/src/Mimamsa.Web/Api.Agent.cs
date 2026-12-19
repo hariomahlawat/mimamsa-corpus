@@ -160,7 +160,8 @@ public static partial class Api
             AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)) && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d), d.IsCaseLaw,
                                d.RestrictedPages.Count == 0 ? null : d.RestrictedPages.Keys.ToHashSet(),
-                               d.RestrictedPassages.Count == 0 ? null : d.QuoteText) : null;
+                               d.RestrictedPassages.Count == 0 ? null : d.QuoteText,
+                               d.PageNotices.Count == 0 ? null : d.NoticesFor) : null;
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
             var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, host.Experiment.ReserveJudgments), served) { Progress = Stage };

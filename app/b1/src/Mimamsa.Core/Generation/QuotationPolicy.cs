@@ -20,6 +20,10 @@
 //   original page. When the page text no longer hashes to the pin, the span cannot be located safely and the entry falls
 //   back to a whole-page restriction (reported).
 //
+//   page notices (owner PD-QUAL-ER2008, 19 Dec 2026): a fixed notice shown with every display of the named pages of an exact
+//   copy (for example a printed sheet missing from the held copy). A notice restricts nothing and changes no text; it is
+//   shown wherever the page is shown (research evidence, page text, search hits, citations and provisions).
+//
 // The register file is pinned by SHA-256; a file that does not hash to the pin, or is not well formed, refuses start-up.
 using System.Security.Cryptography;
 using System.Text.Json.Nodes;
@@ -40,7 +44,9 @@ public sealed class QuotationPolicy
     {
         "OWNER_2026-12-17_ARMY_RULES_CONDITIONAL_QUOTATION",
         "OWNER_2026-12-17_QUOTATION_BY_DEFAULT_NO_DEMONSTRATED_DEFECT",
+        "OWNER_2026-12-19_PD-QUAL-ER2008",
     };
+    public const int MaxNoticeLength = 300;
     public static readonly IReadOnlySet<string> Reasons = new HashSet<string>(StringComparer.Ordinal)
     {
         "NUMBERS_DIFFER_FROM_PAGE_IMAGE", "WORDING_DIFFERS_FROM_GAZETTE", "TEXT_DIFFERS_FROM_PAGE_IMAGE", "TABLE_STRUCTURE_LOST",
@@ -49,14 +55,16 @@ public sealed class QuotationPolicy
     public sealed record DocEntry(string DocId, string Sha256, string Basis);
     public sealed record PageEntry(string DocId, string Sha256, int Page, string Reason, string Evidence);
     public sealed record PassageEntry(string DocId, string Sha256, int Page, string PageTextSha256, int Start, int End, string Reason, string Evidence);
+    public sealed record NoticeEntry(string DocId, string Sha256, IReadOnlyList<int> Pages, string Notice, string Evidence);
 
     public string Sha256 { get; }
     public IReadOnlyList<DocEntry> Documents { get; }
     public IReadOnlyList<PageEntry> Pages { get; }
     public IReadOnlyList<PassageEntry> Passages { get; }
+    public IReadOnlyList<NoticeEntry> Notices { get; }
 
-    QuotationPolicy(string sha, List<DocEntry> docs, List<PageEntry> pages, List<PassageEntry> passages)
-    { Sha256 = sha; Documents = docs; Pages = pages; Passages = passages; }
+    QuotationPolicy(string sha, List<DocEntry> docs, List<PageEntry> pages, List<PassageEntry> passages, List<NoticeEntry> notices)
+    { Sha256 = sha; Documents = docs; Pages = pages; Passages = passages; Notices = notices; }
 
     public static QuotationPolicy Load(string path, string expectedSha256)
     {
@@ -110,7 +118,17 @@ public sealed class QuotationPolicy
             if (seenP.Contains((e.DocId, e.Sha256, e.Page))) throw Bad($"passage at {i} is on a page the register already restricts whole");
             passages.Add(e); i++;
         }
-        return new QuotationPolicy(sha, docs, pages, passages);
+        var notices = new List<NoticeEntry>(); i = 0;
+        foreach (var n in root["page_notices"] as JsonArray ?? (root["page_notices"] is null ? new JsonArray() : throw Bad("page_notices must be a list")))
+        {
+            var ps = n?["pages"] as JsonArray ?? throw Bad($"pages at {i} must be a list");
+            var list = ps.Select(x => x is JsonValue v && v.TryGetValue<int>(out var p) && p > 0 ? p : throw Bad($"pages at {i} must be positive integers")).Distinct().OrderBy(p => p).ToList();
+            if (list.Count == 0) throw Bad($"pages at {i} must not be empty");
+            var e = new NoticeEntry(Str(n, "doc_id", i), Sha(n, i), list, Str(n, "notice", i), Str(n, "evidence", i));
+            if (e.Notice.Length > MaxNoticeLength) throw Bad($"notice at {i} is longer than {MaxNoticeLength} characters");
+            notices.Add(e); i++;
+        }
+        return new QuotationPolicy(sha, docs, pages, passages, notices);
     }
 
     /// UTF-16 index of a code-point offset in `text` (-1 when the offset is past the end).
@@ -141,6 +159,17 @@ public sealed class QuotationPolicy
             if (d.CopySha != e.Sha256) { notApplied.Add($"{e.DocId} p{e.Page}: SOURCE_COPY_DIFFERS"); continue; }
             if (!d.Pages.ContainsKey(e.Page)) { notApplied.Add($"{e.DocId} p{e.Page}: NO_SUCH_PAGE"); continue; }
             d.RestrictedPages[e.Page] = new PageRestriction(e.Reason, e.Evidence); r++;
+        }
+        foreach (var e in Notices)
+        {
+            if (!documents.TryGetValue(e.DocId, out var d)) { notApplied.Add($"{e.DocId} notice: NOT_IN_GENERATION"); continue; }
+            if (d.CopySha != e.Sha256) { notApplied.Add($"{e.DocId} notice: SOURCE_COPY_DIFFERS"); continue; }
+            foreach (var p in e.Pages)
+            {
+                if (!d.Pages.ContainsKey(p)) { notApplied.Add($"{e.DocId} p{p} notice: NO_SUCH_PAGE"); continue; }
+                if (!d.PageNotices.TryGetValue(p, out var l)) d.PageNotices[p] = l = new List<string>();
+                if (!l.Contains(e.Notice)) l.Add(e.Notice);
+            }
         }
         int pr = 0;
         var touched = new HashSet<DocumentRecord>();
