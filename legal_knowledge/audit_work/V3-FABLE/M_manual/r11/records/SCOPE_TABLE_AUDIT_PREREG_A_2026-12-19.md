@@ -70,3 +70,28 @@ The six errors share one pattern. An officer named in a role is taken as the per
 - **Verdict: FAILS** the ≤ 2% gate on either count.
 - **UNKNOWN 65%:** above the 50% line, so the extractor is **inert** under PREREG_A.
 - **Integrity:** the H/P question-side audit is now used up. Any later person-category version needs another question set.
+
+## Blind audit of scope table v2 (sha d065ebce…; 50 scoped, 180 MIXED, 1,268 GENERAL)
+
+**Sample:** seed 0xd065ebce.
+- **Scoped:** v2 has only 50 scoped units, so all 50 were audited. **36 of them were among the 100 seen in the v1 audit** and are reported separately.
+- **GENERAL and MIXED:** 40 GENERAL and 20 MIXED units, drawn excluding the seen units.
+- **Reader:** a new AI reader, with no access to the labels. Its brief was corrected: "persons other than officers" is read literally.
+
+**Precision of scoped labels.** A label is counted correct only if every category the reader finds affected is within Opus's scope.
+
+| | Correct | Wrong |
+| --- | --- | --- |
+| Seen in v1 (36) | 35 | 1: AA s.45, which the reader labels MIXED (officer limb and JCO/WO limb). This is arguably harmless, since the union is the same. |
+| New (14) | 11 | 3: Regs para 60 (the reader says MIXED), para 920 (the reader says GENERAL: the ranks named are those inspecting), para 1393 (the reader says the liability falls on the officer; MIXED is arguable) |
+| **All 50** | **46 (92%)** | 4 |
+
+- **Verdict: FAILS the 95% gate**, narrowly: 94% if AA s.45 is counted correct. On the 14 unseen scoped units precision is 79%, which is weaker evidence because the sample is small.
+- **Missed scope among GENERAL (reported only):** 8 of 40 (20%):
+  - Regs paras 422, 1285, 161, 1347, 1397, 91, 1218;
+  - AR r.188.
+- **MIXED (no action, so safe):** the reader agrees MIXED on 5 of 20, finds GENERAL on 8 and finds a single scope on 7. Treating units as MIXED costs coverage, not accuracy.
+
+**State of stream 5:**
+- Both v2 audits fail. The question-side extractor is also inert (65% UNKNOWN), so an A arm could not do much even if the table passed.
+- The seen material is now extensive: 50 scoped units plus 160 others, and 152 questions. Any v3 needs new audit material.
