@@ -127,3 +127,37 @@ Keyed changes:
 **Verdict: L0 fails.** Issue coverage falls, keyed losses exceed gains / 3, and cases and Z both fall below the baseline.
 
 A larger pool admits more judgments, which displace Act sections from the six shown slots. More candidates without per-issue allocation therefore makes the evidence worse. This supports L1 (per-clause lanes with their own slots) over simply widening the pool.
+
+## L1: per-clause statute lanes (base six unchanged; one new act, rules or regulations passage per clause; at most 10 items), scored against D6 on 19 December
+
+**How coverage is counted.** The base six items are untouched by construction, so @3 and @6 equal D6. Coverage is measured over all shown items, which is what L1 was designed to change and what amendment 5 implies. The scorers are `gate_cz.py` and `facet_slot.py` with the first-six cut raised to ten.
+
+| Measure | D6 | L1 |
+| --- | --- | --- |
+| Y, M, cases and Z on the original measures | 9/16; 25/38; 22/26; 43/52 | identical |
+| Items shown per question (mean / max) | 5.85 / 6 | 8.46 / 10 |
+| Issues covered, all shown items (of 115) | 46 | **52** |
+| Keyed provisions, cases / Z (all shown, page level) | 54 / 78 | 64 / 81 |
+| Keyed losses | — | 0 |
+| Sibling harm (cases / Z) | 3 / 0 | **4 / 1** |
+| Both CONTROL sets | 92/95; 80/91 | unchanged |
+
+Facet changes in issue coverage:
+- procedure: 8 to 11;
+- competent authority: 9 to 11;
+- offence: 7 to 8;
+- no facet falls.
+
+Slot share in L1: Act 34%, Regulations 27%, judgments 19%, Rules 19%.
+
+**Verdict under the agreed rule: L1 fails, on sibling harm only.** The rule allows no rise, and two new rank- or forum-wrong siblings appear:
+- C23 now shows s.106 (inquiry into absence without leave) where the key needs the court-of-inquiry rule r.180.
+- Z59 shows r.14 where r.13 and s.22 are keyed.
+
+Every other condition passes: issue coverage +6 (at least +3 required), no facet loss, no keyed loss, and CONTROL unchanged.
+
+**Scorer defect found.** The provision-page index (`devret_index.json`) lacks Army Rules 178 to 182, the court-of-inquiry rules, as well as r.84.
+- Effect: issues and harm that turn on those rules are misjudged identically on every site.
+- Fix: rebuild the index for the next arms and re-score all baselines with it. The frozen version remains on record.
+
+Gains are smaller than the simulation predicted (+6 rather than +20), because Regulations passages take many of the added slots (27% of all shown items).
