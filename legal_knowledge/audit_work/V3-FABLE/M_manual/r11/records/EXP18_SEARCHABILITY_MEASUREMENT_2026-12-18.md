@@ -159,6 +159,10 @@ Retrospective page hits on the adjusted set (informative only):
 
 So exp18d's Set 2 loss persists on terms whose frequency did not change. That fits the length explanation.
 
+**s.91 regression (owner item 4).** Opus found, and Fable confirmed from a separate process, that for M38 the research view shows the same six evidence items in the same order on mkr3d and exp18d. Item E1 is the Army Act page 30, which carries s.91. The search page also shows that page in its Army Act group on both sites.
+
+So the rank move from 24 to 26 in `devret.py` changes nothing the user sees. The scorer's flat top-25 cut-off is stricter than the grouped display. The scorer stays frozen; read its results with that in mind.
+
 A remedy that addresses the cause without question-specific tuning is a shorter target length on corrected pages only, near the native median of about 530 characters. It would be judged on both CONTROL sets, reported independently.
 
 ## Limits
