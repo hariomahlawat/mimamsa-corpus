@@ -34,7 +34,7 @@ from .fsutil import sha256_bytes
 
 PLAN_TOOL = "mimamsa_kbuild.fetch_plan"
 # PD-SEG-01: named in the tools of a derived record whose corrected pages use the shorter passage split
-CORRECTED_PAGE_PASSAGES_TOOL = "corrected-page-passages/1 (split 1000)"
+CORRECTED_PAGE_PASSAGES_TOOL = "corrected-page-passages/2 (split 530)"
 PLAN_FORMAT = "mimamsa-kbuild-fetch-plan/1"
 V7_SET_PREFIX = "v7/candidate_sets/"
 ADDITION_PATH = re.compile(r"data/manifest_additions/[A-Za-z0-9._-]+_(?:raw_)?manifest\.csv")

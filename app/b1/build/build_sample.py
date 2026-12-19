@@ -115,10 +115,11 @@ def pdf_pages(data: bytes) -> int | None:
         return None
 
 
-# PD-SEG-01 (owner-approved 19 Dec 2026): pages whose text a TC-1 correction replaced are cut into passages of at most
-# 1,000 chars (x scale), at the last line end, else sentence end, after 400 chars. Transcriptions join lines into long
-# paragraphs, and under BM25 longer passages lose rank. Every other page keeps the original rule below unchanged.
-CORRECTED_PAGE_SPLIT = dict(split=1000, min_cut=400, sentence=True)
+# PD-SEG-01 (owner-approved 19 Dec 2026), as amended by the owner's E2 exception (19 Dec 2026): pages whose text a TC-1
+# correction replaced are cut into passages of at most 530 chars (x scale; the native passage median), at the last line
+# end, else sentence end, after 212 chars. Transcriptions join lines into long paragraphs, and under BM25 longer passages
+# lose rank. Every other page keeps the original rule below unchanged. (PD-SEG-01 first used 1,000 / 400: exp18d.)
+CORRECTED_PAGE_SPLIT = dict(split=530, min_cut=212, sentence=True)
 
 
 def passages_for(page: int, body: str, scale: int = 1, split: int = 2400, min_cut: int = 600, sentence: bool = False):
