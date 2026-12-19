@@ -224,3 +224,24 @@ Fable read the swaps themselves: 15 in L3n, 14 in L3w.
 - a category taken from the person whose conduct or rights are in question, not from any mention.
 
 L1+L3n and L1+L3w were registered before these results. They are expected to inherit the wrong swaps.
+
+## F1: a provision that cannot be shown no longer takes a meaning slot (scored against D6, 19 December)
+
+Port 5398, D6 vectors (c4da2e70). Scored with the same measures as the L arms.
+
+| Measure | D6 | F1 |
+| --- | --- | --- |
+| Y prov@10 / @25 | 9 / 16 | 9 / 16 |
+| M prov@10 / @25 | 25 / 38 | 25 / 38 |
+| Cases @3 / @6 (score_ask) | 22 / 26 | 22 / 26 |
+| Z @3 / @6 (score_ask) | 43 / 52 | 43 / 52 |
+| Issues covered (page level, v3) | 46 | 46 |
+| Section level: issues, harm (cases / Z) | 28, 6 / 2 | 28, 6 / 2 |
+| Keyed gains / losses | — | 0 / 0 |
+| Slot share (judgments) | 28% | 28% |
+
+- Four replies change, but no keyed provision is gained or lost.
+- As Opus reported, C08 loses the blank Entitlement slot without getting AA s.38 or s.39 back.
+- CONTROL probes were not rerun. F1 does not touch the word index.
+
+**Verdict:** harmless, with no measured gain. It does not meet the coverage condition for adoption as a retrieval improvement. It is acceptable as a correctness rule: no blank slot displaces a provision that could be shown. C08's missing s.38 and s.39 are a ranking problem, not a slot problem.
