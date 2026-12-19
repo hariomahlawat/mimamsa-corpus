@@ -67,3 +67,14 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
    - The largest causes are the wrong proceeding (for example a court-martial provision where the question concerns administrative action) and the wrong service.
    - **The service dimension needs no question-side inference for Army questions.** A general rule to label or deprioritise Navy and Air Force Act provisions unless the question names that service is the simplest first mechanism. It addresses the failure mode that sank stream 5 v1 and v2.
 4. **R3 raises the applicable share in the case studies' first six from 15.8 to 19.6** and lowers missing applicable from 139 to 132. This supports the owner's reading that R3's direction is worthwhile.
+
+## A3 stage T (temporal notes): source audit (19 December)
+
+- **What was audited:** facts_table_T.json (sha bd8c812e…), all 31 notes. That is fewer than the 50 the plan calls for, so every note was audited and the gate of ≥ 98% means 31/31.
+- **First blind pass: 27 TRUE, 1 FALSE, 3 UNVERIFIABLE.** All four non-TRUE results trace to Fable's packet builder. It took the first page where the anchor matched, so it sometimes gave the reader the contents list or a footnote on a neighbouring page.
+  - In item 3, AA s.5's omission was shown with page 12's footnote, which belongs to s.3. The correct page is 13.
+  - Items 11, 14 and 18 are IPC ss.138A, 162 and 226. The correct pages are 39, 44 and 60.
+- **Second blind pass:** a fresh reader re-checked the four items with the correct pages and found all 4 TRUE.
+- **Result: 31/31 notes are source-true. Stage T passes its source audit.** This is AI reading, not legal review.
+- **Observation:** six notes copy "ibid." from the source, for example "Rep. by s. 31, ibid.". They are faithful, but read on their own they don't say which Act. Suggested change: expand "ibid." to the Act named in the preceding footnote. That is a wording change, so it would require a re-freeze.
+- **Still to come:** the false-qualification and K/Q judgement (A3-2, A3-3), which waits for Opus to serve the frozen stage T.
