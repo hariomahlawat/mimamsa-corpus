@@ -163,3 +163,12 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
   - It is one of the notes R′ actually shows on development questions (4 times).
 
 **Verdict:** 28 of 29 (96.6%) is below the ≥ 98% gate. **Stage R as frozen FAILS its source audit.** A general fix has been requested: a heading that names a body which is not a listed proceeding either has that body named in the note or produces no note. The fixed table is to be re-audited in full before any K/Q run.
+
+**Re-audit of the revised R′ table** (fadb95f9…, extractor 51faceda):
+- Every note now quotes the unit's whole printed heading: "Its heading reads: '…'." The proceeding match only decides *which* units get a note, so a note can no longer narrow a heading.
+- Fable's mechanical self-audit (deterministic string match against the held text): **29 of 29 headings are reproduced verbatim**, each straight after its unit number and ending at its printed terminator.
+  - The first pass flagged para 1195 because the source prints "1195.Courts of Inquiry on Fires. —" with no space after the number. On inspection it matches.
+  - Para 518 now reads in full, "Courts of Inquiry And Station Boards".
+- Because the note is now a verbatim quote, its truth depends on the transcription, not on any interpretation. A blind reader is therefore not needed for this form.
+- **Text-quality item, not a note error:** para 444's held text prints "Coin-missioned", a probable OCR misreading of "Commissioned". The note reproduces the held text faithfully. This goes to the corrections register for a check against the page image. The note stays.
+- **Verdict: stage R′ passes its source audit (29/29). Cleared to freeze for its single K/Q run.**
