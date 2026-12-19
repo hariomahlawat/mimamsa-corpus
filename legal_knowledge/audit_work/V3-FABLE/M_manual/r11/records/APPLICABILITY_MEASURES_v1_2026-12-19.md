@@ -147,3 +147,19 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 **Verdict: stage S PASSES its safety gates.** Source truth is 2 of 2, false qualification is 0, and density is low. Every Air Force passage shown for an Army question is now flagged.
 
 **Limit:** the note qualifies but does not remove. Ten Air Force passages still take room in two Army case studies, four of them in the first six. The precision problem (irrelevant items) is outside v3's notes-only design. A later registration could rank wrong-service passages below the same-service ones, which is demotion rather than exclusion; that would be an owner-level design choice under direction 6.
+
+## A3 stage R / R′ (proceeding notes): source audit (19 December)
+
+**Table:** facts_table_R.json (885adcfb…), 29 notes taken from unit headings.
+
+**Development density** (Opus figures):
+- R: 86 notes in 55 of 104 replies. Too dense; most notes repeated a heading already shown.
+- R′: a note only when the passage does not print the unit's heading. 15 notes in 15 of 104 replies, every one on a passage that continues a unit below its heading.
+
+**Source check:**
+- Fable's mechanical check: all 29 headings are printed immediately after their unit number.
+- Blind reader, on whether each note names exactly the proceedings its heading names: **28 of 29 TRUE, 1 FALSE.**
+  - The FALSE note is Regs Vol I para 518, "Courts of Inquiry And Station Boards". The note names courts of inquiry only.
+  - It is one of the notes R′ actually shows on development questions (4 times).
+
+**Verdict:** 28 of 29 (96.6%) is below the ≥ 98% gate. **Stage R as frozen FAILS its source audit.** A general fix has been requested: a heading that names a body which is not a listed proceeding either has that body named in the note or produces no note. The fixed table is to be re-audited in full before any K/Q run.
