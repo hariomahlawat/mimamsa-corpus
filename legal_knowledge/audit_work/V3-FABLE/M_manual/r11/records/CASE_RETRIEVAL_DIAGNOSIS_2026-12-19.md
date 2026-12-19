@@ -245,3 +245,27 @@ Port 5398, D6 vectors (c4da2e70). Scored with the same measures as the L arms.
 - CONTROL probes were not rerun. F1 does not touch the word index.
 
 **Verdict:** harmless, with no measured gain. It does not meet the coverage condition for adoption as a retrieval improvement. It is acceptable as a correctness rule: no blank slot displaces a provision that could be shown. C08's missing s.38 and s.39 are a ranking problem, not a slot problem.
+
+## L1 harm guard: analysis, and a correction to the section-level measure (19 December)
+
+**Measure correction.** `gate_sec.py` credited an item without its own heading to the earliest provision spanning its page. In Z59 (L1) this credited a rule 15 item (termination of officers for inefficiency) to rule 14.
+- **v2:** `gate_sec2.py`, sha256 13f1f57d…. It credits such an item to the last heading on the page before the item's start offset, using the served page text.
+- Applied to every arm alike. It was found after the L-arm results were seen, so it is disclosed here as a post-hoc correction.
+- **D6 under v2:** section-level issues 29; harm 6 (cases) / 2 (Z).
+
+**L1 (per-clause lanes, cap 10), scored with v2 on all shown items:**
+- **Issues covered:** 29 → 38.
+- **Keyed gains:** 12. They are C08 s.38, C10 s.80, C12 s.26, C13 s.39, C14 s.116, C15 r.34, C27 r.8, C28 r.22, C39 s.145, Z28 s.146, Z29 s.160 and Z56 r.147. **No losses.**
+- **Sibling harm:** cases 6 → 7, Z 2 → 2.
+- **The first six items are identical to D6 in every reply.** All gains and the one harm item sit in places 7 to 10.
+- **The one harm item:** C24 shows rule 177. That is the general rule defining a court of inquiry; the expected items are the specific procedure rules 179, 180 and 182. Fable's reading: this is context rather than a misleading sibling. The fixed sibling-group measure counts it anyway.
+- **Z59:** the rule 15 item is officer-specific, shown for a question about a sepoy. It is irrelevant, but no sibling group covers it.
+
+**Search for a general guard (no question-specific rules), all on L1's 13 changed items:**
+- **Agreement between two or more clause queries:** keeps 3 of the 11 gains. Rejected.
+- **Top rank within the clause:** gains and the harm item are both rank 1 or 2. Does not separate them.
+- **Meaning-score margin over the next lane candidate:** gains include margins as small as 0.001 (C39); the Z59 margin is 0.008. Does not separate them.
+
+So no general guard removes the harm item without losing gains. Any rule that dropped exactly C24's rule 177 would be tuning to this question set.
+
+**Verdict:** L1 fails the pre-registered harm condition narrowly, by one item that Fable reads as context. Under the pre-registration discipline, the gate is not relaxed here. The narrow fail goes to the owner, with this evidence. If the owner accepts L1, F1 travels with it as a correctness rule. The fresh F/G set stays unrun until the design is frozen; it would be the independent check of L1's gains.
