@@ -72,6 +72,26 @@ Exceptions stay weak (3 of 12). Exceptions sit inside provisos and sub-rules tha
 - The cost is about four more items per case.
 - The effect must be confirmed on Z, Y and M and later on the unseen F/G set.
 
+## Usefulness to a commander: reading of four randomly drawn cases (seed 1219)
+
+The evaluator read each case against its key and judged the usefulness of what is shown.
+
+| Case | What is shown | Judgement |
+| --- | --- | --- |
+| C34: widow's claim, death within seven years of invaliding | Pension Regulations 2008 pages and two High Court judgments | The governing 2023 Entitlement Rules provision (rule 9, post-discharge claims) appears only as an "also close" heading, not as evidence. The benefit-of-doubt and aggravation exceptions are not shown. Partly useful. |
+| C25: recordable displeasure for a Major | s.80 (punishments for persons *other than* officers) and s.26 (remedy for persons *other than* officers) | The Major's own provisions (s.27, s.83, s.84) are absent. s.50 is irrelevant. **Risk of misleading:** the rank-wrong sibling provisions are shown. |
+| C14: summary court-martial held by a young officiating commander | s.119 (powers of *district* courts-martial) | s.120 (summary courts-martial) is only an "also close" heading. The confirmation and correction provisions (s.161 to s.163) are absent. **Risk of misleading:** the forum-wrong sibling is shown. |
+| C24: court of inquiry held in his absence | s.127 (omitted), s.106 (inquiry into *absence without leave*), Regulations para 599, an appendix page | Rules 179, 180 and 182 on courts of inquiry are absent. Not useful for the questions asked. |
+
+A recurring pattern is **sibling confusion.** The words of the question match a neighbouring provision that applies to a different rank, forum or kind of inquiry. That neighbour is shown, while the applicable provision is missing or only named in "also close".
+- For a commander this is worse than a plain miss, because the shown text looks authoritative.
+- Judgments filled two of the six slots in each of these cases.
+- None of the four replies prompted for missing facts, although each key lists facts the answer turns on.
+
+The measures, and remedies to pre-register:
+- **Measure:** applicability-aware scoring. Count rank-wrong or forum-wrong sibling provisions among the evidence, as a separate harm measure.
+- **Remedy:** make use of the service-and-rank and forum signals already in the question, for example by preferring the sibling whose heading matches the rank or forum named.
+
 ## Proposed next steps (for Opus Engineering, pre-registered before any run)
 
 1. **D1** (agreed): log the candidate pool per question, to explain the three keyed losses (C21 para 168, Z40 s.90, Z62 s.137).
