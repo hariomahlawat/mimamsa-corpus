@@ -131,6 +131,36 @@ So these are rank-cut-off effects: the term now also appears on other, newly sea
 
 Changing the rule after seeing results would be post-hoc. That needs a decision outside this measurement.
 
+**Correction (Fable, later on 19 December): the diagnosis above is wrong. The original text above is kept unchanged.**
+
+I compared the two sites, each queried in its own process, for the six lost Set 2 CONTROL terms:
+- **No competition.** Each term matches exactly the same number of documents and passages on mkr3d and exp18d. For example, "mayapuri" matches 38 documents and 38 passages on both.
+- **Real cause: longer target passages.** On the target page, the passage that contains the term is longer in exp18d: 265, 536, 509, 503, 513 and 583 characters on mkr3d against 647, 893, 709, 869, 946 and 685 on exp18d. The term occurs once in each. BM25 length normalisation therefore ranks the target lower.
+- **Why the passages are longer.** The transcriptions mark fewer paragraph breaks, so the 1,000-character split still leaves passages of 650 to 950 characters.
+
+The earlier check behind the wrong diagnosis queried only exp18d; its claim about competition was not tested.
+
+**Owner decision PD-SEG-01 (relayed by Opus from the owner's own message, 19 December).** The owner adopted exp18d as the development reference, subject to Codex review and CI, as an explicit exception to the acceptance criteria. That decision was taken on the wrong explanation above, and the owner should know this.
+
+**Frequency-adjusted CONTROL set (owner item 5).**
+- **Definition:** CONTROL probes whose term matches the same number of documents on mkr3d and on the experiment site.
+- **Size:** 124 of 150 probes in Set 1 and 133 of 150 in Set 2.
+- **Files:**
+  - `control_fadj_18d.json`, sha256 7d6575b7…;
+  - `fadj_control.py`, which builds the set per experiment site.
+
+Retrospective page hits on the adjusted set (informative only):
+
+| Build | Set 1 adjusted (of 124) | Set 2 adjusted (of 133) |
+| --- | --- | --- |
+| mkr3d | 70 | 79 |
+| exp18b | 70 | not run |
+| exp18d | 74 | 76 |
+
+So exp18d's Set 2 loss persists on terms whose frequency did not change. That fits the length explanation.
+
+A remedy that addresses the cause without question-specific tuning is a shorter target length on corrected pages only, near the native median of about 530 characters. It would be judged on both CONTROL sets, reported independently.
+
 ## Limits
 
 - These are token probes, not user questions.
