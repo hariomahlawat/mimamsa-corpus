@@ -267,3 +267,29 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 **Verdict: S-D PASSES its registered gate on the measures run.** It has no keyed loss and no fall on any measure.
 
 **Expected effect:** small on these sets, since only 2 first-six items were displaced. Its value shows on Army problems where Air Force or Navy Act text crowds in (K/Q K04, K09). A re-used K/Q confirmation run is next.
+
+## A3 stage X (express provisos and exceptions): source audit (19 December)
+
+**Table:** facts_table_X.json, sha 11ee572b…, 342 notes. The extractor is a0434a51, after the fix for garbled openings.
+
+**Development density** (Opus figures): 91 notes across 63 of 104 replies, 59 of them in the first six.
+
+**Sample:** seeded 50 notes, seed 11ee572b.
+
+**Blind reader (packet_X / audit_X):**
+- Every quote is verbatim, and every quoted clause is a genuine proviso, exception or limitation.
+- Unit attribution: 43 TRUE, 1 FALSE, 6 UNVERIFIABLE. The six were unverifiable only because the excerpt did not reach back to the unit heading.
+
+**Fable's mechanical trace back to the unit heading** (self-audit) settled the six:
+- Items 36, 37, 38 and 40 lie under their own unit heading, with no other heading in between.
+- Item 44: the same proviso wording occurs twice in BNSS. The second occurrence is under s.232, the attributed unit.
+- Item 14: the wording occurs twice. The first occurrence is in text matching the s.273 heading ("Compensation for accusation without reasonable cause"), although the body heading does not parse.
+- All six: TRUE.
+
+**Result: 49 of 50 TRUE. This passes the gate of at least 49 of 50, exactly at the threshold.**
+
+**The FALSE note, item 47:** IEA s.154(2) is attributed to "section 1". The footnote mark "1[(1)]" was read as a unit number. This is a **systematic** error class, so it may affect other notes outside the sample.
+
+**Conditions before freezing for K/Q:**
+- Opus makes a general fix: a footnote mark such as "N[" or "N[(" is never read as a unit number.
+- Fable runs a mechanical attribution check (quote under its unit heading) on **all** notes in the new table.
