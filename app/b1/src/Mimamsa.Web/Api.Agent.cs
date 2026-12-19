@@ -139,6 +139,7 @@ public static partial class Api
             if (q.Length is < 3 or > 1000) return Json(new { error = "question must be 3 to 1000 characters" }, 400);
             var ix = s.Search.Index;
             var notQuotable = new HashSet<string>(StringComparer.Ordinal);
+            var candTrace = CandidateLog.Path is null ? null : new List<object>();   // D1 diagnostic (development only)
             IReadOnlyList<Mimamsa.Core.Generation.Passage> Retrieve(string query, int k)
             {
                 // statute lane (provision index) then plain passage ranking; the same admission rule for both (review B1)
@@ -149,7 +150,12 @@ public static partial class Api
                     if (!(d.QuotingPermitted && d.AccessMarking is null) && !AgentDiscoveryAllowed(d)) { notQuotable.Add(d.DocId); return false; }
                     return true;
                 }
-                return s.Search.AgentCandidates(query, k, Admit, q).Select(pi => ix.Passages[pi]).ToList();
+                s.Search.AgentTrace?.Clear();
+                var pis = s.Search.AgentCandidates(query, k, Admit, q);
+                candTrace?.Add(new { query, k, hits = pis.Select((pi, i) => new { rank = i + 1, doc = ix.Passages[pi].DocId, page = ix.Passages[pi].Page,
+                    pid = ix.Passages[pi].PassageId, chars = ix.Passages[pi].CharEnd - ix.Passages[pi].CharStart,
+                    tier = s.Search.AgentTrace?.GetValueOrDefault(pi) }).ToList() });
+                return pis.Select(pi => ix.Passages[pi]).ToList();
             }
             AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)) && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d), d.IsCaseLaw,
@@ -163,6 +169,9 @@ public static partial class Api
             try { ans = await host.RunExclusive(() => agent.Ask(rc, q, ctx.RequestAborted), TimeSpan.FromSeconds(90), ctx.RequestAborted); }
             catch (OperationCanceledException) { return Json(new { error = "cancelled" }, 499); }
             if (ans is null) return Json(new { error = "busy", notice = "Another research request is running. Try again shortly." }, 429);
+            if (candTrace is not null)
+                CandidateLog.Append(new { at = DateTimeOffset.UtcNow, question = q, queries = candTrace, abstained = ans.Abstained,
+                    shown = ans.Evidence.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, role = e.Role.ToString() }).ToList() });
             Stage("deliver", ans.Evidence.Count);
             // review M6: delivery barrier. Re-verify every quotation against the CURRENT sources (withdrawal, exclusion,
             // text or metadata change since verification); any failure withholds all evidence and any reading.
