@@ -1,0 +1,30 @@
+# Fresh set H and P, sealed 19 December 2026 (hashes only)
+
+**Authorship:** written by a separate AI agent, before any result from stream 5 (applicability) or stream 7 (first six).
+- Built from Army Act, Army Rules and AFT Act text read through the document-text route only. The search and ask routes were never called.
+- No existing sets or keys were opened.
+- Fable re-verified the hashes and re-ran the checker: PASS, 207 provisions confirmed on their cited pages.
+- AI-authored. This is self-audit, not independent legal verification.
+
+**Contents:**
+- 24 case studies (H) and 24 plain questions (P), with 140 issues and 207 provisions (AA 151, AR 46, AFT 10).
+- 21 items turn on the personnel category of the person in question.
+- Each key records that person's category and the forum.
+
+| File | sha256 |
+| --- | --- |
+| FRESH_CASES_H.json | 4ce459bf023bd9da46d89dbfa46e518542a15a87a2be905b7210b9823eabca33 |
+| FRESH_PLAIN_P.json | 63c7d6e53079dba135bb5d894aeb99003b069919716107b29084f6a6f83d5077 |
+| FRESH_CASES_H_key.json | 19f29a0a339a24668c03df37f5ec024f412245c8aedd360cc22b75c2ec6a6078 |
+| FRESH_PLAIN_P_key.json | 39bfd76765af95f1c2f430dc382881d0bb0619fb822ef01695f0a0016c627d04 |
+| check_fresh_h.py | a7fe42b96d019f7e9ccc7afedf0fa2d71dab168515756c8c3cd4ce7b11c26069 |
+
+**Use:**
+- The generalisation check for stream 7 (R arms) and stream 5 (A arms). Each runs once per frozen design.
+- The question-side audit of a revised person-category extractor, using questions and the person category only.
+- Not shared with Opus.
+
+**Known key limits:**
+- Some anchors are cut to 8 words.
+- Where a provision runs onto the next page, the key cites the page with its heading.
+- The AFT Act text mentions a later reforms Act. The key records this as not held and does not state current applicability.
