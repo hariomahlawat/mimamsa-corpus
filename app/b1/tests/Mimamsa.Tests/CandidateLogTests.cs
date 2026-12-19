@@ -39,4 +39,19 @@ public class CandidateLogTests
         CandidateLog.Append(new { x = 1 });   // no path: a no-op, no exception
         Assert.Null(CandidateLog.Path);
     }
+
+    [Fact]
+    public void A_write_failure_never_fails_the_reply()
+    {
+        var bad = Path.Combine(Path.GetTempPath(), "no-such-dir-" + Guid.NewGuid().ToString("N"), "d1.jsonl");
+        var before = CandidateLog.Failures;
+        try
+        {
+            CandidateLog.Enable(bad);
+            CandidateLog.Append(new { x = 1 });   // missing folder: counted, not thrown
+            Assert.Equal(before + 1, CandidateLog.Failures);
+            Assert.False(File.Exists(bad));
+        }
+        finally { CandidateLog.Enable(null); }
+    }
 }

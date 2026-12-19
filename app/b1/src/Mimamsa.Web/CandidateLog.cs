@@ -29,10 +29,20 @@ public static class CandidateLog
 
     public static void Enable(string? path) => Path = path;
 
+    /// Lines that could not be written (missing folder, no permission, disk full). A diagnostic never fails a reply.
+    public static int Failures { get; private set; }
+
     public static void Append(object record)
     {
         if (Path is not { } p) return;
-        var line = JsonSerializer.Serialize(record) + "\n";
-        lock (Gate) File.AppendAllText(p, line);
+        try
+        {
+            var line = JsonSerializer.Serialize(record) + "\n";
+            lock (Gate) File.AppendAllText(p, line);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or System.Security.SecurityException)
+        {
+            lock (Gate) { if (Failures++ == 0) Console.Error.WriteLine("research agent DIAGNOSTIC: candidate log not written (" + ex.GetType().Name + "); later failures are counted only"); }
+        }
     }
 }

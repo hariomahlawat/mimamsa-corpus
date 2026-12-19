@@ -169,9 +169,6 @@ public static partial class Api
             try { ans = await host.RunExclusive(() => agent.Ask(rc, q, ctx.RequestAborted), TimeSpan.FromSeconds(90), ctx.RequestAborted); }
             catch (OperationCanceledException) { return Json(new { error = "cancelled" }, 499); }
             if (ans is null) return Json(new { error = "busy", notice = "Another research request is running. Try again shortly." }, 429);
-            if (candTrace is not null)
-                CandidateLog.Append(new { at = DateTimeOffset.UtcNow, question = q, queries = candTrace, abstained = ans.Abstained,
-                    shown = ans.Evidence.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, role = e.Role.ToString() }).ToList() });
             Stage("deliver", ans.Evidence.Count);
             // review M6: delivery barrier. Re-verify every quotation against the CURRENT sources (withdrawal, exclusion,
             // text or metadata change since verification); any failure withholds all evidence and any reading.
@@ -214,6 +211,10 @@ public static partial class Api
             if (notQuotable.Count > 0)
                 disclosures.Add($"{notQuotable.Count} matching document(s) were not used because their text may not be quoted or excerpted here (for example OCR-derived, incomplete at source or marked); open them from search to read the source.");
             await s.Identity.AuditAsync(p.UserId, "research_ask", rc.ResponseId, $"evidence {evidence.Count} synthesis {synthState}");
+            // D1 diagnostic (development only): what the reply actually carries, after the delivery barrier
+            if (candTrace is not null)
+                CandidateLog.Append(new { at = DateTimeOffset.UtcNow, question = q, queries = candTrace, abstained,
+                    shown = evidence.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, role = e.Role.ToString() }).ToList() });
             return Json(new
             {
                 response_id = rc.ResponseId, question = ans.Question, queries = ans.Queries, planned_by = ans.PlannedBy,
