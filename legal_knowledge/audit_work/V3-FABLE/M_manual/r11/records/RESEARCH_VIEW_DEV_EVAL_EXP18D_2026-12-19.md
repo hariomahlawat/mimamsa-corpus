@@ -103,6 +103,36 @@ This confirms Opus's mechanism across the whole set, not just for C21, Z40 and Z
 
 The seven keyed gains and the three keyed losses come from the same mechanism. Separating the units by instrument would remove both.
 
+## D2a (5398) and D3 (5399), scored by Fable on 19 December
+
+**Additional measures.** `gate_cz.py` (sha256 0fa297fa…) was written and run on the reference sites before any D2a or D3 result was seen. It adds:
+- page-level keyed hits;
+- issue coverage;
+- keyed gains and losses against E2;
+- a harm count: a shown provision from a rank or forum sibling group whose keyed member is a different one, and is not shown.
+
+| Measure | mkr3d | E2 | D2a | D3 |
+| --- | --- | --- | --- | --- |
+| Y prov@10 / @25 | 9 / 16 | 9 / 16 | 9 / 16 | 9 / 16 |
+| M prov@10 / @25 | 24 / 39 | 25 / 38 | 25 / 38 | 25 / 38 |
+| Cases @3 / @6 (score_ask) | 23 / 27 | 23 / 31 | 23 / 31 | 23 / 31 |
+| Z @3 / @6 (score_ask) | 43 / 52 | 45 / 52 | 45 / 52 | 44 / **51** |
+| Cases @3 / @6 (page level) | 45 / 56 | 45 / 57 | 45 / 57 | 45 / 55 |
+| Z @3 / @6 (page level) | 64 / 78 | 65 / 76 | 65 / 76 | 63 / 74 |
+| Issues covered (of 115) | 46 | 46 | 46 | 45 |
+| Harm count (cases / Z) | 3 / 0 | 3 / 0 | 3 / 0 | 3 / 0 |
+| Original CONTROL Set 1 / Set 2 | 75 / 82 | 92 / 95 | 92 / 95 | 92 / 95 |
+| Frequency-adjusted CONTROL Set 1 / Set 2 | 70 / 79 | 80 / 91 | 80 / 91 | 80 / 91 |
+| Keyed gains / losses against E2 | — | — | 0 / 0 | 0 / 4 |
+| Evidence sets differing from E2 | 78 | 0 | 0 | 19 |
+
+D3's four keyed losses against E2 are C08 s.139, C25 s.27, Z60 s.153 and Z60 s.155.
+
+Readings:
+- **D2a** is identical to E2 on every item. Freezing the provision index's global BM25 statistics changes nothing, so it is not the mechanism.
+- **D3** (per-instrument statistics) fails the gate: Z @6 is 51 against mkr3d's 52. It also loses four keyed provisions against E2 and recovers none of the three.
+- **Page-level scoring of E2 itself:** E2 is already below mkr3d on Z @6 (76 against 78). The registered `score_ask` measure ties (52 against 52).
+
 ## Reading
 
 - **On these keys**, exp18d is neutral to mildly positive: +4 at @6 on the case studies, +2 at @3 on Z, and no net loss.
