@@ -33,4 +33,42 @@ public static class SearchExperiment
             throw new InvalidOperationException("SEARCH_EXPERIMENT_REFUSED: " + Bm25AvgLenKey + " is a development setting and is refused with activation enabled");
         return a;
     }
+
+    // R1.1 provision-lookup statistics (Opus/Fable pre-registration D2a, D2b, D3; development only):
+    //   Mimamsa:Search:Experimental:ProvisionStatistics        Global (default) | Reference (D2a) | Instrument (D3)
+    //   Mimamsa:Search:Experimental:ProvisionReference         absolute path of a unit-id list (one per line), for Reference and D2b
+    //   Mimamsa:Search:Experimental:ProvisionMeaningReference  true: only reference units take part in the meaning ranking (D2b)
+    //   Mimamsa:Search:Experimental:ProvisionUnitsDump         absolute path: write this generation's provision unit ids at start-up
+    public const string ProvisionStatisticsKey = "Mimamsa:Search:Experimental:ProvisionStatistics",
+        ProvisionReferenceKey = "Mimamsa:Search:Experimental:ProvisionReference",
+        ProvisionMeaningReferenceKey = "Mimamsa:Search:Experimental:ProvisionMeaningReference",
+        ProvisionUnitsDumpKey = "Mimamsa:Search:Experimental:ProvisionUnitsDump";
+
+    public sealed record ProvisionSettings(Mimamsa.Core.Search.ProvisionIndex.StatisticsMode Mode, IReadOnlySet<string>? Reference,
+                                           bool MeaningReference, string? UnitsDump)
+    {
+        public bool IsDefault => Mode == Mimamsa.Core.Search.ProvisionIndex.StatisticsMode.Global && !MeaningReference && UnitsDump is null;
+    }
+
+    public static ProvisionSettings Provision(Func<string, string?> conf, bool activationEnabled, Func<string, IEnumerable<string>>? readLines = null)
+    {
+        var mode = Mimamsa.Core.Search.ProvisionIndex.StatisticsMode.Global;
+        if (conf(ProvisionStatisticsKey) is { Length: > 0 } m
+            && !Enum.TryParse(m.Trim(), ignoreCase: true, out mode))
+            throw new InvalidOperationException($"{ProvisionStatisticsKey} must be Global, Reference or Instrument");
+        bool meaningRef = conf(ProvisionMeaningReferenceKey) is { Length: > 0 } mr
+            && (bool.TryParse(mr.Trim(), out var b) ? b : throw new InvalidOperationException($"{ProvisionMeaningReferenceKey} must be true or false"));
+        string? Abs(string key) => conf(key) is { Length: > 0 } v
+            ? (Path.IsPathFullyQualified(v.Trim()) ? v.Trim() : throw new InvalidOperationException($"{key} must be an absolute file path")) : null;
+        var refPath = Abs(ProvisionReferenceKey); var dump = Abs(ProvisionUnitsDumpKey);
+        if ((mode == Mimamsa.Core.Search.ProvisionIndex.StatisticsMode.Reference || meaningRef) && refPath is null)
+            throw new InvalidOperationException($"{ProvisionReferenceKey} is required for the Reference statistics and the meaning reference");
+        IReadOnlySet<string>? reference = refPath is null ? null
+            : (readLines ?? File.ReadLines)(refPath).Select(x => x.Trim()).Where(x => x.Length > 0).ToHashSet(StringComparer.Ordinal);
+        if (reference is { Count: 0 }) throw new InvalidOperationException($"{ProvisionReferenceKey} lists no unit ids");
+        var s = new ProvisionSettings(mode, reference, meaningRef, dump);
+        if (activationEnabled && !s.IsDefault)
+            throw new InvalidOperationException("SEARCH_EXPERIMENT_REFUSED: Mimamsa:Search:Experimental:Provision* are development settings and are refused with activation enabled");
+        return s;
+    }
 }
