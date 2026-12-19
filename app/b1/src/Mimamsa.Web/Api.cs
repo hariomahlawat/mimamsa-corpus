@@ -635,7 +635,9 @@ public static partial class Api
                 pipeline = new { id = d.DerivativeId, name = d.PipelineName, version = d.PipelineVersion, text_sha256 = d.DerivativeTextSha },
                 access_marking = d.AccessMarking, publication_history = new[] { new { channel = "RELEASE_ACTIVATION", release_id = rel.ReleaseId, actor = p.IsAdmin ? "site import (B1 build)" : null } },
             },
-            pages = d.Pages.Values.OrderBy(x => x.Page).Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, chars = x.Length }),
+            pages = d.Pages.Values.OrderBy(x => x.Page).Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, chars = x.Length,
+                // owner PD-QUAL-ER2008: page notices reach the Original view too (exact copy only)
+                page_notices = d.NoticesFor([x.Page]) }),
             // V3A-03: a disposition is a whole-work inference; it is withheld for a copy incomplete at source
             outcomes = d.WholeWorkInferencePermitted ? d.Candidates.Where(c => c.Type == "outcome").Select(c => CandidateDto(c, s)) : Enumerable.Empty<object>(),
             outcomes_withheld = d.WholeWorkInferencePermitted ? 0 : d.Candidates.Count(c => c.Type == "outcome"),

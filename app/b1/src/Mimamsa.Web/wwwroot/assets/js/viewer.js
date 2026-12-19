@@ -80,11 +80,12 @@ export class ProtectedViewer {
 
   // C14 S3: `anchor` is the text of the cited passage; after the text layer renders, the page scrolls so the passage is in
   // view and a bar marks where it starts (F12). Without an anchor the first search highlight is scrolled into view.
-  async render(pageNo, { terms, ocr, anchor } = {}) {
+  async render(pageNo, { terms, ocr, anchor, notices } = {}) {
     if (!this.doc || this.destroyed) return;
     if (terms) this.terms = terms;
     if (ocr !== undefined) this.ocr = ocr;
     if (anchor !== undefined) this.anchor = anchor;
+    if (notices !== undefined) this.notices = notices;
     this.page = Math.max(1, Math.min(this.doc.numPages, pageNo));
     const seq = ++this.renderSeq;
     const host = this.host;
@@ -101,6 +102,12 @@ export class ProtectedViewer {
     const idn = document.createElement("span"); idn.textContent = `Original bytes · copy ${this.metrics.meta.copy_sha256.slice(0, 12)} · physical page ${this.page} of ${this.doc.numPages}`;
     legend.append(idn);
     host.append(legend);
+    // owner PD-QUAL-ER2008: a recorded page notice is shown with the original page as well as with its text
+    for (const n of this.notices || []) {
+      const note = document.createElement("div"); note.className = "notice page-notice"; note.setAttribute("role", "note");
+      const c = document.createElement("span"); c.className = "chip chip-warning"; c.textContent = "Page notice";
+      note.append(c, " ", n); host.append(note);
+    }
     const wrap = document.createElement("div");
     wrap.className = "pagewrap";
     host.append(wrap);

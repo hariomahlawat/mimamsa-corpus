@@ -692,7 +692,10 @@ async function showView(tab) {
   const vw = $("#viewer");
   if (!vw) return;
   if (tab.view === "text") return showText(tab, vw);
-  const pageOcr = tab.doc.pages.find((p) => p.page === tab.page)?.method === "ocr";
+  const pageRec = tab.doc.pages.find((p) => p.page === tab.page);
+  const pageOcr = pageRec?.method === "ocr";
+  // owner PD-QUAL-ER2008: a page notice belongs to the current exact copy; an earlier cited copy carries none
+  const notices = tab.copy ? [] : pageRec?.page_notices || [];
   if (!tab.viewer || tab.viewer.destroyed) {
     clear(vw);
     add(vw, h("div.pdf-legend", "Loading the original…"), h("div.pagewrap", { style: "width:min(800px,90%);aspect-ratio:1/1.414" }, h("div.placeholder", `Loading page ${tab.page}…`)));
@@ -706,7 +709,7 @@ async function showView(tab) {
   if (tab.view !== "original") return;
   const anchor = await anchorText(tab);
   if (R.tabs[R.active] !== tab || tab.view !== "original") return;
-  await tab.viewer.render(tab.page, { terms: terms(), ocr: pageOcr, anchor });
+  await tab.viewer.render(tab.page, { terms: terms(), ocr: pageOcr, anchor, notices });
 }
 
 // C14 S3 (F12): the text of the cited passage on the current page, used by the viewer to scroll it into view. Read from
@@ -873,9 +876,20 @@ export async function copyCitation(internal) {
     const c = await api(`/api/documents/${encodeURIComponent(tab.docId)}/citation?page=${tab.page}${para ? `&para=${encodeURIComponent(para)}` : ""}`);
     const text = internal ? c.internal_reference : c.legal;
     const ok = await copyText(text);
-    toast(ok ? `${internal ? "Internal reference" : "Legal citation"} copied${c.restriction_notice ? ". " + c.restriction_notice : c.page_notices && c.page_notices.length ? ". " + c.page_notices.join(" ") : c.completeness_note ? ". " + c.completeness_note : c.ocr_note && !internal ? ". " + c.ocr_note : ""}` : "Copy was blocked by the browser");
+    toast(ok ? `${internal ? "Internal reference" : "Legal citation"} copied${citationNotes(c, internal)}` : "Copy was blocked by the browser");
     window.__mimamsaLastCopy = text;
   } catch (e) { toast(e.message); }
+}
+
+// Every qualification that applies to the cited page goes with the copy toast: a page notice never hides a restriction,
+// completeness or OCR note, nor the reverse (the states are independent in the quotation policy).
+function citationNotes(c, internal) {
+  const n = [];
+  if (c.restriction_notice) n.push(c.restriction_notice);
+  for (const x of c.page_notices || []) n.push(x);
+  if (c.completeness_note) n.push(c.completeness_note);
+  else if (c.ocr_note && !internal) n.push(c.ocr_note);
+  return n.length ? ". " + n.join(" ") : "";
 }
 
 // ------------------------------------------------------------------ context pane

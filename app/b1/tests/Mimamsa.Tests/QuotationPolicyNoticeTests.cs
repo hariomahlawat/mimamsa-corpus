@@ -75,4 +75,29 @@ public class QuotationPolicyNoticeTests
     [Fact]
     public void ER2008_basis_is_recorded() =>
         Assert.Contains("OWNER_2026-12-19_PD-QUAL-ER2008", QuotationPolicy.Bases);
+
+    static string Web(params string[] p) => File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile(["app", "b1", "src", "Mimamsa.Web", .. p]));
+
+    // Codex PR 170: the Original view shows page notices too, from the document's page list (current exact copy only)
+    [Fact]
+    public void Original_view_shows_page_notices()
+    {
+        Assert.Contains("chars = x.Length,", Web("Api.cs"));
+        Assert.Contains("page_notices = d.NoticesFor([x.Page]) })", Web("Api.cs"));
+        var js = Web("wwwroot", "assets", "js", "research.js");
+        Assert.Contains("const notices = tab.copy ? [] : pageRec?.page_notices || [];", js);
+        Assert.Contains("{ terms: terms(), ocr: pageOcr, anchor, notices }", js);
+        var viewer = Web("wwwroot", "assets", "js", "viewer.js");
+        Assert.Contains("for (const n of this.notices || [])", viewer);
+    }
+
+    // Codex PR 170: the citation toast carries every applicable qualification; none hides another
+    [Fact]
+    public void Citation_toast_combines_notices()
+    {
+        var js = Web("wwwroot", "assets", "js", "research.js");
+        Assert.Contains("copied${citationNotes(c, internal)}", js);
+        Assert.Contains("if (c.restriction_notice) n.push(c.restriction_notice);", js);
+        Assert.Contains("for (const x of c.page_notices || []) n.push(x);", js);
+    }
 }
