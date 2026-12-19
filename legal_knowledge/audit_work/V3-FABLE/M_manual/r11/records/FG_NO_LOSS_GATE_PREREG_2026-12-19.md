@@ -72,3 +72,14 @@ Both sites share:
 | D6fb (baseline) | 5399 | all experiment switches off | f67e6851… |
 
 - D6fb must reproduce the D6 replies scored earlier on the development sets before F/G runs. If it does not, the original D6 binary serves the baseline, and the difference is reported before F/G.
+
+## Development-set verification of the frozen sites (done before F/G)
+
+**D6fb (port 5399) reproduces D6 exactly.** All 104 case and Z replies are identical. Y (9/16) and M (25/38) are equal. D6fb is the baseline.
+
+**L1+F1 (port 5397):**
+- **Keyed provisions:** 11 gains over D6 and 0 losses.
+- **Section-level issues covered:** 29 → 37.
+- **Sibling harm:** cases 6 → 7, Z 2 → 2.
+- **Y and M:** equal to D6.
+- **Against L1 alone,** four replies differ (C08, C32, C34, Z64). In C08 the s.38 gain that L1 showed does not appear. F1 frees a meaning slot, and the reorder drops s.38 below the cap. This is noted here and was not acted on. The design stays frozen.
