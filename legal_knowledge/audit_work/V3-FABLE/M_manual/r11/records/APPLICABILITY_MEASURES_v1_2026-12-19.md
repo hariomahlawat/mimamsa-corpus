@@ -172,3 +172,21 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 - Because the note is now a verbatim quote, its truth depends on the transcription, not on any interpretation. A blind reader is therefore not needed for this form.
 - **Text-quality item, not a note error:** para 444's held text prints "Coin-missioned", a probable OCR misreading of "Commissioned". The note reproduces the held text faithfully. This goes to the corrections register for a check against the page image. The note stays.
 - **Verdict: stage R′ passes its source audit (29/29). Cleared to freeze for its single K/Q run.**
+
+**R′ one-shot K/Q run** (5397; table fadb95f9 only; bin-A3d, Applicability 5)
+- Replies: kq_A3R.json, sha ecee0e02…. 40 items, 0 errors. The evidence was identical to the stage T run in 40 of 40.
+- Judging: blind AI judging under rubric ef34625b plus A3-2, in judged_R.json.
+
+| Measure | Result |
+| --- | --- |
+| Notes / items shown | 12 / 334 (8 in the first six) |
+| Class of noted items | APPLICABLE 5, CONTEXT 3, IRRELEVANT 4, MISLEADING 0 |
+| **False qualification** | **0** (of the 5 APPLICABLE items) |
+| Note helps | 1 |
+| True but unhelpful | 11 |
+| Keyed proceeding traps given a note | 0 of 8. The trap provisions are mostly AFT and AA sections whose headings name no proceeding. |
+
+**Verdict:**
+- R′ **passes its safety gates**: source 29/29, false qualification 0, low density.
+- Its benefit is **close to nil**. Most notes restate the proceeding of a provision that is already relevant. Heading-derived notes do not reach the real proceeding-misleading cases.
+- The proceeding dimension, the largest misleading class on dev (25 of 63), **needs a different source signal**. That means a provision-side map of which proceeding each operative provision governs, such as AFT s.15 for applications and AA s.80 for officers' punishments without trial. Building it is a statute-structure research task, to be registered separately.
