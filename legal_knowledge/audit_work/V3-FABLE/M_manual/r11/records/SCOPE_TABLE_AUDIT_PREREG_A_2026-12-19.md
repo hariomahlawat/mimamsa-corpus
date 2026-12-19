@@ -54,3 +54,19 @@ The six errors share one pattern. An officer named in a role is taken as the per
 - **The real person's title is missed:** these are titles the extractor does not recognise as persons, such as "Ex-Naik", "Ex-Havildar", "Recruit" and "Havildar (Clerk)".
 
 **Verdict:** the question side fails too. No A0 or A1 arm may run until both audits pass on new versions, each checked on a new sample or a new question set.
+
+## Question-side audit of person_category.py v2 (sha c7e8efd3…) on sealed set H/P (48 items)
+
+**Reference:** the person category in the sealed H/P keys, written before v2 existed. Opus has not seen H/P. Only item ids and outcomes are reported here.
+
+| Outcome | Items |
+| --- | --- |
+| Agrees with the key | 14 |
+| Wrong category (H03: officer where the key says JCO; a sentence-boundary error, "Lieutenant Colonel. He") | 1 |
+| Commits to one category where the key says the item involves several persons (H08, H11) | 2 |
+| UNKNOWN | 31 (65%) |
+
+- **Wrong-category rate:** 1 of the 15 committed items whose key names a single category = 6.7%. Counting the two commitments on mixed items, it is 3 of 17 = 18%.
+- **Verdict: FAILS** the ≤ 2% gate on either count.
+- **UNKNOWN 65%:** above the 50% line, so the extractor is **inert** under PREREG_A.
+- **Integrity:** the H/P question-side audit is now used up. Any later person-category version needs another question set.
