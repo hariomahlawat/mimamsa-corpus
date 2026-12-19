@@ -246,3 +246,24 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 **Verdict:** the combination is safe and consistent with its parts. The benefit is modest. Most of it comes from the service notes and the single field-punishment warning.
 
 **Candidate for the frozen whole build (notes):** T′+S+R′ (d61ce9a5). Stage X is to follow if it passes.
+
+## S-D (Army-default service demotion), development result (19 December)
+
+**Run:**
+- Binary bin-A3g 5d8b5586. Scope narrowed before scoring: only statutory instruments of a non-Army single service move, never judgments.
+- Replies taken from Opus's out_SD2: 104 items, all matched by question text.
+
+**Original measures against L1+F1, every one identical:**
+- score_ask: cases @6 26, Z @6 52.
+- gate_cz10_v3: C @6 62, Z @6 84.
+- gate_sec2 at 10 and at 6: no keyed gains, no losses. Harm is 7/2 all shown and 6/2 in the first six.
+
+**What moved:**
+- Opus reports 4 replies reordered and 2 Navy or Air Force items leaving the first six (d033 Navy Pension Regulations, d041 AFA p15).
+- No question that names a service changed.
+
+**Y/M:** not run, because the 5399 instance had stopped. S-D reorders only research-reply evidence. Y/M to be run when it is next served.
+
+**Verdict: S-D PASSES its registered gate on the measures run.** It has no keyed loss and no fall on any measure.
+
+**Expected effect:** small on these sets, since only 2 first-six items were displaced. Its value shows on Army problems where Air Force or Navy Act text crowds in (K/Q K04, K09). A re-used K/Q confirmation run is next.
