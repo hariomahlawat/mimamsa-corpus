@@ -190,3 +190,37 @@ From now on, measures use v3. The v1 results stay on record.
 **Verdict under the agreed rule: L2 is not adoptable.** Issue coverage does not improve, although nothing is harmed.
 
 Its value lies in showing provisos of provisions already shown, and the case keys do not measure that. Assessing it needs a reading of the annexe items for correctness and relevance, which is a separate measure to pre-register if L2 is to be reconsidered.
+
+## L3n and L3w: sibling choice by the rank or forum named in the question, scored against D6 on 19 December
+
+- **Term spec:** v1.1, sha a33c6c72, held by Opus.
+- **Ports:** L3n on 5397, L3w on 5399.
+- **New measure:** `gate_sec.py` (sha256 782d8418…), written before L3 results were seen. It identifies the sections actually present in each shown Army Act or Army Rules item, so that a swap within one page is visible.
+- **Result:** the two arms give the same evidence outcome on these sets. L3w's wider rank table changes which replies swap, but not the scores.
+
+| Measure | D6 | L3n / L3w |
+| --- | --- | --- |
+| Cases @3 / @6 (score_ask) | 22 / 26 | 23 / 28 |
+| Z @3 / @6 (score_ask) | 43 / 52 | **42 / 51** |
+| Issues covered (page level, v3) | 46 | 48 |
+| Sibling harm (page level, cases / Z) | 4 / 2 | 4 / 2 (did not fall) |
+| Section level: issues covered | 28 | 31 |
+| Section level: sibling harm (cases / Z) | 6 / 2 | 3 / **3** |
+| Section level: keyed gains / losses | — | C17 s.155, C20 s.27, C25 s.27 / Z05 s.26 |
+
+Fable read the swaps themselves: 15 in L3n, 14 in L3w.
+- **Right:** s.26 to s.27 for officers (C20, C25).
+- **Wrong:** the commonest swap is s.80 (a commanding officer's summary punishment of persons other than officers, JCOs and WOs) to **s.74 (cashiering of officers)**. It occurs in C06, C10, C12, C14, C16, C25, C35, Z27 and Z32, mostly cases about sepoys. s.74 is not in the sibling-harm groups, so neither harm measure counts it.
+- **Questionable:** C17 s.120 (summary courts-martial) to s.119 (district courts-martial), s.85 to s.90, and in L3w only, s.90 to s.80 in C37.
+
+**Verdict: L3n and L3w both fail the gate.**
+- Z falls below D6 on the original measure.
+- Sibling harm does not fall at page level, and rises on Z at section level.
+- Most swaps are wrong. The "nearest unit in the chapter naming a compatible category" rule picks provisions that the retrieval never supported (for example cashiering).
+- Mention of an officer anywhere in a case is taken as the category of the person concerned.
+
+**What a revised L3 would need** (a design note, not adopted):
+- a swap target that is already in the candidate pool or lane;
+- a category taken from the person whose conduct or rights are in question, not from any mention.
+
+L1+L3n and L1+L3w were registered before these results. They are expected to inherit the wrong swaps.
