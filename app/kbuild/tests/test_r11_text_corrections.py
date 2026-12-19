@@ -300,11 +300,11 @@ def test_the_original_passage_rule_is_unchanged_for_uncorrected_pages():
     assert [p["char_end"] - p["char_start"] for p in bs.passages_for(3, long_para)][0] == 2400
 
 
-def test_a_corrected_page_is_cut_at_most_1000_chars_at_line_or_sentence_ends():
+def test_a_corrected_page_is_cut_at_most_530_chars_at_line_or_sentence_ends():
     bs = _bs()
     sentences = " ".join(f"Sentence {i} of a long transcribed paragraph that joins the printed lines." for i in range(60))
     ps = bs.passages_for(5, sentences, **bs.CORRECTED_PAGE_SPLIT)
-    assert len(ps) > 1 and all(p["char_end"] - p["char_start"] <= 1000 for p in ps)
+    assert len(ps) > 1 and all(p["char_end"] - p["char_start"] <= 530 for p in ps)
     assert all(sentences[p["char_end"] - 1] == "." for p in ps[:-1])          # cut after a full stop, not mid-word
     assert all(sentences[p["char_start"]:p["char_end"]].strip() for p in ps)
 
@@ -315,7 +315,7 @@ def test_only_the_corrected_page_gets_the_shorter_passages(corpus):
     files, _ = _convert(corpus["files"], corpus["ids"], _tc([_entry("TC-S", did, sha, page, orig, fixed)]))
     d, base = _derived(files)[did], _derived(corpus["base"][0])
     mine = [p for p in d["passages"] if p["page"] == page]
-    assert len(mine) > 2 and all(p["char_end"] - p["char_start"] <= 1000 for p in mine)
+    assert len(mine) > 2 and all(p["char_end"] - p["char_start"] <= 530 for p in mine)
     assert [p for p in d["passages"] if p["page"] != page] == [p for p in base[did]["passages"] if p["page"] != page]
     assert d["pipeline"]["tools"]["corrected_page_passages"] == real_corpus.CORRECTED_PAGE_PASSAGES_TOOL
     assert len(real_corpus.CORRECTED_PAGE_PASSAGES_TOOL) <= 64
