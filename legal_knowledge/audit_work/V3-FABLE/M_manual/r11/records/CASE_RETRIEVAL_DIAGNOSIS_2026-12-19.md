@@ -161,3 +161,20 @@ Every other condition passes: issue coverage +6 (at least +3 required), no facet
 - Fix: rebuild the index for the next arms and re-score all baselines with it. The frozen version remains on record.
 
 Gains are smaller than the simulation predicted (+6 rather than +20), because Regulations passages take many of the added slots (27% of all shown items).
+
+**Rebuilt index (v3, sha256 ca8bf41e…).** The frozen index's sequential heading scan stopped after Army Rule 171. v3 keeps v1 for rules up to 171 and takes rules 177 to 205 from a scan with a wider window. Rules 84, 172 to 176 and 187 are still not located; rules 172 to 176 include omitted rules.
+
+Re-scored with v3:
+
+| Site | Cases @6 / issues | Z @6 | Sibling harm (cases / Z) |
+| --- | --- | --- | --- |
+| mkr3d | 56 / 46 | 82 | 4 / 1 |
+| D6 | 54 / 46 | 81 | 4 / 2 |
+| L0 | 51 / 45 | 79 | 4 / 2 |
+| L1, all shown items | 64 / 52 | 84 | **6 / 3** |
+
+The verdicts are unchanged:
+- L0 fails.
+- L1 gains six issues with no keyed loss, but sibling harm rises from 4/2 to 6/3, so it fails.
+
+From now on, measures use v3. The v1 results stay on record.
