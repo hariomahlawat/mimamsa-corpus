@@ -288,6 +288,7 @@ function renderResults() {
       const states = [];
       if (p.discovery_only) states.push(chip("warning", "Discovery only", p.source_notice || "This copy is incomplete at source: do not quote it."));
       if (p.page_restricted) states.push(chip("warning", "Page defect recorded", p.restriction_notice || "This page has a recorded text defect: read the original page."));
+      for (const n of p.page_notices || []) states.push(chip("warning", "Page notice", n));
       if (p.completeness_not_verified) states.push(chip("warning", "Completeness not verified", "Quoted from a copy whose completeness has not been verified: check the original for anything missing elsewhere."));
       if (p.ocr) states.push(chip("warning", "OCR", "OCR text: for search only. Quote from the original page."));
       if (p.low_confidence) states.push(chip("warning", "Low OCR confidence"));
@@ -792,7 +793,8 @@ async function showText(tab, vw) {
   for (const pg of data.pages) {
     add(box, h("div.pg-divider", { id: `tp-${pg.page}` }, `Page ${pg.page}`, pg.ocr ? h("span.chip.chip-warning.ocr-note", "OCR text: for search only. Quote from the original page.") : null,
       pg.low_confidence ? h("span.chip.chip-warning.ocr-note", "Low OCR confidence") : null,
-      pg.page_restricted ? h("span.chip.chip-warning.ocr-note", { title: pg.restriction_notice || "" }, "Page defect recorded: do not quote; read the original page") : null));
+      pg.page_restricted ? h("span.chip.chip-warning.ocr-note", { title: pg.restriction_notice || "" }, "Page defect recorded: do not quote; read the original page") : null,
+      (pg.page_notices || []).map((n) => h("span.chip.chip-warning.ocr-note", n))));
     let cursor = 0;
     const sp = !tab.copy && tab.span && pg.page === tab.page && tab.span.end <= pg.text.length ? tab.span : null;
     const parts = sp ? [{ id: null, start: 0, end: sp.start }, { id: null, start: sp.start, end: sp.end, quote: true }, { id: null, start: sp.end, end: pg.text.length }]
@@ -871,7 +873,7 @@ export async function copyCitation(internal) {
     const c = await api(`/api/documents/${encodeURIComponent(tab.docId)}/citation?page=${tab.page}${para ? `&para=${encodeURIComponent(para)}` : ""}`);
     const text = internal ? c.internal_reference : c.legal;
     const ok = await copyText(text);
-    toast(ok ? `${internal ? "Internal reference" : "Legal citation"} copied${c.restriction_notice ? ". " + c.restriction_notice : c.completeness_note ? ". " + c.completeness_note : c.ocr_note && !internal ? ". " + c.ocr_note : ""}` : "Copy was blocked by the browser");
+    toast(ok ? `${internal ? "Internal reference" : "Legal citation"} copied${c.restriction_notice ? ". " + c.restriction_notice : c.page_notices && c.page_notices.length ? ". " + c.page_notices.join(" ") : c.completeness_note ? ". " + c.completeness_note : c.ocr_note && !internal ? ". " + c.ocr_note : ""}` : "Copy was blocked by the browser");
     window.__mimamsaLastCopy = text;
   } catch (e) { toast(e.message); }
 }

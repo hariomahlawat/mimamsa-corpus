@@ -146,6 +146,11 @@ public sealed class DocumentRecord
     /// R1.1 owner direction 18 Dec 2026: defective spans of otherwise quotable pages (QuotationPolicy passage restrictions).
     /// The page stays quotable; QuoteText withholds only these spans.
     public Dictionary<int, List<PassageRestriction>> RestrictedPassages { get; } = new();
+    /// Owner PD-QUAL-ER2008 (19 Dec 2026): fixed notices shown with every display of these pages (QuotationPolicy page notices).
+    public Dictionary<int, List<string>> PageNotices { get; } = new();
+    /// The notices for the given pages, each once, in page order (empty when none).
+    public IReadOnlyList<string> NoticesFor(IEnumerable<int> pages) =>
+        pages.Distinct().OrderBy(p => p).SelectMany(p => PageNotices.TryGetValue(p, out var l) ? l : []).Distinct().ToList();
     /// The page has a withheld passage (shown with SourceCompleteness.PassageWithheldNotice when a quote touches it).
     public bool PageHasWithheldPassage(int page) => RestrictedPassages.ContainsKey(page);
     /// Text of `page` fit to offer as a quotation: `text` (the page text, or an excerpt of it) with every restricted span

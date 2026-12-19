@@ -136,6 +136,7 @@ public static partial class Api
                                    quotable = d.PageQuotable(t.x.Page) && d.AccessMarking is null,
                                    page_restricted = d.RestrictedPages.GetValueOrDefault(t.x.Page)?.Reason,
                                    restriction_notice = d.PageRestrictedOnly([t.x.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
+                                   page_notices = d.NoticesFor([t.x.Page]),
                                    passage_withheld_notice = d.PageHasWithheldPassage(t.x.Page) ? SourceCompleteness.PassageWithheldNotice : null,
                                    passages = d.Passages.Where(ps => ps.Page == t.x.Page).Select(ps => new { id = ps.PassageId, start = t.q.Map(ps.CharStart), end = t.q.Map(ps.CharEnd), para = ps.ParagraphLabel }) });
             return Json(new { doc_id = d.DocId, copy_sha256 = d.CopySha, page_count = d.PageCount, from = a, to = b,
@@ -169,6 +170,7 @@ public static partial class Api
                               permalink, ocr_page = ocr, ocr_note = ocr ? "OCR text: for search only. Quote from the original page." : null,
                               quotation_permitted = d.PageQuotable(page), completeness_note = SourceCompleteness.DiscoveryNotice(d),
                               restriction_notice = d.PageRestrictedOnly([page]) ? SourceCompleteness.RestrictedPageNotice : null,
+                              page_notices = d.NoticesFor([page]),
                               source_completeness = CompletenessDto(d, s, ctx) });
         });
 
@@ -457,6 +459,7 @@ public static partial class Api
                 // R1.1 quotation policy: a page with a recorded defect, and a copy quoted with completeness not verified
                 page_restricted = d.PageRestrictedOnly([p.Page]), completeness_not_verified = d.CompletenessNotVerified,
                 restriction_notice = d.PageRestrictedOnly([p.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
+                page_notices = d.NoticesFor([p.Page]),
                 source_notice = SourceCompleteness.DiscoveryNotice(d),
                 link = $"/d/{Uri.EscapeDataString(d.DocId)}?p={p.Page}&a={p.PassageId}&copy={d.CopySha[..12]}",
             });
