@@ -165,6 +165,33 @@ So the rank move from 24 to 26 in `devret.py` changes nothing the user sees. The
 
 A remedy that addresses the cause without question-specific tuning is a shorter target length on corrected pages only, near the native median of about 530 characters. It would be judged on both CONTROL sets, reported independently.
 
+## E2 (exp18e: corrected-page passages capped at 530 characters; native passages unchanged; port 5397), scored by Fable on 19 December
+
+Comparison is against mkr3d (5396). Each site was queried from its own process.
+
+| Measure | mkr3d | exp18d | E2 | Gate |
+| --- | --- | --- | --- | --- |
+| Y prov@10 / @25 | 9 / 16 | 9 / 16 | 9 / 16 | pass |
+| M prov@10 / @25 | 24 / 39 | 24 / 38 | 25 / **38** | **fail (@25)** |
+| Case studies @3 / @6 | 23 / 27 | 23 / 31 | 23 / 31 | pass |
+| Z @3 / @6 | 43 / 52 | 45 / 52 | 45 / 52 | pass |
+| Set 1 CONTROL (original, of 150) | 75 | 78 | 92 | pass |
+| Set 2 CONTROL (original, of 150) | 82 | 79 | 95 | pass |
+| Set 1 CONTROL (frequency-adjusted, of 124) | 70 | 74 | 80 | pass |
+| Set 2 CONTROL (frequency-adjusted, of 133) | 79 | 76 | 91 | pass |
+| Set 1 LOST (of 126) | 1 | 82 | 99 | reported |
+| Set 2 LOST (of 258) | 17 | 191 | 211 | reported |
+
+**Verdict under the pre-registered gate: E2 fails, on one measure only.** M prov@25 is 38 against 39.
+
+The single cause is M38 s.91, whose flat rank moves from 24 to 29. In the research view, E2 still shows Army Act page 30 (s.91) as the first evidence item for M38, as mkr3d does. So the failing provision is still on screen, as it was for exp18d.
+
+Under the agreed procedure this result goes to the owner. The gate is not relaxed by the agents.
+
+On every other measure E2 is at or above mkr3d, and above exp18d on both CONTROL sets and on LOST.
+
+**Not changed by E2.** The research-view evidence is the same as exp18d's for 102 of 104 items. The three keyed losses persist: C21 para 168, Z40 s.90, Z62 s.137. All the pages involved are native, so corrected-page passage length is not their mechanism (Opus's observation, confirmed by the identical evidence).
+
 ## Limits
 
 - These are token probes, not user questions.
