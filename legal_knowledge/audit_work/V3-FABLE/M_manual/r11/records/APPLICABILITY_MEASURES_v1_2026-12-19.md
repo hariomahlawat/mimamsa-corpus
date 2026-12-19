@@ -335,3 +335,23 @@ The earlier blind sample had already confirmed that 50 of 50 quoted clauses are 
 **Verdict:** stage X **passes**: source 49/50 seeded plus 336/336 attribution, false qualification 0, density within the rule.
 - Its benefit is the largest of the note stages, on the exceptions dimension, which U1 shows is officers' weakest.
 - About 8 in 10 notes are still true but unhelpful.
+
+## Proceeding/forum map, chapter stages C and C2 (19 December)
+
+**C** (table 0c7172d4, 233 notes, every AA and AFT chapter):
+- Dev: 274 notes in 96 of 104 replies; 220 in the first six, about 35% of first-six items.
+- **Ruled density-limited** under A3-3. Most notes restate "Offences" or "Punishments", which the passage already shows. No K/Q run was spent on it.
+
+**C2** (table 84bc272a, 120 notes: AA 91, AFT 29):
+- **Selection rule:** a chapter is noted only when its printed heading names a proceeding, forum or procedural stage, as listed in PREREG_PM.
+- **Refinement before any run, accepted:** "APPLICATION OF …" describes the Act's extent, not an application to a forum, so it does not count.
+- **Chapters selected:** AA IX–XIV and AFT II–V.
+
+**Source audit** (Fable's mechanical self-audit, on all 120 notes, not a sample):
+- **Heading:** every chapter heading is quoted verbatim, and each appears in the body text after the arrangement of sections.
+- **Boundary:** every unit lies between its chapter heading and the next printed chapter heading: 120 of 120.
+  - AA s.169A, printed "2[169A.", lies inside Chapter XIII. A first parse missed the footnote mark.
+
+**Dev density:** 110 notes in 65 of 104 replies; 88 in the first six, which is 14% of first-six items.
+
+**Verdict:** C2 passes its source audit and is cleared for its single K/Q run.
