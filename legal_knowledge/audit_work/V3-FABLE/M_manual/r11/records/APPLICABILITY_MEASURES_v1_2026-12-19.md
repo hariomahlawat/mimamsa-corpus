@@ -105,3 +105,19 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 - Mechanism: a note attaches when the passage merely overlaps the omitted unit's line.
 - Suggested refinement, as a new freeze: attach a T note only when the omitted unit is the passage's main unit, or when the omitted unit's own operative text (not only its cancellation line) is in the passage. Otherwise show it low-key, as "this page also records…".
 - Caveat: only 5 notes, so these rates are indicative.
+
+## A3 T′ (incidental rendering), development audit (19 December)
+
+**Setup:**
+- Build: bin-A3b 23fea73d, Applicability 4, with the same table as T (bd8c812e).
+- Opus reports that the evidence is identical to the control in 104 of 104 replies, and that note density is identical to T.
+
+**What changes:**
+- All 12 unit notes on development questions now begin "The same passage also prints: …".
+- **Fable's mechanical check, a self-audit:** each of the 12 passages does print at least one other, in-force unit. Examples are ss.74 and 77 around the omitted ss.75–76, r.177 under the rr.172–176 line, ss.128–129 around s.127, and rr.26 and others around r.25. So the prefix is true in 12 of 12.
+- The note wording is otherwise unchanged from T.
+
+**Assessment:**
+- T′ changes only how a note is presented. It removes no note and adds none, and it states only something checkable in the passage. It cannot raise false qualification above T's 0, so a separate K/Q run is not needed.
+- T′ does not tell the useful case (field punishment, where the omitted sections are the point) from the incidental cases. In both, the reader sees the same accurate wording. The "true but unhelpful" share is therefore reduced in salience, not in count.
+- **Recommendation:** T′ replaces T as the stage-T rendering. This is a presentation choice, recorded here, with no new gate.
