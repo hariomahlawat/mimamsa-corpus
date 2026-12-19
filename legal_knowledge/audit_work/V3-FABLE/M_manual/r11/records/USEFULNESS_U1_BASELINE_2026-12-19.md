@@ -38,3 +38,8 @@
 - **Exceptions and remedies.** Proviso, saving, appeal and petition provisions are under-retrieved. Stage X notes may help a reader notice them, but the main gap is that they are never retrieved at all.
 - **Courses of action.** The disposal routes (summary disposal, the court-martial types, administrative action) are rarely shown together. This links to the planned proceeding/forum map.
 - **Recall over the first six.** About 70% of needed points are absent from all 10 places, so ranking changes alone cannot close the gap.
+
+**Second reader (a seeded 12 units, 121 item verdicts, judged blind):**
+- Agreement 95%, Cohen's kappa 0.89.
+- Found vs not found agrees in 95% of verdicts. Disagreements split both ways: 3 + 1 were raised by the second reader and 2 lowered.
+- The U1 figures are stable enough to compare arms. Treat differences of 5 items or fewer per dimension as noise.
