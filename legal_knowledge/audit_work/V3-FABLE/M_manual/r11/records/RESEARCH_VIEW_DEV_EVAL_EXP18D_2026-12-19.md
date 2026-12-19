@@ -34,6 +34,55 @@ Other measures:
   - Gains: C01, C12, C16, C19, C27, Z08, Z37.
   - Losses: C21, Z40, Z62.
 
+## Item-level check against the keys (gains and losses within the first six evidence items)
+
+**Gains: seven keyed provisions newly shown.**
+
+| Item | Provision gained |
+| --- | --- |
+| C01 | s.91 |
+| C12 | r.17 |
+| C16 | r.168 |
+| C19 | s.26 |
+| C27 | s.43 |
+| Z08 | s.46 |
+| Z37 | s.34 |
+
+**Losses: three keyed provisions no longer shown.** Opus independently read the same items and found the same swaps, without the keys.
+
+| Item | Lost (keyed) | Replaced by |
+| --- | --- | --- |
+| C21 | Regulations for the Army para 168 (discharge certificate) | s.20 |
+| Z40 | s.90 (deductions from officers' pay) | s.36 |
+| Z62 | s.137 (commissions to examine witnesses) | r.139 |
+
+Each lost provision answers a sub-question in its case. These are user-visible regressions, unlike s.91 in M38.
+
+**Scorer artefact.** The C21 "loss" of r.13 that `score_ask.py` reports is not real. exp18d still shows Army Rules page 9, but the passage starts at sub-rule (2), so the scorer cannot read the rule number.
+
+**Net effect:** seven keyed gains against three keyed losses, within six evidence items per question.
+
+## E1: average passage length pinned to mkr3d's (port 5399, 19 December)
+
+E1 is diagnostic only and was pre-registered.
+
+Opus's start-up logs give the average passage length in tokens: 93.38 on mkr3d and 93.27 on exp18d, a 0.12% difference.
+
+E1 matches exp18d on every measure:
+- Y: 9 / 16.
+- M: 24 / 38.
+- Probes (LOST / CONTROL):
+  - Set 1: 82 / 78.
+  - Set 2: 191 / 79.
+- Frequency-adjusted CONTROL: 74 of 124 (Set 1) and 76 of 133 (Set 2).
+- Cases and Z: identical, with 0 of 104 evidence sets differing from exp18d.
+
+So the global average length does not cause the 78 changed evidence sets.
+
+The remaining candidates (untested) are:
+- the global passage count, through IDF;
+- corrected-page passages taking candidate slots before the research view selects its evidence.
+
 ## Reading
 
 - **On these keys**, exp18d is neutral to mildly positive: +4 at @6 on the case studies, +2 at @3 on Z, and no net loss.
