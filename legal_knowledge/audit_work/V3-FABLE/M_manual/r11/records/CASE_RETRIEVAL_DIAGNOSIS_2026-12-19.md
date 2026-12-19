@@ -423,3 +423,19 @@ V1 runs the same binary and settings as L1+F1. Only the vector file changes: the
 - R4 keeps some of R3's procedure gains (C13 r.116, C18 r.147, C24 r.22, Z63 r.182), but not without losses.
 - Not adoptable. The H/P set stays sealed.
 - Diagnosing why the protection rule did not hold s.47 needs Opus's per-question logs: whether s.47 was in the whole-question top three, and the first-six assembly order.
+
+**R4 mechanism, from Opus's logs; Fable checked the arithmetic.**
+- There was no implementation defect. Protection fired as designed.
+- Both lost provisions ranked 4th among statute items for the whole question, so a top-three rule could not reach them:
+
+| Item | Provision | Before | After |
+| --- | --- | --- | --- |
+| C04 | s.47 | place 4 | place 8 |
+| Z27 | s.84 | place 4 | place 7 |
+
+- Weighting by clause count C does not change the vote-count behaviour:
+  - Under RRF with k = 60, adjacent whole-question ranks differ by C/((60+r)(61+r)), about C/4160 near rank 4.
+  - A single clause vote adds about 1/61.
+  - So for C below about 64, one clause vote outweighs a one-place whole-question lead.
+- **Conclusion:** rank fusion of this kind cannot protect whole-question items from minor-clause votes without a cap on clause contributions. R-arm work is **paused**, and effort moves to precision (A3).
+- **Not yet tested:** a future design in which clause lanes only add items below the whole-question first six, never reorder them.
