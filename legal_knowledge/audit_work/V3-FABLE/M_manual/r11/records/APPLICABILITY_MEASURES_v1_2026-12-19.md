@@ -205,3 +205,23 @@ Shown items marked uncertain (applicability depends on an unstated fact) are rep
 - the applicability measures v1 are reported;
 - a K/Q confirmation run is reported as a re-used run;
 - H/P stays sealed for a frozen whole candidate.
+
+## Pre-registration: S-D (service demotion, PD-A-SVC-01). Fixed before any S-D result (19 December)
+
+**Arm:**
+- Build bin-A3f 8cbb0b73, with ServiceDemote=1 and L1+F1 settings, and no notes.
+- The question's service comes from the app's existing rule, SearchService.QuestionService: a named instrument, then service or rank words, then the meaning-model context, defaulting to Army. This is the rule the provision lane already uses for "other service last". It is accepted because a wrong "navy" or "air force" reading only switches demotion off, which leaves the reference behaviour unchanged.
+- **Residual risk:** a Navy or Air Force question read as Army would demote the right provisions. This is reported from the K/Q traps and the dev questions that name a service.
+- When the service is Army, items from single-service Navy or Air Force documents move below all other items. The order is otherwise stable, and nothing is dropped.
+
+**Gate (all must hold, on the development sets, against L1+F1):**
+1. Original measures (score_ask, gate_cz10_v3, devret Y/M, gate_sec2 at 10 and at 6): **zero keyed losses** at any position, and **no fall** on any measure.
+2. Evidence is identical apart from the moved items. Opus's check is reported.
+3. No question that names a service has a different reply.
+
+**Reported, not gated:**
+- Applicability measures v1 in the first six (irrelevant and misleading per 100), from new pairs judged under rubric ef34625b.
+- Count of Navy and Air Force items leaving the first six.
+- A K/Q confirmation run, labelled **re-used**: the number of service-trap passages remaining in the first six.
+
+**H/P stays sealed for a frozen whole candidate.**
