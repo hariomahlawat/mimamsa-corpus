@@ -314,3 +314,24 @@ The footnote-mark defect is fixed generally: a digit followed by "[" is never re
 The earlier blind sample had already confirmed that 50 of 50 quoted clauses are verbatim and genuine provisos or exceptions.
 
 **Verdict:** stage X (f83856a5) **passes its source audit** and is cleared to freeze for dev density and the single K/Q run.
+
+**Stage X: single K/Q run** (5397; f83856a5 only; bin-A3g, Applicability 5)
+- Replies: kq_A3X.json, sha 18332b7d…, 40 items, 0 errors. The evidence is identical to the reference in 40 of 40.
+- Judgement: blind AI judgement under rubric ef34625b plus A3-2, in judged_X.json.
+
+| Measure | Result |
+| --- | --- |
+| Notes / items shown | 34 / 334 (27 in the first six) |
+| Class of noted items | APPLICABLE 8, CONTEXT 8, MISLEADING 2, IRRELEVANT 16 |
+| **False qualification** | **0** |
+| Note helps | **7**, the highest of any stage |
+| True but unhelpful | 27 |
+| Exception traps shown / noted | 2 / 1. The un-noted one prints its own proviso in the passage, so it is suppressed by design. |
+
+**A3-3:**
+- 8 noted APPLICABLE items, against roughly 45–55 APPLICABLE items expected among 334 shown (dev rate 13–16 per 100). That is well under 50%.
+- The density rule passes.
+
+**Verdict:** stage X **passes**: source 49/50 seeded plus 336/336 attribution, false qualification 0, density within the rule.
+- Its benefit is the largest of the note stages, on the exceptions dimension, which U1 shows is officers' weakest.
+- About 8 in 10 notes are still true but unhelpful.
