@@ -178,3 +178,15 @@ The verdicts are unchanged:
 - L1 gains six issues with no keyed loss, but sibling harm rises from 4/2 to 6/3, so it fails.
 
 From now on, measures use v3. The v1 results stay on record.
+
+## L2: proviso, explanation and exception annexe (port 5398), scored against D6 on 19 December (index v3)
+
+- **Evidence:** identical to D6 on all 104 items, as designed. Every measure in the original gate is therefore unchanged.
+- **Annexe:** 75 items on 48 replies (at most 4 each).
+- **Attachment:** every annexe item is attached to a shown evidence reference. None introduces an unshown provision.
+- **Exception issues** (Act and Rules keyed, cases): 2 of 12 by evidence, and still 2 of 12 with the annexe. The keyed exceptions belong to provisions that are not shown at all, so an annexe limited to shown provisions cannot reach them.
+- **Presentation:** only about 21 of the 75 annexe passages begin with the drafting marker. The rest are passages containing a marker line further down; for example, some begin with a section heading such as "119. Powers". The annexe should show the text from the marker line.
+
+**Verdict under the agreed rule: L2 is not adoptable.** Issue coverage does not improve, although nothing is harmed.
+
+Its value lies in showing provisos of provisions already shown, and the case keys do not measure that. Assessing it needs a reading of the annexe items for correctness and relevance, which is a separate measure to pre-register if L2 is to be reconsidered.
