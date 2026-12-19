@@ -13,6 +13,9 @@ public sealed class SearchIndex
     /// (SearchExperiment, refused with activation) once at start-up, before any query.
     public static double B { get; private set; } = DefaultB;
     public static void SetExperimentalB(double b) => B = b;
+    /// Development-only diagnostic: when set, passage BM25 divides by this average passage length instead of the index's own.
+    public static double? ExperimentalAvgLen { get; private set; }
+    public static void SetExperimentalAvgLen(double? avgLen) => ExperimentalAvgLen = avgLen;
     internal readonly record struct Posting(int P, int[] Pos);
 
     public IReadOnlyList<Passage> Passages => _passages;
@@ -210,5 +213,5 @@ public sealed class SearchIndex
 
     public double Idf(int df) => Math.Log(1 + (N - df + 0.5) / (df + 0.5));
 
-    public double TfNorm(int tf, int p) => tf * (K1 + 1) / (tf + K1 * (1 - B + B * LenOf(p) / AvgLen));
+    public double TfNorm(int tf, int p) => tf * (K1 + 1) / (tf + K1 * (1 - B + B * LenOf(p) / (ExperimentalAvgLen ?? AvgLen)));
 }

@@ -266,6 +266,8 @@ var agentExp = Mimamsa.Web.AgentExperiment.From(k => conf[k], activationConf);
 if (!agentExp.IsDefault) Console.WriteLine("research agent EXPERIMENT (development only): " + agentExp);
 var bm25B = Mimamsa.Web.SearchExperiment.Bm25B(k => conf[k], activationConf);
 if (bm25B != Mimamsa.Core.Search.SearchIndex.DefaultB) { Mimamsa.Core.Search.SearchIndex.SetExperimentalB(bm25B); Console.WriteLine($"passage search EXPERIMENT (development only): BM25 b {bm25B}"); }
+var bm25AvgLen = Mimamsa.Web.SearchExperiment.Bm25AvgLen(k => conf[k], activationConf);
+if (bm25AvgLen is { } avgLenX) { Mimamsa.Core.Search.SearchIndex.SetExperimentalAvgLen(avgLenX); Console.WriteLine($"passage search EXPERIMENT (development only): BM25 average passage length {avgLenX.ToString(System.Globalization.CultureInfo.InvariantCulture)}"); }
 var agentManual = agentImproved && Api.Manual is not null ? MimlNavigation.FromPrivateUnits(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
 // R1.1: the assistant also finds provisions by meaning (bge-m3, held locally, pinned by SHA-256 with its tokenizer). Off unless a
 // model is configured. A site uses a vector file prepared on a build machine (--build-meaning) and pinned by SHA-256, for the
@@ -446,6 +448,9 @@ log.LogInformation("generation {Gen} loaded: {Docs} documents, {Passages} passag
 if (research is not null)
     log.LogWarning("V3 research layer ON (research leads, not legal authority): evidence states {Evidence}, treatment feed {Treatments}, MIML locators {Miml}, MIML text path not enabled",
         research.Evidence is null ? "off" : "loaded", ResearchSurface.TreatmentFeedState, research.Locators is null ? "off" : "loaded");
+log.LogInformation("passage BM25: b {B}, index average passage length {AvgLen}{Override}", Mimamsa.Core.Search.SearchIndex.B,
+    index.AvgLen.ToString("R", System.Globalization.CultureInfo.InvariantCulture),
+    Mimamsa.Core.Search.SearchIndex.ExperimentalAvgLen is { } ov ? " (EXPERIMENT override " + ov.ToString(System.Globalization.CultureInfo.InvariantCulture) + ")" : "");
 log.LogInformation("text store: {Kind}{Path}", generation.Text.Kind, generation.Text.StorePath is { } tpath ? " at " + tpath : "");
 log.LogInformation("start-up phases: generation load and re-hash {LoadMs} ms, index build {IndexMs} ms, hybrid {HybridMs} ms, process {ProcMs} ms",
     generationLoadMs, indexBuildMs, hybridMs, (long)(DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds);
