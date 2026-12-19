@@ -267,6 +267,17 @@ if (!agentExp.IsDefault) Console.WriteLine("research agent EXPERIMENT (developme
 var bm25B = Mimamsa.Web.SearchExperiment.Bm25B(k => conf[k], activationConf);
 if (bm25B != Mimamsa.Core.Search.SearchIndex.DefaultB) { Mimamsa.Core.Search.SearchIndex.SetExperimentalB(bm25B); Console.WriteLine($"passage search EXPERIMENT (development only): BM25 b {bm25B}"); }
 var bm25AvgLen = Mimamsa.Web.SearchExperiment.Bm25AvgLen(k => conf[k], activationConf);
+var provExp = Mimamsa.Web.SearchExperiment.Provision(k => conf[k], activationConf);
+if (provExp.Mode != Mimamsa.Core.Search.ProvisionIndex.StatisticsMode.Global)
+{
+    Mimamsa.Core.Search.ProvisionIndex.SetExperimentalStatistics(provExp.Mode, provExp.Reference);
+    Console.WriteLine($"provision lookup EXPERIMENT (development only): statistics {provExp.Mode}" + (provExp.Reference is { } r0 ? $", reference {r0.Count} units" : ""));
+}
+if (provExp.MeaningReference)
+{
+    Mimamsa.Core.Search.SearchService.SetExperimentalMeaningReference(provExp.Reference);
+    Console.WriteLine($"provision meaning EXPERIMENT (development only): only the {provExp.Reference!.Count} reference units take part");
+}
 if (bm25AvgLen is { } avgLenX) { Mimamsa.Core.Search.SearchIndex.SetExperimentalAvgLen(avgLenX); Console.WriteLine($"passage search EXPERIMENT (development only): BM25 average passage length {avgLenX.ToString(System.Globalization.CultureInfo.InvariantCulture)}"); }
 var agentManual = agentImproved && Api.Manual is not null ? MimlNavigation.FromPrivateUnits(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
 // R1.1: the assistant also finds provisions by meaning (bge-m3, held locally, pinned by SHA-256 with its tokenizer). Off unless a
@@ -296,6 +307,11 @@ if (args.Length >= 2 && args[0] == "--build-meaning")
     return 0;
 }
 var agentProvisionIndex = provisionIndex is null && agentLane ? ProvisionIndex.Build(index, false) : null;
+if (provExp.UnitsDump is { } dumpPath && (provisionIndex ?? agentProvisionIndex) is { } dumpPix)
+{   // development only: this generation's provision unit ids, the reference list for another instance's D2a/D2b
+    File.WriteAllLines(dumpPath, dumpPix.Units.Select(u => u.Id));
+    Console.WriteLine($"provision units DIAGNOSTIC (development only): {dumpPix.Units.Count} unit ids written to {dumpPath}");
+}
 IProvisionMeaning? agentMeaning = MeaningFor(provisionIndex ?? agentProvisionIndex, generation.GenerationId);
 var search = new SearchService(index, HiddenVia(appBox))
 {

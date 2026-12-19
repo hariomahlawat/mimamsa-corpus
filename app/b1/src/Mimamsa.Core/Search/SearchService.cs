@@ -339,7 +339,13 @@ public sealed partial class SearchService
     }
 
     IEnumerable<(int Unit, double Score)> OwnLawByMeaning(IProvisionMeaning meaning, IReadOnlyList<ProvisionUnit> units, string question, string? service) =>
-        OwnLawFirst(meaning.TopK(question, MeantDepth, u => MayLead(units[u], _docHidden)), x => _ix.Service[units[x.Unit].Doc], x => GeneralCode(units[x.Unit].Doc), service);
+        OwnLawFirst(meaning.TopK(question, MeantDepth, u => MayLead(units[u], _docHidden) && (ExperimentalMeaningReference?.Contains(units[u].Id) ?? true)),
+                    x => _ix.Service[units[x.Unit].Doc], x => GeneralCode(units[x.Unit].Doc), service);
+
+    /// R1.1 diagnostic D2b (development only): when set, only units in this reference set (another generation's unit ids)
+    /// take part in the meaning ranking; the lexical lookup is unaffected.
+    public static IReadOnlySet<string>? ExperimentalMeaningReference { get; private set; }
+    public static void SetExperimentalMeaningReference(IReadOnlySet<string>? reference) => ExperimentalMeaningReference = reference;
 
     /// The Act or Rules provisions next closest in meaning that the passages shown do not include: a list of headings to look at, not evidence.
     /// On development questions three of them held the expected provision for 24 of 71 questions whose passages missed it.

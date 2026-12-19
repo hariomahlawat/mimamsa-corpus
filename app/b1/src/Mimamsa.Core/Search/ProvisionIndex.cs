@@ -68,7 +68,56 @@ public sealed partial class ProvisionIndex
     readonly Dictionary<string, List<int>> _post = new(StringComparer.Ordinal);
     readonly List<ProvisionCrossRef> _refs = new();
     List<ProvisionCrossRef>[] _out = Array.Empty<List<ProvisionCrossRef>>(), _in = Array.Empty<List<ProvisionCrossRef>>();
-    double _avg = 1;
+
+    /// R1.1 provision-lookup statistics experiments (development only; Opus/Fable pre-registration D2a and D3, 19 Dec 2026).
+    /// The lexical lookup weights words by BM25 statistics taken over every unit (unit count, unit document frequency,
+    /// average unit length), so units added to one instrument (better-split corrected Rules) reorder another's sections.
+    ///   Global      the frozen behaviour: statistics over all units.
+    ///   Reference   D2a, a diagnostic: statistics over a fixed reference set of unit ids (another generation's units);
+    ///               every unit is still scored.
+    ///   Instrument  D3: statistics within each unit's own instrument, so no instrument's units change another's order.
+    public enum StatisticsMode { Global, Reference, Instrument }
+    public static StatisticsMode ExperimentalStatistics { get; private set; } = StatisticsMode.Global;
+    public static IReadOnlySet<string>? ExperimentalReference { get; private set; }
+    public static void SetExperimentalStatistics(StatisticsMode mode, IReadOnlySet<string>? reference)
+    {
+        if (mode == StatisticsMode.Reference && reference is null) throw new ArgumentException("the Reference mode needs a reference unit set");
+        ExperimentalStatistics = mode; ExperimentalReference = reference;
+    }
+    /// BM25 scores of the units holding any query term. Global is the frozen arithmetic; Reference and Instrument take the
+    /// unit count, unit document frequency and average length over the reference units or over the unit's own instrument.
+    internal static Dictionary<int, double> Score(IReadOnlyList<string> terms, IReadOnlyDictionary<string, List<int>> post,
+        IReadOnlyList<IReadOnlyDictionary<string, int>> tf, IReadOnlyList<int> len, IReadOnlyList<string> docOf, IReadOnlyList<string> ids,
+        StatisticsMode mode, IReadOnlySet<string>? reference, Action<int, string>? matched = null)
+    {
+        int n = len.Count; double avg = n == 0 ? 1 : len.Average();
+        bool[]? inRef = null; Dictionary<string, (int N, double Avg)>? byDoc = null;
+        if (mode == StatisticsMode.Reference)
+        {
+            inRef = ids.Select(id => reference!.Contains(id)).ToArray();
+            var l0 = len.Where((_, i) => inRef[i]).ToList(); n = l0.Count; avg = l0.Count == 0 ? 1 : l0.Average();
+        }
+        else if (mode == StatisticsMode.Instrument)
+            byDoc = Enumerable.Range(0, len.Count).GroupBy(i => docOf[i], StringComparer.Ordinal)
+                              .ToDictionary(g => g.Key, g => (g.Count(), g.Average(i => (double)len[i])), StringComparer.Ordinal);
+        static double Idf(int count, int df) => Math.Log(1 + (count - df + 0.5) / (df + 0.5));
+        var sc = new Dictionary<int, double>();
+        foreach (var t in terms)
+        {
+            if (!post.TryGetValue(t, out var l)) continue;
+            double idf = Idf(n, inRef is null ? l.Count : l.Count(u => inRef[u]));
+            var dfByDoc = byDoc is null ? null : l.GroupBy(u => docOf[u], StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
+            foreach (var u in l)
+            {
+                double w = idf, a = avg;
+                if (byDoc is not null) { var (dn, da) = byDoc[docOf[u]]; w = Idf(dn, dfByDoc![docOf[u]]); a = da; }
+                int f = tf[u][t];
+                sc[u] = sc.GetValueOrDefault(u) + w * f * (K1 + 1) / (f + K1 * (1 - B + B * len[u] / a));
+                matched?.Invoke(u, t);
+            }
+        }
+        return sc;
+    }
 
     public IReadOnlyList<ProvisionUnit> Units => _units;
     public int Count => _units.Count;
@@ -133,7 +182,6 @@ public sealed partial class ProvisionIndex
             if (pi._units.Count > before) structure[d] = structure[d] with { State = "split", Units = pi._units.Count - before };
         }
         pi.Catalog = new ProvisionCatalog(pi._units, structure);
-        pi._avg = pi._len.Count == 0 ? 1 : pi._len.Average();
         pi.LinkReferences(ix, raw);
         return pi;
     }
@@ -160,19 +208,9 @@ public sealed partial class ProvisionIndex
         var expansion = options?.Expansion ?? Array.Empty<string>();
         var added = expansion.SelectMany(Terms).Distinct().Where(t => !own.Contains(t)).ToList();
         var qt = own.Concat(added).ToList();
-        var sc = new Dictionary<int, double>();
         var matched = new Dictionary<int, List<string>>();
-        foreach (var t in qt)
-        {
-            if (!_post.TryGetValue(t, out var l)) continue;
-            double idf = Math.Log(1 + (_units.Count - l.Count + 0.5) / (l.Count + 0.5));
-            foreach (var u in l)
-            {
-                int f = _tf[u][t];
-                sc[u] = sc.GetValueOrDefault(u) + idf * f * (K1 + 1) / (f + K1 * (1 - B + B * _len[u] / _avg));
-                (matched.TryGetValue(u, out var m) ? m : matched[u] = new()).Add(t);
-            }
-        }
+        var sc = Score(qt, _post, _tf, _len, _units.Select(u => u.DocId).ToList(), _units.Select(u => u.Id).ToList(),
+                       ExperimentalStatistics, ExperimentalReference, (u, t) => (matched.TryGetValue(u, out var m) ? m : matched[u] = new()).Add(t));
         var lexical = sc.OrderByDescending(x => x.Value).ThenBy(x => x.Key).Select(x => x.Key).ToList();
         var order = lexical.Select(u => (u, s: sc[u])).ToList();
         Dictionary<int, int>? semRank = null;
