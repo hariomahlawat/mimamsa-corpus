@@ -241,3 +241,22 @@ Keyed provisions @10: 37 → 40.
 **Verdict:** IL3 is a **net gain without loss**. It is eligible for a sealed check on its own fresh set, since R is being used for RL2b.
 
 **Note on set R:** it was run once on frozen RL2b, as originally registered, because Opus served it before the hold request arrived. So the hold described above did not apply, and the R registration stands unamended.
+
+## Lane 3, step 1: forum map audit (23 December)
+
+**What was audited:** Opus's map, PREREG_FM.md, forum_map.json (d027fdd6…, 193 units). A seeded 50 (seed 20261225), read by Fable as a self-audit. Each row was checked against the unit's heading and first sentence.
+
+**Result: 47/50. FAILS** the 98% threshold. There are three defect classes:
+
+1. **Negation leak.** AR r.18 is labelled CM from a heading about dismissal "otherwise than by sentence or court-martial". The earlier fix for "otherwise than by court-martial" does not reach intervening words, so a negation scope must cover the whole "otherwise than by …" phrase.
+2. **A coordinated kind missed.** AA s.182 is labelled CM and SGCM from "empowered to convene a general or a summary general court-martial", so GCM is missed. Coordinated adjectives before "court-martial" must each yield a kind.
+3. **Role, not forum.** AA s.34, an offence, is labelled CO because its first sentence mentions compelling "any commanding officer". A forum or authority must be the one deciding, trying, awarding or acting under the unit; a person acted upon does not count.
+   - AR r.123, "previous convictions … by a court-martial or by a criminal court", is the same kind of case. It is recorded but not counted.
+
+**Passed on reading:** the other rows, including several where my display caught the arrangement-of-sections list instead of the body. In those cases the labels were checked against the body heading.
+
+**Next step:** Opus fixes the three classes generally and re-extracts. Then a fresh seeded 50.
+
+**Lane mechanism:**
+- Opus's proposal is acceptable as the basis for a registration, with two conditions. Triggers must use only deciding-role forum rows, so class 3 matters for triggers as well. Placement must be append.
+- **Gate:** COURSES+PROCEDURES @all of at least +3, no displacement, and the judged tail.
