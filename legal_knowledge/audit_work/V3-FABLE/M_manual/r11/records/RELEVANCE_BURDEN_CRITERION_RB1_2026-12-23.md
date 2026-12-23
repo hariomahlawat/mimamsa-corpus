@@ -41,3 +41,24 @@ RL2b and IL3 were judged on sealed sets R and S before the irrelevant flag exist
 2. **XRa and XRb are unaffected.** They add no passages (table hygiene and a note) and pass their own rules on dev.
 3. **Sealed set W stays unrun.** An arm goes to W only after it meets RB1 on dev. RB1 replaces the irrelevance rule in the W plan (Amendment 2).
 4. **Direction for mechanisms (Opus owns the design).** The evidence points to selection, not volume: add only when the added provision bears on the question's own terms, and cap additions at one or two. Fable will judge any such arm against RB1.
+
+## RB1 v1.1 (23 December, later): two gaps closed, both tightening
+
+Opus accepted RB1 and pointed out two gaps, with mechanical measurements (median main-list characters per question on dev). No arm has been judged under RB1 since it was set, and no threshold is loosened.
+
+| Arm | Against its own control | Against CAND-3 |
+| --- | --- | --- |
+| IL3 | +10.1% | +10.1% |
+| A1x | +8.4% | +19.3% |
+| B1g | +14.0% | +25.5% |
+| LC1 | +29.3% | not measured |
+| XRc2 | 0.0% | not measured |
+| XRa / XRb | −1.3% | not measured |
+
+**Gap 1, cumulative burden.** RB1-3 compared an arm with its immediate control, so successive arms could each add 10%. **RB1-3 now has two limbs, both required:** no more than 10% over the immediate control, and no more than 10% over the fixed anchor CAND-3 (the frozen build). IL3 alone is at +10.1% against the anchor. So in practice **any further addition must go under the collapsed heading**, and IL3 itself sits fractionally over the limit.
+
+**Gap 2, the median hides rare firing.** An arm that fires on fewer than half the questions shows 0% (XRc2). **RB1-3 adds a third limb:** over the questions the arm changes, the median main-list rise is reported and must be no more than 20%.
+
+B1g and LC1 also fail RB1-3 on the original limb.
+
+**For the owner (PD-RB1-01).** IL3 was approved by exception as a development candidate before RB1 existed. At +10.1% against the anchor it uses the whole main-list allowance and is 0.1 point over. Options: accept IL3 in the main list as the one permitted addition; or move IL3's rules under the collapsed heading too. Fable's recommendation: move them under the heading unless IL3 meets RB1-1 when its precision is measured.
