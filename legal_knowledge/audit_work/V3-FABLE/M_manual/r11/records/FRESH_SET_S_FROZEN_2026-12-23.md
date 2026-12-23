@@ -204,3 +204,14 @@ Opus's runs under PREREG_XR. Reach is by DEV-REACH v1.1. Judging was blind and A
   - When a carried provision has its own limitation, exception or proviso edge to a held provision that is not shown, carry that too (one further step, within the same cap), or else do not carry it.
   - Exclude carry items whose provision is already shown (the 21 duplicates).
   - No question-specific rule is involved.
+
+### XRc2 on dev, 23 December: PASS
+
+XRc2 is XRc with the general correction: a carried provision brings its own limitation, exception or proviso target (one further step, same cap) or is not carried, and items whose provision is already shown are excluded.
+
+- Against C5: prefix identical; fires 25/104; 36 items added; median 690 added characters where it fires; 1 duplicate.
+- Reach @all 50 → 52, keyed 54 → 56, no losses.
+- Blind judgement (12 cases, 124 items): +4 gained, 0 lost; misleading 2 against 2.
+- s.69 is carried four times, each time followed by s.70 (Opus's mechanical check).
+
+The 197A safeguard on dev is therefore XRa + XRb + XRc2. It still needs a fresh sealed check before adoption.

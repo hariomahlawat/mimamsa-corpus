@@ -505,3 +505,27 @@ Opus's runs under PREREG_B1_A1 and the PREREG_XR correction. Controls: C6 (CAND-
 - **Selection for judging.** B1g stands for approach B (B1ga adds nothing over it; B1a is weak). A1x stands for approach A: it uses only the audited reference classes and gains nearly as much as A1 with 43% fewer items. A1's operative part rests on the class that failed audit.
 - **Efficiency (points per 1,000 added characters, total):** XRc2 about 0.12; A1x about 0.05; B1g about 0.03. RL2b was about 0.07 and LC1 about 0.03.
 - B1g's 18 text duplicates are 8.9% of its items, inside the ≤10% rule.
+
+### Blind judgement of B1g, A1x and XRc2 on dev, 23 December
+
+Two blind judges per arm, sides randomised, places 7 onwards, against the arm's control (AI judgement, not legal review). Only cases whose lists differ are judged.
+
+| Arm | Cases / items judged | Gains / losses | Misleading (arm v base) | Extra passages seen | Of those, irrelevant |
+| --- | --- | --- | --- | --- | --- |
+| B1g (vocabulary) | 39 / 412 | +7 / 0 | **5 v 4** | 110 | 92 (84%) |
+| A1x (relations) | 31 / 324 | +8 / 0 | 4 v 4 | 70 | 59 (84%) |
+| XRc2 (safeguard carry) | 12 / 124 | +4 / 0 | 2 v 2 | 13 | 10 (77%) |
+
+For comparison, the base tail itself is judged about 78–80% irrelevant in these same packets.
+
+**Verdicts on dev.**
+- **XRc2 passes.** Its earlier fault (a carried provision shown without its own limit) is gone: no misleading difference, no losses. With XRa and XRb it completes the 197A safeguard.
+- **A1x passes on gains and misleading.** Its added passages are mostly irrelevant to the question asked.
+- **B1g does not pass: misleading is higher by one.** The extra flag is an Air Force passage brought in by the added glossary search on an Army question. The added search does not go through the service handling (S-D2 demotion and note) that the main list has. That is a general fault, with a general fix.
+
+**The irrelevance problem is common to every appended lane.** RL2b, LC1, A1x, B1g and XRc2 all add material that is 77–94% irrelevant to the particular question, close to the base tail's own rate. The plan registered for set W allows at most 25% irrelevant additions. On this evidence no arm as built would meet it.
+
+**Consequences (no gate is changed here).**
+1. B1 must apply the same service handling to its added results before it can go to W.
+2. A and B should put their additions in a separate collapsed field (as designed for LC1-H), so that the main list's reading burden is unchanged.
+3. The 25% rule for W stands unless the owner amends it before any W run. The option for the owner is recorded as PD-W-01: judge added material against the base tail's own irrelevance rate, not against a fixed 25%.
