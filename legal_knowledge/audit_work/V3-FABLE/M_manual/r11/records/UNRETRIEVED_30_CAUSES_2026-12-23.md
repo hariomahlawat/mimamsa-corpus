@@ -42,3 +42,17 @@ On CAND-3, **all 403 of 403 agent queries are verbatim fragments of the question
 4. **Missing source.** r.172's former text could be acquired from a historical edition, but only as a superseded and qualified historical source.
 
 **Do not tune to these 30 items.** Any remedy is judged on unseen sets.
+
+## Update (23 December, later): indexing suspicion not confirmed. Reclassified as query formulation.
+
+**Opus's exact index check (C4 server, /api/provision):** all seven units are present with correct headings and none is omitted. The seven are s.9, s.25, s.153, r.205, r.17, AFT s.1 and AFT s.2.
+
+| Unit | In the k=20 retrieval for its own cases | Why it fell short |
+| --- | --- | --- |
+| s.25, r.205 | 0 of 403 queries | Their stems do match the C28 queries. But the queries are 829- and 866-character narratives, and the lane head goes to units matching more of the narrative's words (s.90, s.91, para 533). |
+| s.153 | 0 of 403 queries | Not checked further |
+| r.17 | 26 queries | My packet's garbled body text was my own extraction, not the index |
+
+- s.25 and r.205 therefore fail through **lexical dilution by the verbatim-narrative queries**.
+
+**Revised primary causes:** absent legal relationship 18; vocabulary 8; **query formulation (dilution) 3**; missing source 1; **indexing 0**.

@@ -154,3 +154,33 @@ The owner confirmed PD-IL3-01 directly for development, with the failed verdict 
   - the BURDEN v1 measures;
   - the judged tail, with misleading and irrelevant;
   - then fresh set W.
+
+### RT1 audit (Fable self-audit, 23 December): PASS for exception, proviso and limitation; FAIL as an operative/incidental classifier
+
+**Extractor:** rt1_extract.py 338dc870 → rt1_edges.jsonl d0c7447c. It found 425 edges:
+
+| Class | Edges |
+| --- | --- |
+| Incidental | 286 |
+| Operative | 123 |
+| Exception | 7 |
+| Limitation | 7 |
+| Proviso | 2 |
+
+**Sample:** RT1_AUDIT_SAMPLE_50 (seed 20261223). It holds all 16 exception, proviso and limitation edges and 34 random others, each read against its cue in the referrer's own text.
+
+**Exception, proviso and limitation: 16/16 correct.** These include:
+- r.197A → s.69 (exception);
+- AA s.69 → s.70 (limitation);
+- r.22 → r.180 and r.22 → s.120 (proviso);
+- AFT s.30 → s.19 (exception) and s.30 → s.31 (limitation);
+- s.9 → s.3 ("notwithstanding");
+- r.147A → r.147.
+
+These are the classes SG1b and XR1 use, so **SG1b and XR1 may proceed.**
+
+**Operative versus incidental: not reliable.**
+- **Clear misses of the operative "under" cue:** s.91 → s.89, and r.166 → s.168 and → s.169 ("under the provision of section").
+- **"Manner", "as provided", "as required" and "complying with" references,** which are classed incidental but carry real procedural dependence. Examples: r.68 → r.62 and r.64; s.79 → s.85; r.154 and r.44 → s.130; r.136 → r.34; rr.42 and 43 → rr.41 and 42.
+- **Consequence:** the strict operative-only IL table (**XRs**, 73 → 54 links) must **not** proceed; it already drops genuine links such as r.17 → s.20. The **wide SG1a table** (it drops only the exception or proviso citations r.197A → s.69 and r.22 → s.120) is acceptable.
+- **If an operative-only use is wanted later,** the operative cues must be widened ("under the provision of", "in the manner laid down in", "as provided by", "as required by", "after complying with") and re-audited.
