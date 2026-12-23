@@ -138,16 +138,17 @@ public static partial class Api
             var q = b?["question"] is JsonValue qv && qv.TryGetValue<string>(out var qs) ? qs.Trim() : "";
             if (q.Length is < 3 or > 1000) return Json(new { error = "question must be 3 to 1000 characters" }, 400);
             var ix = s.Search.Index;
-            var notQuotable = new HashSet<string>(StringComparer.Ordinal);
+            var notQuotable = new UnquotedInstruments();
             var candTrace = CandidateLog.Path is null ? null : new List<object>();   // D1 diagnostic (development only)
             IReadOnlyList<Mimamsa.Core.Generation.Passage> Retrieve(string query, int k)
             {
+                notQuotable.NextQuery();
                 // statute lane (provision index) then plain passage ranking; the same admission rule for both (review B1)
                 bool Admit(int pi)
                 {
                     var d = ix.Docs[ix.DocOf(pi)];
                     if (s.BoundaryExcluded(ctx, d.DocId, d.CopySha)) return false;
-                    if (!(d.QuotingPermitted && d.AccessMarking is null) && !AgentDiscoveryAllowed(d)) { notQuotable.Add(d.DocId); return false; }
+                    if (!(d.QuotingPermitted && d.AccessMarking is null) && !AgentDiscoveryAllowed(d)) { notQuotable.Refused(d.DocId, ix.Passages[pi].Page); return false; }
                     return true;
                 }
                 s.Search.AgentTrace?.Clear();
@@ -208,8 +209,10 @@ public static partial class Api
                         disclosures.Add(sb.Text);
                 }
             }
-            if (notQuotable.Count > 0)
-                disclosures.Add($"{notQuotable.Count} matching document(s) were not used because their text may not be quoted or excerpted here (for example OCR-derived, incomplete at source or marked); open them from search to read the source.");
+            // the official ones are named and linked (re-checked now: visible, not excluded); the rest stay a count
+            var unquoted = notQuotable.Named(id => s.VisibleDocument(id) is { } ud && !s.BoundaryExcludedNow(ctx, ud.DocId, ud.CopySha) ? ud : null);
+            if (notQuotable.Count > unquoted.Count)
+                disclosures.Add($"{notQuotable.Count - unquoted.Count} {(unquoted.Count > 0 ? "other " : "")}matching document(s) were not used because their text may not be quoted or excerpted here (for example OCR-derived, incomplete at source or marked); open them from search to read the source.");
             await s.Identity.AuditAsync(p.UserId, "research_ask", rc.ResponseId, $"evidence {evidence.Count} synthesis {synthState}");
             // D1 diagnostic (development only): what the reply actually carries, after the delivery barrier
             if (candTrace is not null)
@@ -243,6 +246,11 @@ public static partial class Api
                 weak_match = host.NoticesEnabled && s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? Mimamsa.Core.Search.SearchService.WeakMatchText : null,
                 also_close = s.Search.AlsoClose(ans.Question, evidence.Select(e => (e.DocId, e.Page, e.Start, e.End))).Where(u => s.VisibleDocument(u.DocId) is not null)
                     .Select(u => new { doc_id = u.DocId, title = u.DocTitle, kind = u.Kind, number = u.Number, heading = u.Heading, page = u.StartPage, link = $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.StartPage}" }),
+                unquoted_instruments = unquoted.Count == 0 ? null : new
+                {
+                    note = UnquotedInstruments.Note,
+                    items = unquoted.Select(u => new { doc_id = u.DocId, title = u.Title, issue_date = u.IssueDate, page = u.Page, why = u.Why, link = $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.Page}" }),
+                },
                 service_note = host.NoticesEnabled && s.Search.ServiceNotStated(ans.Question, evidence.Select(e => e.DocId)) ? Mimamsa.Core.Search.SearchService.NoServiceText : null,
                 code_change_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.Text,
                 unread_pages = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.Unread(evidence.Select(e => e.DocId).Distinct().Select(s.VisibleDocument).OfType<Mimamsa.Core.Generation.DocumentRecord>()),
