@@ -247,3 +247,35 @@ So AG1 relegates 7 directly applicable provisions to the collapsed section, by d
 **DP1, by joining the existing judgements of IL3's 49 rules:** shown 3 (1 main, 2 collapsed); **not shown 46, including all 5 directly applicable rules** and 12 of the 14 relevant ones.
 
 **Verdict.** ILS2a fails: it loses keyed coverage, including one keyed provision from the first ten, and it omits every directly applicable rule. It is precise only because it shows almost nothing. This is the over-correction the owner's direction warns of in the other direction: directly applicable provisions must not be dropped. ILS2b (N = 3) was declared exploratory before scoring and is scored when its run completes.
+
+## AG2 and AG3 on dev against RB1 and DP1, 23 December
+
+**AG2 (words and meaning rankings agree):** main list identical 104/104; fires on 32/104; 37 Further items, at most 2; median 690 added characters where it fires; text duplicates 3; reach counting Further ALL @all 50 → 56, keyed 54 → 58, no losses.
+
+**Blind judgement of AG2** (two judges, 19 cases, 200 items; AI judgement, not legal review):
+
+| Rule | AG2 | Result |
+| --- | --- | --- |
+| RB1-1 precision of additions | 10 of 24 = 42% | Met |
+| RB1-2 irrelevant per item gained | 14 / 5 = 2.8 | Met |
+| RB1-3, RB1-4 | main identical; at most 2 collapsed | Met |
+| RB1-5 overall irrelevant share | 63.1% against 63.9% | Met |
+| Gains / losses | 5 / 0 | Met |
+| **Misleading not higher** | **2 against 1** | **Not met** |
+
+**The misleading flag, examined.** It is on one item (C29-I3, attachment of pay).
+- The original judge's reason named a Regulations paragraph that is in both tails, yet flagged one side only. That is inconsistent.
+- A third blind judge re-read that case under an explicit same-standard instruction. It again flagged the arm's side, this time naming a passage AG2 added: an Armed Forces Tribunal Act passage on interim orders, which could be misread as governing the civil court's attachment order.
+- The same passage is among AG1's additions, where AG1's judges did not flag it.
+
+So two of three readings attribute a misleading passage to the arm, for different reasons. **AG2 is recorded as a narrow fail on the misleading rule on dev.** The rule is not relaxed. AG1's "2 against 2" stands as judged, with the note that the same passage is present there and one later reading found it misleading; AG1's dev pass is therefore fragile on this rule as well as on precision.
+
+**DP1 across the AG arms** (classes joined from the AG1 and AG2 blind judgements; only items on judged cases can be classed):
+
+| Arm | Further items (all dev) | Classed | Direct | Supplementary | Not applicable | Direct share |
+| --- | --- | --- | --- | --- | --- | --- |
+| AG1 (two searches) | 148 | 50 | 7 | 13 | 30 | 14% |
+| AG2 (words and meaning) | 37 | 24 | 3 | 7 | 14 | 13% |
+| AG3 (both conditions) | 17 | 7 | 1 | 2 | 4 | 14% |
+
+**Reading.** Tightening the agreement condition cuts volume sharply (148 → 37 → 17) but does **not** enrich the share of directly applicable provisions: it stays near one in seven in every arm. Agreement between searches is a signal of general relevance (it lifts precision from about 20% to about 40%), not of direct applicability. It is therefore not a basis for promoting items to the main list. AG3's classed sample is only 7 items.
