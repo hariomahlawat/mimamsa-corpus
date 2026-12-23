@@ -349,3 +349,25 @@ Because a kind conflict is the design's ground for omitting a provision, these e
 **Unknown sample (30 rows, no bar):** about 8 have a clear stage in their own heading or opening that the table missed (mostly trial-stage and execution-stage rules). Unknown is the safe side: such rows stay under Further provisions and are merely not promoted.
 
 **Limit reported by Opus before any run:** 35 of 104 dev questions name a stage; of AG1's 148 additions, 14 match a stage, 11 are at another stage and 123 are unknown; no negation conflicts. So this design can promote a few items into the main results but removes almost nothing. It addresses direct provisions being relegated, not irrelevant provisions being shown.
+
+### SK question side: first audit, 23 December: FAILS
+
+**Sample.** 160 fresh one- or two-sentence items written and labelled by a separate agent outside every existing set (sentences 0213a2da…, labels 23afa936…; labels held by Fable). Opus ran the frozen parser (7ba3ed66) once, without reading the sentences or the output (output 39538821…). The writer's labels are AI-authored, not legal review.
+
+| Bar (registered before the run) | Result | |
+| --- | --- | --- |
+| Stage or track correct on what it claims, at least 95% | 92 of 94 = 98% | Met |
+| Status correct on correctly claimed stages, at least 95% | 73 of 92 = 79% | **Not met** |
+| Same, counting only denied against not denied | 86 of 92 = 93% | **Not met** |
+| Denied items not read as "happened", at least 95% | 50 of 51 | Met |
+| Trap wordings producing a claim, at most 5% | 2 of 24 = 8% | **Not met** |
+| Unknown rate (reported) | 91 of 160 sentences; 104 of 196 labelled stages not claimed | |
+
+**Reasons, by category.**
+1. A denial spreads to a later stage in the same sentence that in fact happened (4 cases).
+2. Some forms of denial are not recognised (an authority declining; "none of them"; "yet to be") (2 read as not denied; 23 further denials simply not claimed).
+3. Ongoing states and completed steps are confused between "happened" and "current" (13 cases). This distinction does not affect the registered design, which acts only on denial and on stage match.
+4. A procedural word with a non-disciplinary object is claimed (2 traps).
+5. Reach is low: finding and sentence, execution, a trial in progress described without the term, and everyday wording are mostly not claimed. Unknown is the safe side but limits what the design can promote.
+
+**Consequence.** As registered, the question side is corrected by Opus on sentences of its own and re-audited on a new fresh sample (commissioned). No arm may rely on it until it passes.
