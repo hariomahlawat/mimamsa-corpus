@@ -114,3 +114,6 @@ Note effect: helped 21, neutral 26, **hindered 0** of 47 (limit 10%). Class agre
 - **Verdict 1 is not met by the registered either-judge misleading rule, narrowly:** every relevance and burden figure is met with margin on 60 fresh problems (the dev result was at the line), nothing is lost and about 25 checklist points are gained, but one or two more items are flagged misleading than in the control. Not relaxed; put to the owner (PD-V-01).
 - **Verdict 2 is met.**
 - Set V is consumed. Not adoption and not legal approval; signing and production release remain on HOLD.
+
+## Qualification of verdict 2 (notes), added 24 December
+The mechanism owner reports that at the time of the run the applicability notes were present in the reply data but were not drawn on the development page. The judges were given each note as text beside its passage. Verdict 2 (helped 21, neutral 26, hindered 0, misleading 0) therefore stands as a verdict on the wording of the notes, not on what an officer saw on screen. Display has since been fixed in development code; the displayed form has not been judged on a sealed set. The original figures are unchanged.
