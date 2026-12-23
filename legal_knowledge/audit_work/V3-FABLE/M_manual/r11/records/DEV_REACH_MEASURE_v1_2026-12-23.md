@@ -223,3 +223,21 @@ Keyed provisions @10: 37 → 40.
 **Verdict:** IL3 is **promising**.
 
 **Next:** the judged tail. Because set R is single-use, it is held for the combination RL2b+IL3 if IL3's judgement holds. The R registration will be amended before any run.
+
+### IL3: judged tail (pairwise, places 7 onwards; reported only)
+
+**Design:** the 30 dev cases with rules appended, 196 checklist items, two blind AI judges. Files: useful_il3 tb/tj 1–2; the map is sealed.
+
+**Results:**
+
+| | CAND-2 | IL3 |
+| --- | --- | --- |
+| Identifiable | 59 | **63** |
+| Misleading | 0 | 0 |
+
+- IL3 gains 4: exceptions 3 and authorities 1. The sources are AR r.182 (the cross-examination proviso), the court-of-inquiry rules, and r.193 (the prescribed officer under s.91).
+- IL3 loses 0.
+
+**Verdict:** IL3 is a **net gain without loss**. It is eligible for a sealed check on its own fresh set, since R is being used for RL2b.
+
+**Note on set R:** it was run once on frozen RL2b, as originally registered, because Opus served it before the hold request arrived. So the hold described above did not apply, and the R registration stands unamended.
