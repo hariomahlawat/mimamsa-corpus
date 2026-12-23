@@ -55,3 +55,20 @@ For the clarification evaluation (CLARIFICATION_EVAL_PLAN_PC_2026-12-23.md). Wri
 - **Floor:** fewer than 30 noted additions makes Verdict 2 inconclusive.
 
 **Standing rules.** One run. No criterion relaxed afterwards. A narrow failure goes to the owner. The set is consumed by the run. A pass is not adoption and not legal approval; signing and production release stay on HOLD.
+
+## Extension V25 to V60 frozen (23 December, before any run)
+
+Written by a separate agent to the same schema and keying standard, every anchor taken from pages fetched through the document-text route. AI-authored evaluation material, not legal review. The four original files are unchanged and their checksums still verify.
+
+| File | sha256 |
+| --- | --- |
+| FRESH_PROBLEMS_Vb.json | 734cb6d7506f84a38c5f656889c792b6e1f59cd55c3a21b42015985eec69cf84 |
+| FRESH_PROBLEMS_Vb_key.json | c6a948f28e234a5f31ca6f383bdf2a772cfea862a1dc15ddcbbd9f46b3b676f8 |
+| FRESH_PROBLEMS_Vb_rules.json | 550007860eab12f7b81d8036b6111f665a6bf9da65cd0da77e5cd551eb78a0a2 |
+| check_fresh_vb.py | c45af67aeb9634ace29f5d41f5ff0811193ce20ae908700eab31cbf06d49a179 |
+
+- 36 problems, 272 issues, 392 keyed provisions (Army Act 221, Army Rules 171); governing rules 76, not-engaged rules 109. Checker PASS: 392 anchors verified on their cited pages, none missing.
+- With V01 to V24 the set is **60 problems, 437 issues**. All 60 are between 636 and 872 characters, within the input limit.
+- Differences from V01 to V24, recorded as found: four of the new problems are answered by the Act alone and have no governing rule; property of deceased persons and deserters could not be keyed because the held Act and Rules texts do not contain those provisions; every new problem has two questions.
+- Ask script v_ask.py frozen before the run (one question per problem: facts plus questions).
+- Build for the run: Opus's FREEZE_V_A (68590ecf…): notes on, no stage question, checked by Opus as identical on all 104 dev questions to the earlier served replies.
