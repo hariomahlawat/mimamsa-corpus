@@ -25,3 +25,40 @@ These settle how two new kinds of output are counted under RB1 v1.1. The criteri
 4. **RB1-4** (three collapsed items at most) is applied to items under Further provisions. Whether link lines under their own heading should also fall under that limit is an interpretation the owner has not ruled on; it is recorded for the owner (PD-Y-01) and the per-reply link-line count is reported so that either reading can be applied without a second run.
 5. Control for the registration: the frozen CAND-3 baseline. Two judges per unit; figures are the mean of the two judges, each reported; misleading counts if either judge flags it (as for set V).
 6. The whole_provision points are scored separately: of the 93, how many are identifiable from what is shown in the control and in the arm.
+
+## Run registration for set Y (24 December, before any question is asked): arm WP7 against CAND-3
+
+**Arm.** The mechanism owner's frozen build WP7 (freeze record sha256 e0d7a7bb5f3a7a9f…; code ea285106, never pushed). Over CAND-3 it holds: agreement-selected additions under Further provisions; remedies as one-line links instead of quoted passages; a section completed on the next page; the provision the searches found quoted in place of a neighbour; the opening of a provision shown where a passage starts part-way; a line saying whom a class-limited section covers. **Control.** The frozen CAND-3 baseline on its own server. Both are served through the owner's serving script (sha256 3fd8619cfea28484…), one server at a time, port 5399, new databases.
+
+**Recorded before the run.** The dev read that preceded the freeze judged an earlier wording of the class line; the frozen build names the section each line speaks for. No reader has read the reworded line before this run. The dev pass rested partly on reader variance (COMMANDER_ASSISTANCE_DEV record) and is not evidence for this verdict.
+
+**Procedure.** Each of the 60 problems is asked once on the arm and once on the control (ask script y_ask.py, 6dcae30cba3d9f13…: facts plus questions, one retry on a failed reply). A problem with a failed reply on either side is left out of both sides and reported. Replies are written out as the page shows them (pack script y_pack.py, f9278342d3e248f7…): document and page, law-status line, class line, applicability note, opening, passage, continuation; then the link lines once. The control is written out from its own reply in the same way. Readers are fresh AI agents working from one fixed prompt (hash prefix recorded below). **No reader sees both sides of a problem.** Each side of each problem is read by two readers. AI judgement, not legal review.
+
+**What a reader records.** For each checklist point: identifiable from the quoted passages; identifiable from the first six main results; if not quoted, identifiable only through a link line; whether something shown misleads on that point. For each passage: direct, supplementary or not applicable; misleading; stops before a needed limit. For each link line: whether the remedy is open on the facts; misleading.
+
+**Definitions.**
+- A point is *found* on a side by a reader if it is identifiable from quoted passages. Two readings are reported for links: the **strict** reading (quoted only) and the **link** reading (quoted, or identifiable through a link line). The registered rules below use the **strict** reading for gains and the **link** reading for losses, so a quoted remedy replaced by a link is not a loss where both arm readers can still identify the point from the link line, and is a loss where they cannot.
+- *Firm loss*: both control readers find the point, neither arm reader does. *Firm gain*: both arm readers, neither control reader. *Net gain*: mean points found in the arm less mean points found in the control (strict reading).
+- *Added passage*: an arm passage, main or Further, whose document and page are not among the control's passages for that problem. Continuations and openings belong to their passage (counting rules 1 and 2 above; an opening is not an added passage and its characters count). Link lines are not passages (rule 3).
+- *Main-list characters*: every character written out for the main results of a reply, notes, openings and continuations included, plus the link lines in the arm (the control quotes its remedies in the main list, so the arm's links are counted against it). The figure without link lines is also reported.
+
+**Rules, RB1 v1.1 unrelaxed. All must hold.**
+
+| Rule | Requirement |
+| --- | --- |
+| No loss | No firm loss. A firm loss where every control passage for that point's keyed pages is also present in the arm with text at least as full is reported as reader variance and is not a loss. |
+| Coverage | Net gain is not negative. |
+| RB1-1 | At least 40% of added passages relevant (direct or supplementary), mean of the two arm readers. |
+| RB1-2 | At most 3 not-applicable added passages (mean of the two readers) per point of net gain. A net gain of zero or less fails this rule. |
+| RB1-3 | Median main-list characters in the arm no more than 10% above the control; over the problems whose main list changes, median rise no more than 20%. |
+| RB1-4 | At most 3 items under Further provisions on any reply. Link lines per reply reported for the owner's ruling on PD-Y-01; both readings stated. |
+| RB1-5 | Not-applicable share of all passages shown in the arm no more than 2 points above the control's (mean of two readers each side). |
+| Misleading | Passages and link lines flagged misleading by either reader: arm not above control. Points flagged misled by either reader: arm not above control. Both must hold. |
+
+**Floor.** Fewer than 60 added passages makes RB1-1 and RB1-2 inconclusive whatever the figures.
+
+**Reported, not rules.** The 93 whole-provision points: found in control and in arm. Passages that stop before a needed limit. Directly applicable provisions that appear only under Further provisions. Points found in the first six. Link lines: number per reply, the most on any reply, and how many both, either or neither reader finds open on the facts. Each reader's own figures beside every mean. Agreement between the two readers of a side.
+
+**Standing rules.** One run. No amendment and no second run on Y for this arm. No criterion relaxed afterwards. A narrow failure goes to the owner. The set is consumed by the run. Results go to the mechanism owner as counts and categories only. A pass is not adoption and not legal approval; signing and production release stay on HOLD.
+
+Reader prompt template sha256 prefix: 2e41a3dc37044820.
