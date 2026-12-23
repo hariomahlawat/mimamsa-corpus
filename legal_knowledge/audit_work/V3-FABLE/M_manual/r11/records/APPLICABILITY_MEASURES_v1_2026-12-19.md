@@ -421,3 +421,19 @@ The earlier blind sample had already confirmed that 50 of 50 quoted clauses are 
   - a K/Q false-qualification count of 0;
   - a tail judgement in which C34 is qualified, not misleading, and nothing new misleads.
 - **Judging V1 on the current S-D is not useful,** because its notes would miss exactly the cases the owner's rule covers.
+
+### S-D2 (run tag SDN) dev gates (23 December)
+
+**Gate 1: PASS** (Opus check, cand log). Lists change only on d056 and d065, the two questions where the guessed service was Navy but the named service is Army. Both changes are reorders of the same items.
+
+**Gate 2: PASS** (Fable, DEV-REACH v1.1, out_RL2b against out_SDN):
+- keyed provisions found: @6 29 → 29, @10 37 → 37, @all 45 → 45;
+- no losses and no gains.
+
+**Gate 3: PASS.** The demoted items are Navy Regulations Part II passages. Those are not keyed sources, and no keyed AA/AR/AFT point lost its only shown unit (gate 2 found no losses).
+
+**Status:** S-D2 brings S-D into line with PD-A-SVC-01, with no reach cost on dev.
+
+**Next:** V2 (V on S-D2).
+- Dev: identity 104/104; 18 notes on 9 questions; 0 malformed.
+- Still outstanding: the K/Q confirmation (false qualifications must be 0) and the C34 tail judgement.
