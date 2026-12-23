@@ -69,3 +69,27 @@ B1g and LC1 also fail RB1-3 on the original limb.
 - **Preferred product behaviour:** directly applicable implementing provisions in the main results; supplementary or less certain provisions under the collapsed heading.
 - RB1 is preserved as registered. If IL3 stays in the main list while over RB1-3, that is recorded as an explicit owner exception, not as a pass.
 - The precision evaluation of IL3 and RL2b continues, and Opus's selective design proceeds in parallel.
+
+## Precision of IL3 and RL2b on dev (owner direction on PD-RB1-01), 23 December
+
+**Method.** Two blind judges per arm on dev, sides randomised (AI judgement, not legal review). Added passages are now identified exactly: the arm's tail passages whose text is absent from the control's tail (reach/precision.py). The same exact method is applied to the arms judged earlier; their figures barely move.
+
+| Arm (control) | Cases judged | Added passages | Relevant | Precision | Items gained / lost | Irrelevant per gain | Misleading (arm v control) | Control tail relevant |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **IL3** (CAND-3) | 30 | 49 | 14 | **29%** | 5 / 0 | 7.0 | 1 v 1 | 23% |
+| **RL2b** (CAND-2) | 38 | 74 | 10 | **14%** | 8 / 0 | 8.0 | 4 v 4 | 20% |
+| A1x | 31 | 70 | 11 | 16% | 8 / 0 | 7.4 | 4 v 4 | 20% |
+| B1g | 39 | 110 | 18 | 16% | 7 / 0 | 13.1 | 5 v 4 | 23% |
+| XRc2 | 12 | 15 | 3 | 20% | 4 / 0 | 3.0 | 2 v 2 | 28% |
+
+Nothing was displaced from the control's tail in either IL3 or RL2b.
+
+**Reading against RB1.**
+- **IL3 does not meet RB1-1 (29% against 40%) or RB1-2 (7.0 against 3).** It is the most precise of the appended lanes and somewhat better than the control's own tail, but about seven in ten of its rules do not bear on the question asked.
+- **RL2b does not meet RB1-1 (14%) or RB1-2 (8.0).** It is below the control tail's own relevance. This matches the earlier caveat that it appends the same two provisions on most questions.
+- Both passed their sealed sets on coverage and misleading material. Those verdicts stand as recorded; RB1 is a later, additional criterion.
+
+**What this means for placement (for the owner; nothing is moved here).**
+- On precision alone, neither lane as a whole earns a main-list place under RB1.
+- The owner's preferred behaviour needs a split: the directly applicable rules in the main results, the rest under the collapsed heading. A second blind pass is classifying IL3's 49 added passages as directly applicable, supplementary or not applicable, to show how large the main-list part would be.
+- RL2b is in the frozen CAND-3 build. Moving its additions under the collapsed heading would change that build, so it needs an owner decision (PD-RB1-02).
