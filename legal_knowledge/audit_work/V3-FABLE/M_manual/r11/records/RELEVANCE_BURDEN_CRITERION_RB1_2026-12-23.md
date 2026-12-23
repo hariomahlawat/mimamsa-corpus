@@ -371,3 +371,29 @@ Because a kind conflict is the design's ground for omitting a provision, these e
 5. Reach is low: finding and sentence, execution, a trial in progress described without the term, and everyday wording are mostly not claimed. Unknown is the safe side but limits what the design can promote.
 
 **Consequence.** As registered, the question side is corrected by Opus on sentences of its own and re-audited on a new fresh sample (commissioned). No arm may rely on it until it passes.
+
+### SK question side: second audit (parser v2), 23 December: FAILS; the promotions list is void
+
+**Sample.** A second fresh 160 sentences by a separate writer (sentences c96acacc…, labels a2c14341…, held by Fable): 56 with a denied stage, 31 of those also stating another stage that happened; 32 trap wordings; 26 everyday wordings. Opus corrected the parser from category reasons only, froze it (896d39b5), amended the registration openly to a two-way status (denied or not denied), and ran it once without reading sentences or output (output 2afdf7b9…).
+
+| Bar | v1 (first sample) | v2 (second sample) | |
+| --- | --- | --- | --- |
+| Stage correct on what it claims, at least 95% | 92 of 94 = 98% | 67 of 73 = 92% | **Not met** |
+| Two-way status correct on correctly claimed stages, at least 95% | 86 of 92 = 93% | 64 of 67 = 96% | Met |
+| Denied stages claimed and not read as not denied, at least 95% | n/a (bar was "not read as happened": 50 of 51) | 31 of 33 = 94% | **Not met (narrow)** |
+| Trap wordings producing a claim, at most 5% | 2 of 24 = 8% | 5 of 32 = 16% | **Not met** |
+| Unknown (reported) | 91 of 160 | 104 of 160; 64 of 131 labelled stages not claimed | |
+
+**Reasons, by category.** The denial-scope fault of v1 is fixed (no denial spread to a stage that happened). What remains: procedural words used of orders, policies, sport or appeals for help are still claimed as stages (5 of the 6 wrong stages are traps, three from one word family); two denial forms are still read as not denied; and one sentence naming an authority was read as naming that authority's stage.
+
+**Consequence.** As registered, the list of 12 dev promotions computed from parser v2 is void and is not joined. Opus proposes to stop the stage-and-kind design here and not run a third correction round, since it could move at most 12 items on dev; Fable agrees. A word-list reader of the question cannot yet tell a procedural stage from the same word in ordinary use at the registered standard.
+
+## Position after the selective experiments of 23 December
+
+| Owner's desired behaviour | Best arm so far | Status |
+| --- | --- | --- |
+| Directly applicable provisions in the main results | none | **Unmet.** Rank (ILS2a, ILS2b, RMS) omits them; agreement (AG1–AG3) finds them at about 1 in 7 and cannot tell them apart; stage match (SK) is not reliable enough to use |
+| Useful supplementary provisions under Further provisions | AG1 | Met RB1 on dev at the line (40%, 2.5 per gain); fragile on precision and on misleading; being rerun on plain CAND-3 |
+| Irrelevant provisions omitted | none | **Unmet** without also omitting direct ones |
+
+All of this is on seen dev data with AI judges. Sets V and W remain unrun.
