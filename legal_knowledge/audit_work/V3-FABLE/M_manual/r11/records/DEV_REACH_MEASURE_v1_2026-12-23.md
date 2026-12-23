@@ -185,3 +185,22 @@ Keyed provisions @10: 37 → 40.
 - **Next step:** Opus to fix the three classes generally and re-extract. Then a fresh seeded 50 on the new table, followed by an IL2 re-run before any judgement.
 
 **Judged tail of RL2b** (pairwise, places 7 and on): to follow. The combination waits for the IL2 fix.
+
+### RL2b: judged tail (pairwise, places 7 onwards; reported only)
+
+**Design:** the 38 dev cases where RL2b appended anything, 249 checklist items, judged pairwise by two blind AI judges. Files: useful_rl2b tb/tj 1–2; the map is sealed.
+
+**Result:**
+
+| | CAND-2 | RL2b |
+| --- | --- | --- |
+| Identifiable | 67 | **70** |
+| Misleading | 2 | 2 |
+
+- **RL2b gains 3**, all in exceptions: C15-I4 and C18-I4 through AFT s.15, and C18-X3.
+- **RL2b loses 0.**
+- **Misleading flags:** the same in both arms. In C34 both arms show a base Navy Pension Regulations passage that runs against the checklist point. It is not a lane item. It is a base passage that S-D moves later but does not remove, and is noted for the applicability stream.
+
+**Judges versus the mechanical count:** the judges credit fewer gains (3) than DEV-REACH (+8 items). A remedy provision shown is not always judged enough to identify the remedy point in full.
+
+**Verdict:** RL2b is a **net gain without loss**, so it is cleared for a frozen build and its single run on sealed set R.
