@@ -184,3 +184,23 @@ These are the classes SG1b and XR1 use, so **SG1b and XR1 may proceed.**
 - **"Manner", "as provided", "as required" and "complying with" references,** which are classed incidental but carry real procedural dependence. Examples: r.68 → r.62 and r.64; s.79 → s.85; r.154 and r.44 → s.130; r.136 → r.34; rr.42 and 43 → rr.41 and 42.
 - **Consequence:** the strict operative-only IL table (**XRs**, 73 → 54 links) must **not** proceed; it already drops genuine links such as r.17 → s.20. The **wide SG1a table** (it drops only the exception or proviso citations r.197A → s.69 and r.22 → s.120) is acceptable.
 - **If an operative-only use is wanted later,** the operative cues must be widened ("under the provision of", "in the manner laid down in", "as provided by", "as required by", "after complying with") and re-audited.
+
+### Safeguard arms on dev against C5 (CAND-3 + IL3), 23 December
+
+Opus's runs under PREREG_XR. Reach is by DEV-REACH v1.1. Judging was blind and AI-performed (not legal review).
+
+| Arm | What it does | Reach @all (C5 = 50) | Losses @6/@10 | Judged |
+| --- | --- | --- | --- | --- |
+| XRa | SG1a: drops the exception-only and proviso-only IL links (r.197A → s.69, r.22 → s.120) | 50 (0) | none | not needed: no new material |
+| XRb | XRa plus the SG1b exception note | 50 (0) | none | 5 noted passages, with and without the note: misleading 0 with, 1 without; false qualification 0; preferred 2, same 3 |
+| XRc | XRb plus XR1, carrying alongside the provision an exception, proviso or limit names | 53 (+3); keyed +4 | none | 21 cases, 215 items: gains 5, losses 1; **misleading 3 against 2**; irrelevant 143/178 against 123/152 (both about 80%) |
+
+- **XRb's notes.** All five are r.197A's exception naming s.69. Fable checked that s.69 is not shown in any of the five replies. The one case misleading without the note is a death case, the situation the exception covers.
+- **Verdicts.**
+  - **XRa and XRb pass on dev.** Together they are the 197A safeguard: hygiene plus note. They are proposed to accompany IL3 wherever it is used.
+  - **XRc is a narrow fail on misleading** (3 against 2).
+- **Why XRc's extra flag arose.** On C07, XR1 carried s.69 alongside because r.197A's exception names it. But s.69 is itself "subject to the provisions of section 70", and s.70 was not carried. The judge found s.69 alone suggests a court-martial may try the case. Carrying a provision without its own limiting provision recreates the 197A gap one step along.
+- **General fix proposed (XRc2, a new registration).**
+  - When a carried provision has its own limitation, exception or proviso edge to a held provision that is not shown, carry that too (one further step, within the same cap), or else do not carry it.
+  - Exclude carry items whose provision is already shown (the 21 duplicates).
+  - No question-specific rule is involved.
