@@ -194,3 +194,27 @@ Under an adjacent wrong selection, misleading falls from 1 to 0 with notes.
 - The benefit is real but small and impure: 4 direct provisions reach the main results; so do 9 that do not apply.
 - Stage alone is not enough to decide promotion. The failures are class-of-person mismatches, which the notes already describe.
 - Neither B nor A+B goes to set V as built. A (notes alone) has met its dev rule.
+
+## B v2 on dev (filter only), 23 December
+
+**Change (Opus, registered before counting):** a passage is not promoted if any provision in it is limited to a class of person in the audited scope table; it stays under Further provisions with its note. Withholding is unchanged. No second question is asked. Placements were recomputed by the application's own code over the finished run; Fable rechecked all invariants (104/104) and re-derived every placement (0 mismatches). Every v2 promotion was already a v1 promotion; withholding is identical. The rule was prompted by a fault seen on dev, so a dev pass shows little.
+
+Scored from the judgements already held (no new judging):
+
+| Correct selection | v1 | v2 | Dropped by the change |
+| --- | --- | --- | --- |
+| Promoted | 16 | 10 | 6 |
+| Direct (with notes) | 4 | 4 | 0 |
+| Supplementary (with notes) | 3 | 0 | 3 |
+| Not applicable (with notes) | 9 | 6 | 3 |
+| Would mislead, without notes: both / either | 2 / 3 | 0 / 1 | 2 / 2 |
+| Would mislead, with notes: both / either | 0 / 1 | 0 / 0 | 0 / 1 |
+
+Adjacent wrong selection: promoted 9 → 6; misleading without notes 1 (both judges) remains; with notes 0. Distant wrong: unchanged (0 promoted, 10 withheld, none direct). Offered on 27 of 104 (1 of the 29 questions not about a stage).
+
+**Against the rules.**
+- **B v2 alone:** no direct provision lost. Still one misleading promotion under an adjacent wrong selection (G3 not met) and one single-judge flag under a correct one. **Not met.**
+- **A + B v2:** misleading 0 under correct and adjacent selections, by both judges and by either; W1 to W4 met; 4 direct provisions in the main results against 0, none omitted or withheld; relevance of promoted items 4 of 10, exactly at the 40% line. **Meets the registered rules on dev, at the line**, on a rule fitted to dev.
+- Main purity remains weak: 6 of the 10 promoted items are not applicable.
+
+**Next.** Ten promotions are too few to decide anything, and set V (22 problems with a stage) would yield fewer still. V is therefore not spent on this arm. A larger fresh set written for the purpose (problems that state a stage in ordinary words, with a declared share that do not) is commissioned as set X; A + B v2 is the single arm to be served on it. V stays reserved.
