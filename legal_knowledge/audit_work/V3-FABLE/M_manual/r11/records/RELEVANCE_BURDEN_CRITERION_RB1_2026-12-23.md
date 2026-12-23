@@ -202,3 +202,32 @@ Two judges classified RL2b's 74 added passages on the 38 judged dev cases, mixed
 **DP1 for RL2b as it stands (all additions in the main list):** direct in main 7, relegated 0, omitted 0; main purity 7/74 (9%); not applicable shown 51.
 
 **Reading for the selective remedy arm.** About one in ten of RL2b's additions is directly applicable and at least two in three should be omitted. A selective arm succeeds if it keeps those seven in the main results while dropping most of the 51. Opus's registered cap of about one remedy item per four questions is in that range.
+
+## AG1 on dev against RB1 and DP1, 23 December
+
+**AG1 (Opus, PREREG_AG):** a provision is added only when two separate searches found it independently; at most 2; shown only under the collapsed heading. Control C8, same binary.
+
+**Mechanical.** Main list identical to the control 104/104. Fires on 91/104 questions; 148 Further items; median 1,036 added characters where it fires; text duplicates 8 (5.4%); median stage latency 1,104 ms against 1,565 ms. Reach counting Further: ALL @all 50 → 57 (+7), keyed 54 → 61, no losses.
+
+**Blind judgement** (two judges, 32 cases, 333 items; AI judgement, not legal review). The judges also classed every tail passage as direct, supplementary or not applicable.
+
+| RB1 rule | AG1 | Result |
+| --- | --- | --- |
+| RB1-1 precision of additions (≥40%) | 20 of 50 relevant = **40%** | Met, exactly at the line |
+| RB1-2 irrelevant per item gained (≤3) | 30 irrelevant / 12 gained = **2.5** | Met |
+| RB1-3 main-list burden | 0% (main list identical) | Met |
+| RB1-4 collapsed items (≤3) | at most 2 | Met |
+| RB1-5 overall irrelevant share | 67.0% against the control's 68.7% | Met |
+| Other rules | gains 12, losses 0; misleading 2 against 2; duplicates 5.4% | Met |
+
+**AG1 is the first arm to meet RB1 on dev.** Two cautions: the precision is exactly at the threshold on 50 passages, so a single passage judged otherwise would fail it; and dev is seen data.
+
+**DP1 for AG1 (one judge per passage in this pass, so softer than the two-judge DP1 figures above):**
+
+| Class of added passage | Count | Where shown |
+| --- | --- | --- |
+| Directly applicable | 7 | all under Further provisions |
+| Supplementary | 13 | Further provisions |
+| Not applicable | 30 | Further provisions |
+
+So AG1 relegates 7 directly applicable provisions to the collapsed section, by design, since it never adds to the main list. Under the owner's desired behaviour those belong in the main results. AG1 finds useful material; it does not yet place it.
