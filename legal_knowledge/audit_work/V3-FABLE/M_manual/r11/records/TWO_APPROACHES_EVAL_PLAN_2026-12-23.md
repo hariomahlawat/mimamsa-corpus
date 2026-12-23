@@ -64,3 +64,9 @@ All arms are served on the same binary, one at a time. Set W is asked once per a
 **Unchanged.** Every other pass rule, the arms (CTL, A, B, A+B), the thresholds (A at least 10 implicit items; B at least 4 everyday items), the single run, and the judged measures. The irrelevant counts are still reported in full.
 
 **Reach crediting with a separate field.** "@all" counts the main list plus the further-provisions field. "@6" and "@10" count the main list only, so they must equal the control's.
+
+## Amendment 2 (owner direction on coverage and precision, 23 December 2026), made before any run on W
+
+Item 1 of Amendment 1 (irrelevance no higher than the control's own tail) is **replaced by criterion RB1** (RELEVANCE_BURDEN_CRITERION_RB1_2026-12-23.md): precision of additions at least 40%, at most 3 irrelevant added passages per item gained, main-list burden within 10%, at most 3 collapsed items, and overall irrelevant share within 2 points of the control. Item 2 of Amendment 1 (separate collapsed field, main list identical) stands.
+
+An arm is served on W only after it meets RB1 on dev. On W each of A, B and A+B must meet RB1 as well as the other registered rules. No arm has been run on W.
