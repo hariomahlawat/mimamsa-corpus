@@ -260,3 +260,19 @@ Keyed provisions @10: 37 → 40.
 **Lane mechanism:**
 - Opus's proposal is acceptable as the basis for a registration, with two conditions. Triggers must use only deciding-role forum rows, so class 3 matters for triggers as well. Placement must be append.
 - **Gate:** COURSES+PROCEDURES @all of at least +3, no displacement, and the judged tail.
+
+## RL2b + IL3 combined (out_RLIL3): dev, 23 December
+
+The combination was scored with DEV-REACH v1.1 against CAND-2.
+
+| Measure at @all | CAND-2 | RL2b+IL3 | Change |
+| --- | --- | --- | --- |
+| EXCEPTIONS | 2 | 11 | +9 |
+| PROCEDURES | 7 | 10 | +3 |
+| PROVISIONS | 13 | 14 | +1 |
+| All items | 37 | 50 | +13 |
+| Keyed provisions | 37 | 54 | +17 |
+
+- Losses at @6 and @10: 0. The RL2b list is an identical prefix (Opus check, 104/104).
+- **Additivity:** the combination's gain equals the sum of RL2b's and IL3's.
+- **Status:** RL2b has passed sealed set R. IL3 is waiting for sealed set S, now being written. If S passes, the combination becomes the candidate.
