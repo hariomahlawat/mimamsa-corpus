@@ -318,3 +318,34 @@ From the two judges' stated reasons on the items where both agreed (IL3: 5 direc
 **Supplementary items** are mostly heading-only fragments with no operative text, or the neighbouring limb of the right rule.
 
 **Implication.** Directness turns on whether the facts establish the stage and kind of proceeding the provision presupposes, and on whether a question asks for what it provides. Neither rank nor agreement between searches measures that. A general test would compare the provision's presupposed stage and kind with what the question states, which is what the audited forum map and the RT1 limits already encode for forums and exceptions. A small set of generic companion rules accounts for most of IL3's noise and could be handled as a class (rules attached to more than some number of sections), without naming any rule for any question.
+
+### RMS (selective remedy arm, Opus, PREREG_RMS) on dev, 23 December: FAILS
+
+Against its control C3V (identical to C3e, 104/104). RMS shows 1 remedy in the main list and 25 under Further provisions on 22 questions, and omits 163 of RL2b's 189; it shows nothing RL2b did not show.
+
+| Measure | Control | RMS (main + Further) |
+| --- | --- | --- |
+| ALL @all | 46 | 41 (−5) |
+| Keyed @all | 45 | 40 (−5) |
+| Losses @6 / @10 | none | none |
+
+**DP1 over RL2b's 74 judged remedies:** main 1 (supplementary); Further 11 (direct 1, supplementary 1, not applicable 7, judges differ 2); **not shown 62, including 6 of the 7 directly applicable remedies.**
+
+**Verdict.** Fails as ILS2a and ILS2b did: coverage lost, six of seven direct remedies omitted, none in the main results. Opus recorded this expectation before the run. All three rank-based selective arms are closed.
+
+## Stage-and-kind design (SK, Opus, PREREG_SK): audit of the provision table, 23 December
+
+Fable's audit of Opus's seeded samples (seed 20261223) against each unit's heading and opening words. AI audit, not legal review.
+
+**Stage or track labels: 49 of 50 correct (98%), at the proposed bar.** One error: a provision on custody of an offender already under sentence is labelled as the arrest-or-custody stage; it belongs to execution of sentence. One further row is debatable (an offence-creating section labelled by the stage its subject concerns) and is counted correct.
+
+**Kind labels: FAIL.** 13 of the 50 rows carry a kind; 8 of the 13 are wrong:
+- kinds taken from an incidental mention (a convening power described by another court's name; previous convictions by a criminal court; a parenthetical on who signs): 6 rows;
+- a kind taken from words that exclude it ("other than" that kind): 1 row;
+- a kind omitted from a list of three: 1 row.
+
+Because a kind conflict is the design's ground for omitting a provision, these errors would wrongly omit provisions. **Kind conflict may not be used until the kind column is rebuilt and re-audited on a new sample.** Proposed rule for the rebuild: a kind only where the heading names it or it is the subject of the enacting clause; exclusions read as exclusions; and kind conflict confined to the four kinds of court-martial among themselves. Forum (criminal court, Tribunal) belongs to the audited forum map, since a Tribunal appeal against a court-martial presupposes both.
+
+**Unknown sample (30 rows, no bar):** about 8 have a clear stage in their own heading or opening that the table missed (mostly trial-stage and execution-stage rules). Unknown is the safe side: such rows stay under Further provisions and are merely not promoted.
+
+**Limit reported by Opus before any run:** 35 of 104 dev questions name a stage; of AG1's 148 additions, 14 match a stage, 11 are at another stage and 123 are unknown; no negation conflicts. So this design can promote a few items into the main results but removes almost nothing. It addresses direct provisions being relegated, not irrelevant provisions being shown.
