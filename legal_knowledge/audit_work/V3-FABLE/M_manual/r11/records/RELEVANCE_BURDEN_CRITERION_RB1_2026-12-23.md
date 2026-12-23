@@ -279,3 +279,42 @@ So two of three readings attribute a misleading passage to the arm, for differen
 | AG3 (both conditions) | 17 | 7 | 1 | 2 | 4 | 14% |
 
 **Reading.** Tightening the agreement condition cuts volume sharply (148 → 37 → 17) but does **not** enrich the share of directly applicable provisions: it stays near one in seven in every arm. Agreement between searches is a signal of general relevance (it lifts precision from about 20% to about 40%), not of direct applicability. It is therefore not a basis for promoting items to the main list. AG3's classed sample is only 7 items.
+
+### ILS2b (looser cut-off, N = 3; declared exploratory before scoring) on dev, 23 December: FAILS
+
+Against C8: base list unchanged; 12 rules in the main list and 47 under Further provisions over the 104 questions; 27 of the rules shown are outside IL3's set and unjudged.
+
+| Measure | Control C8 | ILS2b (main + Further) |
+| --- | --- | --- |
+| ALL @all | 50 | 50 |
+| Keyed @all | 54 | 50 (−4) |
+| Losses @6 / @10 | none | none |
+
+**DP1 over IL3's 49 judged rules:** shown 14, not shown 35.
+
+| | Direct | Supplementary | Not applicable |
+| --- | --- | --- | --- |
+| Main list (3; one unclassed) | 0 | 1 | 1 |
+| Further provisions (11) | 1 | 4 | 6 |
+| **Not shown (35)** | **4** | 8 | 23 |
+
+**Verdict.** ILS2b omits four of the five directly applicable rules, relegates the fifth, and puts none in the main results. It also drops four keyed provisions. It fails on the owner's stated behaviour without further judging. Both ILS2 cut-offs fail the same way: ranking a rule against the question's searches does not identify the rules the facts engage.
+
+## What the directly applicable items have in common (category level), 23 December
+
+From the two judges' stated reasons on the items where both agreed (IL3: 5 direct, 13 supplementary, 30 not applicable; RL2b: 7 direct, 6 supplementary, 51 not applicable). Categories only; AI judgement, not legal review; seen dev data.
+
+**Direct items share one or more of:**
+1. **Stage match.** The proceeding the provision governs has actually occurred or is the step in hand on the facts (for a remedy: a court-martial finding or sentence exists; for a rule: the trial or action of that very kind is the one described).
+2. **The question asks for what the provision gives.** A question asks who decides, what avenue is open, or whether something may be used, and the provision states exactly that.
+3. **Same section, same limb.** The provision names the authority or procedure for the specific sub-provision the problem turns on, not merely the same section.
+
+**Not-applicable items are overwhelmingly one of:**
+1. **Stage mismatch** (by far the largest class, and nearly all of RL2b's 51): the provision presupposes a court-martial, custody or trial stage that has not occurred, has passed, or is not in issue.
+2. **Kind mismatch:** the provision is for a different kind of court-martial, a different class of person, or an administrative rather than disciplinary route.
+3. **Generic companions:** in IL3, 29 of the 30 not-applicable items come from about five rules of general application that the table attaches to widely cited sections, whatever the question.
+4. **Wrong section's officer:** a "prescribed officer" rule for sections the problem does not touch.
+
+**Supplementary items** are mostly heading-only fragments with no operative text, or the neighbouring limb of the right rule.
+
+**Implication.** Directness turns on whether the facts establish the stage and kind of proceeding the provision presupposes, and on whether a question asks for what it provides. Neither rank nor agreement between searches measures that. A general test would compare the provision's presupposed stage and kind with what the question states, which is what the audited forum map and the RT1 limits already encode for forums and exceptions. A small set of generic companion rules accounts for most of IL3's noise and could be handled as a class (rules attached to more than some number of sections), without naming any rule for any question.
