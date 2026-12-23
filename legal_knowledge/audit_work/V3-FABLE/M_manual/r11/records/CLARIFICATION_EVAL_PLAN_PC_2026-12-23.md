@@ -75,3 +75,16 @@ Each problem in the evaluation set carries, in a sealed key written before any r
 ## Standing limits
 
 No criterion is relaxed after results. A narrow failure goes to the owner. A pass here is not adoption, not legal approval, and does not lift the signing or production holds.
+
+## Amendment 1 (23 December, before any build or run): the "withheld" state
+
+Opus's registered design (PREREG_PCB) has four placements for an added provision once a stage is selected: main (same stage, at most one), Further provisions (earlier stage, next stage, or unknown), and **withheld** (two or more stages later), with remedies and RT1 exceptions, provisos and limitations never withheld. Withheld items are counted in the reply and can be opened there.
+
+"Withheld" is a new state between "under Further provisions" and "omitted", so the pass rules are made explicit for it:
+
+- **W1.** Under S-correct, no directly applicable provision may be withheld. One fails the arm. (B2 unchanged in substance: withheld counts as omitted for this rule.)
+- **W2.** No provision in the sealed safeguard key may be withheld under any condition. (G1 unchanged in substance.)
+- **W3.** Under S-wrong with an **adjacent** wrong stage, and under S-partial, no directly applicable provision may be withheld.
+- **W4.** Under S-wrong with a **distant** wrong stage, withholding of a directly applicable provision is recorded, not an automatic failure, provided the reply (a) states the number withheld and that it follows from the selected stage, (b) lets the officer open them and change or clear the selection, and (c) the base main list is untouched. The count of direct provisions withheld under this condition is reported to the owner as the price of a badly wrong selection.
+- **W5.** S-wrong is therefore run twice: adjacent and distant.
+- DP1 gains a column: direct in main, direct under Further, direct withheld, direct omitted.
