@@ -8,6 +8,11 @@
 //   all still refuse quotation, and nothing about the whole work is inferred from the copy (WholeWorkInferencePermitted
 //   still needs established completeness). An entry for another copy of the same doc_id applies to nothing.
 //
+//   qualified transcription (owner PD-QUAL-ER2008, 19 Dec 2026: quotable "only on a site serving the corrected
+//   transcription"): under that basis alone, an entry may also name derivative_text_sha256, the exact text that was
+//   qualified against the page images. Only when the served text hashes to it does the entry also lift the OCR refusal;
+//   any other text of the same copy (for example the uncorrected OCR) stays refused and is reported.
+//
 //   page restrictions: an exact page of an exact copy with a demonstrated defect (for example numbers that differ from the
 //   page image, or a negation missing against the Gazette) is not offered as a quotation; the page stays searchable and
 //   openable, with the reason, so the reader goes to the original page.
@@ -46,13 +51,15 @@ public sealed class QuotationPolicy
         "OWNER_2026-12-17_QUOTATION_BY_DEFAULT_NO_DEMONSTRATED_DEFECT",
         "OWNER_2026-12-19_PD-QUAL-ER2008",
     };
+    /// Bases that may qualify an exact OCR-origin transcription (derivative_text_sha256).
+    public static readonly IReadOnlySet<string> TextBases = new HashSet<string>(StringComparer.Ordinal) { "OWNER_2026-12-19_PD-QUAL-ER2008" };
     public const int MaxNoticeLength = 300;
     public static readonly IReadOnlySet<string> Reasons = new HashSet<string>(StringComparer.Ordinal)
     {
         "NUMBERS_DIFFER_FROM_PAGE_IMAGE", "WORDING_DIFFERS_FROM_GAZETTE", "TEXT_DIFFERS_FROM_PAGE_IMAGE", "TABLE_STRUCTURE_LOST",
     };
 
-    public sealed record DocEntry(string DocId, string Sha256, string Basis);
+    public sealed record DocEntry(string DocId, string Sha256, string Basis, string? TextSha256 = null);
     public sealed record PageEntry(string DocId, string Sha256, int Page, string Reason, string Evidence);
     public sealed record PassageEntry(string DocId, string Sha256, int Page, string PageTextSha256, int Start, int End, string Reason, string Evidence);
     public sealed record NoticeEntry(string DocId, string Sha256, IReadOnlyList<int> Pages, string Notice, string Evidence);
@@ -90,6 +97,13 @@ public sealed class QuotationPolicy
         {
             var e = new DocEntry(Str(n, "doc_id", i), Sha(n, i), Str(n, "basis", i));
             if (!Bases.Contains(e.Basis)) throw Bad($"basis {e.Basis} at {i} is not a recorded owner basis");
+            if ((n as JsonObject)!.ContainsKey("derivative_text_sha256"))
+            {
+                var ts = Str(n, "derivative_text_sha256", i);
+                if (ts.Length != 64 || !ts.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f')) throw Bad($"derivative_text_sha256 at {i} must be lower-case 64-hex");
+                if (!TextBases.Contains(e.Basis)) throw Bad($"basis {e.Basis} at {i} may not qualify a transcription");
+                e = e with { TextSha256 = ts };
+            }
             if (n?["evidence"] is not JsonValue) throw Bad($"evidence missing at {i}");
             if (!seen.Add((e.DocId, e.Sha256))) throw Bad($"duplicate copy {e.DocId} at {i}");
             docs.Add(e); i++;
@@ -150,7 +164,10 @@ public sealed class QuotationPolicy
         {
             if (!documents.TryGetValue(e.DocId, out var d)) { notApplied.Add($"{e.DocId}: NOT_IN_GENERATION"); continue; }
             if (d.CopySha != e.Sha256) { notApplied.Add($"{e.DocId}: SOURCE_COPY_DIFFERS"); continue; }
-            if (d.QuoteRefusal != SourceCompleteness.RefusalNotEstablished) { notApplied.Add($"{e.DocId}: {d.QuoteRefusal ?? "ALREADY_QUOTABLE"}"); continue; }
+            if (e.TextSha256 is not null && d.DerivativeTextSha != e.TextSha256) { notApplied.Add($"{e.DocId}: QUALIFIED_TEXT_DIFFERS"); continue; }
+            bool qualified = e.TextSha256 is not null && d.QuoteRefusal == SourceCompleteness.RefusalOcr;
+            if (qualified) d.OcrTextQualified = true;   // the pinned text only; what else refuses is checked next
+            if (!(qualified && d.QuoteRefusal is null) && d.QuoteRefusal != SourceCompleteness.RefusalNotEstablished) { notApplied.Add($"{e.DocId}: {d.QuoteRefusal ?? "ALREADY_QUOTABLE"}"); continue; }
             d.QuotationAuthorisation = e.Basis; a++;
         }
         foreach (var e in Pages)
