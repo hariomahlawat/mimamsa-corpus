@@ -34,3 +34,24 @@ For the clarification evaluation (CLARIFICATION_EVAL_PLAN_PC_2026-12-23.md). Wri
 - Each applicable problem has one plausible wrong stage. A distant wrong stage is derived mechanically (the stage furthest in sequence from the correct one) before any run.
 - Safeguard key: 52 provisions across 22 problems. The writer read "safeguard" broadly: earlier-stage provisions are few, so most entries are same-stage exceptions, limits and remedies already in the problem's key. That makes rule W2 (nothing in the safeguard key withheld) stricter, not looser.
 - Noted gap in the stage list: framing the charge and warning the accused for trial has no choice of its own; the writer used the nearest. Reported to Opus as a design point.
+
+## Run registration for set V (23 December, before any run): AG1c and the applicability notes
+
+**Arm and control.** One run on Opus's frozen build: plain CAND-3 with AG1 (AG1c) and the applicability notes (table v1, audited), no stage question. The control (CAND-3) is the same reply's main list; AG1c's additions are its Further provisions; the notes sit on those additions.
+
+**Enlargement before the run.** The 24 problems of V would give only about 35 added items, too few to settle a criterion that AG1c met on dev by one item. V is therefore enlarged before any run with 36 further problems (V25 to V60) written to the same schema and keying standard by a separate agent, frozen by hash and recorded here before the first question is asked. V is not run if the extension is not complete and checked.
+
+**Two separate verdicts.** Neither may carry the other.
+
+*Verdict 1: AG1c against CAND-3, under RB1 v1.1 unrelaxed.*
+- Blind pairwise packets as for earlier arms (shared first six, the two tails), two judges per packet half: checklist items identifiable with and without the additions; each added passage classed direct, supplementary or not applicable; misleading per item. Additions are shown to these judges **without** notes.
+- RB1-1: at least 40% of added passages relevant. RB1-2: at most 3 irrelevant added passages per checklist item gained. RB1-3 and RB1-4: main list identical; at most 2 collapsed items. RB1-5: overall irrelevant share within 2 points of control. No checklist item lost. Misleading not above control.
+- **Floor:** fewer than 60 judged added passages makes Verdict 1 inconclusive, whatever the figures.
+- **Reported as the owner asked:** the number of directly applicable provisions that appear only under Further provisions (direct relegated), as a count, with direct in main (from control) and direct omitted alongside. Main purity does not apply: nothing enters the main list.
+
+*Verdict 2: the notes, on the same additions.*
+- The additions that carry a note are judged with the note by one judge and without it by another (split design), as on dev.
+- Pass: misleading with notes not above misleading without; notes judged to hinder on at most 10% of noted items. Reported: helped, neutral, hindered; agreement with the Verdict 1 classes; judges' confidence; added characters.
+- **Floor:** fewer than 30 noted additions makes Verdict 2 inconclusive.
+
+**Standing rules.** One run. No criterion relaxed afterwards. A narrow failure goes to the owner. The set is consumed by the run. A pass is not adoption and not legal approval; signing and production release stay on HOLD.
