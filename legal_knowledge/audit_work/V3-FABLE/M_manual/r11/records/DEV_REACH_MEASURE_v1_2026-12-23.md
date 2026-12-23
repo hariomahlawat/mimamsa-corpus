@@ -276,3 +276,25 @@ The combination was scored with DEV-REACH v1.1 against CAND-2.
 - Losses at @6 and @10: 0. The RL2b list is an identical prefix (Opus check, 104/104).
 - **Additivity:** the combination's gain equals the sum of RL2b's and IL3's.
 - **Status:** RL2b has passed sealed set R. IL3 is waiting for sealed set S, now being written. If S passes, the combination becomes the candidate.
+
+### Forum map v1 audit (23 December)
+
+**Map:** forum_map.json 2cab77a4…, 184 rows, built by extractor e1f3d1c5.
+
+**Audit:** a fresh seeded 50 (seed 20261226). This is Fable's reading self-audit, checked against each unit's body heading and first sentence. **Result: 49/50, at the threshold. PASSES.**
+
+**The three v0 classes are all fixed:**
+- the r.18 negation;
+- the s.182 coordination: GCM and SGCM are now distinct where the forum decides;
+- role: CO as the person acted upon is dropped. In the sample, the deciding-role rows were all correct: s.85, s.104 "signed by his commanding officer", s.168, r.31 and s.102.
+
+**One residual miss:** AR r.149's first sentence reads "it appears that a court-martial had jurisdiction to try". That is a deciding-role subject inside a "that"-clause, and it got no CM label. The row carries SCM only. This is a recall miss, not a wrong label, and it was noted for the lane registration.
+
+**On s.182 "convene":** the convened forum is not taken as the unit's forum. I accept this as registered; it is not a defect.
+
+**Verdict:** the forum map passes, and lane 3 may be registered on the agreed terms. The terms are:
+- deciding-role triggers;
+- append placement after lanes 2 and 1;
+- a gate of COURSES+PROCEDURES @all ≥3;
+- no displacement;
+- the judged tail.
