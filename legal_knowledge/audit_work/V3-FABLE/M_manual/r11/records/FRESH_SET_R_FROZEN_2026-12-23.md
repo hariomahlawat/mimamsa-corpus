@@ -41,3 +41,20 @@
 | FRESH_PROBLEMS_R.json | f9fe73d5a0c26eff4ac3823ca9181839044b9a7701c000f37dc48965ea284525 |
 | FRESH_PROBLEMS_R_key.json | 8076aa56ded1f33ae6b218d467b1a795dc5fa4770d44bfc2f7edbb893e6c81cb |
 | check_fresh_r.py | 1a4274e2fedcf71d33ffaed403047dfb842e8a66eb100727463ad85dd9a779e1 |
+
+## Run registration: RL2b (23 December, before any R run)
+
+**Arms, one run each, on the same binary (bin-A3l), served by Opus one after the other. Logs go unread to holdback8/logs.**
+- frozen RL2b: CAND-2 + LaneAppend=1 + remedy table 8a185f59;
+- the CAND-2 control: the same binary with the lane off.
+
+**Scripts, frozen:**
+- r_ask.py (5a1742de…)
+- r_reach.py (a416b4ce…): DEV-REACH v1.1 crediting applied to the R key. 111 of 137 issues carry creditable AA, AR or AFT provisions; issues keyed only to REGS or ER are uncreditable and are reported separately.
+
+**Pass rule:**
+1. **No displacement.** The control list must be an identical prefix of the RL2b list for every item, with zero keyed losses at @6 and @10. Any transport error invalidates the run.
+2. **Target.** EXCEPTIONS+COURSES at @all must rise by at least 2 issues. This is a smaller set than dev; R has 49 creditable issues in those dimensions.
+3. **Judged tail (reported).** A blind pairwise judgement of places 7 onwards, as on dev. RL2b judged losses must be no more than its gains, and its misleading count must not be higher than the control's.
+
+Results will be reported as aggregates only.
