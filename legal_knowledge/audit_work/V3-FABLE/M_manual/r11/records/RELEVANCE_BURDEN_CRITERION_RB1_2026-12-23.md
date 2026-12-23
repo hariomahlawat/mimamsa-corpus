@@ -231,3 +231,19 @@ Two judges classified RL2b's 74 added passages on the 38 judged dev cases, mixed
 | Not applicable | 30 | Further provisions |
 
 So AG1 relegates 7 directly applicable provisions to the collapsed section, by design, since it never adds to the main list. Under the owner's desired behaviour those belong in the main results. AG1 finds useful material; it does not yet place it.
+
+### ILS2a (strict cut-off, N = 1) on dev, 23 December: FAILS
+
+**ILS2a (Opus, PREREG_ILS2, primary):** each implementing rule is ranked against the question's own searches by words and by meaning; main list if its section is strong and the rule ranks within N on both; collapsed if within N on one; otherwise not shown. N = 1.
+
+**Mechanical, against C8.** 119 of the control's main-list rule items are removed, 1 new item enters the main list, 21 items go under Further provisions (13 of them not shown by the control at all).
+
+| Measure | Control C8 | ILS2a (main + Further) |
+| --- | --- | --- |
+| ALL @all | 50 | 47 (−3) |
+| Keyed @all | 54 | 48 (−6) |
+| Keyed @10 | 38 | 37 (one keyed provision lost: C24 r.182) |
+
+**DP1, by joining the existing judgements of IL3's 49 rules:** shown 3 (1 main, 2 collapsed); **not shown 46, including all 5 directly applicable rules** and 12 of the 14 relevant ones.
+
+**Verdict.** ILS2a fails: it loses keyed coverage, including one keyed provision from the first ten, and it omits every directly applicable rule. It is precise only because it shows almost nothing. This is the over-correction the owner's direction warns of in the other direction: directly applicable provisions must not be dropped. ILS2b (N = 3) was declared exploratory before scoring and is scored when its run completes.
