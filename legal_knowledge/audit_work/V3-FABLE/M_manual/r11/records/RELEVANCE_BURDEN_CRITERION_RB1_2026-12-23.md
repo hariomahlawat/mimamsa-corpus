@@ -62,3 +62,10 @@ Opus accepted RB1 and pointed out two gaps, with mechanical measurements (median
 B1g and LC1 also fail RB1-3 on the original limb.
 
 **For the owner (PD-RB1-01).** IL3 was approved by exception as a development candidate before RB1 existed. At +10.1% against the anchor it uses the whole main-list allowance and is 0.1 point over. Options: accept IL3 in the main list as the one permitted addition; or move IL3's rules under the collapsed heading too. Fable's recommendation: move them under the heading unless IL3 meets RB1-1 when its precision is measured.
+
+## Owner direction on PD-RB1-01 (23 December, interim)
+
+- Final placement of IL3's implementing rules awaits the precision results. They are not moved solely because main-list burden is 0.1 point over the limit; operational relevance decides placement.
+- **Preferred product behaviour:** directly applicable implementing provisions in the main results; supplementary or less certain provisions under the collapsed heading.
+- RB1 is preserved as registered. If IL3 stays in the main list while over RB1-3, that is recorded as an explicit owner exception, not as a pass.
+- The precision evaluation of IL3 and RL2b continues, and Opus's selective design proceeds in parallel.
