@@ -153,3 +153,34 @@ IL3's 0.1-point overshoot exists under both versions. By the owner's direction i
 - It does not yet deliver the owner's preferred behaviour: 3 of the 5 directly applicable rules land under the collapsed heading, and 7 of 16 main-list rules are not applicable.
 - The sample is small (16 main-list rules) and comes from dev cases the mechanism's authors have seen. It is a preliminary finding, not a pass. RB1-2 (irrelevant per item gained) for the main part needs the item gains attributed to each part, which this join does not give.
 - The collapsed part at 18% is no better than the control's own tail, which argues for not showing most of it at all. That is what ILS2 attempts.
+
+## Owner decision PD-RB1-02 and the direct-placement measure DP1, 23 December
+
+**Owner decision (direct).** RL2b is left as it is in the frozen CAND-3 build, with no additional exception; CAND-3 is preserved for comparison. Selective mechanisms are to be developed for both implementing rules and remedy provisions. The desired behaviour:
+- directly applicable provisions in the main results;
+- useful supplementary provisions under "Further provisions";
+- irrelevant provisions omitted from the answer, while remaining searchable.
+
+Directly applicable provisions are to be measured separately from supplementary relevance, and unnecessary relegation of directly applicable provisions to the collapsed section is to be tracked. The existing criteria are not relaxed.
+
+**Measure DP1 (reported with every arm that places added provisions; RB1 is unchanged).** Two judges classify every added or re-placed provision as direct, supplementary or not applicable, with "direct" defined strictly (the facts engage the provision), mixed with unlabelled control passages. Counted on both-judges agreement:
+
+| DP1 figure | Meaning |
+| --- | --- |
+| Direct in main | Directly applicable provisions shown in the main results |
+| **Direct relegated** | Directly applicable provisions placed under Further provisions |
+| **Direct omitted** | Directly applicable provisions the arm had available and did not show |
+| Main purity | Share of the arm's main-list additions that are direct |
+| Further usefulness | Share of Further provisions that are direct or supplementary |
+| Not applicable shown | Not-applicable provisions shown anywhere |
+
+DP1 is a measure, not a new gate. No thresholds are attached; setting any would be for the owner.
+
+**DP1 for the arms already scored (dev, 30 judged cases, seen data):**
+
+| Arm | Direct in main | Direct relegated | Direct omitted | Main purity | Further usefulness | Not applicable shown |
+| --- | --- | --- | --- | --- | --- | --- |
+| IL3 (all in main) | 5 | 0 | 0 | 5/49 (10%) | no Further part | 30 |
+| ILS1 | 2 | **3** | 0 | 2/16 (13%) | 10/33 (30%) | 30 |
+
+ILS1 relegates three of the five directly applicable rules. That is the specific fault the owner asked to be tracked.
