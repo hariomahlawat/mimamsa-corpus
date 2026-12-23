@@ -92,3 +92,10 @@ One run. Each of the 60 problems asked once on the arm (reply set 56efbfbe…, b
 - Passage class agreement between the two readers of a side: control 615 of 691, arm 609 of 661.
 
 **Verdict.** Not met, on RB1-5 alone. Coverage, relevance of additions, cost per gain, reading burden, collapsed items, losses and misleading are all met on 60 fresh problems, and the cut-off defect is measurably reduced. Not relaxed; put to the owner. Set Y is consumed. Not adoption and not legal approval; signing and production release remain on HOLD.
+
+## Owner decision on PD-Y-02, 24 December: exception granted
+Asked "Do you want to grant an exception for this build on the one rule it missed?", the owner answered: "Grant exception". The option put to the owner was to accept the frozen build WP7 as the development candidate despite the missed rule.
+
+- This is recorded as an **explicit owner exception to RB1-5 for WP7 on set Y, not as a pass.** The verdict above stands as measured (RB1-5 not met, +3.7 points against +2). RB1 v1.1 is unchanged for every later arm.
+- Scope: development candidate only. Not adoption for release, not legal approval. Signing and production release remain on HOLD.
+- Not decided by this answer: PD-Y-01 (whether link lines count towards the collapsed-heading limit) and how link lines are to be counted under RB1-5 in future runs.
