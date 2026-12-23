@@ -451,3 +451,21 @@ Opus registered PREREG_RL_S1: the court-martial trigger fires only when the unit
 - Any reduction of N is a new dev registration.
 
 **Corpus finding.** Both judges independently flagged the same base-tail passage in C34 as misleading in both arms: a garbled Navy Pension Regulations passage that points the wrong way on aggravation below 50%. This is a corpus-quality defect, owner item 7, separate from the V2 service note. It has been referred to Opus for the OCR and corpus-correction queue.
+
+### LC1/LC1b exact provision-level coverage (owner item 3), 23 December
+
+**Data:** Opus's re-runs on bin-A3s, where every shown item carries its provision units. Each re-run matches its earlier run on evidence and disclosures, 104/104. The control prefix is identical 104/104.
+
+**Script:** reach/exactreach.py. An issue item is reached when a keyed AA/AR/AFT provision is among the units of the shown items.
+
+**Exact results (CAND-3 → LC1; LC1b identical):**
+
+| Measure | @6 | @10 | @all |
+| --- | --- | --- | --- |
+| ALL | 32 → 32 | 39 → 39 | **48 → 55 (+7)** |
+| Keyed provisions | 35 → 35 | 44 → 44 | **52 → 61 (+9)** |
+
+- By dimension at @all: EXCEPTIONS +3, PROVISIONS +2, COURSES +1, PROCEDURES +1.
+- **Comparison with section-level crediting:** devreach v1.1 gave a CAND-3 base of 46 and +6. Exact crediting gives 48 and +7, so the earlier figures were slightly conservative. The judged +7/−0 agrees with the exact gain.
+- **Misleading and irrelevant:** these were already judged per passage, so they are exact. Irrelevant 140/149 (LC1) and 138/149 (LC1b); misleading equal to CAND-3.
+- **Verdicts unchanged:** LC1 meets its dev gate, with the burden and relevance caveat recorded above. LC1b is dominated.
