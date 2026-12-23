@@ -59,3 +59,48 @@ One lane is registered at a time, on dev, against CAND-2.
 **A promising lane then needs, before it can join a candidate:**
 - U1 judged on dev, reported only;
 - a fresh sealed check, on a new set written for reach. No sealed set remains unused after H/P.
+
+## Lane 2 (remedy lane, RL2): dev result, 23 December
+
+**Arm:**
+- Opus: PREREG_RL.md, bin-A3j (Web 602ad980…), table remedy_table.json (8a185f59…), output out_RL2.
+- Control: out_CAND2.
+
+**What the lane does:** after the first six items it adds at most two remedy provisions (AA s.164, AR r.15A, AFT ss.14, 15 and 30) whose object a shown unit names.
+
+**DEV-REACH v1 (devreach.py ada47160)**
+
+| Dimension | @6 | @10 |
+| --- | --- | --- |
+| EXCEPTIONS | 2 → 2 | **2 → 10 (+8)** |
+| COURSES | 3 → 3 | 3 → 3 |
+| PROCEDURES | 3 → 3 | 7 → 6 |
+| AUTHORITIES | 10 → 10 | 12 → 11 |
+| PROVISIONS | 11 → 11 | 13 → 12 |
+| All items | 29 → 29 | 37 → 42 |
+
+Keyed provisions @10: 37 → 40.
+
+**Gates:**
+1. **Target gain:** EXCEPTIONS+COURSES at @10 rose by 8 (needed at least 3). **Met.**
+2. **Displacement:** no keyed losses at @6; keyed @6 29 = 29. **Met.**
+3. **gate_sec2 at @6:** C and Z are identical (C 29, Z 64), harm is equal, with no gains or losses. **Met.**
+4. **Source audit (Fable's mechanical self-audit):**
+   - **Remedy rows:** 5 of 5.
+     - Each quote is verbatim, and each is a genuine grant of a petition, application or appeal against the outcome of the named proceeding.
+     - AR r.15A's heading does not parse, so its quote is placed in that rule by content: release on medical grounds, as in the stage X check.
+   - **Triggers:** seeded 50 of 169 (seed 20261223), 50 of 50.
+     - A first parse flagged three Army Rules units (r.17, r.28, r.40). The flags came from the parser, not the triggers: it had landed on editorial notes printed below the rules.
+     - In the body text, each rule names courts-martial and an outcome word.
+   - **Met.**
+
+**Cost at @10 (reported, not gated):**
+- 5 keyed provisions are pushed beyond place 10: C10 s.80, C12 s.26, C15 r.34, C27 r.8 and C28 r.22. Against these there are 4 keyed gains (s.163 and s.164 in C09, C14, C16 and C18).
+- In items, the lane trades 3 lost (one each in procedures, authorities and provisions) for 8 gained in exceptions.
+
+**Verdict:** RL2 is **promising**.
+
+**Next steps:**
+- U1 judged on dev, reported only.
+- The fresh sealed reach set R, now being written.
+- A variant placing remedies after place 10 would avoid the @10 cost. It would be its own registration.
