@@ -69,6 +69,10 @@ public static class SourceCompleteness
         "TABLE_STRUCTURE_LOST" => "table structure lost in the stored text",
         _ => "recorded text defect",
     };
+    /// The note beside text read from a scan (Codex PR 170): it says "search only" exactly where the page may not be quoted.
+    public const string OcrSearchOnlyNote = "OCR text: for search only. Quote from the original page.";
+    public const string OcrQuotableNote = "Text read from a scan. Check it against the original page before relying on it.";
+    public static string OcrNote(bool quotable) => quotable ? OcrQuotableNote : OcrSearchOnlyNote;
     public const string RestrictedPageNotice = "This page has a recorded text defect and is not offered as a quotation: read the original page.";
     public const string UnboundQuoteNotice = "This text is not bound to the derivative its admission receipt verified: it is not offered as a quotation; quote from the original page.";
 

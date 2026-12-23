@@ -8,6 +8,11 @@
 //   all still refuse quotation, and nothing about the whole work is inferred from the copy (WholeWorkInferencePermitted
 //   still needs established completeness). An entry for another copy of the same doc_id applies to nothing.
 //
+//   qualified transcription (owner PD-QUAL-ER2008, 19 Dec 2026: quotable "only on a site serving the corrected
+//   transcription"): under that basis alone, an entry may also name derivative_text_sha256, the exact text that was
+//   qualified against the page images. Only when the served text hashes to it does the entry also lift the OCR refusal;
+//   any other text of the same copy (for example the uncorrected OCR) stays refused and is reported.
+//
 //   page restrictions: an exact page of an exact copy with a demonstrated defect (for example numbers that differ from the
 //   page image, or a negation missing against the Gazette) is not offered as a quotation; the page stays searchable and
 //   openable, with the reason, so the reader goes to the original page.
@@ -19,6 +24,10 @@
 //   passes through DocumentRecord.QuoteText, which replaces only the defective span with a marker naming the reason and the
 //   original page. When the page text no longer hashes to the pin, the span cannot be located safely and the entry falls
 //   back to a whole-page restriction (reported).
+//
+//   page notices (owner PD-QUAL-ER2008, 19 Dec 2026): a fixed notice shown with every display of the named pages of an exact
+//   copy (for example a printed sheet missing from the held copy). A notice restricts nothing and changes no text; it is
+//   shown wherever the page is shown (research evidence, page text, search hits, citations and provisions).
 //
 // The register file is pinned by SHA-256; a file that does not hash to the pin, or is not well formed, refuses start-up.
 using System.Security.Cryptography;
@@ -40,23 +49,29 @@ public sealed class QuotationPolicy
     {
         "OWNER_2026-12-17_ARMY_RULES_CONDITIONAL_QUOTATION",
         "OWNER_2026-12-17_QUOTATION_BY_DEFAULT_NO_DEMONSTRATED_DEFECT",
+        "OWNER_2026-12-19_PD-QUAL-ER2008",
     };
+    /// Bases that may qualify an exact OCR-origin transcription (derivative_text_sha256).
+    public static readonly IReadOnlySet<string> TextBases = new HashSet<string>(StringComparer.Ordinal) { "OWNER_2026-12-19_PD-QUAL-ER2008" };
+    public const int MaxNoticeLength = 300;
     public static readonly IReadOnlySet<string> Reasons = new HashSet<string>(StringComparer.Ordinal)
     {
         "NUMBERS_DIFFER_FROM_PAGE_IMAGE", "WORDING_DIFFERS_FROM_GAZETTE", "TEXT_DIFFERS_FROM_PAGE_IMAGE", "TABLE_STRUCTURE_LOST",
     };
 
-    public sealed record DocEntry(string DocId, string Sha256, string Basis);
+    public sealed record DocEntry(string DocId, string Sha256, string Basis, string? TextSha256 = null);
     public sealed record PageEntry(string DocId, string Sha256, int Page, string Reason, string Evidence);
     public sealed record PassageEntry(string DocId, string Sha256, int Page, string PageTextSha256, int Start, int End, string Reason, string Evidence);
+    public sealed record NoticeEntry(string DocId, string Sha256, IReadOnlyList<int> Pages, string Notice, string Evidence);
 
     public string Sha256 { get; }
     public IReadOnlyList<DocEntry> Documents { get; }
     public IReadOnlyList<PageEntry> Pages { get; }
     public IReadOnlyList<PassageEntry> Passages { get; }
+    public IReadOnlyList<NoticeEntry> Notices { get; }
 
-    QuotationPolicy(string sha, List<DocEntry> docs, List<PageEntry> pages, List<PassageEntry> passages)
-    { Sha256 = sha; Documents = docs; Pages = pages; Passages = passages; }
+    QuotationPolicy(string sha, List<DocEntry> docs, List<PageEntry> pages, List<PassageEntry> passages, List<NoticeEntry> notices)
+    { Sha256 = sha; Documents = docs; Pages = pages; Passages = passages; Notices = notices; }
 
     public static QuotationPolicy Load(string path, string expectedSha256)
     {
@@ -82,6 +97,13 @@ public sealed class QuotationPolicy
         {
             var e = new DocEntry(Str(n, "doc_id", i), Sha(n, i), Str(n, "basis", i));
             if (!Bases.Contains(e.Basis)) throw Bad($"basis {e.Basis} at {i} is not a recorded owner basis");
+            if ((n as JsonObject)!.ContainsKey("derivative_text_sha256"))
+            {
+                var ts = Str(n, "derivative_text_sha256", i);
+                if (ts.Length != 64 || !ts.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f')) throw Bad($"derivative_text_sha256 at {i} must be lower-case 64-hex");
+                if (!TextBases.Contains(e.Basis)) throw Bad($"basis {e.Basis} at {i} may not qualify a transcription");
+                e = e with { TextSha256 = ts };
+            }
             if (n?["evidence"] is not JsonValue) throw Bad($"evidence missing at {i}");
             if (!seen.Add((e.DocId, e.Sha256))) throw Bad($"duplicate copy {e.DocId} at {i}");
             docs.Add(e); i++;
@@ -110,7 +132,17 @@ public sealed class QuotationPolicy
             if (seenP.Contains((e.DocId, e.Sha256, e.Page))) throw Bad($"passage at {i} is on a page the register already restricts whole");
             passages.Add(e); i++;
         }
-        return new QuotationPolicy(sha, docs, pages, passages);
+        var notices = new List<NoticeEntry>(); i = 0;
+        foreach (var n in root["page_notices"] as JsonArray ?? (root["page_notices"] is null ? new JsonArray() : throw Bad("page_notices must be a list")))
+        {
+            var ps = n?["pages"] as JsonArray ?? throw Bad($"pages at {i} must be a list");
+            var list = ps.Select(x => x is JsonValue v && v.TryGetValue<int>(out var p) && p > 0 ? p : throw Bad($"pages at {i} must be positive integers")).Distinct().OrderBy(p => p).ToList();
+            if (list.Count == 0) throw Bad($"pages at {i} must not be empty");
+            var e = new NoticeEntry(Str(n, "doc_id", i), Sha(n, i), list, Str(n, "notice", i), Str(n, "evidence", i));
+            if (e.Notice.Length > MaxNoticeLength) throw Bad($"notice at {i} is longer than {MaxNoticeLength} characters");
+            notices.Add(e); i++;
+        }
+        return new QuotationPolicy(sha, docs, pages, passages, notices);
     }
 
     /// UTF-16 index of a code-point offset in `text` (-1 when the offset is past the end).
@@ -132,7 +164,10 @@ public sealed class QuotationPolicy
         {
             if (!documents.TryGetValue(e.DocId, out var d)) { notApplied.Add($"{e.DocId}: NOT_IN_GENERATION"); continue; }
             if (d.CopySha != e.Sha256) { notApplied.Add($"{e.DocId}: SOURCE_COPY_DIFFERS"); continue; }
-            if (d.QuoteRefusal != SourceCompleteness.RefusalNotEstablished) { notApplied.Add($"{e.DocId}: {d.QuoteRefusal ?? "ALREADY_QUOTABLE"}"); continue; }
+            if (e.TextSha256 is not null && d.DerivativeTextSha != e.TextSha256) { notApplied.Add($"{e.DocId}: QUALIFIED_TEXT_DIFFERS"); continue; }
+            bool qualified = e.TextSha256 is not null && d.QuoteRefusal == SourceCompleteness.RefusalOcr;
+            if (qualified) d.OcrTextQualified = true;   // the pinned text only; what else refuses is checked next
+            if (!(qualified && d.QuoteRefusal is null) && d.QuoteRefusal != SourceCompleteness.RefusalNotEstablished) { notApplied.Add($"{e.DocId}: {d.QuoteRefusal ?? "ALREADY_QUOTABLE"}"); continue; }
             d.QuotationAuthorisation = e.Basis; a++;
         }
         foreach (var e in Pages)
@@ -141,6 +176,17 @@ public sealed class QuotationPolicy
             if (d.CopySha != e.Sha256) { notApplied.Add($"{e.DocId} p{e.Page}: SOURCE_COPY_DIFFERS"); continue; }
             if (!d.Pages.ContainsKey(e.Page)) { notApplied.Add($"{e.DocId} p{e.Page}: NO_SUCH_PAGE"); continue; }
             d.RestrictedPages[e.Page] = new PageRestriction(e.Reason, e.Evidence); r++;
+        }
+        foreach (var e in Notices)
+        {
+            if (!documents.TryGetValue(e.DocId, out var d)) { notApplied.Add($"{e.DocId} notice: NOT_IN_GENERATION"); continue; }
+            if (d.CopySha != e.Sha256) { notApplied.Add($"{e.DocId} notice: SOURCE_COPY_DIFFERS"); continue; }
+            foreach (var p in e.Pages)
+            {
+                if (!d.Pages.ContainsKey(p)) { notApplied.Add($"{e.DocId} p{p} notice: NO_SUCH_PAGE"); continue; }
+                if (!d.PageNotices.TryGetValue(p, out var l)) d.PageNotices[p] = l = new List<string>();
+                if (!l.Contains(e.Notice)) l.Add(e.Notice);
+            }
         }
         int pr = 0;
         var touched = new HashSet<DocumentRecord>();

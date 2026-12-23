@@ -173,7 +173,8 @@ public class QuotationPolicyPassageTests
         Assert.Contains("var synthInput = evidence.Select(x => _doc(x.DocId)?.Quote is { } q ? x with { Text = q(x.Page, x.Text, x.Start) } : x).ToList();", agent);
         Assert.Contains("Synthesise(question, synthInput, ct, disclosures)", agent);
         var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Agent.cs"));
-        Assert.Contains("d.RestrictedPassages.Count == 0 ? null : d.QuoteText) : null;", api);
+        Assert.Contains("d.RestrictedPassages.Count == 0 ? null : d.QuoteText,", api);
+        Assert.Contains("d.PageNotices.Count == 0 ? null : d.NoticesFor) : null;", api);   // PD-QUAL-ER2008 page notices
     }
 
     [Fact]

@@ -67,6 +67,51 @@ public class QuotationPolicyTests
         Assert.Null(d.QuotationAuthorisation);
     }
 
+    const string Er2008 = "OWNER_2026-12-19_PD-QUAL-ER2008";
+    static readonly string TextB = new('b', 64);
+    static string QualifiedRow(string text, string basis = Er2008) =>
+        $$"""{"doc_id":"x","sha256":"{{ShaA}}","basis":"{{basis}}","derivative_text_sha256":"{{text}}","evidence":"qualified against the page images"}""";
+
+    [Theory]
+    [InlineData("NOT_CHECKED")]
+    [InlineData("COMPLETE")]
+    public void A_qualified_transcription_is_quoted_only_as_the_exact_pinned_text(string completeness)
+    {
+        var d = Doc("x", ShaA, completeness, v1Flag: false);
+        Assert.Equal(SourceCompleteness.RefusalOcr, d.QuoteRefusal);
+        var other = Parse(Register($"[{QualifiedRow(new string('d', 64))}]")).Apply(new Dictionary<string, DocumentRecord> { ["x"] = d });
+        Assert.Equal(["x: QUALIFIED_TEXT_DIFFERS"], other.NotApplied);   // the uncorrected OCR of the same copy stays refused
+        Assert.False(d.QuotingPermitted);
+        Assert.Equal(SourceCompleteness.RefusalOcr, d.QuoteRefusal);
+        var o = Parse(Register($"[{QualifiedRow(TextB)}]")).Apply(new Dictionary<string, DocumentRecord> { ["x"] = d });
+        Assert.Equal(1, o.Authorised);
+        Assert.True(d.QuotingPermitted);
+        Assert.Null(d.QuoteRefusal);
+        Assert.Equal(completeness == "COMPLETE", d.WholeWorkInferencePermitted);
+    }
+
+    [Theory]
+    [InlineData("TRUNCATED_AT_SOURCE", null, "NOT_C16_GOVERNED", "SOURCE_INCOMPLETE")]
+    [InlineData("NOT_CHECKED", "MISMATCH", "NOT_C16_GOVERNED", "SOURCE_INCOMPLETE")]
+    [InlineData("NOT_CHECKED", null, "EXPERIMENT_UNVERIFIED", "TEXT_NOT_BOUND")]
+    [InlineData("NOT_CHECKED", null, "G06_BOUND", "QUOTE_PERMISSION_CONFLICT")]
+    public void A_qualified_transcription_lifts_no_other_refusal(string completeness, string? integrity, string binding, string reason)
+    {
+        var d = Doc("x", ShaA, completeness, v1Flag: false, integrity);
+        d.TextBinding = binding;
+        var o = Parse(Register($"[{QualifiedRow(TextB)}]")).Apply(new Dictionary<string, DocumentRecord> { ["x"] = d });
+        Assert.Equal((0, $"x: {reason}"), (o.Authorised, Assert.Single(o.NotApplied)));
+        Assert.False(d.QuotingPermitted);
+        Assert.Equal(reason, d.QuoteRefusal);
+    }
+
+    [Fact]
+    public void A_transcription_pin_needs_a_basis_that_qualifies_one_and_a_well_formed_hash()
+    {
+        Assert.Contains("may not qualify", Assert.Throws<InvalidOperationException>(() => Parse(Register($"[{QualifiedRow(TextB, Basis)}]"))).Message);
+        Assert.Contains("64-hex", Assert.Throws<InvalidOperationException>(() => Parse(Register($"[{QualifiedRow("abc")}]"))).Message);
+    }
+
     [Fact]
     public void An_entry_for_another_copy_applies_to_nothing()
     {

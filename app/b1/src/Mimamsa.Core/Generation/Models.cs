@@ -129,7 +129,7 @@ public sealed class DocumentRecord
     bool IdentityPermitsQuoting => !IdentityRequired || IdentityQuoting == SourceCompleteness.IdentityPermitted;
     /// R2-B1 (B1): the v1 derivative flag permits quotation but the identity signal does not (it denies, is missing or is
     /// unknown). Uncertainty never confers permission. (When the v1 flag already refuses, the reason stays OCR_TEXT.)
-    public bool QuotePermissionConflict => DerivativeQuotingPermitted && !IdentityPermitsQuoting;
+    public bool QuotePermissionConflict => TextPermitsQuoting && !IdentityPermitsQuoting;
     /// R2-B1 (B8): completeness is established (SourceCompleteness.IsEstablished over every completeness signal).
     public bool CompletenessEstablished => SourceCompleteness.IsEstablished(Completeness, SourceCompleteness.IntegrityValue(StatusAxes),
         IdentityCompleteness, IdentityRequired);
@@ -139,6 +139,12 @@ public sealed class DocumentRecord
     /// completeness is not established; null when none. It never lifts any other refusal, and whole-work inference still
     /// needs established completeness.
     public string? QuotationAuthorisation { get; set; }
+    /// Owner PD-QUAL-ER2008 (19 Dec 2026): the served text is, by SHA-256, the exact transcription a recorded owner decision
+    /// qualified for quotation (QuotationPolicy derivative_text_sha256), so its OCR origin no longer refuses quotation. Never
+    /// set for any other text; every other refusal is unaffected.
+    public bool OcrTextQualified { get; set; }
+    /// The text itself may be quoted: the derivative's own flag, or an exactly pinned qualified transcription.
+    bool TextPermitsQuoting => DerivativeQuotingPermitted || OcrTextQualified;
     /// Quoted under a QuotationPolicy authorisation: completeness not verified (shown as a compact indicator).
     public bool CompletenessNotVerified => QuotationAuthorisation is not null && !CompletenessEstablished && !SourceIncomplete;
     /// R1.1 owner policy 2026-12-17: pages of this exact copy with a demonstrated defect; not offered as quotations.
@@ -146,6 +152,11 @@ public sealed class DocumentRecord
     /// R1.1 owner direction 18 Dec 2026: defective spans of otherwise quotable pages (QuotationPolicy passage restrictions).
     /// The page stays quotable; QuoteText withholds only these spans.
     public Dictionary<int, List<PassageRestriction>> RestrictedPassages { get; } = new();
+    /// Owner PD-QUAL-ER2008 (19 Dec 2026): fixed notices shown with every display of these pages (QuotationPolicy page notices).
+    public Dictionary<int, List<string>> PageNotices { get; } = new();
+    /// The notices for the given pages, each once, in page order (empty when none).
+    public IReadOnlyList<string> NoticesFor(IEnumerable<int> pages) =>
+        pages.Distinct().OrderBy(p => p).SelectMany(p => PageNotices.TryGetValue(p, out var l) ? l : []).Distinct().ToList();
     /// The page has a withheld passage (shown with SourceCompleteness.PassageWithheldNotice when a quote touches it).
     public bool PageHasWithheldPassage(int page) => RestrictedPassages.ContainsKey(page);
     /// Text of `page` fit to offer as a quotation: `text` (the page text, or an excerpt of it) with every restricted span
@@ -273,7 +284,7 @@ public sealed class DocumentRecord
     /// permission signal that exists permits it (the derivative flag AND, for a C16 copy, the identity) AND the copy is
     /// not discovery-only (incomplete at source, or completeness not established) AND the derivative is bound. Every
     /// surface (snippet, detail, citation, export, graph, API) reads this.
-    public bool QuotingPermitted => DerivativeQuotingPermitted && IdentityPermitsQuoting && !DiscoveryOnly && DerivativeBound;
+    public bool QuotingPermitted => TextPermitsQuoting && IdentityPermitsQuoting && !DiscoveryOnly && DerivativeBound;
     /// V3A-02 name for the same single quotation gate.
     public bool QuotableText => QuotingPermitted;
     /// Whole-work inference (disposition, absence of a provision or record) may rest on this copy only when it is not
@@ -284,7 +295,7 @@ public sealed class DocumentRecord
     /// QUOTE_PERMISSION_CONFLICT, SOURCE_COMPLETENESS_NOT_ESTABLISHED.
     public string? QuoteRefusal => SourceIncomplete ? SourceCompleteness.RefusalIncomplete
         : !DerivativeBound ? SourceCompleteness.RefusalUnbound
-        : !DerivativeQuotingPermitted ? SourceCompleteness.RefusalOcr
+        : !TextPermitsQuoting ? SourceCompleteness.RefusalOcr
         : QuotePermissionConflict ? SourceCompleteness.RefusalConflict
         // Codex PR 150: a QuotationPolicy authorisation lifts exactly this refusal, so the reason agrees with QuotingPermitted
         : !CompletenessEstablished && QuotationAuthorisation is null ? SourceCompleteness.RefusalNotEstablished : null;

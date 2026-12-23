@@ -136,6 +136,7 @@ public static partial class Api
                                    quotable = d.PageQuotable(t.x.Page) && d.AccessMarking is null,
                                    page_restricted = d.RestrictedPages.GetValueOrDefault(t.x.Page)?.Reason,
                                    restriction_notice = d.PageRestrictedOnly([t.x.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
+                                   page_notices = d.NoticesFor([t.x.Page]),
                                    passage_withheld_notice = d.PageHasWithheldPassage(t.x.Page) ? SourceCompleteness.PassageWithheldNotice : null,
                                    passages = d.Passages.Where(ps => ps.Page == t.x.Page).Select(ps => new { id = ps.PassageId, start = t.q.Map(ps.CharStart), end = t.q.Map(ps.CharEnd), para = ps.ParagraphLabel }) });
             return Json(new { doc_id = d.DocId, copy_sha256 = d.CopySha, page_count = d.PageCount, from = a, to = b,
@@ -166,9 +167,10 @@ public static partial class Api
             bool ocr = d.Pages.TryGetValue(page, out var pg) && pg.Method == "ocr";
             // V3A-03: the citation of a copy incomplete at source carries the qualifier in the copied text itself
             return Json(new { legal = QualifiedCitationFor(d, page, para), internal_reference = LegalCitation.InternalReference(d.DocId, d.CopySha, page, rel) + " " + permalink,
-                              permalink, ocr_page = ocr, ocr_note = ocr ? "OCR text: for search only. Quote from the original page." : null,
+                              permalink, ocr_page = ocr, ocr_note = ocr ? SourceCompleteness.OcrNote(d.PageQuotable(page) && d.AccessMarking is null) : null,
                               quotation_permitted = d.PageQuotable(page), completeness_note = SourceCompleteness.DiscoveryNotice(d),
                               restriction_notice = d.PageRestrictedOnly([page]) ? SourceCompleteness.RestrictedPageNotice : null,
+                              page_notices = d.NoticesFor([page]),
                               source_completeness = CompletenessDto(d, s, ctx) });
         });
 
@@ -457,6 +459,7 @@ public static partial class Api
                 // R1.1 quotation policy: a page with a recorded defect, and a copy quoted with completeness not verified
                 page_restricted = d.PageRestrictedOnly([p.Page]), completeness_not_verified = d.CompletenessNotVerified,
                 restriction_notice = d.PageRestrictedOnly([p.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
+                page_notices = d.NoticesFor([p.Page]),
                 source_notice = SourceCompleteness.DiscoveryNotice(d),
                 link = $"/d/{Uri.EscapeDataString(d.DocId)}?p={p.Page}&a={p.PassageId}&copy={d.CopySha[..12]}",
             });
@@ -632,7 +635,9 @@ public static partial class Api
                 pipeline = new { id = d.DerivativeId, name = d.PipelineName, version = d.PipelineVersion, text_sha256 = d.DerivativeTextSha },
                 access_marking = d.AccessMarking, publication_history = new[] { new { channel = "RELEASE_ACTIVATION", release_id = rel.ReleaseId, actor = p.IsAdmin ? "site import (B1 build)" : null } },
             },
-            pages = d.Pages.Values.OrderBy(x => x.Page).Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, chars = x.Length }),
+            pages = d.Pages.Values.OrderBy(x => x.Page).Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, chars = x.Length,
+                // owner PD-QUAL-ER2008: page notices reach the Original view too (exact copy only)
+                page_notices = d.NoticesFor([x.Page]) }),
             // V3A-03: a disposition is a whole-work inference; it is withheld for a copy incomplete at source
             outcomes = d.WholeWorkInferencePermitted ? d.Candidates.Where(c => c.Type == "outcome").Select(c => CandidateDto(c, s)) : Enumerable.Empty<object>(),
             outcomes_withheld = d.WholeWorkInferencePermitted ? 0 : d.Candidates.Count(c => c.Type == "outcome"),
