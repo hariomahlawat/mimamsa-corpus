@@ -184,3 +184,21 @@ DP1 is a measure, not a new gate. No thresholds are attached; setting any would 
 | ILS1 | 2 | **3** | 0 | 2/16 (13%) | 10/33 (30%) | 30 |
 
 ILS1 relegates three of the five directly applicable rules. That is the specific fault the owner asked to be tracked.
+
+### RL2b's added remedy provisions by applicability (DP1), 23 December
+
+Two judges classified RL2b's 74 added passages on the 38 judged dev cases, mixed with 76 unlabelled control-tail passages (AI judgement, not legal review; "direct" strict).
+
+| Class | RL2b's added provisions (74) | Control-tail passages (76) |
+| --- | --- | --- |
+| Directly applicable (both judges) | **7 (9%)** | 9 (12%) |
+| Supplementary (both judges) | 6 (8%) | 16 (21%) |
+| Not applicable (both judges) | 51 (69%) | 49 (64%) |
+| Judges differed | 10 | 2 |
+
+- A directly applicable remedy appeared on 4 of the 38 cases.
+- The judges differed on 10 of RL2b's 74, far more than on the control passages or on IL3's rules (1 of 49). Whether a remedy provision is "direct" or "supplementary" when the question does not ask about remedies is evidently a harder call.
+
+**DP1 for RL2b as it stands (all additions in the main list):** direct in main 7, relegated 0, omitted 0; main purity 7/74 (9%); not applicable shown 51.
+
+**Reading for the selective remedy arm.** About one in ten of RL2b's additions is directly applicable and at least two in three should be omitted. A selective arm succeeds if it keeps those seven in the main results while dropping most of the 51. Opus's registered cap of about one remedy item per four questions is in that range.
