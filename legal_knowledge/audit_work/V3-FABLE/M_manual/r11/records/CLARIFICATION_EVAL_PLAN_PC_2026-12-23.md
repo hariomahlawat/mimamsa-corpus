@@ -88,3 +88,26 @@ Opus's registered design (PREREG_PCB) has four placements for an added provision
 - **W4.** Under S-wrong with a **distant** wrong stage, withholding of a directly applicable provision is recorded, not an automatic failure, provided the reply (a) states the number withheld and that it follows from the selected stage, (b) lets the officer open them and change or clear the selection, and (c) the base main list is untouched. The count of direct provisions withheld under this condition is reported to the owner as the price of a badly wrong selection.
 - **W5.** S-wrong is therefore run twice: adjacent and distant.
 - DP1 gains a column: direct in main, direct under Further, direct withheld, direct omitted.
+
+## Row audit of the applicability-notes table v1 (rule N1), 23 December: PASSES, at the line
+
+**Table.** Opus's conditions_table_v1 (a14fab06…): 442 provisions of the Army Act, Army Rules and Armed Forces Tribunal Act; 333 with a note, 109 where the reader abstained. Written by four readers from each provision's own text, seeing no question or result. AI audit below, not legal review; the notes are research notes, not legal authority.
+
+**Mechanical check, whole table (rerun by Fable):** all 793 quoted anchors are verbatim within their own provision; every condition has an anchor; no note exceeds 200 characters; all 333 notes are phrased as what the text presupposes. Two notes use the words "does not apply", in both cases restating an exception in the text itself, not speaking of the officer's case.
+
+**Seeded sample of 100 notes** (seed 20261224; Army Rules 47, Army Act 46, Tribunal Act 7), two independent checkers reading each note against its provision's text. They agreed on 99 of 100 before adjudication; Fable read the one disagreement and held it supported.
+
+| Bar (registered before the table was written) | Result | |
+| --- | --- | --- |
+| 1. At least 97% of notes supported by the provision's own words | 97 of 100 | Met, at the line |
+| 2. No note contradicting the text | 0 | Met |
+| 3. At most 3% silent on a qualifier that changes when or to whom it applies | 3 of 100 | Met, at the line |
+
+**The three notes marked silent on a qualifier, by category:** a power limited to persons under the officer's own command, stated without that limit; an opening "subject to the other provisions" not reflected; a limit on punishment that differs by class of person and duty status not reflected. Both checkers marked all three. The second is a general formula and the third concerns extent of punishment more than applicability, so Fable regards only the first as material, but all three are counted as the checkers marked them.
+
+**Other checks.**
+- The eight notes the readers themselves named as compressed: all eight supported by both checkers (three were in the seeded sample; five were added and are not counted in the bars).
+- First batch (Army Act sections 1 to 125, where Opus reported a file collision): 26 of 28 sampled rows supported; two of the three flagged notes are in this batch. No anchor fault.
+- Seeded 30 of the 109 abstentions: 27 reasonable; 3 missed only a generic setting (court-martial proceedings of any kind).
+
+**Consequence.** N1 is met for table v1. Because bars 1 and 3 are met with no margin, the three flagged notes are returned to Opus as categories for a later version; table v1 is used unchanged for the registered runs, and any changed table is re-audited on a new seeded sample.
