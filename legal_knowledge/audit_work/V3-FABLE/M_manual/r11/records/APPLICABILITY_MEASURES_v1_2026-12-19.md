@@ -455,3 +455,21 @@ The other 8 passages were judged the same either way.
 - The six misleading passages without the note include C34/d033 (the Navy Pension Regulations, read as governing an Army widow), d056-2, d001, d009, d019 and d065.
 - **V's tail gate is met.**
 - **Outstanding:** the K/Q confirmation (false qualifications must be 0).
+
+### V2 K/Q confirmation (23 December): PASS. V2 + S-D2 qualifies.
+
+**Run:** K/Q re-used set, asked once on 5398 (bin-A3o: FREEZE_RL2b + ServiceNamed + ServiceNote). kq_V2.json, 5f4b25c6…, 40/40, 0 errors.
+
+**Results:**
+- The order is identical to the earlier S-D K/Q run on 40/40.
+- Service notes: 0.
+- The only other-service documents shown are Air Force Act passages on K04 and K09, and both questions name the Air Force. So under PD-A-SVC-01 no note is correct.
+- False qualifications: 0.
+
+**Verdict:** all of V's registered gates are met:
+- dev identity;
+- mechanical note correctness;
+- K/Q false qualifications 0;
+- tail judgement: misleading 6 → 0.
+
+**Recommendation:** S-D2 + V2 join the candidate. Proposed CAND-3 is CAND-2 + RL2b + S-D2 + V2, which is the bin-A3o V2 configuration.

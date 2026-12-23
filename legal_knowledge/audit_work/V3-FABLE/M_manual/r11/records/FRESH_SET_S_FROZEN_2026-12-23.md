@@ -61,3 +61,27 @@
 3. **Judged tail.** Blind and pairwise, as for R. Gains must be at least losses, and misleading must not be higher.
 
 Results are reported as aggregates only.
+
+## Result (23 December): IL3 on sealed set S is a **NARROW FAIL** at gate 3. S is consumed.
+
+**Runs.** Each was asked once on bin-A3l, with 0 errors. Logs are unread.
+
+| Run | File | sha |
+| --- | --- | --- |
+| IL3 | s_IL3.json | 700de6db… |
+| Control | s_CTL.json | 2f442075… |
+
+**Results against the pass rule:**
+
+| Gate | Requirement | Result |
+| --- | --- | --- |
+| 1. No displacement | Control is an identical prefix, zero keyed losses | **Pass.** Identical prefix on 24/24; 0 keyed losses at @6 and @10. |
+| 2. Target | PROCEDURES+PROVISIONS @all up by 2 or more | **Pass.** +5 |
+| 3. Judged tail | Gains at least losses, and misleading no higher | **Fail.** Gains and losses pass at +5/−0, but misleading is IL3 1 against control 0. |
+
+- **Gate 2 detail:** PROCEDURES 12→17, PROVISIONS 7→7, EXCEPTIONS 9→12. Keyed @all 35→42. Lane items appear on 18 of 24 problems.
+- **Gate 3 detail:** the judging was blind, pairwise and AI-performed, across 18 problems and 106 items. Identifiable items rose 50→55.
+
+**The flag.** One item: appended AR r.197A on a problem keyed to the s.70 bar. The rule is verbatim and correct (Fable self-audit). It is still a fail under the registered rule.
+
+**Status:** referred to the owner as PD-IL3-01. Nothing has been relaxed or re-judged.
