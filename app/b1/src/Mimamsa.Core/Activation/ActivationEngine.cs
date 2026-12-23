@@ -402,13 +402,19 @@ public sealed class ActivationEngine : IDisposable
         }
     }
 
+    /// ACT-KEEPALIVE-01: Transition's keep-alive ends before DECIDED, so the roll-forward renews the heartbeat itself, at the
+    /// start and after each step. Without it a slow computer fenced itself (NOT_LOCK_HOLDER) after the switch was decided.
+    /// Each renewal is the ordinary authorised Heartbeat(): a stale or replaced writer is still refused. One step that
+    /// alone outlasts StaleAfterSeconds is still refused, and recovery completes the transaction.
     void RollForward(string txn, string prefix)
     {
         var b = ReadJournal().Begin(txn);
         string target = b.Target!, to = b.To!;
+        void Done(string step) { Step(prefix + step); Lease.Heartbeat(); }
+        Lease.Heartbeat();
 
         Lease.Authorised(() => _o.Database.Apply(txn, target, to));
-        Step(prefix + "DB_APPLIED");
+        Done("DB_APPLIED");
 
         Lease.Authorised(() =>
         {
@@ -429,7 +435,7 @@ public sealed class ActivationEngine : IDisposable
             DurableFile.Replace(tmp, _s.Pointer(target));
             DurableFile.SyncDirectory(_s.Root);
         });
-        Step(prefix + "POINTER_WRITTEN");
+        Done("POINTER_WRITTEN");
 
         Lease.Authorised(() =>
         {
@@ -438,10 +444,10 @@ public sealed class ActivationEngine : IDisposable
             ap[_s.ReadPointer("KNOWLEDGE")!] = snap.Sequence!.Value;
             _s.WriteApplied(ap);
         });
-        Step(prefix + "EXCLUSIONS_APPLIED");
+        Done("EXCLUSIONS_APPLIED");
 
         Lease.Authorised(() => _log.AppendOnce(txn, target, to, b.Action!, HealthyExclusions().Sequence!.Value));
-        Step(prefix + "LOGGED");
+        Done("LOGGED");
 
         Lease.Authorised(() =>
         {
@@ -454,7 +460,7 @@ public sealed class ActivationEngine : IDisposable
             if (!jj.Has(txn, "OPEN")) ActivationJournal.Append(_s.JournalPath, jj, txn, "OPEN", Lease.WriterId, Lease.Epoch, exclusionSeq: seq);
             CleanupScratch(txn);
         });
-        Step(prefix + "OPEN");
+        Done("OPEN");
     }
 
     void CleanupScratch(string? txn)

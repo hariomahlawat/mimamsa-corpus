@@ -320,6 +320,47 @@ public class ActivationJournalTests
         Assert.True(eng.Lease.IsHolder());
     }
 
+    // ACT-KEEPALIVE-01 (CI, 23 Dec 2026): the steps after DECIDED together outlasted the stale interval
+    [Theory]
+    [InlineData(3, true)]      // each step within the limit of 4, all of them together well over it
+    [InlineData(5, false)]     // one step alone over the limit: still fenced, and recovery completes it
+    public void A_slow_roll_forward_is_finished_by_the_live_writer(int secondsPerStep, bool completes)
+    {
+        var site = FixtureSite.Simple("rollforward-" + secondsPerStep, "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds(); bool decided = false; int steps = 0;
+        ActivationEngine New(string writer) => new(new ActivationEngineOptions
+        {
+            Site = site.Layout, WriterId = writer, Database = site.Db, Exclusions = site.NewReader(), Participant = new DirectParticipantLink(p),
+            Disk = new FixedDiskProbe(1L << 40), StaleAfterSeconds = 4, Clock = () => Interlocked.Read(ref now),
+        });
+        using var eng = New("activator-slow");
+        eng.Options.StepHook = step =>
+        {
+            if (step == "DECIDED") decided = true;
+            if (decided && !step.Contains("SITE_LOCKED") && !step.Contains(":inside")) { steps++; Interlocked.Add(ref now, secondsPerStep); }
+        };
+        eng.AcquireLock();
+        if (completes)
+        {
+            eng.Transition("KNOWLEDGE", "R2");
+            Assert.True(steps * secondsPerStep > 4 * 3);                       // the fixture must outlast the interval
+            Assert.True(eng.Lease.IsHolder());
+        }
+        else
+        {
+            Assert.Equal("NOT_LOCK_HOLDER", Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2")).Code);
+            using var next = New("activator-next");
+            next.AcquireLock();
+            Assert.True(next.NeedsRecovery());
+            next.Recover();
+        }
+        Assert.Equal("R2", site.Layout.ReadPointer("KNOWLEDGE"));
+        Assert.Equal(SiteState.OPEN, site.Layout.ReadMarker());
+    }
+
     [Fact]
     public void A_keepalive_cannot_defeat_a_takeover_during_prepare()
     {
