@@ -375,3 +375,43 @@ Opus registered PREREG_RL_S1: the court-martial trigger fires only when the unit
 - Optionally, also include lane units ranked just below the cut.
 - The gate follows the RL2b and IL3 pattern: dev reach @all, no displacement, the judged tail, then a fresh sealed set.
 - A sealed set must be written before LC1 is promoted.
+
+## Burden measure BURDEN v1 (owner item 4), frozen 23 December before any LC1 result
+
+**Script:** reach/burden.py, bc9abae0….
+
+**What it reports, per append arm against its base, on dev:**
+- the prefix check;
+- fire rate;
+- added items and characters;
+- reply length;
+- **duplication**, at two levels:
+  - unit level: the added item's credited AA/AR/AFT units were already shown earlier;
+  - text level: at least 50% character 5-gram overlap with an earlier item.
+
+**Judged measures:** misleading and **irrelevant** are judged per tail passage in the blind tail judgement. The judge prompt gains an irrelevant flag.
+
+**Coverage** is reported by DEV-REACH v1.1 at @all, together with Opus's exact provision-level logging once it is supplied.
+
+**Reference reading: RL2b as part of CAND-3** (out_CAND2 → out_V2):
+
+| Measure | Value |
+| --- | --- |
+| Fires on | 96/104 questions (92%) |
+| Items added | 189, at most 2 per question |
+| Characters added per fired question | median 1394, max 3073 |
+| Reply length | median 8 → 10 items |
+| Duplicates | 0 at either level |
+| Non-prefix questions | 2, the S-D2 reorders on d056/d065 |
+
+**LC1 gate (registered now, owner item 3).** LC1 and LC1b are each judged independently against out_V2.
+
+| Requirement | Threshold |
+| --- | --- |
+| ALL @all | +6 or more |
+| Displacement | none (identical prefix) |
+| Text-duplicate added items | at most 10% of added items |
+| Judged tail | gains ≥ losses; misleading not higher; irrelevant reported |
+
+- A variant that passes goes to a fresh sealed set.
+- The variants are compared on coverage per 1000 added characters.
