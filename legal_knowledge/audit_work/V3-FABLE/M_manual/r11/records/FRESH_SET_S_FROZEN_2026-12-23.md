@@ -85,3 +85,45 @@ Results are reported as aggregates only.
 **The flag.** One item: appended AR r.197A on a problem keyed to the s.70 bar. The rule is verbatim and correct (Fable self-audit). It is still a fail under the registered rule.
 
 **Status:** referred to the owner as PD-IL3-01. Nothing has been relaxed or re-judged.
+
+## Owner decision PD-IL3-01 (23 December)
+
+IL3 is approved by explicit owner exception as a development candidate. The narrow fail above is preserved unchanged.
+
+## Rule 197A flag: examination and general safeguard (Fable, 23 December; self-audit, not independent)
+
+**What happened.**
+- On S15, the base list showed AA s.125, the choice between a criminal court and a court-martial.
+- IL3 appended AR r.197A, which names the prescribed officer under s.125, "except in cases falling under Section 69 … in which death has resulted".
+- The keyed point was the s.70 bar on trying a civilian's murder by court-martial. **Neither arm showed s.70.**
+- The rule is verbatim, and its link to s.125 is correct. The judge's concern was an inference that a reader missing s.70 could draw from the exception clause.
+
+**What it shows generally.** The IL table (73 rows) was profiled with reach/il_xref.py:
+
+| Feature of the rule's own text | Rows |
+| --- | --- |
+| Refers to another Army Act section besides its object | 33 |
+| Contains exception or proviso words | 20 |
+| Both | 9 (rules 197A, 22, 26, 201) |
+
+- The table also links r.197A to **s.69**, yet s.69 appears in that rule only inside its exception clause. A rule that carves cases out of section X does not implement section X. That link is a table defect of a general class.
+
+**Proposed general safeguard: SG1.** It qualifies rather than excludes, and contains nothing specific to a question.
+
+| Part | What it does |
+| --- | --- |
+| SG1a, table hygiene | Link a rule to section X only if X is named outside exception or proviso clauses ("except", "unless", "other than", "provided that", "save as"). Re-audit the table. |
+| SG1b, exception cross-reference note | When an appended rule's exception or proviso names an Army Act section not shown in the reply, add an applicability note: "Appended because section N is shown. Its exception refers to section M, which is not shown; read them together before relying on it." |
+| SG1c, presentation | Show lane and append material under a separate "Further provisions" heading (owner item 4). Measured separately. |
+
+**Gate.**
+- dev identity of the base list;
+- SG1a re-audit on a seeded 50 at ≥98%;
+- note correctness on every note;
+- K/Q false qualifications 0;
+- dev tail judgement with no new misleading;
+- then a fresh sealed set.
+
+The 197A item itself stays as recorded and is not re-judged.
+
+**Stated limit.** SG1 flags the dependency, but it cannot supply s.70. That absence is a reach gap, and it is part of the investigation into the 30 unretrieved issues.
