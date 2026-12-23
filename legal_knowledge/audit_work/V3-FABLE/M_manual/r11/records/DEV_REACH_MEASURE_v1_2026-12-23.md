@@ -329,3 +329,49 @@ The combination was scored with DEV-REACH v1.1 against CAND-2.
   - a dev set rich in course-of-action problems is available, or
   - the owner asks specifically for disposal-route guidance.
 - **For now,** priority goes to IL3's sealed check (set S) and the applicability follow-up (the C34 service note).
+
+## RL2b specificity variant RLS1 (dev, 23 December): NOT PROMISING
+
+Opus registered PREREG_RL_S1: the court-martial trigger fires only when the unit's own text ties a finding, sentence or order to a court-martial.
+
+| | RL2b | RLS1 |
+| --- | --- | --- |
+| Fire rate | 96/104 | **55/104 (52.9%)**, against the <50% registered |
+| EXCEPTIONS @all, change from CAND-2 | +8 | +5 |
+
+- RLS1 also shows COURSES +0 and keyed @all 37 → 43, with no losses.
+- RLS1 is less specific than registered and keeps only part of RL2b's gain. RL2b stays.
+- No re-tuning on the seen dev set.
+
+## Base-reach loss diagnosis on CAND-3 (dev, 23 December)
+
+**Data and method:**
+- **Dump:** Opus's cand20_CAND3, on CAND-3 exactly. Replies are identical to out_V2 on 104/104. 403 agent queries.
+- **Scripts:** stage_diag2.py, plus reach/stage_diag.py (v1, superseded because it over-counted lane units past the k=8 cut).
+- **Stages:** each of the 125 issue items gets the earliest stage at which a keyed AA/AR/AFT provision of its own is present.
+- **Crediting:** lane units are counted exactly. Plain passages are credited at page level, which is an upper bound.
+- **Assumption:** the lane items in packed_k are the first n of provision_lane.
+
+| Stage | Items | Share |
+| --- | --- | --- |
+| Shown in the reply | 46 | 37% |
+| In the agent's input but not shown: lane | 15 | 12% |
+| In the agent's input but not shown: plain (upper bound) | ≤7 | ≤6% |
+| Ranked by the statute lane just below the k=8 cut | 14 | 11% |
+| Only in a k=20 retrieval (upper bound) | ≤13 | ≤10% |
+| Not retrieved by any query | 30 | 24% |
+
+**Losses by dimension:**
+- **Not retrieved:** concentrated in PROVISIONS (14 of 33 issues) and EXCEPTIONS (9 of 34).
+- **Lane cut:** concentrated in PROCEDURES (7).
+- **Dropped by the agent:** spread across dimensions, including COURSES 3 of 8.
+
+**Reading (preliminary, seen dev set):**
+- About 29 items (23%) reach the agent's lane input or sit just below the lane cut, but are not shown. That is a mechanical loss, recoverable without new retrieval.
+- About 30 items (24%) are a query or vocabulary gap.
+
+**Proposed mechanism for Opus to register: LC1, "lane carry-through" (append).**
+- After all base items and lanes, append up to N statute-lane units that the agent received but did not show.
+- Optionally, also include lane units ranked just below the cut.
+- The gate follows the RL2b and IL3 pattern: dev reach @all, no displacement, the judged tail, then a fresh sealed set.
+- A sealed set must be written before LC1 is promoted.
