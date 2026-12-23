@@ -156,3 +156,32 @@ Keyed provisions @10: 37 → 40.
 **Verdict:** IL1 **does not meet** the registered promise rule. The table audit was not run, because gate 1 already fails.
 
 **Note:** keyed provisions rose by 6 while issue items rose by only 1. The added rules mostly land on issues already reached, and give little to procedure issues not yet reached. The combination RL2+IL1 is not scored as a candidate, because one component fails.
+
+## Append variants (LaneAppend=1, bin-A3l): dev result, 23 December
+
+**Change:** lane items now follow every base item; they never displace one.
+
+**Measure:** DEV-REACH v1.1 (devreach11.py, 9fdef029…). This adds **@all**, meaning every shown item, written before any append run was scored. @6, @10, the displacement guard and the targets are unchanged; only the window for the target becomes @all.
+
+| Arm | Target gain @all | @6 losses | @10 losses | Other changes @all |
+| --- | --- | --- | --- | --- |
+| **RL2b** (remedies) | EXCEPTIONS+COURSES **+8** (2 → 10) | 0 | 0 | PROCEDURES +1; keyed @all 37 → 45 |
+| **IL2** (implementing rules) | PROCEDURES+PROVISIONS **+3** (exactly at threshold) | 0 | 0 | EXCEPTIONS +1; keyed @all 37 → 46 |
+| RL2b+IL2 (secondary) | EXCEPTIONS +9, PROCEDURES +3, PROVISIONS +1 | 0 | 0 | all items @all 37 → 50; keyed @all 37 → 54 |
+
+**RL2b: PROMISING.**
+- Target met and nothing displaced. The base list is an identical prefix (Opus check 104/104), so gate_sec2 at @6 is unchanged by construction.
+- Table audit: already passed (5/5 + 50/50).
+
+**IL2: target met, but the table audit FAILS.**
+- Fable's mechanical and reading self-audit, seeded 50 of 76 rows (seed 20261223), found 47/50. The threshold is ≥98%.
+- **The three defects, each a general class:**
+  1. **Number-prefix boundary.** r.150 is mapped to AA s.34, but the text cites "section 340 of the Code of Criminal Procedure". A number must end at a word boundary.
+  2. **Other-instrument exclusion missed in a list.** r.147A is mapped to AA s.3, but the text cites "sections 3 and 5 of the Indian [Official Secrets Act]". The exclusion must look past the whole number list.
+  3. **"Sub-section N of section M" read as section N.** r.201 is mapped to s.2 from "sub-section 2 of section 164".
+- **Recorded but not counted as defects:**
+  - Two r.199 rows whose quote did not match the served text verbatim, apparently a line-break artefact.
+  - r.204 maps to both s.169 (its heading) and s.179 (its text). That is a discrepancy in the printed Rules, and both are genuine citations in the rule's own text.
+- **Next step:** Opus to fix the three classes generally and re-extract. Then a fresh seeded 50 on the new table, followed by an IL2 re-run before any judgement.
+
+**Judged tail of RL2b** (pairwise, places 7 and on): to follow. The combination waits for the IL2 fix.
