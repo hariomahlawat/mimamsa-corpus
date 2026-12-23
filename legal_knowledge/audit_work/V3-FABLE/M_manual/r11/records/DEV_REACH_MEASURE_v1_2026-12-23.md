@@ -129,3 +129,30 @@ Keyed provisions @10: 37 → 40.
 - The remedies help where they land.
 - The judged loss confirms DEV-REACH's @10 cost: as placed at 7–8, RL2 is not a net usefulness gain.
 - **Recommendation:** RL2b, remedies appended after place 10, keeps the 5 gains without the 8 losses. It should be registered and tested on its own before any sealed check of the remedy lane.
+
+## Lane 1 (implementing rules, IL1): dev result, 23 December
+
+**Arm:**
+- Opus: PREREG_IL.md, bin-A3k, table implementing_table.json (d98b3e0a…, 76 rows).
+- Output: out_IL1. Control: out_CAND2.
+
+**What the lane does:** after the first six items, it adds at most two Army Rules that cite a shown Army Act section.
+
+**DEV-REACH v1:**
+
+| Measure | @6 | @10 |
+| --- | --- | --- |
+| PROCEDURES | 3 → 3 | 7 → **8 (+1)** |
+| PROVISIONS | 11 → 11 | 13 → 13 |
+| EXCEPTIONS | 2 → 2 | 2 → 3 |
+| AUTHORITIES | 10 → 10 | 12 → 11 |
+| All items | 29 → 29 | 37 → 38 |
+| Keyed provisions | 29 → 29 | 37 → 43 (+6) |
+
+**Gates:**
+1. **Target gain:** PROCEDURES+PROVISIONS rose by 1 at @10, against the 3 required. **NOT MET.**
+2. **Displacement:** no losses at @6. Met.
+
+**Verdict:** IL1 **does not meet** the registered promise rule. The table audit was not run, because gate 1 already fails.
+
+**Note:** keyed provisions rose by 6 while issue items rose by only 1. The added rules mostly land on issues already reached, and give little to procedure issues not yet reached. The combination RL2+IL1 is not scored as a candidate, because one component fails.
