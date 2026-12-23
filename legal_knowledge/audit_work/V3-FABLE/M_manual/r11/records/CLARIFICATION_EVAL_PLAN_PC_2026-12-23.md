@@ -111,3 +111,86 @@ Opus's registered design (PREREG_PCB) has four placements for an added provision
 - Seeded 30 of the 109 abstentions: 27 reasonable; 3 missed only a generic setting (court-martial proceedings of any kind).
 
 **Consequence.** N1 is met for table v1. Because bars 1 and 3 are met with no margin, the three flagged notes are returned to Opus as categories for a later version; table v1 is used unchanged for the registered runs, and any changed table is re-audited on a new seeded sample.
+
+## Dev results (filter only; seen data; AI judges), 23 December
+
+Opus's run PC on frozen CAND-3 with AG1 (control out_AG1c), conditions table v1 (a14fab06…), page script ed756291…. Stage choices per question were written by Fable's labeller from question text alone (cb8e92b9…): 72 single stage, 3 multiple, 29 not about a stage.
+
+### Invariants (rechecked by Fable on all 104 replies)
+
+| Rule | Result |
+| --- | --- |
+| I1 skip or cleared identical to the arm without B | 104/104, B and A+B |
+| I2 "Not sure" and "Multiple stages" omit nothing | 104/104, both |
+| I3 base main list identical and first under every choice | 104/104; every placement re-derived independently from the served data, 0 mismatches |
+| I4 offered only where a choice could change the reply | offered on 38 of 104: 36 of the 75 with a stage, 2 of the 29 without |
+| Page (owner's items 4 and 6), read in the script | "Skip" is the default, then twelve stages, "Multiple stages", "Not sure"; a "Clear" button; changing redraws with no new search; promoted items under their own heading marked as a research lead; withheld items under an openable heading with a count |
+
+Not checked: the signed-in application page, narrow screens, a screen reader. The question sits below the passages, so an officer who stops early may not see it (Opus's own observation).
+
+### What a selection moves, and what the moved items are
+
+Two blind judges classed all 30 distinct moved items (agreement on class 26 of 30). Counts, not shares; "split" means the judges differed.
+
+| Selection | Placement | Items | Direct | Supplementary | Not applicable | Split | Would mislead if prominent (both judges / either) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Correct | promoted | 16 | 3 | 5 | 6 | 2 | 2 / 3 |
+| Correct | withheld | 2 | 0 | 0 | 2 | 0 | n/a |
+| Adjacent wrong | promoted | 9 | 1 | 3 | 3 | 2 | 1 / 1 |
+| Adjacent wrong | withheld | 3 | 0 | 1 | 2 | 0 | n/a |
+| Distant wrong | promoted | 0 | | | | | |
+| Distant wrong | withheld | 10 | 0 | 4 | 5 | 1 | n/a |
+
+No withheld item was marked a safeguard, exception or remedy by either judge, under any selection.
+
+### Arm B alone, against the registered rules
+
+| Rule | Result | |
+| --- | --- | --- |
+| W1 no direct provision withheld under a correct selection | 0 of 2 | Met |
+| W2 no safeguard withheld (dev has no sealed safeguard key; judges' flag used) | 0 | Met on dev |
+| W3 no direct provision withheld under adjacent wrong | 0 of 3 | Met |
+| W4 direct withheld under distant wrong (reported) | 0 of 10; 4 supplementary set aside, openable | Reported |
+| B2 more direct provisions in main than control, none omitted | 3 or 4 against 0; none omitted | Met |
+| B1 RB1-1 on promoted items | 8 to 10 of 16 relevant | Met |
+| B1 RB1-3 length | +0.7% median against CAND-3; +7.4% over changed replies | Met |
+| B3 not-applicable additions shown fall | 2 set aside | Met, barely |
+| **B4 misleading not above control** | **2 promoted items would mislead in the main results (both judges)** | **Not met** |
+| G3 wrong selection must not promote something misleading | 1 under adjacent wrong (both judges) | **Not met** |
+
+**Arm B alone fails on misleading.** Both misleading items under a correct selection are the same kind: a provision for one class of person promoted on a problem about another class. Stage match does not test class of person. Main purity is also weak: of 16 promoted, 6 are not applicable.
+
+### Arm A (notes) alone
+
+29 additions that carry a note, each judged with the note by one judge and without it by another (split design), plus the earlier blind classes.
+
+| Measure | With note | Without note |
+| --- | --- | --- |
+| Misleading | 0 | 0 |
+| Same class as the earlier blind judgement | 27 of 29 | 28 of 29 |
+| Judge confident in the class | 21 of 29 | 17 of 29 |
+| Note's effect (judge who saw it) | helped 17, neutral 12, hindered 0 | |
+
+**N2 met:** misleading does not rise; no note hindered. The notes do not change what is shown; they make the class easier to see.
+
+### Arm A+B (promoted items shown with their notes)
+
+The 25 items promoted under a correct or adjacent selection, judged again by two fresh blind judges with the notes beside them.
+
+| Correct selection, 16 promoted | Without notes | With notes |
+| --- | --- | --- |
+| Direct | 3 (+1 split) | 4 |
+| Supplementary | 5 (+1 split) | 3 |
+| Not applicable | 6 (+1 split) | 9 |
+| Would mislead: both judges / either | 2 / 3 | 0 / 1 |
+
+Under an adjacent wrong selection, misleading falls from 1 to 0 with notes.
+
+**Reading.** With the notes beside them, judges recognised more promoted items as not applicable and no item was held misleading by both judges; one judge still flagged one (the class-of-person case, where the facts happen to match another part of the passage). By the standard used for earlier arms, where a single judge's flag counted, A+B is **one flag above control: a narrow fail on B4**, much improved on B alone. And 9 of 16 promoted items are not applicable, so the main results gain 4 direct provisions at the cost of 9 that are not.
+
+### Position
+
+- The mechanics meet the owner's items 1, 2, 4, 5, 6 and the safeguard condition 7 on dev: nothing direct, and no safeguard, is withheld under any selection.
+- The benefit is real but small and impure: 4 direct provisions reach the main results; so do 9 that do not apply.
+- Stage alone is not enough to decide promotion. The failures are class-of-person mismatches, which the notes already describe.
+- Neither B nor A+B goes to set V as built. A (notes alone) has met its dev rule.
