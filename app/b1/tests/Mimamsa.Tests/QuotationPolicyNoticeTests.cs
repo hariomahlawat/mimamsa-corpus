@@ -109,6 +109,20 @@ public class QuotationPolicyNoticeTests
         Assert.Contains("...(e.page_notices || []).map(", Web("wwwroot", "assets", "js", "assistant.js"));
     }
 
+    // Codex PR 170: a page that may be quoted is not also called "search only"; the scan origin is always stated
+    [Fact]
+    public void The_scan_note_agrees_with_the_quoting_permission()
+    {
+        Assert.Contains("search only", SourceCompleteness.OcrNote(false));
+        Assert.DoesNotContain("search only", SourceCompleteness.OcrNote(true));
+        Assert.Contains("read from a scan", SourceCompleteness.OcrNote(true));
+        Assert.Contains("SourceCompleteness.OcrNote(d.PageQuotable(page) && d.AccessMarking is null)", Web("Api.cs"));
+        var js = Web("wwwroot", "assets", "js", "research.js");
+        Assert.Contains($"\"{SourceCompleteness.OcrQuotableNote}\" : \"{SourceCompleteness.OcrSearchOnlyNote}\"", js);
+        Assert.Contains("ocrNote(p.quotable)", js); Assert.Contains("ocrNote(pg.quotable)", js);
+        Assert.Contains("r.quotable === true ?", Web("wwwroot", "assets", "js", "provision.js"));
+    }
+
     // ... and the 2008 Rules were reported as not held in a reply that quoted them
     [Theory]
     [InlineData("Entitlement Rules", true)]

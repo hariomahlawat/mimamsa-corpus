@@ -290,7 +290,7 @@ function renderResults() {
       if (p.page_restricted) states.push(chip("warning", "Page defect recorded", p.restriction_notice || "This page has a recorded text defect: read the original page."));
       for (const n of p.page_notices || []) states.push(chip("warning", "Page notice", n));
       if (p.completeness_not_verified) states.push(chip("warning", "Completeness not verified", "Quoted from a copy whose completeness has not been verified: check the original for anything missing elsewhere."));
-      if (p.ocr) states.push(chip("warning", "OCR", "OCR text: for search only. Quote from the original page."));
+      if (p.ocr) states.push(chip("warning", "OCR", ocrNote(p.quotable)));
       if (p.low_confidence) states.push(chip("warning", "Low OCR confidence"));
       const reason = p.tier === "identifier" ? chip("checked", "Identifier", p.reasons.join("; "))
         : p.tier === "case_name" ? chip("checked", "Case name", p.reasons.join("; "))
@@ -794,7 +794,7 @@ async function showText(tab, vw) {
   const rx = t.length ? new RegExp(`(?<![\\p{L}\\p{N}\\p{M}])(?:${t.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length).join("|")})(?![\\p{L}\\p{N}\\p{M}])`, "giu") : null;
   let target = null;
   for (const pg of data.pages) {
-    add(box, h("div.pg-divider", { id: `tp-${pg.page}` }, `Page ${pg.page}`, pg.ocr ? h("span.chip.chip-warning.ocr-note", "OCR text: for search only. Quote from the original page.") : null,
+    add(box, h("div.pg-divider", { id: `tp-${pg.page}` }, `Page ${pg.page}`, pg.ocr ? h("span.chip.chip-warning.ocr-note", ocrNote(pg.quotable)) : null,
       pg.low_confidence ? h("span.chip.chip-warning.ocr-note", "Low OCR confidence") : null,
       pg.page_restricted ? h("span.chip.chip-warning.ocr-note", { title: pg.restriction_notice || "" }, "Page defect recorded: do not quote; read the original page") : null,
       (pg.page_notices || []).map((n) => h("span.chip.chip-warning.ocr-note", n))));
@@ -879,6 +879,11 @@ export async function copyCitation(internal) {
     toast(ok ? `${internal ? "Internal reference" : "Legal citation"} copied${citationNotes(c, internal)}` : "Copy was blocked by the browser");
     window.__mimamsaLastCopy = text;
   } catch (e) { toast(e.message); }
+}
+
+// Text read from a scan always says so; "search only" exactly where the page may not be quoted (SourceCompleteness.OcrNote).
+function ocrNote(quotable) {
+  return quotable === true ? "Text read from a scan. Check it against the original page before relying on it." : "OCR text: for search only. Quote from the original page.";
 }
 
 // Every qualification that applies to the cited page goes with the copy toast: a page notice never hides a restriction,

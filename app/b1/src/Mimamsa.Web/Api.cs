@@ -167,7 +167,7 @@ public static partial class Api
             bool ocr = d.Pages.TryGetValue(page, out var pg) && pg.Method == "ocr";
             // V3A-03: the citation of a copy incomplete at source carries the qualifier in the copied text itself
             return Json(new { legal = QualifiedCitationFor(d, page, para), internal_reference = LegalCitation.InternalReference(d.DocId, d.CopySha, page, rel) + " " + permalink,
-                              permalink, ocr_page = ocr, ocr_note = ocr ? "OCR text: for search only. Quote from the original page." : null,
+                              permalink, ocr_page = ocr, ocr_note = ocr ? SourceCompleteness.OcrNote(d.PageQuotable(page) && d.AccessMarking is null) : null,
                               quotation_permitted = d.PageQuotable(page), completeness_note = SourceCompleteness.DiscoveryNotice(d),
                               restriction_notice = d.PageRestrictedOnly([page]) ? SourceCompleteness.RestrictedPageNotice : null,
                               page_notices = d.NoticesFor([page]),
