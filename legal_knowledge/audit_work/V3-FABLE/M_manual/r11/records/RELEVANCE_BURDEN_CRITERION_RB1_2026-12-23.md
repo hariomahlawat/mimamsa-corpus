@@ -135,3 +135,21 @@ No amendment has been made since the owner's direction, and none will be without
 **Overall verdict is the same under both versions:** every arm above fails RB1-1 (precision of additions below 40%), which is identical in v1.0 and v1.1. The version matters only for A1x's burden limb.
 
 IL3's 0.1-point overshoot exists under both versions. By the owner's direction it is not a ground for moving the rules; placement follows operational relevance.
+
+### ILS1 (placement split of IL3's rules) on dev: precision of each part, 23 December
+
+**ILS1 (Opus, PREREG_ILS):** the same rules and cap as IL3; only the place changes. A rule goes in the main list when a section that brings it in is in the first six results and was found at least two ways; otherwise it goes under the collapsed heading. Against its same-binary control C8, main plus collapsed equals the control's items on 104/104. Median main-list characters +4.0% against CAND-3.
+
+**Method.** ILS1 shows exactly the rules IL3 showed, so no new judging was needed. The existing blind judgements of IL3's 49 added passages on the 30 judged cases (relevance from the first pass; direct, supplementary or not applicable from the second) were joined to ILS1's placement by passage text (reach/ils_join.py). The join was checked on IL3 itself: all 49 land in the main list with the totals already recorded.
+
+| Part | Rules | Relevant | Precision | Directly applicable | Supplementary | Not applicable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Main list | 16 | 8 | **50%** | 2 | 6 | 7 (1 split) |
+| Collapsed | 33 | 6 | **18%** | 3 | 7 | 23 |
+| IL3 as a whole | 49 | 14 | 29% | 5 | 13 | 30 |
+
+**Reading.**
+- **The split carries information:** the main part is 50% relevant against 18% for the collapsed part. On RB1-1 the main part meets the 40% rule; the collapsed part does not.
+- It does not yet deliver the owner's preferred behaviour: 3 of the 5 directly applicable rules land under the collapsed heading, and 7 of 16 main-list rules are not applicable.
+- The sample is small (16 main-list rules) and comes from dev cases the mechanism's authors have seen. It is a preliminary finding, not a pass. RB1-2 (irrelevant per item gained) for the main part needs the item gains attributed to each part, which this join does not give.
+- The collapsed part at 18% is no better than the control's own tail, which argues for not showing most of it at all. That is what ILS2 attempts.
