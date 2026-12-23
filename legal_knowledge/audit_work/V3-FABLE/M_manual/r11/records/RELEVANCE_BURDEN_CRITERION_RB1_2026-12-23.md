@@ -414,3 +414,25 @@ All of this is on seen dev data with AI judges. Sets V and W remain unrun.
 | DP1: direct / supplementary / not applicable | 7 / 13 / 30 | 7 / 13 / 29, all under Further (7 direct relegated) |
 
 **Not re-judged, stated plainly.** (1) The gain count is a lower bound: the 12 gains were judged against a control that contained IL3's rules, and removing those from the control cannot reduce gains that came from AG's additions. (2) Misleading was 2 against 2 on the old base and has not been re-judged on the new one; the one added Tribunal Act passage that a later reader found misleading is still among the additions. AG1c's standing is therefore unchanged: RB1 met on dev at the line, fragile on precision and on misleading, seen data.
+
+## Main results by rank on dev (CAND-3, 104 questions, 1,070 passages), 23 December
+
+Diagnosis asked for by the owner's overnight direction (low relevance, including the first six). Every main-list passage of the frozen build classed blind, rank hidden from the judge; a second judge re-read 26 questions (266 passages): class agreement 255 of 266 (96%). Dev only; AI judgement, not legal review.
+
+| Rank | Passages | Direct | Supplementary | Not applicable |
+| --- | --- | --- | --- | --- |
+| 1 | 104 | 35 | 33 | 36 (35%) |
+| 2 | 104 | 34 | 27 | 43 (41%) |
+| 3 | 104 | 21 | 28 | 55 (53%) |
+| 4 | 104 | 12 | 33 | 59 (57%) |
+| 5 | 104 | 8 | 28 | 68 (65%) |
+| 6 | 103 | 8 | 22 | 73 (71%) |
+| 7 to 12 | 447 | 22 | 61 | 364 (81%) |
+| **First six** | **623** | **118 (19%)** | **171 (27%)** | **334 (54%)** |
+
+- **Per question:** 26 of 104 have no directly applicable passage in the first six; 20 have none anywhere in the main list; 6 have one only at rank 7 or below. The median question has 3 not-applicable passages among its first six.
+- **Why first-six passages are not direct (505):** different subject 191; different stage 58; different forum or kind of proceeding 52; different class of person or service 43; broken or incomplete passage 39; generic 35; duplicate 16; other 71.
+- **From rank 7 (425 not direct):** different subject 127; different stage 117; different forum or kind 59; broken passage 56; class of person 27; generic 16.
+- **What direct passages are (140):** procedure 49; safeguard or limit 26; power or authority 26; offence 20; remedy 11; punishment 6. Remedies are the most over-shown kind: 124 not-applicable remedy passages against 11 direct.
+
+**Reading.** Ranking is informative (direct falls from a third at ranks 1 and 2 to under a tenth by rank 5) but relevance is exhausted early: ranks 5 and 6 are about two-thirds not applicable, and rank 7 onwards four-fifths. Set against set V, where 15 directly applicable provisions sat only under Further provisions on 60 problems, the lower main list is carrying material less relevant than what is collapsed. The largest single cause in the first six is not stage or forum but plain subject mismatch, which a stage question cannot fix. No mechanism is proposed here; the per-passage file goes to Opus (dev is not sealed).
