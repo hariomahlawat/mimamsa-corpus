@@ -120,3 +120,43 @@ Item changes: 9 gained, 6 lost.
 **Run:** l_ask.py mode F (unchanged, bd86ec1b…), once, output l_N2.json.
 
 **Pass rule: the same four rules as N1, against the same T result.** Reach @all for second-half issues and in total not lower than T; judged gains at least losses and misleading not higher (blind pairwise N2 against T, fresh judges); no errors; median latency no more than double T's. Latency caution recorded in advance: T was timed under a lighter machine load, so if rule 4 alone decides the verdict, latency is re-timed against a control under equal load before any verdict. N1's results are reported alongside. L is consumed by this run.
+
+## N2 result and verdict, 23 December
+
+**Run.** l_N2.json fd68473e…, 16/16, 0 errors, median input 2,496 characters, median client latency 5,115 ms (the machine was under other load; T was 1,915 ms under lighter load).
+
+**Keyed reach (103 creditable items):**
+
+| Measure | T (trimmed) | N1 (full) | N2 (full, question searches) |
+| --- | --- | --- | --- |
+| ALL @6 | 20 | 18 | 16 |
+| ALL @10 | 30 | 24 | 31 |
+| ALL @all | 35 | 26 | 32 |
+| First-half issues @all | 16 | 10 | 11 |
+| Second-half issues @all | 12 | 7 | 11 |
+| Closing-question issues @all | 7 | 9 | 10 |
+
+**Blind judgement, N2 against T** (two fresh judges, all 162 items; AI judgement, not legal review):
+
+| Judged measure | T | N2 |
+| --- | --- | --- |
+| Items identifiable from the whole list | 33 | 38 |
+| From the first six | 26 | 23 |
+| First-half / second-half / question items | 14 / 13 / 6 | 14 / 13 / 11 |
+| Items with a misleading passage | 1 | **3** |
+| Irrelevant passages | 127/186 | 125/192 |
+
+Item changes: 13 gained, 8 lost. These judges found T at 33 where the earlier pair found 34; that one-item difference is judge variation.
+
+**Verdict against the registered rule.**
+
+| Rule | Result |
+| --- | --- |
+| 1. Accepted, no errors | Met |
+| 2. Second-half and total reach @all not lower than T | **Not met** (−1, −3) |
+| 3. Judged gains at least losses; misleading not higher | **Not met**: gains 13 against losses 8, but misleading 3 against 1 |
+| 4. Median latency no more than double | Not met as timed (2.67×), under unequal load; not relied on |
+
+**N2 FAILS on set L and is not adopted. Set L is consumed.**
+
+**What was learned.** Searching the closing questions separately is the useful part: question items rise from 6 or 7 to 10 or 11 on both measures. The cost is displacement of first-half provisions, fewer points within the first six, and two more misleading flags. A design that keeps the trimmed search untouched and only appends question searches is the natural next step; its additions would fall under RB1 and it would need a new sealed long-narrative set.
