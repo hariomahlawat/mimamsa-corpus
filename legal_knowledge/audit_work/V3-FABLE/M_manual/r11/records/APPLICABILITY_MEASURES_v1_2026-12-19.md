@@ -396,3 +396,28 @@ The earlier blind sample had already confirmed that 50 of 50 quoted clauses are 
 **A3-3:** 13 noted APPLICABLE items against an estimated 45–55 APPLICABLE items among those shown. That is under 50%, so it passes.
 
 **Verdict:** **C2 passes**. Its benefit sits on the proceeding dimension (four of eight misleading items noted were proceeding cases), and its density is the highest of the passing stages. C2 joins the notes candidate.
+
+## V1 service note and the S-D fallback finding (23 December)
+
+**V1 dev run (Opus, PREREG_V.md):**
+- order, references and text identical on 104/104;
+- 7 notes, all at place 7 or later, none malformed.
+
+**Finding:** S-D's QuestionService falls back to a meaning-based guess (ContextService) before applying the Army default. On d056 and d065, neither of which names a service, the guess came out non-Army. So Navy items were neither demoted nor noted.
+
+**Why it matters:** this departs from the owner's direct rule PD-A-SVC-01: Army is the default unless the Navy or Air Force is named.
+
+**Effect on earlier results:** the CAND-2 results already recorded (K/Q, U, H/P) stand as measured. They measured S-D as it was built.
+
+**Fable's ruling:**
+- **Register S-D2 first.** The question's service, for S-D and V only, comes from instruments or service words named in the question, otherwise Army. Retrieval is untouched.
+- **S-D2 gate (dev, against the RL2b freeze):**
+  1. Changes occur only on questions with no named service where the old guess was non-Army.
+  2. No keyed losses at @6 or @10.
+  3. A demoted item must never be the only shown unit for a keyed point.
+- **Then V1 on top of S-D2,** under V's proposed gate:
+  - dev identity;
+  - mechanical note correctness;
+  - a K/Q false-qualification count of 0;
+  - a tail judgement in which C34 is qualified, not misleading, and nothing new misleads.
+- **Judging V1 on the current S-D is not useful,** because its notes would miss exactly the cases the owner's rule covers.
