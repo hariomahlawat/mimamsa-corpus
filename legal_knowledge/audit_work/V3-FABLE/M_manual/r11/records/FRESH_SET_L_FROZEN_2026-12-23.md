@@ -41,3 +41,38 @@ Fable re-check: checksums OK; checker PASS.
 4. Median latency no more than double T's.
 
 A narrow failure goes to the owner. L is consumed after T, N1 and N2.
+
+## Run and mechanical result, 23 December (judgement pending)
+
+**Servers (Opus):** CAND-3 + IL3 on bin-A3y (a-arms 9ddf0ffb), T with QuestionMax 1000 and N1 with QuestionMax 4000. Opus sent no requests and did not read the logs. C5 settings were used, not +XRb, because XRb has passed dev only.
+
+**Scripts:** l_ask.py bd86ec1b… (frozen before any reply); l_reach.py (w_reach with the position file).
+
+| Run | Replies | Errors | Median input | Median latency (client) | Hash |
+| --- | --- | --- | --- | --- | --- |
+| T (trimmed) | 16/16 | 0 | 854 characters | 1,915 ms | l_T.json 430ab4ea… |
+| N1 (full) | 16/16 | 0 | 2,496 characters | 2,626 ms | l_N1.json f6ed96b8… |
+
+In T the trimmed input keeps a median of about 38% of the facts.
+
+**Keyed reach (103 creditable issue items; AA/AR/AFT):**
+
+| Measure | T | N1 | Change |
+| --- | --- | --- | --- |
+| ALL @6 | 20 | 18 | −2 |
+| ALL @10 | 30 | 24 | −6 |
+| ALL @all | 35 | 26 | **−9** |
+| First-half issues @all (34) | 16 | 10 | −6 |
+| Second-half issues @all (43) | 12 | 7 | **−5** |
+| Closing-question issues @all (26) | 7 | 9 | +2 |
+
+- Keyed provisions lost from the first six: 3 (two on L01, one on L08). From the first ten: 4.
+- Shown text: median 12 items in both; median 6,706 characters (T) against 7,894 (N1).
+
+**Mechanical reading against the registered rule.**
+- Rule 1 (every full narrative accepted, no errors): met.
+- Rule 2 (second-half and total reach @all not lower than T): **not met** (−5 and −9).
+- Rule 4 (median latency no more than double): met (1.37×).
+- Rule 3 awaits the two blind judges.
+
+**N1 therefore fails on L by reach, whatever the judges find.** Accepting the full narrative stops the silent cut, but the whole narrative used as one verbatim search dilutes retrieval, including for facts the trimmed version never contained. This is the same dilution found for s.25 and r.205 on dev.

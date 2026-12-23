@@ -487,3 +487,21 @@ These are Opus's runs under PREREG_VOC_REL and PREREG_IL_X, scored by Fable with
 - The abbreviation table does nothing measurable on dev.
 - The IX arms are reach-neutral on dev, as expected for a safeguard. Their value is judged on notes and misleading material, under PREREG_XR.
 - REL2 was incomplete when scored (25 of 104 files).
+
+## B1, A1 and XRc2 on dev, mechanical, 23 December (judgement pending)
+
+Opus's runs under PREREG_B1_A1 and the PREREG_XR correction. Controls: C6 (CAND-3 + IL3 on bin-A3w) for B1 and A1; C5 for XRc2. Base prefix identical 104/104 in every arm. DEV-REACH v1.1 and BURDEN v1.
+
+| Arm | What it adds | ALL @all (base 50) | Keyed @all (base 54) | Losses @6/@10 | Fires | Items added | Median added characters (fired) | Text duplicates |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| B1g | one added glossary search, results appended | 53 (+3) | 60 (+6) | none | 73/104 | 202 | 1,488 | 18 |
+| B1a | one added abbreviation search | 51 (+1) | 55 (+1) | none | 30/104 | 81 | 1,421 | 2 |
+| B1ga | both | 53 (+3) | 60 (+6) | none | 78/104 | 215 | 1,468 | 17 |
+| A1 | RT1 neighbours incl. operative | 55 (+5) | 63 (+9) | none | 101/104 | 261 | 1,808 | 22 |
+| A1x | exception, proviso and limitation neighbours only | 54 (+4) | 59 (+5) | none | 74/104 | 150 | 1,133 | 1 |
+| XRc2 | carry-alongside with chained limits, no duplicates | 52 (+2) | 56 (+2) | none | 25/104 | 36 | 690 | 1 |
+
+- **By dimension.** B1g gains PROCEDURES +2 and COURSES +1. A1x gains EXCEPTIONS +3 and PROVISIONS +1. XRc2 gains EXCEPTIONS +2.
+- **Selection for judging.** B1g stands for approach B (B1ga adds nothing over it; B1a is weak). A1x stands for approach A: it uses only the audited reference classes and gains nearly as much as A1 with 43% fewer items. A1's operative part rests on the class that failed audit.
+- **Efficiency (points per 1,000 added characters, total):** XRc2 about 0.12; A1x about 0.05; B1g about 0.03. RL2b was about 0.07 and LC1 about 0.03.
+- B1g's 18 text duplicates are 8.9% of its items, inside the ≤10% rule.
