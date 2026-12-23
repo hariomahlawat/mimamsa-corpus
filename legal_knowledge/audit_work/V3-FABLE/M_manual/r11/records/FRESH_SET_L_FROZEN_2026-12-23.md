@@ -112,3 +112,11 @@ Item changes: 9 gained, 6 lost.
 - The retrieval side needs N2 or similar: closing questions given their own searches, and the narrative kept as context, not as one long verbatim query.
 
 **L is not yet consumed:** the registration allowed T, N1 and N2. N2 may be run once on L against these same T and N1 results. No other use.
+
+## N2 run registration (before any N2 reply on L), 23 December
+
+**N2 (Opus):** CAND-3 + IL3 as for T and N1, question limit 4,000, and for inputs over 1,000 characters the question sentences get their own searches. bin-A4a, a-arms 94d7a04c. Dev identity against C7: 104/104 (no dev input exceeds 1,000 characters).
+
+**Run:** l_ask.py mode F (unchanged, bd86ec1b…), once, output l_N2.json.
+
+**Pass rule: the same four rules as N1, against the same T result.** Reach @all for second-half issues and in total not lower than T; judged gains at least losses and misleading not higher (blind pairwise N2 against T, fresh judges); no errors; median latency no more than double T's. Latency caution recorded in advance: T was timed under a lighter machine load, so if rule 4 alone decides the verdict, latency is re-timed against a control under equal load before any verdict. N1's results are reported alongside. L is consumed by this run.
