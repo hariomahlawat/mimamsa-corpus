@@ -110,3 +110,28 @@ Two judges each classified IL3's 49 added passages on the 30 judged dev cases, m
 - Direct plus supplementary is 37%, consistent with the 29% "relevant" found by the first pass under a different question.
 
 **Reading for placement.** Under the owner's preferred behaviour, about one in ten of IL3's rules belongs in the main results, about a quarter under the collapsed heading as supplementary, and about six in ten should not be shown at all. IL3's present table cannot make that distinction, since it fires on the parent section being shown, not on the facts engaging the rule. The split needs a selection step; whether one can be built without question-specific tuning is for Opus's mechanism work and a fresh test.
+
+## Version history, and results under both versions
+
+The owner's direction on PD-RB1-01 says: "Preserve the registered evaluation criteria and record any exception explicitly." So that the owner can see exactly what was registered and when:
+
+| Version | Commit | What it is |
+| --- | --- | --- |
+| RB1 v1.0 | a2a7c873 (19:52 IST, 23 Dec) | The criterion as first established: rules RB1-1 to RB1-6, with RB1-3 measured against the immediate control only. |
+| RB1 v1.1 | 6e98691a (20:01 IST) | **An amendment by Fable**, made before the owner's "preserve" direction was received (recorded at d3162551, 20:03 IST) and before any arm was judged under RB1. It only tightens RB1-3: a fixed-anchor limb (CAND-3) and a changed-questions limb (≤20%). Rules 1, 2, 4, 5 and 6 are unchanged. |
+
+No amendment has been made since the owner's direction, and none will be without the owner. The owner may confirm v1.1 or revert to v1.0; both sets of results are shown.
+
+**RB1-3 (main-list burden) under each version, dev, median characters:**
+
+| Arm | Against its own control | v1.0 (≤10% over own control) | Against CAND-3 | v1.1 (also ≤10% over CAND-3) |
+| --- | --- | --- | --- | --- |
+| IL3 | +10.1% | Not met, by 0.1 point | +10.1% | Not met, by 0.1 point |
+| A1x | +8.4% | Met | +19.3% | Not met |
+| B1g | +14.0% | Not met | +25.5% | Not met |
+| LC1 | +29.3% | Not met | not measured | Not met |
+| XRc2 | 0.0% | Met | not measured | Changed-questions limb not yet measured |
+
+**Overall verdict is the same under both versions:** every arm above fails RB1-1 (precision of additions below 40%), which is identical in v1.0 and v1.1. The version matters only for A1x's burden limb.
+
+IL3's 0.1-point overshoot exists under both versions. By the owner's direction it is not a ground for moving the rules; placement follows operational relevance.
