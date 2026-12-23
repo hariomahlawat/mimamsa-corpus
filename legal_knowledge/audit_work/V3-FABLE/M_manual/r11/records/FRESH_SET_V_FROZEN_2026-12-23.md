@@ -72,3 +72,7 @@ Written by a separate agent to the same schema and keying standard, every anchor
 - Differences from V01 to V24, recorded as found: four of the new problems are answered by the Act alone and have no governing rule; property of deceased persons and deserters could not be keyed because the held Act and Rules texts do not contain those provisions; every new problem has two questions.
 - Ask script v_ask.py frozen before the run (one question per problem: facts plus questions).
 - Build for the run: Opus's FREEZE_V_A (68590ecf…): notes on, no stage question, checked by Opus as identical on all 104 dev questions to the earlier served replies.
+
+### Counting rule with two judges per unit (fixed while the run was in progress, before any reply was read or judged)
+
+Each packet half goes to two independent judges, so every unit and every added passage has two judgements. Earlier arms had one judge per unit; to keep the criterion the same in expectation, the RB1 figures are the **mean of the two judges' figures** (share of added passages relevant; irrelevant per item gained; items gained and lost), and each judge's own figures are reported beside the mean. Misleading counts if either judge flags it, as registered.
