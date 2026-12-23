@@ -33,3 +33,16 @@ Text read equals the register text on 186 pages after whitespace; page 54 is hel
 
 ## 4. Entitlement Rules 2008 on the dev server (PR 170, fe0f1435)
 Pass on three checks: notice on all 9 shown passages from pages 21 to 23 and on none of 41 others; "not held" no longer lists these Rules; pinned text equals the qualified transcription.
+
+## 5. Where the 100 missing governing provisions are (dev, AI identification against a headings index)
+Named in a held instrument: 88 (Army Act 62, Army Rules 20, AFT Act 4, Regulations 2). Other instrument: 12 (Entitlement Rules 6, Disposal of Private Property Act 4, both held; Army HQ censure letters 2, not held).
+Of the 88, joined to the mechanism owner's candidate lists: unit present in a shown passage without the needed part 28; found by a search and not shown 32 (30 in the shortlist of at least one search); never found 28. At depth 300 all 60 of the last two groups are present; within their own instrument 23 to 24 of the 32 and 10 to 11 of the 28 rank in the first five. Only counts were given to the mechanism owner.
+
+## 6. Remedy passages, control side (191 dev units, two readers)
+Misleading by either reader: control 7, fixed arm 2. The arm met its dev check but was not frozen: its remedy quotations would count as added text and were not applicable about four times in five. No sealed set was spent.
+
+## 7. Passage completion and own-provision quoting (dev, 89 before/after pairs, two readers, neither seeing both versions)
+Completion (83 pairs): stops before a needed limit, exception or punishment 19 before, 1 after (met). Direct 12 and 14 before, 17 and 17 after. Misleading by either reader 2 before, 6 after (not met); five of the six are one Army Act section on officers' pay deductions shown in full to questions about other ranks. Not eligible for freeze; PD-WP-01.
+Own-provision quoting (6 pairs): relevant 0 before, 2 after for both readers; no misleading. Met on a very small base.
+Remedy links (one fixed block of six lines): misleading on none of 104 problems by either reader; remedy in view on 49 and 50; officer could pick the line on 20 and 21, narrow to two or three on 28.
+Re-read of the 28 shown-without-needed-part asks on the two new builds: needed part displayed on 3; of the rest, neighbouring provision quoted 10, stop on the same page 8, answer elsewhere 5, other 2.
