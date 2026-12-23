@@ -469,3 +469,21 @@ Opus registered PREREG_RL_S1: the court-martial trigger fires only when the unit
 - **Comparison with section-level crediting:** devreach v1.1 gave a CAND-3 base of 46 and +6. Exact crediting gives 48 and +7, so the earlier figures were slightly conservative. The judged +7/−0 agrees with the exact gain.
 - **Misleading and irrelevant:** these were already judged per passage, so they are exact. Irrelevant 140/149 (LC1) and 138/149 (LC1b); misleading equal to CAND-3.
 - **Verdicts unchanged:** LC1 meets its dev gate, with the burden and relevance caveat recorded above. LC1b is dominated.
+
+## First VOC and IX dev runs against C4 (CAND-3 + IL3), mechanical only, 23 December
+
+These are Opus's runs under PREREG_VOC_REL and PREREG_IL_X, scored by Fable with DEV-REACH v1.1 (section crediting) and BURDEN v1. They are dev data only. None of them is the compliant B or A arm.
+
+| Arm | What it changes | ALL @all (C4 = 50) | Keyed losses @6/@10 | Lists that differ from C4 |
+| --- | --- | --- | --- | --- |
+| VOC1 | glossary as lookup expansion | 49 (−1) | C30 s.29 lost at both | 18 |
+| VOC2 | abbreviation table | 50 (0) | none | 2 |
+| VOC3 | both | 49 (−1) | C30 s.29 lost at both | 18 |
+| IX1, IX2 | exception-aware IL tables | 50 (0) | none | 17 (tail only) |
+| IX3 | adds the provision an exception names | 50 (0) | none | 17; 5 items added on 5 questions |
+
+**Reading.**
+- Putting the glossary into the lookup **changes the original searches and loses a keyed provision with no gain.** This confirms the owner's direction: the vocabulary approach must add searches and append their results (arm B1), never rewrite the lookup. VOC1 and VOC3 are not candidates.
+- The abbreviation table does nothing measurable on dev.
+- The IX arms are reach-neutral on dev, as expected for a safeguard. Their value is judged on notes and misleading material, under PREREG_XR.
+- REL2 was incomplete when scored (25 of 104 files).
