@@ -52,3 +52,15 @@ All arms are served on the same binary, one at a time. Set W is asked once per a
 - **A+B** is reported against CTL and against the better single arm. To be adopted, it must pass all rules and must not be lower than that arm on coverage, nor higher on misleading.
 - **No post-hoc changes.** Narrow failures go to the owner.
 - **Set W** is consumed after one run of the four arms.
+
+## Amendment 1 (owner decision PD-W-01, 23 December 2026), made before any run on W
+
+**Why.** The original rule capped irrelevant additions at 25%. That figure was set before any irrelevance data existed. Dev judging since shows every appended lane adds material judged 77–94% irrelevant to the particular question, and the control's own tail (places 7 onwards) is about 80%. The owner chose to amend the rule. No arm has been run on W.
+
+**Rule replaced.** "Irrelevant added ≤ 25%" becomes both of:
+1. **Relative irrelevance.** The share of the arm's added passages judged irrelevant must be no higher than the share of the control's tail passages (places 7 onwards) judged irrelevant, both taken from the same blind packets and the same two judges.
+2. **Separate presentation.** The arm's additions are returned in a separate field shown under a collapsed heading, and the main list is identical to the control's (items, order, notes and disclosures) on every problem.
+
+**Unchanged.** Every other pass rule, the arms (CTL, A, B, A+B), the thresholds (A at least 10 implicit items; B at least 4 everyday items), the single run, and the judged measures. The irrelevant counts are still reported in full.
+
+**Reach crediting with a separate field.** "@all" counts the main list plus the further-provisions field. "@6" and "@10" count the main list only, so they must equal the control's.
