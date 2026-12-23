@@ -397,3 +397,20 @@ Because a kind conflict is the design's ground for omitting a provision, these e
 | Irrelevant provisions omitted | none | **Unmet** without also omitting direct ones |
 
 All of this is on seen dev data with AI judges. Sets V and W remain unrun.
+
+### AG1c: AG1 rerun on plain CAND-3 (no IL3), control C3e, 23 December: RB1 holds by join, with two things not re-judged
+
+**Why rerun.** AG1 was measured on a base that includes IL3, whose own main-list length exceeds RB1-3's anchor limit under an exception that covers IL3 only. AG1c is the same mechanism on the frozen CAND-3 build.
+
+**Mechanical.** Main list identical to control 104/104; 149 Further items on 92 questions, at most 2; 147 shared with AG1, 2 new, 1 dropped; reach counting Further ALL @all 46 → 53, keyed 45 → 52, no losses; text duplicates 8 of 149.
+
+**By join of AG1's blind classes** (no new judging; the dropped item was a not-applicable one on a judged case; the 2 new items are on unjudged cases):
+
+| Rule | AG1 on C8 | AG1c on C3e |
+| --- | --- | --- |
+| RB1-1 relevant additions | 20 of 50 = 40% | 20 of 49 = 41% |
+| RB1-2 irrelevant per gain | 30 / 12 = 2.5 | 29 / at least 12 = at most 2.4 |
+| RB1-3, RB1-4 | main identical; at most 2 | same |
+| DP1: direct / supplementary / not applicable | 7 / 13 / 30 | 7 / 13 / 29, all under Further (7 direct relegated) |
+
+**Not re-judged, stated plainly.** (1) The gain count is a lower bound: the 12 gains were judged against a control that contained IL3's rules, and removing those from the control cannot reduce gains that came from AG's additions. (2) Misleading was 2 against 2 on the old base and has not been re-judged on the new one; the one added Tribunal Act passage that a later reader found misleading is still among the additions. AG1c's standing is therefore unchanged: RB1 met on dev at the line, fragile on precision and on misleading, seen data.
