@@ -28,3 +28,30 @@
 - Some anchors are cut to 8 words.
 - Where a provision runs onto the next page, the key cites the page with its heading.
 - The AFT Act text mentions a later reforms Act. The key records this as not held and does not state current applicability.
+
+## Run registration (23 December 2026, before any H/P run)
+
+**Authority:** the owner, directly in Fable's session, answering "Run the frozen candidate on the sealed H/P set?" with "Yes, run H/P".
+
+**Arms (one run each):**
+- frozen CAND-2 (FREEZE_CAND2, b12726e4…);
+- the L1+F1 reference on the same binary, with Applicability and ServiceDemote unset.
+
+Opus serves both. Logs go unread to holdback5/logs.
+
+**Scripts, frozen before the run:**
+- hp_ask.py (dd9907f4…): a sed copy of fg_ask.py, with sets H and P.
+- hp_gate.py (0554db53…): a sed copy of fg_gate.py, with the same section-level crediting rule and sibling-harm groups.
+
+**Pass rule:**
+1. **No loss.** For each of H and P separately, CAND-2 must be at least the reference on:
+   - keyed AA and AR provisions shown;
+   - keyed provisions in the first six;
+   - issues covered.
+   Sibling harm must be no higher, and there must be no keyed losses. Transport errors invalidate the run.
+2. **Notes safety.** Every note shown on CAND-2 is judged blind under rubric ef34625b plus A3-2, as for K/Q. False qualification must be at most 2% of noted items.
+3. **Reported only, not gated:**
+   - notes judged helpful;
+   - the 21 category-determinative items, recording whether a note or the demotion bears on them.
+
+**Results are reported as aggregates only.** H/P questions and keys stay unshared with Opus.
