@@ -307,12 +307,14 @@ public class ActivationJournalTests
     [Fact]
     public void A_prepare_longer_than_the_stale_interval_completes_for_the_live_writer()
     {
-        // StaleAfterSeconds = 4 (beats every 1 s; the lease clock has whole-second resolution, so a 2 s limit leaves no margin on a slow runner), PREPARE takes 9 s of real time: before MKR1-ACT-01 the writer fenced itself at BEGIN
+        // The writer's lease goes stale after 8 s and PREPARE takes 12 s of real time: before MKR1-ACT-01 the writer fenced itself at
+        // the next step (NOT_LOCK_HOLDER). The limit is 8 and not 4 because nothing beats between AcquireLock and the first beat
+        // inside Transition, and a busy CI runner has spent more than 4 s there.
         var site = FixtureSite.Simple("keepalive-ok", "R1", "R2", "R3");
         using var _s = site;
         var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
         p.LoadHead();
-        using var eng = SlowEngine(site, p, "activator-slow", TimeSpan.FromSeconds(9));
+        using var eng = SlowEngine(site, p, "activator-slow", TimeSpan.FromSeconds(12), staleAfter: 8);
         eng.AcquireLock();
         var txn = eng.Transition("KNOWLEDGE", "R2");
         Assert.Equal("R2", site.Layout.ReadPointer("KNOWLEDGE"));
