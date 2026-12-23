@@ -23,3 +23,14 @@
 Fable re-check: checksums OK; checker PASS, 0 errors, 0 anchors missing. The checker does not validate the rules file; the writing agent reports its own check of it.
 
 **Limits.** The rules file records governing and not-engaged rules, not a supplementary class. Supplementary relevance on V will come from the blind judges (measure DP1). The run registration (arms, control, pass rules) will be added here before any run.
+
+## Stage, wrong-stage and safeguard key added (23 December, before any run)
+
+For the clarification evaluation (CLARIFICATION_EVAL_PLAN_PC_2026-12-23.md). Written by a separate agent from the problems and their key only; it saw no arm output. AI-authored evaluation material, not legal review. The three original files are unchanged.
+
+- File: FRESH_PROBLEMS_V_stagekey.json, sha256 9ac52a179939d4065980bbdbd699396e92681496b1ad6683ba12e75ca9276f09.
+- 24 records; a stage is a sensible selection for 22, not for 2.
+- 6 problems have more than one correct stage (these supply the incomplete-selection condition).
+- Each applicable problem has one plausible wrong stage. A distant wrong stage is derived mechanically (the stage furthest in sequence from the correct one) before any run.
+- Safeguard key: 52 provisions across 22 problems. The writer read "safeguard" broadly: earlier-stage provisions are few, so most entries are same-stage exceptions, limits and remedies already in the problem's key. That makes rule W2 (nothing in the safeguard key withheld) stricter, not looser.
+- Noted gap in the stage list: framing the charge and warning the accused for trial has no choice of its own; the writer used the nearest. Reported to Opus as a design point.
