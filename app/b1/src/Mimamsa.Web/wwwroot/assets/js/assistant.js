@@ -192,6 +192,13 @@ function alsoClose(r) {
     h("ul", ...r.also_close.map((p) => h("li", h("a", { href: p.link }, `${p.kind === "r" ? "Rule" : "Section"} ${p.number}. ${p.heading}`), h("span.muted", ` · ${p.title}`)))));
 }
 
+function unquotedInstruments(r) {
+  const u = r.unquoted_instruments;
+  if (!u?.items?.length) return null;
+  return h("section.ask-group.ask-also", h("h3", "Official documents to read directly"), h("p.muted.small", u.note),
+    h("ul", ...u.items.map((d) => h("li", h("a", { href: d.link }, d.title), h("span.muted", ` · page ${d.page} · ${d.why}`)))));
+}
+
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
@@ -201,7 +208,7 @@ function answerView(r) {
   if (r.abstained || !r.evidence?.length) {
     add(out, h("div.ask-note", { role: "status" }, h("h2", "No passage could be shown"), h("p", r.disclosures?.[0] || "Nothing matched closely enough."),
       r.queries?.length ? h("p", "Search the library instead: ", ...r.queries.flatMap((q, i) => [i ? " · " : "", h("button.linklike", { type: "button", onclick: () => ctx.searchFor(q) }, q)])) : null));
-    add(out, notes(r), buildTrace(r), feedback(r));
+    add(out, unquotedInstruments(r), notes(r), buildTrace(r), feedback(r));
     return out;
   }
   const docs = new Set(r.evidence.map((e) => e.doc_id)).size;
@@ -218,7 +225,7 @@ function answerView(r) {
       r.selected_by === "search_rank" ? "These passages are in search order. " : "The local model did not tell these passages apart, so they are in search order. ", "Some may share words with the question without answering it: read each one."));
   if (rel.length) add(out, group(r.selected_by === "model" ? "Bearing on the question (local model's choice)" : "Retrieved passages (search order)", rel, ""));
   if (con.length) add(out, group("Possibly contrary or limiting (local model's suggestion, unverified)", con, "contrary"));
-  add(out, alsoClose(r));
+  add(out, unquotedInstruments(r), alsoClose(r));
   if (r.selected_by !== "model" || !con.length) add(out, h("p.muted.small.ask-nocontrary", r.selected_by === "model"
     ? "The local model marked no passage as contrary. Contrary or limiting authority may still exist."
     : "No contrary-authority check was made. Contrary or limiting authority may exist."));
