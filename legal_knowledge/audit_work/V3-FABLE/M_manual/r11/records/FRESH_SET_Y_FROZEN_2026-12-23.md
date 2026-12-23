@@ -62,3 +62,33 @@ These settle how two new kinds of output are counted under RB1 v1.1. The criteri
 **Standing rules.** One run. No amendment and no second run on Y for this arm. No criterion relaxed afterwards. A narrow failure goes to the owner. The set is consumed by the run. Results go to the mechanism owner as counts and categories only. A pass is not adoption and not legal approval; signing and production release stay on HOLD.
 
 Reader prompt template sha256 prefix: 2e41a3dc37044820.
+
+## Result of the run, 24 December: every rule met except RB1-5 (overall irrelevant share), which is not met; to the owner; set Y consumed
+
+One run. Each of the 60 problems asked once on the arm (reply set 56efbfbe…, build confirmed from the process) and once on the control (54ba7871…); 60 replies each, no errors, none left out. 20 fresh readers, two per side per problem; no reader saw both sides of a problem. 442 checklist points. AI judgement, not legal review.
+
+| Rule | Control | Arm | Result |
+| --- | --- | --- | --- |
+| Points found from quoted text (reader A, reader B) | 117, 115 | 148, 149 | |
+| Points found counting link lines | 117, 115 | 149, 150 | |
+| Net gain (strict) | | +32.5 | Coverage: **met** |
+| Firm gains / firm losses | | 31 / 1 | The one firm loss traced: the control's passages on the keyed pages are in the arm with identical extent, so reader variance under the registered rule. No loss: **met** |
+| RB1-1 added passages relevant (at least 40%; 77 added, floor 60) | | 32 of 77 (41.6%), 35 of 77 (45.5%); mean 43.5% | **Met**, narrowly |
+| RB1-2 not-applicable added per point of net gain (at most 3) | | 43.5 / 32.5 = 1.34 | **Met** |
+| RB1-3 median main-list characters | 8,818 | 8,935 with link lines (+1.3%); 8,305 without (−5.8%); median change over changed problems −0.7% | **Met** |
+| RB1-4 items under Further provisions, most on a reply | 0 | 2 | **Met**. Link lines: 6 on 58 replies, 3 and 4 on the other two (PD-Y-01 reading: with link lines counted the limit of 3 is exceeded on 59 replies) |
+| RB1-5 not-applicable share of all passages (arm at most 2 points above control) | 54.0%, 55.6%; mean 54.8% | 58.9%, 58.1%; mean 58.5% | **Not met**: +3.7 points |
+| Misleading passages and link lines, either reader | 6 | 4 (no link line flagged) | **Met** |
+| Points misled, either reader | 9 | 6 | **Met** |
+
+**Why RB1-5 fails, by category.** The passages both sides show are judged alike (not applicable 59.6% in the control, 59.2% in the arm). The 77 added passages are 56.5% not applicable, slightly better than the shared ones. The difference comes from what the arm takes out: the control quotes 110 remedy passages (56 from the Tribunal Act, 54 from the Army Act) that its readers class as supplementary seven times in ten and never as direct (29.5% not applicable). The arm replaces them with link lines, which the counting rule fixed on 24 December leaves out of RB1-5. Removing passages that are better than average raises the share of the rest. The rule is applied as registered and is not relaxed; whether link lines that both readers find open on the facts should count as shown material is a question for the owner (PD-Y-02).
+
+**Reported, not rules.**
+- Whole-provision points (119 checklist points that cite one of the 93 keyed references): found by 19 and 19 in the control, 30 and 30 in the arm.
+- Passages that stop before a needed limit (reader A, reader B): control 156, 118 of 691; arm 66, 78 of 661.
+- Points found within the first six results: control 107, 106; arm 121, 123.
+- Directly applicable provisions that appear only under Further provisions: 11 and 13 of the 83 Further items.
+- Link lines: 355 on 60 replies; open on the facts for both readers 201, either 263, neither 92; none flagged misleading. One point in 442 was identifiable only through a link line.
+- Passage class agreement between the two readers of a side: control 615 of 691, arm 609 of 661.
+
+**Verdict.** Not met, on RB1-5 alone. Coverage, relevance of additions, cost per gain, reading burden, collapsed items, losses and misleading are all met on 60 fresh problems, and the cut-off defect is measurably reduced. Not relaxed; put to the owner. Set Y is consumed. Not adoption and not legal approval; signing and production release remain on HOLD.
