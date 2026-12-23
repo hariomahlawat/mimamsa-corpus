@@ -298,3 +298,34 @@ The combination was scored with DEV-REACH v1.1 against CAND-2.
 - a gate of COURSES+PROCEDURES @all ≥3;
 - no displacement;
 - the judged tail.
+
+## Lane 3, SR1: sibling disposal routes (dev, 23 December)
+
+**Arm:** PREREG_SR.md; disposal table 18267edf…, built over the audited forum map v1; bin-A3m; append placement; out_SR1.
+
+**What the lane did:**
+- It fired on 85 of 104 questions, always adding 2 items.
+- Only 3 distinct added sets occur. The most common are {79, 119}, 45 times, and {118, 119}, 39 times.
+
+**DEV-REACH v1.1 at @all:**
+
+| Measure | Change |
+| --- | --- |
+| COURSES | +0 |
+| PROCEDURES | +2 |
+| PROVISIONS | +1 |
+| All items | 37 → 40 |
+| Keyed provisions | 37 → 39 |
+| Losses at @6 / @10 | 0 / 0 |
+
+**Gate:** COURSES+PROCEDURES must rise by at least 3. It rose by **2**, so the gate is **NOT MET**.
+
+**Verdict:** SR1 is **not promising**. No judging was done.
+
+**Fable's ruling on SR2** (a tighter trigger):
+- **Not now.** A trigger redesigned after seeing SR1's result would be a fresh registration fitted to the same dev set.
+- **The dev measure is weak for this lane.** It has only 8 COURSES items, which cannot separate trigger designs reliably.
+- **Revisit when:**
+  - a dev set rich in course-of-action problems is available, or
+  - the owner asks specifically for disposal-route guidance.
+- **For now,** priority goes to IL3's sealed check (set S) and the applicability follow-up (the C34 service note).
