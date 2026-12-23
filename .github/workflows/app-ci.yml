@@ -245,6 +245,7 @@ jobs:
         run: dotnet build -c Release app/b1/Mimamsa.B1.slnx
       - name: Unit and integration tests (real Kestrel process, PostgreSQL)
         env:
+          MIMAMSA_V3A_EVIDENCE_DIR: ${{ github.workspace }}/out/b1/v3a   # V3A-16: keep the per-switch memory samples
           MIMAMSA_TEST_SITE: ${{ runner.temp }}/syn/site
           MIMAMSA_TEST_MAP: ${{ runner.temp }}/syn/fixture_map.json
           MIMAMSA_TEST_DB: Host=127.0.0.1;Port=5432;Username=mimamsa;Password=mimamsa;Database=mimamsa_b1_test;Maximum Pool Size=40
@@ -269,6 +270,7 @@ jobs:
       # persistent disk text store (ADR-0008) and disk search engine (ADR-0007). Defaults stay memory/memory.
       - name: Disk configuration - unit and integration tests (disk text store + disk search engine)
         env:
+          MIMAMSA_V3A_EVIDENCE_DIR: ${{ github.workspace }}/out/b1-disk/v3a
           MIMAMSA_TEST_SITE: ${{ runner.temp }}/syn/site
           MIMAMSA_TEST_MAP: ${{ runner.temp }}/syn/fixture_map.json
           MIMAMSA_TEST_DB: Host=127.0.0.1;Port=5432;Username=mimamsa;Password=mimamsa;Database=mimamsa_b1_test;Maximum Pool Size=40
