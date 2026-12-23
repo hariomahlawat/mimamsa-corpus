@@ -437,3 +437,21 @@ The earlier blind sample had already confirmed that 50 of 50 quoted clauses are 
 **Next:** V2 (V on S-D2).
 - Dev: identity 104/104; 18 notes on 9 questions; 0 malformed.
 - Still outstanding: the K/Q confirmation (false qualifications must be 0) and the C34 tail judgement.
+
+### V2 (other-service title note on S-D2): blind note judgement (23 December)
+
+**Method:** all 18 passages that V2 notes on dev. Each was shown with and without its note, as X/Y in random order (seed 20261227). One AI judge (AI judgement, not legal review).
+
+**Result:**
+
+| | With note (V2) | Without note (SDN) |
+| --- | --- | --- |
+| Misleading | **0** | **6** |
+| False qualifications | 0 | 0 |
+| Preferred | 10 | 0 |
+
+The other 8 passages were judged the same either way.
+
+- The six misleading passages without the note include C34/d033 (the Navy Pension Regulations, read as governing an Army widow), d056-2, d001, d009, d019 and d065.
+- **V's tail gate is met.**
+- **Outstanding:** the K/Q confirmation (false qualifications must be 0).
