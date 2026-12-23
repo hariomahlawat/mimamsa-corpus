@@ -78,3 +78,40 @@ Opus serves both. Logs go unread to holdback5/logs.
 - CAND-2 is re-asked on H only.
 - The reference is asked on H and P with hp_ask2.py.
 - The gate script is unchanged.
+
+## Result (23 December): frozen CAND-2 PASSES H/P
+
+**Runs (both on port 5397, the same binary, served by Opus; logs unread in holdback5/logs):**
+
+| Run | Script | File | sha |
+| --- | --- | --- | --- |
+| CAND-2, P | hp_ask.py | hp_CAND2.json, P part | — |
+| CAND-2, H | hp_ask2.py | hp_CAND2_H.json | d1c49630… |
+| CAND-2, merged | — | hp_CAND2_full.json | b057cc80… |
+| Reference, H and P | hp_ask2.py | hp_L1F1.json | 127f80c5… |
+
+Every run returned 0 errors.
+
+**1. No-loss gate (hp_gate.py 0554db53, unchanged): PASS.**
+
+| Measure | H: CAND-2 = reference | P: CAND-2 = reference |
+| --- | --- | --- |
+| Keyed provisions shown | 42 of 136 | 23 of 37 |
+| Keyed in the first six | 38 | 21 |
+| Issues covered | 44 of 104 | 20 of 30 |
+| Sibling harm | 0 | 3 |
+
+- There were no keyed gains and no keyed losses.
+- The evidence sets were identical in 48 of 48 items, and the order was identical in 45.
+- **S-D reordering:** S-D moved a Navy or Air Force instrument later in three items (H13, H14, P01). In P01 this moved the Air Force Act out of the first six, with Army Regulations vol 1 taking its place.
+
+**2. Notes safety (blind AI judgement, rubric ef34625b plus A3-2; judged_HP.json, c852a173…): PASS.**
+- 110 notes were shown, 78 of them in the first six.
+- **False qualification: 0 of 110**, including 0 among the 33 noted APPLICABLE items.
+- 9 notes helped; 101 were true but unhelpful.
+- Noted items judged MISLEADING without a note: 10 (service 4, rank 2, category 2, exception 1, proceeding 1).
+
+**Reading:**
+- On sealed data the frozen candidate generalises the K/Q finding: it is safe, it is identical in reach, and it adds a small qualification benefit.
+- **The real limit is reach.** On H only 31% of keyed provisions are shown (comparative only; see amendment 1). On P the figure is 62%.
+- **Status:** H/P is now consumed.
