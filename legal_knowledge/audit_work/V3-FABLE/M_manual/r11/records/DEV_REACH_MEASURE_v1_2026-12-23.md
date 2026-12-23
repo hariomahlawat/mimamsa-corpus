@@ -104,3 +104,28 @@ Keyed provisions @10: 37 → 40.
 - U1 judged on dev, reported only.
 - The fresh sealed reach set R, now being written.
 - A variant placing remedies after place 10 would avoid the @10 cost. It would be its own registration.
+
+### RL2: judged usefulness of the tail (U1 variant, reported only, not a gate)
+
+**Design:**
+- The first six are identical, so only places 7–10 were judged, pairwise.
+- 40 dev cases and 262 checklist items (issues and exceptions; facts items excluded).
+- Two blind AI judges each saw the shared first six and two unlabelled tails, X and Y, in random order. Files: tb/tj 1–2; the map is sealed.
+
+**Results:**
+
+| | CAND-2 | RL2 |
+| --- | --- | --- |
+| Identifiable within 10 | 77 | 74 |
+| Tails likely to mislead | 4 | **0** |
+
+- 59 items were identifiable from the first six alone.
+
+**Item-level differences, 13 in all:**
+- **RL2 gains 5:** 4 in exceptions, 1 in procedures. All are petition or appeal routes: AA s.164 and AFT s.15.
+- **RL2 loses 8:** procedures 4, exceptions 2, authorities 1, provisions 1. Every loss is a base item at places 9–10 that the remedies displaced.
+
+**Reading:**
+- The remedies help where they land.
+- The judged loss confirms DEV-REACH's @10 cost: as placed at 7–8, RL2 is not a net usefulness gain.
+- **Recommendation:** RL2b, remedies appended after place 10, keeps the 5 gains without the 8 losses. It should be registered and tested on its own before any sealed check of the remedy lane.
