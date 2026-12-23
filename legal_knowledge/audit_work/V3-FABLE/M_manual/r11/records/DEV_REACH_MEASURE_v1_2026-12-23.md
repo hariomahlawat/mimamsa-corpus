@@ -415,3 +415,39 @@ Opus registered PREREG_RL_S1: the court-martial trigger fires only when the unit
 
 - A variant that passes goes to a fresh sealed set.
 - The variants are compared on coverage per 1000 added characters.
+
+## LC1 and LC1b, lane carry-through (dev, 23 December), judged independently against out_V2 (CAND-3)
+
+**Candidate order confirmed by Opus.** Lane items are the first n eligible provisions of provision_lane, in order.
+
+| Measure | LC1 | LC1b |
+| --- | --- | --- |
+| Base prefix identical | 104/104 | 104/104 |
+| ALL @all | 46 → 52 (+6; the gate is ≥ +6) | same |
+| Keyed @all | +7 | same |
+| Losses @6/@10 | 0 | 0 |
+| Fire rate | 99% | 100% |
+| Added items | 363 | 378 |
+| Added characters per fired question, median | 2,018 | 2,108 |
+| Reply items, median | 10 → 14 | 10 → 14 |
+| Text duplicates | 15 (4%) | 15 (4%) |
+| **Judged tail** (2 blind AI judges, 40 cases, 421 items) | +7 / −0; misleading 4 v 4 | +7 / −0; misleading 5 v 5 |
+| **Added passages judged irrelevant** | 140 / 149 (94%) | 138 / 149 (93%) |
+| Existing tail passages (place 7 onwards) judged irrelevant, for calibration | 177 / 216 (82%) | — |
+
+**Verdicts.**
+- **LC1** meets its registered dev gate: coverage, no displacement, duplicates and judged tail.
+- **LC1b** gives the same coverage at greater burden, so it is dominated.
+
+**Reading cost.**
+- LC1 yields about 0.03 newly covered issue points per 1,000 added characters.
+- For comparison, RL2b on the same dev set yielded +9 points for about 134,000 characters, about 0.07 per 1,000.
+- Most added material is judged irrelevant.
+
+**Recommendation.**
+- LC1 must not join the main list as it stands.
+- Register LC1 shown under a separate, collapsed **"Further provisions"** heading (owner item 4). It would be measured as a separate section, so the main list's reading burden is unchanged.
+- Only then commission a sealed set for it.
+- Any reduction of N is a new dev registration.
+
+**Corpus finding.** Both judges independently flagged the same base-tail passage in C34 as misleading in both arms: a garbled Navy Pension Regulations passage that points the wrong way on aggravation below 50%. This is a corpus-quality defect, owner item 7, separate from the V2 service note. It has been referred to Opus for the OCR and corpus-correction queue.
