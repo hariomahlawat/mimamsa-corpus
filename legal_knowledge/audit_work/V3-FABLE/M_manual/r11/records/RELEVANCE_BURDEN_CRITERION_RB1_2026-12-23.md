@@ -93,3 +93,20 @@ Nothing was displaced from the control's tail in either IL3 or RL2b.
 - On precision alone, neither lane as a whole earns a main-list place under RB1.
 - The owner's preferred behaviour needs a split: the directly applicable rules in the main results, the rest under the collapsed heading. A second blind pass is classifying IL3's 49 added passages as directly applicable, supplementary or not applicable, to show how large the main-list part would be.
 - RL2b is in the frozen CAND-3 build. Moving its additions under the collapsed heading would change that build, so it needs an owner decision (PD-RB1-02).
+
+### IL3's added rules by applicability (second pass), 23 December
+
+Two judges each classified IL3's 49 added passages on the 30 judged dev cases, mixed with 60 unlabelled control-tail passages so that judges could not assume every passage was an implementing rule (AI judgement, not legal review). "Direct" was defined strictly: the facts must engage the rule.
+
+| Class | IL3's added rules (49) | Control-tail passages (60) |
+| --- | --- | --- |
+| Directly applicable (both judges) | **5 (10%)** | 7 (12%) |
+| Supplementary (both judges) | 13 (27%) | 14 (23%) |
+| Not applicable (both judges) | 30 (61%) | 37 (62%) |
+| Judges differed | 1 | 2 |
+
+- The judges agreed on 48 of 49 IL3 passages. Agreement this high between two AI judges is not independent confirmation.
+- A directly applicable implementing rule appeared on **4 of the 30** judged cases.
+- Direct plus supplementary is 37%, consistent with the 29% "relevant" found by the first pass under a different question.
+
+**Reading for placement.** Under the owner's preferred behaviour, about one in ten of IL3's rules belongs in the main results, about a quarter under the collapsed heading as supplementary, and about six in ten should not be shown at all. IL3's present table cannot make that distinction, since it fires on the parent section being shown, not on the facts engaging the rule. The split needs a selection step; whether one can be built without question-specific tuning is for Opus's mechanism work and a fresh test.
