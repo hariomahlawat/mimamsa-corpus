@@ -43,6 +43,22 @@ if ($LASTEXITCODE -ne 0 -or -not $rec.ok) { throw "install-layout refused: $($re
 
 # ---- 2. application release (binaries only; versioned under the application root)
 $appWeb = Join-Path $R.application 'web'; $appAct = Join-Path $R.application 'activation'
+# "Stopped" is reported a moment before the process lets go of its files, so its exit is waited for as well. Only the two
+# installed services are stopped; any other process running from the application folder is waited for, never ended.
+function Stop-MimamsaService([string[]]$Names, [string]$Folder, [int]$TimeoutSeconds = 60) {
+    foreach ($n in $Names) {
+        $s = Get-Service -Name $n -ErrorAction SilentlyContinue
+        if ($s -and $s.Status -ne 'Stopped') { Stop-Service -Name $n -Force; $s.WaitForStatus('Stopped', [TimeSpan]::FromSeconds($TimeoutSeconds)) }
+    }
+    $prefix = [IO.Path]::GetFullPath($Folder).TrimEnd('\') + '\'; $until = (Get-Date).AddSeconds($TimeoutSeconds)
+    while ($true) {
+        $busy = @(Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) })
+        if ($busy.Count -eq 0) { return }
+        if ((Get-Date) -gt $until) { throw "still running from ${Folder} after $TimeoutSeconds s: $(($busy | ForEach-Object { "$($_.Name) ($($_.ProcessId))" }) -join ', '). Nothing was replaced or removed." }
+        Start-Sleep -Milliseconds 250
+    }
+}
+Stop-MimamsaService @($web, $act) $R.application   # a reinstall replaces files the services may hold open
 foreach ($p in @(@($WebPublish, $appWeb), @($ActivationPublish, $appAct))) {
     New-Item -ItemType Directory -Force $p[1] | Out-Null
     Copy-Item -Recurse -Force (Join-Path $p[0] '*') $p[1]

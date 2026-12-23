@@ -98,7 +98,14 @@ Assert-That ($rules.Count -eq 1 -and ($ports -join ',') -eq '443') "the only Mim
 # ---------------------------------------------------------------- reinstall keeps site data; uninstall keeps site data
 $sentinels = @((Join-Path $site 'journal\SENTINEL.txt'), (Join-Path $R.uploads 'SENTINEL.txt'), (Join-Path $site 'vault\SENTINEL.txt'), (Join-Path $R.backup 'SENTINEL.txt'))
 foreach ($s in $sentinels) { Set-Content -Path $s -Value "keep $s" }
+# a process still running from the application folder: the reinstall waits for it to finish and does not end it
+$probeExe = Join-Path $R.application 'activation\ReinstallWaitProbe.exe'; Copy-Item (Join-Path $env:SystemRoot 'System32\PING.EXE') $probeExe
+$probe = Start-Process -FilePath $probeExe -ArgumentList '-n', '8', '127.0.0.1' -PassThru -WindowStyle Hidden; $null = $probe.Handle
+Start-Service $act -ErrorAction SilentlyContinue   # and the activation service has only just been started
 & (Join-Path $PSScriptRoot 'Install-MimamsaDev.ps1') -Config $Config -WebPublish $WebPublish -ActivationPublish $ActivationPublish | Out-Null
+Assert-That ($probe.HasExited -and $probe.ExitCode -eq 0) "reinstall waited for a process in the application folder and did not end it"
+Assert-That ((Get-Service $act).Status -eq 'Stopped') "reinstall stopped the activation service first"
+Remove-Item $probeExe
 foreach ($s in $sentinels) { Assert-That ((Get-Content $s) -eq "keep $s") "reinstall kept $s" }
 & (Join-Path $PSScriptRoot 'Uninstall-MimamsaDev.ps1') -Config $Config | Out-Null
 Assert-That (-not (Get-Service $web -ErrorAction SilentlyContinue) -and -not (Get-Service $act -ErrorAction SilentlyContinue)) "uninstall removed the services"
