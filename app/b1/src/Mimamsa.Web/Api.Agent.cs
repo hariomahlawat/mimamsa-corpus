@@ -231,6 +231,7 @@ public static partial class Api
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
                     text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em, continues = e.Continues,
                     completeness_not_verified = s.Generation.Documents.GetValueOrDefault(e.DocId) is { CompletenessNotVerified: true },
+                    page_notices = s.Generation.Documents.GetValueOrDefault(e.DocId)?.NoticesFor([e.Page]) ?? [],   // beside the passage, not only in the notes
                     page_restricted = s.Generation.Documents.GetValueOrDefault(e.DocId)?.RestrictedPages.GetValueOrDefault(e.Page)?.Reason,
                     law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 }),

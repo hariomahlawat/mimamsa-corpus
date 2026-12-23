@@ -100,4 +100,30 @@ public class QuotationPolicyNoticeTests
         Assert.Contains("if (c.restriction_notice) n.push(c.restriction_notice);", js);
         Assert.Contains("for (const x of c.page_notices || []) n.push(x);", js);
     }
+
+    // Fable, 23 Dec 2026: the notice was only among the reply's notes, not beside the passage it concerns
+    [Fact]
+    public void Research_passages_carry_their_page_notices()
+    {
+        Assert.Contains("page_notices = s.Generation.Documents.GetValueOrDefault(e.DocId)?.NoticesFor([e.Page]) ?? []", Web("Api.Agent.cs"));
+        Assert.Contains("...(e.page_notices || []).map(", Web("wwwroot", "assets", "js", "assistant.js"));
+    }
+
+    // ... and the 2008 Rules were reported as not held in a reply that quoted them
+    [Theory]
+    [InlineData("Entitlement Rules", true)]
+    [InlineData("Entitlement Rules 2008", true)]
+    [InlineData("Entitlement Rules 2010", true)]      // issued 18 January 2010
+    [InlineData("Entitlement Rules 1982", false)]     // another edition
+    [InlineData("Casualty Rules", false)]
+    [InlineData("Rules", false)]
+    [InlineData("Rules 2008", false)]
+    [InlineData("Entitle", false)]
+    public void A_name_that_begins_a_held_title_is_held(string typed, bool held) =>
+        Assert.Equal(held, Mimamsa.Core.Search.SearchService.TitleBegins(typed.Split(' '),
+            "Entitlement Rules for Casualty Pensionary Awards to Armed Forces Personnel, 2008", "2010-01-18"));
+
+    [Fact]
+    public void Another_instrument_that_only_contains_the_name_is_not_it() =>
+        Assert.False(Mimamsa.Core.Search.SearchService.TitleBegins(["Air", "Force", "Rules"], "Army and Air Force (Disposal of Private Property) Rules, 1953", null));
 }

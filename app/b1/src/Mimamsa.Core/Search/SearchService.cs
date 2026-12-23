@@ -596,6 +596,18 @@ public sealed partial class SearchService
     static readonly HashSet<string> ProcedureCues = new(StringComparer.Ordinal)
         { "court of inquiry", "courts of inquiry", "summary of evidence", "abstract of evidence", "armed forces tribunal", " aft " };
 
+    /// The typed name is how a held instrument's printed title begins ("Entitlement Rules" -> "Entitlement Rules for Casualty
+    /// Pensionary Awards ..., 2008"), so it is not reported as not held. A typed year must be in that title or its dates.
+    public static bool TitleBegins(IReadOnlyList<string> words, string? title, string? issueDate)
+    {
+        static string N(string x) => System.Text.RegularExpressions.Regex.Replace(x, @"[^A-Za-z0-9]+", " ").Trim();
+        var year = words.Count > 0 && words[^1].Length == 4 && words[^1].All(char.IsDigit) ? words[^1] : null;
+        var name = N(string.Join(' ', year is null ? words : words.Take(words.Count - 1)));
+        return name.Contains(' ')   // "Rules" alone names nothing
+            && (N(title ?? "") + " ").StartsWith(name + " ", StringComparison.OrdinalIgnoreCase)
+            && (year is null || title!.Contains(year) || issueDate?.StartsWith(year, StringComparison.Ordinal) == true);
+    }
+
     /// R1 PE-14: instruments a question names that this library does not hold ("Coast Guard Act", "Army Order 12 of 2019").
     /// Capitalised phrase before Act/Rules/Regulations/Code (with an optional year), or an Army/Navy/Air Force Order or
     /// Instruction by number. Reported only when no held, visible statute resolves for the phrase; absence in the library
@@ -614,7 +626,8 @@ public sealed partial class SearchService
             words.Add(m.Groups[2].Value);
             if (m.Groups[3].Success) words.Add(m.Groups[3].Value);
             var sc = _ix.Resolver.ResolveInstrument(words, hidden);
-            if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.NotHeld) outp.Add(string.Join(' ', words));
+            if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.NotHeld
+                && !Enumerable.Range(0, _ix.Docs.Count).Any(d => _ix.Docs[d].IsStatute && !hidden(d) && TitleBegins(words, _ix.Docs[d].Title, _ix.Docs[d].IssueDate))) outp.Add(string.Join(' ', words));
         }
         foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(question,
                      @"\b(Army|Navy|Air Force|Special Army)\s+(Order|Instruction)s?\s+(?:No\.?\s*)?(\d+)\s+of\s+(\d{4})\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
