@@ -127,3 +127,30 @@ IL3 is approved by explicit owner exception as a development candidate. The narr
 The 197A item itself stays as recorded and is not re-judged.
 
 **Stated limit.** SG1 flags the dependency, but it cannot supply s.70. That absence is a reach gap, and it is part of the investigation into the 30 unretrieved issues.
+
+## Owner confirmation and the refined safeguard (23 December, later)
+
+The owner confirmed PD-IL3-01 directly for development, with the failed verdict preserved. The owner directed that the 197A safeguards distinguish **operative references, exceptions, provisos and incidental references**, and asked for an investigation into retrieving, alongside, a provision that an exception refers to, where the corpus holds it.
+
+**Reference typology RT1** (Fable; for Opus's extractor over the AA, AR and AFT body text):
+
+| Class | Cue in the referring unit's own text | Meaning |
+| --- | --- | --- |
+| operative | "for the purposes of / under / referred to in / in accordance with section N" | the unit works within or carries out section N |
+| exception | "except (in cases falling under / as provided in) … section N", "other than … section N", "save …" | the unit carves section N's cases out |
+| proviso | "Provided (further) that … section N" | a qualification inside the unit names section N |
+| limitation | "subject to (the provisions of) section N", "notwithstanding … section N" | section N limits or overrides the unit |
+| incidental | any other mention (a definition reference, "see", a list) | no applicability effect |
+
+- The owner's four classes are operative, exception, proviso and incidental. "Limitation" is split out of "incidental" because "subject to section N" governs applicability. AA s.69, "subject to the provisions of section 70", is the general form of the 197A gap.
+- **Rough size** (Fable regex probe, not an audited figure). Of 124 section references in the AA text and 97 in the AR text, about 130 are operative. Only about 7 are exception, proviso or limitation references. Retrieving these alongside would therefore add little reading burden.
+
+**Proposed experiment XR1: limit carry-alongside.** It is part of the safeguard work, not one of the two new approaches.
+- **What it does:** when a shown or appended unit has an exception, proviso or limitation reference to a held AA, AR or AFT unit that is not shown, append that unit with a note: "Shown because section N's exception or limit refers to it."
+- **Placement:** append, after all other lanes. Original searches are untouched.
+- **Gate:**
+  - an RT1 table audit on a seeded 50 at ≥98%;
+  - base identity;
+  - the BURDEN v1 measures;
+  - the judged tail, with misleading and irrelevant;
+  - then fresh set W.
