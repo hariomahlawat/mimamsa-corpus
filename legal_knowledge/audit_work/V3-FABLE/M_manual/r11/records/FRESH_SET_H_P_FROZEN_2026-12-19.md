@@ -55,3 +55,26 @@ Opus serves both. Logs go unread to holdback5/logs.
    - the 21 category-determinative items, recording whether a note or the demotion bears on them.
 
 **Results are reported as aggregates only.** H/P questions and keys stay unshared with Opus.
+
+### Amendment 1 (23 December, after the first CAND-2 pass and before any H reply existed)
+
+**What happened:**
+- In the first CAND-2 pass, all 24 H case studies were rejected by the app's question limit of 3 to 1000 characters, with HTTP 400 before retrieval. H items run from 1005 to 1549 characters.
+- This is a set-construction defect, Fable's. F was 690 to 977 characters and U was 449 to 667. The limit was confirmed with neutral dummy text, not set content.
+- That pass produced no H replies, so no H information was seen.
+- P passed normally: 24 of 24 returned HTTP 200. Those replies stand as CAND-2's single P run.
+
+**Rule for both arms** (hp_ask2.py, df0e6cf2…):
+- Questions are kept whole.
+- The facts are cut back to the last sentence end, so that the facts plus the questions fit in 1000 characters.
+- Facts kept: median 70%, minimum 49%.
+- The same text goes to both arms, so the no-loss comparison stays like for like.
+
+**Weaker measure:**
+- The absolute H recall is now a weaker measure: some keyed details may sit in facts that were cut.
+- H verdicts are therefore comparative only.
+
+**Re-asking:**
+- CAND-2 is re-asked on H only.
+- The reference is asked on H and P with hp_ask2.py.
+- The gate script is unchanged.
