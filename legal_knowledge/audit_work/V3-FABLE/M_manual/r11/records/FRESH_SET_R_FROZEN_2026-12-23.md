@@ -58,3 +58,27 @@
 3. **Judged tail (reported).** A blind pairwise judgement of places 7 onwards, as on dev. RL2b judged losses must be no more than its gains, and its misleading count must not be higher than the control's.
 
 Results will be reported as aggregates only.
+
+## Result (23 December): frozen RL2b **PASSES** sealed set R. R is now consumed.
+
+**Runs.** Each was asked once on bin-A3l via r_ask.py, with 0 errors. Logs are unread in holdback8/logs.
+
+| Run | File | sha |
+| --- | --- | --- |
+| RL2b | r_RL2b.json | 383fd3d2… |
+| Control | r_CTL.json | f1041b5f… |
+
+**Results against the pass rule:**
+
+| Gate | Requirement | Result |
+| --- | --- | --- |
+| 1. No displacement | The control list is an identical prefix, with zero keyed losses | **Pass.** Identical prefix on 24 of 24; keyed losses @6 and @10 are zero. |
+| 2. Target | EXCEPTIONS+COURSES @all up by 2 or more | **Pass.** It rose 5 → 9 (+4), all of it in COURSES; EXCEPTIONS stayed at 9 → 9. |
+| 3. Judged tail | Gains at least losses, and misleading no higher | **Pass.** See below. |
+
+- **Gate 2 detail.** Also at @all: AUTHORITIES rose by 2, keyed provisions went from 18 to 22, and all items went from 35 to 41.
+- **Gate 3 detail.** The judging was blind, pairwise and AI-performed, across 21 problems and 120 items. Gains: 6 (R13 ×3, R17, R08, R18). Losses: 0. Identifiable: 31 → 37. Misleading: 0 against 0.
+
+**Caveat on specificity.** RL2b appended the same pair, AA s.164 and AFT s.15, on 21 of 24 problems. That is because nearly every reply shows some court-martial unit. The gain is real, but the lane works as a near-constant "remedies" appendix rather than a targeted one. A more specific trigger would be its own later registration.
+
+**Status.** RL2b qualifies as a reach addition to CAND-2. Together they would make CAND-3 (CAND-2 + RL2b), for Codex acceptance consideration. Signing and release remain on HOLD.
