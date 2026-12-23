@@ -76,3 +76,41 @@ Written by a separate agent to the same schema and keying standard, every anchor
 ### Counting rule with two judges per unit (fixed while the run was in progress, before any reply was read or judged)
 
 Each packet half goes to two independent judges, so every unit and every added passage has two judgements. Earlier arms had one judge per unit; to keep the criterion the same in expectation, the RB1 figures are the **mean of the two judges' figures** (share of added passages relevant; irrelevant per item gained; items gained and lost), and each judge's own figures are reported beside the mean. Misleading counts if either judge flags it, as registered.
+
+## Result of the run, 23 December: relevance and burden met with margin; misleading above control by one or two items (narrow, to the owner); notes met; set V consumed
+
+One run of the 60 problems by Fable on Opus's frozen build FREEZE_V_A (same process before and after; 60 replies, 0 errors; reply set ed5b48ad…). Further provisions on 51 of 60 replies, 83 items (floor 60), never more than 2 on a reply; 47 carry a note (floor 30); no stage question in any reply. Six blind judges. AI judgement, not legal review.
+
+### Verdict 1: AG1c against CAND-3 (additions shown without notes; 51 problems, 372 checklist items, two judges per unit)
+
+| Rule | Judge A | Judge B | Mean | Result |
+| --- | --- | --- | --- | --- |
+| Checklist items identifiable: control to arm | 96 to 121 | 95 to 121 | | |
+| Items gained / lost | 25 / 0 | 26 / 0 | 25.5 / 0 | No loss: met |
+| RB1-1 added passages relevant (at least 40%) | 39 of 83, 47.0% | 38 of 83, 45.8% | 46.4% | **Met** |
+| RB1-2 irrelevant added per item gained (at most 3) | 1.76 | 1.73 | 1.75 | **Met** |
+| RB1-3, RB1-4 main list unchanged; collapsed items | identical by construction; at most 2 | | | **Met** |
+| RB1-5 not-applicable share of passages after the sixth, control to arm | 62.0% to 59.9% | 73.6% to 69.1% | | **Met** (falls) |
+| **Misleading items, control v arm (either judge)** | **2 v 4** | **3 v 4** | | **Not met** |
+
+Class agreement between the two judges on the 83 added passages: 82 of 83.
+
+**Directly applicable provisions that appear only under Further provisions: 15 of 83** (both judges, the same 15). For scale, the control's main list holds 18 or 19 directly applicable passages after the sixth position on the same 51 problems. So on fresh problems nearly as many direct provisions sit under the collapsed heading as in the lower main list.
+
+**The misleading flags, by category.** Two checklist items are flagged for the arm and not the control: one by both judges, one by one judge. Both attach to an added passage that both judges classed **directly applicable**: the passage is the right provision but is cut so that the limb answering the point is not shown, and what is shown reads as if complete. One of the two carries no note; the other carries notes. The two notes judges, reading the same two passages singly, did not flag them. This is a passage-boundary defect on relevant provisions, not irrelevant material.
+
+### Verdict 2: the notes (47 noted additions, each judged with and without its note)
+
+| Measure | With notes | Without |
+| --- | --- | --- |
+| Misleading | 0 | 0 |
+| Direct / supplementary / not applicable | 11 / 11 / 25 | 12 / 9 / 26 |
+| High confidence | 34 | 34 |
+
+Note effect: helped 21, neutral 26, **hindered 0** of 47 (limit 10%). Class agreement with and without: 43 of 47. **Verdict 2: met.** The notes do no harm and help on under half; they do not change classes or confidence.
+
+### Verdict
+
+- **Verdict 1 is not met by the registered either-judge misleading rule, narrowly:** every relevance and burden figure is met with margin on 60 fresh problems (the dev result was at the line), nothing is lost and about 25 checklist points are gained, but one or two more items are flagged misleading than in the control. Not relaxed; put to the owner (PD-V-01).
+- **Verdict 2 is met.**
+- Set V is consumed. Not adoption and not legal approval; signing and production release remain on HOLD.
