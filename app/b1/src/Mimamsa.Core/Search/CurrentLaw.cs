@@ -73,13 +73,19 @@ public static partial class CurrentLaw
     static string Cap(string s) => char.ToUpperInvariant(s[0]) + s[1..].ToLowerInvariant();
 
     /// Words of a question that look like the name of a scheme, rank or body: capitalised, not opening the sentence, with lower
-    /// case after ("Agniveer"). Used only to say that no held Act, Rules or Regulations print the word.
+    /// case after ("Agniveer"), and used as a term: after "a", "an", "every" and the like, or before a word such as "scheme".
+    /// A person's name is not used that way, so the people in a question are never looked up in the library.
+    /// Used only to say that no held Act, Rules or Regulations print the word.
     public static List<string> NamedWords(string question) =>
-        CapitalisedWord().Matches(question).Where(m => m.Index > 0 && !SentenceStart().IsMatch(question[..m.Index])).Select(m => m.Value)
+        CapitalisedWord().Matches(question).Where(m => m.Index > 0 && !SentenceStart().IsMatch(question[..m.Index])
+                && (TermBefore().IsMatch(question[..m.Index]) && !NameAfter().IsMatch(question[(m.Index + m.Length)..]) || SchemeAfter().IsMatch(question[(m.Index + m.Length)..]))).Select(m => m.Value)
             .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
     [GeneratedRegex(@"\b[A-Z][a-z]{4,}\b")] private static partial Regex CapitalisedWord();
     [GeneratedRegex(@"(?:^|[.?!:]\s+)[""'“(]*$")] private static partial Regex SentenceStart();
+    [GeneratedRegex(@"\b(?:an?|every|each|any|all|no|other|these|those)\s+[""'“]?$", RegexOptions.IgnoreCase)] private static partial Regex TermBefore();
+    [GeneratedRegex(@"^\s+[A-Z][a-z]")] private static partial Regex NameAfter();
+    [GeneratedRegex(@"^[""'”]?\s+(?:scheme|yojana|policy|programme|entry|cadre|recruit(?:s|ment)?|soldiers?|personnel)\b", RegexOptions.IgnoreCase)] private static partial Regex SchemeAfter();
 
     /// True when the question sets the Manual of Military Law against the rule or Act itself.
     public static bool ComparesManual(string question) => ManualName().IsMatch(question) && LawWord().IsMatch(question);

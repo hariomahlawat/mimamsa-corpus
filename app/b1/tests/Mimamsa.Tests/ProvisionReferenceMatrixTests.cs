@@ -584,6 +584,11 @@ public class PassageNamingTests
     [InlineData("Does the Army Act apply to an Agniveer in the same way?", "Agniveer")]
     [InlineData("Agniveer discipline rules", "")]                                // opens the sentence: capital says nothing
     [InlineData("what does the CO do?", "")]
+    [InlineData("Is a soldier under the Agnipath scheme entitled to pension?", "Agnipath")]
+    [InlineData("Can every Agniveer be tried by a summary court-martial?", "Agniveer")]
+    [InlineData("On 3 May Sepoy Anand Verma was arrested. His wife, Lakshmi, wrote to the CO.", "")]   // people are not looked up
+    [InlineData("Can the CO punish Havildar Verma for this?", "")]
+    [InlineData("The complaint names a Verma Travels bus.", "")]
     public void NamedWordsAreCapitalisedInsideASentence(string q, string expected) => Assert.Equal(expected, string.Join(",", CurrentLaw.NamedWords(q)));
 
     [Theory]
