@@ -204,3 +204,22 @@ Keyed provisions @10: 37 → 40.
 **Judges versus the mechanical count:** the judges credit fewer gains (3) than DEV-REACH (+8 items). A remedy provision shown is not always judged enough to identify the remedy point in full.
 
 **Verdict:** RL2b is a **net gain without loss**, so it is cleared for a frozen build and its single run on sealed set R.
+
+## IL table v1 and IL3 (23 December)
+
+**What Opus fixed** (extractor 1ff70d1e). The three defect classes, plus "of the said Act" or "of the aforesaid Act" read as the Army Act. Table v1, 796defbf…, has 73 rows.
+
+**Audit (Fable's self-audit):** a fresh seeded 50 (seed 20261224) passed **50/50**.
+- All 50 quotes are verbatim in the served text. For r.18 and r.199 only after whitespace normalisation, which is a line-break artefact.
+- Each quote is a genuine citation of the mapped Army Act section, with no other-instrument or sub-section misreading.
+- r.150 → ss.59/60 was checked: the rule cites "sections 59 and 60" with no other instrument named.
+
+**IL3 on dev** (out_IL3, LaneAppend=1):
+- PROCEDURES+PROVISIONS @all: +3;
+- EXCEPTIONS: +1;
+- keyed @all: 37 → 46;
+- 0 losses at @6 and @10.
+
+**Verdict:** IL3 is **promising**.
+
+**Next:** the judged tail. Because set R is single-use, it is held for the combination RL2b+IL3 if IL3's judgement holds. The R registration will be amended before any run.
