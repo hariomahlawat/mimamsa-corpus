@@ -244,6 +244,9 @@ mark { background: var(--highlight-search); color: var(--fg-primary); padding: 0
 .textview .psg { white-space: pre-wrap; margin: 0 0 var(--space-5); border-left: 2px solid transparent; padding-left: var(--space-4); margin-left: calc(var(--space-4) * -1 - 2px); overflow-wrap: anywhere; }
 .textview .psg.target { border-left-color: var(--accent-interactive); background: var(--bg-selected); }
 .textview .ocr-note { font-family: var(--font-ui); font-size: var(--size-xs); }
+/* Sentence-length notices: wrap inside their column, in the words as written, instead of running off the edge. */
+.textview .ocr-note, .ask-page-notice { height: auto; min-height: 20px; max-width: 100%; white-space: normal; text-transform: none; letter-spacing: normal; padding-block: 2px; }
+.textview .pg-divider { flex-wrap: wrap; }
 .docempty { margin: auto; text-align: left; max-width: 52ch; padding: var(--space-7); color: var(--fg-secondary); line-height: 1.6; }
 .docempty kbd, .help kbd { font-family: var(--font-mono); font-size: var(--size-xs); border: 1px solid var(--border-control); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: var(--bg-surface); color: var(--fg-primary); }
 
