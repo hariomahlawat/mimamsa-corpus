@@ -76,3 +76,39 @@ In T the trimmed input keeps a median of about 38% of the facts.
 - Rule 3 awaits the two blind judges.
 
 **N1 therefore fails on L by reach, whatever the judges find.** Accepting the full narrative stops the silent cut, but the whole narrative used as one verbatim search dilutes retrieval, including for facts the trimmed version never contained. This is the same dilution found for s.25 and r.205 on dev.
+
+## Blind judgement and verdict, 23 December
+
+Two blind judges (AI judgement, not legal review) read the full result lists for all 162 checklist items, 8 problems each, sides randomised.
+
+| Judged measure | T (trimmed) | N1 (full) |
+| --- | --- | --- |
+| Items identifiable from the whole list | 34 | 37 |
+| Items identifiable from the first six | 27 | 30 |
+| First-half items (59) | 14 | 13 |
+| Second-half items (61) | 13 | 15 |
+| Closing-question items (42) | 7 | 9 |
+| Items with a misleading passage | 1 | 1 |
+| Irrelevant passages | 128/186 (69%) | 131/194 (68%) |
+
+Item changes: 9 gained, 6 lost.
+
+**The two measures disagree.** On the same 103 creditable items, keyed-provision reach falls from 35 to 26, while the judges find 28 identifiable with T and 30 with N1. Reach counts whether the keyed provision is shown; the judges count whether the point can be made out from any text shown. The full narrative displaces several keyed provisions but brings other passages from which judges could identify the point. Neither measure is discarded.
+
+**Verdict against the registered rule.**
+
+| Rule | Result |
+| --- | --- |
+| 1. Every full narrative accepted, no errors | Met |
+| 2. Second-half and total reach @all not lower than T | **Not met** (−5, −9) |
+| 3. Judged gains at least losses; misleading not higher | Met (+9/−6; 1 against 1) |
+| 4. Median latency no more than double | Met (1.37×) |
+
+**N1 FAILS on set L** under the registered rule. The gate is not relaxed. The failure is not a narrow one on reach, and the judged result is roughly neutral, so the honest reading is: **accepting full narratives removes the silent cut but does not by itself improve the research result, and it displaces some keyed provisions.**
+
+**What this means for the product (for the owner).**
+- The silent cut in the question box is a defect in its own right: an officer cannot tell that text was dropped. A visible counter and an explicit refusal are worth having whatever the limit.
+- Raising the limit should not be adopted as an improvement on this evidence.
+- The retrieval side needs N2 or similar: closing questions given their own searches, and the narrative kept as context, not as one long verbatim query.
+
+**L is not yet consumed:** the registration allowed T, N1 and N2. N2 may be run once on L against these same T and N1 results. No other use.
