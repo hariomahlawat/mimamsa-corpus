@@ -53,6 +53,8 @@ public class NamedProvisionTests
     [InlineData("section 39 and 14 days in custody", "section 39 and 14 days in custody")]
     [InlineData("the X Rules 1954 and 2008", "the X Rules 1954 and 2008")]
     [InlineData("section 39 of the X Act", "section 39 of the X Act")]
+    [InlineData("What does DSR 364 say?", "What does DSR para 364 say?")]
+    [InlineData("DSR 1987 para 364", "DSR 1987 para 364")]
     public void EachNumberOfAListIsAReference(string question, string read) => Assert.Equal(read, ProvisionReferences.EachNumbered(question));
 
     [Fact] public void TwoNamedProvisionsKeepTheirOrder()

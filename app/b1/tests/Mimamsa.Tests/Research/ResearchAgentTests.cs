@@ -502,6 +502,26 @@ public class ResearchAgentTests
         Assert.Equal((0, 67, true), ResearchAgent.NextPageRest(longer, 90)); Assert.Equal((0, 0, true), ResearchAgent.NextPageRest(longer, 40));
     }
 
+    /// The heading stands on a page that may not be quoted, the words on the next, which may.
+    [Fact]
+    public void A_named_provision_whose_first_page_is_withheld_still_shows_its_words_from_the_next()
+    {
+        const string one = "39. Notes. A note on another matter stands here.\n\n40.\nStriking an officer.\n", rest = "(1) Any person who strikes a superior officer is liable to imprisonment for fourteen years.";
+        string two = rest + "\n\n41. Disobedience.\u2014Any person who disobeys.";
+        int at = one.IndexOf("40."); var p = new Passage("act-x", "p1", 1, 0, one.Length, null, one);
+        IReadOnlyList<EvidenceItem> Ask(params int[] withheld)
+        {
+            var src = new TwoPages(one, two);
+            return new ResearchAgent((q, k) => [p], d => new AgentDoc("act-x", ShaA, "The X Act", "act", null, RestrictedPages: withheld.ToHashSet()), new ClaimVerifier(src, new IssuedPackRegistry()), null,
+                new AgentOptions { NextPage = true, NamedProvisions = _ => [new AskedProvision(p, at, one.Length, true, rest.Length)] }, src).Ask(Ctx, "What does section 40 of the X Act say?").Evidence;
+        }
+        var a = Ask(1);
+        Assert.Equal((EvidenceKind.DISCOVERY, 1, true), (a[0].Kind, a[0].Page, a[0].Continues));
+        Assert.Equal((EvidenceKind.QUOTATION, 2, rest, false), (a[1].Kind, a[1].Page, a[1].Text, a[1].Continues));
+        Assert.Equal(rest, Ask()[0].Rest!.Text);                             // nothing withheld: one item, as before
+        Assert.DoesNotContain(Ask(1, 2), x => x.Page == 2);                  // the next page is withheld too
+    }
+
     // PREREG_OS
     [Fact]
     public void A_shown_passage_quotes_the_provision_more_searches_found()

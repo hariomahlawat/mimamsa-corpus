@@ -128,8 +128,8 @@ public static partial class ProvisionRemainder
             int a = Math.Max(sp.Start, open) - open, b = Math.Min(Math.Min(before, sp.NotesStart) - open, pt.Text.Length);
             if (a >= b) continue;
             if (NoteAt(pt.Text, a, b) is >= 0 and var f) b = f;      // "2. Subs. by Act ..." at the foot of a page is not rule 2
-            foreach (Match m in Numbers(d, pt.Text))
-                if (m.Index >= a && m.Index < b && int.Parse(m.Groups["n"].Value) is var x && x == own + 1)
+            foreach (Match m in Numbers(d, pt.Text).Concat(DashedNumber().Matches(pt.Text)).OrderBy(m => m.Index))
+                if (m.Index >= a && m.Index < b && int.Parse(m.Groups["n"].Value) is var x && (x == own + 1 || x > own && x < Math.Max(next, own + 10) && HeadedAt(pt.Text, m)))
                 {
                     var letter = m.Groups["s"].Value;      // 19A is not 19, which may still follow
                     if (letter.Length == 0) own = x;
@@ -137,6 +137,14 @@ public static partial class ProvisionRemainder
                 }
         }
     }
+    /// "868. Handing and Taking Over. —": a heading printed as the provisions' own are. Only such a one is taken when numbers before it are missing too, or when it is misprinted a little too high (868 for 866).
+    static bool HeadedAt(string text, Match m)
+    {
+        int from = m.Index + m.Length, to = Math.Min(text.Length, from + 120), para = text.IndexOf("\n\n", from, to - from, StringComparison.Ordinal);
+        return HeadingEnd().IsMatch(text.AsSpan(from, (para < 0 ? to : para) - from));
+    }
+    /// "217- Reservists": the full stop read as a dash. Taken only for the very next number.
+    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})(?<s>[A-Z]{0,2})[ \t]*[-\u2013\u2014][ \t]*(?=[A-Z][a-z])")] private static partial Regex DashedNumber();
     /// Said on a provision's own page when its text also holds the provisions after it, whose headings the split passed over.
     public static string? MissedNotice(DocumentRecord d, ProvisionUnit u)
     {

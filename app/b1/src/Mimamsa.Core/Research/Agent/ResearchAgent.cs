@@ -498,8 +498,8 @@ public sealed partial class ResearchAgent
             }
             var nid = "n" + asked.Count;
             asked.Add((nid, n, d, to, more, page[n.Start..to], over, overMore));
-            if (!d.Quotable || d.RestrictedPages?.Contains(n.First.Page) == true) continue;
-            askedUnits.Add(new ProposedUnit(nid, UnitKind.SOURCE_QUOTATION, page[n.Start..to], new QuoteAnchor(d.DocId, d.CopySha, n.First.Page, n.Start, to)));
+            if (!d.Quotable) continue;
+            if (d.RestrictedPages?.Contains(n.First.Page) != true) askedUnits.Add(new ProposedUnit(nid, UnitKind.SOURCE_QUOTATION, page[n.Start..to], new QuoteAnchor(d.DocId, d.CopySha, n.First.Page, n.Start, to)));
             if (over is not null) askedUnits.Add(new ProposedUnit(nid + "+", UnitKind.SOURCE_QUOTATION, over.Text, new QuoteAnchor(d.DocId, d.CopySha, over.Page, over.Start, over.End)));
         }
         var (sent, within) = NamedFirst(askedUnits, units);
@@ -556,6 +556,9 @@ public sealed partial class ResearchAgent
                 bool rest = !held && x.Over is not null && ok.Contains(x.Id + "+");
                 first.Add(new EvidenceItem("", x.D.DocId, x.D.CopySha, x.D.Title ?? x.D.DocId, x.N.First.Page, x.N.Start, x.To, x.Text, EvidenceRole.RELEVANT, x.D.DocType, x.D.IssueDate, held ? EvidenceKind.DISCOVERY : EvidenceKind.QUOTATION)
                     { Continues = rest ? x.OverMore : x.More, Rest = rest ? x.Over : null, Applicability = _o.ApplicabilityNote?.Invoke(question, x.N.First) });
+                // its first page may not be quoted but the next one may: those words are a quotation of their own, not lost with the first page
+                if (held && x.Over is { } over && ok.Contains(x.Id + "+"))
+                    first.Add(new EvidenceItem("", x.D.DocId, x.D.CopySha, x.D.Title ?? x.D.DocId, over.Page, over.Start, over.End, over.Text, EvidenceRole.RELEVANT, x.D.DocType, x.D.IssueDate) { Continues = x.OverMore });
             }
         }
         if (restrictedShown && first.Concat(evidence).Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.RestrictedPages?.Contains(x.Page) == true))
