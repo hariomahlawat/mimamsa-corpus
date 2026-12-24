@@ -8,13 +8,17 @@ namespace Mimamsa.Core.Search;
 /// question must agree with the copy held. Used only for provisions a question names; ordinary search does not use it.
 public sealed class InstrumentNames
 {
-    public enum Fit { None, Held, Differs, Several }
+    public enum Fit { None, Held, Differs, Several, Other }
     /// Held: the documents of the one instrument named. Differs: the same name is held only with another year, part or volume. Several: more than
-    /// one held instrument fits. Phrase: the words read as the name.
+    /// one held instrument fits. Other: the words beside the name make it another instrument ("the X Act of Pakistan", "the X Act (Leave) Rules");
+    /// Docs is the held one it must not be taken for. Phrase: the words read as the name.
     public sealed record Reading(Fit Fit, IReadOnlyList<DocumentRecord> Docs, string Phrase)
     {
         /// The reference names no instrument itself: this is the one beside its neighbour ("section 45 of the X Act and rule 22").
         public bool Neighbours { get; init; }
+        /// Words stand before the name that may or may not belong to it ("GCM Army Act", "Foreign-sounding Army Act"). The held instrument is
+        /// used and the officer is told how the name was read: guessing either way without a word is the fault.
+        public bool Unexplained { get; init; }
     }
 
     /// "part": parts and volumes as numbers; a set printed in volumes is one instrument.
@@ -126,23 +130,37 @@ public sealed class InstrumentNames
         int from = end + after.Length;
         // "section 39 and the X Rules rule 22": what follows "and" belongs to the next reference
         var tail = Regex.IsMatch(question[end..nextStart], @"^\s*,?\s*(?:and|or|&)\s", RegexOptions.IgnoreCase) ? [] : Tokens(question, from, nextStart, false);
-        var best = Best(question, Enumerable.Range(1, tail.Count).Reverse().Where(n => n == tail.Count || MayDrop(question, tail, n)).Select(n => (tail[0].Start, tail[n - 1].End)));
+        var best = Best(question, Enumerable.Range(1, tail.Count).Reverse().Where(n => n == tail.Count || MayDrop(question, tail, n)).Select(n => (tail[0].Start, tail[n - 1].End, Extra.None)), from, nextStart);
         // "X Act section 39, X Rules rule 22": the name after the comma leads to the next reference, when section 39 has one before it
         bool leads = tail.Count > 0 && nextStart < question.Length && !Regex.IsMatch(after.Value, @"\b(?:of|under|in)\b", RegexOptions.IgnoreCase) && string.IsNullOrWhiteSpace(question[tail[^1].End..nextStart]);
         if (!leads && best is { Fit: not Fit.None }) return best;
         nextStart = Math.Max(nextStart, end);
         var lead = Tokens(question, previousEnd, start, true);
         bool shared = previousEnd > 0 && Regex.IsMatch(question[previousEnd..start], @"(?:\band|\bor|&|,)\s*$", RegexOptions.IgnoreCase);   // the words before belong to the reference before
-        var before = Best(question, Enumerable.Range(0, lead.Count).Where(n => n == 0 || MayDropBefore(question, lead[0].Start, lead[n].Start)).Select(n => (lead[n].Start, lead[^1].End)));
+        var before = Best(question, Enumerable.Range(0, lead.Count).Select(n => (lead[n].Start, lead[^1].End, n == 0 ? Extra.None : Before(question, lead[0].Start, lead[n].Start)))
+            .Where(f => f.Item3 != Extra.Another), previousEnd, start);
         if (leads && shared && best is { Fit: not Fit.None }) return best;
         return before is { Fit: not Fit.None } ? before with { Neighbours = shared } : best ?? before ?? new(Fit.None, [], "");
     }
 
     /// The longest form that fits an instrument; else the longest that nearly does; else, when a kind of instrument is named, the words themselves.
-    Reading? Best(string question, IEnumerable<(int Start, int End)> forms)
+    Reading? Best(string question, IEnumerable<(int Start, int End, Extra Before)> forms, int from, int to)
     {
-        var got = forms.Select(f => Fits(question[f.Start..f.End].Trim(' ', ',', '\n', '\r'))).ToList();
-        return got.FirstOrDefault(m => m.Fit == Fit.Held) ?? got.FirstOrDefault(m => m.Fit != Fit.None) ?? got.FirstOrDefault(m => Read(m.Phrase) is { Kind: not null, Words.Count: > 0 });
+        var got = new List<Reading>();
+        foreach (var f in forms)
+        {
+            string name = question[f.Start..f.End].Trim(' ', ',', '\n', '\r'); var m = Fits(name);
+            if (m.Fit is Fit.Held or Fit.Differs or Fit.Several && AnotherIn(question, f.Start, f.End, from, to, name, m) is { } another) m = new(Fit.Other, m.Docs, another);
+            // words that may belong to the name: only the whole title is read past them ("X Tribunal Act" is not short for a held "Y Tribunal Act")
+            else if (f.Before == Extra.Unexplained)
+            {
+                string whole = Unexplained(question[from..f.Start]) + question[f.Start..f.End].Trim(); int words = Read(name).Words.Count;
+                m = m.Fit is Fit.Held or Fit.Differs && m.Docs.All(d => _held.First(h => ReferenceEquals(h.Doc, d)).Name.Words.Count == words)
+                    ? m with { Unexplained = m.Fit == Fit.Held, Phrase = m.Fit == Fit.Held ? whole : name } : new(Fit.None, [], whole);
+            }
+            got.Add(m);
+        }
+        return got.FirstOrDefault(m => m.Fit == Fit.Other) ?? got.FirstOrDefault(m => m.Fit == Fit.Held) ?? got.FirstOrDefault(m => m.Fit != Fit.None) ?? got.FirstOrDefault(m => Read(m.Phrase) is { Kind: not null, Words.Count: > 0 });
     }
 
     /// Words may be left off the end of a name, but not its year, part or volume; what follows "and", "or" or a comma may be another name.
@@ -153,17 +171,43 @@ public sealed class InstrumentNames
         return !Regex.IsMatch(q[t[keep].Start..t[^1].End], @"\b(?:(?:18|19|20)\d\d|part|pt|volume|vol)\b", RegexOptions.IgnoreCase);
     }
 
-    /// Words before a name are left off only when they are not part of it: the words a question opens with, a date, ordinary words in small
-    /// letters, or another instrument. "Volume III of DSR" is not DSR, whatever volumes are held, and the "Foreign X Act" is not the X Act.
-    static bool MayDropBefore(string q, int from, int to)
+    enum Extra { None, Unexplained, Another }
+    /// What the words before a name mean for it. A part, volume or year there belongs to it ("Volume III of DSR"), whatever volumes are held.
+    /// The words a question opens with, a date, ordinary words in small letters and another instrument do not.
+    static Extra Before(string q, int from, int to)
     {
-        if (Read(q[from..to]).Kind is not null) return true;
-        bool qualified = !Regex.Matches(q[from..to], @"\b(?:part|pt|volume|vol)\b\.?[\s\-]*(?:[IVX]{1,4}|\d{1,2})\b|\b(?:18|19|20)\d\d\b", RegexOptions.IgnoreCase)
-            .All(m => char.IsDigit(m.Value[0]) && InDate.IsMatch(q[..(from + m.Index)]));
-        return !qualified && (Regex.IsMatch(q[from..to], @"(?:,|\band|\bor|&)\s*$", RegexOptions.IgnoreCase)
-                              || Regex.Matches(q[from..to], @"\p{L}+").All(w => char.IsLower(w.Value[0]) || Opening.IsMatch(w.Value)));
+        if (Read(q[from..to]).Kind is not null) return Extra.None;
+        if (!Regex.Matches(q[from..to], @"\b(?:part|pt|volume|vol)\b\.?[\s\-]*(?:[IVX]{1,4}|\d{1,2})\b|\b(?:18|19|20)\d\d\b", RegexOptions.IgnoreCase)
+            .All(m => char.IsDigit(m.Value[0]) && InDate.IsMatch(q[..(from + m.Index)]))) return Extra.Another;
+        return Unexplained(q[from..to]).Length > 0 ? Extra.Unexplained : Extra.None;
     }
-    static readonly Regex Opening = new(@"^(?:what|which|who|whom|whose|when|where|why|how|is|are|was|were|does|do|did|can|could|may|might|must|shall|should|will|would|has|have|had|if|whether|under|in|on|at|by|for|from|with|as|per|and|or|but|the|a|an|any|of|to|his|her|their|my|our|it|this|that|both|also|then|please|kindly|tell|me|about|regarding|concerning|vide|refer|compare|explain|show|quote|read|see|give|summari[sz]e|describe|discuss|state|find|define|interpret|list|open|print|section|rule|regulation|para|paragraph|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|(?:mon|tues|wednes|thurs|fri|satur|sun)day)$",
+    /// The capitalised words right before a name that nothing explains: "GCM ", "Major Sharma ".
+    static string Unexplained(string before)
+    {
+        var run = Regex.Match(before, @"(?:\p{Lu}[\p{L}'’\-]*\s+)+$").Value; var words = Regex.Matches(run, @"\S+").ToList();
+        var first = words.FirstOrDefault(w => !Opening.IsMatch(w.Value));
+        return first is null ? "" : run[first.Index..];
+    }
+
+    /// Other countries, and bodies with an Act or Rules of their own: with one of these the name is another instrument's, in capitals or not.
+    const string Elsewhere = @"(?i:pakistan(?:i)?|bangladesh(?:i)?|nepal(?:ese|i)?|bhutan(?:ese)?|sri\s+lankan?|myanmar|burmese|china|chinese|british|american|australian?|canadian|canada|russian?|israeli?|united\s+kingdom|united\s+states|england|great\s+britain)|UK|U\.K\.|USA?|U\.S\.";
+    static readonly Regex Preceded = new(@"\b(?:" + Elsewhere + @"|(?i:foreign|territorial))\s+$", RegexOptions.CultureInvariant);
+    static readonly Regex Followed = new(@"^\s*(?:,\s*|\(\s*)?(?i:of\s+)?(?i:the\s+)?(?:" + Elsewhere + @")\b\)?", RegexOptions.CultureInvariant);
+    static readonly Regex LongerName = new(@"^\s*(?:\(?\p{Lu}[\p{L}\-]*\)?\s+){0,4}?(?:Rules?|Act|Regulations?|Code|Bill|Order|Ordinance)\b(?!\s*(?:No\.?\s*)?\d)", RegexOptions.CultureInvariant);
+    static readonly Regex OtherService = new(@"^\s*(?:\(\s*)?for\s+(?:the\s+)?(?:navy|naval|air\s+force|coast\s+guard)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    /// The name as written when the words around it make it another instrument than the held one it fits; null when they do not.
+    string? AnotherIn(string q, int start, int end, int from, int to, string name, Reading held)
+    {
+        if (Preceded.Match(q[from..start]) is { Success: true } b) return q[(from + b.Index)..end].Trim();
+        string rest = q[end..Math.Max(end, to)];
+        if (Followed.Match(rest) is { Success: true } a) return q[start..(end + a.Length)].Trim();
+        if (LongerName.Match(rest) is { Success: true } l && Fits(l.Value.Trim()).Fit == Fit.None) return q[start..(end + l.Length)].Trim();
+        // "Defence Service Regulations for the Navy": the short name says no service, the words after it do
+        return !Regex.IsMatch(name, "army", RegexOptions.IgnoreCase) && held.Docs.Any(d => ServiceRegulations.Is(d)) && OtherService.Match(rest) is { Success: true } o ? q[start..(end + o.Length)].Trim() : null;
+    }
+
+    static readonly Regex Opening = new(@"^(?:indian?|what|which|who|whom|whose|when|where|why|how|is|are|was|were|does|do|did|can|could|may|might|must|shall|should|will|would|has|have|had|if|whether|under|in|on|at|by|for|from|with|as|per|and|or|but|the|a|an|any|of|to|his|her|their|my|our|it|this|that|both|also|then|please|kindly|tell|me|about|regarding|concerning|vide|refer|compare|explain|show|quote|read|see|give|summari[sz]e|describe|discuss|state|find|define|interpret|list|open|print|section|rule|regulation|para|paragraph|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|(?:mon|tues|wednes|thurs|fri|satur|sun)day)$",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     static readonly Regex InDate = new(@"(?:\b(?:in|on|since|until|till|before|after|during|dated|year|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?)\s+|\d{1,2}[./-]\d{1,2}[./-])$",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);

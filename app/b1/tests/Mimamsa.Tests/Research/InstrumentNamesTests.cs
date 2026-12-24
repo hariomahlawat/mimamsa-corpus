@@ -98,9 +98,6 @@ public class InstrumentNamesTests
 
     [Theory]
     [InlineData("section 5 of the Synthetic Matters Act 1931", "Synthetic Matters Act 1931")]
-    [InlineData("Foreign Army Act 1950 section 39", "Foreign Army Act 1950")]
-    [InlineData("What does Foreign Army Act 1950 section 39 say?", "Foreign Army Act 1950")]
-    [InlineData("section 39 of the Foreign Army Act 1950", "Foreign Army Act 1950")]
     [InlineData("What does section 45 say?", "")]
     [InlineData("rule 5 of fairness", "")]
     [InlineData("section 39 for overstaying leave. The Army Act 1950 is held.", "")]
@@ -108,6 +105,62 @@ public class InstrumentNamesTests
     {
         var m = Read(question);
         Assert.Equal(InstrumentNames.Fit.None, m.Fit); Assert.Equal(phrase, m.Phrase);
+    }
+
+    [Theory]      // another instrument: never quoted as the held one
+    [InlineData("Foreign Army Act 1950 section 39", "Foreign Army Act 1950")]
+    [InlineData("What does Foreign Army Act 1950 section 39 say?", "Foreign Army Act 1950")]
+    [InlineData("foreign army act 1950 section 39", "foreign army act 1950")]
+    [InlineData("section 39 of the Foreign Army Act 1950", "Foreign Army Act 1950")]
+    [InlineData("What does section 39 of the Army Act of Pakistan say?", "Army Act of Pakistan")]
+    [InlineData("section 39 of the Army Act (Pakistan)", "Army Act (Pakistan)")]
+    [InlineData("section 39 of the Army Act, Pakistan", "Army Act, Pakistan")]
+    [InlineData("pakistan army act section 39", "pakistan army act")]
+    [InlineData("section 40 of the UK Army Act", "UK Army Act")]
+    [InlineData("section 304 of the Penal Code of Pakistan", "Penal Code of Pakistan")]
+    [InlineData("rule 22 of the Territorial Army Rules", "Territorial Army Rules")]
+    [InlineData("rule 10 of the Army Act (Leave) Rules", "Army Act (Leave) Rules")]
+    [InlineData("rule 7 of the Navy Act Rules", "Navy Act Rules")]
+    [InlineData("para 349 of the Defence Service Regulations for the Navy", "Defence Service Regulations for the Navy")]
+    [InlineData("DSR for the Air Force para 349", "DSR for the Air Force")]
+    public void WordsThatMakeItAnotherInstrumentAreNotDropped(string question, string phrase)
+    {
+        var m = Read(question);
+        Assert.Contains(m.Fit, new[] { InstrumentNames.Fit.Other, InstrumentNames.Fit.None }); Assert.Equal(phrase, m.Phrase);
+    }
+
+    [Theory]      // held, but words before the name could belong to it: used, and said
+    [InlineData("GCM Army Act section 120 time limit", "GCM Army Act", "army-act")]
+    [InlineData("Need Army Act section 39 wording", "Need Army Act", "army-act")]
+    [InlineData("Major Sharma Army Act section 39", "Major Sharma Army Act", "army-act")]
+    [InlineData("What does Statutory Army Act 1950 section 39 say?", "Statutory Army Act 1950", "army-act")]
+    [InlineData("Statutory Complaint DSR para 333", "Statutory Complaint DSR", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
+    public void AHeldNameWithUnexplainedWordsBeforeItIsUsedAndMarked(string question, string phrase, string held)
+    {
+        var m = Read(question);
+        Assert.Equal(InstrumentNames.Fit.Held, m.Fit); Assert.True(m.Unexplained); Assert.Equal(phrase, m.Phrase); Assert.Equal(held.Split(' '), m.Docs.Select(d => d.DocId));
+    }
+
+    [Theory]      // nothing to say
+    [InlineData("Indian Army Act section 39", "army-act")]
+    [InlineData("Sir, Army Act section 39 please", "army-act")]
+    [InlineData("Charge under Army Act section 39", "army-act")]
+    [InlineData("section 39 of the Army Act of India", "army-act")]
+    [InlineData("section 39 of the Army Act (AWL)", "army-act")]
+    [InlineData("section 39 of the Army Act in Pakistan border postings", "army-act")]
+    [InlineData("Does section 39 of the Army Act apply to Sepoy Ram Singh?", "army-act")]
+    [InlineData("tell us army act section 39", "army-act")]
+    [InlineData("My CO quoted Army Rules rule 22", "army-rules")]
+    public void OrdinaryWordsAroundANameAreNotQuestioned(string question, string held)
+    {
+        var m = Read(question);
+        Assert.Equal(InstrumentNames.Fit.Held, m.Fit); Assert.False(m.Unexplained); Assert.Equal(held, m.Docs.Single().DocId);
+    }
+
+    [Fact] public void OnlyAWholeTitleIsReadPastUnexplainedWords()
+    {
+        foreach (var q in new[] { "section 14 of the Central Administrative Tribunal Act", "Central Administrative Tribunal Act section 14", "rule 7 of the Punjab Entitlement Rules 2008", "Punjab Entitlement Rules 2008 rule 7" })
+            Assert.Equal(InstrumentNames.Fit.None, Read(q).Fit);
     }
 
     [Fact] public void EachReferenceTakesItsOwnInstrumentOrItsNeighbours()

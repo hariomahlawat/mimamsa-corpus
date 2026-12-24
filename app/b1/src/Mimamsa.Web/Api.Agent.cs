@@ -189,14 +189,14 @@ public static partial class Api
     /// The provisions a question names by number and instrument: those that can be shown, and a notice for each that cannot. A number
     /// without an instrument is left alone: which one is meant is not guessed.
     static string Letters(string t) => string.Concat(t.Where(char.IsLetterOrDigit)).ToLowerInvariant();
-    static (IReadOnlyList<AskedProvision> Shown, IReadOnlyList<NamedMissing> Missing, IReadOnlyList<string> Titles) NamedIn(AppServices s, Mimamsa.Core.Search.SearchIndex ix, Func<string, bool> seen, string question)
+    static (IReadOnlyList<AskedProvision> Shown, IReadOnlyList<NamedMissing> Missing, IReadOnlyList<string> Titles, IReadOnlyList<string> ReadAs) NamedIn(AppServices s, Mimamsa.Core.Search.SearchIndex ix, Func<string, bool> seen, string question)
     {
-        var shown = new List<AskedProvision>(); var missing = new List<NamedMissing>(); var titles = new List<string>();   // titles: held instruments the question names
-        if (ProvisionsOf(s) is not { } pix) return (shown, missing, titles);
+        var shown = new List<AskedProvision>(); var missing = new List<NamedMissing>(); var titles = new List<string>(); var readAs = new List<string>();   // titles: held instruments the question names; readAs: how an uncertain name was read
+        if (ProvisionsOf(s) is not { } pix) return (shown, missing, titles, readAs);
         var done = new HashSet<string>(StringComparer.Ordinal);
         var text = Mimamsa.Core.Search.ProvisionReferences.EachNumbered(question);
         var refs = Mimamsa.Core.Search.ProvisionReferences.Resolve(text, ix.Resolver, pix.Catalog, id => !seen(id)).References;
-        if (refs.Count == 0) return (shown, missing, titles);
+        if (refs.Count == 0) return (shown, missing, titles, readAs);
         var spans = refs.Select(o => (o.Start, o.End)).Distinct().OrderBy(x => x.Start).ToList();
         var instruments = new Mimamsa.Core.Search.InstrumentNames(s.Generation.Documents.Values.Where(d => seen(d.DocId)));
         var beside = instruments.Beside(text, spans);
@@ -217,9 +217,13 @@ public static partial class Api
             var choice = o.State == "resolved" ? o.Units : o.Reason == "several_copies" ? o.Candidates : [];
             switch (name.Fit)
             {
+                case Mimamsa.Core.Search.InstrumentNames.Fit.Other:     // "the X Act of Pakistan": never answered from the X Act
+                    titles.Add(name.Phrase);
+                    Say($"No instrument is catalogued here as “{name.Phrase}”. {o.Label} is not taken from {Held()}, which is another instrument.", null);
+                    continue;
                 case Mimamsa.Core.Search.InstrumentNames.Fit.Differs:   // "Part I" when only Part II is held
                     titles.Add(name.Phrase);
-                    Say($"“{name.Phrase}” is not held here. What is held is: {Held()}. {o.Label} is not taken from it, because the year, part or volume you gave does not match what is recorded for it.", name.Docs.Select(d => d.DocId).Distinct().Count() == 1 ? DocLink() : null);
+                    Say($"No instrument is catalogued here as “{name.Phrase}”. What is catalogued is: {Held()}. {o.Label} is not taken from it, because the year, part or volume you gave does not match what is recorded for it. The one you named may be held under another title: search for its words.", name.Docs.Select(d => d.DocId).Distinct().Count() == 1 ? DocLink() : null);
                     continue;
                 case Mimamsa.Core.Search.InstrumentNames.Fit.Several when !choice.Any(u => name.Docs.Any(d => d.DocId == u.DocId)):
                     titles.Add(name.Phrase);
@@ -228,6 +232,11 @@ public static partial class Api
                 case Mimamsa.Core.Search.InstrumentNames.Fit.Held:
                 {
                     titles.Add(name.Phrase);
+                    if (name.Unexplained)
+                    {
+                        string said = $"“{name.Phrase}” is read as {Held()}, the instrument of that name held here. If you meant another one, give its full name and year.";
+                        if (!readAs.Contains(said)) readAs.Add(said);
+                    }
                     var at = pix.Units.Where(u => u.Number.Equals(o.Number, StringComparison.OrdinalIgnoreCase) && name.Docs.Any(d => d.DocId == u.DocId))
                                       .OrderBy(u => o.Units.Any(x => x.Id == u.Id) ? 0 : 1).ThenBy(u => Mimamsa.Core.Legal.LegalIdentifierResolver.PrimaryRank(s.Generation.Documents[u.DocId])).ThenBy(u => u.DocId, StringComparer.Ordinal).ToList();
                     string want = o.Word == "Section" ? "s" : o.Word == "Rule" ? "r" : "para";
@@ -265,9 +274,9 @@ public static partial class Api
                     : $"{o.Label} was not found in the copy of {string.Join("; ", docs.Select(d => d.Title).Distinct().Take(4))} held here. That does not show that there is no such provision.", choice.Count > 0 ? ProvisionPage(choice[0]) : $"/d/{Uri.EscapeDataString(docs[0].DocId)}");
             else if (o.State == "ambiguous" && o.InstrumentState != "not_named") Say(o.Message, null);
             else if (name.Phrase.Length > 0 && !notHeld.Any(n => Letters(name.Phrase).Contains(n, StringComparison.Ordinal) || n.Contains(Letters(name.Phrase), StringComparison.Ordinal)))   // that case has its own notice
-                Say($"“{name.Phrase}” could not be matched to an instrument held here, so {o.Label} of it is not shown. It may be held under another name.", null);
+                Say($"“{name.Phrase}” could not be matched to an instrument held here, so {o.Label} of it is not shown. It may be held under another title: search for its words.", null);
         }
-        return (shown, missing, titles);
+        return (shown, missing, titles, readAs);
     }
     /// Named provisions that were found but could not be quoted exactly: said, with the page to read.
     static IEnumerable<NamedMissing> NotQuoted(AppServices s, IReadOnlyList<AskedProvision> asked, IReadOnlyList<EvidenceItem> evidence) =>
@@ -734,6 +743,7 @@ public static partial class Api
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
                 disclosures, timings_ms = ans.TimingsMs,
                 not_held = s.Search.NotHeldInstruments(ans.Question).Where(t => !named.Titles.Any(x => Letters(x).Contains(Letters(Mimamsa.Core.Search.InstrumentNames.WithoutVerb(t)), StringComparison.Ordinal))),
+                read_as = named.ReadAs.Count > 0 ? named.ReadAs : null,
                 named_missing = named.Missing.Concat(NotQuoted(s, named.Shown, evidence)).ToList() is not { Count: > 0 } unshown ? null : unshown.Select(m => new { label = m.Label, text = m.Text, link = m.Link }),
                 editions = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null), d => (d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)),
                 editions_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.EditionSet.Text,
