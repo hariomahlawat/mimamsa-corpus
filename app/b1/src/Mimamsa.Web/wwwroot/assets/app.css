@@ -662,3 +662,14 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
 .prov-status { padding: 10px 12px; border-left: 4px solid var(--border-control); } .prov-status.warn, .prov-flag { border-left: 4px solid var(--status-gated-fg); } .prov-flag { padding: 4px 10px; }
 .prov-list { list-style: none; margin: 0; padding: 0; } .prov-list li { padding: 5px 0; overflow-wrap: anywhere; } .prov-history { padding-left: 20px; } .prov-history li { margin-bottom: 12px; }
 .provision summary { cursor: pointer; padding: 8px 0; font-weight: 600; } .provision blockquote { margin: 4px 0 4px 12px; max-width: 75ch; }
+
+/* phones: the header takes two rows, so the page is never wider than the screen, and the notice in the banner is read in full */
+@media (max-width: 700px) {
+  .banner { height: auto; white-space: normal; flex-wrap: wrap; gap: 0 var(--space-3); padding: 2px var(--space-3); }
+  #banner-text { flex: 1 1 0; min-width: 0; }
+  .banner-dev:not(:empty) { flex: 1 0 100%; }
+  .topbar { height: auto; flex-wrap: wrap; padding: var(--space-2) var(--space-3) 0; }
+  .searchbar { flex: 1 1 0; min-width: 0; }
+  .workspaces { order: 1; flex: 1 0 100%; min-width: 0; overflow-x: auto; }
+  .workspaces a { flex: 1 0 auto; justify-content: center; }
+}
