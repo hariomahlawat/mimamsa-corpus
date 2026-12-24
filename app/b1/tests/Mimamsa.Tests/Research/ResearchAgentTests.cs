@@ -852,15 +852,20 @@ public class ResearchAgentTests
     {
         const string page = "63. Earlier rule.\n\nIts text.\n\n64.\nProcedure on conviction.\n\n(1) If the finding is guilty, evidence shall be taken. (2) A witness may verify it.\n\n65.\nSentence.\n\nThe court shall award one sentence.";
         int from = page.IndexOf("64.", StringComparison.Ordinal), to = page.IndexOf("conviction.", StringComparison.Ordinal) + "conviction.".Length;
-        string? Under(int s, int e, int max) => ResearchAgent.UnderHeading(page, s, e, max) is { } x ? page[s..x] : null;
+        string? Under(int s, int e, int max) => ResearchAgent.UnderHeading(page, s, e, max) is { } x ? page[s..x.end] : null;
         Assert.EndsWith("A witness may verify it.", Under(from, to, 600));
         Assert.EndsWith("evidence shall be taken.", Under(from, to, 100));     // whole sentences only
+        Assert.False(ResearchAgent.UnderHeading(page, from, to, 600)!.Value.more);   // the whole rule is quoted
+        Assert.True(ResearchAgent.UnderHeading(page, from, to, 100)!.Value.more);    // cut: the excerpt is marked as partial
+        Assert.True(ResearchAgent.UnderHeading("64.\nProcedure on conviction.\n\n(1) Evidence shall be taken.", 0, 29, 600)!.Value.more);   // the page ends first
         Assert.Null(Under(from, to + 40, 600));                               // more than a heading is quoted already
         Assert.Null(ResearchAgent.UnderHeading("64.\nProcedure on conviction.\n\n", 0, 29, 600));   // the page ends at the heading
         Assert.Null(ResearchAgent.UnderHeading("64.\nProcedure on conviction.\n\n65.\nSentence.", 0, 29, 600));
         // the text of a heading at the foot of a page stands on the next page, up to the next numbered heading
-        var over = ResearchAgent.BeforeNumberedLine("34\n(1) The court may be sworn at one time.\n\n90.\nSwearing of judge advocate.\n\nOther text.");
-        Assert.Equal("34\n(1) The court may be sworn at one time.\n\n", over);
-        Assert.Equal("(1) The court may be sworn at one time.", ResearchAgent.NextPageRest(over, 600) is { } r ? over[r.start..r.end] : null);
+        const string nextPage = "34\n(1) The court may be sworn at one time. (2) Each oath is recorded.\n\n90.\nSwearing of judge advocate.\n\nOther text.";
+        var whole = ResearchAgent.RestUnderHeading(nextPage, 600)!.Value;
+        Assert.Equal("(1) The court may be sworn at one time. (2) Each oath is recorded.", nextPage[whole.start..whole.end]);
+        Assert.False(whole.more);                                                        // the next rule follows: complete
+        Assert.True(ResearchAgent.RestUnderHeading("34\n(1) The court may be sworn at one time.", 600)!.Value.more);   // the page ends first
     }
 }
