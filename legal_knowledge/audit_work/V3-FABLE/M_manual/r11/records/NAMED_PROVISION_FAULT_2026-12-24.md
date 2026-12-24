@@ -126,3 +126,19 @@ The same four faults as bd1aa479: Army Rule 30 heading only, paras 216 and 865 o
 | Two truly new draws of 100 (seeds 20261225 and 20261226) | only Army Rule 30 fails. Rules 83 and 95 were flagged by the script but show their text overleaf; a pack on each |
 | 57 name cases | as before, no held name lost |
 | "Army Act of Uganda" | our section, under a line saying how the name was read. By the mark fixed beforehand this counts as wrong; recorded as a known limit, not a reason to hold the version |
+
+## Eighth version 924a0719, judged as 291f1756: ONE MARK NOT MET (25 December 2026, 00:50)
+291f1756 adds one change that is reached only with the provision view off (read in the code), so the measurements on 924a0719 count for it.
+
+| Check | Result |
+| --- | --- |
+| The four faults of the versions before | all fixed, each seen |
+| Two truly new draws of 100 (seeds 20261227, 20261228) | all right, a pack on each. Army Rule 30 now shows its text as a second quotation |
+| The 80 used questions | 0 answers changed, a pack on each |
+| Every held provision: Regulations I (402) and II (683), Army Rules (187), Army Act (194), Tribunal Act (43) | no words of another provision, no text cut without a sign. One paragraph (1076) cannot be quoted, and the application says so |
+| Overleaf, 416 provisions and 135 long ones, new draws | no following provision |
+| Provisions whose next number the library lacks (208) | clean. 102 sections of the CrPC 1973 cannot be shown from the held copy, each with a true notice |
+| 57 names, 40 dated sentences, 4 refusals | as before |
+| **"section 63 of the Indian Army Act, 1950"** | **not shown, and the notice says that Act is not catalogued: a false notice** |
+
+The last line breaks the mark "no false notice", so the version is not accepted. The Act of 1911 did carry the name "Indian Army Act", so the answer should say how the name was read.
