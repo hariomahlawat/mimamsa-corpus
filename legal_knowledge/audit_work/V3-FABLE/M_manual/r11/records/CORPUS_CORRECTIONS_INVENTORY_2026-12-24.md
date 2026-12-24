@@ -50,17 +50,21 @@ In the preview, the 20 Army Rules notifications (185 pages) are served as ordina
 | --- | --- | --- | --- |
 | 1 | Label or stop quoting unchecked text | all | Opus, now |
 | 2 | Check tier 1 against the page image: 2008 Rules, 2023 Rules pp. 1 to 19, the 17 letters | 121 | a named person |
-| 3 | Decide the 35 Army Rules passages where the typed copy changes the meaning, Gazette beside typed copy | 35 passages | the same person, with a legal officer for r. 23(3) and any amended rule |
+| 3 | Army Rules: confirm 31 passages where the typed copy changes the meaning (30 take the Gazette words; r. 204 is a heading slip). The owner has already ruled on 4 of the 35: r. 23(3), r. 54(4) (provisional), r. 80(2), r. 201 | 31 passages, one decision | the owner, or the named person |
 | 4 | Approve what passed; enter it as APPROVED; build without experimental entries | | the owner approves; Opus builds |
 | 5 | Gazette print and amendments | 185 | after the pilot library is built, unless a step 3 passage depends on one |
 | 6 | Judgments: keep the original OCR, searchable and labelled | 1,583 | no check needed for the pilot |
 
-This makes the human task **121 pages and 35 passages, not 2,056 pages**. Steps 5 and 6 do not hold up a pilot.
+This makes the human task **121 pages and one decision on 31 passages, not 2,056 pages**. Steps 5 and 6 do not hold up a pilot.
 
 **How a page is checked.** The image and the text side by side; the checker marks each page right, or notes the words that differ. An AI reader of another model family may go first, so that the person sees the likely differences, but it does not replace the person.
 
 **Still outside this route:** Regulations Vol. I and II are typed copies designated by the owner and cannot be compared with an official print, which is not held. A private store for their corrections does not exist yet.
 
 ## 5. Needed from the owner
-1. A named person to check the 121 pages and 35 passages.
+1. A named person to check the 121 pages, and one confirmation of the 31 Army Rules passages.
 2. Confirmation that judgments may enter the pilot as searchable, labelled and not quotable from corrected text.
+
+## 6. Correction and later decisions (24 December, afternoon)
+- **Correction.** The first version said that all 35 Army Rules passages still needed a decision. That overlooked the 46-row review of 18 December, which recommends the Gazette reading on 34 of the 35 and an amendment check on r. 54(4). The review names no reviewer and calls its entries recommendations, so 31 still need the owner's or a named person's confirmation. Display must quote the Gazette passage whole, never a spliced fragment.
+- **Owner:** Astra checks the 121 pages as an AI reviewer (Batch 005). Human checking does not hold up the internal evaluation build, and the two statuses are kept apart.
