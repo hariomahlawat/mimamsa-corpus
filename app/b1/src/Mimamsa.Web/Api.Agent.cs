@@ -40,7 +40,7 @@ public sealed class ResearchAgentHost : IDisposable
     public AgentExperiment Experiment { get; }
     public string? ModelPath { get; }
     public string ModelState { get; private set; } = "none";
-    public IssuedPackRegistry Registry { get; } = new();
+    public IssuedPackRegistry Registry { get; }
     readonly Func<string, ILocalModel>? _factory;
     readonly SemaphoreSlim _one = new(1, 1);
     readonly Lazy<ILocalModel?> _model;
@@ -51,6 +51,9 @@ public sealed class ResearchAgentHost : IDisposable
         NoticesEnabled = string.Equals(conf(NoticesKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
         Experiment = AgentExperiment.From(conf, string.Equals(conf("Mimamsa:Activation:Enabled")?.Trim(), "true", StringComparison.OrdinalIgnoreCase));
         ModelPath = conf(ModelPathKey) is { Length: > 0 } mp ? mp : null;
+        // the limits can be lowered in test mode only, to test what happens when they are reached
+        int Limit(string key, int d) => string.Equals(conf("Mimamsa:Test:Enabled")?.Trim(), "true", StringComparison.OrdinalIgnoreCase) && int.TryParse(conf(key), out var n) ? n : d;
+        Registry = new(Limit("Mimamsa:Test:PacksHeld", 10_000), Limit("Mimamsa:Test:PacksPerUser", 200));
         _factory = modelFactory;
         _model = new(() =>
         {
@@ -518,6 +521,12 @@ public static partial class Api
                     foreach (var sb in dd.Pack!.Blocks.Where(x => x.Kind == "STATUS" && (x.Text == ClaimVerifier.Vocabulary["STATUS_TEXT_QUALITY"] || x.Text == ClaimVerifier.Vocabulary["STATUS_PARTIAL_SENTENCE"])))
                         disclosures.Add(sb.Text);
                 }
+            }
+            else if (evidence.Concat(further ?? []).Any(e => e.Kind == EvidenceKind.QUOTATION))
+            {   // no pack was issued for these quotations, so they cannot be checked again and carry none of their warnings: never shown
+                evidence.Clear(); further?.Clear(); synthesis = []; abstained = true; synthState = "WITHHELD";
+                disclosures.Insert(0, "Passages were found, but they could not be checked a last time before being shown, so nothing is shown. Ask again in a few minutes.");
+                Console.Error.WriteLine("research agent: an answer was withheld, no evidence pack was issued for its quotations");
             }
             // the official ones are named and linked (re-checked now: visible, not excluded); the rest stay a count
             var unquoted = notQuotable.Named(id => s.VisibleDocument(id) is { } ud && !s.BoundaryExcludedNow(ctx, ud.DocId, ud.CopySha) ? ud : null);

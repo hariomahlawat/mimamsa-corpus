@@ -108,13 +108,15 @@ public sealed class IssuedPackRegistry(int maxEntries = 10_000, int maxPerOwner 
         var now = _now();
         foreach (var k in _byRef.Where(kv => kv.Value.Expires <= now).Select(kv => kv.Key).ToList()) _byRef.Remove(k);
     }
-    /// Null reference with the refusal reason when the registry or the owner's quota is full.
+    /// An owner at the quota loses their own oldest pack: a pack is read once, when its answer is delivered, and never again.
+    /// Null reference with the refusal reason when the whole registry is full; another owner's packs are never dropped.
     internal (string? Reference, string? Refusal) Put(EvidencePack pack, string sha)
     {
         lock (_gate)
         {
             PruneLocked();
-            if (_byRef.Values.Count(v => v.Pack.Owner == pack.Owner) >= maxPerOwner) return (null, "OWNER_QUOTA_EXCEEDED");
+            var own = _byRef.Where(kv => kv.Value.Pack.Owner == pack.Owner).OrderBy(kv => kv.Value.Expires).Select(kv => kv.Key).ToList();
+            foreach (var k in own.Take(own.Count - maxPerOwner + 1)) _byRef.Remove(k);
             if (_byRef.Count >= maxEntries) return (null, "REGISTRY_FULL");
             var r = "pack-" + Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
             _byRef[r] = (pack, sha, _now() + _ttl);
