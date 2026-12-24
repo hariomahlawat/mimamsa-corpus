@@ -5,6 +5,7 @@
 // PDF.js is bundled offline (/vendor/pdfjs, pdfjs-dist 6.5.438); eval and scripting are off; no URL is given to PDF.js.
 import * as pdfjs from "/vendor/pdfjs/pdf.min.mjs";
 import { noteEpoch } from "./api.js";
+import { noticeLabel, noticeRest } from "./ui.js";
 
 pdfjs.GlobalWorkerOptions.workerSrc = "/vendor/pdfjs/pdf.worker.min.mjs";
 
@@ -105,8 +106,8 @@ export class ProtectedViewer {
     // owner PD-QUAL-ER2008: a recorded page notice is shown with the original page as well as with its text
     for (const n of this.notices || []) {
       const note = document.createElement("div"); note.className = "notice page-notice"; note.setAttribute("role", "note");
-      const c = document.createElement("span"); c.className = "chip chip-warning"; c.textContent = "Page notice";
-      note.append(c, " ", n); host.append(note);
+      const c = document.createElement("span"); c.className = "chip chip-warning"; c.textContent = noticeLabel(n);
+      note.append(c, " ", noticeRest(n)); host.append(note);
     }
     const wrap = document.createElement("div");
     wrap.className = "pagewrap";

@@ -4,7 +4,7 @@
 // labelled automated candidate. No generated text.
 import { renderAsk, resetAsk } from "./assistant.js";
 import { api, ApiError, state as apiState } from "./api.js";
-import { h, append, clear, $, $$, chip, candidateChip, axisChip, fmtDate, short, host, typeLabel, toast, announce, copyText, marked, session, icon, openDialog } from "./ui.js";
+import { h, append, clear, $, $$, chip, noticeLabel, candidateChip, axisChip, fmtDate, short, host, typeLabel, toast, announce, copyText, marked, session, icon, openDialog } from "./ui.js";
 import { ProtectedViewer } from "./viewer.js";
 import { renderHome, noteRecentDoc, resetRecent } from "./home.js";
 import { bindRelations } from "./relations.js";
@@ -287,8 +287,8 @@ function renderResults() {
       const i = idx++;
       const states = [];
       if (p.discovery_only) states.push(chip("warning", "Discovery only", p.source_notice || "This copy is incomplete at source: do not quote it."));
-      if (p.page_restricted) states.push(chip("warning", "Page defect recorded", p.restriction_notice || "This page has a recorded text defect: read the original page."));
-      for (const n of p.page_notices || []) states.push(chip("warning", "Page notice", n));
+      if (p.page_restricted) states.push(chip("warning", "Not for quotation", p.restriction_notice || "This page has a recorded text defect, or its text has not been checked: read the original page."));
+      for (const n of p.page_notices || []) states.push(chip("warning", noticeLabel(n), n));
       if (p.completeness_not_verified) states.push(chip("warning", "Completeness not verified", "Quoted from a copy whose completeness has not been verified: check the original for anything missing elsewhere."));
       if (p.ocr) states.push(chip("warning", "OCR", ocrNote(p.quotable)));
       if (p.low_confidence) states.push(chip("warning", "Low OCR confidence"));
@@ -796,8 +796,9 @@ async function showText(tab, vw) {
   for (const pg of data.pages) {
     add(box, h("div.pg-divider", { id: `tp-${pg.page}` }, `Page ${pg.page}`, pg.ocr ? h("span.chip.chip-warning.ocr-note", ocrNote(pg.quotable)) : null,
       pg.low_confidence ? h("span.chip.chip-warning.ocr-note", "Low OCR confidence") : null,
-      pg.page_restricted ? h("span.chip.chip-warning.ocr-note", { title: pg.restriction_notice || "" }, "Page defect recorded: do not quote; read the original page") : null,
-      (pg.page_notices || []).map((n) => h("span.chip.chip-warning.ocr-note", n))));
+      pg.page_restricted ? h("span.chip.chip-warning.ocr-note", { title: pg.restriction_notice || "" }, "Not for quotation: read the original page") : null,
+      (pg.page_notices || []).map((n) => h("span.chip.chip-warning.ocr-note", n)),
+      (pg.page_notices || []).length ? h("button.btn.btn-small.btn-quiet", { type: "button", onclick: () => { tab.page = pg.page; setView("original"); } }, "Show the original page") : null));
     let cursor = 0;
     const sp = !tab.copy && tab.span && pg.page === tab.page && tab.span.end <= pg.text.length ? tab.span : null;
     const parts = sp ? [{ id: null, start: 0, end: sp.start }, { id: null, start: sp.start, end: sp.end, quote: true }, { id: null, start: sp.end, end: pg.text.length }]
