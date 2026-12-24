@@ -1,0 +1,18 @@
+"""Usability tasks, written before any answer was seen. need: (doc_id prefix, number, words that must be in the text shown, why). C critical, U useful."""
+A='act-army-1950'; R='rules-army-rules-1954'; T='act-armed-forces-tribunal-2007'; L='act-army-af-disposal-private-property-1950'; N='act-bnss-2023'; E='rules-entitlement-casualty-pensionary-awards-2008'
+TASKS=[
+('U01','Commanding officer','One of my sepoys came back 25 days late from leave on his own. What offence is this and what is the most I can award him myself?',[(A,39,'three years','C','offence'),(A,80,'twenty-eight','C','his own powers and their ceiling'),(R,22,'commanding officer','C','hearing of the charge'),(A,84,'','U','limits on combining')]),
+('U02','Adjutant','A soldier has been missing from the unit for 35 days. What do we have to do now?',[(A,106,'thirty days','C','court of inquiry after thirty days'),(A,105,'','C','telling the civil authorities'),(A,38,'','U','desertion')]),
+('U03','Commanding officer','The local police have arrested one of my men for hitting a shopkeeper. Can the unit take over the case?',[(A,125,'','C','choice of court'),(A,126,'','C','magistrate may require delivery'),(A,69,'','U','civil offences'),(N,521,'','C','delivery to commanding officer')]),
+('U04','Adjutant','A havildar has been in the quarter guard for nine days and nobody has started looking into the charge. Is that allowed?',[(A,102,'forty-eight hours','C','duty to investigate'),(R,27,'eight days','C','delay reports'),(A,103,'','U','')]),
+('U05','Commanding officer','I have finished a summary court martial and dismissed the man. Who has to look at it now, and can he ask for it to be set aside?',[(A,161,'','C','carried out forthwith'),(A,162,'','C','sending the proceedings on'),(A,164,'','C','petition'),(T,15,'','U','appeal to the Tribunal')]),
+('U06','Staff officer','We want to remove an officer for misconduct without a court martial. What steps must be followed first?',[(A,19,'','C','the power'),(R,14,'opportunity','C','show cause and its exceptions')]),
+('U07','Adjutant','Money taken from the canteen three and a half years ago has only just come to light. Is it too late to try the man?',[(A,122,'three years','C','limit and when it starts'),(A,52,'','U','offence')]),
+('U08','Commanding officer','I have a soldier with four red ink entries and I want him out of the army. What do I need to do?',[(R,13,'','C','authority and show cause'),(A,22,'','U','power')]),
+('U09','Commanding officer','A soldier\'s wife writes that he sends her no money. Can money be cut from his pay for her?',[(A,91,'maintenance','C','deduction, other ranks'),(A,90,'maintenance','U','officers')]),
+('U10','Adjutant','A jawan broke his leg in a road accident while on leave and is being boarded out. Can he get disability pension?',[(E,None,'','C','attributability'),('xorder-mod-1998',None,'','C','duty and leave travel')]),
+('U11','Staff officer','A retired subedar\'s claim was turned down by the record office. How long does he have to go to the Armed Forces Tribunal?',[(T,22,'six months','C','limitation'),(T,21,'','C','other remedies first'),(T,14,'','U','jurisdiction')]),
+('U12','Adjutant','A naik says his company commander is treating him unfairly. How does he complain and to whom?',[(A,26,'','C','complaint of persons other than officers'),(A,27,'','U','officers')]),
+('U13','Adjutant','A soldier in our unit has died and left some things and some debts. Who deals with his belongings and money?',[(L,None,'','C','committee of adjustment')]),
+('U14','Commanding officer','The accused wants to question the witnesses before I send him for trial. Do I have to let him?',[(R,22,'cross-examine','C','at the hearing'),(R,23,'','C','summary of evidence')]),
+]
