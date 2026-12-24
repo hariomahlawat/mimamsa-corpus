@@ -566,6 +566,17 @@ public static partial class Api
                 return GoesOnAfter(Mimamsa.Core.Statutes.ProvisionDossier.Paragraphs(s.Generation.Documents[u.DocId], u), e.Rest?.Text ?? e.Text)
                     ? new { label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}" } : null;
             }
+            // PREREG_LM: the provision that limits the quoted one, unless this answer quotes it already
+            HashSet<int>? quotedUnits = null;
+            object? LimitedBy(EvidenceItem e)
+            {
+                if (provPix is null) return null;
+                quotedUnits ??= evidence.SelectMany(UnitsShown).ToHashSet();
+                var l = UnitsShown(e).SelectMany(i => LimitsOf(s.Generation, provPix, i)).Where(x => !quotedUnits.Contains(x.Unit)).DistinctBy(x => x.Unit).Take(2)
+                    .Select(x => new { how = x.Own ? "Subject to" : "Limited by", label = ProvisionView.Label(provPix.Units[x.Unit]), heading = provPix.Units[x.Unit].Heading,
+                        link = $"/provision/{Uri.EscapeDataString(provPix.Units[x.Unit].DocId)}/{Uri.EscapeDataString(provPix.Units[x.Unit].Number)}" }).ToList();
+                return l.Count == 0 ? null : l;
+            }
             object? ProvisionsJson(EvidenceItem e)
             {
                 bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
@@ -588,7 +599,7 @@ public static partial class Api
                     covers = CoversOf(e) is not { } cv ? null : new { text = cv, others = OthersNamed(e.DocId, cv) },
                     opening = e.Opening is not { } eo ? null : new { page = eo.Page, start = eo.Start, end = eo.End, gap = e.OpeningGap, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } od ? od.QuoteText(eo.Page, eo.Text, eo.Start) : eo.Text },
                     rest = e.Rest is not { } er ? null : new { page = er.Page, start = er.Start, end = er.End, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } rd ? rd.QuoteText(er.Page, er.Text, er.Start) : er.Text },
-                    provisions = ProvisionsJson(e), goes_on = GoesOn(e),
+                    provisions = ProvisionsJson(e), goes_on = GoesOn(e), limited_by = LimitedBy(e),
                     law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 };
             return Json(new

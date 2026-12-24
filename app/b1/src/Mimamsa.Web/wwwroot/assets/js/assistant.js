@@ -349,6 +349,7 @@ function item(e) {
     ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", "More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": ",
       [[v.judgments, "judgment citing it", "judgments citing it"], [v.changes, "recorded change", "recorded changes"], [v.related, "related provision", "related provisions"]]
         .filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`).join(" · "))),
+    ...(e.limited_by || []).map((l) => h("p.small.ask-limited", h("strong", `${l.how} `), h("a", { href: l.link, onclick: (ev) => ev.stopPropagation() }, `${l.label}. ${l.heading}`))),
     e.goes_on ? h("p.small.ask-continues", h("strong", `${e.goes_on.label} goes on after these words. `), h("a", { href: e.goes_on.link, onclick: (ev) => ev.stopPropagation() }, "Read all of it"), ".")
       : e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
   return li;

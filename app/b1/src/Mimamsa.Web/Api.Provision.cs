@@ -38,6 +38,27 @@ public static partial class Api
         return printed.Count > 0 ? printed : units.Count == 1 ? [units[0]] : [];
     }
 
+    /// PREREG_LM: the provisions of the same instrument that the print itself says limit this one: a provision headed as a limit,
+    /// restriction, exception or saving that names it in its heading or opening words, or one its own words make it subject to.
+    internal static List<(int Unit, bool Own)> LimitsOf(GenerationStore g, ProvisionIndex pix, int at)
+    {
+        var u = pix.Units[at]; var d = g.Documents[u.DocId];
+        string Text(int i) => string.Join(" ", ProvisionDossier.Paragraphs(d, pix.Units[i]));
+        var (from, to) = pix.ReferencesOf(at);
+        bool Same(int i) => i != at && pix.Units[i].DocId == u.DocId && !pix.Units[i].Omitted;
+        var found = to.Where(r => r.Relation == "refers_to" && Same(r.From) && LimitHeading().IsMatch(pix.Units[r.From].Heading)
+                && NamesProvision(pix.Units[r.From].Heading + " " + Text(r.From) is var t && t.Length > 400 ? t[..400] : t, u.Number)).Select(r => (r.From, false)).ToList();
+        var own = SubjectTo().Matches(Text(at)).Select(m => m.Groups["n"].Value).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (own.Count > 0) found.AddRange(from.Where(r => r.Relation == "refers_to" && Same(r.To) && own.Contains(pix.Units[r.To].Number)).Select(r => (r.To, true)));
+        return found.DistinctBy(x => x.Item1).ToList();
+    }
+    internal static bool NamesProvision(string text, string number) => System.Text.RegularExpressions.Regex.IsMatch(text,
+        @"\b(?:sections?|rules?)\s[^.;:]{0,40}?\b" + System.Text.RegularExpressions.Regex.Escape(number) + @"\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    [System.Text.RegularExpressions.GeneratedRegex(@"\b(?:limits?|limitations?|restrictions?|exceptions?|savings?)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    internal static partial System.Text.RegularExpressions.Regex LimitHeading();
+    [System.Text.RegularExpressions.GeneratedRegex(@"\bsubject\s+to\s+the\s+(?:provisions|limits|limitations|conditions)\s+(?:of|in|specified\s+in|contained\s+in)\s+(?:section|rule)\s+(?<n>\d+[A-Z]{0,2})\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    internal static partial System.Text.RegularExpressions.Regex SubjectTo();
+
     /// Whether a provision goes on after the shown words. Compared by letters and digits only, because the shown text and the
     /// provision's paragraphs break lines differently. Words not found in the provision say nothing either way: false.
     internal static bool GoesOnAfter(IEnumerable<string> paragraphs, string shown)
