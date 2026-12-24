@@ -32,7 +32,7 @@ from `BUNDLE.json` as written there, without verifying a signature.
 
 ### 1. The bundle is checked before anything in it runs
 - The owner gives the installer one sheet by a separate route, on paper, never on the installation media. It holds the SHA-256 of
-  the bundle's `SHA256SUMS`, the fingerprints in part 2 and the kind of site to install.
+  the bundle's `SHA256SUMS` and of each file of the first exclusion media, the fingerprints in part 2 and the kind of site to install.
 - The installer computes that SHA-256 with Windows' own tool (`certutil -hashfile` or `Get-FileHash`) and compares it with the sheet
   **before** starting Setup. A difference ends the installation. This is a written step for a person; Setup cannot do it for itself.
 - `SHA256SUMS` covers every other file, Setup included. Setup cannot be trusted to check itself, so the instructions also check
@@ -43,6 +43,13 @@ from `BUNDLE.json` as written there, without verifying a signature.
 ### 2. The owner's key fingerprints come by the same sheet
 - Setup asks for the fingerprint of each key **by purpose**: register, library release and trust-list update. It compares the whole
   64-character value for that purpose with the raw public key. A register fingerprint never vouches for a release key.
+- **The first exclusion media are checked whole, not only by key.** They come outside the bundle, so `SHA256SUMS` does not cover them,
+  and a fingerprint says nothing about the rest of their `TRUST_LIST.json`. With the right keys but a raised sequence number, the site
+  would refuse every later replacement the owner signs. A changed `revoked` or `valid_until` would bring a withdrawn key back. So the
+  sheet carries the SHA-256 of `TRUST_LIST.json`, `u.json` and `u.sig`. The installer compares all three before Setup starts, and Setup
+  compares them again before it copies them. This also stops an older, truly signed exclusion list from being used in place of the current one.
+- The trust lists inside the bundle are covered by `SHA256SUMS`. On a restore, the trust list in the backup is accepted only if it is
+  the one on the sheet, or follows from it through the owner-signed updates kept with it, each verified in order.
 - The key's holder and name play no part. Every usable key and every purpose it claims must be on the sheet, or the trust list is
   refused. Nothing has been imported at that point.
 - The accepted fingerprints are written to the installation record with the date and checked on every update. A later change of key
@@ -73,10 +80,12 @@ model gate is settled.
 2. A wrong, missing, shortened or swapped fingerprint stops Setup, also one given for another purpose, and nothing has been written
    to the site.
 3. A bundle with a changed Setup or trust list, or with one extra unlisted file, fails the check made before Setup starts, following the written steps alone.
-4. Production stated with a missing, damaged or development signature stops. No development site results.
-5. A release staged in development mode is refused. A restore on a new computer asks for the fingerprints and refuses others.
-6. A lost register key is replaced through the trust-list update on an installed site.
-7. The whole installation on the second machine, with throwaway keys standing in for the owner's.
+4. First exclusion media in which only `sequence`, `revoked` or `valid_until` was changed, the keys being right, are refused, and nothing is
+   written. So is an older, truly signed list. The same changes in a backup are refused on restore.
+5. Production stated with a missing, damaged or development signature stops. No development site results.
+6. A release staged in development mode is refused. A restore on a new computer asks for the fingerprints and refuses others.
+7. A lost register key is replaced through the trust-list update on an installed site.
+8. The whole installation on the second machine, with throwaway keys standing in for the owner's.
 
 ## Decisions for the owner
 1. **What the pilot is.** Either a production site, which also needs owner keys, calibrated checks and the model gate; or a development
