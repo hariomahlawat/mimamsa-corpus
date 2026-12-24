@@ -21,4 +21,6 @@ The reviewer read the cited notes: all 8 points are supported. Of the 33 flags, 
 - Key R1, to be used for any run: 536e80d60dbd9d9e8755691d75b3358c22089ac31c7164e50df7627368bd8ff1
 - List of changes: 98cb9e2dfcf7a67b87fb20f6bd419abdfa1235abaa4f8c86ae8f486e1b092362
 
-**Effect.** Any registration that uses set Z must name key R1. CE1 tiers are still to be assigned, before any run. The earlier sets' keys were not audited this way, so figures from them may rest on some overstated points.
+**Effect.** Any registration that uses set Z must name key R1. CE1 tiers are assigned and frozen (below). The earlier sets' keys were not audited this way, so figures from them may rest on some overstated points.
+
+**CE1 tiers, frozen before any run** (two Opus 5.6 sorters per point; the higher tier taken, as for the development cases): 179 critical, 233 essential, 28 supplementary. The two gave the same tier on 400 of 440 points and both said critical on 155. Every problem has a critical point. That the critical total equals the development set's is a coincidence. Tier file: 151adada3893d0c8d5cffc50cfa676b79dc2f0e222c1f4a0e80d9a8686ed8ddd
