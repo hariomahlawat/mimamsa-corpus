@@ -123,3 +123,8 @@ Critical words, of 44 cut off: visible 3, in the fold 27, missing 14. No table c
 | 20% | 97% | +7 to +9% | 62 to 68% | +9 to +13% |
 
 The registered length mark is on the median, not on every answer. The simulation shows room, not a design: the shortest limit is not always the one that matters, and step 2 exists to catch that.
+
+## Step 1, fourth run (c6542675), 24 December: NOT PASSED; same mark, same figure
+Built before Opus had my third result, so it does not answer it. Limits mark: 81 of 184 show at least one (44%), 29 show all (16%): **not met**. Length +8.7% on the median list: met. Same passages 80 of 80, no words found from another provision, 0 of 226 pages restricted, no table cells as conditions: met. The stray chapter heading is gone.
+
+Critical words, of 44: visible 3, in the fold 28, missing 13. Reading past numbered notes recovered one and brought in no other provision's words.
