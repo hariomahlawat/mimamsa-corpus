@@ -3,7 +3,7 @@
 // A bound marker (format c16-staging-marker/1) records what staging verified and binds it to the immutable inputs:
 //   - the generation's release (release_id, release_sequence, sums_sha256 = the signed SHA256SUMS digest) and the
 //     sha256 and size of generation.json, KNOWLEDGE_RELEASE.json, release/RELEASE.json, every records/*.jsonl and every
-//     ACCELERATOR component file;
+//     ACCELERATOR component file, and (2.2) of the quotation register and the research profile;
 //   - every component's verified state and result_digest;
 //   - the staged database evidence: the kr_<n> schema names and each loaded table's row count and rows_sha256;
 //   - the staging mode (production / development) and the owner that wrote it.
@@ -50,7 +50,7 @@ public static class StagingMarker
             foreach (var f in Directory.EnumerateFiles(rec, "*.jsonl")) paths.Add("records/" + Path.GetFileName(f));
         var km = Local(gdir, "KNOWLEDGE_RELEASE.json");
         if (File.Exists(km))
-            foreach (var c in JsonNode.Parse(File.ReadAllText(km))!["components"]!.AsArray().Select(c => c!.AsObject()).Where(c => (string?)c["authority"] == "ACCELERATOR"))
+            foreach (var c in JsonNode.Parse(File.ReadAllText(km))!["components"]!.AsArray().Select(c => c!.AsObject()).Where(c => (string?)c["authority"] == "ACCELERATOR" || (string?)c["kind"] is ProductComponents.Register or ProductComponents.Profile))
                 foreach (var f in c["files"]!.AsArray()) paths.Add((string)f!["path"]!);
         return paths.ToList();
     }

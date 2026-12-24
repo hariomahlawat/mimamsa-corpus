@@ -172,6 +172,21 @@ def vector_params(model_sha256: str, dim: int, max_tokens: int, passage_prefix: 
             "passage_prefix": passage_prefix, "query_prefix": query_prefix, "pooling": "mean", "normalised": True}
 
 
+MEANING_PARAMS_FORMAT = "mimamsa-provision-meaning-params/2.2"
+POOLINGS = ("mean", "cls")
+
+
+def meaning_params(model_sha256: str, tokenizer_sha256: str, dim: int, max_tokens: int, pooling: str, passage_prefix: str,
+                   query_prefix: str) -> dict:
+    """2.2: the params sidecar of the provision-meaning vectors (accelerators/provision-meaning/params.json). It records how
+    the texts were embedded, as measured, never a default: vectors made with other pooling, prefixes or tokenizer would fail
+    the site's spot re-embed, or worse, lie in another space than the question's."""
+    if pooling not in POOLINGS:
+        raise ValueError("pooling must be one of " + ", ".join(POOLINGS))
+    return {"format": MEANING_PARAMS_FORMAT, "model_sha256": model_sha256, "tokenizer_sha256": tokenizer_sha256, "dim": dim,
+            "max_tokens": max_tokens, "passage_prefix": passage_prefix, "query_prefix": query_prefix, "pooling": pooling, "normalised": True}
+
+
 def vector_difference(a: bytes, b: bytes) -> tuple[float, float]:
     """(max absolute component difference, cosine) of two float32 LE vectors. VECTOR_SPOT_REEMBED passes when the max
     absolute difference is within the tolerance."""

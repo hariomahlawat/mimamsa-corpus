@@ -9,7 +9,8 @@
 //   db-probe          --config F --owner-env O --secrets DIR [--staging-schema S]
 //   migrate-clone     --config F --admin-env A --owner-env O --source DB --clone DB [--plan F] [--secrets DIR]
 //   stage             (--config F | --site D --text-dir D) --generation G --pg-env O --loader-env L [--loader-role R]
-//                     --contracts DIR [--development]                       production B07 wiring of GenerationStaging
+//                     --contracts DIR [--contracts-2-2 DIR] [--manual-units DIR] [--development]
+//                                                                              production B07 wiring of GenerationStaging
 //   release-check     --dir D                                              path/symlink negatives on a release tree
 //   new-key           --out F                                              a development/test backup key
 //   backup            --config F --key K [--db-env E] [--dest DIR] [--backup-id ID]
@@ -254,9 +255,10 @@ public static class InstallCli
             stdout.WriteLine(Result(false, "RELEASE_PATH_UNSAFE", "the generation tree is not safe to stage", new JsonObject { ["issues"] = new JsonArray(pathIssues.Select(i => (JsonNode)i.ToString()).ToArray()) }));
             return 2;
         }
-        var contracts = ActivationOutcome.Kinds.ToDictionary(k => k, k =>
+        var contracts = ActivationOutcome.KindsOf(shipsMeaning: true).ToDictionary(k => k, k =>
         {
-            var p = Path.Combine(a.Req("contracts"), k + ".json");
+            // contract 2.2 is additive: its one new contract lies in its own folder, the other five are the 2.1 ones
+            var p = Path.Combine(k == ActivationOutcome.Meaning ? a["contracts-2-2"] ?? a.Req("contracts") : a.Req("contracts"), k + ".json");
             return File.Exists(p) ? (JsonObject?)JsonNode.Parse(File.ReadAllText(p))!.AsObject() : null;
         }, StringComparer.Ordinal);
         var ownerDsn = a.Env("pg-env");
@@ -265,7 +267,8 @@ public static class InstallCli
         var role = a["loader-role"] ?? (cfg is null ? KnowledgeAllowlist.LoaderRole : SiteRoles.For(cfg.RolePrefix).Loader);
         await using var owner = NpgsqlDataSource.Create(ownerDsn);
         var loader = new KnowledgeRowLoader(owner, loaderDsn) { LoaderRole = role };
-        var rep = await GenerationStaging.VerifyAndStageAsync(site, gen, loader, textDir, contracts, log, production: !a.Flag("development"));
+        var rep = await GenerationStaging.VerifyAndStageAsync(site, gen, loader, textDir, contracts, log, production: !a.Flag("development"),
+            manualNotes: a["manual-units"] is { } mu ? Mimamsa.Core.Search.MimlNavigation.NotesByProvision(mu) : null);
         var o = new JsonObject
         {
             ["generation"] = rep.Generation, ["release_sequence"] = rep.ReleaseSequence, ["staged"] = rep.Ok,

@@ -553,7 +553,8 @@ function Import-Corpus([switch]$StageOnly, [string]$Release = (Corpus-Dir), [has
 function Stage-Generation([string]$gen) {
     $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner); $env:MIMAMSA_PG_LOADER = Dsn 'mimamsa_kr_loader' (Role-Pw 'mimamsa_kr_loader')
     $argv = @('stage', '--config', $InstallJson, '--generation', $gen, '--pg-env', 'MIMAMSA_PG_OWNER', '--loader-env', 'MIMAMSA_PG_LOADER',
-              '--contracts', (Join-Path $AppDir 'importer-src\app\contract\fixtures\c16\v2_1\component_contracts'))
+              '--contracts', (Join-Path $AppDir 'importer-src\app\contract\fixtures\c16\v2_1\component_contracts'),
+              '--contracts-2-2', (Join-Path $AppDir 'importer-src\app\contract\fixtures\c16\v2_2\component_contracts'))
     if ($IsDev) { $argv += '--development' }
     $r = Invoke-Json $Act $argv
     if ($r.Code -ne 0) { throw "stage refused: $($r.Out.code) $($r.Out.message)" }

@@ -248,6 +248,22 @@ public class C16Cp1SliceTests
                       && !File.Exists(markerPath), string.Join("; ", prod.Issues));
                 // restage for real (development fixture)
                 var again = await GenerationStaging.VerifyAndStageAsync(layout, g2, loader, Path.Combine(work, $"verify-text-{r}-{g2}-z"), contracts, production: false);
+                // contract 2.2: G2's quotation register and research profile are checked, bound by the marker, and refused when changed
+                const string RegPath = ProductComponents.RegisterPath;
+                Check("product_files_bound_by_the_marker", mk["files"]!.AsObject().ContainsKey(RegPath) && mk["files"]!.AsObject().ContainsKey(ProductComponents.ProfilePath));
+                foreach (var rel in new[] { RegPath, ProductComponents.ProfilePath })
+                {
+                    var pf = Path.Combine(g2dir, rel.Replace('/', Path.DirectorySeparatorChar));
+                    var was = File.ReadAllBytes(pf);
+                    File.SetAttributes(pf, FileAttributes.Normal);
+                    File.WriteAllBytes(pf, [.. was, (byte)' ']);
+                    StagingMarker.Write(markerPath, good);
+                    Check($"changed_product_file_not_installed_{rel}", !cat.Installed().Contains(g2), cat.MarkerProblem(g2, false));
+                    var changed = await GenerationStaging.VerifyAndStageAsync(layout, g2, loader, Path.Combine(work, $"verify-text-{r}-{g2}-{(rel == RegPath ? "r" : "q")}"), contracts, production: false);
+                    Check($"changed_product_file_refuses_staging_{rel}", !changed.Ok && !File.Exists(markerPath) && changed.Issues.Any(i => i.Contains("differs from the signed inventory")), string.Join("; ", changed.Issues));
+                    File.WriteAllBytes(pf, was);
+                }
+                again = await GenerationStaging.VerifyAndStageAsync(layout, g2, loader, Path.Combine(work, $"verify-text-{r}-{g2}-w"), contracts, production: false);
                 Check("restaged_after_negatives", again.Ok && cat.Installed().Contains(g2), string.Join("; ", again.Issues));
             }
             results["loads"] = loads;

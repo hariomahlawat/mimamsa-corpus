@@ -285,15 +285,23 @@ public static class VectorPackVerifier
         if (embedder is null) { ev.NotRun(Spot, "no installed, verified model to re-embed with (lexical-only)"); return ev; }
         if (ev.Checks.GetValueOrDefault(Spot) == "FAIL") return ev;
         if (spot is null) { ev.NotRun(Spot, GraphVerifier.NotRunInProduction); return ev; }
-        sw.Restart();
+        SpotCheck(ev, file, keyOf.ToDictionary(x => x.Key, x => x.Value.Input), p.MaxTokens, embedder, spot, releaseId, "passage (one query-sized embed each)");
+        return ev;
+    }
+
+    /// VECTOR_SPOT_REEMBED over any set of embedded texts (passages, or provision texts under contract 2.2).
+    public static void SpotCheck(ComponentEvidence ev, VectorPackFile file, IReadOnlyDictionary<UInt128, string> inputs, int maxTokens, IPassageEmbedder embedder,
+                                 EffectiveSample spot, string releaseId, string unit)
+    {
+        var sw = Stopwatch.StartNew();
         var strata = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         var byHex = new Dictionary<string, UInt128>(StringComparer.Ordinal);
-        foreach (var (k, x) in keyOf)
+        foreach (var (k, input) in inputs)
         {
             if (!file.Contains(k)) continue;
             var hex = Convert.ToHexStringLower(VectorPackFile.KeyBytes(k));
             byHex[hex] = k;
-            var band = $"len{Math.Min(Encoding.UTF8.GetByteCount(x.Input) / 512, 7)}";
+            var band = $"len{Math.Min(Encoding.UTF8.GetByteCount(input) / 512, 7)}";
             (strata.TryGetValue(band, out var l) ? l : strata[band] = []).Add(hex);
         }
         var chosen = strata.Count == 0 ? [] : B04Sampling.Stratified(releaseId, Spot, strata, spot.Size);
@@ -302,17 +310,16 @@ public static class VectorPackVerifier
         foreach (var hex in chosen)
         {
             var k = byHex[hex];
-            var fresh = embedder.EmbedOne(keyOf[k].Input, p.MaxTokens);
+            var fresh = embedder.EmbedOne(inputs[k], maxTokens);
             var d = MaxAbsDifference(file.Read(k), fresh);
             worst = Math.Max(worst, d);
             if (!(d <= tol)) ok = false;
         }
         ev.TimingsMs["spot_reembed"] = sw.ElapsedMilliseconds;
         var s = spot.ToJson();
-        s["selection"] = "DETERMINISTIC_STRATIFIED_SEEDED_BY_RELEASE_ID"; s["unit"] = "passage (one query-sized embed each)"; s["population"] = byHex.Count;
+        s["selection"] = "DETERMINISTIC_STRATIFIED_SEEDED_BY_RELEASE_ID"; s["unit"] = unit; s["population"] = byHex.Count;
         s["selected"] = chosen.Count; s["max_abs_difference"] = worst; s["seed"] = releaseId;
         ev.Samples[Spot] = s;
         if (ok) ev.Pass(Spot); else ev.Fail(Spot, $"a sampled vector differs from a fresh embedding beyond the tolerance (max {worst:E3})");
-        return ev;
     }
 }

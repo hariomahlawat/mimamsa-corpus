@@ -24,7 +24,7 @@ public class C16Cp1OutcomeTests
         var results = c["results"]!.AsObject().ToDictionary(kv => kv.Key, kv => (string)kv.Value!, StringComparer.Ordinal);
         var contracts = c["contracts"]!.AsObject().ToDictionary(kv => kv.Key, kv => (JsonObject?)kv.Value!.AsObject(), StringComparer.Ordinal);
         var rebuilds = c["rebuilds"] is JsonObject rb ? rb.ToDictionary(kv => kv.Key, kv => (JsonObject?)kv.Value!.AsObject(), StringComparer.Ordinal) : null;
-        var got = ActivationOutcome.Decide(results, contracts, (string)c["mode"]!, rebuilds);
+        var got = ActivationOutcome.Decide(results, contracts, (string)c["mode"]!, rebuilds, c["ships_meaning"]!.GetValue<bool>());
         var want = c["expected"]!;
         Assert.True(JsonNode.DeepEquals(want, got), $"{name}\nwant {want.ToJsonString()}\ngot  {got.ToJsonString()}");
     }

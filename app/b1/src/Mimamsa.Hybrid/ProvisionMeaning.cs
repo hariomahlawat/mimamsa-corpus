@@ -11,7 +11,7 @@ namespace Mimamsa.Hybrid;
 
 public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
 {
-    public const int MaxTokens = 256, ClauseChars = 350, MaxChars = 900, MaxClauses = 14, NoteChars = 5400;
+    public const int MaxTokens = 256, MaxClauses = ProvisionTexts.MaxClauses;
     readonly E5Embedder _emb;
     readonly float[] _vec;
     readonly int[] _owner;
@@ -28,41 +28,9 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
     ProvisionMeaning(E5Embedder emb, float[] vec, int[] owner, int units, float[][][] service, string label, int embedded, bool ownsEmbedder)
     { _emb = emb; _ownsEmbedder = ownsEmbedder; _vec = vec; _owner = owner; _units = units; _service = service; Description = label; Embedded = embedded; _servicesKnown = emb.ModelSha256 == CentredFor; }
 
-    [GeneratedRegex(@"(?=(?<![\w(])\((?:\d{1,2}[A-Z]?|[a-z]{1,2}|[ivx]{1,5})\)\s)")]
-    private static partial Regex ClauseStart();
-
-    /// The clauses of a provision, short ones joined, each led by the heading ("Desertion and aiding desertion. (2) Any person ...").
-    public static List<string> Clauses(string heading, string unitText)
-    {
-        var h = heading.Trim();
-        var body = h.Length > 0 && unitText.StartsWith(h, StringComparison.Ordinal) ? unitText[h.Length..].TrimStart('.', ' ') : unitText;
-        var parts = new List<string>(); var cur = "";
-        foreach (var p in ClauseStart().Split(body))
-        {
-            if (cur.Length > 0 && cur.Length + p.Length > ClauseChars) { parts.Add(cur); cur = ""; }
-            cur += p;
-        }
-        parts.Add(cur);
-        var outp = parts.Where(p => p.Trim().Length > 0).Select(p => Cut(h + ". " + p.Trim())).Take(MaxClauses).ToList();
-        return outp.Count > 0 ? outp : [h];
-    }
-    static string Cut(string s) => s.Length > MaxChars ? s[..MaxChars] : s;
-
-    /// The texts embedded for a provision index, in order, with the unit each belongs to.
-    public static (List<string> Texts, List<int> Owner) TextsFor(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes)
-    {
-        var texts = new List<string>(); var owner = new List<int>();
-        for (int u = 0; u < pi.Count; u++)
-        {
-            var unit = pi.Units[u];
-            if (unit.Omitted) continue;
-            foreach (var c in Clauses(unit.Heading, pi.UnitText(u))) { texts.Add(emb.PassagePrefix + c); owner.Add(u); }
-            if (notes is null || SearchService.ManualKey(unit) is not { } key || !notes.TryGetValue(key, out var n) || n.Length <= 40) continue;
-            for (int i = 0; i < Math.Min(n.Length, NoteChars); i += MaxChars)
-            { texts.Add(emb.PassagePrefix + unit.Heading + ". " + n.Substring(i, Math.Min(MaxChars, n.Length - i))); owner.Add(u); }
-        }
-        return (texts, owner);
-    }
+    /// The texts embedded (Mimamsa.Core.Search.ProvisionTexts, so that a site can recompute their keys without a model).
+    public static List<string> Clauses(string heading, string unitText) => ProvisionTexts.Clauses(heading, unitText);
+    public static (List<string> Texts, List<int> Owner) TextsFor(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes) => ProvisionTexts.For(pi, emb.PassagePrefix, notes);
 
     /// `notes`: the Manual's notes by provision ("s.39" = Army Act, "r.22" = Army Rules); null when none are held.
     /// `cacheDir`: embeds what the cache lacks (development; start-up waits for it). Use Load on a site.
