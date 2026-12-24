@@ -45,3 +45,5 @@ Opus's message crossed with the first amendment. The candidate is now 0ce27dbf a
 - **Mark 3** covers every document left out.
 - **All 23 units with changed text are read,** as well as the sample of 100 in mark 2.
 - Marks 4 to 10 stand as amended.
+
+**Prepared before the candidate was served:** all 80 used questions have undated facts or facts after 1 July 2024, so marks 7 and 8 apply to all of them (at most 8 questions with an old-Act passage in the main list). They cannot show the gain on older cases; only step 2 can. My own list of printed provisions, made from the held text: old Code 484 plus lettered sections, Evidence Act 167 plus 19 lettered, BNS 358, BSA 170, Pension Regulations Part II 105. The candidate is measured against this list, not against its own count.
