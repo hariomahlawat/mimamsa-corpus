@@ -791,6 +791,7 @@ def convert_real(ctx: BuildContext, inp: "Inputs", work: Path) -> dict:
                                                overlays=overlays, corrections=corrections,
                                                c16_g06={(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]): g06_bound_derivative(a)
                                                         for a in effective_admissions(g_adms) if a.get("application_eligible") is True})
+    text_corrections.require_applied(rep, "S2")
     v1_files = {p[3:]: (data if isinstance(data, str) else _put_blob(work, inp, data)) for p, data in sorted(files.items())}
     report = {"canonical": rep, "v7": v7_reports,
               "restricted_skipped_before_download": inp.inv["layout"]["restricted_skipped_before_download"],
