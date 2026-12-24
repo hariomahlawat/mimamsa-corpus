@@ -37,6 +37,22 @@ public static partial class Api
     static readonly object NotFound = new { error = "not_found", notice = "No such document in your Studio." };
 
     // ------------------------------------------------------------------ Commander
+    /// A task item from the provision index when there is one: it separates a copy's own provisions from other numbered lines
+    /// (contents lists, a covering letter's addressees). Otherwise, or when it has no such provision, the table of contents.
+    static ResolvedProvision? ResolveTask(ProvisionRef r, AppServices s)
+    {
+        var t = s.Commander.Resolve(r);
+        if (t is null || ProvisionsOf(s) is not { } pix || !s.Generation.Documents.TryGetValue(t.DocId, out var d)) return t;
+        var u = pix.Units.FirstOrDefault(x => x.DocId == t.DocId && x.Number.Equals(r.Number, StringComparison.OrdinalIgnoreCase) && r.Fits(x.Heading));
+        if (u is null || t.Found && t.Page == u.StartPage) return t;
+        var passage = d.Passages.FirstOrDefault(p => p.Page == u.StartPage && System.Text.RegularExpressions.Regex.IsMatch(p.Text, $@"(?m)^\W*{System.Text.RegularExpressions.Regex.Escape(u.Number)}\s*\."))?.PassageId;
+        return new ResolvedProvision(t.DocId, t.Instrument, r.Kind, u.Number, u.Heading, u.StartPage, passage, u.Omitted, TocCommanderSource.Excerpt(d, u.Number, u.StartPage), true);
+    }
+
+    /// The provision page answers only for a provision in the index; one known from the table of contents alone keeps its Statutes link.
+    static bool HasProvisionPage(AppServices s, string doc, string number) =>
+        ProvisionViewOn && ProvisionsOf(s) is { } pix && pix.Units.Any(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
+
     static object ProvisionDto(ResolvedProvision? r, ProvisionRef pr, AppServices s)
     {
         var vd = r is { Found: true } ? s.VisibleDocument(r.DocId) : null;
@@ -62,7 +78,7 @@ public static partial class Api
                     // PE-33: the same discovery excerpt Ask shows, under the same rule (AgentDiscoveryAllowed): exact text,
                     // labelled discovery only, never a quotation
                     discovery_excerpt = (pRestricted || !vd.QuotingPermitted && AgentDiscoveryAllowed(vd)) ? r.Excerpt : null,
-                    link = (string?)$"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}" }
+                    link = (string?)(HasProvisionPage(s, r.DocId, pr.Number) ? $"/provision/{Uri.EscapeDataString(r.DocId)}/{Uri.EscapeDataString(pr.Number)}" : $"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}") }
             : new { kind = pr.Kind, number = pr.Number, found = false, doc_id = (string?)null, copy = (string?)null, instrument = (string?)null, heading = (string?)null, page = (int?)null,
                     passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, discovery_only = false, completeness_not_verified = false, page_restricted = false, discovery_excerpt = (string?)null, link = (string?)null };
     }
@@ -240,8 +256,8 @@ public static partial class Api
             return Json(new
             {
                 id = d.Id, title = d.Title, purpose = d.Purpose, label = CommanderDomains.Label, disclaimer = CommanderDomains.Disclaimer, source = src.Description,
-                groups = d.Groups.Select(g => new { label = g.Label, note = g.Note, items = g.Items.Select(i => ProvisionDto(src.Resolve(i), i, s)) }),
-                safeguards = d.Safeguards.Select(i => ProvisionDto(src.Resolve(i), i, s)),
+                groups = d.Groups.Select(g => new { label = g.Label, note = g.Note, items = g.Items.Select(i => ProvisionDto(ResolveTask(i, s), i, s)) }),
+                safeguards = d.Safeguards.Select(i => ProvisionDto(ResolveTask(i, s), i, s)),
                 forms = d.FormQueries.Select(q => FormHits(q, s)),
                 forms_note = "Search results in the held Acts, Rules and Regulations, shown as candidates: this is not a form registry. No form in this library is verified, applicable or approved for issue.",
                 review_questions = d.ReviewQuestions,

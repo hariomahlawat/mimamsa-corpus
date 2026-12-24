@@ -27,7 +27,7 @@ The first does not need the installer, signing or a second machine. The second n
 | Notes on whom and when a provision covers | Experimental | Yes, with WP7 | Built from the provision's own words |
 | Search across the library | Functional | Yes | |
 | Reading originals and text side by side, with page notices | Functional | Yes | |
-| Provision pages: text, amendment history, judgments citing it, related provisions | Functional | Yes | Links are extracted, not legally verified. An answer does not yet lead to these pages |
+| Provision pages: text, amendment history, judgments citing it, related provisions | Functional | Yes | Links are extracted, not legally verified. Each quoted provision in an answer links to its page |
 | Notice that an official document exists but may not be quoted | Functional | Yes | Names it and links to the page |
 | Quotation by default, with recorded restrictions | Experimental | Yes | Development instances only: an installed site refuses it today |
 | 2008 Entitlement Rules quoted | Experimental | Yes | Only from the pinned corrected text, with a notice on pages 21 to 23 |
@@ -36,7 +36,8 @@ The first does not need the installer, signing or a second machine. The second n
 | Optional question on the stage of the case | Experimental | Off | Kept for stronger evidence |
 | Splitting a long story into separate searches | Experimental, did not pass | Off | |
 | Everyday descriptions of provisions | Experimental, did not pass | Not included | Preserved outside the product |
-| Situation guidance and checklists | Incomplete | No | Starts with three subject frameworks |
+| Commander page: provisions by task, safeguards, questions for legal review | Functional | Yes | A navigation aid |
+| Situation guidance and checklists | Incomplete | No | Three general subject frameworks were built but did not meet their test, so the earlier task pages stay |
 | Document Studio | Incomplete | Shown as it is | Verified official forms are still few; export is limited |
 | 2023 Entitlement Rules and 17 pension letters quoted | Deferred | Named and linked, not quoted | Owner decision |
 | Legal review and approval of any content | Deferred | No | No Legal Reviewer is appointed |
