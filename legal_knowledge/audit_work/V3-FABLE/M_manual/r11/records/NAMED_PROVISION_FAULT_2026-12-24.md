@@ -142,3 +142,16 @@ The same four faults as bd1aa479: Army Rule 30 heading only, paras 216 and 865 o
 | **"section 63 of the Indian Army Act, 1950"** | **not shown, and the notice says that Act is not catalogued: a false notice** |
 
 The last line breaks the mark "no false notice", so the version is not accepted. The Act of 1911 did carry the name "Indian Army Act", so the answer should say how the name was read.
+
+## Ninth version c6bb44b2: ONE WORD ORDER STILL WRONG (25 December 2026, 01:35)
+| Check | Result |
+| --- | --- |
+| "section 63 of the Indian Army Act, 1950" and the like, for Army, Navy, Air Force and Army Rules | right, with a line saying how the name was read. The Act of 1911 stays refused |
+| **"Indian Army Act section 63", "Indian Army Rules rule 22"** | the right provision, but under a notice that the name is not catalogued and no passage should be taken for it: **a false notice**, seen on screen |
+| The four earlier faults, 57 names | all right |
+| A truly new draw of 100 (seed 20261229) | all right, a pack on each (Rule 83 shows its text overleaf) |
+| The 80 used questions | 0 changed |
+| Every held provision of the Army Act and the Army Rules | identical to 924a0719 |
+| Overleaf, new draws | clean. Section 142 was flagged by the script; read by the reviewer, it is complete |
+
+Not accepted until the second word order is right as well.
