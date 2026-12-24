@@ -858,5 +858,9 @@ public class ResearchAgentTests
         Assert.Null(Under(from, to + 40, 600));                               // more than a heading is quoted already
         Assert.Null(ResearchAgent.UnderHeading("64.\nProcedure on conviction.\n\n", 0, 29, 600));   // the page ends at the heading
         Assert.Null(ResearchAgent.UnderHeading("64.\nProcedure on conviction.\n\n65.\nSentence.", 0, 29, 600));
+        // the text of a heading at the foot of a page stands on the next page, up to the next numbered heading
+        var over = ResearchAgent.BeforeNumberedLine("34\n(1) The court may be sworn at one time.\n\n90.\nSwearing of judge advocate.\n\nOther text.");
+        Assert.Equal("34\n(1) The court may be sworn at one time.\n\n", over);
+        Assert.Equal("(1) The court may be sworn at one time.", ResearchAgent.NextPageRest(over, 600) is { } r ? over[r.start..r.end] : null);
     }
 }

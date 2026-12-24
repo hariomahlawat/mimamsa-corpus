@@ -434,9 +434,14 @@ public sealed partial class ResearchAgent
                     if (rest is null) continues.Remove((p.DocId, p.Page, from));   // the next page opens with another section: this one is complete
                 }
             }
-            // a heading alone tells the reader nothing: quote the words printed under it too
-            if (_discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } leaf && to <= leaf.Length && leaf.AsSpan(from, to - from).SequenceEqual(quote)
-                && UnderHeading(leaf, from, to, _o.MaxQuoteChars) is { } under) { to = under; quote = leaf[from..to]; }
+            // a heading alone tells the reader nothing: quote the words printed under it too, on this page or the next
+            if (rest is null && d.DocType is ("act" or "rules" or "regulations") && BareHeading().IsMatch(quote)
+                && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } leaf && to <= leaf.Length && leaf.AsSpan(from, to - from).SequenceEqual(quote))
+            {
+                if ((UnderHeading(leaf, from, to, _o.MaxQuoteChars) ?? UnderHeading(leaf, from, to, _o.MaxSectionChars)) is { } under) { to = under; quote = leaf[from..to]; }
+                else if (_o.NextPage && leaf.AsSpan(to).IsWhiteSpace() && (nextText = _discovery?.Page(p.DocId, d.CopySha, p.Page + 1)?.Text) is not null)
+                    rest = NextPageRest(nextText = BeforeNumberedLine(nextText), _o.MaxSectionChars - (to - from));
+            }
             if (shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= from && to <= x.E)) continue;   // already inside a section shown above
             (int page, int start, int end, bool gap, string text)? opening = null;
             if (_o.Openings?.Invoke(p) is { Count: > 0 } prov && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } here && to <= here.Length && here.AsSpan(from, to - from).SequenceEqual(quote)
@@ -876,6 +881,8 @@ public sealed partial class ResearchAgent
         return Trim(text, (s, stop > s ? stop + 1 : cut));
     }
 
+    /// The page up to its first numbered heading: what still belongs to the provision that began on the page before.
+    public static string BeforeNumberedLine(string page) => NumberedLine().Match(page) is { Success: true } m ? page[..m.Index] : page;
     /// When [from, to) holds only a numbered heading ("64. Procedure on conviction."), where the text printed under it ends: the next
     /// numbered heading or the last sentence that fits. Null when more than a heading is quoted, or nothing follows it on the page.
     public static int? UnderHeading(string page, int from, int to, int maxChars)
