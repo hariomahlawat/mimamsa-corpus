@@ -28,3 +28,22 @@ Pages as numbered in the application (the printed page number is ten lower on th
 Cost: one correct number is no longer shown (section 22 in the held copy of the Tribunal Act; it is printed in the passage itself). Four folds, not three, are correct ones lost or refused so far if paragraph 726 in Opus's set is counted.
 
 **It is a stopgap.** Search by meaning still treats these 67 as parts of other regulations, and pensions are among the weakest subjects in the sealed test. Repairing the split changes the search data, which the owner has told us to keep. So it is a separate candidate with its own evaluation, not part of the next build.
+
+## Last comparison before the build: c6b34409 (fold, safety fix and number fix together)
+Codex found that a heading with a bare number ("16", then "Hearing") could be run over. My checks could not see that; a wider one (fold_barecheck.py) finds five of five planted faults and nothing in the 354 folds of db73cfcb or the 353 of this version.
+
+| Check on the 80 questions | Result |
+| --- | --- |
+| Same passages; pack | 80 of 80; 80 of 80 |
+| Names changed; new folds | none; none |
+| Folds changed | 4 shorter, 1 gone. All five held correct text |
+| Exact parts; restricted pages | 407 of 407; none |
+| Critical word groups in the fold | 34 of 44 |
+
+**What the shorter folds leave out:** Army Rule 186 (3 answers) stops after the first line of its table of prices, so sub-rule (2) is no longer in the fold. Rule 5 of the Tribunal's Investigation Rules stops before sub-rule (5). Both are marked as stopping early and link to the whole. Navy regulation 136 has lost its fold and keeps the old line. This is the cautious side of the error and is accepted.
+
+**Accepted for the new evaluation build**, subject to Codex, the full tests and my check of the build itself.
+
+## Numbers skipped in all documents
+Opus sorted 408: 126 real provisions in 9 documents, 4 repealed sections, 278 not provisions. I read 25 of the 278 on their pages (14 blank numbers, 5 contents lines, 6 table rows): all 25 are sorted rightly. The 126 are not checked by me beyond the 67 in the Pension Regulations.
+By Opus's account, not checked by me: the held copy of the CrPC 1973 has only 147 units, from a poor scan, and the Tribunal's Procedure Rules 2008 have 18 units with 27 numbers skipped. These need better text, not only a better split.
