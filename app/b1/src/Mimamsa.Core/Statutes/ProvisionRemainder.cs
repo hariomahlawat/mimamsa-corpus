@@ -51,7 +51,7 @@ public static partial class ProvisionRemainder
             {
                 if (m.Index < a || m.Index >= b) continue;
                 int x = int.Parse(m.Groups["n"].Value);
-                if (notes && x == note && x != own + 1) { note++; continue; }
+                if (notes && x == note) { note++; continue; }      // the next provision was read further on: "2." here is a note, even in provision 1
                 if (x >= 10 && x < own) return null;        // 45 before 16: the number read for this provision is wrong
                 stop = m.Index; ended = x == own + 1; break;
             }
@@ -101,7 +101,7 @@ public static partial class ProvisionRemainder
         var seg = ProvisionDossier.Segmented(d);
         int k = seg.Provisions.ToList().FindIndex(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage);
         if (k < 0) return false;
-        if (ListPages(d).Contains(u.StartPage)) return true;      // a line of the table of contents, not the provision
+        if (Misread(d, u)) return true;
         int before = seg.Global(page, at);
         return PaperBefore(d, seg, seg.Provisions[k], before) || k + 1 < seg.Provisions.Count && Missed(d, seg, k, before).Any();
     }
@@ -171,8 +171,8 @@ public static partial class ProvisionRemainder
     [GeneratedRegex(@"(?m)^[ \t]*(?:\d{0,2}\[)?(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,:]\s*[A-Z(\[]")] private static partial Regex Entry();
     [GeneratedRegex(@"\.[ \t]*[\u2013\u2014-]\s*[A-Z(\[\u201c""]")] private static partial Regex HeadingThenWords();
     /// The page whose list of headings names a number that is not separated anywhere in the document. Null when no list names it.
-    public static int? PageOfListed(DocumentRecord d, string number) => !int.TryParse(number, out int n) ? null
-        : ListPages(d).Order().Where(p => Entry().Matches(d.Pages[p].Text).Any(m => int.Parse(m.Groups["n"].Value) == n)).Select(p => (int?)p).FirstOrDefault();
+    public static int? PageOfListed(DocumentRecord d, string number) =>
+        ListPages(d).Order().Where(p => NumberedLine().Matches(d.Pages[p].Text).Any(m => m.Groups["n"].Value.Equals(number, StringComparison.OrdinalIgnoreCase))).Select(p => (int?)p).FirstOrDefault();
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DocumentRecord, Dictionary<string, int>> Printed = new();
     /// The page on which a provision's heading is printed ("51. Grounds of opinion.\u2014"), read from the pages and not from the split. Null when no page
     /// or more than one prints it, or when its page does not fit the order of the others: an annexure numbers its own items from 1.
@@ -208,8 +208,14 @@ public static partial class ProvisionRemainder
     /// Whether `c` is another English copy of the document `doc`: its consolidated text or another print.
     public static bool IsCopyOf(DocumentRecord c, string doc) => c.DocId.StartsWith(doc + "-", StringComparison.Ordinal) && Legal.LegalIdentifierResolver.PrimaryRank(c) == 2
         && (c.DocId.Length == doc.Length + "-consolidated".Length && c.DocId.EndsWith("-consolidated", StringComparison.Ordinal) || c.DocId.Length == doc.Length + "-alt-".Length + 6 && c.DocId[doc.Length..].StartsWith("-alt-", StringComparison.Ordinal));
-    /// Whether the unit was read from a list of headings and not from the provision itself.
-    public static bool FromList(DocumentRecord d, ProvisionUnit u) => ListPages(d).Contains(u.StartPage);
+    /// Whether the split took other words for the provision: a line of a table of contents (then also the rest of a document split mostly from
+    /// one), or words on another page than the one that prints its heading.
+    public static bool Misread(DocumentRecord d, ProvisionUnit u)
+    {
+        var lists = ListPages(d);
+        return lists.Contains(u.StartPage) || PageOfPrinted(d, u.Number) is { } p && p != u.StartPage
+            || lists.Count > 0 && ProvisionDossier.Segmented(d).Provisions is var all && all.Count(x => lists.Contains(x.StartPage)) * 2 > all.Count;
+    }
     /// Lines that may open a provision: "16." with words after it, or 16 alone on its line with words on the next. A bare number at the head
     /// of a page is the page's own.
     static IEnumerable<Match> Numbers(DocumentRecord d, string text)

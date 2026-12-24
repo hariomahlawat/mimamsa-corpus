@@ -61,7 +61,7 @@ public static partial class Api
             bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
             var pix = ProvisionsOf(s);
             int at = pix is null || !Seen(doc) ? -1 : pix.Units.ToList().FindIndex(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
-            if (at >= 0 && ProvisionRemainder.FromList(s.Generation.Documents[doc], pix!.Units[at])) at = -1;      // only its line in the table of contents was read
+            if (at >= 0 && ProvisionRemainder.Misread(s.Generation.Documents[doc], pix!.Units[at])) at = -1;      // other words were read as this provision
             if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var vol) && ProvisionDossier.PrintedBlank(vol, number))
                 return Json(new { state = "blank", notice = $"Paragraph {number} is printed blank in the copy held here." }, 404);
             if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var held) && ProvisionRemainder.PageOfMissed(held, number) is { } inside)

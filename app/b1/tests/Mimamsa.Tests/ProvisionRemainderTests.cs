@@ -88,6 +88,8 @@ public class ProvisionRemainderTests
         string list = string.Concat(Enumerable.Range(1, 14).Where(n => n != 9).Select(n => $"{n}. Heading of rule {n}.\n"));
         var d = Doc("rules", list, "Of appeals\nAn appeal lies to the board. " + Later);
         Assert.Equal(1, ProvisionRemainder.PageOfListed(d, "7")); Assert.Null(ProvisionRemainder.PageOfListed(d, "9")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "7"));
+        var lettered = Doc("rules", list.Replace("8. Heading", "8A. Heading"));
+        Assert.Equal(1, ProvisionRemainder.PageOfListed(lettered, "8a")); Assert.Null(ProvisionRemainder.PageOfListed(lettered, "8"));
         Assert.StartsWith("These words are from a list of headings on page 1", ProvisionRemainder.MissedNotice(d, Unit("7")));
         foreach (int longOne in new[] { 5, 14 })      // Codex: the last entry counts too
         {
@@ -105,6 +107,9 @@ public class ProvisionRemainderTests
         Assert.Null(ProvisionRemainder.PageOfPrinted(d, "5"));      // on two pages
         Assert.Null(ProvisionRemainder.PageOfPrinted(d, "9"));      // before 6, whose page is later
         Assert.Null(ProvisionRemainder.PageOfPrinted(d, "7"));      // in the table of contents only
+        ProvisionUnit At(string n, int page) => new("x#s" + n, 0, "x", "x", "s", n, "Orders", false, page, 0, new[] { 0 }, false);
+        Assert.True(ProvisionRemainder.Misread(d, At("3", 1))); Assert.True(ProvisionRemainder.Misread(d, At("3", 5)));      // the contents; another page
+        Assert.False(ProvisionRemainder.Misread(d, At("3", 3))); Assert.False(ProvisionRemainder.Misread(d, At("5", 4)));    // right; not known
         Assert.Null(ProvisionRemainder.PageOfPrinted(Doc("act", "Letter.\n1. Reply.\u2014Write soon.\n"), "1"));      // one such line is no proof
     }
     [Theory] [InlineData("act-x-1973-consolidated", true)] [InlineData("act-x-1973-alt-0a1b2c", true)] [InlineData("act-x-1973-hi", false)] [InlineData("act-x-1973", false)] [InlineData("act-x-1973-amendment-consolidated", false)]
@@ -230,6 +235,10 @@ public class ProvisionRemainderTests
         Exact(d, e); Assert.False(e.More); Assert.Contains("thirty days", Text(e)); Assert.DoesNotContain("signed", Text(e));
         e = AfterRule(d, "18", "The form is blue.")!;                                       // the quotation ends among the notes: the count goes on
         Exact(d, e); Assert.False(e.More); Assert.StartsWith("2. No appeal", Text(e)); Assert.DoesNotContain("signed", Text(e));
+        var one = Doc("rules", "1. Appeals.\u2014An appeal lies to the board. " + Later + notes + "\n2. Orders.\u2014An order is signed.\n");      // Codex: provision 1 has a note 2
+        if (ProvisionSegmenter.Segment(one).Provisions is [_, { Number: "2" } two] && one.Pages[1].Text[two.Start..].StartsWith("2. Orders"))
+            { e = AfterRule(one, "1", "An appeal lies to the board.")!; Assert.False(e.More); Assert.Contains("thirty days", Text(e)); Assert.DoesNotContain("signed", Text(e)); }
+        else Assert.Fail("the split read the note as rule 2");
         var last = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + notes);        // nothing shows that the notes are Rule 18's
         Assert.DoesNotContain("thirty days", Text(AfterRule(last, "18", "An appeal lies to the board.")!));
     }
