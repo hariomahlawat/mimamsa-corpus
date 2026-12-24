@@ -19,9 +19,33 @@ nobody, from the offline media only. **Never run it on a development machine.**
 | Item | Source |
 | --- | --- |
 | RC-3 bundle `Mimamsa-R1-RC3-win-x64-full`, id `50ae6e06…` | `E:\Mimamsa-Distribution\bundles` (controlled storage) |
-| Initial exclusion media (`TRUST_LIST.json`, `u.json`, `u.sig`) | Issued by the register authority. The approval request is `E:\Mimamsa-Distribution\exclusion-media-request\R1-RC3`. Without the media, phases L, C, S, B, R and X are BLOCKED. |
+| Initial exclusion media (`TRUST_LIST.json`, `u.json`, `u.sig`) | **For this test only**, signed with a development key (owner, 24 December 2026; see "Test media"). Without the media, phases L, C, S, B, R and X are BLOCKED. |
 | `Invoke-DQ1.ps1` | This repository, `tools/release/dq1/` |
 | Empty removable volume | For the evidence |
+
+## Before the day (planned for about 12 January 2027)
+| What must exist | State | By |
+| --- | --- | --- |
+| The computer: freshly reset, no network, meeting "Host" above | The owner has said yes | 12 January |
+| The package | RC-3 exists. An R1.1 package is not built: it needs a library from approved corrections and the binding of the register, profile and vectors | Decide on 8 January which one is tested |
+| Test media | Not issued. They wait for the package | The day the package is fixed |
+| An empty removable drive for the media, another for the evidence | To be provided with the computer | 12 January |
+
+**Which package.** R1.1 if it is ready by 8 January, because that is what a pilot would run. Otherwise RC-3: it tests the installer,
+backup and restore, but the installation test must then be repeated for R1.1 before a pilot.
+
+**Without the media** only H, V, P, I, A and F can run. L, C, S, B, R and X need them.
+
+## Test media
+The owner allowed a test-only key for the installation test alone. This is not a production key, a release or production signing.
+1. The package's pinned register must have the SHA-256 in the request. On 24 December the register on `release/r1.1` is the same as
+   RC-3's (`fc7ea07e...`), so the bytes to sign, `u.json` `741e3895...`, fit both. Check again when the package is fixed.
+2. Run `exclusion_media.py prepare --holder DEVELOPMENT --issued-at 2026-12-16T00:00:00Z --valid-until <a date soon after the test>`
+   with `--release <package>`. The tool refuses another register. Only the trust list differs from the RC-3 request.
+3. Make a new random key outside the repository, sign, and complete. The folder then holds `TEST_ONLY.txt`.
+4. Check the media independently before use. After the test, destroy the key and the media.
+
+A production site refuses these media; `tests/test_exclusion_media.py` proves it.
 
 ## Run
 ```

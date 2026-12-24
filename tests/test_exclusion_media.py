@@ -43,6 +43,28 @@ def test_prepare_sign_complete_verify(tmp_path, holder):
     assert run("verify", "--media", tmp_path / "media")[0] == 0
 
 
+def test_production_refuses_test_media_and_their_folder_says_test_only(tmp_path):
+    # the owner allowed a test-only key for the installation test alone (24 December 2026)
+    sys.path.insert(0, os.path.join(REPO, "app", "contract"))
+    from mimamsa_contract.exclusions import ExclusionError, accept_exclusion_update
+    from mimamsa_contract.trust import parse_trust_list
+    hashes = set()
+    for holder in ("DEVELOPMENT", "OWNER"):
+        d = tmp_path / holder; d.mkdir()
+        _, req = run("prepare", "--register", REG, "--issued-at", "2026-12-16T00:00:00Z", "--holder", holder, "--out", d / "req")
+        hashes.add(req["u_json_sha256"])
+        kf, pub = key(d)
+        run("sign", "--request", d / "req", "--key-file", kf)
+        assert run("complete", "--request", d / "req", "--public-key-hex", pub, "--signature", d / "req" / "u.sig", "--out", d / "media")[0] == 0
+        m = d / "media"; trust = parse_trust_list(json.loads((m / "TRUST_LIST.json").read_text()))
+        args = ((m / "u.json").read_bytes(), (m / "u.sig").read_bytes(), trust, 0)
+        assert (m / "TEST_ONLY.txt").exists() == (holder == "DEVELOPMENT")
+        if holder == "OWNER": assert accept_exclusion_update(*args, mode="production").sequence == 1
+        else:
+            with pytest.raises(ExclusionError, match="not signed by a trusted register key"): accept_exclusion_update(*args, mode="production")
+    assert len(hashes) == 1      # the signed bytes do not depend on who holds the key
+
+
 def test_complete_refuses_a_signature_from_another_key(tmp_path):
     run("prepare", "--register", REG, "--issued-at", "2026-12-16T00:00:00Z", "--out", tmp_path / "req")
     kf, _ = key(tmp_path, "a")
