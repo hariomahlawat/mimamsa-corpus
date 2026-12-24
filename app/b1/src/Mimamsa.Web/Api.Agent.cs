@@ -554,12 +554,9 @@ public static partial class Api
             // what the provision's own page holds (Api.Provision.cs): judgments citing it, recorded changes, printed cross-references.
             // Counted with the same visibility rules as that page, never used to choose or order passages.
             var provPix = ProvisionViewOn && host.NoticesEnabled ? ProvisionsOf(s) : null;
-            List<int> UnitsShown(EvidenceItem e)
-            {
-                if (provPix is null || s.Generation.Documents.GetValueOrDefault(e.DocId) is null or { IsCaseLaw: true }) return [];
-                var held = Enumerable.Range(0, provPix.Units.Count).Where(i => provPix.Units[i].DocId == e.DocId && provPix.Units[i].Passages.Any(k => ix.Passages[k] is var p && p.Page == e.Page && p.CharStart <= e.Start && e.Start < p.CharEnd)).ToList();
-                return ProvisionsPrinted(held, i => provPix.Units[i].Number, e.Opening?.Text, e.Text);
-            }
+            List<int> UnitsTouched(EvidenceItem e) => provPix is null || s.Generation.Documents.GetValueOrDefault(e.DocId) is null or { IsCaseLaw: true } ? []
+                : Enumerable.Range(0, provPix.Units.Count).Where(i => provPix.Units[i].DocId == e.DocId && provPix.Units[i].Passages.Any(k => ix.Passages[k] is var p && p.Page == e.Page && p.CharStart <= e.Start && e.Start < p.CharEnd)).ToList();
+            List<int> UnitsShown(EvidenceItem e) => ProvisionsPrinted(UnitsTouched(e), i => provPix!.Units[i].Number, e.Opening?.Text, e.Text);
             // the shown words can end inside their provision, before a condition or an exception: name it and open the whole text
             object? GoesOn(EvidenceItem e)
             {
@@ -573,7 +570,9 @@ public static partial class Api
             {
                 if (provPix is null || e.Kind != EvidenceKind.QUOTATION || s.Generation.Documents.GetValueOrDefault(e.DocId) is not { } d) return null;
                 var (page, end) = e.Rest is { } r ? (r.Page, r.End) : (e.Page, e.End);
-                if (UnitsShown(e) is not { Count: > 0 } shown || ProvisionRemainder.After(d, provPix.Units[shown[^1]], page, end) is not { } x) return null;
+                var shown = UnitsShown(e);
+                if (shown.Count == 0) shown = UnitsTouched(e).Where(i => ProvisionRemainder.Holds(d, provPix.Units[i], e.Page, e.Start, page, end)).ToList();
+                if (shown.Count == 0 || ProvisionRemainder.After(d, provPix.Units[shown[^1]], page, end) is not { } x) return null;
                 var u = provPix.Units[shown[^1]];
                 return new
                 {

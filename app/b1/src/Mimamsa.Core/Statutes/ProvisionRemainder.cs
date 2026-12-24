@@ -60,6 +60,14 @@ public static partial class ProvisionRemainder
         }
         return Of(d, left, ended);
     }
+    /// Whether the words from `start` to `end` lie wholly inside provision `u`. A passage whose number stands just above the shown words, or
+    /// that also touches the provision before, is placed by this and not by its number.
+    public static bool Holds(DocumentRecord d, ProvisionUnit u, int startPage, int start, int endPage, int end)
+    {
+        var seg = ProvisionDossier.Segmented(d);
+        return seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage) is { } p
+            && seg.Global(startPage, start) >= p.Start && seg.Global(endPage, end) <= p.NotesStart;
+    }
     static int Leading(string number) => int.TryParse(Regex.Match(number, @"^\d+").Value, out int n) ? n : -1;
 
     static ProvisionRest? Of(DocumentRecord d, Left left, bool ended)

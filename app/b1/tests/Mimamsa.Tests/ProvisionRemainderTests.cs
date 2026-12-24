@@ -68,6 +68,15 @@ public class ProvisionRemainderTests
     static ProvisionRest? AfterRule(DocumentRecord d, string n, string words) => ProvisionRemainder.After(d, Unit(n), 1, d.Pages[1].Text.IndexOf(words, StringComparison.Ordinal) + words.Length);
     const string Later = "Filing is done at the office of the board on any working day.\n";
 
+    [Fact] public void WordsArePlacedByWhereTheyStandAndNotByTheProvisionBefore()
+    {
+        var d = Rules(17, "18. Appeals.\u2014\nAn appeal lies to the board. " + Later + "\n19. Orders.\u2014An order is signed.\n"); string t = d.Pages[1].Text;
+        int start = t.IndexOf("An appeal lies", StringComparison.Ordinal), end = start + "An appeal lies to the board.".Length;
+        Assert.True(ProvisionRemainder.Holds(d, Unit("18"), 1, start, 1, end)); Assert.False(ProvisionRemainder.Holds(d, Unit("17"), 1, start, 1, end));
+        Assert.False(ProvisionRemainder.Holds(d, Unit("18"), 1, t.IndexOf("Words of rule 17", StringComparison.Ordinal), 1, end));    // begins in the rule before
+        Assert.False(ProvisionRemainder.Holds(d, Unit("18"), 1, start, 1, t.IndexOf("An order", StringComparison.Ordinal) + 5));      // ends in the rule after
+    }
+
     [Fact] public void ANumberReadWrongGivesNothing()
     {
         var d = Rules(14, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n16. Hearing.\u2014No hearing is held after thirty days.\n\n19. Orders.\u2014An order is signed.\n");
