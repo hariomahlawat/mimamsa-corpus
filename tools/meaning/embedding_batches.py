@@ -17,6 +17,7 @@ The outputs hold provision texts and may hold private notes: never commit or pub
 import argparse, hashlib, json, sys
 
 BATCH, DIM_HEADER = 16, 20
+OTHERS_ONE_IN = 20   # EmbeddingBatches.OthersOneIn: a site refuses a record with more texts of others than one for each 20 of its own
 
 
 def key(model, max_tokens, text):
@@ -113,9 +114,12 @@ def main(argv=None):
     named = {bytes.fromhex(k) for g in r["batches"] for k in g}
     if named - rows.keys():
         raise SystemExit(f"{len(named - rows.keys())} grouped texts have no vector in the file")
+    own = named - {bytes.fromhex(k) for k in r["others"]}
+    if len(r["others"]) > len(own) // OTHERS_ONE_IN:
+        raise SystemExit(f"{len(r['others'])} other texts for {len(own)} texts of the site, more than one in {OTHERS_ONE_IN}: "
+                         "a site would refuse this record. Embed the groups that hold them again without them")
     with open(o.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(r, f, ensure_ascii=False)
-    own = named - {bytes.fromhex(k) for k in r["others"]}
     if o.pack_out:
         write_vectors(o.pack_out, header, {k: rows[k] for k in own})
     print(f"{len(r['batches'])} groups, {len(own)} texts of the site, {len(r['others'])} other texts of {len({x['doc'] for x in r['others'].values()})} documents, {len(rows) - len(named)} vectors of the file in no group")

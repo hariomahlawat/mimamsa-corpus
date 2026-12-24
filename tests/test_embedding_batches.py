@@ -48,23 +48,45 @@ def test_withdrawn_text_never_travels(docs, held, allow):
     assert "bb" not in str(e.value).split()
 
 
-def test_run_writes_the_record_and_the_sites_own_vectors(tmp_path, capsys):
-    texts = ["a", "bb", "ccc"]
-    for name, t in (("one", texts), ("site", texts[:2])):
+def run_args(tmp_path, own, allow=True):
+    """A library of `own` texts whose earlier build held one more, embedded among them."""
+    texts = [f"text {i:02d}" for i in range(own)]
+    for name, t in (("one", texts[:3] + ["earlier"] + texts[3:]), ("site", texts)):
         (tmp_path / name).write_text("\n".join(json.dumps({"t": x, "doc": "doc-1"}) for x in t), encoding="utf-8")
-    vectors(tmp_path / "v", texts)
-    args = ["--listing", str(tmp_path / "one"), "--site", str(tmp_path / "site"), "--vectors", str(tmp_path / "v"),
-            "--model-sha256", M, "--out", str(tmp_path / "b.json"), "--pack-out", str(tmp_path / "p")]
+    vectors(tmp_path / "v", texts + ["earlier"])
+    return texts, ["--listing", str(tmp_path / "one"), "--site", str(tmp_path / "site"), "--vectors", str(tmp_path / "v"),
+                   "--model-sha256", M, "--out", str(tmp_path / "b.json"), "--pack-out", str(tmp_path / "p")] \
+        + (["--allow", "doc-1=page read again"] if allow else [])
+
+
+def nothing_written(tmp_path):
+    return not (tmp_path / "b.json").exists() and not (tmp_path / "p").exists()
+
+
+def test_run_writes_the_record_and_the_sites_own_vectors(tmp_path, capsys):
+    texts, args = run_args(tmp_path, 20, allow=False)
     with pytest.raises(SystemExit):
         eb.main(args)
-    assert not (tmp_path / "b.json").exists() and not (tmp_path / "p").exists()
+    assert nothing_written(tmp_path)
     args += ["--allow", "doc-1=page read again"]
     assert eb.main(args) == 0
-    assert "1 groups, 2 texts of the site, 1 other texts of 1 documents" in capsys.readouterr().out
+    assert "2 groups, 20 texts of the site, 1 other texts of 1 documents" in capsys.readouterr().out
     _, dim, rows = eb.read_vectors(tmp_path / "p")
-    assert dim == 2 and rows.keys() == {eb.key(M, 256, t) for t in texts[:2]}
+    assert dim == 2 and rows.keys() == {eb.key(M, 256, t) for t in texts}
     raw = bytearray((tmp_path / "v").read_bytes())
     raw[30] ^= 1
     (tmp_path / "v").write_bytes(raw)
     with pytest.raises(SystemExit):
         eb.main(args)
+
+
+def test_a_record_the_site_would_refuse_is_not_written(tmp_path):
+    _, args = run_args(tmp_path, 19)   # 1 other text for 19: the site allows one for each 20
+    with pytest.raises(SystemExit, match="a site would refuse"):
+        eb.main(args)
+    assert nothing_written(tmp_path)
+
+
+def test_the_limit_is_the_programs_own():
+    cs = (Path(__file__).resolve().parents[1] / "app/b1/src/Mimamsa.Core/ComponentVerification/EmbeddingBatches.cs").read_text(encoding="utf-8")
+    assert f"OthersOneIn = {eb.OTHERS_ONE_IN};" in cs and "others.Count > site.Count / OthersOneIn" in cs
