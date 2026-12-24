@@ -6,7 +6,7 @@
 // shows "Source no longer available in this installation." while the author's own text is kept.
 // All text is inserted with text nodes (h()), never as HTML.
 import { api } from "./api.js";
-import { h, append, clear, $, chip, noticeLabel, noticeRest, aiTranscribed, candidateChip, toast, openDialog, fmtDate } from "./ui.js";
+import { h, append, clear, $, chip, noticeLabel, noticeRest, aiTranscribed, scannerText, candidateChip, toast, openDialog, fmtDate } from "./ui.js";
 
 const add = (el, ...k) => append(el, k);
 const go = (nav, url) => (e) => { e.preventDefault(); nav.go(url); };
@@ -46,7 +46,7 @@ export async function commanderPage(main, nav, id) {
           it.omitted_as_printed ? chip("warning", "Printed as omitted") : null,
           h("button.btn.btn-small.btn-quiet", { type: "button", title: "Add a copy-pinned citation of this provision to a Studio document",
             onclick: () => openAddToStudio({ doc_id: it.doc_id, copy: it.copy, page: it.page, passage_id: null, label: `${it.kind} ${it.number}, ${it.instrument}` }) }, "Add to Studio")),
-        h("div.muted.ws-src", `${it.instrument} · p.${it.page} · ${aiTranscribed(it.page_notices) ? "transcribed" : "printed text"} from the held copy · `,
+        h("div.muted.ws-src", `${it.instrument} · p.${it.page} · ${aiTranscribed(it.page_notices) ? "transcribed" : scannerText(it.page_notices) ? "scanner text" : "printed text"} from the held copy · `,
           // C15 integration: the same legal knowledge graph and research assessment as the Practitioner view (S3)
           h("a.ws-graph", { href: `/g?doc=${encodeURIComponent(it.doc_id)}&section=${encodeURIComponent(it.number)}`,
             title: "Open this provision's relationships and research assessment in the shared legal knowledge graph",

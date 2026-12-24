@@ -62,6 +62,9 @@ public class QuotationPolicyNoticeTests
         var scan = Doc();
         Parse(Register($"[{Row("[2]", notice: "Unverified scanner text (OCR). It may contain reading errors.")}]")).Apply(new Dictionary<string, DocumentRecord> { [scan.DocId] = scan });
         Assert.False(scan.AiTranscribed(2));
+        Assert.Equal("ocr", scan.MethodShown(scan.Pages[2]));          // shown as what it is
+        Assert.Equal("pdf_text", scan.Pages[2].Method);                // search and quotation are untouched
+        Assert.True(scan.PagesQuotable([1, 2, 3]));
     }
 
     [Fact]
@@ -84,7 +87,8 @@ public class QuotationPolicyNoticeTests
             return SourceCompleteness.DiscoveryNotice(d)!;
         }
         Assert.Equal(SourceCompleteness.NotVerifiedNotice, Said("[]"));
-        Assert.DoesNotContain("exact from the held copy", Said($"[{Row("[2]", notice: "Unverified AI transcription. Not checked.")}]"));
+        foreach (var n in new[] { "Unverified AI transcription. Not checked.", "Unverified scanner text (OCR). Not checked." })
+            Assert.DoesNotContain("exact from the held copy", Said($"[{Row("[2]", notice: n)}]"));
     }
 
     [Fact]

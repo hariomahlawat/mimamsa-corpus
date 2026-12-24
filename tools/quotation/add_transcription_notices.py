@@ -3,13 +3,15 @@ transcriptions"). Deterministic: same inputs, same bytes. Nothing is authorised.
 also restricted (UNVERIFIED_TRANSCRIPTION), unless its authorisation is pinned to that transcription (derivative_text_sha256): the
 general authorisation was given for the text printed in the PDF, not for an unchecked transcription of the page.
 
-usage: add_transcription_notices.py <register.json> <text_corrections.json> <records/derived_text.jsonl> <out.json> [--reviews <reviews.json>]
+usage: add_transcription_notices.py <register.json> <text_corrections.json> <records/derived_text.jsonl> <out.json> [--reviews <reviews.json>] [--pictures <page_pictures.json>]
 
 derived_text.jsonl is the library's own record of the text it serves. A correction the build did not apply leaves the scanner's text
 on the page: that page is called scanner text, never an AI transcription.
 
 --reviews: { "format": "mimamsa-transcription-reviews/1", "pages": [ { "doc_id", "page", "corrected_page_text_sha256",
              "ai_review": null | {"outcome","by","date","evidence"}, "human_review": null | {same} } ] }
+--pictures: the list scan_page_pictures.py makes of this library. Those pages are called scanner text too. This restricts nothing: the
+owner's rule is quotation by default, withheld only for a defect somebody has seen.
 The two reviews are separate facts. An AI review never counts as a check by a person: it changes the notice's words, and only a
 human review of the exact text with outcome VERIFIED removes the notice. A review of other text than the page's is refused.
 Always start from the register as it was before this tool: a passage restriction gives way to the restriction of its whole page.
@@ -35,7 +37,7 @@ def shown(derived_lines):
     return {(d["doc_id"], d["source_copy_sha256"], p["page"]): p["text_sha256"] for d in map(json.loads, derived_lines) for p in d["pages"]}
 
 
-def build(register, corrections, served, reviews=None):
+def build(register, corrections, served, reviews=None, pictures=None):
     pages = {}
     # the entries a build may apply, chosen as text_corrections.CorrectionRegister chooses them: history and proposals are not in the text
     replaced = {e["supersedes"] for e in corrections["entries"] if e["supersedes"] and e["approval"]["state"] == "APPROVED"}
@@ -64,14 +66,22 @@ def build(register, corrections, served, reviews=None):
             groups.setdefault((e["doc_id"], e["source_copy_sha256"], n), []).append(e["page"]); continue
         if person == "VERIFIED": continue
         groups.setdefault((e["doc_id"], e["source_copy_sha256"], AI if ai == "VERIFIED" else NONE), []).append(e["page"])
-    new = [{"doc_id": d, "sha256": sha, "pages": sorted(ps), "notice": n, "evidence": "derived_text.jsonl: the correction of this page is not in the served text" if n == SCAN else "text_corrections.json: transcribed by an AI model from the page image"}
+    held_back = {k: list(v) for k, v in groups.items()}   # the pages of pictures below are labelled, never withheld
+    if pictures is not None:
+        if pictures.get("format") != "mimamsa-page-pictures/1": raise SystemExit("PICTURES_FORMAT")
+        for d in pictures["documents"]:
+            for p in d["pages"]:
+                if (d["doc_id"], d["sha256"], p) not in served: raise SystemExit(f"PAGE_NOT_IN_LIBRARY: {(d['doc_id'], p)}")
+                if (d["doc_id"], p) in pages: continue        # its text was dealt with above
+                groups.setdefault((d["doc_id"], d["sha256"], SCAN), []).append(p)
+    new = [{"doc_id": d, "sha256": sha, "pages": sorted(ps), "notice": n, "evidence": "the page is a picture and the served text is a scanner's reading of it (derived_text.jsonl, page_pictures.json)" if n == SCAN else "text_corrections.json: transcribed by an AI model from the page image"}
            for (d, sha, n), ps in sorted(groups.items())]
     general = {d["doc_id"] for d in register["document_authorisations"] if "derivative_text_sha256" not in d}
     kept = [r for r in register["page_restrictions"] if r["reason"] != "UNVERIFIED_TRANSCRIPTION"]
     have = {(r["doc_id"], r["sha256"], r["page"]) for r in kept}
     out = dict(register)
     out["page_restrictions"] = kept + [{"doc_id": d, "sha256": sha, "page": p, "reason": "UNVERIFIED_TRANSCRIPTION", "evidence": "derived_text.jsonl: the correction of this page is not in the served text" if n == SCAN else "text_corrections.json: transcribed by an AI model from the page image; not checked by a person"}
-                                       for (d, sha, n), ps in sorted(groups.items()) if d in general for p in sorted(ps) if (d, sha, p) not in have]
+                                       for (d, sha, n), ps in sorted(held_back.items()) if d in general for p in sorted(ps) if (d, sha, p) not in have]
     # the application refuses a passage entry on a page restricted whole; the page restriction withholds more, so it stands alone
     whole = {(r["doc_id"], r["sha256"], r["page"]) for r in out["page_restrictions"]}
     if "passage_restrictions" in register:
@@ -81,11 +91,13 @@ def build(register, corrections, served, reviews=None):
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; reviews = None
+    a = sys.argv[1:]; reviews = pictures = None
+    if "--pictures" in a:
+        i = a.index("--pictures"); pictures = json.loads(Path(a[i + 1]).read_text(encoding="utf-8")); del a[i:i + 2]
     if "--reviews" in a:
         i = a.index("--reviews"); reviews = json.loads(Path(a[i + 1]).read_text(encoding="utf-8")); del a[i:i + 2]
     if len(a) != 4: raise SystemExit(__doc__)
-    r = build(json.loads(Path(a[0]).read_text(encoding="utf-8")), json.loads(Path(a[1]).read_text(encoding="utf-8")), shown(Path(a[2]).read_text(encoding="utf-8").splitlines()), reviews)
+    r = build(json.loads(Path(a[0]).read_text(encoding="utf-8")), json.loads(Path(a[1]).read_text(encoding="utf-8")), shown(Path(a[2]).read_text(encoding="utf-8").splitlines()), reviews, pictures)
     b = (json.dumps(r, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
     Path(a[3]).write_bytes(b)
     q = sum(x["reason"] == "UNVERIFIED_TRANSCRIPTION" for x in r["page_restrictions"])

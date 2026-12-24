@@ -772,7 +772,7 @@ async function showText(tab, vw) {
     const sel = String(window.getSelection() || "");
     if (!sel || !e.clipboardData) return;
     e.preventDefault();
-    e.clipboardData.setData("text/plain", `${sel}\n[Copied from ${tab.doc.title || tab.docId}: completeness not verified; ${tab.doc.ai_transcribed_pages ? "may include AI transcription, not the exact printed text" : "exact from the held copy"}, nothing about the whole document is inferred]`);
+    e.clipboardData.setData("text/plain", `${sel}\n[Copied from ${tab.doc.title || tab.docId}: completeness not verified; ${tab.doc.ai_transcribed_pages || tab.doc.scanner_text_pages ? "may include AI transcription or scanner text, not the exact printed text" : "exact from the held copy"}, nothing about the whole document is inferred]`);
   });
   const from = Math.max(1, tab.page - 2), to = Math.min(tab.doc.copy.page_count, tab.page + 12);
   add(box, h("p.muted", { style: "font-family:var(--font-ui);font-size:13px" }, "Extracted text (automated, not verified). Page markers are physical pages of the original. ",
@@ -948,7 +948,7 @@ function renderCtx() {
         h("dt", "SHA-256"), h("dd", h("div.copybox", h("code", d.copy.sha256), h("button.btn-quiet.btn-small", { type: "button", onclick: async () => toast(await copyText(d.copy.sha256) ? "SHA-256 copied" : "Copy blocked") }, "Copy"))),
         h("dt", "Size"), h("dd", `${d.copy.bytes.toLocaleString("en-GB")} bytes · ${d.copy.page_count} physical pages`),
         h("dt", "Language"), h("dd", d.language_name || d.language || "not recorded"),
-        h("dt", "Extracted text"), h("dd", `${d.text_method}${d.ai_transcribed_pages ? `; ${d.ai_transcribed_pages} page(s) transcribed by AI from the page image` : ""}${d.ocr_confidence != null ? ` · OCR mean confidence ${d.ocr_confidence}` : ""} · ${p.pipeline.name} ${p.pipeline.version} · text ${short(p.pipeline.text_sha256)}`,
+        h("dt", "Extracted text"), h("dd", `${d.text_method}${d.ai_transcribed_pages ? `; ${d.ai_transcribed_pages} page(s) transcribed by AI from the page image` : ""}${d.scanner_text_pages ? `; ${d.scanner_text_pages} page(s) of scanner text (OCR)` : ""}${d.ocr_confidence != null ? ` · OCR mean confidence ${d.ocr_confidence}` : ""} · ${p.pipeline.name} ${p.pipeline.version} · text ${short(p.pipeline.text_sha256)}`,
           rel?.label ? h("div", chip("warning", rel.label), " ", h("span.muted", rel.basis)) : rel?.basis ? h("div.muted", rel.basis) : null),
         h("dt", "Vault key"), h("dd.mono", d.copy.vault_key)),
       group("In this library", null,
