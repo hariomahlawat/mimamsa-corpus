@@ -61,7 +61,7 @@ public static partial class ProvisionRemainder
         }
         return Of(d, left, ended);
     }
-    /// Whether another provision's heading may stand between the start of this provision and the end of the quotation: the splitter then
+    /// Whether another provision's heading, or another paper, may stand between the start of this provision and the end of the quotation: the splitter then
     /// put two provisions under one number, and what follows belongs to the second. Its own notes 1, 2, 3 and amendment footnotes do not count.
     static bool OtherHeading(DocumentRecord d, SegmentedDocument seg, ProvisionSpan sp, int at, int own, bool notes)
     {
@@ -72,6 +72,7 @@ public static partial class ProvisionRemainder
             if (!d.Pages.TryGetValue(seg.PageNumbers[i], out var pt)) continue;
             int a = Math.Max(sp.Start, open) - open, b = Math.Min(at - open, pt.Text.Length);
             if (a >= b) continue;
+            if (NewPaper().IsMatch(pt.Text[a..b])) return true;      // another paper bound after it: a letter, a form, a schedule
             if (Footnote().Match(pt.Text, a, b - a) is { Success: true } f) b = f.Index;
             foreach (Match m in NumberLine().Matches(pt.Text))
             {

@@ -100,6 +100,9 @@ public class ProvisionRemainderTests
         d.Pages[2] = new PageText(2, "Cadets are paid within sixty days unless the award is refused.\n", "pdf_text", false, null);
         var e = AfterRule(d, "14", "An appeal lies to the board.")!;
         Exact(d, e); Assert.True(e.More); Assert.Equal(Later.Trim(), Text(e));
+        // Codex on PR 198: the quotation itself already stands in the letter
+        var inside = Rules(13, "14. Appeals.\u2014An appeal lies to the board. " + Later + "\nTo\nThe Chief of Staff\nNo award is made after thirty days.\n");
+        Assert.Null(AfterRule(inside, "14", "The Chief of Staff"));
         Assert.Null(ProvisionRemainder.After(d, Unit("14"), 2, 10));                    // a passage on a later page is not known to be Rule 14's
     }
 

@@ -276,12 +276,13 @@ function answerView(r) {
 
 // The shown words end inside their provision, perhaps before a condition or an exception
 const goesOn = (g) => [h("strong", `${g.label} goes on after these words. `), h("a", { href: g.link, onclick: (ev) => ev.stopPropagation() }, "Read all of it")];
+const textQuality = () => h("span.chip.chip-warning", { title: "OCR or low-confidence text: check the original page" }, "Text quality");
 // The rest of the provision, closed until asked for. Nothing in it is picked out or named: limits chosen by their wording misled readers.
 function restOfProvision(e) {
   const x = e.provision_rest, own = (ev) => ev.stopPropagation(), chars = x.parts.reduce((n, p) => n + p.text.length, 0);
   return h("details.ask-provision-rest", { onclick: own, onkeydown: own },
     h("summary", h("strong", `${x.label} goes on after these words.`), ` Read the rest here (${chars.toLocaleString("en-IN")} characters)`),
-    ...x.parts.flatMap((p) => [h("p.muted.small.ask-rest-page", `Page ${p.page}`), ...p.notices.map((n) => h("p.small.ask-page-notice", n)), h("blockquote.ask-text", reflow(p.text))]),
+    ...x.parts.flatMap((p) => [h("p.muted.small.ask-rest-page", `Page ${p.page} `, p.text_quality_flagged ? textQuality() : null), ...p.notices.map((n) => h("p.small.ask-page-notice", n)), h("blockquote.ask-text", reflow(p.text))]),
     h("p.small", x.more ? `The text here stops before ${x.label} is known to end. ` : "", h("a", { href: x.link }, `Open the whole of ${x.label}`)));
 }
 
@@ -332,7 +333,7 @@ function item(e) {
     e.completeness_not_verified ? h("span.chip", { title: "Quoted from a copy whose completeness has not been verified: text may be missing elsewhere in the document." }, "Completeness not verified") : null,
     e.page_restricted ? h("span.chip.chip-warning", { title: "This page has a recorded text defect, or its text has not been checked: read the original page." }, "Not for quotation") : null,
     ...(e.page_notices || []).map((n) => h("span.chip.chip-warning.ask-page-notice", { title: "About this page of the held copy" }, n)),
-    e.text_quality_flagged ? h("span.chip.chip-warning", { title: "OCR or low-confidence text: check the original page" }, "Text quality") : null,
+    e.text_quality_flagged ? textQuality() : null,
     e.starts_mid_sentence || e.ends_mid_sentence ? h("span.chip", { title: "The excerpt begins or ends mid-sentence" }, "Partial") : null].filter(Boolean);
   const li = h(`li.ask-item.kind-${e.kind}${A.openRef === e.ref ? ".is-open" : ""}`, { id: "ask-" + e.ref, tabindex: "0",
     "aria-label": `${e.ref}: ${e.title}, page ${e.page}. Enter opens it in the reader.`,
