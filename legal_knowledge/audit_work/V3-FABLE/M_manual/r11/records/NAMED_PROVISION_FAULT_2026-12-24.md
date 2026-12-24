@@ -35,3 +35,17 @@ The present evaluation build has the fault: Opus measured the same code tree (na
 | 6 restricted text and packs | met: packs on all but one of 408 answers; that one shows a restricted page as before, without quotation |
 
 The next version is measured on a new draw. The marks stay.
+
+## Second repair d154c30d: marks met, one fault to repair before merging (24 December 2026)
+New draw of 100 held provisions from 15 instruments under other names than before, four wordings, the last one new and not disclosed. The 2023 Entitlement Rules may not be quoted; before scoring I set them outside the draw, with a notice and page as the right result.
+
+| Mark | Result |
+| --- | --- |
+| 1 | **99 of 100 in each wording.** The miss is Army Rule 28: its heading ends page 50 and only the heading is quoted; the text begins on page 51 |
+| 2 | met |
+| 3 | met in 20 cases tried: a wrong part, year or volume is refused with a notice naming what is held; an unclear name lists the candidates; nothing from Part II is shown for Part I. Entitlement Rules 2023: notice with page |
+| 4 | met |
+| 5 | met: all 80 unchanged |
+| 6 | met: a pack on all 400 answers of the draw and all 80 |
+
+**Found with ordinary sentences, outside the marks:** a date straight after the name is taken as part of the name. "… under section 39 of the Army Act 1950 on 3 March 2025" and "… section 80 of the Army Act in 2026" get a notice that the Act could not be matched, and the section is not put first: 3 of 15 such sentences. Officers write dates, so this is repaired before merging. Smaller: "section 45 of the Army Act 1950 and rule 22" says that the Act has no rule 22, though the officer probably means the Army Rules.
