@@ -101,3 +101,5 @@ Checked with the widened marks: no wrong instrument, no words of another provisi
 | Further names added during review | "Indian Army Act" is said not to be held; "Army Act of Pakistan" is quoted as the Army Act |
 
 The sweep of the Regulations was not finished: the engineer had begun a new version. The next commit is measured afresh.
+
+**For the next version, fixed before it was seen:** the 67 name cases are now used, so a new set of 57 cases was written (24 of them must not be taken for a held instrument). SHA-256 of the file: `de47cd65d4a5e40761591499de162a35d2ad2ebd6e6e99b3a84c82b3d96f6255`. A held provision quoted under a line saying how the name was read counts as right only where the name is not another instrument's. The result is read case by case; doubtful expectations are reported, not changed.
