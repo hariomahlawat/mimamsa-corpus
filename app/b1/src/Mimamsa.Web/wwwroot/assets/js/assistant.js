@@ -318,6 +318,7 @@ function item(e) {
     "aria-label": `${e.ref}: ${e.title}, page ${e.page}. Enter opens it in the reader.`,
     onclick: () => open(e),
     onkeydown: (ev) => {
+      if (ev.target.closest("a")) return;                                   // a link inside the item keeps its own keys
       if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(e); }
       else if (ev.key === "j" || ev.key === "k" || ev.key === "ArrowDown" || ev.key === "ArrowUp") {
         ev.preventDefault();
