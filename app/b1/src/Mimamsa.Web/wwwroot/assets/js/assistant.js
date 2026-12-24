@@ -59,7 +59,7 @@ export function renderAsk(head, list, c) {
   };
   ta.addEventListener("input", () => { A.question = ta.value; count(); });
   const form = h("form.ask-form", { onsubmit: (e) => { e.preventDefault(); ask(ta.value); } }, ta,
-    h("div.ask-actions", go, counter, h("span.muted.small", h("kbd", "Ctrl"), "+", h("kbd", "Enter")), h("span.muted.small.ask-scope", "Local model on this computer · exact source text only · not legal advice")));
+    h("div.ask-actions", go, counter, h("span.muted.small", h("kbd", "Ctrl"), "+", h("kbd", "Enter")), h("span.muted.small.ask-scope", "Runs on this computer · exact source text only · not legal advice")));
   ta.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!go.disabled) ask(ta.value); }
     if (e.key === "Escape" && A.running) { e.preventDefault(); cancelAsk(); }
@@ -74,7 +74,7 @@ export function renderAsk(head, list, c) {
 
 function introView() {
   return h("div.ask-intro",
-    h("p", "A local model plans searches of the library and picks passages that bear on your question. The server then matches every passage character for character to its page. ",
+    h("p", "The application searches the library and picks passages that may bear on your question. It then matches every passage character for character to its page. ",
       h("strong", "No answer text is written for you:"), " you read the sources, beside the list."),
     h("h3", "Try"),
     h("ul.ask-examples", ...["Can a soldier be dismissed by a summary court martial for overstaying leave?",
@@ -123,7 +123,7 @@ function progressView() {
       return h(`li.step-${state}`, { "aria-current": state === "active" ? "step" : null },
         h("span.step-mark", { "aria-hidden": "true" }), h("span", label), note ? h("span.muted.small", note) : null);
     })),
-    idx < 0 ? h("p.muted.small", "Waiting for the local model…") : null);
+    idx < 0 ? h("p.muted.small", "Searching…") : null);
 }
 function stageNote(k) {
   if (k === "search" && A.count) return `${A.count} searches`;
@@ -135,7 +135,7 @@ function stageNote(k) {
 function errorView() {
   if (A.error.cancelled) return h("div.ask-note", h("p", "Cancelled. Nothing was kept."), h("button.btn", { type: "button", onclick: () => ask(A.question) }, "Ask again"));
   const busy = A.error.status === 429 || A.error.status === 503;
-  return h("div.error-state", { role: "alert" }, h("h2", busy ? "The local model is busy" : "The question could not be answered"),
+  return h("div.error-state", { role: "alert" }, h("h2", busy ? "Another question is being answered" : "The question could not be answered"),
     h("p", A.error.message), h("button.btn", { type: "button", onclick: () => ask(A.question) }, "Try again"));
 }
 
@@ -266,12 +266,21 @@ function answerView(r) {
   if (placed.withheld.length)
     add(out, h("details.ask-further.ask-later", h("summary", `About later stages (${placed.withheld.length}) — set aside for the stage you chose; open to read them`),
       group("Research leads about later stages", placed.withheld, "further")));
-  add(out, remedyLinks(r), unquotedInstruments(r), alsoClose(r));
+  add(out, remedyLinks(r), unquotedInstruments(r), alsoClose(r), taskPages());
   if (r.selected_by !== "model" || !con.length) add(out, h("p.muted.small.ask-nocontrary", r.selected_by === "model"
     ? "The local model marked no passage as contrary. Contrary or limiting authority may still exist."
     : "No contrary-authority check was made. Contrary or limiting authority may exist."));
   add(out, notes(r), buildTrace(r), feedback(r));
   return out;
+}
+
+// The Commander pages, for the officer to choose from. The same line on every answer: a page predicted from the answer was the
+// right one on 57.5% of offers (PREREG_TA), so none is suggested.
+const TASK_PAGES = [["disciplinary", "Disciplinary matters"], ["court-of-inquiry", "Court of Inquiry"], ["summary-of-evidence", "Summary of Evidence"],
+  ["administrative-action", "Administrative action"], ["service-pension", "Service and pension"]];
+function taskPages() {
+  return h("p.ask-tasks", h("strong", "Provisions and safeguards, by kind of matter: "),
+    ...TASK_PAGES.flatMap(([id, t], i) => [i ? " · " : "", h("a", { href: `/c/${id}` }, t)]));
 }
 
 // PREREG_PCB (dev only): one optional question beside a complete answer. The server sends where each further provision goes
