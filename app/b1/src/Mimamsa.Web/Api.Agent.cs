@@ -733,7 +733,7 @@ public static partial class Api
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
                 disclosures, timings_ms = ans.TimingsMs,
-                not_held = s.Search.NotHeldInstruments(ans.Question).Where(t => !named.Titles.Any(x => Letters(x).Contains(Letters(t), StringComparison.Ordinal))),
+                not_held = s.Search.NotHeldInstruments(ans.Question).Where(t => !named.Titles.Any(x => Letters(x).Contains(Letters(Mimamsa.Core.Search.InstrumentNames.WithoutVerb(t)), StringComparison.Ordinal))),
                 named_missing = named.Missing.Concat(NotQuoted(s, named.Shown, evidence)).ToList() is not { Count: > 0 } unshown ? null : unshown.Select(m => new { label = m.Label, text = m.Text, link = m.Link }),
                 editions = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null), d => (d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)),
                 editions_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.EditionSet.Text,

@@ -100,6 +100,12 @@ public class InstrumentNamesTests
         Assert.Equal(["army-act", "army-act", "army-rules"], Names.Beside(q, refs).Select(m => m.Docs.Single().DocId));
     }
 
+    [Theory]
+    [InlineData("Compare Army Act 1950", "Army Act 1950")]
+    [InlineData("Foreign Army Act 1950", "Foreign Army Act 1950")]
+    [InlineData("Showground Act", "Showground Act")]
+    public void TheVerbOfTheRequestIsNotPartOfTheName(string name, string without) => Assert.Equal(without, InstrumentNames.WithoutVerb(name));
+
     [Theory]      // the body's name alone does not say which of its instruments; the year does not help
     [InlineData("rule 7 of the Air Force Rules")]
     [InlineData("rule 7 of the Air Force Rules 1969")]

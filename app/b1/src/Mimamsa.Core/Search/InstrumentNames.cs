@@ -86,6 +86,9 @@ public sealed class InstrumentNames
     bool SetsApart(Name q, List<(DocumentRecord Doc, Name Name)> all) => q.Words.Any(w => !Bodies.Contains(w)
         && _held.Where(h => h.Name.Words.Contains(w) && (q.Words.Contains("amendment") || !h.Name.Words.Contains("amendment"))).All(h => all.Any(a => a.Name.Words.SetEquals(h.Name.Words))));
 
+    /// "Compare X Act" is a request about the X Act: the capital opens the sentence. "Foreign X Act" keeps its first word.
+    public static string WithoutVerb(string name) => Regex.Replace(name, @"^(?:Compare|Explain|Show|Quote|Read|See|Give|Tell|Summarise|Summarize|Describe|Discuss|State|Find|Please|Define|Interpret|List|Open|Print)\s+", "");
+
     Reading Fits(string phrase)
     {
         var q = Read(phrase);
