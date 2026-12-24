@@ -117,7 +117,9 @@ public class SiteBackupRestoreTests : IClassFixture<BackupFixture>
         Assert.Equal(before, Snapshot(t.Root("site")));
         // the same folders with a configuration that says otherwise: what the site was installed as decides
         o["mode"] = "test"; o["database"]!.AsObject()["disposable_prefix"] = JsonNodeOf(S3cDirs.Config(Path.Combine(F.Base, "kind")).SourceBytes)["database"]!["disposable_prefix"]!.DeepClone();
-        Assert.Equal("TARGET_SITE_KIND", Code(() => F.Restore(InstallConfig.Parse(Encoding.UTF8.GetBytes(o.ToJsonString())), F.B2)));
+        var other = InstallConfig.Parse(Encoding.UTF8.GetBytes(o.ToJsonString()));
+        Assert.Equal("CONFIG_SITE_KIND", Code(() => F.Restore(other, F.B2)));
+        Assert.Equal("CONFIG_SITE_KIND", Code(() => SiteBackup.Create(new SiteBackup.Options { Config = other, Key = F.Key })));      // nor does a backup say otherwise
         Assert.Equal(before, Snapshot(t.Root("site")));
     }
     static System.Text.Json.Nodes.JsonNode JsonNodeOf(byte[] b) => System.Text.Json.Nodes.JsonNode.Parse(b)!;

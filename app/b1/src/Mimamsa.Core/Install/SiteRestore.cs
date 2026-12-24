@@ -236,10 +236,7 @@ public static class SiteRestore
         var cfg = o.Config;
         var site = cfg.Site;
         var key = o.Key;
-        // what the target was installed as decides, not the configuration given for this run
-        bool productionSite = SiteKind.Read(site) == SiteKind.Production;
-        if (productionSite != (cfg.Mode == SiteKind.Production))
-            throw new BackupException("TARGET_SITE_KIND", $"the configuration says '{cfg.Mode}', but the target site was {(productionSite ? "" : "not ")}installed as a production site");
+        bool productionSite = SiteBackup.CheckKind(cfg);
         // checksums + end-to-end authentication of every part used, before anything is extracted
         var verify = new JsonObject { ["site"] = SiteBackup.VerifyPart(o.BackupDir, key, SiteBackup.SitePart) };
         bool ownAo = SiteBackup.HasPart(o.BackupDir, SiteBackup.AppendOnlyPart);
