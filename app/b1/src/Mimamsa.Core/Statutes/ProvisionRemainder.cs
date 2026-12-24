@@ -40,6 +40,8 @@ public static partial class ProvisionRemainder
             if (!d.Pages.TryGetValue(n, out var pt)) continue;
             int a = Math.Max(at, open) - open, b = Math.Min(sp.NotesStart - open, pt.Text.Length);
             if (a >= b) continue;
+            int first = Math.Max(sp.Start, open) - open;           // the quotation ends in the footnotes of its page: the provision goes on overleaf
+            if (first < a && Footnote().IsMatch(pt.Text[first..a])) continue;
             if (Footnote().Match(pt.Text, a, b - a) is { Success: true } f) b = f.Index;
             if (a == 0) a = PastHead(d, pt.Text);
             if (b == pt.Text.Length && PageFoot().Match(pt.Text) is { Success: true } foot && foot.Index >= a) b = foot.Index;
