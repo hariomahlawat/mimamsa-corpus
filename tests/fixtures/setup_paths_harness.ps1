@@ -34,6 +34,7 @@ function Ensure-WebSchema { rec 'ensure-schema'; if ($Case -eq 'schema-fails') {
 function Grant-BackupSequences { rec 'grant-backup' }
 function Step-InstallPrerequisites { } ; function Expand-Python { } ; function Save-Register { } ; function Assert-Mutating { }
 function Log { }
+function Save-Sheet { rec 'sheet' }
 switch ($Case) {
   'update' { Step-ApplyUpdate }
   'schema-fails' { try { Step-ApplyUpdate } catch { rec "threw:$($_.Exception.Message.Substring(0,40))" } }

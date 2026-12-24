@@ -1,18 +1,21 @@
 """Initial exclusion media for a new site (the register authority's signed initial exclusion update and trust list).
 
 A new site uses the signed exclusion channel; Setup's LoadCorpus needs `-ExclusionMedia <dir>` holding TRUST_LIST.json
-(the authority's public `register` key), u.json (the initial exclusion_update) and u.sig (raw 64-byte Ed25519 over the
+(the authority's public `register` key and its `trust_list` key), u.json (the initial exclusion_update) and u.sig (raw 64-byte Ed25519 over the
 exact bytes of u.json). Issuing them is a REGISTER-AUTHORITY action (owner decision); this tool separates the steps so
 that nobody but the authority ever handles its private key:
 
   prepare   (anyone)            the final, unsigned u.json bytes + a trust-list template + REQUEST.json (hashes to approve)
   sign      (register authority, on its own host)   u.sig from its private key file; never run by Setup or the build
-  complete  (anyone)            fills the trust list with the authority's PUBLIC key, then verifies u.sig with the same
+  complete  (anyone)            fills the trust list with the authority's two PUBLIC keys, then verifies u.sig with the same
                                 code the site runs (accept_exclusion_update) and writes the media folder
   verify    (anyone)            re-verifies a media folder
 
 The initial update carries the release's pinned restricted-material register (register_json byte-for-byte; its sha256
 must equal RELEASE.json restricted_material.config_sha256 when --release is given) and no withdrawals.
+
+The `trust_list` key signs the next trust list when a key is lost or replaced (Setup step AcceptTrustList). It is a second key, kept
+apart from the register key: a site installed without it could never replace a lost key, and the owner's sheet is not made for one.
 """
 import argparse
 import hashlib
@@ -24,6 +27,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(REPO, "app", "contract"))
 
 PLACEHOLDER = "<REGISTER AUTHORITY PUBLIC KEY: 64 hex characters>"
+PLACEHOLDER_LIST = "<TRUST LIST PUBLIC KEY: 64 hex characters>"
 
 
 class Refused(Exception):
@@ -54,8 +58,8 @@ def prepare(a):
     ub = json.dumps(u, sort_keys=True).encode("utf-8")
     trust = {"contract_version": "1.0.0", "record_kind": "trust_list", "sequence": 1, "issued_at": a.issued_at,
              "keys": [{"key_id": "<sha256 of the raw public key" + (", prefixed dev-" if a.holder == "DEVELOPMENT" else "") + ">",
-                       "public_key_hex": PLACEHOLDER, "holder": a.holder, "purposes": ["register"],
-                       "valid_until": a.valid_until, "revoked": False}]}
+                       "public_key_hex": h, "holder": a.holder, "purposes": [p],
+                       "valid_until": a.valid_until, "revoked": False} for h, p in ((PLACEHOLDER, "register"), (PLACEHOLDER_LIST, "trust_list"))]}
     os.makedirs(a.out, exist_ok=False)
     write_bytes(os.path.join(a.out, "u.json"), ub)
     write_bytes(os.path.join(a.out, "TRUST_LIST.template.json"), json.dumps(trust, indent=2).encode("utf-8"))
@@ -106,13 +110,19 @@ def check(media, holder):
 
 def complete(a):
     req = json.load(open(os.path.join(a.request, "REQUEST.json"), encoding="utf-8"))
-    pub = bytes.fromhex(a.public_key_hex)
-    if len(pub) != 32:
-        raise Refused("public key must be 32 bytes (64 hex characters)")
     t = json.load(open(os.path.join(a.request, "TRUST_LIST.template.json"), encoding="utf-8"))
-    k = t["keys"][0]
-    k["public_key_hex"] = pub.hex()
-    k["key_id"] = ("dev-" if k["holder"] == "DEVELOPMENT" else "") + sha(pub)
+    given = {"register": a.public_key_hex, "trust_list": a.trust_list_public_key_hex}
+    if not any(k["purposes"] == ["trust_list"] for k in t["keys"]):
+        raise Refused("this request has no trust_list key: prepare it again (the bytes to sign stay the same)")
+    pubs = {p: bytes.fromhex(h) for p, h in given.items()}
+    if any(len(b) != 32 for b in pubs.values()):
+        raise Refused("public key must be 32 bytes (64 hex characters)")
+    if pubs["register"] == pubs["trust_list"]:
+        raise Refused("the trust_list key must be another key than the register key: it replaces that one when it is lost")
+    for k in t["keys"]:
+        pub = pubs[k["purposes"][0]]
+        k["public_key_hex"] = pub.hex()
+        k["key_id"] = ("dev-" if k["holder"] == "DEVELOPMENT" else "") + sha(pub)
     ub = open(os.path.join(a.request, "u.json"), "rb").read()
     if sha(ub) != req["u_json_sha256"]:
         raise Refused("u.json is not the approved request")
@@ -141,7 +151,8 @@ def main(argv=None):
     x.add_argument("--holder", choices=["OWNER", "OWNER_BACKUP_CUSTODIAN", "DEVELOPMENT"], default="OWNER")
     x.add_argument("--valid-until", default=None); x.add_argument("--out", required=True)
     x = s.add_parser("sign"); x.add_argument("--request", required=True); x.add_argument("--key-file", required=True)
-    x = s.add_parser("complete"); x.add_argument("--request", required=True); x.add_argument("--public-key-hex", required=True)
+    x = s.add_parser("complete"); x.add_argument("--request", required=True); x.add_argument("--public-key-hex", required=True, help="the register key")
+    x.add_argument("--trust-list-public-key-hex", required=True, help="the second key, which signs the next trust list")
     x.add_argument("--signature", required=True); x.add_argument("--out", required=True)
     x = s.add_parser("verify"); x.add_argument("--media", required=True)
     a = p.parse_args(argv)
