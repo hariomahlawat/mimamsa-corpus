@@ -103,3 +103,17 @@ Checked with the widened marks: no wrong instrument, no words of another provisi
 The sweep of the Regulations was not finished: the engineer had begun a new version. The next commit is measured afresh.
 
 **For the next version, fixed before it was seen:** the 67 name cases are now used, so a new set of 57 cases was written (24 of them must not be taken for a held instrument). SHA-256 of the file: `de47cd65d4a5e40761591499de162a35d2ad2ebd6e6e99b3a84c82b3d96f6255`. A held provision quoted under a line saying how the name was read counts as right only where the name is not another instrument's. The result is read case by case; doubtful expectations are reported, not changed.
+
+**Correction (25 December, 00:16):** the "new draw of 100 provisions" reported for 77164b5c was not new. The seed in the script had not been replaced, so an earlier sample was repeated. 100 of 100 holds for that sample only. Whether earlier rows called "new draw" used the same sample has not been checked.
+
+## Sixth version bd1aa479: NOT ACCEPTED (25 December 2026, 00:16)
+
+| Check | Result |
+| --- | --- |
+| 57 new name cases, fixed by checksum beforehand | every held name found (the 2023 Entitlement Rules with their notice, not quoted); every other instrument refused with a notice. In 4 cases ordinary search still lists our own section beneath the refusal, under its own title: accepted |
+| Every held provision: Regulations Vol. I (402 asked) and II (683), Army Rules (187), Army Act (194) | **3 faults**: Army Rule 30 heading only; paras 216 and 865 of the Regulations with another provision's words |
+| "DSR 364" | **still not recognised**, no notice |
+| 40 dated sentences, 4 refusals | all right |
+| 100 provisions, the sample used before | 100 first, a pack on each |
+
+Not run on this version: a truly new draw, the 80 used questions, the overleaf draws.
