@@ -8,7 +8,7 @@ Three subjects are laid out as a course of action: **Arrest, hearing and inquiry
 
 **Where it acts.** Only on the Commander page. It is not read by search and does not change any answer.
 
-**Status.** Experimental until the registered comparison with the earlier pages is read. If it does not help, the earlier pages return.
+**Status.** Experimental. First comparison with the earlier pages (32 development problems, AI readers): officers could find 4.45 of five things they need, against 3.95. It did not pass, because one provision cut short on the page misled on one problem. The page now lists each provision on one line and opens its text whole. That form is being read once more; if it does not pass, the earlier pages return.
 
 **Known gaps**
 - The administrative subject is the weakest: 8 of its provisions had no supporting statement and were chosen from the printed text.
