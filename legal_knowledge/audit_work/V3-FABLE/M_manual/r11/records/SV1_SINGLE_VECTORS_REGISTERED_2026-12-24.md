@@ -112,3 +112,45 @@ All 160 answers were received without error. The first scoring reported one loss
 **Test 1 is recorded as NOT PASSED, although the corrected script finds no loss.** Looking for the exact critical words, not only the provision, shows one real loss. For question a10, S still shows section 30 of the Tribunal Act but stops before the ninety-day limit for appeal, which writer and marker both called critical. By the same check S gains four critical limbs. The correction would turn a fail into a pass, so the stricter reading is taken. Adoption needs the owner's explicit exception.
 
 **Both arms miss most of what matters.** B shows 51 of the 150 critical provisions, S 58. That is a finding about the search itself, not about the vectors.
+
+## Result, 24 December: NOT ADOPTED
+
+AI judgement, not legal review. Two readers judged each of the 154 answers to the 77 questions that differ, without knowing the arm.
+
+| Test | B (evaluated) | S (reproducible) | Result |
+| --- | --- | --- | --- |
+| **Test 1**, no critical provision lost | | one time limit cut off (a10) | **NOT PASSED** |
+| 1. Critical provisions, main list (of 150) | 48 | 53 | met |
+| 2. First six | 42 | 46 | met |
+| 3. Irrelevant share | 76.6% | 75.7% | met |
+| 4. Main-list length | 1 | 1.050 | met |
+| 5. Questions with a passage both readers call misleading | 3 | 5 | **NOT MET** |
+| 6. Passages only one arm shows: share that bears on the question | 14.8% | 20.3% | met |
+
+**Test 2 is not met, because condition 5 fails.** The readers agreed on the class of 95% of 1,497 passages.
+
+**The two extra misleading questions**
+- **p1, real:** S shows the definition of duty in the 2008 Rules but stops before organised games.
+- **a4, probably reader noise:** both arms show the same passage; both readers flagged it in S, one in B. Leaving it out would still give 3 against 4.
+
+**Consequence, as registered:** S is not recommended, and a signed site searches by words only until another remedy is found. The owner can still decide otherwise; the record would then be an exception to both tests.
+
+**What the two real harms share.** In a10 and p1 the right provision was found and then cut before the words that mattered. S puts more of the right provisions in front of the officer, by every count. The fault to repair is where a passage is cut, not which vectors are used.
+
+## What the search misses (used set from now on, diagnosis only)
+
+| | Critical provisions | Shown by B | Shown by S |
+| --- | --- | --- | --- |
+| Officer problems | 106 | 26 | 33 |
+| Plain questions | 44 | 25 | 25 |
+| Army Act | 24 | 9 | 10 |
+| Army Rules | 45 | 11 | 13 |
+| Regulations, Volume I | 54 | 21 | 23 |
+| Regulations, Volume II | 12 | 5 | 6 |
+| Tribunal Act | 7 | 4 | 4 |
+| 2008 Entitlement Rules | 8 | 1 | 2 |
+
+- **33 of 77 questions show no critical provision at all with B**, 30 with S.
+- **Weakest areas:** summary of evidence (officer problems 3 of 19 in both arms) and pensions (3 of 21 with B, 6 with S).
+- **About three passages in four are of no use** for the question, by both readers.
+- Narrative problems do much worse than plain questions about the same law.
