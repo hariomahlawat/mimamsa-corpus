@@ -7,24 +7,27 @@ namespace Mimamsa.Tests;
 /// No quotation is shown unless its evidence pack was issued and checked again at delivery. Asked of a real service, with the limits lowered.
 public class UncheckedQuotationTests
 {
-    static async Task<List<JsonNode>> Ask(int times, string held, string perUser)
+    const string Notice = "When must notice be given?";
+    static async Task<List<JsonNode>> Ask(int times, string held, string perUser, string question = Notice, Dictionary<string, string>? more = null)
     {
         string db = "c16s3d_unchecked_" + Guid.NewGuid().ToString("N")[..8]; await S3dPg.CreateAsync(db);     // one service per database
-        try { return await Ask(db, times, held, perUser); } finally { await S3dPg.DropAsync(db); }
+        try { return await Ask(db, times, held, perUser, question, more); } finally { await S3dPg.DropAsync(db); }
     }
-    static async Task<List<JsonNode>> Ask(string db, int times, string held, string perUser)
+    static async Task<List<JsonNode>> Ask(string db, int times, string held, string perUser, string question, Dictionary<string, string>? more)
     {
-        await using var web = await Cp1Web.StartAsync(new()
+        var env = new Dictionary<string, string>
         {
             ["Mimamsa__Site"] = Syn.Site, ["Mimamsa__Db"] = S3dPg.OwnerDsn(db), ["Mimamsa__Test__Enabled"] = "true", ["Mimamsa__Test__Users__0"] = "reader:User:reader-password-1",
             ["Mimamsa__RestrictedRegister"] = ServiceFixture.RegisterPath, [ResearchAgentHost.EnabledKey.Replace(":", "__")] = "true",
             ["Mimamsa__Test__PacksHeld"] = held, ["Mimamsa__Test__PacksPerUser"] = perUser,
-        });
+        };
+        foreach (var (k, v) in more ?? []) env[k] = v;
+        await using var web = await Cp1Web.StartAsync(env);
         var http = await web.LoginAsync("reader"); var csrf = (string)JsonNode.Parse(await http.GetStringAsync("/api/session"))!["csrf"]!;
         var r = new List<JsonNode>();
         for (int i = 0; i < times; i++)
         {
-            using var m = new HttpRequestMessage(HttpMethod.Post, "/api/research/ask") { Content = JsonContent.Create(new { question = "When must notice be given?", nonce = Guid.NewGuid().ToString("N") }) };
+            using var m = new HttpRequestMessage(HttpMethod.Post, "/api/research/ask") { Content = JsonContent.Create(new { question, nonce = Guid.NewGuid().ToString("N") }) };
             m.Headers.Add("X-CSRF-Token", csrf);
             using var resp = await http.SendAsync(m); resp.EnsureSuccessStatusCode(); r.Add(JsonNode.Parse(await resp.Content.ReadAsStringAsync())!);
         }
@@ -44,4 +47,29 @@ public class UncheckedQuotationTests
         Assert.Null(x["pack"]); Assert.True((bool)x["abstained"]!); Assert.Empty(x["evidence"]!.AsArray()); Assert.True(x["further_provisions"] is not JsonArray { Count: > 0 });
         Assert.Contains(x["disclosures"]!.AsArray(), d => ((string)d!).Contains("could not be checked"));
     }
+
+    // An answer with nothing to quote has no pack for a good reason: it looks as it always did, and no failure is reported.
+    [Fact] public async Task AnAnswerWithoutQuotationsIsNotReportedAsAFailure()
+    {
+        var none = Assert.Single(await Ask(1, held: "0", perUser: "200", question: "zzqx vvkpt wwyzz"));
+        Assert.Null(none["pack"]); Assert.Empty(none["evidence"]!.AsArray()); NotWithheld(none);
+
+        // every page marked as not for quotation: the passages are excerpts for discovery, checked on their own
+        var rows = new JsonArray(Syn.Gen.Documents.Values.Where(d => d.QuotingPermitted).SelectMany(d => d.Pages.Keys.Select(p => (JsonNode)new JsonObject
+            { ["doc_id"] = d.DocId, ["sha256"] = d.CopySha, ["page"] = p, ["reason"] = "WORDING_DIFFERS_FROM_GAZETTE", ["evidence"] = "synthetic" })).ToArray());
+        var file = Path.Combine(Path.GetTempPath(), "mimamsa-unchecked-" + Guid.NewGuid().ToString("N") + ".json");
+        await File.WriteAllTextAsync(file, new JsonObject { ["format"] = "mimamsa-quotation-policy/1", ["owner_decision"] = "synthetic", ["document_authorisations"] = new JsonArray(), ["page_restrictions"] = rows }.ToJsonString());
+        try
+        {
+            var x = Assert.Single(await Ask(1, held: "0", perUser: "200", more: new()
+            {
+                [QuotationPolicySettings.FileKey.Replace(":", "__")] = file,
+                [QuotationPolicySettings.ShaKey.Replace(":", "__")] = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(await File.ReadAllBytesAsync(file))),
+            }));
+            Assert.Null(x["pack"]); Assert.False((bool)x["abstained"]!); NotWithheld(x);
+            Assert.NotEmpty(x["evidence"]!.AsArray()); Assert.All(x["evidence"]!.AsArray(), e => Assert.Equal("discovery", (string)e!["kind"]!));
+        }
+        finally { File.Delete(file); }
+    }
+    static void NotWithheld(JsonNode x) => Assert.DoesNotContain(x["disclosures"]!.AsArray(), d => ((string)d!).Contains("could not be checked"));
 }
