@@ -37,6 +37,8 @@ from `BUNDLE.json` as written there, without verifying a signature.
   **before** starting Setup. A difference ends the installation. This is a written step for a person; Setup cannot do it for itself.
 - `SHA256SUMS` covers every other file, Setup included. Setup cannot be trusted to check itself, so the instructions also check
   Setup's own files against the list with the same Windows tool.
+- The same step **refuses any file in the bundle that the list does not name**. A check of listed files alone passes a planted extra
+  file, which Setup or Windows might then load. Setup already refuses unlisted files, but that check runs inside Setup.
 
 ### 2. The owner's key fingerprints come by the same sheet
 - Setup asks for the fingerprint of each key **by purpose**: register, library release and trust-list update. It compares the whole
@@ -70,7 +72,7 @@ model gate is settled.
 1. The DQ-1 test list is refused by a production site, also after relabelling its holder and key name.
 2. A wrong, missing, shortened or swapped fingerprint stops Setup, also one given for another purpose, and nothing has been written
    to the site.
-3. A bundle with a changed Setup or trust list fails the check made before Setup starts, following the written steps alone.
+3. A bundle with a changed Setup or trust list, or with one extra unlisted file, fails the check made before Setup starts, following the written steps alone.
 4. Production stated with a missing, damaged or development signature stops. No development site results.
 5. A release staged in development mode is refused. A restore on a new computer asks for the fingerprints and refuses others.
 6. A lost register key is replaced through the trust-list update on an installed site.
