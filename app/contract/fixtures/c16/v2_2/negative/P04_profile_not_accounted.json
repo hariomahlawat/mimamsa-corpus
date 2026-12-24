@@ -568,7 +568,7 @@
      "sha256": "4fb540c783409bae8c5b95bf275dee7ee52441568ebcbcf1d1b66032c2d8f58d"
     }
    ],
-   "format": "MIMMEAN",
+   "format": "MIMVEC01",
    "kind": "PROVISION_MEANING_PACK",
    "model_sha256": "9907ffc6f6673f17a74a21320921169a745535916420107a72b8aef922497040",
    "result_count": 15638,

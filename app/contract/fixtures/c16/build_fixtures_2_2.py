@@ -29,7 +29,7 @@ def product_components():
     prof = bf.component("research-profile", PROFILE, "mimamsa-research-profile/1",
                         ["research-profile/profile.json", "research-profile/facts.json", "research-profile/remedies.json"], count=3,
                         verify=["SHA256_EACH_FILE", "RESULT_DIGEST", "PROFILE_SETTINGS_CLOSED", "PROFILE_TABLES_BOUND"], fallback="REFUSE_RELEASE")
-    pack = bf.component("provision-meaning", MEANING, "MIMMEAN", ["accelerators/provision-meaning/meaning.mvs", "accelerators/provision-meaning/params.json"],
+    pack = bf.component("provision-meaning", MEANING, "MIMVEC01", ["accelerators/provision-meaning/meaning.mvs", "accelerators/provision-meaning/params.json"],
                         model=bf.E5, count=15638, verify=["SHA256_EACH_FILE", "RESULT_DIGEST", "SOURCE_DIGEST_EQUALS_SITE", "VECTOR_TRAILER",
                                                           "VECTOR_KEYS_RECOMPUTED", "VECTOR_SPOT_REEMBED"], fallback="SERVE_LEXICAL_ONLY")
     pack.update(authority="ACCELERATOR", source_digest=bf.H("source:provision-meaning"), disk_budget_bytes=10 ** 8,
