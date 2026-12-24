@@ -131,14 +131,19 @@ def test_every_usable_key_is_on_the_sheet_for_every_purpose(keys, fits):
     assert (importer.check_list(sheet, b"list", SimpleNamespace(keys=keys), "the list") is None) is fits
 
 
+class Trust(SimpleNamespace):
+    def usable(self, purpose, mode):
+        return (k for k in self.keys if purpose in k.purposes and not k.revoked)
+
+
 def test_the_exclusion_list_needs_its_own_keys():
     sheet = {"key.register": [REG], "key.trust_list": [LST]}
     one, two = key(b"register key", "register"), key(b"list key", "trust_list")
     need = ("register", "trust_list")
-    assert importer.check_list(sheet, b"", SimpleNamespace(keys=[one, two]), "x", None, need) is None
-    assert "no key for 'trust_list'" in importer.check_list(sheet, b"", SimpleNamespace(keys=[one]), "x", None, need)
+    assert importer.check_list(sheet, b"", Trust(keys=[one, two]), "x", None, need) is None
+    assert "no usable key for 'trust_list'" in importer.check_list(sheet, b"", Trust(keys=[one]), "x", None, need)
     two.revoked = True
-    assert "no key for 'trust_list'" in importer.check_list(sheet, b"", SimpleNamespace(keys=[one, two]), "x", None, need)
+    assert "no usable key for 'trust_list'" in importer.check_list(sheet, b"", Trust(keys=[one, two]), "x", None, need)
 
 
 def test_the_right_keys_in_another_list_are_not_enough():
@@ -150,7 +155,7 @@ def test_the_right_keys_in_another_list_are_not_enough():
 
 def lists(site, **purposes):
     def entry(raw, ps, revoked=False):
-        return {"public_key_hex": raw.hex(), "purposes": ps, "revoked": revoked}
+        return {"public_key_hex": raw.hex(), "purposes": ps, "revoked": revoked, "valid_until": purposes.get("until") if raw == b"list key" else None}
     release = purposes.get("release", ["release"])
     (site / "media" / "TRUST_LIST.json").write_text(json.dumps({"keys": [entry(b"register key", ["register"]), entry(b"list key", purposes.get("last", ["trust_list"])),
                                                                          entry(b"another key", ["register"], True)]}))
@@ -171,6 +176,11 @@ def test_the_sheet_the_tool_makes_is_the_one_setup_accepts(site):
     text = (site / "s.txt").read_text(encoding="utf-8")
     assert f"key.register = {REG}\n" in text and OTHER not in text
     assert setup(site, site / "s.txt", Media=site / "media") == "OK development"
+
+
+def test_the_tool_does_not_count_an_expired_key(site):
+    lists(site, until="2020-01-01")
+    assert "KEY_MISSING" in make(site, site / "s.txt").stderr
 
 
 def test_the_tool_refuses_media_without_a_trust_list_key_and_a_sheet_on_the_media(site):
@@ -202,24 +212,25 @@ def test_the_commands_printed_for_the_installer_find_every_difference(site, chan
     assert out[0].lower() == sha((b / "SHA256SUMS").read_bytes()) and says in p.stdout, p.stdout + p.stderr
 
 
-@pytest.mark.parametrize("wrong", ["key.release", "exclusion.TRUST_LIST.json", "key.register", "exclusion.u.sig"])
+@pytest.mark.parametrize("wrong", ["key.release", "exclusion.TRUST_LIST.json", "key.register", "exclusion.u.sig", "expired"])
 def test_the_importer_stops_before_it_touches_the_site(tmp_path, wrong):
     """The real importer with real trust lists: refused on each difference, and nothing is written to the site."""
     pytest.importorskip("jsonschema")
     pytest.importorskip("cryptography")
-    def trust_list(raw, purpose):
+    def trust_list(raw, *purposes, until=None):
         return json.dumps({"contract_version": "1.0.0", "record_kind": "trust_list", "sequence": 1, "issued_at": "2026-12-24T00:00:00Z",
-                           "keys": [{"key_id": "dev-" + sha(raw), "public_key_hex": raw.hex(), "holder": "DEVELOPMENT", "purposes": [purpose],
-                                     "valid_until": None, "revoked": False}]}).encode()
+                           "keys": [{"key_id": "dev-" + sha(raw), "public_key_hex": raw.hex(), "holder": "DEVELOPMENT", "purposes": list(purposes),
+                                     "valid_until": until, "revoked": False}]}).encode()
     a, b = bytes(range(32)), bytes(range(32, 64))
-    files = {"TRUST_LIST.json": trust_list(a, "register"), "u.json": b"{}", "u.sig": b"s"}
+    files = {"TRUST_LIST.json": trust_list(a, "register", "trust_list", until="2020-01-01" if wrong == "expired" else None), "u.json": b"{}", "u.sig": b"s"}
     media = tmp_path / "media"
     media.mkdir()
     for n, d in files.items():
         (media / n).write_bytes(d)
     (tmp_path / "trust.json").write_bytes(trust_list(b, "release"))
-    sheet = {**{"exclusion." + n: sha(d) for n, d in files.items()}, "key.register": [sha(a)], "key.release": [sha(b)], "key.trust_list": [LST]}
-    sheet[wrong] = [OTHER] if wrong.startswith("key") else OTHER
+    sheet = {**{"exclusion." + n: sha(d) for n, d in files.items()}, "key.register": [sha(a)], "key.release": [sha(b)], "key.trust_list": [sha(a)]}
+    if wrong != "expired":
+        sheet[wrong] = [OTHER] if wrong.startswith("key") else OTHER
     (tmp_path / "sheet.json").write_text(json.dumps(sheet))
     (tmp_path / "site").mkdir()
     p = subprocess.run([sys.executable, str(SETUP / "import_corpus.py"), "--src", str(REPO), "--libs", str(tmp_path), "--site", str(tmp_path / "site"),
@@ -227,4 +238,5 @@ def test_the_importer_stops_before_it_touches_the_site(tmp_path, wrong):
                         "--work", str(tmp_path / "work"), "--mode", "development", "--exclusion-media", str(media), "--sheet", str(tmp_path / "sheet.json")],
                        capture_output=True, text=True, timeout=120)
     assert p.returncode == 2 and json.loads(p.stdout.splitlines()[-1])["code"] == "SHEET_MISMATCH", p.stdout + p.stderr
+    assert ("no usable key for 'register'" in p.stdout) is (wrong == "expired")
     assert not list((tmp_path / "site").iterdir())

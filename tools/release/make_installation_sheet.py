@@ -3,9 +3,10 @@
 usage: make_installation_sheet.py --bundle <folder> --exclusion-media <folder> --site development|production --out <sheet.txt>
 
 It repeats what the media say. The owner compares every key with the owner's own record before the sheet is issued, prints it, and
-sends it by another route than the media. Revoked keys are left out: they need no place on the sheet.
+sends it by another route than the media. Revoked and expired keys are left out: they need no place on the sheet.
 """
 import argparse
+import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -23,7 +24,7 @@ def build(bundle: Path, media: Path, site: str) -> str:
     for f, need in ((media / "TRUST_LIST.json", ("register", "trust_list")), (bundle / "corpus" / "trust" / "trust_list.json", ("release",))):
         own = set()      # each list needs its own keys: a key in the library's list cannot replace one in the exclusion list
         for k in json.loads(f.read_bytes())["keys"]:
-            if k["revoked"]:
+            if k["revoked"] or (k.get("valid_until") or "9999") < datetime.date.today().isoformat():
                 continue
             for p in k["purposes"]:
                 if p not in keys:

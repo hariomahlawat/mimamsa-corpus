@@ -17,10 +17,10 @@ import time
 from pathlib import Path
 
 
-def check_list(sheet, data: bytes, trust, what: str, exact: str | None = None, need: tuple = ()):
+def check_list(sheet, data: bytes, trust, what: str, exact: str | None = None, need: tuple = (), mode: str = "production"):
     """The owner's sheet against a trust list, on the bytes this run uses. Every key that is not revoked must be on the sheet for every
     purpose it claims; its holder and name play no part. `exact`: the list must also be that very file. `need`: purposes the list itself
-    must have a key for. None, or the reason."""
+    must have a key for that still works in this mode today. None, or the reason."""
     if exact and hashlib.sha256(data).hexdigest() != sheet[exact]:
         return f"{what} is not the file on the owner's sheet"
     for k in trust.keys:
@@ -30,8 +30,8 @@ def check_list(sheet, data: bytes, trust, what: str, exact: str | None = None, n
             if hashlib.sha256(k.raw).hexdigest() not in sheet.get("key." + p, []):
                 return f"{what} trusts a key for '{p}' that is not on the owner's sheet"
     for p in need:
-        if not any(p in k.purposes and not k.revoked for k in trust.keys):
-            return f"{what} has no key for '{p}'"
+        if not any(trust.usable(p, mode)):
+            return f"{what} has no usable key for '{p}'"
     return None
 
 
@@ -94,7 +94,7 @@ def main():
         site_trust = parse_trust_list(json.loads(site_trust_bytes))
         if sheet:
             why = check_list(sheet, site_trust_bytes, site_trust, "the exclusion trust list", "exclusion.TRUST_LIST.json",
-                             ("register", "trust_list"))   # without its own trust_list key the site could never replace a lost key
+                             ("register", "trust_list"), a.mode)   # without its own trust_list key the site could never replace a lost key
             for n, b in (("u.json", update), ("u.sig", signature)):
                 if not why and hashlib.sha256(b).hexdigest() != sheet["exclusion." + n]:
                     why = f"{n} is not the file on the owner's sheet"
