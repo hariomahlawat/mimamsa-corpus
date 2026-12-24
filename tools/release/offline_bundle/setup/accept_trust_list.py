@@ -59,6 +59,13 @@ def main():
     place = Path(a.site) / "trust" / "TRUST_LIST.json"
     try:
         with exclusion_guard(Path(a.site)), site_lock(Path(a.site)):       # in the activation tool's order; two updates at once: the later one is compared with the list the earlier one left
+            # what the site was installed as decides, not this command line: a development key never changes a production site's list
+            kind = Path(a.site) / "SITE_KIND"
+            said = kind.read_bytes().strip() if kind.exists() else b"" if (Path(a.site) / "control").exists() else b"development"      # a folder no installer made; an installed site has a control folder, and its lost file never means development
+            if said not in (b"production", b"development", b"test"):
+                raise ValueError("SITE_KIND does not say what this site is")
+            if (said == b"production") != (a.mode == "production"):
+                raise ValueError("the site is not a " + a.mode + " site")
             held = place.read_bytes()
             update, signature = ((Path(a.update) / n).read_bytes() for n in ("TRUST_LIST.json", "TRUST_LIST.sig"))
             already = held == update

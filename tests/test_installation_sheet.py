@@ -143,7 +143,9 @@ def test_the_importer_goes_by_what_the_site_is(tmp_path):
                             "--trust", str(tmp_path / "none.json"), "--register", str(tmp_path / "r.json"), "--work", str(tmp_path / "w"), "--mode", mode],
                            capture_output=True, text=True, timeout=120)
         return json.loads(p.stdout.splitlines()[-1])["message"] if p.returncode == 2 else p.stderr
-    assert "not a production site" in run("production")      # a site without the file is a development site
+    assert "not a production site" in run("production")      # a folder that no installer made is a development site
+    (s / "control").mkdir()      # an installed site whose file is gone is no longer a development site
+    assert all("does not say" in run(m) for m in ("development", "production"))
     (s / "SITE_KIND").write_text("production\n")
     assert "not a development site" in run("development")
     assert "only with the owner's sheet" in run("production")
@@ -388,6 +390,14 @@ def test_a_lost_key_is_replaced_by_the_owners_next_list(held, capsys):
     assert out["keys"] == {"register": sorted(sha(held.raw[n]) for n in ("reg1", "reg2")), "release": [sha(held.raw["rel1"])], "trust_list": sorted(sha(held.raw[n]) for n in ("list1", "list2"))}
     code, out = held.run(held.offer(new, "list1"), capsys)      # the step was interrupted and is repeated
     assert code == 0 and out["already"]
+
+
+@pytest.mark.parametrize("kind, says", [("production", "not a development site"), ("produktion", "does not say what this site is")])
+def test_the_step_goes_by_what_the_site_was_installed_as(held, capsys, kind, says):
+    (held.site / "SITE_KIND").write_text(kind + "\n")
+    before = held.place.read_bytes()
+    code, out = held.run(held.offer(held.trust(2, "reg1", "list1"), "list1"), capsys)      # asked with --mode development
+    assert code == 2 and says in out["message"] and held.place.read_bytes() == before
 
 
 def test_two_updates_at_once_do_not_undo_each_other(held, capsys, monkeypatch):

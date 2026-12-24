@@ -65,7 +65,7 @@ def main():
 
     # what the site was installed as (written once by the installer) decides, not this command line
     kind = Path(a.site) / "SITE_KIND"
-    said = kind.read_bytes().strip() if kind.exists() else b"development"      # sites installed before this file existed are development sites
+    said = kind.read_bytes().strip() if kind.exists() else b"" if (Path(a.site) / "control").exists() else b"development"      # a folder no installer made; an installed site has a control folder, and its lost file never means development
     if said not in (b"production", b"development", b"test"):
         return refused("SITE_KIND does not say what this site is")
     if (said == b"production") != (a.mode == "production"):
