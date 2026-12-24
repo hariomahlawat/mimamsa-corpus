@@ -41,8 +41,8 @@ public static partial class ProvisionRemainder
             int a = Math.Max(at, open) - open, b = Math.Min(sp.NotesStart - open, pt.Text.Length);
             if (a >= b) continue;
             int first = Math.Max(sp.Start, open) - open;           // the quotation ends in the footnotes of its page: the provision goes on overleaf
-            if (first < a && Footnote().IsMatch(pt.Text[first..a])) continue;
-            if (Footnote().Match(pt.Text, a, b - a) is { Success: true } f) b = f.Index;
+            if (first < a && NoteAt(pt.Text, first, a) >= 0) continue;
+            if (NoteAt(pt.Text, a, b) is >= 0 and var f) b = f;
             if (a == 0) a = PastHead(d, pt.Text);
             if (b == pt.Text.Length && PageFoot().Match(pt.Text) is { Success: true } foot && foot.Index >= a) b = foot.Index;
             if (a >= b) continue;
@@ -75,10 +75,11 @@ public static partial class ProvisionRemainder
             int a = Math.Max(sp.Start, open) - open, b = Math.Min(at - open, pt.Text.Length);
             if (a >= b) continue;
             if (NewPaper().IsMatch(pt.Text[a..b])) return true;      // another paper bound after it: a letter, a form, a schedule
-            if (Footnote().Match(pt.Text, a, b - a) is { Success: true } f) b = f.Index;
+            if (NoteAt(pt.Text, a, b) is >= 0 and var f) b = f;
             foreach (Match m in Numbers(d, pt.Text))
             {
-                if (m.Index < a || m.Index >= b || int.Parse(m.Groups["n"].Value) is var x && x == own) continue;
+                if (m.Index < a || m.Index >= b || m.Index <= sp.Start - open) continue;      // the last: its own heading
+                int x = int.Parse(m.Groups["n"].Value);
                 if (notes && x == note) { note++; continue; }
                 return true;
             }
@@ -92,6 +93,18 @@ public static partial class ProvisionRemainder
         int head = PastHead(d, text);
         return NumberLine().Matches(text).Where(m => !m.Groups["bare"].Success || m.Index >= head);
     }
+    /// Where the page's amendment footnotes open between `a` and `b`; -1 when they do not. "3. The words ... shall be omitted" is a section of an
+    /// amending Act: it orders the change, where a footnote reports it.
+    static int NoteAt(string text, int a, int b)
+    {
+        for (var m = Footnote().Match(text, a, b - a); m.Success; m = m.NextMatch())
+        {
+            int e = text.IndexOf('\n', m.Index + m.Length); e = e < 0 ? text.Length : Math.Min(text.Length, e + 200);
+            if (!Orders().IsMatch(text[m.Index..e])) return m.Index;
+        }
+        return -1;
+    }
+    [GeneratedRegex(@"\A[^.]*\.?[^.]*\bshall\s+be\s+(?:omitted|substituted|inserted|added)\b")] private static partial Regex Orders();
     static int Leading(string number) => int.TryParse(Regex.Match(number, @"^\d+").Value, out int n) ? n : -1;
 
     static ProvisionRest? Of(DocumentRecord d, Left left, bool ended)
@@ -126,8 +139,9 @@ public static partial class ProvisionRemainder
         foreach (var (_, end, line) in Lines(text).Take(8)) { if (line.Length > 0 && !line.All(char.IsDigit) && !PageFoot().IsMatch(line) && !running.Contains(line)) break; at = end; }
         return at;
     }
-    /// A line that opens with a number as a provision does; scans read the full stop as a comma, or put the heading on the next line.
-    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\d{1,4}[ \t]*[.,]|\z)|^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}(?<bare>[ \t]*\r?\n)\s*[A-Z(\[\u201c\u2018""]")] private static partial Regex NumberLine();
+    /// A line that opens with a number as a provision does; scans read the full stop as a comma or lose it, or put
+    /// the heading on the next line. An inserted section opens with its footnote number: "1[19A."
+    [GeneratedRegex(@"(?m)^[ \t]*(?:\d{0,2}\[)?(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,:]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\d{1,4}[ \t]*[.,]|\z)|^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}(?<bare>[ \t]*\r?\n)\s*[A-Z(\[\u201c\u2018""]|^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]+[A-Z][^\n]{2,120}?[\u2013\u2014]")] private static partial Regex NumberLine();
     /// The opening of another paper bound in the same file.
     [GeneratedRegex(@"(?m)^[ \t]*(?:GOVERNMENT OF INDIA|MINISTRY OF|ANNEXURE|APPENDIX|(?:THE )?(?:[A-Z]+ )?SCHEDULE|FORMS?\b|To[ \t]*,?[ \t]*\r?$|Copy to)")] private static partial Regex NewPaper();
 

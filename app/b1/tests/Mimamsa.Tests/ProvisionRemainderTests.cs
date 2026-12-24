@@ -84,6 +84,27 @@ public class ProvisionRemainderTests
     }
 
     // Codex on PR 198: the misplaced heading's number stands alone on its line
+    // Three more ways another provision's words could stand under this one's name, in each case with the quotation before and inside it
+    [Theory]
+    [InlineData("1[18A. Hearing.\u2014No hearing is held after thirty days. ")]     // an inserted section has the same leading number
+    [InlineData("18A. Hearing.\u2014No hearing is held after thirty days. ")]
+    [InlineData("16 Hearing.\u2014No hearing is held after thirty days. ")]         // the scan lost the full stop
+    public void AnUnreadHeadingNeverLendsItsWords(string heading)
+    {
+        string text = "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n" + heading + Later + "\n19. Orders.\u2014An order is signed.\n";
+        var d = Rules(17, text); var sp = ProvisionSegmenter.Segment(d).Provisions.Single(p => p.Number == "18");
+        if (AfterRule(d, "18", "An appeal lies to the board.") is { } e) Assert.DoesNotContain("thirty days", Text(e));
+        if (d.Pages[1].Text[sp.Start..sp.End].Contains("thirty days")) Assert.Null(AfterRule(d, "18", "after thirty days."));
+    }
+
+    [Fact] public void AnAmendingActsOrderIsASectionAndNotAFootnote()
+    {
+        var d = Doc("act", "1. Appeals.\u2014An appeal lies to the board. " + Later + "3. The words \"or sixty days\" shall be omitted.\n", "No hearing is held after thirty days in any case of appeal.\n", Next);
+        var e = After(d, "An appeal lies to the board.")!;
+        Assert.Equal(Later.Trim(), Text(e)); Assert.True(e.More);
+        Assert.Null(After(d, "after thirty days", 2));
+    }
+
     // Codex on PR 198: operative words can be printed in capitals
     [Fact] public void CapitalsThatEndAsASentenceStayAndATitleLeftOutIsNotCalledTheEnd()
     {
