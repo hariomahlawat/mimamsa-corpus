@@ -36,3 +36,13 @@ Only what has evidence of use, or of harm without it, goes first.
 7. **Judgments, 198 documents**: leave out. The earlier text comes back; to be confirmed on a build that no document disappears.
 
 Each page: Astra against the image, differences settled against the image, then a person, then approval by the owner. Nothing here approves anything.
+
+## 4. The library without the corrections, read from its files (25 December, 00:23)
+The engineer measured the older library through its running service. This check reads that library's text store directly, with its own script (tools_pkg/inventory_237_files.py).
+
+- **The inventory is confirmed: no difference in 237 documents.** None is absent. 57 pages hold no words: 29 of the 2023 Rules, 15 of the 2008 Rules, 13 of the letters. So the point left open under 7 above is settled: no judgment or order disappears.
+- **A risk the inventory does not show.** The 20 Army Rules notifications (185 pages) are marked in that library as clean PDF text and may be quoted, and none of them carries a notice. Of the first 60 pages of the Rules of 1954, all 60 are quotable without a notice on the running service.
+- On 144 of the 185 pages at least one number of the transcription is not found in the stored text. **This is an upper bound, not an error count:** in 22 cases read, most were table columns in another order or numbers joined at a line end. A few were real scanner errors (a year with a letter in it, a file number with other digits).
+- Condition for a production library without the corrections: the list of picture pages is made for that library, and these pages get the scanner notice or are not quoted.
+
+Numbers of the transcription not found, upper bound as above: 2023 Rules 102 of 186 pages, letters 65 of 79, 2008 Rules 21 of 23, Guwahati 762 of 1,486, High Courts and Supreme Court 43 of 97.

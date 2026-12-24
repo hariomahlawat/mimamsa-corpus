@@ -117,3 +117,12 @@ The sweep of the Regulations was not finished: the engineer had begun a new vers
 | 100 provisions, the sample used before | 100 first, a pack on each |
 
 Not run on this version: a truly new draw, the 80 used questions, the overleaf draws.
+
+## Seventh version 83644d3a: NOT ACCEPTED (25 December 2026, 00:18)
+The same four faults as bd1aa479: Army Rule 30 heading only, paras 216 and 865 of the Regulations with another provision's words, "DSR 364" not recognised.
+
+| Check | Result |
+| --- | --- |
+| Two truly new draws of 100 (seeds 20261225 and 20261226) | only Army Rule 30 fails. Rules 83 and 95 were flagged by the script but show their text overleaf; a pack on each |
+| 57 name cases | as before, no held name lost |
+| "Army Act of Uganda" | our section, under a line saying how the name was read. By the mark fixed beforehand this counts as wrong; recorded as a known limit, not a reason to hold the version |
