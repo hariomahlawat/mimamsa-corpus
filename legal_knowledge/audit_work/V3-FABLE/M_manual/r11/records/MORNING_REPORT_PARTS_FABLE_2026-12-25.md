@@ -13,8 +13,8 @@ Measurements are scripts and AI judgement, not legal review.
 - **The named-provision repair changed none of these 80 answers.** It concerns questions that name a provision by number.
 - **Two acceptances withdrawn.** The reviewer accepted 74ca6bd3 and then 062d7527. Codex found faults in both that the reviewer's check had missed. The check is now wider, and only the final commit counts.
 - **Weakness that remains:** two critical provisions in three are not shown, and readers found about three passages in four of no use.
-- **PR 204 at c6bb44b2:** all checks pass but one: "Indian Army Act section 63" shows the right section under a false "not catalogued" notice. Fix asked for.
-- **r4 candidate from a separate copy:** start, restart, saved work, tamper check and answers are right; no outside connection was seen. **Printing an answer gives a blank sheet.**
+- **PR 204 at d97c674b:** all of the reviewer's checks pass. Not merged: Codex has not reviewed it.
+- **r4 candidates from separate copies:** start, restart, saved work, tamper check and answers are right; no outside connection was seen. The first candidate printed blank sheets. The second (PR 209) prints whole answers, but could print a question that was never asked; fix asked for.
 - **Fourteen everyday questions:** 10 of 26 critical provisions in the main list, 2 under further provisions, 5 as links only, 9 not shown. By the strict marks fixed beforehand 1 of 14 is usable. Two everyday matters are covered neither by the answers nor by the task pages: a soldier arrested by the police, and what follows a summary court martial.
 
 ## 6. Corpus admission

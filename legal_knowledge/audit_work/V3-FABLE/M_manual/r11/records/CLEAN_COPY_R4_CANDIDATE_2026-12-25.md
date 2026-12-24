@@ -14,3 +14,9 @@ Candidate at commit c6bb44b2, not merged, not accepted. The reviewer copied the 
 | Printing a document page | not settled: the page had not finished loading in the test |
 
 Not tested: a second computer, a clean Windows account, the installer. The copy and its database were removed afterwards.
+
+## Second candidate, 5df26cf5 (02:05): the differences only
+- 354 of 354 listed files match; it starts without a load issue.
+- **An answer now prints.** Three answers were printed. In the longest (10 passages, 8 pages) the beginning and end of every passage, overleaf part and further provision are on paper, with their warnings.
+- **One fault: the printed question can be one that was never asked.** If the officer changes the question box after the answer, leaves the page and returns, the sheet carries the changed text above the old answer. Reported; the answer's own question must be printed.
+- The library release and the pack reference are not on the sheet. Asked for.

@@ -155,3 +155,15 @@ The last line breaks the mark "no false notice", so the version is not accepted.
 | Overleaf, new draws | clean. Section 142 was flagged by the script; read by the reviewer, it is complete |
 
 Not accepted until the second word order is right as well.
+
+## Tenth version d97c674b: ALL MARKS MET (25 December 2026, 02:05)
+Tested on the reviewer's own copy of the second candidate, 5df26cf5 (release/r1.1 with PRs 204, 208 and 209).
+
+| Check | Result |
+| --- | --- |
+| Name first: "Indian Army Act section 63", "Indian Army Rules rule 22", 17 new wordings | right, each with the line saying how the name was read; the Act of 1911 refused in both orders |
+| Four earlier faults, 57 names, dated sentences | as before |
+| A truly new draw of 100 (seed 20261230) | all right, a pack on each (Rule 52 shows its text overleaf) |
+| The 80 used questions | 0 changed |
+
+The reviewer agrees to this version. It is still not merged: Codex has not reviewed it. The reviewer accepted two earlier versions too soon, so its agreement does not replace that review. Known limits: "Army Act of Uganda" is read as the Army Act, 1950, and says so; section 3 of the Army Act shows a footnote.
