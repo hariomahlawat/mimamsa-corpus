@@ -52,13 +52,16 @@ def build(register, corrections, served, reviews=None):
             if k in said: raise SystemExit(f"DUPLICATE_REVIEW: {k}")
             if k not in pages or pages[k]["corrected_page_text_sha256"] != r["corrected_page_text_sha256"]: raise SystemExit(f"REVIEW_OF_OTHER_TEXT: {k}")
             said[k] = (outcome(r["ai_review"], k), outcome(r["human_review"], k))
+    # every transcription ever recorded for a page: a library may still serve one that has since been replaced
+    ever = {(e["doc_id"], e["source_copy_sha256"], e["page"], e["corrected_page_text_sha256"]) for e in corrections["entries"]}
     groups = {}
     for k, e in pages.items():
         ai, person = said.get(k, (None, None))
         text = served.get((e["doc_id"], e["source_copy_sha256"], e["page"]))
         if text is None: raise SystemExit(f"PAGE_NOT_IN_LIBRARY: {k}")
         if text != e["corrected_page_text_sha256"]:
-            groups.setdefault((e["doc_id"], e["source_copy_sha256"], SCAN), []).append(e["page"]); continue
+            n = NONE if (e["doc_id"], e["source_copy_sha256"], e["page"], text) in ever else SCAN   # a review of the live text says nothing of this one
+            groups.setdefault((e["doc_id"], e["source_copy_sha256"], n), []).append(e["page"]); continue
         if person == "VERIFIED": continue
         groups.setdefault((e["doc_id"], e["source_copy_sha256"], AI if ai == "VERIFIED" else NONE), []).append(e["page"])
     new = [{"doc_id": d, "sha256": sha, "pages": sorted(ps), "notice": n, "evidence": "derived_text.jsonl: the correction of this page is not in the served text" if n == SCAN else "text_corrections.json: transcribed by an AI model from the page image"}

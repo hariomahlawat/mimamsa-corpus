@@ -81,3 +81,10 @@ def test_a_page_whose_correction_the_library_does_not_serve_is_not_called_a_tran
     assert sorted(r["page"] for r in out["page_restrictions"]) == [1, 2, 3]      # a review of the correction does not free the scanner text
     assert atn.build(out, COR, atn.shown(lines), rev(2, ai=OK, person=OK)) == out
     with pytest.raises(SystemExit, match="PAGE_NOT_IN_LIBRARY"): atn.build(REG, COR, {})
+
+
+def test_an_earlier_transcription_still_served_is_a_transcription_and_unreviewed():
+    new = {**COR["entries"][1], "correction_id": "c2b", "corrected_page_text_sha256": "e" * 64, "supersedes": "c2", "approval": {"state": "APPROVED"}}
+    out = atn.build(REG, {"entries": COR["entries"] + [new]}, SRV, rev(2, ai=OK, person=OK, text="e" * 64))
+    assert told(out)[2] == atn.NONE
+    assert not [n for n in out["page_notices"] if n["notice"] == atn.SCAN]
