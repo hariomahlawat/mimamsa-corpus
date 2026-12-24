@@ -7,6 +7,7 @@
 using System.Text.Json.Nodes;
 using Mimamsa.Core.Research;
 using Mimamsa.Core.Research.Agent;
+using Mimamsa.Core.Statutes;
 
 namespace Mimamsa.Web;
 
@@ -581,6 +582,20 @@ public static partial class Api
                 return GoesOnAfter(Mimamsa.Core.Statutes.ProvisionDossier.Paragraphs(s.Generation.Documents[u.DocId], u), e.Rest?.Text ?? e.Text)
                     ? new { label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}" } : null;
             }
+            // the rest of the provision the shown words stop inside, to be opened under them (exact page text)
+            object? RestOfProvision(EvidenceItem e)
+            {
+                if (provPix is null || e.Kind != EvidenceKind.QUOTATION || s.Generation.Documents.GetValueOrDefault(e.DocId) is not { } d) return null;
+                var (page, end) = e.Rest is { } r ? (r.Page, r.End) : (e.Page, e.End);
+                if (UnitsShown(e) is not { Count: > 0 } shown || ProvisionRemainder.After(d, provPix.Units[shown[^1]], page, end) is not { } x || !x.Parts.All(p => served.MayShow(d.DocId, p.Page))) return null;
+                var u = provPix.Units[shown[^1]];
+                return new
+                {
+                    label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}", more = x.More,
+                    parts = x.Parts.Select(p => new { page = p.Page, start = p.Start, end = p.End, text = d.QuoteText(p.Page, p.Text, p.Start), notices = e.Pages.Contains(p.Page) ? [] : d.NoticesFor([p.Page]),
+                                                      text_quality_flagged = served.Page(d.DocId, d.CopySha, p.Page) is not { TextQualityFlagged: false } }),
+                };
+            }
             object? ProvisionsJson(EvidenceItem e)
             {
                 bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
@@ -603,7 +618,7 @@ public static partial class Api
                     covers = CoversOf(e) is not { } cv ? null : new { text = cv, others = OthersNamed(e.DocId, cv) },
                     opening = e.Opening is not { } eo ? null : new { page = eo.Page, start = eo.Start, end = eo.End, gap = e.OpeningGap, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } od ? od.QuoteText(eo.Page, eo.Text, eo.Start) : eo.Text },
                     rest = e.Rest is not { } er ? null : new { page = er.Page, start = er.Start, end = er.End, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } rd ? rd.QuoteText(er.Page, er.Text, er.Start) : er.Text },
-                    provisions = ProvisionsJson(e), goes_on = GoesOn(e),
+                    provisions = ProvisionsJson(e), goes_on = GoesOn(e), provision_rest = RestOfProvision(e),
                     law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 };
             return Json(new

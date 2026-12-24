@@ -276,6 +276,15 @@ function answerView(r) {
 
 // The shown words end inside their provision, perhaps before a condition or an exception
 const goesOn = (g) => [h("strong", `${g.label} goes on after these words. `), h("a", { href: g.link, onclick: (ev) => ev.stopPropagation() }, "Read all of it")];
+const textQuality = () => h("span.chip.chip-warning", { title: "OCR or low-confidence text: check the original page" }, "Text quality");
+// The rest of the provision, closed until asked for. Nothing in it is picked out or named: limits chosen by their wording misled readers.
+function restOfProvision(e) {
+  const x = e.provision_rest, own = (ev) => ev.stopPropagation(), chars = x.parts.reduce((n, p) => n + p.text.length, 0);
+  return h("details.ask-provision-rest", { onclick: own, onkeydown: own },
+    h("summary", h("strong", `${x.label} goes on after these words.`), ` Read the rest here (${chars.toLocaleString("en-IN")} characters)`),
+    ...x.parts.flatMap((p) => [h("p.muted.small.ask-rest-page", `Page ${p.page} `, p.text_quality_flagged ? textQuality() : null), ...p.notices.map((n) => h("p.small.ask-page-notice", n)), h("blockquote.ask-text", reflow(p.text))]),
+    h("p.small", x.more ? `The text here stops before ${x.label} is known to end. ` : "", h("a", { href: x.link }, `Open the whole of ${x.label}`)));
+}
 
 // The Commander pages, for the officer to choose from. The same line on every answer: a page predicted from the answer was the
 // right one on 57.5% of offers (PREREG_TA), so none is suggested.
@@ -324,7 +333,7 @@ function item(e) {
     e.completeness_not_verified ? h("span.chip", { title: "Quoted from a copy whose completeness has not been verified: text may be missing elsewhere in the document." }, "Completeness not verified") : null,
     e.page_restricted ? h("span.chip.chip-warning", { title: "This page has a recorded text defect, or its text has not been checked: read the original page." }, "Not for quotation") : null,
     ...(e.page_notices || []).map((n) => h("span.chip.chip-warning.ask-page-notice", { title: "About this page of the held copy" }, n)),
-    e.text_quality_flagged ? h("span.chip.chip-warning", { title: "OCR or low-confidence text: check the original page" }, "Text quality") : null,
+    e.text_quality_flagged ? textQuality() : null,
     e.starts_mid_sentence || e.ends_mid_sentence ? h("span.chip", { title: "The excerpt begins or ends mid-sentence" }, "Partial") : null].filter(Boolean);
   const li = h(`li.ask-item.kind-${e.kind}${A.openRef === e.ref ? ".is-open" : ""}`, { id: "ask-" + e.ref, tabindex: "0",
     "aria-label": `${e.ref}: ${e.title}, page ${e.page}. Enter opens it in the reader.`,
@@ -350,10 +359,11 @@ function item(e) {
     h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence && !e.rest ? " …" : "")),
     e.rest ? h("p.muted.small.ask-rest-page", `Continues on page ${e.rest.page}`) : null,
     e.rest ? h("blockquote.ask-text", reflow(e.rest.text) + (e.ends_mid_sentence ? " …" : "")) : null,
-    ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", ...(e.goes_on?.link === v.link ? goesOn(e.goes_on).concat(" · ") : ["More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": "]),
+    e.provision_rest ? restOfProvision(e) : null,
+    ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", ...(!e.provision_rest && e.goes_on?.link === v.link ? goesOn(e.goes_on).concat(" · ") : ["More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": "]),
       [[v.judgments, "judgment citing it", "judgments citing it"], [v.changes, "recorded change", "recorded changes"], [v.related, "related provision", "related provisions"]]
         .filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`).join(" · "))),
-    e.goes_on ? ((e.provisions || []).some((v) => v.link === e.goes_on.link) ? null : h("p.small.ask-continues", ...goesOn(e.goes_on)))
+    e.provision_rest ? null : e.goes_on ? ((e.provisions || []).some((v) => v.link === e.goes_on.link) ? null : h("p.small.ask-continues", ...goesOn(e.goes_on)))
       : e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
   return li;
 }

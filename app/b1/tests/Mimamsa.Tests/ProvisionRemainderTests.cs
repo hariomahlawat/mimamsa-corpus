@@ -1,0 +1,174 @@
+using Mimamsa.Core.Generation;
+using Mimamsa.Core.Search;
+using Mimamsa.Core.Statutes;
+
+namespace Mimamsa.Tests;
+
+/// What a quoted passage leaves out is given back from the held page, word for word. All texts here are made up.
+public class ProvisionRemainderTests
+{
+    const string Filler = "The register is kept in the form printed in the schedule and is open to the officer who keeps it at the office. ";
+    static DocumentRecord Doc(string type, params string[] pages)
+    {
+        var d = new DocumentRecord { DocId = "x", DocType = type, Title = "The Synthetic Act, 2020", Language = "en", CopySha = new string('0', 64), Completeness = "COMPLETE",
+            QuotationAuthorisation = "test", Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        for (int i = 0; i < pages.Length; i++) d.Pages[i + 1] = new PageText(i + 1, pages[i], "pdf_text", false, null);
+        return d;
+    }
+    static ProvisionUnit One => new("x#s1", 0, "x", "The Synthetic Act, 2020", "s", "1", "Appeals", false, 1, 0, new[] { 0 }, false);
+    static ProvisionRest? After(DocumentRecord d, string words, int page = 1) => ProvisionRemainder.After(d, One, page, d.Pages[page].Text.IndexOf(words, StringComparison.Ordinal) + words.Length);
+    static void Exact(DocumentRecord d, ProvisionRest e) => Assert.All(e.Parts, p => Assert.Equal(d.Pages[p.Page].Text[p.Start..p.End], p.Text));
+    static string Text(ProvisionRest e) => string.Join("\n", e.Parts.Select(p => p.Text));
+
+    static string Long(int n = 8) => string.Concat(Enumerable.Repeat(Filler, n));
+    const string Next = "\n\n2. Payment of fees.\u2014A fee is payable unless it is waived.\n";
+
+    [Fact] public void TheRestRunsToTheEndOfTheProvisionAcrossThePage()
+    {
+        var d = Doc("act", "1. Appeals.\u2014(1) An appeal lies to the board. " + Long() + "\n(2) Every appeal shall be made within thirty\n",
+            "days of the order:\nProvided that the board may admit a late appeal for good reason.\n(3) The board sits in the town hall." + Next);
+        var e = After(d, "An appeal lies")!;
+        Exact(d, e); Assert.False(e.More); Assert.Equal([1, 2], e.Parts.Select(p => p.Page));
+        Assert.StartsWith("to the board.", e.Parts[0].Text); Assert.EndsWith("within thirty", e.Parts[0].Text);
+        Assert.StartsWith("days of the order:", e.Parts[1].Text); Assert.EndsWith("town hall.", e.Parts[1].Text);
+    }
+
+    [Fact] public void AnEndedProvisionGivesNothingAndTheNextChaptersTitleIsNotItsText()
+    {
+        var d = Doc("act", "1. Appeals.\u2014An appeal lies to the board. It is heard in public on a day fixed by the board.\nCHAPTER II\nOF FEES" + Next);
+        var e = After(d, "An appeal lies to the board.")!;
+        Exact(d, e); Assert.False(e.More); Assert.Equal("It is heard in public on a day fixed by the board.", Assert.Single(e.Parts).Text);
+        Assert.Null(After(d, "fixed by the board."));
+    }
+
+    [Fact] public void ALongRestStopsAtAStopAndSaysThereIsMore()
+    {
+        var d = Doc("act", "1. Appeals.\u2014An appeal lies to the board. " + Long(80) + Next);
+        var e = After(d, "An appeal lies to the board.")!;
+        Exact(d, e); Assert.True(e.More); Assert.EndsWith(".", Text(e)); Assert.InRange(Text(e).Length, 5000, ProvisionRemainder.RestChars);
+    }
+
+    [Fact] public void NothingIsTakenFromAPageNotForQuotationAndTheReaderIsToldThereMayBeMore()
+    {
+        var d = Doc("act", "1. Appeals.\u2014An appeal lies to the board. " + Long() + "\n", "(2) No appeal lies after ninety days unless the board allows it." + Next);
+        d.RestrictedPages[2] = new PageRestriction("TEXT_DEFECT", "e");
+        var e = After(d, "An appeal lies to the board.")!;
+        Exact(d, e); Assert.All(e.Parts, p => Assert.Equal(1, p.Page)); Assert.True(e.More);
+    }
+
+    [Fact] public void AnAmendmentFootnoteIsNotPartOfTheProvision()
+    {
+        var d = Doc("act", "1. Appeals.\u2014An appeal lies to the board.\n1. Subs. by Act 9 of 2021, s. 4, for \"within ten days, unless the board allows\" (w.e.f. 1-1-2021).\n", Next);
+        Assert.Null(After(d, "An appeal lies to the board."));
+        Assert.Null(After(d, "Act 9 of 2021"));                                       // Codex on PR 198: the quotation ends inside the footnote
+        var over = Doc("act", d.Pages[1].Text, "(i) any sum ordered to be paid for the maintenance of a wife or child." + Next);
+        foreach (var end in new[] { "Act 9 of 2021", "1-1-2021)." })                                   // clause (i) overleaf is still the provision's
+            Assert.Equal("(i) any sum ordered to be paid for the maintenance of a wife or child.", Text(After(over, end)!));
+    }
+
+    // Words of another provision or paper must never stand under this one's name.
+    static DocumentRecord Rules(int upTo, string tail) => Doc("rules", string.Concat(Enumerable.Range(1, upTo).Select(n => $"{n}. Heading of rule {n}.\u2014Words of rule {n}.\n\n")) + tail);
+    static ProvisionUnit Unit(string n) => new("x#r" + n, 0, "x", "x", "r", n, "Appeals", false, 1, 0, new[] { 0 }, false);
+    static ProvisionRest? AfterRule(DocumentRecord d, string n, string words) => ProvisionRemainder.After(d, Unit(n), 1, d.Pages[1].Text.IndexOf(words, StringComparison.Ordinal) + words.Length);
+    const string Later = "Filing is done at the office of the board on any working day.\n";
+
+    [Fact] public void ANumberReadWrongGivesNothing()
+    {
+        var d = Rules(14, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n16. Hearing.\u2014No hearing is held after thirty days.\n\n19. Orders.\u2014An order is signed.\n");
+        Assert.Contains(ProvisionSegmenter.Segment(d).Provisions, p => p.Number == "18" && d.Pages[1].Text[p.Start..p.End].Contains("thirty days"));   // the splitter puts rule 16 under 18
+        Assert.Null(AfterRule(d, "18", "An appeal lies to the board."));
+        // the same when the quotation already stands past the misread heading: what follows is rule 16's, not rule 18's
+        var past = Rules(14, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n16. Hearing.\u2014No hearing is held after thirty days. " + Later + "\n19. Orders.\u2014An order is signed.\n");
+        Assert.Contains(ProvisionSegmenter.Segment(past).Provisions, p => p.Number == "18" && past.Pages[1].Text[p.Start..p.End].Contains("thirty days"));
+        Assert.Null(AfterRule(past, "18", "after thirty days."));
+    }
+
+    // Codex on PR 198: the misplaced heading's number stands alone on its line
+    // Three more ways another provision's words could stand under this one's name, in each case with the quotation before and inside it
+    [Theory]
+    [InlineData("1[18A. Hearing.\u2014No hearing is held after thirty days. ")]     // an inserted section has the same leading number
+    [InlineData("18A. Hearing.\u2014No hearing is held after thirty days. ")]
+    [InlineData("16 Hearing.\u2014No hearing is held after thirty days. ")]         // the scan lost the full stop
+    public void AnUnreadHeadingNeverLendsItsWords(string heading)
+    {
+        string text = "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n" + heading + Later + "\n19. Orders.\u2014An order is signed.\n";
+        var d = Rules(17, text); var sp = ProvisionSegmenter.Segment(d).Provisions.Single(p => p.Number == "18");
+        if (AfterRule(d, "18", "An appeal lies to the board.") is { } e) Assert.DoesNotContain("thirty days", Text(e));
+        if (d.Pages[1].Text[sp.Start..sp.End].Contains("thirty days")) Assert.Null(AfterRule(d, "18", "after thirty days."));
+    }
+
+    [Fact] public void AnAmendingActsOrderIsASectionAndNotAFootnote()
+    {
+        var d = Doc("act", "1. Appeals.\u2014An appeal lies to the board. " + Later + "3. The words \"or sixty days\" shall be omitted.\n", "No hearing is held after thirty days in any case of appeal.\n", Next);
+        var e = After(d, "An appeal lies to the board.")!;
+        Assert.Equal(Later.Trim(), Text(e)); Assert.True(e.More);
+        Assert.Null(After(d, "after thirty days", 2));
+    }
+
+    // Codex on PR 198: operative words can be printed in capitals
+    [Fact] public void CapitalsThatEndAsASentenceStayAndATitleLeftOutIsNotCalledTheEnd()
+    {
+        var said = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + "NO APPEAL LIES AFTER THIRTY DAYS.\n\n19. Orders.\u2014An order is signed.\n");
+        var e = AfterRule(said, "18", "An appeal lies to the board.")!;
+        Assert.EndsWith("NO APPEAL LIES AFTER THIRTY DAYS.", Text(e)); Assert.False(e.More);
+        var title = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + "ORDERS AND RECORDS\n\n19. Orders.\u2014An order is signed.\n");
+        e = AfterRule(title, "18", "An appeal lies to the board.")!;
+        Assert.Equal(Later.Trim(), Text(e)); Assert.True(e.More);
+    }
+
+    [Fact] public void ANumberAloneOnItsLineIsAHeadingTooButAPageNumberIsNot()
+    {
+        var d = Rules(14, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n16\nHearing.\u2014No hearing is held after thirty days. " + Later + "\n19. Orders.\u2014An order is signed.\n");
+        Assert.Contains(ProvisionSegmenter.Segment(d).Provisions, p => p.Number == "18" && d.Pages[1].Text[p.Start..p.End].Contains("thirty days"));
+        Assert.Null(AfterRule(d, "18", "An appeal lies to the board.")); Assert.Null(AfterRule(d, "18", "after thirty days."));
+        var two = Doc("act", "1. Appeals.\u2014An appeal lies to the board and\n", "27\nIt is heard in public. " + Later + Next);
+        Assert.Equal(Later.Trim(), Text(After(two, "It is heard in public.", 2)!));
+    }
+
+    [Fact] public void NumberedNotesAndFootnotesBeforeTheQuotationDoNotHideTheRest()
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board.\nNotes\n1. The form is blue.\n2. The register is green. " + Later + "\n19. Orders.\u2014An order is signed.\n");
+        Assert.Equal(Later.Trim(), Text(AfterRule(d, "18", "The register is green.")!));
+        var two = Doc("act", "1. Appeals.\u2014An appeal lies to the board and\n4. Subs. by Act 9 of 2021, s. 4, for \"court\" (w.e.f. 1-1-2021).\n", "is heard in public. " + Later + Next);
+        Assert.Equal(Later.Trim(), Text(After(two, "is heard in public.", 2)!));
+    }
+
+    [Fact] public void ACommaAfterTheNextNumberStillEndsTheProvision()
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n19, Matters to be attended to.\u2014No matter is heard after thirty days.\n\n20. Diary.\u2014A diary is kept.\n");
+        var e = AfterRule(d, "18", "An appeal lies to the board.")!;
+        Exact(d, e); Assert.DoesNotContain("thirty", Text(e));
+    }
+
+    [Fact] public void AnotherPaperBoundAfterTheLastProvisionIsNotItsText()
+    {
+        var d = Rules(13, "14. Appeals.\u2014An appeal lies to the board. " + Later + "\nTo\nThe Chief of Staff\nNo award is made after thirty days.\n");
+        d.Pages[2] = new PageText(2, "Cadets are paid within sixty days unless the award is refused.\n", "pdf_text", false, null);
+        var e = AfterRule(d, "14", "An appeal lies to the board.")!;
+        Exact(d, e); Assert.True(e.More); Assert.Equal(Later.Trim(), Text(e));
+        // Codex on PR 198: the quotation itself already stands in the letter
+        var inside = Rules(13, "14. Appeals.\u2014An appeal lies to the board. " + Later + "\nTo\nThe Chief of Staff\nNo award is made after thirty days.\n");
+        Assert.Null(AfterRule(inside, "14", "The Chief of Staff"));
+        Assert.Null(ProvisionRemainder.After(d, Unit("14"), 2, 10));                    // a passage on a later page is not known to be Rule 14's
+    }
+
+    [Fact] public void NumberedNotesInsideAProvisionAreReadWhenItsNextNumberFollows()
+    {
+        string notes = "Notes on the filing of appeals\n1. The form is blue.\n2. No appeal is taken after the expiry of thirty days.\n";
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + notes + "\n19. Orders.\u2014An order is signed.\n");
+        var e = AfterRule(d, "18", "An appeal lies to the board.")!;
+        Exact(d, e); Assert.False(e.More); Assert.Contains("thirty days", Text(e)); Assert.DoesNotContain("signed", Text(e));
+        e = AfterRule(d, "18", "The form is blue.")!;                                       // the quotation ends among the notes: the count goes on
+        Exact(d, e); Assert.False(e.More); Assert.StartsWith("2. No appeal", Text(e)); Assert.DoesNotContain("signed", Text(e));
+        var last = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + notes);        // nothing shows that the notes are Rule 18's
+        Assert.DoesNotContain("thirty days", Text(AfterRule(last, "18", "An appeal lies to the board.")!));
+    }
+
+    [Fact] public void PageNumbersAndRunningTitlesAreLeftOut()
+    {
+        string[] pages = ["An appeal lies to the board and\n- 6 -\n", "the board hears it in the town hall. " + Later + "\nCHAPTER II\n\nORDERS\n\nOrders and their form\n" + Next, "Third.\n", "Fourth.\n", "Fifth.\n"];
+        var d = Doc("act", pages.Select((x, i) => $"{i + 30}\n \nSynthetic Rules, Part II\n \n" + (i == 0 ? "1. Appeals.\u2014" : "") + x).ToArray());
+        var e = After(d, "lies to the board")!;
+        Exact(d, e); Assert.Equal("and", e.Parts[0].Text); Assert.StartsWith("the board hears", e.Parts[1].Text); Assert.EndsWith("working day.", e.Parts[1].Text);
+    }
+}

@@ -596,6 +596,8 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
 .ask-item-head .ref { color: var(--fg-muted); font-size: var(--size-xs); flex: none; }
 .ask-title { font-weight: 600; color: var(--accent-interactive); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .ask-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; font-size: var(--size-xs); color: var(--fg-secondary); margin: 2px 0 var(--space-2); }
+.ask-provision-rest { margin: 8px 0; }
+.ask-provision-rest > summary { cursor: pointer; max-width: 72ch; }
 .ask-text { margin: 0; font-family: var(--font-reading); font-size: var(--size-reading); line-height: 1.55; color: var(--fg-primary); white-space: pre-line; max-width: 72ch; }
 .chip-quotation { background: var(--prov-quotation-bg); color: var(--prov-quotation-fg); border-color: var(--prov-quotation-rule); }
 .ask-nocontrary { margin: 0 0 var(--space-4); }
