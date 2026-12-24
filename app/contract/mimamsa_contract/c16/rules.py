@@ -234,6 +234,8 @@ KIND_NAMESPACE = {
     "KNOWLEDGE_ROWS": ("accelerators/rows/",), "GRAPH": ("accelerators/graph/",), "LEXICAL_INDEX": ("accelerators/search-index/",),
     "TEXT_STORE": ("accelerators/text-store/",), "VECTOR_PACK": ("accelerators/vectors/",), "MODEL_FILE": ("models/",),
     "RULE_PACK": ("rule-packs/",),
+    "QUOTATION_REGISTER": ("quotation-register/",), "RESEARCH_PROFILE": ("research-profile/",),
+    "PROVISION_MEANING_PACK": ("accelerators/provision-meaning/",),
 }
 RESERVED = ("sessions/", "agent/", "private/", "workflows/", "claims/", "policy/", "site/", "exclusions/", "activation-log/")
 KNOWLEDGE_KINDS = ("ORIGINALS", "TEXT_DERIVATIVES", "RECORDS", "RESEARCH_AIDS", "INTEGRITY_REGISTER", "ADMISSION_REGISTER",
@@ -243,6 +245,9 @@ CHEAP_KINDS = ("KNOWLEDGE_ROWS", "GRAPH", "LEXICAL_INDEX", "TEXT_STORE")
 # C07-R1: mandatory payloads versus legitimately empty kinds
 MANDATORY_KINDS = ("ORIGINALS", "TEXT_DERIVATIVES", "RECORDS", "INTEGRITY_REGISTER", "ADMISSION_REGISTER")
 OPTIONAL_EMPTY_KINDS = ("RESEARCH_AIDS",)
+# 2.2: what an evaluated product adds to a knowledge release. Each is shipped, unchanged from the base, or not part of the
+# release; none is ever built on site or left out as a degradation, because its absence would look like normal service.
+PRODUCT_KINDS = ("QUOTATION_REGISTER", "RESEARCH_PROFILE", "PROVISION_MEANING_PACK")
 
 
 def _release_manifest(m, ledger=0):
@@ -280,6 +285,17 @@ def _release_manifest(m, ledger=0):
         out.append(_e("KR_ACCOUNTING", "a component kind is accounted more than once"))
     shipped = {c["kind"] for c in comps}
     expected = KNOWLEDGE_KINDS if m["release_class"] == "KNOWLEDGE" else ("MODEL_FILE", "VECTOR_PACK", "RULE_PACK")
+    minor = int(m["contract"].rsplit(".", 1)[1])
+    if minor >= 2 and m["release_class"] == "KNOWLEDGE":
+        expected += PRODUCT_KINDS
+    for k in PRODUCT_KINDS:
+        if minor < 2 and (k in shipped or k in akinds):
+            out.append(_e("KR_CONTRACT_MINOR", f"{k} needs mimamsa-corpus-contract/2.2"))
+        if sum(c["kind"] == k for c in comps) > 1:
+            out.append(_e("KR_PRODUCT_COMPONENT", f"a release carries at most one {k}"))
+    for a in acct:
+        if a["kind"] in PRODUCT_KINDS and a["status"] not in ("SHIPPED", "UNCHANGED_FROM_BASE", "NOT_APPLICABLE"):
+            out.append(_e("KR_PRODUCT_COMPONENT", f"{a['kind']} is shipped, unchanged or not part of the release; never built on site or omitted as degraded"))
     for k in expected:
         if k not in akinds:
             out.append(_e("KR_ACCOUNTING", f"no accounting entry for {k}"))
@@ -304,7 +320,7 @@ def _release_manifest(m, ledger=0):
                 out.append(_e("KR_MANDATORY_COMPONENT", f"{k} is mandatory in every knowledge release"))
         # legitimately empty kinds may be NOT_APPLICABLE; accelerators may not (they are shipped, built or degraded)
         for k, st in status.items():
-            if st == "NOT_APPLICABLE" and k not in OPTIONAL_EMPTY_KINDS and not (k == "VECTOR_PACK" and not semantic):
+            if st == "NOT_APPLICABLE" and k not in OPTIONAL_EMPTY_KINDS + PRODUCT_KINDS and not (k == "VECTOR_PACK" and not semantic):
                 out.append(_e("KR_ACCOUNTING", f"{k} cannot be NOT_APPLICABLE in a knowledge release"))
         if delta is False and any(st == "UNCHANGED_FROM_BASE" for st in status.values()):
             out.append(_e("KR_ACCOUNTING", "a full-transport release cannot rely on a base"))
@@ -324,7 +340,7 @@ def _release_manifest(m, ledger=0):
     elif not degraded:
         out.append(_e("KR_ACCOUNTING", "a degraded service level is declared but nothing is accounted as degraded"))
     for c in comps:
-        if c["kind"] == "VECTOR_PACK" and m["release_class"] == "KNOWLEDGE" and c["model_sha256"] not in models:
+        if c["kind"] in ("VECTOR_PACK", "PROVISION_MEANING_PACK") and m["release_class"] == "KNOWLEDGE" and c["model_sha256"] not in models:
             out.append(_e("KR_MODEL_NOT_REQUIRED", "a vector pack names a model the release does not require"))
     graph = next((a["status"] for a in acct if a["kind"] == "GRAPH"), None)
     gr = m["heavy_compute_on_site"]["graph_rebuild"]

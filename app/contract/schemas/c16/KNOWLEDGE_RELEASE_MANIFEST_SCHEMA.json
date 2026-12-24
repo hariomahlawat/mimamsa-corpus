@@ -512,7 +512,7 @@
   ],
   "$defs": {
     "component_kind": {
-      "description": "ORIGINALS: vault objects (add-only). TEXT_DERIVATIVES: [[page N]] derived text. RECORDS: canonical JSONL (v1 and C16). RESEARCH_AIDS: signed research JSONL. INTEGRITY_REGISTER, ADMISSION_REGISTER: authoritative registers. KNOWLEDGE_ROWS: allowlisted table rows for the knowledge schema, loaded by application code (replaces any PostgreSQL archive). GRAPH: graph nodes/edges. LEXICAL_INDEX: ADR-0007 store. TEXT_STORE: ADR-0008 store (mimamsa-text-store/1). VECTOR_PACK: MIMVEC01 vectors for one model. MODEL_FILE, RULE_PACK: intelligence releases only.",
+      "description": "ORIGINALS: vault objects (add-only). TEXT_DERIVATIVES: [[page N]] derived text. RECORDS: canonical JSONL (v1 and C16). RESEARCH_AIDS: signed research JSONL. INTEGRITY_REGISTER, ADMISSION_REGISTER: authoritative registers. KNOWLEDGE_ROWS: allowlisted table rows for the knowledge schema, loaded by application code (replaces any PostgreSQL archive). GRAPH: graph nodes/edges. LEXICAL_INDEX: ADR-0007 store. TEXT_STORE: ADR-0008 store (mimamsa-text-store/1). VECTOR_PACK: MIMVEC01 vectors for one model. MODEL_FILE, RULE_PACK: intelligence releases only. Contract 2.2, optional, knowledge releases only: QUOTATION_REGISTER: the source-pinned register of which copies and pages may be quoted. RESEARCH_PROFILE: one retrieval profile with the data tables it pins. PROVISION_MEANING_PACK: vectors for search by meaning over provisions.",
       "enum": [
         "ORIGINALS",
         "TEXT_DERIVATIVES",
@@ -526,7 +526,10 @@
         "TEXT_STORE",
         "VECTOR_PACK",
         "MODEL_FILE",
-        "RULE_PACK"
+        "RULE_PACK",
+        "QUOTATION_REGISTER",
+        "RESEARCH_PROFILE",
+        "PROVISION_MEANING_PACK"
       ]
     },
     "file_entry": {
@@ -720,7 +723,10 @@
               "SAMPLED_REBUILD_PARITY",
               "RESTRICTED_REGISTER",
               "CONTRACT_VALIDATION",
-              "ONNX_LOAD_SELFTEST"
+              "ONNX_LOAD_SELFTEST",
+              "REGISTER_BOUND_TO_COPIES",
+              "PROFILE_SETTINGS_CLOSED",
+              "PROFILE_TABLES_BOUND"
             ]
           }
         },
@@ -736,6 +742,17 @@
             "REFUSE_RELEASE",
             null
           ]
+        },
+        "not_applied": {
+          "description": "QUOTATION_REGISTER (2.2): how many entries the application refuses to apply to this generation, by reason. Recounted at activation; any difference refuses the release.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
         }
       },
       "allOf": [
@@ -1109,6 +1126,181 @@
                 "contains": {
                   "const": "ONNX_LOAD_SELFTEST"
                 }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "QUOTATION_REGISTER"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "not_applied",
+              "fallback"
+            ],
+            "properties": {
+              "format": {
+                "enum": [
+                  "mimamsa-quotation-policy/1",
+                  "mimamsa-quotation-policy/2"
+                ]
+              },
+              "authority": {
+                "const": "AUTHORITATIVE"
+              },
+              "transport": {
+                "const": "FULL"
+              },
+              "fallback": {
+                "const": "REFUSE_RELEASE"
+              },
+              "files": {
+                "maxItems": 1
+              },
+              "verify": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "const": "SHA256_EACH_FILE"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "RESULT_DIGEST"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "RESTRICTED_REGISTER"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "REGISTER_BOUND_TO_COPIES"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "RESEARCH_PROFILE"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fallback"
+            ],
+            "properties": {
+              "format": {
+                "const": "mimamsa-research-profile/1"
+              },
+              "authority": {
+                "const": "AUTHORITATIVE"
+              },
+              "transport": {
+                "const": "FULL"
+              },
+              "fallback": {
+                "const": "REFUSE_RELEASE"
+              },
+              "verify": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "const": "SHA256_EACH_FILE"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "RESULT_DIGEST"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "PROFILE_SETTINGS_CLOSED"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "PROFILE_TABLES_BOUND"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROVISION_MEANING_PACK"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "model_sha256"
+            ],
+            "properties": {
+              "model_sha256": {
+                "type": "string"
+              },
+              "authority": {
+                "const": "ACCELERATOR"
+              },
+              "transport": {
+                "const": "FULL"
+              },
+              "fallback": {
+                "const": "SERVE_LEXICAL_ONLY"
+              },
+              "verify": {
+                "allOf": [
+                  {
+                    "contains": {
+                      "const": "VECTOR_TRAILER"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "VECTOR_KEYS_RECOMPUTED"
+                    }
+                  },
+                  {
+                    "contains": {
+                      "const": "VECTOR_SPOT_REEMBED"
+                    }
+                  }
+                ]
+              },
+              "format": {
+                "const": "MIMVEC01"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "not_applied"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "QUOTATION_REGISTER"
               }
             }
           }

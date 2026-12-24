@@ -7,9 +7,9 @@
   "additionalProperties": false,
   "required": ["contract", "record_kind", "kind", "checks", "on_failure", "site_embedding"],
   "properties": {
-    "contract": {"const": "mimamsa-corpus-contract/2.1"},
+    "contract": {"enum": ["mimamsa-corpus-contract/2.1", "mimamsa-corpus-contract/2.2"]},
     "record_kind": {"const": "component_verification_contract"},
-    "kind": {"enum": ["KNOWLEDGE_ROWS", "TEXT_STORE", "LEXICAL_INDEX", "VECTOR_PACK", "GRAPH"]},
+    "kind": {"enum": ["KNOWLEDGE_ROWS", "TEXT_STORE", "LEXICAL_INDEX", "VECTOR_PACK", "GRAPH", "PROVISION_MEANING_PACK"]},
     "checks": {
       "type": "array", "minItems": 1,
       "items": {"type": "object", "additionalProperties": false, "required": ["check_id", "verifies", "method", "sample"],
@@ -32,6 +32,7 @@
     "site_embedding": {"description": "Whether failure may embed passages on site. Always NEVER for an ordinary deployment.", "const": "NEVER"}
   },
   "allOf": [
-    {"if": {"properties": {"kind": {"const": "VECTOR_PACK"}}}, "then": {"properties": {"on_failure": {"const": "SERVE_LEXICAL_ONLY"}}}, "else": {"properties": {"on_failure": {"const": "REBUILD_LOCALLY_CHEAP"}}}}
+    {"if": {"properties": {"kind": {"const": "PROVISION_MEANING_PACK"}}}, "then": {"properties": {"contract": {"const": "mimamsa-corpus-contract/2.2"}}}},
+    {"if": {"properties": {"kind": {"enum": ["VECTOR_PACK", "PROVISION_MEANING_PACK"]}}}, "then": {"properties": {"on_failure": {"const": "SERVE_LEXICAL_ONLY"}}}, "else": {"properties": {"on_failure": {"const": "REBUILD_LOCALLY_CHEAP"}}}}
   ]
 }
