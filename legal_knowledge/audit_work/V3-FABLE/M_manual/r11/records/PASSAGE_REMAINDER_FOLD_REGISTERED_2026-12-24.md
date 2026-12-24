@@ -54,3 +54,21 @@ I read the code and asked 240 questions within four minutes as one user on a fre
 
 Not seen by me: the refusal when no pack can be issued. It needs 10,000 packs. The repository's route tests cover it with lowered limits; I read them and did not run them.
 The gap itself is in the owner's present build and in RC-3 (reported by Opus from the code). RC-3 was not touched.
+
+# Correction: mark 2 was NOT fully met on 4fea37dd
+Codex found that a fold can carry the wrong provision's name when the splitter puts two provisions under one number. My checker looked for another heading only after the passage, so it could not see this. A new check (fold_startcheck.py) looks from the named provision's own heading to the end of the passage.
+- On my run of 4fea37dd it finds **one wrong fold of 352**: words of regulation 89 of the 2008 Pension Regulations, Part II (page 80) under "Regulation 86". I had recorded this mark as met. That was wrong.
+
+## The corrected, joined version (2f3b656b: fold and safety fix together): all four marks met
+| Mark | Result on the 80 questions |
+| --- | --- |
+| 1. Nothing else changes | 80 of 80 replies the same as before, leaving out the folds; 80 of 80 with a pack |
+| 2. No words or name of another provision | none found, by either check, in 348 folds |
+| 3. Exact text, nothing restricted | 409 of 409 parts in the main lists; none restricted |
+| 4. Critical word groups in the fold | 31 of 44 |
+
+Four folds went: the wrong one, and three correct ones (regulation 541, rule 43 of the Tribunal's Procedure Rules, section 22 of the Tribunal Act). Losing a correct fold is the safer error; the old line with its link stays.
+The added check of printed texts beside the answer (change of criminal codes) was read in the code. Five of the 80 answers carry such a text and are unchanged.
+
+## Older fault, still open: wrong numbers in the lines under a passage
+Both lines, "goes on after these words" and "more on", take their number from the same splitter. My check finds **two wrong names in 366 "goes on" lines**, both in the 2008 Pension Regulations, Part II: 12(b) called 11 (page 16) and 89(f) called 86 (page 80). Opus found the same fault on pages 15, 19 and 64. It is in the owner's present build. The quoted words are right; the number is not. The check only sees a nearby higher number, so it may miss others.
