@@ -41,3 +41,16 @@ Not caused by this change; in the code since 15 December.
 **The safety gap is confirmed by this restart:** same build, same questions; only the count of earlier questions differed.
 
 **Known gap in the fold:** Rule 9 of the 2008 Entitlement Rules gets none where two rules touch the stored passage (found by Opus). To be measured separately.
+
+# The safety gap: fix checked (2a65b0d5, PR 202), 24 December
+I read the code and asked 240 questions within four minutes as one user on a fresh server (three streams at once).
+
+| Check | Result |
+| --- | --- |
+| Answers with an evidence pack | 240 of 240, the 40 past the old limit included |
+| Replies the same as the correct run before it (leaving out the fold, which this branch lacks) | 240 of 240 |
+| Labels | 765 "Partial", 36 "Text quality": three times the correct counts |
+| Withheld by mistake | 0 |
+
+Not seen by me: the refusal when no pack can be issued. It needs 10,000 packs. The repository's route tests cover it with lowered limits; I read them and did not run them.
+The gap itself is in the owner's present build and in RC-3 (reported by Opus from the code). RC-3 was not touched.
