@@ -159,11 +159,12 @@ public static partial class ProvisionRemainder
     {
         string t = left.Text; int stop = NextPart().Match(t) is { Success: true } part ? part.Index : t.Length;
         while (true)
-        {   // the title of the next chapter or part, printed in capitals, is not this provision's
+        {   // the title of the next group of provisions, printed in capitals, is not this provision's. Words in capitals that end as a sentence
+            // does stay; and since a line without a full stop can still be the provision's own, leaving one out is never said to be the end.
             while (stop > 0 && char.IsWhiteSpace(t[stop - 1])) stop--;
             int line = stop == 0 ? 0 : t.LastIndexOf('\n', stop - 1) + 1; var last = t[line..stop];
-            if (stop == 0 || last.Count(char.IsLetter) < 4 || last.Any(char.IsLower)) break;
-            stop = line;
+            if (stop == 0 || last.Count(char.IsLetter) < 4 || last.Any(char.IsLower) || last.TrimEnd()[^1] is '.' or ';' or ':' or ',') break;
+            stop = line; ended = false;
         }
         t = t[..stop];
         if (t.Count(char.IsLetterOrDigit) <= 25) return null;

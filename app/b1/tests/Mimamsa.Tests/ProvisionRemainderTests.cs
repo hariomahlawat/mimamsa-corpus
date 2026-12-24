@@ -109,6 +109,17 @@ public class ProvisionRemainderTests
     }
 
     // Codex on PR 198: the misplaced heading's number stands alone on its line
+    // Codex on PR 198: operative words can be printed in capitals
+    [Fact] public void CapitalsThatEndAsASentenceStayAndATitleLeftOutIsNotCalledTheEnd()
+    {
+        var said = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + "NO APPEAL LIES AFTER THIRTY DAYS.\n\n19. Orders.\u2014An order is signed.\n");
+        var e = AfterRule(said, "18", "An appeal lies to the board.")!;
+        Assert.EndsWith("NO APPEAL LIES AFTER THIRTY DAYS.", Text(e)); Assert.False(e.More);
+        var title = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + "ORDERS AND RECORDS\n\n19. Orders.\u2014An order is signed.\n");
+        e = AfterRule(title, "18", "An appeal lies to the board.")!;
+        Assert.Equal(Later.Trim(), Text(e)); Assert.True(e.More);
+    }
+
     [Fact] public void ANumberAloneOnItsLineIsAHeadingTooButAPageNumberIsNot()
     {
         var d = Rules(14, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n16\nHearing.\u2014No hearing is held after thirty days. " + Later + "\n19. Orders.\u2014An order is signed.\n");
