@@ -116,6 +116,8 @@ public class InstrumentNamesTests
     [InlineData("section 39 of the Army Act (Pakistan)", "Army Act (Pakistan)")]
     [InlineData("section 39 of the Army Act, Pakistan", "Army Act, Pakistan")]
     [InlineData("pakistan army act section 39", "pakistan army act")]
+    [InlineData("section 39 of the Army Act of Bangladesh 1952", "Army Act of Bangladesh")]
+    [InlineData("rule 22 of the Army Rules of Nepal 1954", "Army Rules of Nepal")]
     [InlineData("section 40 of the UK Army Act", "UK Army Act")]
     [InlineData("section 304 of the Penal Code of Pakistan", "Penal Code of Pakistan")]
     [InlineData("rule 22 of the Territorial Army Rules", "Territorial Army Rules")]

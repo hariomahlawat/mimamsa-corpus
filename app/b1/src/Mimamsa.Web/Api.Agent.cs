@@ -208,6 +208,11 @@ public static partial class Api
             if (o.InstrumentTitle is not null) titles.Add(o.InstrumentTitle);
             void Say(string message, string? link) { if (done.Add("?" + o.Label + name.Phrase + string.Join(' ', o.InstrumentWords))) missing.Add(new(o.Label, message, link)); }
             string Held() => string.Join("; ", name.Docs.Select(d => d.Title ?? d.DocId).Distinct().Take(6));
+            void ReadAs(string held)
+            {
+                string said = $"“{name.Phrase}” is read as {held}. If you meant another instrument, give its full name and year.";
+                if (!readAs.Contains(said)) readAs.Add(said);
+            }
             string DocLink() => $"/d/{Uri.EscapeDataString(name.Docs[0].DocId)}";
             if (name.Neighbours && name.Docs.Count > 0 && (o.Word == "Section") != (name.Docs[0].DocType == "act"))   // "section 45 of the X Act and rule 22": which Rules is not said
             {
@@ -232,11 +237,7 @@ public static partial class Api
                 case Mimamsa.Core.Search.InstrumentNames.Fit.Held:
                 {
                     titles.Add(name.Phrase);
-                    if (name.Unexplained)
-                    {
-                        string said = $"“{name.Phrase}” is read as {Held()}, the instrument of that name held here. If you meant another one, give its full name and year.";
-                        if (!readAs.Contains(said)) readAs.Add(said);
-                    }
+                    if (name.Unexplained) ReadAs(Held());
                     var at = pix.Units.Where(u => u.Number.Equals(o.Number, StringComparison.OrdinalIgnoreCase) && name.Docs.Any(d => d.DocId == u.DocId))
                                       .OrderBy(u => o.Units.Any(x => x.Id == u.Id) ? 0 : 1).ThenBy(u => Mimamsa.Core.Legal.LegalIdentifierResolver.PrimaryRank(s.Generation.Documents[u.DocId])).ThenBy(u => u.DocId, StringComparer.Ordinal).ToList();
                     string want = o.Word == "Section" ? "s" : o.Word == "Rule" ? "r" : "para";
@@ -261,6 +262,8 @@ public static partial class Api
             if (found.First is not null)
             {
                 foreach (var u in choice) done.Add(u.Id);
+                // found from the words alone, while the name as written fits no title: said, never silent
+                if (name.Fit == Mimamsa.Core.Search.InstrumentNames.Fit.None && name.Phrase.Length > 0) ReadAs(found.Unit.DocTitle);
                 if (shown.Count < NamedShown) shown.Add(new AskedProvision(found.First, found.At.Start, found.At.End, found.At.GoesOn, found.At.NextEnd));
                 else missing.Add(new(o.Label, $"{o.Label} of {found.Unit.DocTitle} is held here but is not quoted: only the first {NamedShown} provisions named are.", ProvisionPage(found.Unit)));
                 continue;

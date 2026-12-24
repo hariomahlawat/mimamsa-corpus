@@ -130,15 +130,14 @@ public sealed class InstrumentNames
         int from = end + after.Length;
         // "section 39 and the X Rules rule 22": what follows "and" belongs to the next reference
         var tail = Regex.IsMatch(question[end..nextStart], @"^\s*,?\s*(?:and|or|&)\s", RegexOptions.IgnoreCase) ? [] : Tokens(question, from, nextStart, false);
-        var best = Best(question, Enumerable.Range(1, tail.Count).Reverse().Where(n => n == tail.Count || MayDrop(question, tail, n)).Select(n => (tail[0].Start, tail[n - 1].End, Extra.None)), from, nextStart);
+        var best = Best(question, Enumerable.Range(1, tail.Count).Reverse().Select(n => (tail[0].Start, tail[n - 1].End, n == tail.Count || MayDrop(question, tail, n) ? Extra.None : Extra.Another)), from, nextStart);
         // "X Act section 39, X Rules rule 22": the name after the comma leads to the next reference, when section 39 has one before it
         bool leads = tail.Count > 0 && nextStart < question.Length && !Regex.IsMatch(after.Value, @"\b(?:of|under|in)\b", RegexOptions.IgnoreCase) && string.IsNullOrWhiteSpace(question[tail[^1].End..nextStart]);
         if (!leads && best is { Fit: not Fit.None }) return best;
         nextStart = Math.Max(nextStart, end);
         var lead = Tokens(question, previousEnd, start, true);
         bool shared = previousEnd > 0 && Regex.IsMatch(question[previousEnd..start], @"(?:\band|\bor|&|,)\s*$", RegexOptions.IgnoreCase);   // the words before belong to the reference before
-        var before = Best(question, Enumerable.Range(0, lead.Count).Select(n => (lead[n].Start, lead[^1].End, n == 0 ? Extra.None : Before(question, lead[0].Start, lead[n].Start)))
-            .Where(f => f.Item3 != Extra.Another), previousEnd, start);
+        var before = Best(question, Enumerable.Range(0, lead.Count).Select(n => (lead[n].Start, lead[^1].End, n == 0 ? Extra.None : Before(question, lead[0].Start, lead[n].Start))), previousEnd, start);
         if (leads && shared && best is { Fit: not Fit.None }) return best;
         return before is { Fit: not Fit.None } ? before with { Neighbours = shared } : best ?? before ?? new(Fit.None, [], "");
     }
@@ -151,6 +150,7 @@ public sealed class InstrumentNames
         {
             string name = question[f.Start..f.End].Trim(' ', ',', '\n', '\r'); var m = Fits(name);
             if (m.Fit is Fit.Held or Fit.Differs or Fit.Several && AnotherIn(question, f.Start, f.End, from, to, name, m) is { } another) m = new(Fit.Other, m.Docs, another);
+            else if (f.Before == Extra.Another) continue;      // a year, part or volume would be left off: looked at only for "the X Act of Pakistan 1952"
             // words that may belong to the name: only the whole title is read past them ("X Tribunal Act" is not short for a held "Y Tribunal Act")
             else if (f.Before == Extra.Unexplained)
             {
