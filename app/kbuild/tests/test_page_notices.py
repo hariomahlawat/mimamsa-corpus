@@ -40,4 +40,9 @@ def test_faulty_notices_are_refused(change, code):
 def test_the_kept_notices_are_well_formed():
     n = json.loads((REPO / "config" / "quotation" / "two_language_page_notices.json").read_bytes())
     reg = {"document_authorisations": [{"doc_id": x["doc_id"], "sha256": x["sha256"]} for x in n["page_notices"]], "page_notices": []}
-    assert [len(x["pages"]) for x in tool.build(reg, n)["page_notices"]] == [22, 3]
+    assert [len(x["pages"]) for x in tool.build(reg, n)["page_notices"]] == [22, 2, 1, 1]
+
+
+def test_a_register_without_notices_gets_its_first():
+    reg = {k: v for k, v in REG.items() if k != "page_notices"}
+    assert [x["pages"] for x in tool.build(reg, _n())["page_notices"]] == [[1, 2, 6]]

@@ -5,8 +5,8 @@
   {"doc_id": "rules-aft-procedure-rules-2008", "sha256": "590cf7cd393564eacab37566d605357662429f900ea58a96f0ce0e5bb0e0e317", "page_ranges": [[1, 22]],
    "notice": "This page is the Hindi text of the Rules, which the scanner could not read: the words shown here are not usable. The English text of the same Rules begins on page 23.",
    "evidence": "page images 1 to 24 looked at; page 23 holds the end of the Hindi text and the beginning of the English notification S.R.O. 26(E)"},
-  {"doc_id": "rules-aft-procedure-investigation-rules-2008", "sha256": "9565ce774a1fd1fb0d1e6da829d3af0acca8b346918ed1204025e3b59a4f8641", "page_ranges": [[1, 2], [6, 6]],
-   "notice": "This page is the Hindi text of the Rules, which the scanner could not read: the words shown here are not usable. The English text is on pages 3 to 5 and 7.",
-   "evidence": "page images 1 to 7 looked at"}
+  {"doc_id": "rules-aft-procedure-investigation-rules-2008", "sha256": "9565ce774a1fd1fb0d1e6da829d3af0acca8b346918ed1204025e3b59a4f8641", "page_ranges": [[1, 2]], "notice": "This page is the Hindi text of the Rules, which the scanner could not read: the words shown here are not usable. The English text is on pages 3 to 5.", "evidence": "page images 1 to 7 looked at"},
+  {"doc_id": "rules-aft-procedure-investigation-rules-2008", "sha256": "9565ce774a1fd1fb0d1e6da829d3af0acca8b346918ed1204025e3b59a4f8641", "page_ranges": [[6, 6]], "notice": "This page is Hindi text which the scanner could not read: the words shown here are not usable. It belongs to separate rules on the Selection Committee for Tribunal Members, whose English text is on page 7.", "evidence": "page images 5 to 7 looked at: both pages are headed Selection Committee; S.R.O. 65 begins at the foot of page 5"},
+  {"doc_id": "rules-aft-procedure-investigation-rules-2008", "sha256": "9565ce774a1fd1fb0d1e6da829d3af0acca8b346918ed1204025e3b59a4f8641", "page_ranges": [[7, 7]], "notice": "This page is not part of the Investigation Rules. It is the English text of separate rules, printed in the same Gazette, on the Selection Committee for Tribunal Members. Their number, title and rule 1 are not on the held pages in English.", "evidence": "page images 5 to 7 looked at"}
  ]
 }

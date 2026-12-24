@@ -11,8 +11,9 @@ from pathlib import Path
 
 def build(register, notices):
     if notices.get("format") != "mimamsa-page-notices/1": raise SystemExit("NOTICES_FORMAT")
-    held = {(a["doc_id"], a["sha256"]) for a in register["document_authorisations"]} | {(n["doc_id"], n["sha256"]) for n in register["page_notices"]}
-    said = {(n["doc_id"], n["sha256"], p, n["notice"]) for n in register["page_notices"] for p in n["pages"]}
+    there = register.get("page_notices", [])   # a register may have none yet
+    held = {(a["doc_id"], a["sha256"]) for a in register["document_authorisations"]} | {(n["doc_id"], n["sha256"]) for n in there}
+    said = {(n["doc_id"], n["sha256"], p, n["notice"]) for n in there for p in n["pages"]}
     out = []
     for n in notices["page_notices"]:
         k = (n["doc_id"], n["sha256"])
@@ -23,7 +24,7 @@ def build(register, notices):
         if any((*k, p, n["notice"]) in said for p in pages): raise SystemExit(f"ALREADY_THERE: {k[0]}")
         out.append({"doc_id": k[0], "sha256": k[1], "pages": pages, "notice": n["notice"], "evidence": n["evidence"]})
     # first, so that it is read before the general notice on scanner text
-    return {**register, "page_notices": out + register["page_notices"]}
+    return {**register, "page_notices": out + there}
 
 
 if __name__ == "__main__":
