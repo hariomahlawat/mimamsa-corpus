@@ -32,3 +32,5 @@ Group A, Group C, Accounts, Salary, Financial Powers, UPSC and Inter-Services ru
 3. Repeat this script on every library build: a provision's page must not be classed unreadable.
 
 **Limits.** A page that mixes both languages can pass as English. Bad digits in good words are not detected. Counts of lost rules rest on headings found by pattern.
+
+**Correction, 25 December.** Page 7 of the Investigation Rules file does not belong to those Rules: the engineer found that it is the English end of S.R.O. 65 (appointment of the Vice-Chairperson and Members), whose Hindi title stands at the foot of page 5. This diagnostic had taken it as part of the Investigation Rules.
