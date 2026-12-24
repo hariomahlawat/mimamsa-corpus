@@ -483,6 +483,7 @@ public sealed partial class ResearchAgent
             }
         }
         // the provisions the question names, from their opening words; added to what was chosen above, never in its place
+        var askedUnits = new List<ProposedUnit>();
         var asked = new List<(string Id, AskedProvision N, AgentDoc D, int To, bool More, string Text, EvidenceRest? Over, bool OverMore)>();
         foreach (var n in _o.NamedProvisions?.Invoke(question) ?? [])
         {
@@ -498,11 +499,13 @@ public sealed partial class ResearchAgent
             var nid = "n" + asked.Count;
             asked.Add((nid, n, d, to, more, page[n.Start..to], over, overMore));
             if (!d.Quotable || d.RestrictedPages?.Contains(n.First.Page) == true) continue;
-            units.Add(new ProposedUnit(nid, UnitKind.SOURCE_QUOTATION, page[n.Start..to], new QuoteAnchor(d.DocId, d.CopySha, n.First.Page, n.Start, to)));
-            if (over is not null) units.Add(new ProposedUnit(nid + "+", UnitKind.SOURCE_QUOTATION, over.Text, new QuoteAnchor(d.DocId, d.CopySha, over.Page, over.Start, over.End)));
+            askedUnits.Add(new ProposedUnit(nid, UnitKind.SOURCE_QUOTATION, page[n.Start..to], new QuoteAnchor(d.DocId, d.CopySha, n.First.Page, n.Start, to)));
+            if (over is not null) askedUnits.Add(new ProposedUnit(nid + "+", UnitKind.SOURCE_QUOTATION, over.Text, new QuoteAnchor(d.DocId, d.CopySha, over.Page, over.Start, over.End)));
         }
-        var outcome = units.Count > 0 ? _verifier.Verify(ctx, units) : new VerificationOutcome([], null, null, null);
+        var (sent, within) = NamedFirst(askedUnits, units);
+        var outcome = sent.Count > 0 ? _verifier.Verify(ctx, sent) : new VerificationOutcome([], null, null, null);
         var ok = outcome.Units.Where(u => u.Verdict == UnitVerdict.ACCEPTED).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
+        foreach (var (id, by) in within) if (ok.Contains(by)) ok.Add(id);
         var evidence = new List<EvidenceItem>();
         foreach (var pr in proposals.Where(x => ok.Contains(x.id)))
         {
@@ -608,6 +611,16 @@ public sealed partial class ResearchAgent
     }
 
     /// The named provisions, then the other items; an item whose words a named provision already shows is not shown twice.
+    /// The verifier's limit on quoted text is spent in this order: the named provisions first, and nothing that stands in one of them again
+    /// (Within: that passage and the named one it stands in, whose verdict it takes).
+    public static (IReadOnlyList<ProposedUnit> Sent, IReadOnlyDictionary<string, string> Within) NamedFirst(IReadOnlyList<ProposedUnit> named, IReadOnlyList<ProposedUnit> chosen)
+    {
+        var within = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var u in chosen)
+            if (u.Anchor is { } b && named.FirstOrDefault(n => n.Anchor is { } a && a.DocId == b.DocId && a.CopySha256 == b.CopySha256 && a.Page == b.Page && a.Start <= b.Start && b.End <= a.End) is { } n1)
+                within[u.Id] = n1.Id;
+        return ([.. named, .. chosen.Where(u => !within.ContainsKey(u.Id))], within);
+    }
     public static IReadOnlyList<EvidenceItem> PutFirst(IReadOnlyList<EvidenceItem> named, IReadOnlyList<EvidenceItem> others) =>
         [.. named, .. others.Where(x => !named.Any(n => n.DocId == x.DocId && Shows(n, x)))];
     /// All of the item's words are in the named provision, or only a heading or a note follows them. When the named provision was cut short, what

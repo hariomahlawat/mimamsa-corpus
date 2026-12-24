@@ -1,4 +1,5 @@
 using Mimamsa.Core.Generation;
+using Mimamsa.Core.Research;
 using Mimamsa.Core.Research.Agent;
 using Mimamsa.Core.Search;
 using Mimamsa.Core.Statutes;
@@ -35,6 +36,14 @@ public class NamedProvisionTests
         var rest = new EvidenceRest(4, 0, 200, "t");      // the same for what the item shows overleaf
         Assert.Equal(2, ResearchAgent.PutFirst([cut], [Item(3, 2, 9, rest: rest)]).Count);
         Assert.Single(ResearchAgent.PutFirst([Item(3, 0, 10, rest: rest)], [Item(3, 2, 9, rest: new EvidenceRest(4, 0, 150, "t"))]));
+    }
+
+    [Fact] public void TheNamedProvisionIsVerifiedFirstAndItsWordsAreCountedOnce()
+    {
+        ProposedUnit U(string id, int page, int s, int e, string doc = "x") => new(id, UnitKind.SOURCE_QUOTATION, "t", new QuoteAnchor(doc, new string('0', 64), page, s, e));
+        var (sent, within) = ResearchAgent.NamedFirst([U("n0", 3, 300, 900), U("n0+", 4, 0, 200)], [U("q0", 3, 500, 700), U("q1", 3, 100, 400), U("q2", 4, 20, 180), U("q3", 3, 500, 700, "y")]);
+        Assert.Equal(["n0", "n0+", "q1", "q3"], sent.Select(u => u.Id));
+        Assert.Equal(("n0", "n0+", 2), (within["q0"], within["q2"], within.Count));
     }
 
     [Theory]
