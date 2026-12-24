@@ -253,6 +253,14 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
 
     /// The question with the expansions of the abbreviations it uses appended once each, longest abbreviation first (exactly as in
     /// the experiment): "... (court of inquiry; absent without leave)".
+    /// PREREG_VOC (dev only): the expansions of the abbreviations a text uses, longest abbreviation first, once each.
+    public static IReadOnlyList<string> AbbreviationsSpelt(string text)
+    {
+        var found = new List<string>();
+        foreach (var (k, re) in AbbreviationPatterns)
+            if (re.IsMatch(text) && !found.Contains(Abbreviations[k])) found.Add(Abbreviations[k]);
+        return found;
+    }
     public static string WithAbbreviationsSpelt(string question)
     {
         var found = new List<string>();

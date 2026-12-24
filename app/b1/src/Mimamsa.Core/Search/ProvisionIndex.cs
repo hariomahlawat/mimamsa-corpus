@@ -66,6 +66,11 @@ public sealed partial class ProvisionIndex
     readonly List<int> _len = new();
     readonly List<string> _text = new();
     readonly Dictionary<string, List<int>> _post = new(StringComparer.Ordinal);
+    // PREREG_A (dev only): the units each indexed passage overlaps, by (document, page, passage start)
+    readonly Dictionary<(string Doc, int Page, int Start), List<int>> _unitsAt = new();
+    /// The provision units a passage overlaps (empty when it lies outside every unit).
+    public IReadOnlyList<ProvisionUnit> UnitsAt(string docId, int page, int charStart) =>
+        _unitsAt.TryGetValue((docId, page, charStart), out var l) ? l.Select(i => _units[i]).ToList() : [];
     readonly List<ProvisionCrossRef> _refs = new();
     List<ProvisionCrossRef>[] _out = Array.Empty<List<ProvisionCrossRef>>(), _in = Array.Empty<List<ProvisionCrossRef>>();
 
@@ -174,6 +179,7 @@ public sealed partial class ProvisionIndex
                 if (includeNotes) Add(seg.NotesText(sp), 1);
                 int u = pi._units.Count;
                 pi._units.Add(unit); pi._tf.Add(tf); pi._len.Add(tf.Values.Sum());
+                foreach (var pp in passages[i]) { var ps2 = ix.Passages[pp]; var key = (doc.DocId, ps2.Page, ps2.CharStart); (pi._unitsAt.TryGetValue(key, out var ul) ? ul : pi._unitsAt[key] = new()).Add(u); }
                 pi._text.Add(Regex.Replace((sp.Heading.Length > 0 ? sp.Heading + ". " : "") + body, @"\s+", " ").Trim());
                 foreach (var t in tf.Keys) (pi._post.TryGetValue(t, out var l) ? l : pi._post[t] = new()).Add(u);
                 raw.Add((u, body, false));
@@ -248,7 +254,7 @@ public sealed partial class ProvisionIndex
     /// Provisions one printed cross-reference away from the top `seeds` results, not already in the first `keep`
     /// results, best first (score: sum over seeds of 1/(seed rank) damped by how often the provision is referred to).
     /// Uses NOTES references only when IncludeNotes.
-    public List<RelatedProvision> Related(IReadOnlyList<ProvisionHit> list, Func<string, bool> hidden, int seeds = 5, int keep = 10, int add = 10)
+    public List<RelatedProvision> Related(IReadOnlyList<ProvisionHit> list, Func<string, bool> hidden, int seeds = 5, int keep = 10, int add = 10, bool outgoingOnly = false)
     {
         if (_out.Length == 0 || list.Count == 0) return new();
         var index = _units.Select((u, i) => (u.Id, i)).ToDictionary(x => x.Id, x => x.i);
@@ -261,7 +267,7 @@ public sealed partial class ProvisionIndex
             r++;
             if (!index.TryGetValue(h.Unit.Id, out var s)) continue;
             var links = _out[s].Where(e => IncludeNotes || e.Relation == "refers_to").Select(e => (x: e.To, rel: e.Relation, e.Printed))
-                .Concat(_in[s].Where(e => IncludeNotes || e.Relation == "refers_to")
+                .Concat(_in[s].Where(e => !outgoingOnly && (IncludeNotes || e.Relation == "refers_to"))
                     .Select(e => (x: e.From, rel: e.Relation == "refers_to" ? "referred_to_by" : "notes_referred_to_by", e.Printed)));
             foreach (var g in links.GroupBy(l => l.x))
             {

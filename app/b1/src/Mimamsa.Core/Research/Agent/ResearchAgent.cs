@@ -39,6 +39,107 @@ public sealed record AgentOptions
     public int HitsPerQuery { get; init; } = 8;
     public int MaxCandidates { get; init; } = 12;
     public int MaxEvidence { get; init; } = 6;
+    /// N1 (dev only): the longest question accepted; 1000 unless the experiment raises it (at most 4000).
+    public int MaxQuestionChars { get; init; } = 1000;
+    /// N2 (dev only): for a question longer than this (0 = off), its question sentences (AgentClauses.Interrogative) get their own
+    /// searches (up to 3, after the whole question, which stays the search context) and the first clause places.
+    public int QuestionSplitAbove { get; init; }
+    /// PREREG_AQ (dev only): the per-clause places go first to the separate questions asked, then to the narrative sentences.
+    public bool AskFirst { get; init; }
+    /// PREREG_AQ2 (dev only): the list is made as without it; then provisions found by the separate questions take the places, after
+    /// the first MaxEvidence, of provisions found only by narrative sentences. The first places and the number shown do not change.
+    public bool AskSwap { get; init; }
+    /// PREREG_AQ2: the lookup for one question asked; kept apart from the searches that agreement and section choice count.
+    public Func<string, IReadOnlyList<Passage>>? AskStatutes { get; init; }
+    public Func<Passage, IReadOnlyList<(string Number, int Searches)>>? AskSupport { get; init; }
+    /// L1 experiment (development only): after the base evidence, up to one statutory passage per clause of the question,
+    /// to at most ClauseCap items in all. 0 = off (frozen behaviour).
+    public int ClauseCap { get; init; }
+    /// PREREG_A (dev only): a conditional applicability note for a shown passage (question, passage), or null. Null = off.
+    public Func<string, Passage, string?>? ApplicabilityNote { get; init; }
+    /// PREREG_A A1: marked items leave the first MaxEvidence places but stay shown (Applicability.Demote). Needs ApplicabilityNote.
+    public bool ApplicabilityDemote { get; init; }
+    /// S-D (dev only; owner PD-A-SVC-01 relayed 19 Dec, registration pending): when the question's service is the Army (the
+    /// default when no other service is named or inferred), passages of another single-service instrument are moved below
+    /// every other item, keeping their order and their notes. Never dropped. Statutory instruments only (acts, rules,
+    /// regulations): a judgment is authority whatever the service of its parties. Needs QuestionService and DocService.
+    public bool ServiceDemote { get; init; }
+    public Func<string, string>? QuestionService { get; init; }
+    public Func<string, string?>? DocService { get; init; }
+    /// PREREG_RL lane 2 (dev only): for the shown passages, the remedy passages they call for (petition, application or appeal
+    /// against the outcome of a proceeding the shown provisions name), each with the words naming that proceeding. Up to
+    /// RemedyMax are placed straight after the first MaxEvidence items; nothing is dropped. Null = off.
+    public Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? RemedyPassages { get; init; }
+    public int RemedyMax { get; init; } = 2;
+    /// PREREG_IL lane 1 (dev only): as RemedyPassages, for rules that apply a shown section; placed after lane 2's items.
+    public Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? ImplementingPassages { get; init; }
+    public int ImplementingMax { get; init; } = 2;
+    /// PREREG_SR lane 3 (dev only): the provisions on the OTHER ways a case may be dealt with (sibling disposal routes)
+    /// for a shown provision that names exactly one route; placed after lanes 2 and 1.
+    public Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? DisposalPassages { get; init; }
+    public int DisposalMax { get; init; } = 2;
+    /// PREREG_LC (dev only): statute-lane passages the search returned for the agent's queries (LC1b: also just below the lane cut) that
+    /// the base list does not show, best lane rank first; up to CarryMax appended after the other lanes. Null = off.
+    public Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? CarryPassages { get; init; }
+    public int CarryMax { get; init; } = 4;
+    /// PREREG_IL_X IX2 (dev only): a note for a lane passage (an appended rule's exception or proviso, quoted), put before its other notes.
+    public Func<Passage, string?>? LaneNote { get; init; }
+    /// PREREG_REL (dev only): provisions one printed cross-reference away from the statute lane's lead provisions, best first; up to RelatedMax appended last.
+    public Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? RelatedPassages { get; init; }
+    public int RelatedMax { get; init; } = 3;
+    /// PREREG_B1 (dev only): provisions found by ADDED searches in legal terms (glossary / abbreviations) for words of the question;
+    /// the original searches are unchanged; up to VocabMax appended after the other lanes.
+    public Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? VocabPassages { get; init; }
+    public int VocabMax { get; init; } = 3;
+    /// PREREG_AG (dev only): held provisions that separate searches found independently and the list does not show; up to AgreeMax.
+    public Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? AgreePassages { get; init; }
+    public int AgreeMax { get; init; } = 2;
+    /// PREREG_ILS / ILS2 (dev only): where an implementing rule goes, given the base list in order: 0 the main list, 1 ResearchAnswer.Further,
+    /// 2 not shown (ILS2 only; tested before the cap, so a rule left out does not use a place). Null = all in the main list.
+    public Func<Passage, IReadOnlyList<Passage>, int>? ImplementingPlace { get; init; }
+    /// PREREG_RMS (dev only): the same for a remedy provision.
+    public Func<Passage, IReadOnlyList<Passage>, int>? RemedyPlace { get; init; }
+    /// PREREG_RQ (dev only): the number of the provision a lane chose in this passage. Its quote then starts at that provision's
+    /// printed number: a stored passage can begin with the end of the section before it. Null = quote by words, as before.
+    public Func<Passage, string?>? LaneNumber { get; init; }
+    /// PREREG_RQ2 (dev only): remedies go under Further provisions after the other items there, FurtherCap in all.
+    public bool RemedyFurther { get; init; }
+    public int FurtherCap { get; init; } = 3;
+    /// PREREG_RQ3 (dev only): remedies are not quoted; ResearchAnswer.RemedyLinks carries the passages the lane chose, for links.
+    public bool RemedyLinks { get; init; }
+    /// PREREG_OS (dev only): the provisions printed in a passage with the number of separate searches that found each. A provision found by
+    /// two or more, and by more than any in the text about to be quoted, is quoted instead, from its own number.
+    public Func<Passage, IReadOnlyList<(string Number, int Searches)>>? Support { get; init; }
+    /// PREREG_OP (dev only): the provisions a passage overlaps, with number, heading and start page. A quotation that begins part-way through
+    /// one is shown with that provision's opening.
+    public Func<Passage, IReadOnlyList<(string Number, string Heading, int StartPage)>>? Openings { get; init; }
+    /// PREREG_WP (dev only): a section quoted to the end of its page goes on to its end on the next one, as a second quotation.
+    public bool NextPage { get; init; }
+    /// PREREG_FP (dev only): items of the added-search (Vocab) and relationship (Related) lanes go to ResearchAnswer.Further, not Evidence,
+    /// so the main list is the same as without those lanes.
+    public bool FurtherLanes { get; init; }
+    /// PREREG_XR (dev only): held provisions named by an exception, proviso or limitation reference (RT1) of a provision shown or
+    /// added, not themselves shown; up to RefMax appended after every other lane.
+    public Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? RefTargets { get; init; }
+    public int RefMax { get; init; } = 2;
+    /// PREREG_IL_X IX3 (dev only): for the lane passages added, the provisions their exceptions name, up to ExceptionMax, after all lane items.
+    public Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? ExceptionTargets { get; init; }
+    public int ExceptionMax { get; init; } = 2;
+    /// PREREG_RL2b / PREREG_IL2: lane items are appended after every base shown item (append, never displace) instead of
+    /// straight after the first MaxEvidence places.
+    public bool LaneAppend { get; init; }
+    /// PREREG_V (dev only): for an Army question, a statutory instrument whose title names another service (the S-D
+    /// DocService) carries a note built from its title: "It is from <title>, whose title names the <Navy|Air Force>."
+    /// Note only; nothing moves. Needs QuestionService and DocService.
+    public bool ServiceNote { get; init; }
+    /// PREREG_R (dev only): bit 1 = R1 clause fusion of statute places, bit 2 = R2 clause-diversity cap, bit 4 = R3 gate (apply only
+    /// when the question has at least 3 clauses). 1, 2, 3 = R1, R2, R1+R2; 5 = R3 (R1 gated).
+    /// Needs ClauseStatutes. The number and positions of statute places in the shown list are unchanged (R-b).
+    public int ClauseFusion { get; init; }
+    /// PREREG_R4: the provision a passage belongs to (document, page and overlapped units), for one passage per provision.
+    public Func<Passage, string>? ProvisionKey { get; init; }
+    /// L1: the statutory passages for one clause, in statute-lane order (supplied by the host).
+    public Func<string, IReadOnlyList<Passage>>? ClauseStatutes { get; init; }
     /// R1.1 experiment: at least this many judgments among the shown passages when the candidates hold them (0 = off).
     public int ReserveJudgments { get; init; }
     /// R1.1: the best-ranked candidate, when it is a provision of an Act, Rules or Regulations, is always shown: a small
@@ -71,7 +172,15 @@ public enum EvidenceRole { RELEVANT, CONTRARY }
 public enum EvidenceKind { QUOTATION, DISCOVERY }
 
 public sealed record EvidenceItem(string Ref, string DocId, string CopySha256, string Title, int Page, int Start, int End, string Text,
-                                  EvidenceRole Role, string? DocType, string? IssueDate, EvidenceKind Kind = EvidenceKind.QUOTATION, bool Continues = false);
+                                  EvidenceRole Role, string? DocType, string? IssueDate, EvidenceKind Kind = EvidenceKind.QUOTATION, bool Continues = false,
+                                  string? Applicability = null, EvidenceRest? Rest = null, EvidenceRest? Opening = null, bool OpeningGap = false)
+{
+    // every page whose text this item displays: its own, and those of its opening words and continuation
+    public IReadOnlyList<int> Pages => new[] { Page, Opening?.Page ?? Page, Rest?.Page ?? Page }.Distinct().OrderBy(p => p).ToList();
+}
+
+/// PREREG_WP: the rest of a section that runs on to the next printed page: a verified quotation with its own page anchor.
+public sealed record EvidenceRest(int Page, int Start, int End, string Text);
 
 /// The document facts the agent needs (the web layer maps them from the served DocumentRecord).
 /// Quotable: the app's single quotation gate. DiscoveryAllowed: not quotable only because completeness is not established
@@ -103,7 +212,12 @@ public sealed record ResearchAnswer(
     IReadOnlyList<string> Disclosures,
     string? ModelId,
     IReadOnlyDictionary<string, long> TimingsMs,
-    string SelectedBy = "search_rank");   // model | search_rank | search_rank_model_found_none | search_rank_model_unusable
+    string SelectedBy = "search_rank",
+    IReadOnlyList<EvidenceItem>? Further = null)
+{
+    /// PREREG_RQ3 (dev only): the remedy provisions the shown passages call for, not quoted (null = none, or the option is off).
+    public IReadOnlyList<Passage>? RemedyLinks { get; init; }
+}   // PREREG_FP (dev only): lane items shown under a separate "Further provisions" heading   // model | search_rank | search_rank_model_found_none | search_rank_model_unusable
 
 public sealed partial class ResearchAgent
 {
@@ -143,10 +257,20 @@ public sealed partial class ResearchAgent
         var t = new Dictionary<string, long>(); var sw = Stopwatch.StartNew();
         var disclosures = new List<string>();
         question = Normalise(question);
-        if (question.Length is < 3 or > 1000) throw new ArgumentException("question must be 3..1000 characters");
+        if (question.Length < 3 || question.Length > _o.MaxQuestionChars) throw new ArgumentException(_o.MaxQuestionChars == 1000 ? "question must be 3..1000 characters" : $"question must be 3..{_o.MaxQuestionChars} characters");
 
         // 1-2. interpret and plan
         var (queries, plannedBy) = Plan(question, ct, disclosures);
+        bool split = _o.QuestionSplitAbove > 0 && question.Length > _o.QuestionSplitAbove;
+        if (split)
+        {   // N2: the narrative is still searched whole (and is every search's context); its question sentences are searched on their own
+            var asks = AgentClauses.Of(question).Where(AgentClauses.Interrogative).Take(3).ToList();
+            if (asks.Count > 0)
+            {
+                queries = queries.Concat(asks).Distinct(StringComparer.Ordinal).ToList();
+                disclosures.Add("The question is long, so its question sentences were also searched on their own; the whole text was searched too.");
+            }
+        }
         if (_model is not null && plannedBy.StartsWith("deterministic", StringComparison.Ordinal))
             disclosures.Add("The local model's search plan was unusable; the question was searched as written.");
         t["plan"] = sw.ElapsedMilliseconds; sw.Restart();
@@ -174,31 +298,147 @@ public sealed partial class ResearchAgent
         var selected = WithJudgments(chosen, cand, _o.MaxEvidence, _o.ReserveJudgments,
                                      p => _doc(p.DocId)?.IsCaseLaw == true);
         t["select"] = sw.ElapsedMilliseconds; sw.Restart();
-        Progress?.Invoke("match", Math.Min(selected.Count, _o.MaxEvidence));
+        int shownCap = _o.MaxEvidence;
+        var askNew = new HashSet<Passage>(); var narrativeOnly = new HashSet<Passage>();   // PREREG_AQ2
+        if (_o.ClauseCap > _o.MaxEvidence && _o.ClauseStatutes is { } byClause)
+        {   // L1: one statutory item per clause, after the base items; clauses come from sentence and semicolon structure only
+            selected = selected.Take(_o.MaxEvidence).ToList();
+            var have = selected.Select(x => x.Item1.DocId + "#" + x.Item1.PassageId).ToHashSet(StringComparer.Ordinal);
+            foreach (var clause in _o.AskFirst ? AgentClauses.AsksFirst(question) : split ? AgentClauses.Of(question).OrderBy(c => AgentClauses.Interrogative(c) ? 0 : 1).ToList() : AgentClauses.Of(question))
+            {
+                if (selected.Count >= _o.ClauseCap) break;
+                if (byClause(clause).FirstOrDefault(p => have.Add(p.DocId + "#" + p.PassageId)) is { } extra)
+                {
+                    selected.Add((extra, EvidenceRole.RELEVANT));
+                    if (!AgentClauses.Interrogative(clause)) narrativeOnly.Add(extra);
+                }
+            }
+            if (_o.AskSwap && _o.AskStatutes is { } byAsk)
+                foreach (var ask in AgentClauses.Asks(question))
+                {
+                    var found = byAsk(ask).ToList();
+                    if (found.Count > 0) narrativeOnly.RemoveWhere(p => p.DocId == found[0].DocId && p.PassageId == found[0].PassageId);
+                    if (found.FirstOrDefault(p => have.Add(p.DocId + "#" + p.PassageId)) is { } add) { selected.Add((add, EvidenceRole.RELEVANT)); askNew.Add(add); }
+                }
+            shownCap = selected.Count;
+        }
+        if (_o.ClauseFusion > 0 && _o.ClauseStatutes is { } byClauseR && ((_o.ClauseFusion & 4) == 0 || AgentClauses.Of(question).Count >= 3))
+            selected = ClauseFused(question, selected, shownCap, cand, byClauseR, _o.ClauseFusion, _o.MaxEvidence);
+        Dictionary<Passage, string>? laneTerms = null;
+        var furtherP = new HashSet<Passage>();   // PREREG_FP
+        List<Passage>? links = null;             // PREREG_RQ3
+        {   // PREREG_RL (lane 2) then PREREG_IL (lane 1): linked provisions for the BASE shown items, after the first places, lane 2's
+            // first; the shown list only grows
+            var head = selected.Take(shownCap).ToList();
+            var baseShown = head.Select(x => x.Item1).Where(x => !askNew.Contains(x)).ToList();
+            var have = head.Select(x => x.Item1.DocId + "#" + x.Item1.PassageId).ToHashSet(StringComparer.Ordinal);
+            var lanes = new (Func<IReadOnlyList<Passage>, IReadOnlyList<(Passage Passage, string ObjectWords)>>? Of, int Max, string Disclosure)[]
+            {
+                (_o.RemedyPassages, _o.RemedyMax, "Provisions on a petition, application or appeal against the outcome of a proceeding named in the passages shown are added " + (_o.LaneAppend ? "after the other passages" : "after the first six") + ". Whether one is available depends on the facts."),
+                (_o.ImplementingPassages, _o.ImplementingMax, "Rules that cite a section of the Act shown above are added " + (_o.LaneAppend ? "after the other passages" : "after the first six") + ". Whether a rule applies depends on the facts and its own conditions."),
+                (_o.DisposalPassages, _o.DisposalMax, "Provisions on other ways a case of this kind may be dealt with are added " + (_o.LaneAppend ? "after the other passages" : "after the first six") + ". Which applies depends on the facts and the persons concerned."),
+                (_o.CarryPassages, _o.CarryMax, "Other provisions the search found for this question but did not show above are added " + (_o.LaneAppend ? "after the other passages" : "after the first six") + ". Whether they apply depends on the facts."),
+                (_o.VocabPassages, _o.VocabMax, "Provisions found by an added search using legal terms for words in the question (a search aid, not a reading of the question) are added " + (_o.LaneAppend ? "after the other passages" : "after the first six") + ". Whether they apply depends on the facts."),
+                (_o.RelatedPassages, _o.RelatedMax, "Provisions that print a reference to, or are referred to by, a provision found for this question are added " + (_o.LaneAppend ? "after the other passages" : "after the first six") + ". They are research leads: whether they apply depends on the facts."),
+            };
+            if (_o.AgreePassages is not null)
+                lanes = [.. lanes, (_o.AgreePassages, _o.AgreeMax, "Provisions that more than one search found for this question, and that are not shown above, are listed as further provisions. Whether they apply depends on the facts.")];
+            var extra = new List<(Passage Passage, string ObjectWords)>(); var remedies = new List<Passage>();
+            foreach (var (of, max, disclosure) in lanes)
+            {
+                if (of is null) continue;
+                bool toFurther = _o.FurtherLanes && (ReferenceEquals(of, _o.VocabPassages) || ReferenceEquals(of, _o.RelatedPassages) || ReferenceEquals(of, _o.AgreePassages));
+                var place = ReferenceEquals(of, _o.ImplementingPassages) ? _o.ImplementingPlace : ReferenceEquals(of, _o.RemedyPassages) ? _o.RemedyPlace : null;
+                var placed = new Dictionary<Passage, int>();
+                if (place is not null) foreach (var r in of(baseShown)) placed[r.Passage] = place(r.Passage, baseShown);
+                var got = of(baseShown).Where(r => placed.GetValueOrDefault(r.Passage) != 2 && have.Add(r.Passage.DocId + "#" + r.Passage.PassageId)).Take(max).ToList();
+                if (got.Count == 0) continue;
+                if (toFurther) foreach (var g in got) furtherP.Add(g.Passage);
+                if (place is not null)
+                {
+                    var less = got.Where(g => placed.GetValueOrDefault(g.Passage) == 1).ToList();
+                    foreach (var g in less) furtherP.Add(g.Passage);
+                    if (less.Count > 0) disclosures.Add(ReferenceEquals(of, _o.RemedyPassages) ? "Provisions on a petition, application or appeal, where the link to this question is less certain, are listed as further provisions. Whether one is available depends on the facts." : "Rules that cite a section shown above, where the link to this question is less certain, are listed as further provisions. Whether a rule applies depends on the facts and its own conditions.");
+                    if (less.Count == got.Count) { extra.AddRange(got); continue; }
+                }
+                if ((_o.RemedyLinks || _o.RemedyFurther && _o.FurtherLanes) && ReferenceEquals(of, _o.RemedyPassages)) { remedies.AddRange(got.Select(g => g.Passage)); extra.AddRange(got); continue; }
+                extra.AddRange(got); disclosures.Add(disclosure);
+            }
+            if (_o.RemedyLinks) { extra = extra.Where(x => !remedies.Contains(x.Passage)).ToList(); links = remedies; }
+            else if (_o.RemedyFurther && _o.FurtherLanes && remedies.Count > 0)
+            {
+                var keep = remedies.Take(Math.Max(0, _o.FurtherCap - furtherP.Count(x => !remedies.Contains(x)))).ToHashSet();
+                foreach (var r in keep) furtherP.Add(r);
+                extra = extra.Where(x => !remedies.Contains(x.Passage)).Concat(extra.Where(x => keep.Contains(x.Passage))).ToList();
+                if (keep.Count > 0) disclosures.Add("Provisions on a petition, application or appeal against the outcome of a proceeding named in the passages shown are listed as further provisions. Whether one is available depends on the facts.");
+            }
+            if (_o.ExceptionTargets is { } exT && extra.Count > 0)
+            {
+                var got = exT(extra.Select(r => r.Passage).Where(x => !furtherP.Contains(x)).ToList()).Where(r => have.Add(r.Passage.DocId + "#" + r.Passage.PassageId)).Take(_o.ExceptionMax).ToList();
+                if (got.Count > 0) { extra.AddRange(got); disclosures.Add("Provisions named in an exception or proviso of a rule added above are added after it, so the rule can be read with them."); }
+            }
+            if (_o.RefTargets is { } rft)
+            {
+                var got = rft(baseShown.Concat(extra.Select(r => r.Passage).Where(x => !furtherP.Contains(x))).ToList()).Where(r => have.Add(r.Passage.DocId + "#" + r.Passage.PassageId)).Take(_o.RefMax).ToList();
+                if (got.Count > 0) { extra.AddRange(got); disclosures.Add("Provisions named in an exception, a proviso or a \u201csubject to\u201d or \u201cnotwithstanding\u201d clause of a provision above, and not shown, are added after the other passages so they can be read together. Whether they change the position depends on the facts."); }
+            }
+            if (extra.Count > 0)
+            {
+                laneTerms = extra.ToDictionary(r => r.Passage, r => r.ObjectWords);
+                head.InsertRange(_o.LaneAppend ? head.Count : Math.Min(_o.MaxEvidence, head.Count), extra.Select(r => (r.Passage, EvidenceRole.RELEVANT)));
+                selected = head.Concat(selected.Skip(shownCap)).ToList();
+                shownCap += extra.Count;
+            }
+        }
+        Dictionary<Passage, string>? notes = null;
+        if (_o.ApplicabilityNote is { } noteOf)
+        {   // PREREG_A: notes for the shown items; A1 moves marked items out of the first places without dropping any
+            notes = new();
+            foreach (var (p, _) in selected.Take(shownCap)) if (noteOf(question, p) is { } n) notes[p] = n;
+            if (_o.ApplicabilityDemote && notes.Count > 0)
+                selected = Mimamsa.Core.Search.Applicability.Demote(selected.Take(shownCap).ToList(), _o.MaxEvidence, x => notes.ContainsKey(x.Item1)).Concat(selected.Skip(shownCap)).ToList();
+        }
+        Progress?.Invoke("match", Math.Min(selected.Count, shownCap));
 
         // 5. propose verbatim quotations (deterministic sentence choice) and verify them (v0, unchanged)
         var printed = _o.PrintedWords?.Invoke(question) ?? [];
         var terms = Terms(question + " " + string.Join(" ", queries.Concat(printed)));
         var units = new List<ProposedUnit>(); var proposals = new List<(string id, Passage p, EvidenceRole role, int s, int e)>();
         var discovery = new List<(Passage p, EvidenceRole role, int s, int e, AgentDoc d, string text)>();
+        var rests = new Dictionary<(string, int, int), (string Id, EvidenceRest Part, bool More)>();   // PREREG_WP
+        var opens = new Dictionary<(string, int, int), (string Id, EvidenceRest Part, bool Gap)>();   // PREREG_OP
         var continues = new HashSet<(string, int, int)>(); var shown = new List<(string DocId, int Page, int S, int E)>(); bool restrictedShown = false;
-        foreach (var (p, role) in selected.Take(_o.MaxEvidence))
+        foreach (var (p, role) in selected.Take(shownCap))
         {
-            var (s, e, hits) = BestSpanScored(p.Text, terms, _o.MaxQuoteChars);
+            // a remedy-lane item shares the words naming its proceeding, not necessarily the question's (PREREG_RL)
+            var (s, e, hits) = BestSpanScored(p.Text, laneTerms?.GetValueOrDefault(p) is { } lw ? terms.Union(Terms(lw)).ToHashSet(StringComparer.Ordinal) : terms, _o.MaxQuoteChars);
             if (HeadingSpan(p.Text, printed, _o.MaxQuoteChars) is { } named && s != named.start) (s, e, hits) = (named.start, named.end, 1);
+            bool ownStart = false; (int start, int end, bool more)? rest = null; string? nextText = null;
+            if (laneTerms?.ContainsKey(p) == true && _o.LaneNumber?.Invoke(p) is { } num && NumberedSpan(p.Text, num, _o.MaxQuoteChars) is { } own)
+                (s, e, hits, ownStart) = (own.start, own.end, 1, true);   // PREREG_RQ
+            if (!ownStart && laneTerms?.ContainsKey(p) != true && (askNew.Contains(p) ? _o.AskSupport : _o.Support)?.Invoke(p) is { Count: > 1 } sup && BetterSupported(p.Text, s, e, sup, _o.MaxQuoteChars) is { } bs)
+                (s, e, hits, ownStart) = (bs.start, bs.end, 1, true);     // PREREG_OS
             if (e - s < 20 || hits < 1) continue;   // review M4: a quotation must share at least one term with the question
             var d = _doc(p.DocId); if (d is null) continue;
             int from = p.CharStart + s, to = p.CharStart + e; var quote = p.Text[s..e];
             // a section is stored in several passages: a quote that starts at its heading goes on to its end on the page, so
             // the reader gets the rule and not only its opening words
-            if (d.DocType == "act" && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } page && to <= page.Length && page.AsSpan(from, to - from).SequenceEqual(quote)
+            if ((d.DocType == "act" || ownStart) && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } page && to <= page.Length && page.AsSpan(from, to - from).SequenceEqual(quote)
                 && SectionEnd(page, from, _o.MaxSectionChars) is { } whole)
             {
                 if (whole.end > to) { to = whole.end; quote = page[from..to]; }
                 if (whole.more) continues.Add((p.DocId, p.Page, from));
+                if (_o.NextPage && whole.more && page.AsSpan(to).IsWhiteSpace() && (nextText = _discovery?.Page(p.DocId, d.CopySha, p.Page + 1)?.Text) is not null)
+                {
+                    rest = NextPageRest(nextText, _o.MaxSectionChars - (to - from));
+                    if (rest is null) continues.Remove((p.DocId, p.Page, from));   // the next page opens with another section: this one is complete
+                }
             }
             if (shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= from && to <= x.E)) continue;   // already inside a section shown above
-            shown.Add((p.DocId, p.Page, from, to));
+            (int page, int start, int end, bool gap, string text)? opening = null;
+            if (_o.Openings?.Invoke(p) is { Count: > 0 } prov && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } here && to <= here.Length && here.AsSpan(from, to - from).SequenceEqual(quote)
+                && OpeningOf(prov, p.Page, from, n => n == p.Page ? here : _discovery.Page(p.DocId, d.CopySha, n)?.Text) is { } op && d.RestrictedPages?.Contains(op.page) != true) opening = op;
+            shown.Add((p.DocId, p.Page, opening is { gap: false } j ? j.start : from, to));
             bool pageRestricted = d.Quotable && d.RestrictedPages?.Contains(p.Page) == true;
             if (!d.Quotable || pageRestricted)
             {
@@ -209,6 +449,17 @@ public sealed partial class ResearchAgent
             var id = "q" + units.Count;
             units.Add(new ProposedUnit(id, UnitKind.SOURCE_QUOTATION, quote, new QuoteAnchor(p.DocId, d.CopySha, p.Page, from, to)));
             proposals.Add((id, p, role, from, to));
+            if (opening is { } o1)
+            {
+                units.Add(new ProposedUnit(id + "-", UnitKind.SOURCE_QUOTATION, o1.text, new QuoteAnchor(p.DocId, d.CopySha, o1.page, o1.start, o1.end)));
+                opens[(p.DocId, p.Page, from)] = (id + "-", new EvidenceRest(o1.page, o1.start, o1.end, o1.text), o1.gap);
+            }
+            if (rest is { } more && more.end > more.start && d.RestrictedPages?.Contains(p.Page + 1) != true)
+            {
+                var r = new EvidenceRest(p.Page + 1, more.start, more.end, nextText![more.start..more.end]);
+                units.Add(new ProposedUnit(id + "+", UnitKind.SOURCE_QUOTATION, r.Text, new QuoteAnchor(p.DocId, d.CopySha, r.Page, r.Start, r.End)));
+                rests[(p.DocId, p.Page, from)] = (id + "+", r, more.more);
+            }
         }
         var outcome = units.Count > 0 ? _verifier.Verify(ctx, units) : new VerificationOutcome([], null, null, null);
         var ok = outcome.Units.Where(u => u.Verdict == UnitVerdict.ACCEPTED).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
@@ -228,10 +479,34 @@ public sealed partial class ResearchAgent
         // the order is the order of selection: what kind of copy a passage comes from does not move it
         int At(EvidenceItem x) => selected.FindIndex(y => y.Item1.DocId == x.DocId && y.Item1.Page == x.Page && y.Item1.CharStart <= x.Start && x.Start < y.Item1.CharEnd);
         evidence = evidence.OrderBy(At).Select((x, i) => x with { Ref = "E" + (i + 1), Continues = continues.Contains((x.DocId, x.Page, x.Start)) }).ToList();
+        if (rests.Count > 0)
+            evidence = evidence.Select(x => rests.TryGetValue((x.DocId, x.Page, x.Start), out var r) && ok.Contains(r.Id) ? x with { Rest = r.Part, Continues = r.More } : x).ToList();
+        if (opens.Count > 0)
+            evidence = evidence.Select(x => opens.TryGetValue((x.DocId, x.Page, x.Start), out var r) && ok.Contains(r.Id) ? x with { Opening = r.Part, OpeningGap = r.Gap } : x).ToList();
+        if (notes is { Count: > 0 })
+            evidence = evidence.Select(x => At(x) is var k && k >= 0 && notes.TryGetValue(selected[k].Item1, out var n) ? x with { Applicability = n } : x).ToList();
+        if (_o.ServiceDemote && _o.QuestionService is { } qsOf && _o.DocService is { } dsOf && qsOf(question) == "army")
+            evidence = evidence.OrderBy(x => x.DocType is "act" or "rules" or "regulations" && dsOf(x.DocId) is { } s && s != "army" ? 1 : 0).Select((x, i) => x with { Ref = "E" + (i + 1) }).ToList();
+        if (_o.ServiceNote && _o.QuestionService is { } qsV && _o.DocService is { } dsV && qsV(question) == "army")
+            evidence = evidence.Select(x => x.DocType is "act" or "rules" or "regulations" && dsV(x.DocId) is { } sv && sv != "army"
+                                            && _doc(x.DocId)?.Title is { Length: > 0 } title
+                ? x with { Applicability = $"It is from {title.Trim()}, whose title names the {(sv == "navy" ? "Navy" : sv == "airforce" ? "Air Force" : sv)}."
+                                           + (x.Applicability is { Length: > 0 } a ? " " + a : "") }
+                : x).ToList();
+        if (laneTerms is { Count: > 0 } && _o.LaneNote is { } laneNote)   // PREREG_IL_X IX2: qualify, never move or drop
+            evidence = evidence.Select(x => At(x) is var k && k >= 0 && laneTerms.ContainsKey(selected[k].Item1) && laneNote(selected[k].Item1) is { Length: > 0 } ln
+                ? x with { Applicability = ln + (x.Applicability is { Length: > 0 } a ? " " + a : "") } : x).ToList();
+        if (laneTerms is { Count: > 0 })
+        {   // PREREG_RL: remedy items stay after the first MaxEvidence SHOWN items whatever else moved (a dropped quote, S-D)
+            bool IsLane(EvidenceItem x) => At(x) is var k && k >= 0 && laneTerms.ContainsKey(selected[k].Item1);
+            var rest = evidence.Where(x => !IsLane(x)).ToList();
+            var at = _o.LaneAppend ? rest.Count : _o.MaxEvidence;                                    // RL2b/IL2: after every base item
+            evidence = rest.Take(at).Concat(evidence.Where(IsLane)).Concat(rest.Skip(at)).Select((x, i) => x with { Ref = "E" + (i + 1) }).ToList();
+        }
         if (restrictedShown && evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.RestrictedPages?.Contains(x.Page) == true))
             disclosures.Add(Generation.SourceCompleteness.RestrictedPageNotice);
         // owner PD-QUAL-ER2008: a page notice (e.g. a printed sheet missing from the held copy) goes with every shown page it names
-        foreach (var g in evidence.Select(x => (x.DocId, x.Page)).Distinct()
+        foreach (var g in evidence.SelectMany(x => x.Pages.Select(p => (x.DocId, Page: p))).Distinct()
                      .SelectMany(k => (_doc(k.DocId)?.NoticesFor?.Invoke([k.Page]) ?? []).Select(n => (k.DocId, k.Page, n)))
                      .GroupBy(x => (x.DocId, x.n)))
         {
@@ -240,10 +515,24 @@ public sealed partial class ResearchAgent
         }
         if (evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.Quotable == false))
             disclosures.Add("Passages marked \"discovery only\" come from documents whose completeness has not been established. They are the exact text of the held copy, but they are not quotations: check the original document before relying on or citing them.");
+        int proposedTotal = evidence.Count;
+        List<EvidenceItem>? further = null;
+        if (furtherP.Count > 0)
+        {   // PREREG_FP: split after every placement, so the main list is numbered as without the further lanes
+            bool IsF(EvidenceItem x) => At(x) is var k && k >= 0 && furtherP.Contains(selected[k].Item1);
+            further = evidence.Where(IsF).Select((x, i) => x with { Ref = "F" + (i + 1) }).ToList();
+            evidence = evidence.Where(x => !IsF(x)).Select((x, i) => x with { Ref = "E" + (i + 1) }).ToList();
+        }
+        if (askNew.Count > 0)
+        {   // PREREG_AQ2: one for one, after every placement
+            bool In(EvidenceItem x, HashSet<Passage> set) => At(x) is var k && k >= 0 && set.Contains(selected[k].Item1);
+            var (list, added) = SwapAfter(evidence.Where(x => !In(x, askNew)).ToList(), evidence.Where(x => In(x, askNew)).ToList(), _o.MaxEvidence, x => In(x, narrativeOnly));
+            evidence = list.Concat(added).Select((x, i) => x with { Ref = "E" + (i + 1) }).ToList();
+        }
         t["verify"] = sw.ElapsedMilliseconds; sw.Restart();
         if (evidence.Count == 0)
             return Abstain(question, queries, plannedBy, cand.Count, "Candidate passages were found, but none could be shown: none matched the question closely enough or could be text-matched to a servable source.", t, disclosures,
-                units.Count + discovery.Count, units.Count + discoveryRejected);
+                proposals.Count + discovery.Count, proposals.Count + discoveryRejected);
         if (_selectedBy != "model")
             disclosures.Add("No contrary-authority assessment was made for this answer (passages are in search-rank order). Contrary or limiting authority may exist.");
         else if (!evidence.Any(e => e.Role == EvidenceRole.CONTRARY))
@@ -257,8 +546,15 @@ public sealed partial class ResearchAgent
         t["synthesis"] = sw.ElapsedMilliseconds;
 
         disclosures.Add("Research aid only, not legal advice: passages are exact text from held sources; currency, amendments, applicability and later treatment are not checked.");
-        return new ResearchAnswer(question, queries, plannedBy, evidence, cand.Count, units.Count + discovery.Count, units.Count + discovery.Count - evidence.Count,
-            outcome.PackReference, outcome.IssuedSha256, synth, dropped, state, false, disclosures, _model?.ModelId, t, _selectedBy);
+        return new ResearchAnswer(question, queries, plannedBy, evidence, cand.Count, proposals.Count + discovery.Count, proposals.Count + discovery.Count - proposedTotal,
+            outcome.PackReference, outcome.IssuedSha256, synth, dropped, state, false, disclosures, _model?.ModelId, t, _selectedBy, further) { RemedyLinks = links is { Count: > 0 } ? links : null };
+    }
+
+    /// PREREG_AQ2: `added` items replace items after the first `keep` that may be given up, the last ones first, one for one.
+    internal static (List<T> Kept, List<T> Added) SwapAfter<T>(List<T> list, List<T> added, int keep, Func<T, bool> mayGo)
+    {
+        var go = Enumerable.Range(0, list.Count).Where(i => i >= keep && mayGo(list[i])).Reverse().Take(added.Count).ToHashSet();
+        return (list.Where((_, i) => !go.Contains(i)).ToList(), added.Take(go.Count).ToList());
     }
 
     ResearchAnswer Abstain(string q, IReadOnlyList<string> queries, string plannedBy, int cands, string why, Dictionary<string, long> t, List<string> disc,
@@ -371,6 +667,78 @@ public sealed partial class ResearchAgent
 
     /// The first `max` selected passages with at least `n` judgments when the candidates hold that many: missing ones replace
     /// the last passages that are neither judgments nor contrary. The first passage always stays. Nothing else is reordered.
+    /// PREREG_R. Statute places (act, rules, regulations) among the shown items are refilled, in their original positions,
+    /// from the fused order of the statute items already shown plus the whole-question statute candidates. R1: reciprocal-rank
+    /// fusion (k = 60) of the whole-question ranking and each clause ranking. R2: among the statute places in the first `head`,
+    /// no clause supplies more than 3 while another clause has an unplaced item ranked 1 or 2 in its own clause ranking.
+    /// Non-statute places are untouched; the shown count is unchanged.
+    List<(Passage, EvidenceRole)> ClauseFused(string question, List<(Passage, EvidenceRole)> selected, int shownCap, List<Passage> cand,
+                                              Func<string, IReadOnlyList<Passage>> byClause, int mode, int head) =>
+        ClauseFusedOrder(question, selected, shownCap, cand, byClause, mode, head, p => _doc(p.DocId)?.DocType is "act" or "rules" or "regulations", _o.ProvisionKey);
+
+    /// PREREG_R4 (mode bit 8, with bit 1): (1) the whole-question ranking weighs as much as all clause rankings together;
+    /// (2) its three best statute candidates already shown keep the earliest statute places; (3) one passage per provision
+    /// (same document, page and overlapped units) among the refilled places, a duplicate yielding to the next fused item.
+    public static List<(Passage, EvidenceRole)> ClauseFusedOrder(string question, List<(Passage, EvidenceRole)> selected, int shownCap, List<Passage> cand,
+                                              Func<string, IReadOnlyList<Passage>> byClause, int mode, int head, Func<Passage, bool> IsStat,
+                                              Func<Passage, string>? provisionKey = null)
+    {
+        static string K(Passage p) => p.DocId + "#" + p.PassageId;
+        var shown = selected.Take(Math.Min(shownCap, selected.Count)).ToList();
+        var places = shown.Select((x, i) => (x, i)).Where(t => IsStat(t.x.Item1)).Select(t => t.i).ToList();
+        if (places.Count == 0) return selected;
+        var whole = cand.Where(IsStat).ToList();
+        var clauses = AgentClauses.Of(question).Select(c => byClause(c).Where(IsStat).ToList()).ToList();
+        var pool = new Dictionary<string, (Passage, EvidenceRole)>(StringComparer.Ordinal); var order = new List<string>();
+        foreach (var x in shown.Where(x => IsStat(x.Item1))) if (pool.TryAdd(K(x.Item1), x)) order.Add(K(x.Item1));
+        foreach (var p in whole) if (pool.TryAdd(K(p), (p, EvidenceRole.RELEVANT))) order.Add(K(p));
+        int RankIn(List<Passage> r, string k) => r.FindIndex(p => K(p) == k);
+        bool r4 = (mode & 8) == 8;
+        double wholeWeight = r4 ? Math.Max(1, clauses.Count) : 1;
+        double Fused(string k) => (RankIn(whole, k) is var w && w >= 0 ? wholeWeight / (60 + w + 1) : 0)
+                                  + clauses.Sum(c => RankIn(c, k) is var i && i >= 0 ? 1.0 / (60 + i + 1) : 0);
+        var fused = (mode & 1) == 1 ? order.OrderByDescending(Fused).ThenBy(order.IndexOf).ToList() : order.ToList();
+        if ((mode & 2) == 2 && clauses.Count > 1)
+        {   // R2: diversity within the statute places of the first `head`
+            int topSlots = places.Count(i => i < head);
+            int ClauseOf(string k) { int best = -1, br = int.MaxValue; for (int c = 0; c < clauses.Count; c++) { int r = RankIn(clauses[c], k); if (r >= 0 && r < br) { br = r; best = c; } } return best; }
+            var picked = new List<string>(); var count = new int[clauses.Count]; var left = new List<string>(fused);
+            while (picked.Count < topSlots && left.Count > 0)
+            {
+                string? next = null;
+                foreach (var k in left)
+                {
+                    int c = ClauseOf(k);
+                    bool other = Enumerable.Range(0, clauses.Count).Any(o => o != c && left.Any(x => x != k && ClauseOf(x) == o && RankIn(clauses[o], x) is >= 0 and <= 1));
+                    if (c < 0 || count[c] < 3 || !other) { next = k; break; }
+                }
+                next ??= left[0];
+                picked.Add(next); left.Remove(next); if (ClauseOf(next) is var cc && cc >= 0) count[cc]++;
+            }
+            fused = picked.Concat(left).ToList();
+        }
+        var result = shown.ToArray();
+        if (!r4)
+        {
+            int q = 0;
+            foreach (var i in places) result[i] = pool[fused[q++]];
+            return result.Concat(selected.Skip(shown.Count)).ToList();
+        }
+        // R4 (2): the whole question's three best statute candidates that are shown go first, in whole-question order
+        var shownKeys = shown.Where(x => IsStat(x.Item1)).Select(x => K(x.Item1)).ToHashSet(StringComparer.Ordinal);
+        var protect = whole.Select(K).Where(shownKeys.Contains).Distinct().Take(3).ToList();
+        var ordered = protect.Concat(fused.Where(k => !protect.Contains(k))).ToList();
+        // R4 (3): one passage per provision; a duplicate is used only if nothing else is left
+        string PKey(string k) => provisionKey?.Invoke(pool[k].Item1) ?? pool[k].Item1.DocId + "#p" + pool[k].Item1.Page;
+        var used = new HashSet<string>(StringComparer.Ordinal); var dup = new List<string>();
+        var queue = new List<string>();
+        foreach (var k in ordered) { if (used.Add(PKey(k))) queue.Add(k); else dup.Add(k); }
+        queue.AddRange(dup);
+        int n = 0;
+        foreach (var i in places) result[i] = pool[queue[n++]];
+        return result.Concat(selected.Skip(shown.Count)).ToList();
+    }
+
     public static List<(Passage, EvidenceRole)> WithJudgments(List<(Passage P, EvidenceRole Role)> selected, List<Passage> cand, int max, int n, Func<Passage, bool> isJudgment)
     {
         if (n <= 0) return selected;
@@ -493,6 +861,18 @@ public sealed partial class ResearchAgent
         int cut = s + maxChars, stop = text.LastIndexOfAny(['.', ';', '?'], cut - 1, maxChars - m.Length);
         return Trim(text, (s, stop > s ? stop + 1 : cut));
     }
+    /// PREREG_RQ: the provision printed with this number, from its number to the next one or the last sentence that fits.
+    public static (int start, int end)? NumberedSpan(string text, string number, int maxChars)
+    {
+        var heads = SectionHead().Matches(text).ToList();
+        var m = heads.FirstOrDefault(x => x.Groups["n"].Value.StartsWith(number + ".", StringComparison.Ordinal));
+        if (m is null) return null;
+        int s = m.Groups["n"].Index, next = heads.FirstOrDefault(x => x.Index > m.Index)?.Index ?? text.Length;
+        if (next - s <= maxChars) return Trim(text, (s, next));
+        int cut = s + maxChars, stop = text.LastIndexOfAny(['.', ';', '?'], cut - 1, Math.Max(1, maxChars - m.Length));
+        return Trim(text, (s, stop > s ? stop + 1 : cut));
+    }
+
     /// Where the section whose heading starts at `from` ends on this page (the next section's number), or the last sentence that
     /// fits. More: the text was cut, or the page ends first and the section may go on. Null when no section starts there.
     public static (int end, bool more)? SectionEnd(string page, int from, int maxChars)
@@ -509,6 +889,84 @@ public sealed partial class ResearchAgent
         }
         return (Trim(page, (from, next)).e, more);
     }
+    /// PREREG_OS: the span of the provision with the most searches behind it, when it is not in the quoted span and has strictly more than
+    /// every provision that is. A provision is in the span when its printed number is, or when the span lies in its text.
+    public static (int start, int end)? BetterSupported(string text, int s, int e, IReadOnlyList<(string Number, int Searches)> support, int maxChars)
+    {
+        var heads = SectionHead().Matches(text).Select(m => (At: m.Groups["n"].Index, Number: m.Groups["n"].Value.Split('.')[0])).ToList();
+        var inside = heads.Where(h => h.At >= s && h.At < e).Select(h => h.Number).ToHashSet(StringComparer.Ordinal);
+        if (heads.LastOrDefault(h => h.At <= s) is { Number: not null } over) inside.Add(over.Number);
+        else foreach (var x in support) if (!heads.Any(h => h.Number == x.Number)) inside.Add(x.Number);   // text before the first number: the provision that began earlier
+        int shown = support.Where(x => inside.Contains(x.Number)).Select(x => x.Searches).DefaultIfEmpty(0).Max();
+        var best = support.Where(x => x.Searches >= 2 && x.Searches > shown && heads.Any(h => h.Number == x.Number)).OrderByDescending(x => x.Searches).FirstOrDefault();
+        return best.Number is null ? null : NumberedSpan(text, best.Number, maxChars);
+    }
+
+    public const int JoinOpeningChars = 1200, OpeningChars = 400;
+    /// PREREG_OP: the opening of the provision a quotation starting at `from` lies in. On the same page and near: all the text up to the
+    /// quotation, no gap. Otherwise its first sentences, with a gap. Null when the quotation begins at a provision's number or the number is not found.
+    public static (int page, int start, int end, bool gap, string text)? OpeningOf(IReadOnlyList<(string Number, string Heading, int StartPage)> provisions, int page, int from, Func<int, string?> textOf)
+    {
+        if (textOf(page) is not { } here) return null;
+        int at = -1, on = page; string? text = here; string of = "";
+        foreach (var u in provisions) if (PrintedAt(here, u.Number, u.Heading) is { } i && i <= from + 8 && i > at) (at, of) = (i, u.Number);
+        if (at >= 0 && from - at <= 1) return null;
+        if (at < 0)
+        {
+            if (provisions.LastOrDefault(u => u.StartPage < page && page - u.StartPage <= 3) is not { Number: not null } u || textOf(on = u.StartPage) is not { } earlier || PrintedAt(text = earlier, u.Number, u.Heading) is not { } k) return null;
+            (at, of) = (k, u.Number);
+        }
+        // the provision had ended: the quotation opens with a chapter or part heading, or with the next number
+        if (NewPart().IsMatch(here.AsSpan(from, Math.Min(60, here.Length - from))) || LaterNumber(here, from, Math.Min(here.Length, from + 120), of, last: false) is { } nx && here.AsSpan(from, nx - from).IndexOfAny('.', ';', ':') < 0) return null;
+        // a later provision the index does not list starts in between: that one is the quotation's own
+        if (LaterNumber(text!, at, on == page ? from : text!.Length, of) is { } later) at = later;
+        int limit = on == page ? from : text!.Length;
+        if (on == page && from - at <= JoinOpeningChars) { var (a, b) = Trim(text!, (at, from)); return b - a < 3 ? null : (on, a, b, false, text![a..b]); }
+        var (s, e) = Trim(text!, (at, limit));
+        if (e - s > OpeningChars) { int cut = text!.LastIndexOfAny(['.', ';', ':', '\u2014'], s + OpeningChars - 1, OpeningChars); e = cut > s + 20 ? cut + 1 : s + OpeningChars; }
+        return e - s < 12 ? null : (on, s, e, !(on == page - 1 && e >= text!.TrimEnd().Length), text![s..e]);
+    }
+    [GeneratedRegex(@"\A\s*(?:(?:CHAPTER|PART|SECTION|SCHEDULE|APPENDIX)\b|[A-Z][A-Z ,.&'\-\u2014]{9,}(?:\r?\n|\z))")] private static partial Regex NewPart();
+    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}\.\s*(?:[A-Z\d\[(\u201c""]|\z)")] private static partial Regex NumberLine();
+    /// The last line in the range opening with one of the next ten provision numbers. Numbered notes under a rule count from 1, so numbers below ten are left alone.
+    static int? LaterNumber(string text, int from, int to, string of, bool last = true)
+    {
+        if (!int.TryParse(Regex.Match(of, @"^\d+").Value, out int n) || n < 10) return null;
+        var all = NumberLine().Matches(text).Where(m => m.Groups["n"].Index >= from && m.Groups["n"].Index < to && int.Parse(m.Groups["n"].Value) is var v && v > n && v <= n + 10);
+        return (last ? all.LastOrDefault() : all.FirstOrDefault())?.Groups["n"].Index;
+    }
+    /// Where a provision's number is printed at the start of a line, followed by its heading; a single match without the heading also counts.
+    static int? PrintedAt(string text, string number, string heading)
+    {
+        var all = Regex.Matches(text, @"(?m)^[ \t]*(?<n>(?:\d{1,2}\[)?" + Regex.Escape(number) + @"\.)[\s\-\u2014\u2013]*(?<w>[A-Z\[(\u201c""][\w]*)").ToList();
+        if (all.Count == 0) return null;
+        var first = Regex.Match(heading, @"\w+").Value;
+        var hit = first.Length > 0 ? all.FirstOrDefault(m => m.Groups["w"].Value.TrimStart('[', '(', '\u201c', '"').Equals(first, StringComparison.OrdinalIgnoreCase)) : null;
+        return (hit ?? (all.Count == 1 ? all[0] : null))?.Groups["n"].Index;
+    }
+
+    /// PREREG_WP: what stands on the next page before its first section or chapter heading. Null when that page opens with one. An empty
+    /// span with More = there is a rest but no room for it. A bare page number and headings printed before the next section are left out.
+    public static (int start, int end, bool more)? NextPageRest(string page, int maxChars)
+    {
+        int s = PageNumberLine().Match(page) is { Success: true } n ? n.Length : 0;
+        var head = SectionHead().Match(page, s); var chapter = ChapterHead().Match(page, s);
+        int stop = Math.Min(head.Success ? head.Index : page.Length, chapter.Success ? chapter.Index : page.Length); bool more = stop == page.Length;
+        var (a, b) = Trim(page, (s, stop));
+        while (!more && b > a)
+        {   // a heading set above the next section ("Of theft" aside, these are printed in capitals)
+            int line = page.LastIndexOf('\n', b - 1, b - a) + 1; if (line < a) line = a;
+            if (page.AsSpan(line, b - line).ToString().Any(char.IsLower)) break;
+            (a, b) = Trim(page, (a, line));
+        }
+        if (b - a < 12) return null;
+        if (b - a <= maxChars) return (a, b, more);
+        if (maxChars < 80) return (a, a, true);
+        int cut = page.LastIndexOfAny(['.', ';', ':'], a + maxChars - 1, maxChars);
+        return cut > a ? (a, cut + 1, true) : (a, a, true);
+    }
+    [GeneratedRegex(@"\A\s*\d{1,4}[ \t]*\r?\n")] private static partial Regex PageNumberLine();
+    [GeneratedRegex(@"(?m)^[ \t]*CHAPTER[ \t]+[IVXLC]+")] private static partial Regex ChapterHead();
     [GeneratedRegex(@"(?m)^[ \t]*(?:\d{1,2}\[)?(?<n>\d{1,3}[A-Z]{0,2}\.[ \t]*(?<h>[A-Z][^—]{2,200}?)\.?—)")] private static partial Regex SectionHead();
     static HashSet<string> Stemmed(string s) => Terms(s).Select(Mimamsa.Core.Search.Text.Stem).ToHashSet(StringComparer.Ordinal);
 
@@ -606,4 +1064,38 @@ public sealed partial class ResearchAgent
 public sealed class ModelBudgetExceededException : Exception
 {
     public ModelBudgetExceededException() : base("local model call exceeded its time budget") { }
+}
+
+/// L1 experiment (development only): the clauses of a question by sentence and semicolon structure (no vocabulary);
+/// fragments shorter than 25 characters are dropped.
+public static partial class AgentClauses
+{
+    /// N2: a sentence that asks something: it ends with "?", or opens with an interrogative or modal word, or with "whether".
+    public static bool Interrogative(string c) =>
+        c.TrimEnd().EndsWith('?') || System.Text.RegularExpressions.Regex.IsMatch(c, @"^\W*(?:what|whether|which|who|whom|whose|when|where|why|how|can|could|may|might|must|should|shall|will|would|is|are|was|were|does|do|did|has|have)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    const string Aux = @"(?:is|are|was|were|does|do|did|can|could|may|might|must|should|shall|will|would|has|have|had)", Subject = @"(?:the|a|an|he|she|it|they|his|her|its|their|any|anyone|anybody|that|this|these|those|i|we|you|there|both|either|such|my|our|one)";
+    const string OpensQuestion = @"(?:what|how|whether|why)\b|" + Aux + @"\s+" + Subject + @"\b";
+    [System.Text.RegularExpressions.GeneratedRegex(@"\s*[,;]\s*(?:and\s+|or\s+)?(?=" + OpensQuestion + @")|\s+(?:and|or)\s+(?=" + OpensQuestion + @"|(?:who|which|whom|whose|when|where)\b)|\s*[,;]\s*(?:and|or)\s+(?=(?:who|which|whom|whose|when|where)\b)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex NextQuestion();
+    static int LongWords(string s) => System.Text.RegularExpressions.Regex.Matches(s, @"\p{L}{4,}").Count;
+    /// PREREG_AQ: the separate questions a text asks. Divided by grammar words only; a piece too short to search stays with its neighbour.
+    public static List<string> Asks(string question)
+    {
+        var asks = new List<string>();
+        foreach (var c in Of(question).Where(Interrogative))
+        {
+            var held = ""; int first = asks.Count;
+            foreach (var piece in NextQuestion().Split(c).Select(x => x.Trim()).Where(x => x.Length > 0))
+            {
+                held = held.Length == 0 ? piece : held + ", " + piece;
+                if (LongWords(held) >= 3) { asks.Add(held); held = ""; }
+            }
+            if (held.Length > 0) { if (asks.Count > first) asks[^1] += ", " + held; else asks.Add(held); }
+        }
+        return asks.Distinct(StringComparer.Ordinal).ToList();
+    }
+    public static List<string> AsksFirst(string question) => Asks(question).Concat(Of(question).Where(c => !Interrogative(c))).Distinct(StringComparer.Ordinal).ToList();
+    public static List<string> Of(string question) =>
+        System.Text.RegularExpressions.Regex.Split(question, @"(?<=[.?!;])\s+")
+            .Select(c => c.Trim()).Where(c => c.Length >= 25).Distinct(StringComparer.Ordinal).ToList();
 }

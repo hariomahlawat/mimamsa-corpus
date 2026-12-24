@@ -4,16 +4,16 @@
 // Kinds: "quotation" (issued by the claim verifier) and "discovery" (completeness not established: exact text, not a
 // quotation). Model selection and "possibly contrary" labels are the local model's suggestions, never verification.
 // State lives only in this module's memory: nothing (no question text) is written to storage.
-import { api } from "./api.js";
+import { api, state as apiState } from "./api.js";
 import { h, append, clear, toast, typeLabel, fmtDate } from "./ui.js";
 const add = (el, ...k) => append(el, k);
 
 const STAGES = [["plan", "Plan searches"], ["search", "Search the library"], ["select", "Select passages"], ["match", "Text-match to pages"], ["deliver", "Re-check and deliver"]];
-export const A = { question: "", answer: null, running: false, error: null, stage: null, count: 0, started: 0, ctrl: null, timer: null, poll: null, openRef: null };
+export const A = { question: "", answer: null, running: false, error: null, stage: null, count: 0, started: 0, ctrl: null, timer: null, poll: null, openRef: null, clarified: "" };
 
 let ctx = null;   // { openPassage(e), searchFor(q), rerender() }
 
-export function resetAsk() { cancelAsk(true); Object.assign(A, { question: "", answer: null, error: null, openRef: null }); }
+export function resetAsk() { cancelAsk(true); Object.assign(A, { question: "", answer: null, error: null, openRef: null, clarified: "" }); }
 export function askRunning() { return A.running; }
 
 // PE-18: Esc cancels a running question wherever the focus is (the question box is re-rendered while the run is active).
@@ -31,18 +31,28 @@ function stopTimers() { clearInterval(A.timer); clearInterval(A.poll); A.timer =
 export function renderAsk(head, list, c) {
   ctx = c;
   clear(head); clear(list);
-  const ta = h("textarea.ask-input#ask-q", { rows: 2, maxlength: 1000, spellcheck: "true", "aria-label": "Research question",
+  // N1 (dev only): when the session reports a raised limit, no maxlength (a paste is never cut silently); a counter shows the length
+  const qmax = apiState.session?.capabilities?.question_max;
+  const ta = h("textarea.ask-input#ask-q", { rows: 2, ...(qmax ? {} : { maxlength: 1000 }), spellcheck: "true", "aria-label": "Research question",
     placeholder: "Ask in plain English, e.g. When is disability pension payable if the disease was not detected at enrolment?" });
   ta.value = A.question;
-  ta.addEventListener("input", () => { A.question = ta.value; });
   const go = h("button.btn.btn-primary", { type: "submit", disabled: A.running }, A.running ? "Researching…" : "Ask");
+  const counter = qmax ? h("span.small.ask-count", { "aria-live": "polite" }) : null;
+  const count = () => {
+    if (!counter) return;
+    const n = ta.value.trim().length, over = n > qmax;
+    counter.textContent = over ? `${n.toLocaleString()} / ${qmax.toLocaleString()} characters: shorten the question by ${(n - qmax).toLocaleString()} to ask it` : `${n.toLocaleString()} / ${qmax.toLocaleString()} characters`;
+    counter.className = over ? "small ask-count text-danger" : "small muted ask-count";
+    go.disabled = A.running || over;
+  };
+  ta.addEventListener("input", () => { A.question = ta.value; count(); });
   const form = h("form.ask-form", { onsubmit: (e) => { e.preventDefault(); ask(ta.value); } }, ta,
-    h("div.ask-actions", go, h("span.muted.small", h("kbd", "Ctrl"), "+", h("kbd", "Enter")), h("span.muted.small.ask-scope", "Local model on this computer · exact source text only · not legal advice")));
+    h("div.ask-actions", go, counter, h("span.muted.small", h("kbd", "Ctrl"), "+", h("kbd", "Enter")), h("span.muted.small.ask-scope", "Local model on this computer · exact source text only · not legal advice")));
   ta.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(ta.value); }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (!go.disabled) ask(ta.value); }
     if (e.key === "Escape" && A.running) { e.preventDefault(); cancelAsk(); }
   });
-  add(head, form);
+  add(head, form); count();
   if (A.running) { add(list, progressView()); return; }
   if (A.error) { add(list, errorView()); return; }
   if (!A.answer) { add(list, introView()); setTimeout(() => { if (document.activeElement === document.body) ta.focus(); }, 0); return; }
@@ -65,7 +75,7 @@ async function ask(raw) {
   const q = (raw || "").trim();
   if (q.length < 3) { toast("Enter a question of at least 3 characters."); return; }
   if (A.running) return;
-  Object.assign(A, { question: q, answer: null, error: null, openRef: null, running: true, stage: "queued", count: 0, started: Date.now(), ctrl: new AbortController() });
+  Object.assign(A, { question: q, answer: null, error: null, openRef: null, clarified: "", running: true, stage: "queued", count: 0, started: Date.now(), ctrl: new AbortController() });
   const nonce = (crypto.randomUUID?.() || (Math.random().toString(36).slice(2) + Date.now().toString(36))).replace(/[^A-Za-z0-9-]/g, "");
   ctx.rerender();
   A.timer = setInterval(() => { const t = document.getElementById("ask-elapsed"); if (t) t.textContent = elapsed(); }, 500);
@@ -192,6 +202,14 @@ function alsoClose(r) {
     h("ul", ...r.also_close.map((p) => h("li", h("a", { href: p.link }, `${p.kind === "r" ? "Rule" : "Section"} ${p.number}. ${p.heading}`), h("span.muted", ` · ${p.title}`)))));
 }
 
+// PREREG_RQ3 (dev only): remedies named, not quoted; the printed heading says what each one is taken against
+function remedyLinks(r) {
+  if (!r.remedy_links?.length) return null;
+  return h("section.ask-group.ask-also", h("h3", "Remedies in the library"),
+    h("p.muted.small", "Whether one is open depends on the stage reached and the time limits. Read the provision."),
+    h("ul", ...r.remedy_links.map((p) => h("li", h("a", { href: p.link }, `${p.kind === "r" ? "Rule" : "Section"} ${p.number}. ${p.heading}`), h("span.muted", ` · ${p.title}`)))));
+}
+
 function unquotedInstruments(r) {
   const u = r.unquoted_instruments;
   if (!u?.items?.length) return null;
@@ -225,7 +243,17 @@ function answerView(r) {
       r.selected_by === "search_rank" ? "These passages are in search order. " : "The local model did not tell these passages apart, so they are in search order. ", "Some may share words with the question without answering it: read each one."));
   if (rel.length) add(out, group(r.selected_by === "model" ? "Bearing on the question (local model's choice)" : "Retrieved passages (search order)", rel, ""));
   if (con.length) add(out, group("Possibly contrary or limiting (local model's suggestion, unverified)", con, "contrary"));
-  add(out, unquotedInstruments(r), alsoClose(r));
+  // PREREG_FP (dev only): further provisions, closed by default; opening them is the reader's choice
+  const placed = placeFurther(r, A.clarified);
+  if (placed.promoted.length) add(out, group("Added for the stage you chose (a research lead: whether it applies depends on the facts)", placed.promoted, "promoted"));
+  add(out, clarifyBox(r, placed));
+  if (placed.listed.length)
+    add(out, h("details.ask-further", h("summary", `Further provisions (${placed.listed.length}) — found by the search; whether they apply depends on the facts`),
+      group("Research leads (not part of the passages above)", placed.listed, "further")));
+  if (placed.withheld.length)
+    add(out, h("details.ask-further.ask-later", h("summary", `About later stages (${placed.withheld.length}) — set aside for the stage you chose; open to read them`),
+      group("Research leads about later stages", placed.withheld, "further")));
+  add(out, remedyLinks(r), unquotedInstruments(r), alsoClose(r));
   if (r.selected_by !== "model" || !con.length) add(out, h("p.muted.small.ask-nocontrary", r.selected_by === "model"
     ? "The local model marked no passage as contrary. Contrary or limiting authority may still exist."
     : "No contrary-authority check was made. Contrary or limiting authority may exist."));
@@ -233,7 +261,28 @@ function answerView(r) {
   return out;
 }
 
-function openRef(r, ref) { const e = r.evidence.find((x) => x.ref === ref); if (e) open(e); }
+// PREREG_PCB (dev only): one optional question beside a complete answer. The server sends where each further provision goes
+// for each choice, so choosing, changing or clearing needs no new search. No choice, "Not sure" and "Multiple stages" leave
+// the answer exactly as it was. The passages of the answer itself never move.
+export function placeFurther(r, value) {
+  const f = r.further_provisions ?? [], p = value ? r.clarification?.placements?.[value] : null;
+  const up = new Set(p?.promote ?? []), away = new Set(p?.withhold ?? []);
+  return { promoted: f.filter((e) => up.has(e.ref)), listed: f.filter((e) => !up.has(e.ref) && !away.has(e.ref)), withheld: f.filter((e) => away.has(e.ref)) };
+}
+function clarifyBox(r, placed) {
+  const c = r.clarification; if (!c) return null;
+  const known = c.choices.some((x) => x.value === A.clarified);
+  const set = (v) => { A.clarified = v; ctx.rerender(); setTimeout(() => document.getElementById("ask-clarify")?.focus(), 0); };
+  const said = !known ? "" : placed.promoted.length + placed.withheld.length === 0 ? "This choice does not change the provisions listed."
+    : [placed.promoted.length ? "1 further provision is now shown with the passages above." : "", placed.withheld.length ? `${placed.withheld.length} about a later stage ${placed.withheld.length === 1 ? "is" : "are"} listed separately.` : ""].filter(Boolean).join(" ");
+  return h("div.ask-clarify", h("label", { for: "ask-clarify" }, `${c.question} `, h("span.muted", "(optional)")), " ",
+    h("select", { id: "ask-clarify", onchange: (ev) => set(ev.target.value) },
+      ...[["", "Skip"], ...c.choices.map((x) => [x.value, x.label]), ["MULTIPLE", "Multiple stages"], ["UNSURE", "Not sure"]].map(([v, l]) => h("option", { value: v, ...(v === A.clarified ? { selected: "" } : {}) }, l))), " ",
+    A.clarified ? h("button.linklike", { type: "button", onclick: () => set("") }, "Clear") : null,
+    h("p.muted.small", { role: "status" }, said || "Your answer only arranges the further provisions. The passages above stay as they are."));
+}
+
+function openRef(r, ref) { const e = r.evidence.find((x) => x.ref === ref) ?? r.further_provisions?.find((x) => x.ref === ref); if (e) open(e); }
 function open(e) {
   A.openRef = e.ref;
   document.querySelectorAll(".ask-item.is-open").forEach((x) => x.classList.remove("is-open"));
@@ -265,7 +314,15 @@ function item(e) {
     h("div.ask-item-head", h("span.mono.ref", e.ref), h("span.ask-title", { title: e.title }, e.title)),
     h("div.ask-meta", h("span", [typeLabel(e.doc_type) || e.doc_type, e.issue_date ? fmtDate(e.issue_date) : null].filter(Boolean).join(" · ")), h("span.mono", `p. ${e.page}`), ...flags),
     e.law_status ? h("p.ask-law-status", { role: "note" }, h("strong", e.law_status.label + ". "), e.law_status.text) : null,
-    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence ? " …" : "")),
+    e.presupposes?.length ? h("p.ask-presupposes.muted.small", { role: "note" }, h("strong", "Research note. "), e.presupposes.map((n) => n.replace(/[.\s]+$/, "") + ".").join(" "), " Read the text to check whether it fits.") : null,
+    e.covers ? h("p.ask-covers", { role: "note" }, h("strong", e.covers.text)) : null,
+    e.covers?.others?.length ? h("p.small.ask-covers-others", "Open: ", ...e.covers.others.flatMap((o, i) => [i ? " · " : null, h("a", { href: o.link, onclick: (ev) => ev.stopPropagation() }, o.label)]).filter(Boolean)) : null,
+    e.applicability ? h("p.ask-applicability.small", { role: "note" }, h("strong", "Note. "), e.applicability) : null,
+    e.opening ? h("blockquote.ask-text", reflow(e.opening.text) + (e.opening.gap ? " […]" : "")) : null,
+    e.opening && e.opening.page !== e.page ? h("p.muted.small.ask-rest-page", `Opening words from page ${e.opening.page}. The passage found is on page ${e.page}.`) : null,
+    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence && !e.rest ? " …" : "")),
+    e.rest ? h("p.muted.small.ask-rest-page", `Continues on page ${e.rest.page}`) : null,
+    e.rest ? h("blockquote.ask-text", reflow(e.rest.text) + (e.ends_mid_sentence ? " …" : "")) : null,
     e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
   return li;
 }
