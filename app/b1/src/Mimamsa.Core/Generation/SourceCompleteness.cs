@@ -59,6 +59,11 @@ public static class SourceCompleteness
     /// restricted page.
     public const string NotVerifiedCitationQualifier = " [completeness not verified]";
     public const string NotVerifiedNotice = "Completeness of this copy not verified: quotations are exact from the held copy; nothing about the whole document is inferred from it.";
+    /// The same for a copy with AI-transcribed pages: their words are not claimed to be exact.
+    public const string NotVerifiedTranscribedNotice = "Completeness of this copy not verified. Pages marked as AI transcriptions are not the exact printed text: read their original page image. Nothing about the whole document is inferred from this copy.";
+    public const string AiTranscriptionMethod = "ai_transcription";
+    /// A page notice that says the text is an AI transcription (tools/quotation/add_transcription_notices.py; ui.js reads the same words).
+    public static bool SaysAiTranscribed(string notice) => notice.StartsWith("Unverified AI transcription.", StringComparison.Ordinal) || notice.StartsWith("AI transcription, ", StringComparison.Ordinal);
     public const string PassageWithheldNotice = "A passage of this page has a recorded text defect and is withheld from the quotation (marked in the text): read the original page for it. The rest of the page is quoted.";
     /// Plain words for a recorded defect reason, used in the withheld-passage marker.
     public static string PassageReason(string reason) => reason switch
@@ -106,7 +111,7 @@ public static class SourceCompleteness
 
     /// The discovery-only notice for `d` (incomplete at source, or completeness not established), or null.
     public static string? DiscoveryNotice(DocumentRecord d) => d.SourceIncomplete ? Notice : d.DiscoveryOnly ? NotEstablishedNotice
-        : d.CompletenessNotVerified ? NotVerifiedNotice : null;
+        : d.CompletenessNotVerified ? d.PageNotices.Keys.Any(d.AiTranscribed) ? NotVerifiedTranscribedNotice : NotVerifiedNotice : null;
 
     /// The outcomes-withheld notice for `d`, or null when whole-work inference is permitted.
     public static string? OutcomesWithheldNotice(DocumentRecord d) =>

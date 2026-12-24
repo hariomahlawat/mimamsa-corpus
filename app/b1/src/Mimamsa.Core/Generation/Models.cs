@@ -157,6 +157,11 @@ public sealed class DocumentRecord
     /// The notices for the given pages, each once, in page order (empty when none).
     public IReadOnlyList<string> NoticesFor(IEnumerable<int> pages) =>
         pages.Distinct().OrderBy(p => p).SelectMany(p => PageNotices.TryGetValue(p, out var l) ? l : []).Distinct().ToList();
+    /// The served text of this page was read from the page image by an AI model: it is not the text printed in the file, whatever
+    /// method the file's own text has.
+    public bool AiTranscribed(int page) => PageNotices.TryGetValue(page, out var l) && l.Any(SourceCompleteness.SaysAiTranscribed);
+    /// How the text shown for the page was obtained.
+    public string MethodShown(PageText p) => AiTranscribed(p.Page) ? SourceCompleteness.AiTranscriptionMethod : p.Method;
     /// The page has a withheld passage (shown with SourceCompleteness.PassageWithheldNotice when a quote touches it).
     public bool PageHasWithheldPassage(int page) => RestrictedPassages.ContainsKey(page);
     /// Text of `page` fit to offer as a quotation: `text` (the page text, or an excerpt of it) with every restricted span

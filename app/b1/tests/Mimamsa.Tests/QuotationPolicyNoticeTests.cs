@@ -48,6 +48,46 @@ public class QuotationPolicyNoticeTests
     }
 
     [Fact]
+    public void An_AI_transcribed_page_is_never_called_the_files_own_text_nor_exact()
+    {
+        foreach (var said in new[] { "Unverified AI transcription. No person has checked this page's text against the original page image.",
+                                     "AI transcription, checked only by AI. No person has checked this page's text against the original page image." })
+        {
+            var d = Doc();
+            Assert.Equal("pdf_text", d.MethodShown(d.Pages[2]));
+            Parse(Register($"[{Row("[2]", notice: said)}]")).Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+            Assert.Equal("ai_transcription", d.MethodShown(d.Pages[2]));
+            Assert.Equal("pdf_text", d.MethodShown(d.Pages[1]));
+        }
+        var scan = Doc();
+        Parse(Register($"[{Row("[2]", notice: "Unverified scanner text (OCR). It may contain reading errors.")}]")).Apply(new Dictionary<string, DocumentRecord> { [scan.DocId] = scan });
+        Assert.False(scan.AiTranscribed(2));
+    }
+
+    [Fact]
+    public void A_not_verified_copy_with_transcribed_pages_does_not_claim_exact_quotations()
+    {
+        DocumentRecord NotChecked() => new()
+        {
+            DocId = "rules-x", DocType = "rules", CopySha = ShaA, Provenance = new JsonObject(), Restriction = new JsonObject(), FieldOrigin = new JsonObject(),
+            StatusAxes = new JsonObject(), Completeness = "NOT_CHECKED", DerivativeId = "rules-x@p/1", DerivativeTextSha = new string('b', 64),
+            DerivativeQuotingPermitted = true, TextBinding = "NOT_C16_GOVERNED",
+        };
+        string Said(string notices)
+        {
+            var d = NotChecked(); d.Pages[2] = new PageText(2, "Page 2 text.", "pdf_text", false, null);
+            var json = Register(notices).Replace("\"document_authorisations\":[]", $$"""
+                "document_authorisations":[{"doc_id":"rules-x","sha256":"{{ShaA}}","basis":"OWNER_2026-12-17_QUOTATION_BY_DEFAULT_NO_DEMONSTRATED_DEFECT","evidence":"test"}]
+                """.Trim());
+            Parse(json).Apply(new Dictionary<string, DocumentRecord> { [d.DocId] = d });
+            Assert.True(d.CompletenessNotVerified);
+            return SourceCompleteness.DiscoveryNotice(d)!;
+        }
+        Assert.Equal(SourceCompleteness.NotVerifiedNotice, Said("[]"));
+        Assert.DoesNotContain("exact from the held copy", Said($"[{Row("[2]", notice: "Unverified AI transcription. Not checked.")}]"));
+    }
+
+    [Fact]
     public void Notice_for_another_copy_or_missing_page_is_reported_not_applied()
     {
         var d = Doc();
