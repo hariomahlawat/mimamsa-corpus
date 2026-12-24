@@ -4,7 +4,7 @@ Mimamsa offline bundle: guided setup and maintenance (docs/release/OFFLINE_DISTR
   Setup.cmd                                   guided: Verify, Prerequisites, then the install steps with confirmation
   Setup.cmd -Step Verify | Prerequisites | Status                           read-only
   Setup.cmd -Step InstallPrerequisites | Install | LoadCorpus | CreateAdmin | StartService |
-            Backup | VerifyBackup | Restore | Rollback | ApplyUpdate  -AcceptDevelopmentBuild [-WhatIf]
+            Backup | VerifyBackup | Restore | Rollback | ApplyUpdate | AcceptTrustList  -AcceptDevelopmentBuild [-WhatIf]
 
 No internet access is used. Secrets are never written to the console, the command line or a log: the PostgreSQL
 administrator password and the first Admin password are read from hidden prompts into process-scoped environment
@@ -14,7 +14,7 @@ A DEVELOPMENT-signed bundle installs a development/test installation only (never
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [ValidateSet('Guided', 'Verify', 'Prerequisites', 'InstallPrerequisites', 'Install', 'LoadCorpus', 'CreateAdmin', 'StartService',
-                 'Backup', 'VerifyBackup', 'Restore', 'Rollback', 'ApplyUpdate', 'Status')]
+                 'Backup', 'VerifyBackup', 'Restore', 'Rollback', 'ApplyUpdate', 'AcceptTrustList', 'Status')]
     [string] $Step = 'Guided',
     [string] $InstallRoot = (Join-Path $env:ProgramFiles 'Mimamsa'),
     [string] $DataRoot = (Join-Path $env:SystemDrive 'MimamsaData'),
@@ -26,6 +26,7 @@ param(
     [string] $BaseCorpusMedia = '',
     [string] $ExclusionMedia = '',
     [string] $InstallSheet = '',
+    [string] $TrustUpdate = '',
     [int] $Port = 8080,
     [switch] $AcceptDevelopmentBuild
 )
@@ -254,10 +255,16 @@ function Invoke-Change([string]$cmd, [string]$to) {
     $r
 }
 # ---- the owner's installation sheet (docs/release/INSTALLATION_SHEET.md): reaches the installer by another route than the media and names
-# the bundle, the first exclusion media and every signing key by purpose. Its values are kept beside the program files (administrators
-# only), never in config\, which a restore replaces with the backup's copy.
-$SheetNames = @('site', 'bundle', 'exclusion.TRUST_LIST.json', 'exclusion.u.json', 'exclusion.u.sig', 'key.register', 'key.release', 'key.trust_list')
-function Sheet-Record { Join-Path $InstallRoot 'installation-sheet.json' }
+# the bundle, the first exclusion media and every signing key by purpose. Its values are kept in the machine's registry, where only
+# administrators write whatever folders were chosen, and never in config\, which a restore replaces with the backup's copy.
+$SheetNames = @('site', 'bundle', 'exclusion.TRUST_LIST.json', 'exclusion.u.json', 'exclusion.u.sig', 'exclusion.sequence', 'key.register', 'key.release', 'key.trust_list')
+$SheetKey = 'HKLM:\SOFTWARE\Mimamsa\Setup'
+function Get-SheetRecord { (Get-ItemProperty -LiteralPath $SheetKey -Name InstallationSheet -ErrorAction SilentlyContinue).InstallationSheet }
+function Set-SheetRecord([string]$json) {
+    if (-not (Test-Path -LiteralPath $SheetKey)) { New-Item -Path $SheetKey -Force | Out-Null }
+    Set-ItemProperty -LiteralPath $SheetKey -Name InstallationSheet -Value $json
+}
+function Sheet-Json { $script:Sheet | Select-Object -Property $SheetNames | ConvertTo-Json -Depth 4 -Compress }
 function Read-Sheet([string]$file) {
     $lines = @([IO.File]::ReadAllLines($file) | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
     if (-not $lines.Count -or $lines[0] -cne 'MIMAMSA INSTALLATION SHEET 1') { throw "SHEET_FORMAT: the first line must be MIMAMSA INSTALLATION SHEET 1" }
@@ -268,6 +275,7 @@ function Read-Sheet([string]$file) {
         if ($SheetNames -cnotcontains $n) { throw "SHEET_FORMAT: unknown entry '$n'" }
         if ($v.Contains($n)) { throw "SHEET_FORMAT: '$n' is written twice" }
         if ($n -eq 'site') { if ($x -cnotin @('production', 'development')) { throw "SHEET_FORMAT: site must be production or development" }; $v[$n] = $x; continue }
+        if ($n -eq 'exclusion.sequence') { if ($x -cnotmatch '^[1-9][0-9]{0,9}$') { throw "SHEET_VALUE: 'exclusion.sequence' must be a whole number" }; $v[$n] = [int64]$x; continue }
         # the values are copied from paper: spaces between groups and capital letters are allowed, a shortened value is not
         $h = @($x -split ',' | ForEach-Object { ($_ -replace '\s', '').ToLowerInvariant() })
         if (@($h | Where-Object { $_ -cnotmatch '^[0-9a-f]{64}$' }).Count) { throw "SHEET_VALUE: '$n' must be 64 characters 0-9 a-f" }
@@ -278,20 +286,23 @@ function Read-Sheet([string]$file) {
     if ($missing.Count) { throw "SHEET_INCOMPLETE: missing $($missing -join ', ')" }
     [pscustomobject]$v
 }
-function Sheet-Keys($s) { (@('register', 'release', 'trust_list') | ForEach-Object { "$_=$(@($s."key.$_" | Sort-Object) -join ',')" }) -join ';' }
+function Sheet-Keys($s, [string[]]$purposes) { ($purposes | ForEach-Object { "$_=$(@($s."key.$_" | Sort-Object) -join ',')" }) -join ';' }
 function Full-Path([string]$p) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($p).TrimEnd('\') }
 function Is-Under([string]$p, [string]$root) { $root -and ((Full-Path $p) + '\').StartsWith((Full-Path $root) + '\', [StringComparison]::OrdinalIgnoreCase) }
 # Before any step that uses this bundle's files. No sheet: a development installation works as before. A site that was installed with a
-# sheet never goes on without one.
+# sheet never goes on without one. The record belongs to the installed data: when those are gone, a new installation starts from its own sheet.
 function Assert-Sheet {
-    $rec = Sheet-Record; $kept = if (Test-Path -LiteralPath $rec) { Get-Content -Raw $rec | ConvertFrom-Json } else { $null }
+    $rec = Get-SheetRecord; $kept = if ($rec -and (Test-Path -LiteralPath $InstallJson)) { $rec | ConvertFrom-Json } else { $null }
     if ($InstallSheet) {
         foreach ($m in @($Bundle, $ExclusionMedia) + $CorpusMedia + @($BaseCorpusMedia, $BackupPath)) {
             if ($m -and (Is-Under $InstallSheet $m)) { throw "SHEET_ON_MEDIA: the sheet must not come from the media it checks ($m). Type it from the owner's paper copy." }
         }
         $s = Read-Sheet $InstallSheet
         if ($kept -and $kept.site -cne $s.site) { throw "SHEET_SITE_CHANGED: this site was installed as '$($kept.site)'; a site never changes its kind" }
-        if ($kept -and (Sheet-Keys $kept) -cne (Sheet-Keys $s)) { throw "SHEET_KEYS_CHANGED: the sheet names other signing keys than this site was installed with. Keys change only by an owner-signed trust-list update." }
+        # the keys for exclusions change only by the owner-signed list the site itself checked (AcceptTrustList renews the record); a new release
+        # key comes with another bundle, which the owner's sheet names
+        $fixed = @('register', 'trust_list') + @(if ($kept -and $kept.bundle -ceq $s.bundle) { 'release' })
+        if ($kept -and (Sheet-Keys $kept $fixed) -cne (Sheet-Keys $s $fixed)) { throw "SHEET_KEYS_CHANGED: the sheet names other signing keys than this site has. A key is replaced with the owner-signed trust list: -Step AcceptTrustList." }
     } elseif ($kept) { $s = $kept }
     elseif (-not $IsDev) { throw "SHEET_REQUIRED: a production-signed bundle is installed only with the owner's sheet (-InstallSheet)" }
     else { $script:Sheet = $null; return }
@@ -309,8 +320,7 @@ function Assert-Sheet {
 }
 function Save-Sheet {
     if (-not $script:Sheet) { return }
-    $rec = Sheet-Record; New-Item -ItemType Directory -Force (Split-Path $rec) | Out-Null
-    Write-Text "$rec.tmp" ($script:Sheet | Select-Object -Property $SheetNames | ConvertTo-Json -Depth 4); Move-Item -Force "$rec.tmp" $rec
+    Set-SheetRecord (Sheet-Json)
 }
 # Corpus trust lists are archived by hash (config\trust-lists\<sha256>.json; backups carry config\, so a restore brings
 # back the lists later updates installed). Imports use the newest list by sequence among this bundle's and the archive's.
@@ -357,6 +367,8 @@ function Step-Verify {
         if ((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLower() -ne $want[$rel]) { $bad.Add("changed: $rel") }
         $n++; if ($n % 2000 -eq 0) { Say "  $n / $($want.Count)" }
     }
+    # a junction or link would bring files from elsewhere that no list names
+    foreach ($l in @(Get-Item -LiteralPath $Bundle -Force) + @(Get-ChildItem -LiteralPath $Bundle -Recurse -Force) | Where-Object { $_.Attributes -band [IO.FileAttributes]::ReparsePoint }) { $bad.Add("link: $($l.FullName)") }
     $root = (Resolve-Path $Bundle).Path.TrimEnd('\') + '\'
     foreach ($f in Get-ChildItem -LiteralPath $Bundle -Recurse -File -Force) {
         $rel = $f.FullName.Substring($root.Length) -replace '\\', '/'
@@ -599,7 +611,7 @@ function Import-Corpus([switch]$StageOnly, [string]$Release = (Corpus-Dir), [has
     $argv = @('-I', (Join-Path $AppDir 'setup\import_corpus.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
               '--site', $Site, '--release', $Release, '--trust', (Trust-List),
               '--register', (Register-ForRelease $Release), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
-    if ($script:Sheet) { Save-Sheet; $argv += @('--sheet', (Sheet-Record)) }   # the importer checks the lists it reads, key by key and by hash
+    if ($script:Sheet) { Save-Sheet; $argv += @('--sheet', [Convert]::ToBase64String($Utf8.GetBytes((Sheet-Json)))) }   # the importer checks the lists it reads, key by key and by hash
     if ($StageOnly) { $argv += '--stage-only' }
     else {
         # first corpus on a new site: the register authority's initial exclusion media (signed exclusion channel)
@@ -649,6 +661,23 @@ function Step-LoadCorpus {
     Invoke-Installer (Join-Path $Bundle 'app')
     Log 'LoadCorpus' 'DONE' @{ generation = $res.release_id }
     Say "Corpus loaded. Next: -Step CreateAdmin, then -Step StartService" Green
+}
+
+# A lost or added key for exclusions: the owner's next trust list, signed by a trust_list key the site already has
+function Step-AcceptTrustList {
+    Assert-Mutating 'Accepting a trust list'
+    if (-not $TrustUpdate) { throw "-TrustUpdate <folder> is required: the owner's TRUST_LIST.json and TRUST_LIST.sig" }
+    if (-not $PSCmdlet.ShouldProcess($Site, "replace the exclusion trust list with the one in $TrustUpdate")) { return }
+    $r = Invoke-Json $Py @('-I', (Join-Path $PSScriptRoot 'accept_trust_list.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
+                           '--site', $Site, '--update', $TrustUpdate, '--mode', 'development')
+    if ($r.Code -ne 0) { throw "trust list refused: $($r.Raw)" }
+    if ($script:Sheet) {
+        $script:Sheet.'exclusion.TRUST_LIST.json' = $r.Out.sha256
+        foreach ($p in 'register', 'trust_list') { $script:Sheet."key.$p" = @($r.Out.keys.$p) }
+        Save-Sheet
+    }
+    Log 'AcceptTrustList' 'DONE' @{ sequence = $r.Out.sequence; sha256 = $r.Out.sha256 }
+    Say "Trust list $($r.Out.sequence) is in force. The next installation sheet must name it: $($r.Out.sha256)" Green
 }
 
 # ------------------------------------------------------------------------------------------------ Accounts and service
@@ -897,7 +926,7 @@ $script:BundleId = if (Test-Path $sumsFile) { (Get-FileHash -Algorithm SHA256 $s
 if (-not $script:BundleId -and $Step -notin @('Status', 'Backup', 'VerifyBackup', 'Rollback', 'StartService', 'CreateAdmin')) {
     throw "-Step $Step needs the bundle media (this copy of setup has no SHA256SUMS): run it from the bundle"
 }
-if ($script:BundleId -and $Step -in @('Guided', 'InstallPrerequisites', 'Install', 'LoadCorpus', 'Restore', 'ApplyUpdate')) { Assert-Sheet }
+if ($script:BundleId -and $Step -in @('Guided', 'InstallPrerequisites', 'Install', 'LoadCorpus', 'Restore', 'ApplyUpdate', 'AcceptTrustList')) { Assert-Sheet }
 switch ($Step) {
     'Verify' { Step-Verify }
     'Prerequisites' { Step-Prerequisites | Out-Null }
@@ -911,6 +940,7 @@ switch ($Step) {
     'Restore' { Step-Restore }
     'Rollback' { Step-Rollback }
     'ApplyUpdate' { Step-Verify; Step-ApplyUpdate }
+    'AcceptTrustList' { Step-Verify; Step-AcceptTrustList }
     'Status' { Step-Status }
     'Guided' {
         Step-Verify

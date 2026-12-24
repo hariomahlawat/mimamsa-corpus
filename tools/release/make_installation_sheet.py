@@ -3,7 +3,8 @@
 usage: make_installation_sheet.py --bundle <folder> --exclusion-media <folder> --site development|production --out <sheet.txt>
 
 It repeats what the media say. The owner compares every key with the owner's own record before the sheet is issued, prints it, and
-sends it by another route than the media. Revoked keys are left out. An expired key is listed, since
+sends it by another route than the media. For a restore, give the present trust list and the latest exclusion
+update as the exclusion media: the sheet then asks for that update or a later one. Revoked keys are left out. An expired key is listed, since
 a computer with a wrong clock would still accept it, but it does not count as a key the site needs.
 """
 import argparse
@@ -21,6 +22,7 @@ def build(bundle: Path, media: Path, site: str) -> str:
     v = {"site": site, "bundle": sha((bundle / "SHA256SUMS").read_bytes())}
     for n in ("TRUST_LIST.json", "u.json", "u.sig"):
         v["exclusion." + n] = sha((media / n).read_bytes())
+    v["exclusion.sequence"] = json.loads((media / "u.json").read_bytes())["sequence"]
     keys = {"register": set(), "release": set(), "trust_list": set()}
     for f, need in ((media / "TRUST_LIST.json", ("register", "trust_list")), (bundle / "corpus" / "trust" / "trust_list.json", ("release",))):
         own = set()      # each list needs its own keys: a key in the library's list cannot replace one in the exclusion list

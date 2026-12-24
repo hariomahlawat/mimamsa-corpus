@@ -14,6 +14,7 @@ bundle = <SHA-256 of the bundle's SHA256SUMS>
 exclusion.TRUST_LIST.json = <SHA-256>
 exclusion.u.json = <SHA-256>
 exclusion.u.sig = <SHA-256>
+exclusion.sequence = <number of that exclusion update>
 key.register = <SHA-256 of the raw public key>
 key.release = <SHA-256 of the raw public key>
 key.trust_list = <SHA-256 of the raw public key>
@@ -27,6 +28,9 @@ right, and compares each key with the owner's own record of it. The tool can onl
 The installer opens Windows PowerShell and types these commands **from the paper copy of this page**, not from the media. `$b` is the bundle's folder.
 Nothing on the media runs.
 
+**First copy the bundle and the exclusion media to the computer**, into a new folder that only administrators may write to, and disconnect the media.
+Check that copy and start Setup from it. Media could be changed between the check and the installation.
+
 ```powershell
 $b = 'D:\bundle'
 (Get-FileHash -Algorithm SHA256 "$b\SHA256SUMS").Hash
@@ -36,7 +40,8 @@ This must be the `bundle` value on the sheet. Then every file, with nothing miss
 ```powershell
 $want = @{}; Get-Content "$b\SHA256SUMS" | Where-Object { $_ } | ForEach-Object { $want[$_.Substring(66)] = $_.Substring(0, 64) }
 $have = @{}; Get-ChildItem $b -Recurse -File -Force | ForEach-Object { $have[$_.FullName.Substring($b.TrimEnd('\').Length + 1).Replace('\', '/')] = $_.FullName }
-$bad = @($have.Keys | Where-Object { $_ -ne 'SHA256SUMS' -and -not $want.ContainsKey($_) }) + @($want.Keys | Where-Object { -not $have.ContainsKey($_) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $have[$_]).Hash -ne $want[$_] })
+$link = @(Get-Item $b -Force) + @(Get-ChildItem $b -Recurse -Force) | Where-Object { $_.Attributes -band 1024 } | ForEach-Object { 'link: ' + $_.FullName }
+$bad = @($link) + @($have.Keys | Where-Object { $_ -ne 'SHA256SUMS' -and -not $want.ContainsKey($_) }) + @($want.Keys | Where-Object { -not $have.ContainsKey($_) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $have[$_]).Hash -ne $want[$_] })
 if ($bad.Count) { 'STOP: do not start Setup'; $bad } else { "Checked: $($want.Count) files" }
 ```
 **Stop unless both agree.** Setup repeats both checks, but a changed Setup could skip them. That is why they are done first.
@@ -54,12 +59,25 @@ Type the sheet into a text file on the computer, outside the media, and pass it 
 | A missing, repeated, shortened or unknown entry | refused |
 | `site = production` | refused until part 3 is built |
 
-- Setup keeps the values beside the program files, where only administrators write, not in the data folder: a restore replaces that folder with
-  the backup's copy. Every later step compares with them again.
-- **An update** is another bundle, so it needs its own sheet. Its keys must be the ones the site was installed with.
+- Setup keeps the values in the machine's registry (`HKLM\SOFTWARE\Mimamsa\Setup`), where only administrators write, not in the data folder: a
+  restore replaces that folder with the backup's copy. Every later step compares with them again.
+- They belong to the installed data. After the services are uninstalled they still bind the data that stay. When the data folder is gone too, a new
+  installation starts from its own sheet.
+- **An update** is another bundle, so it needs its own sheet. It may name another release key; the keys for exclusions
+  must be the ones the site has.
 - **A restore on a new computer** needs the sheet again. The exclusion trust list in the backup must be the very file on the sheet. If the owner
   has replaced that list since, the owner issues a sheet that names the present one.
+- **`exclusion.sequence`** stops an old backup from bringing back a document withdrawn since: the site's exclusions must have reached that update.
+  For a restore the owner's sheet therefore names the latest one.
 - A development installation without a sheet works as before, unless the site was once installed with one. A production-signed bundle needs a sheet.
+
+## Replacing a lost key
+`Setup.cmd -Step AcceptTrustList -TrustUpdate E:\trust -AcceptDevelopmentBuild`, with the owner's next `TRUST_LIST.json` and `TRUST_LIST.sig`.
+
+- It must be signed by a `trust_list` key the site already trusts, carry a higher sequence, and leave usable `register` and `trust_list` keys.
+- The exclusion update in force must still verify under it. So a compromised register key goes in three steps: a list that adds the new key,
+  an exclusion update signed with the new key, then a list that withdraws the old one.
+- Setup then renews the kept values. The next sheet must name the new list.
 
 **Stricter than the proposal:** the proposal would also accept a restored trust list that follows from the one on the sheet through signed updates.
 Asking for a new sheet is simpler and leaves nothing to judge on site.
