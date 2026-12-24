@@ -1,0 +1,20 @@
+{
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "branch": "stream-a-mkr2",
+ "parent": "0b5b2384079853918a2793c10bb22dfbdf09d1a4",
+ "commit": "b45b614fee521b63ffbdd84ac659109e835bd710",
+ "files": 18,
+ "plan_sha256": "d5cec5f1ea9c80d2e9bdc2897f2c2bafaadc01e44d9a18071c90aac06182bced",
+ "at": "2026-12-24T02:17:39+00:00",
+ "verification": {
+  "at": "2026-12-24T02:19:08+00:00",
+  "method": "fresh download at the pinned commit compared with the plan held in git",
+  "files": 18,
+  "mismatched_or_missing": [],
+  "parent_paths": 56554,
+  "parent_paths_changed": [],
+  "added_equals_plan": true,
+  "main_unchanged": true,
+  "all_ok": true
+ }
+}
