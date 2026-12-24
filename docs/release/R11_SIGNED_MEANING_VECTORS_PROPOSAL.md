@@ -89,3 +89,28 @@ missing/corrupt/mismatched tests run against it.
 
 - Owner: none to prepare. Implementation and any later production signing stay on HOLD until the owner and Codex accept
   this design.
+
+## 7. Checking vectors that were made in groups (25 December 2026)
+
+The meaning model is an 8-bit model that sets its number scale from everything in one call. The evaluated vectors were made sixteen
+texts at a time, so embedding one of them alone gives a difference of about 0.02 and the spot check (tolerance 1e-4) refuses correct
+vectors. Repeating the original group gives the stored vector to the last bit.
+
+A release may therefore ship `accelerators/provision-meaning/batches.json` beside the vectors, in the same component and the same signed
+inventory: the groups, as lists of text keys, and the few texts that stood in a group but are no longer in the library.
+
+| | |
+| --- | --- |
+| What a site does with it | For every sampled text it embeds the whole recorded group again and compares every vector of its own in that group |
+| What does not change | The check's name, the sampling, the tolerance, the outcome rules, the vectors, and what search returns. Without the file, one text at a time as before |
+| What is refused | A text in no group or in two; a key that is neither the site's nor listed; a listed text whose key does not match; more than one foreign text for every twenty of the library's own; another model; an embedder that cannot repeat a group |
+| What it still cannot show | A builder who signs the release chooses the groups, and a text's neighbours can move its vector by a few hundredths. The signature covers that, as it covers the vectors |
+| Measured on the real library (exp18g, 15,476 texts, 972 groups) | Sample of 20 texts: 20 groups, 319 vectors compared, largest difference 0, 165 s with other work running. The same vectors without the file: refused, 0.024 |
+| Not measured | Another processor. The arithmetic of the runtime depends on the processor's instructions, so the target computer has to be tried |
+
+`tools/meaning/embedding_batches.py` writes the file from the text listings of the libraries the vectors were built over
+(`MeaningGroupsQualificationTests` lists them and runs the check). The file can hold private notes: it stays off public hosts.
+
+The contract's sample size and tolerance for production remain **uncalibrated**, so production still refuses the release. Using this
+file needs the owner's and Codex's acceptance; contract 2.2 describes the check as "re-embed a stratified seeded sample on site", which
+this does.

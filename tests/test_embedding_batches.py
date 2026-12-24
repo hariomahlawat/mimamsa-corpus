@@ -1,0 +1,54 @@
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+spec = importlib.util.spec_from_file_location("embedding_batches", Path(__file__).resolve().parents[1] / "tools" / "meaning" / "embedding_batches.py")
+eb = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(eb)
+M = "a" * 64
+
+
+def vectors(path, texts):
+    body = b"MIMVEC01" + (2).to_bytes(4, "little") + len(texts).to_bytes(4, "little") + bytes(4)
+    body += b"".join(eb.key(M, 256, t) + bytes([i % 256] * 8) for i, t in enumerate(texts))
+    path.write_bytes(body + hashlib.sha256(body).digest())
+
+
+def test_groups_follow_the_builds_order():
+    first = ["ccc", "a", "bb", "a", "dd"]
+    g = eb.groups([first, first + ["zz", "y"]], M, 256, batch=2)
+    # by length, equal lengths in index order, each text once; then only what the second library adds
+    assert [[t for _, t in x] for x in g] == [["a", "bb"], ["dd", "ccc"], ["y", "zz"]]
+
+
+def test_length_is_counted_as_dotnet_counts_it():
+    assert eb.utf16("a\U0001F600") == 3
+
+
+def test_record_drops_foreign_groups_and_lists_other_texts():
+    g = eb.groups([["a", "bb", "ccc", "dddd"]], M, 256, batch=2)
+    r = eb.record(g, ["a"], M, 256)
+    assert len(r["batches"]) == 1 and list(r["others"].values()) == ["bb"]
+    with pytest.raises(SystemExit):
+        eb.record(g, ["a", "never listed"], M, 256)
+
+
+def test_run_writes_the_record_and_the_sites_own_vectors(tmp_path, capsys):
+    texts = ["a", "bb", "ccc"]
+    for name, t in (("one", texts), ("site", texts[:2])):
+        (tmp_path / name).write_text("\n".join(json.dumps({"t": x}) for x in t), encoding="utf-8")
+    vectors(tmp_path / "v", texts)
+    args = ["--listing", str(tmp_path / "one"), "--site", str(tmp_path / "site"), "--vectors", str(tmp_path / "v"),
+            "--model-sha256", M, "--out", str(tmp_path / "b.json"), "--pack-out", str(tmp_path / "p")]
+    assert eb.main(args) == 0
+    assert "1 groups, 2 texts of the site, 1 other texts" in capsys.readouterr().out
+    _, dim, rows = eb.read_vectors(tmp_path / "p")
+    assert dim == 2 and rows.keys() == {eb.key(M, 256, t) for t in texts[:2]}
+    raw = bytearray((tmp_path / "v").read_bytes())
+    raw[30] ^= 1
+    (tmp_path / "v").write_bytes(raw)
+    with pytest.raises(SystemExit):
+        eb.main(args)

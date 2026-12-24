@@ -27,6 +27,9 @@ public interface IPassageEmbedder
     string ModelSha256 { get; }
     int Dim { get; }
     float[] EmbedOne(string input, int maxTokens);
+    /// Several inputs in ONE call of the model, in this order; null when the embedder cannot. Only for repeating a recorded call
+    /// (EmbeddingBatches): what stands beside a text changes its vector slightly.
+    float[][]? EmbedTogether(IReadOnlyList<string> inputs, int maxTokens) => null;
     /// How the embedder pools token states ("mean" unless it says otherwise). Consulted only with the off-by-default
     /// pooling-extension proposal switch (VectorPackParams.PoolingExtensionSwitch); 2.1 behaviour never reads it.
     string Pooling => VectorPackParams.Pooling;
@@ -291,7 +294,7 @@ public static class VectorPackVerifier
 
     /// VECTOR_SPOT_REEMBED over any set of embedded texts (passages, or provision texts under contract 2.2).
     public static void SpotCheck(ComponentEvidence ev, VectorPackFile file, IReadOnlyDictionary<UInt128, string> inputs, int maxTokens, IPassageEmbedder embedder,
-                                 EffectiveSample spot, string releaseId, string unit)
+                                 EffectiveSample spot, string releaseId, string unit, EmbeddingBatches? batches = null)
     {
         var sw = Stopwatch.StartNew();
         var strata = new Dictionary<string, List<string>>(StringComparer.Ordinal);
@@ -307,7 +310,26 @@ public static class VectorPackVerifier
         var chosen = strata.Count == 0 ? [] : B04Sampling.Stratified(releaseId, Spot, strata, spot.Size);
         double worst = 0, tol = spot.Tolerance ?? 0;
         bool ok = chosen.Count > 0;
-        foreach (var hex in chosen)
+        int groups = 0, compared = 0;
+        if (batches is not null)
+            foreach (var b in chosen.Select(h => batches.BatchOf(byHex[h])).Distinct().Order())
+            {
+                var keys = batches.Keys(b);
+                float[][]? fresh;
+                try { fresh = embedder.EmbedTogether(keys.Select(k => batches.Text(k, inputs)).ToList(), maxTokens); }
+                catch (Exception e) when (e is not (OutOfMemoryException or OperationCanceledException))
+                { ev.Fail(Spot, $"the installed model could not embed a sampled group ({e.GetType().Name}: {e.Message})"); return; }
+                if (fresh is null || fresh.Length != keys.Count) { ev.Fail(Spot, "the installed embedder cannot repeat a recorded group"); return; }
+                groups++;
+                for (int i = 0; i < keys.Count; i++)
+                {
+                    if (!inputs.ContainsKey(keys[i])) continue;   // a text the library no longer holds: it has no vector to compare
+                    var d = MaxAbsDifference(file.Read(keys[i]), fresh[i]);
+                    worst = Math.Max(worst, d); compared++;
+                    if (!(d <= tol)) ok = false;
+                }
+            }
+        else foreach (var hex in chosen)
         {
             var k = byHex[hex];
             float[] fresh;
@@ -321,6 +343,7 @@ public static class VectorPackVerifier
         ev.TimingsMs["spot_reembed"] = sw.ElapsedMilliseconds;
         var s = spot.ToJson();
         s["selection"] = "DETERMINISTIC_STRATIFIED_SEEDED_BY_RELEASE_ID"; s["unit"] = unit; s["population"] = byHex.Count;
+        if (batches is not null) { s["groups_repeated"] = groups; s["groups"] = batches.Count; s["vectors_compared"] = compared; }
         s["selected"] = chosen.Count; s["max_abs_difference"] = worst; s["seed"] = releaseId;
         ev.Samples[Spot] = s;
         if (ok) ev.Pass(Spot); else ev.Fail(Spot, $"a sampled vector differs from a fresh embedding beyond the tolerance (max {worst:E3})");
