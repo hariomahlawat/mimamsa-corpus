@@ -1,0 +1,78 @@
+# Proposal: bind the evaluated product into the signed release (contract 2.2)
+
+**Status:** PROPOSAL, 24 December 2026. No code, contract file or signing step is changed by it. It needs review by Codex, and the owner decisions in section 7.
+**Why:** an installed site refuses three things the evaluated candidate depends on. Until they are bound to a signed release, a pilot would run an older product than the one evaluated ([readiness register](RESEARCH_EDITION_READINESS.md), blockers 1 and 3).
+**Extends:** [R11_SIGNED_MEANING_VECTORS_PROPOSAL.md](R11_SIGNED_MEANING_VECTORS_PROPOSAL.md), so that one contract revision covers everything.
+
+## 1. The gap
+
+| Input of the evaluated candidate | How it is trusted today | On a site with activation enabled |
+| --- | --- | --- |
+| Quotation register: which copies and pages may be quoted | SHA-256 in site configuration | Refused: `QUOTATION_POLICY_REFUSED` |
+| Research profile and its two tables: how passages are chosen, notes, remedy links | Tracked profile, SHA-256 in site configuration | Refused: `AGENT_EXPERIMENT_REFUSED` |
+| Provision-meaning vectors: search by meaning | SHA-256 in site configuration | Accepted on that pin alone, which does not authenticate them |
+| Manual reader store, which the profile requires | Its own manifest, outside the release | Loads if configured. Not in scope here: see section 6 |
+
+The refusals are right. Whoever can edit the configuration can change a file and its hash together.
+
+## 2. Three new component kinds
+
+| Kind | Holds | Authority | Folder | If it cannot be verified |
+| --- | --- | --- | --- | --- |
+| `QUOTATION_REGISTER` | the register | AUTHORITATIVE | `registers/quotation/` | The release is refused |
+| `RESEARCH_PROFILE` | one profile and the tables it names | AUTHORITATIVE | `research-profile/` | The release is refused |
+| `PROVISION_MEANING_PACK` | the vector file and its parameters | ACCELERATOR | `accelerators/provision-meaning/` | Search by words only, with a visible state |
+
+- **Why refuse, rather than fall back.** Without its register a site would quote by the older rules, and without its profile it would choose passages differently. Both would look normal to an officer. A failed vector file is different: the reduced state is already designed, and it is shown.
+- **The signature envelope, keys, canonical form and algorithm do not change.** Only the closed list of component kinds grows.
+- All three are optional in a release. A release without them behaves as `release/r1.1` does without a profile, and its accounting says `NOT_APPLICABLE`.
+
+## 3. What activation checks before it accepts them
+
+**Register**
+1. The file equals the signed inventory.
+2. Every entry names a document of this generation by its copy hash. An entry for a copy the generation does not hold refuses the release.
+3. Entries the application does not apply are counted by reason and recorded. The count must equal the one declared in the component. (Today 621 of 2,745 are refused because the copy's recorded permissions conflict; the declared figure makes a change visible.)
+4. No entry may lift an exclusion, a restricted-register entry or an access marking.
+
+**Profile**
+1. The profile and both tables equal the signed inventory, and the tables equal the hashes inside the profile.
+2. Every setting is a known one, within its limits. The candidate log and other diagnostics are never accepted.
+3. Each provision a table names exists in this generation, and every quoted note is still found in its text. A table made for another library is therefore refused.
+4. The profile's `requires` list is satisfied by the release and the site. Otherwise the release is refused with the name of the missing item.
+
+**Vectors:** as in the earlier proposal: keys recomputed from the generation, source digest, result digest, and a seeded re-embedding of a sample with the installed model.
+
+## 4. Where a site takes them from
+- With activation enabled, only from the staged, verified release. The configuration keys stay refused, as now.
+- They belong to the generation. A swap brings the new release's register and profile with it, and a rollback restores the old ones. Today the register is loaded once at start-up and re-applied to each generation, so this is a real change.
+- The active register, profile and vector digests appear in `/health` for Admin and in the activation journal.
+- Development sites keep the configuration keys, so evaluation work is unaffected.
+
+## 5. Work, in order
+
+| Step | Change | Proof |
+| --- | --- | --- |
+| 1 | Contract 2.2: the three kinds in the manifest schema and rules (`rules.py`: namespace, accounting, authority) | Positive fixture; negative fixtures for wrong folder, missing table, undeclared refused entries, unknown setting |
+| 2 | Verification contract for the vectors, `SERVE_LEXICAL_ONLY` | As for the passage vectors |
+| 3 | Build: S9 writes the three components from pinned inputs | Same inputs, same bytes, twice |
+| 4 | Site staging and installer accept 2.2 | A 2.1 verifier refuses a 2.2 release; a 2.2 verifier accepts both |
+| 5 | Loading from the staged release, per generation | Swap and rollback tests: replies change and return exactly |
+| 6 | Equality with the evaluated candidate | The 104 development questions and 10 pension questions, reply for reply, against the development instance |
+| 7 | R1.1 package with the development key | Installer journeys in CI, then DQ-1 on the second machine |
+
+Steps 1 to 6 need no signing authority and no second machine. Step 1 should be reviewed by Codex before step 3 starts.
+
+## 6. Not solved by this
+- **Library with approved corrections.** 196 texts of the present library are marked `EXPERIMENT_UNVERIFIED`, and production loads never accept them. The register and tables must be rebuilt against the governed library, and step 6 repeated.
+- **The Manual store.** The profile requires the Manual reader, and the provision-meaning texts include private Manual notes. The store is not in the release and must not be. A pilot site therefore needs a separate, checked way to receive it, or a profile evaluated without it.
+- **Vectors made from Manual notes.** They cannot be treated as public data. The release medium must be handled as the Manual store is.
+- **Memory on repeated library changes** (V3A-16) stays open. One change per service start remains the limit.
+
+## 7. Decisions needed
+1. **Owner:** may the quotation register be bound into a signed release? This confirms that quotation by default (17 December) replaces decision B8 (10 December) for copies with no demonstrated defect (PD-QP-01).
+2. **Owner:** may WP7 be the profile of a pilot release? The exception of 24 December (PD-Y-02) made it a *development* candidate only, and it is not a pass.
+3. **Owner:** may a pilot site hold the Manual store and vectors made from its notes?
+4. **Codex:** is refusing the release, rather than falling back, right for the register and the profile?
+
+**Recommendation:** yes to 1 and 2 for a controlled pilot, after step 6 shows equality. For 3, decide before the governed library is built, because the answer changes the vectors.
