@@ -100,3 +100,26 @@ Same 80 questions, current vectors, same counting; the script was changed only t
 Tools (first 16 of SHA-256): *build_cut.py 5ccd3f5ad6625e20; *score_cut.py 060f7ac87858379b; *PROMPT.txt e2df2a1040a58877; 
 **Dry run.** The packing was tried on a54693f5: 381 main passages, 152 changed, 189 added texts. No reader has seen these packs. The final packs are built once, from the version that passes step 1.
 **Limits.** AI readers of the same model family as the builder; development cases already seen by the builder; AI-made keys. Not legal review.
+
+## Step 1, third run (3bfe1cfa), 24 December: NOT PASSED; only the limits mark fails
+Same 80 questions, current vectors, same counting. Opus now caps added words at a tenth of each answer's main list.
+
+| Pass mark | Second run | Third run | |
+| --- | --- | --- | --- |
+| 1. Same passages, same order | 80 of 80 | 80 of 80 | met |
+| 2. Words from another provision | none found | none found (one stray chapter heading in a fold) | met |
+| 3. Cut passages showing limiting words, of 184 | 111 at least one, 45 all | **81 at least one (44%), 29 all (16%)** | **NOT MET** on either reading |
+| 4. Main list at most 10% longer | +13.1% | +8.7% on the median list, +8.6% on the median answer | met |
+| 5. No quotation from a restricted page | 0 of 245 | 0 of 227 | met |
+
+Critical words, of 44 cut off: visible 3, in the fold 27, missing 14. No table cells are quoted as conditions in this set.
+
+**Marks 3 and 4 can both be met.** A simulation on the two used sets shows only limiting sentences by my word list, shortest first, under a cap per answer:
+
+| Cap per answer | At least one limit shown | Median length | All limits shown | Median length |
+| --- | --- | --- | --- | --- |
+| 10% | 80 to 81% | +6 to +7% | 43 to 45% | +5 to +7% |
+| 15% | 92 to 94% | +7 to +9% | 53 to 60% | +7 to +11% |
+| 20% | 97% | +7 to +9% | 62 to 68% | +9 to +13% |
+
+The registered length mark is on the median, not on every answer. The simulation shows room, not a design: the shortest limit is not always the one that matters, and step 2 exists to catch that.
