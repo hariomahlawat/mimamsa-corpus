@@ -59,3 +59,25 @@ SHA-256 (files held outside the repository):
 - PROBLEMS.json: 937d153298013ed0c8978261ba0a9306642fe2f3e8c7450d3743a8bfdc04cbf3
 - KEY_FINAL.json: fc7a1cd71d22b332a2e0e615ad4884d96cb1fa98bfb04ee6055ff34d248bb9f5
 - KEY_BOTH.json, before the flawed question was taken out: 5a8a169e366c31a418a9c3bb33ae15db4c618f5adf7505009a9f1ad2e7d23296
+
+## Addendum 2, 24 December: how the tests are computed, fixed before either arm is asked anything
+
+No test or limit changes. This settles what the wording above left open.
+
+- **"Shown":** a script compares each passage with the numbered provisions of the six prints. A provision is shown when at least 12 of its own words (or 60% of a shorter one) appear in the passage, its printed opening or its continuation. Notes printed under an Army Rule are not the rule's own words and do not count. The looser count, with notes, is reported beside it.
+- **Test 1** counts a provision shown anywhere in the answer, main list or collapsed. Moving out of the main list is caught by condition 1, not by Test 1.
+- **Conditions 1 and 2:** percentages are of the 150 critical provisions. The interval uses 10,000 resamples of the 77 questions.
+- **Conditions 3, 5 and 6** use the questions whose answers differ. The others are identical in both arms, and leaving them out makes condition 3 stricter. The two readers' counts are added together. For condition 5, both readers must call the same passage misleading. For condition 6, "bears on the question" means direct or supplementary.
+- **Condition 4** counts the characters of the passages, openings and continuations in the main list.
+
+**Checks on the script.** Every key provision has a place in the index. Of the writers' 211 anchors, all but one fall inside the provision they name; the exception belongs to the neighbouring rule (question d2). On set Y, already used and unsealed, the same answers compared with themselves gave no change, and a different arm gave the changes known from that evaluation. Planted readings came back with the planted totals.
+
+**Limit.** The script tells whether a provision's words are shown, not whether the needed limb of it is. A long provision can count as shown on the wrong part.
+
+SHA-256, first 16 characters:
+- provs.py: c516585fbab5e3ee
+- sv_ask.py: 7217f3c406b8bf29
+- sv_mech.py: e439666a327a05f5
+- sv_pack.py: ce3a740266ada8d8
+- sv_read.py: 654368a4c5d4aa40
+- read_PROMPT.txt: 4f50d69f685d89ed
