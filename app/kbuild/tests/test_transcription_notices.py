@@ -24,8 +24,17 @@ def test_every_page_is_marked_and_the_rest_is_unchanged():
     out = atn.build(REG, COR)
     assert told(out) == dict.fromkeys((1, 2, 3), atn.NONE)
     assert out["page_notices"][0] == REG["page_notices"][0]
-    assert {k: v for k, v in out.items() if k != "page_notices"} == {k: v for k, v in REG.items() if k != "page_notices"}
+    assert out["document_authorisations"] == REG["document_authorisations"] and out["format"] == REG["format"]
     assert atn.build(out, COR) == out
+
+
+def test_a_general_authorisation_does_not_make_a_transcription_quotable():
+    held = lambda o: sorted(r["page"] for r in o["page_restrictions"])
+    assert held(atn.build(REG, COR)) == [1, 2, 3]
+    assert held(atn.build(REG, COR, rev(2, ai=OK))) == [1, 2, 3]          # an AI review does not lift it
+    assert held(atn.build(REG, COR, rev(2, person=OK))) == [1, 3]
+    pinned = {**REG, "document_authorisations": [{"doc_id": "d", "derivative_text_sha256": "b" * 64}]}
+    assert held(atn.build(pinned, COR)) == []
 
 
 def test_an_ai_review_is_never_a_persons_check():

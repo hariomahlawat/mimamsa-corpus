@@ -1,5 +1,7 @@
 """Give every AI-transcribed page a page notice in a quotation register (owner, 24 Dec 2026: "Clearly identify unverified AI
-transcriptions"). Deterministic: same inputs, same bytes. Nothing else in the register changes, and nothing is authorised.
+transcriptions"). Deterministic: same inputs, same bytes. Nothing is authorised. A page of a document the register makes quotable is
+also restricted (UNVERIFIED_TRANSCRIPTION), unless its authorisation is pinned to that transcription (derivative_text_sha256): the
+general authorisation was given for the text printed in the PDF, not for an unchecked transcription of the page.
 
 usage: add_transcription_notices.py <register.json> <text_corrections.json> <out.json> [--reviews <reviews.json>]
 
@@ -44,7 +46,12 @@ def build(register, corrections, reviews=None):
         groups.setdefault((e["doc_id"], e["source_copy_sha256"], AI if ai == "VERIFIED" else NONE), []).append(e["page"])
     new = [{"doc_id": d, "sha256": sha, "pages": sorted(ps), "notice": n, "evidence": "text_corrections.json: transcribed by an AI model from the page image"}
            for (d, sha, n), ps in sorted(groups.items())]
+    general = {d["doc_id"] for d in register["document_authorisations"] if "derivative_text_sha256" not in d}
+    kept = [r for r in register["page_restrictions"] if r["reason"] != "UNVERIFIED_TRANSCRIPTION"]
+    have = {(r["doc_id"], r["sha256"], r["page"]) for r in kept}
     out = dict(register)
+    out["page_restrictions"] = kept + [{"doc_id": d, "sha256": sha, "page": p, "reason": "UNVERIFIED_TRANSCRIPTION", "evidence": "text_corrections.json: transcribed by an AI model from the page image; not checked by a person"}
+                                       for (d, sha, _), ps in sorted(groups.items()) if d in general for p in sorted(ps) if (d, sha, p) not in have]
     out["page_notices"] = [n for n in register.get("page_notices", []) if n["notice"] not in (NONE, AI)] + new
     return out
 
@@ -57,5 +64,6 @@ if __name__ == "__main__":
     r = build(json.loads(Path(a[0]).read_text(encoding="utf-8")), json.loads(Path(a[1]).read_text(encoding="utf-8")), reviews)
     b = (json.dumps(r, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
     Path(a[2]).write_bytes(b)
+    q = sum(x["reason"] == "UNVERIFIED_TRANSCRIPTION" for x in r["page_restrictions"])
     t = [n for n in r["page_notices"] if n["notice"] in (NONE, AI)]
-    print(f"{sum(len(n['pages']) for n in t)} pages in {len({n['doc_id'] for n in t})} documents; sha256 {hashlib.sha256(b).hexdigest()}")
+    print(f"{sum(len(n['pages']) for n in t)} pages in {len({n['doc_id'] for n in t})} documents; {q} pages not for quotation; sha256 {hashlib.sha256(b).hexdigest()}")

@@ -67,8 +67,8 @@ public static class CommanderDomains
             new[] { new NoteSource(ER08[4..], 1, "Letter of 18 January 2010"), new NoteSource(ER08[4..], 2, "2008 Rules, rule 1(a)") }),
         new NotePoint("2023 Rules: in effect from 21 September 2023. Rule 1 supersedes the 2008 Rules. Rule 2(ii) supersedes all earlier Entitlement Rules, and prevails over earlier rules, regulations and policies on casualty pensionary awards that are contrary to it.",
             new[] { new NoteSource(ER23[4..], 1, "Letter of 21 September 2023"), new NoteSource(ER23[4..], 2, "2023 Rules, rules 1 and 2(ii)") }),
-        new NotePoint("Not settled: unlike the 2008 letter, the 2023 letter does not say which event must fall on or after its start date: the disablement or death, becoming non-effective, or the claim. If any of these was before 21 September 2023, take legal advice on which edition applies.",
-            new[] { new NoteSource(ER08[4..], 1, "2008 Rules, covering letter"), new NoteSource(ER23[4..], 1, "2023 Rules, covering letter") }),
+        new NotePoint("Not settled: unlike the 2008 letter, neither the 2023 letter nor rules 1 to 3 of the 2023 Rules say which event must fall on or after the start date: the disablement or death, becoming non-effective, or the claim. If any of these was before 21 September 2023, take legal advice on which edition applies.",
+            new[] { new NoteSource(ER08[4..], 1, "2008 Rules, covering letter"), new NoteSource(ER23[4..], 1, "2023 Rules, covering letter"), new NoteSource(ER23[4..], 2, "2023 Rules, rules 1 to 3") }),
     });
 
     /// The six initial domains (owner directive, Cycle 15 WP5). Provision numbers were checked against the headings printed

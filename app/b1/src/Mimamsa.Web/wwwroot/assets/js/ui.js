@@ -47,6 +47,10 @@ export function icon(name) {
 
 /** What a page notice says at a glance: its opening words when they are short, as in "Unverified AI transcription". */
 export const noticeLabel = (n) => { const s = n.split(". ")[0]; return s.length <= 40 && s !== n ? s : "Page notice"; };
+/** The notice without the words its label already says. */
+export const noticeRest = (n) => (noticeLabel(n) === "Page notice" ? n : n.slice(noticeLabel(n).length + 2));
+/** Text read from the page image by an AI model: it is not the printed text itself. */
+export const aiTranscribed = (notices) => (notices || []).some((n) => /^(Unverified )?AI transcription[.,]/.test(n));
 
 export function chip(kind, text, title) { return h(`span.chip.chip-${kind}`, { title: title || null }, text); }
 export const candidateChip = (title) => chip("candidate", "Candidate", title || "Candidate: produced automatically and not checked by a person");

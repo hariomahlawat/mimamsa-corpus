@@ -56,7 +56,7 @@ public sealed class QuotationPolicy
     public const int MaxNoticeLength = 300;
     public static readonly IReadOnlySet<string> Reasons = new HashSet<string>(StringComparer.Ordinal)
     {
-        "NUMBERS_DIFFER_FROM_PAGE_IMAGE", "WORDING_DIFFERS_FROM_GAZETTE", "TEXT_DIFFERS_FROM_PAGE_IMAGE", "TABLE_STRUCTURE_LOST",
+        "NUMBERS_DIFFER_FROM_PAGE_IMAGE", "WORDING_DIFFERS_FROM_GAZETTE", "TEXT_DIFFERS_FROM_PAGE_IMAGE", "TABLE_STRUCTURE_LOST", "UNVERIFIED_TRANSCRIPTION",
     };
 
     public sealed record DocEntry(string DocId, string Sha256, string Basis, string? TextSha256 = null);

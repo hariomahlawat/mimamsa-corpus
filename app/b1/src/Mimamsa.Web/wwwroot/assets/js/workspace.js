@@ -6,7 +6,7 @@
 // shows "Source no longer available in this installation." while the author's own text is kept.
 // All text is inserted with text nodes (h()), never as HTML.
 import { api } from "./api.js";
-import { h, append, clear, $, chip, noticeLabel, candidateChip, toast, openDialog, fmtDate } from "./ui.js";
+import { h, append, clear, $, chip, noticeLabel, noticeRest, aiTranscribed, candidateChip, toast, openDialog, fmtDate } from "./ui.js";
 
 const add = (el, ...k) => append(el, k);
 const go = (nav, url) => (e) => { e.preventDefault(); nav.go(url); };
@@ -46,7 +46,7 @@ export async function commanderPage(main, nav, id) {
           it.omitted_as_printed ? chip("warning", "Printed as omitted") : null,
           h("button.btn.btn-small.btn-quiet", { type: "button", title: "Add a copy-pinned citation of this provision to a Studio document",
             onclick: () => openAddToStudio({ doc_id: it.doc_id, copy: it.copy, page: it.page, passage_id: null, label: `${it.kind} ${it.number}, ${it.instrument}` }) }, "Add to Studio")),
-        h("div.muted.ws-src", `${it.instrument} · p.${it.page} · printed text from the held copy · `,
+        h("div.muted.ws-src", `${it.instrument} · p.${it.page} · ${aiTranscribed(it.page_notices) ? "transcribed" : "printed text"} from the held copy · `,
           // C15 integration: the same legal knowledge graph and research assessment as the Practitioner view (S3)
           h("a.ws-graph", { href: `/g?doc=${encodeURIComponent(it.doc_id)}&section=${encodeURIComponent(it.number)}`,
             title: "Open this provision's relationships and research assessment in the shared legal knowledge graph",
@@ -55,7 +55,7 @@ export async function commanderPage(main, nav, id) {
         it.excerpt ? h("div", it.completeness_not_verified ? h("p.muted.small", chip("warning", "Completeness not verified"), " Quoted from a copy whose completeness has not been verified: check the original for anything missing elsewhere.") : null,
               h("blockquote.ws-excerpt", it.excerpt))
           : it.discovery_excerpt ? h("div", it.page_restricted
-              ? h("p.muted.small", chip("warning", "Page defect recorded"), " ", it.excerpt_notice || "This page has a recorded text defect and is not offered as a quotation: read the original page.")
+              ? h("p.muted.small", chip("warning", "Not for quotation"), " ", it.excerpt_notice || "This page is not offered as a quotation, because its stored text has a recorded defect or has not been checked: read the original page.")
               : h("p.muted.small", chip("warning", "Discovery only"), " Exact text from a copy whose completeness is not established: not a quotation. Check the original page."),
               h("blockquote.ws-excerpt.discovery", it.discovery_excerpt))
           : it.excerpt_notice ? h("p.muted.ws-na", it.excerpt_notice) : null)
@@ -64,7 +64,7 @@ export async function commanderPage(main, nav, id) {
     h("header.ws-head", h("h1", d.title), label, h("p", d.purpose), h("p.muted", d.disclaimer)), nav2,
     d.note ? h("section.ws-sect", { "data-sect": "note" }, h("h2", d.note.title), h("ul.ws-list", d.note.points.map((p) => h("li", h("p", p.text),
       h("p.muted.ws-src", "Read the original: ", p.sources.map((x, i) => [i ? " · " : "", h("a", { href: x.link, onclick: go(nav, x.link) }, `${x.label}, p.${x.page}`)])),
-      [...new Set(p.sources.flatMap((x) => x.page_notices))].map((n) => h("p.muted.small", chip("warning", noticeLabel(n)), " ", n)))))) : null,
+      [...new Set(p.sources.flatMap((x) => x.page_notices))].map((n) => h("p.muted.small", chip("warning", noticeLabel(n)), " ", noticeRest(n))))))) : null,
     h("section.ws-sect", { "data-sect": "provisions" }, h("h2", "Provisions in the held text"),
       h("p.muted", "Grouped for this task. The order is the order of the held instrument, not a prescribed sequence."),
       d.groups.map((g) => h("div.ws-group", h("h3", g.label), h("p.muted", g.note), h("ul.ws-list", g.items.map(prov))))),
@@ -86,7 +86,7 @@ export async function commanderPage(main, nav, id) {
 /** A page's recorded notice, with the way to the original page itself. */
 function pageNotice(n, doc, page, nav) {
   const link = `/d/${encodeURIComponent(doc)}?p=${page}`;
-  return h("p.muted.small.ws-page-notice", { role: "note" }, chip("warning", noticeLabel(n)), " ", n, " ", h("a", { href: link, onclick: go(nav, link) }, "Open the original page image"));
+  return h("p.muted.small.ws-page-notice", { role: "note" }, chip("warning", noticeLabel(n)), " ", noticeRest(n), " ", h("a", { href: link, onclick: go(nav, link) }, "Open the original page image"));
 }
 
 // ------------------------------------------------------------------ add to Studio (reader, Commander)

@@ -18,7 +18,7 @@ public class EditionNoteTests
     {
         Assert.All(D.Note!.Points, p => Assert.NotEmpty(p.Sources));
         Assert.All(D.Note.Points.SelectMany(p => p.Sources), s => Assert.Contains(s.DocId, D.Groups.Take(2).SelectMany(g => g.Items).Select(i => i.Family[4..])));
-        Assert.Contains(D.Note.Points, p => p.Text.StartsWith("Not settled:") && p.Text.Contains("legal advice") && p.Sources.Count == 2);
+        Assert.Contains(D.Note.Points, p => p.Text.StartsWith("Not settled:") && p.Text.Contains("legal advice") && p.Sources.Count == 3);
     }
 
     [Fact]

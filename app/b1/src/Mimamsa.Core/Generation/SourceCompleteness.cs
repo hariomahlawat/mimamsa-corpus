@@ -66,6 +66,7 @@ public static class SourceCompleteness
         "NUMBERS_DIFFER_FROM_PAGE_IMAGE" => "numbers in the stored text differ from the page image",
         "WORDING_DIFFERS_FROM_GAZETTE" => "wording differs from the Gazette",
         "TEXT_DIFFERS_FROM_PAGE_IMAGE" => "stored text differs from the page image",
+        "UNVERIFIED_TRANSCRIPTION" => "AI transcription not checked by a person",
         "TABLE_STRUCTURE_LOST" => "table structure lost in the stored text",
         _ => "recorded text defect",
     };
@@ -73,7 +74,7 @@ public static class SourceCompleteness
     public const string OcrSearchOnlyNote = "OCR text: for search only. Quote from the original page.";
     public const string OcrQuotableNote = "Text read from a scan. Check it against the original page before relying on it.";
     public static string OcrNote(bool quotable) => quotable ? OcrQuotableNote : OcrSearchOnlyNote;
-    public const string RestrictedPageNotice = "This page has a recorded text defect and is not offered as a quotation: read the original page.";
+    public const string RestrictedPageNotice = "This page is not offered as a quotation, because its stored text has a recorded defect or has not been checked: read the original page.";
     public const string UnboundQuoteNotice = "This text is not bound to the derivative its admission receipt verified: it is not offered as a quotation; quote from the original page.";
 
     static readonly HashSet<string> KnownNotIncomplete = new(StringComparer.Ordinal) { "COMPLETE", "NOT_CHECKED" };
