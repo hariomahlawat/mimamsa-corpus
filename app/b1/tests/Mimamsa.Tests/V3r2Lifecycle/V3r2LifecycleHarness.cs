@@ -230,7 +230,7 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
             layout.Initialise(o.GenA, null, store.Append([]));
             new FileActivationDatabase(layout.FileDbPath).Initialise(o.GenA);
             Directory.CreateDirectory(Path.GetDirectoryName(layout.ChannelKeyPath)!);
-            File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
+            File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(layout))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(layout), "development\n");   // as an installer leaves it
             i._webEnv = new Dictionary<string, string>
             {
                 ["Mimamsa__Site"] = i.Site, ["Mimamsa__Db"] = i._pg.OwnerDsn(i.WebDb), ["Mimamsa__Test__Enabled"] = "true",

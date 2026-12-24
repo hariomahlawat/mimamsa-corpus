@@ -156,6 +156,7 @@ var indexBuildMs = phase.ElapsedMilliseconds;
 // in-process swap (C16 Stage 3) is not kept alive by this lambda. Behaviour is unchanged.
 var appBox = new System.Runtime.CompilerServices.StrongBox<AppServices?>();
 static Func<string, bool> HiddenVia(System.Runtime.CompilerServices.StrongBox<AppServices?> box) => docId => box.Value!.VisibleDocument(docId) is null;
+Mimamsa.Core.Activation.ModelStaging.RefuseUnsigned(new Mimamsa.Core.Activation.SiteLayout(site), Mimamsa.Web.MeaningSettings.ModelSettings.Where(k => !string.IsNullOrEmpty(conf[k])));
 // C14 S4 hybrid-retrieval PoC: off unless Mimamsa:Hybrid:Enabled=true. The model directory and its pinned SHA-256
 // are required when enabled; a mismatch stops start-up. No network access at run time.
 ISemanticScorer? semantic = null;
@@ -584,6 +585,8 @@ app.Use(async (ctx, next) =>
 // two slots are resident (disk text store and disk index required; see GenerationHost). The response boundary covers
 // every surface (ActivationRouteInventory, ActivationBoundary); facets and totals are counted over surviving results.
 bool activationEnabled = false;
+// a production site is served only with activation on and without development trust, whatever the service's settings say
+Mimamsa.Core.Activation.SiteKind.Check(new Mimamsa.Core.Activation.SiteLayout(site), production: activationConf && !conf.GetValue("Mimamsa:Activation:DevelopmentTrust", false));
 if (activationConf)
 {
     var actSite = new Mimamsa.Core.Activation.SiteLayout(site);

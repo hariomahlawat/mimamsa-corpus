@@ -502,6 +502,51 @@ public class ResearchAgentTests
         Assert.Equal((0, 67, true), ResearchAgent.NextPageRest(longer, 90)); Assert.Equal((0, 0, true), ResearchAgent.NextPageRest(longer, 40));
     }
 
+    /// The heading stands on a page that may not be quoted, the words on the next, which may.
+    [Fact]
+    public void A_named_provision_whose_first_page_is_withheld_still_shows_its_words_from_the_next()
+    {
+        const string one = "39. Notes. A note on another matter stands here.\n\n40.\nStriking an officer.\n", rest = "(1) Any person who strikes a superior officer is liable to imprisonment for fourteen years.";
+        string two = rest + "\n\n41. Disobedience.\u2014Any person who disobeys.";
+        int at = one.IndexOf("40."); var p = new Passage("act-x", "p1", 1, 0, one.Length, null, one);
+        IReadOnlyList<EvidenceItem> Ask(params int[] withheld) => From(one, at, p, withheld);
+        IReadOnlyList<EvidenceItem> From(string one, int at, Passage p, params int[] withheld)
+        {
+            var src = new TwoPages(one, two);
+            return new ResearchAgent((q, k) => [p], d => new AgentDoc("act-x", ShaA, "The X Act", "act", null, RestrictedPages: withheld.ToHashSet()), new ClaimVerifier(src, new IssuedPackRegistry()), null,
+                new AgentOptions { NextPage = true, NamedProvisions = _ => [new AskedProvision(p, at, one.Length, true, rest.Length)] }, src).Ask(Ctx, "What does section 40 of the X Act say?").Evidence;
+        }
+        var a = Ask(1);
+        Assert.Equal((EvidenceKind.DISCOVERY, 1, true), (a[0].Kind, a[0].Page, a[0].Continues));
+        Assert.Equal((EvidenceKind.QUOTATION, 2, rest, false), (a[1].Kind, a[1].Page, a[1].Text, a[1].Continues));
+        Assert.Equal(rest, Ask()[0].Rest!.Text);                             // nothing withheld: one item, as before
+        Assert.DoesNotContain(Ask(1, 2), x => x.Page == 2);                  // the next page is withheld too
+        const string bare = "39. Notes. A note on another matter stands here.\n\n40. Procedure.";      // too short to be verified as a quotation
+        var b = From(bare, bare.IndexOf("40."), new Passage("act-x", "p1", 1, 0, bare.Length, null, bare));
+        Assert.Equal((EvidenceKind.DISCOVERY, "40. Procedure.", true), (b[0].Kind, b[0].Text, b[0].Continues));
+        Assert.Equal((EvidenceKind.QUOTATION, 2, rest), (b[1].Kind, b[1].Page, b[1].Text));
+    }
+
+    [Fact]
+    public void A_passage_inside_a_refused_named_quotation_is_still_verified_for_itself()
+    {
+        const string one = "40. Striking.\u2014Any person who strikes a superior officer shall be liable to imprisonment.\n\n41. Disobedience.\u2014Any person who disobeys.";
+        var src = new TwoPages(one, "Another page."); var p = new Passage("act-x", "p1", 1, 0, one.Length, null, one);
+        IReadOnlyList<EvidenceItem> Ask(int from, int to) => new ResearchAgent((q, k) => [p], d => new AgentDoc("act-x", ShaA, "The X Act", "act", null), new ClaimVerifier(src, new IssuedPackRegistry()), null,
+            new AgentOptions { NamedProvisions = _ => [new AskedProvision(p, from, to, false, null)] }, src).Ask(Ctx, "What is the offence of striking a superior officer?").Evidence;
+        var plain = new ResearchAgent((q, k) => [p], d => new AgentDoc("act-x", ShaA, "The X Act", "act", null), new ClaimVerifier(src, new IssuedPackRegistry()), null, new AgentOptions(), src).Ask(Ctx, "What is the offence of striking a superior officer?").Evidence[0];
+        var kept = Assert.Single(Ask(0, one.Length - 2));                    // ends inside "disobeys.": the verifier refuses it
+        Assert.Equal((plain.Start, plain.End), (kept.Start, kept.End));
+    }
+
+    [Fact]
+    public void A_long_provision_without_a_sentence_end_is_not_cut_inside_a_word()
+    {
+        string page = string.Join(" ", Enumerable.Repeat("abcdefg", 60)) + " end of the page and more words";
+        var (end, more) = ResearchAgent.EndWithin(page, 0, page.Length, false, 300);
+        Assert.True(more); Assert.InRange(end, 280, 300); Assert.Equal(' ', page[end]);
+    }
+
     // PREREG_OS
     [Fact]
     public void A_shown_passage_quotes_the_provision_more_searches_found()

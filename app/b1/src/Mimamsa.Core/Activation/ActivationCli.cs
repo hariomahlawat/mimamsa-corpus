@@ -53,10 +53,14 @@ public static class ActivationCli
         return o.ToJsonString();
     }
 
-    public static ExclusionReader Reader(SiteLayout s, bool production) => new(new ExclusionReaderOptions
+    public static ExclusionReader Reader(SiteLayout s, bool production)
     {
-        StoreDir = s.ExclusionsDir, TrustListPath = s.TrustListPath, HighWaterPath = s.HighWaterPath, Production = production,
-    });
+        SiteKind.Check(s, production);      // the activation tool and the web service both come through here
+        return new(new ExclusionReaderOptions
+        {
+            StoreDir = s.ExclusionsDir, TrustListPath = s.TrustListPath, HighWaterPath = s.HighWaterPath, Production = production,
+        });
+    }
 
     static int Dispatch(Args a, TextWriter stdout, Action<string>? stepHook, Action<string>? log)
     {

@@ -161,8 +161,22 @@ function provenance(r) {
 
 function notHeldNotice(r) {
   if (!r.not_held?.length) return null;
-  return h("div.notice.ask-notheld", { role: "status" }, h("strong", "Not in this library: "), r.not_held.join("; "), ". ",
-    "No passage below comes from it, so none of them answers for it. Absence here does not mean the instrument does not exist.");
+  return h("div.notice.ask-notheld", { role: "status" }, h("strong", "Not catalogued here under this name: "), r.not_held.join("; "), ". ",
+    "It may be held under another title: search for its words. Do not take a passage below for it.");
+}
+
+// a provision the question names that could not be quoted: said before any passage, so that none is taken for it
+function namedMissingNotice(r) {
+  if (!r.named_missing?.length) return null;
+  return h("div.notice.ask-named", { role: "status" }, h("strong", "A provision you named is not quoted below."),
+    r.named_missing.map((m) => h("p", m.text, m.link ? [" ", h("a", { href: m.link }, "Open it")] : null)),
+    h("p", "Do not take another passage for it."));
+}
+
+// a name that could be read in two ways: how it was read, before the passages taken from it
+function readAsNotice(r) {
+  if (!r.read_as?.length) return null;
+  return h("div.notice.ask-readas", { role: "status" }, h("strong", "Check the instrument. "), r.read_as.join(" "));
 }
 
 // the 2023 criminal codes and the ones they replaced: commencement, repeal and savings as printed, no view on which applies
@@ -238,6 +252,8 @@ function answerView(r) {
   const out = h("div.ask-answer");
   add(out, h("p.ask-printed", h("strong", "Question: "), r.question));      // on paper only: the question box is not printed
   add(out, notHeldNotice(r));
+  add(out, readAsNotice(r));
+  add(out, namedMissingNotice(r));
   if (r.service_note) add(out, h("p.muted.ask-service", r.service_note));
   if (r.weak_match) add(out, h("div.notice.ask-weak", { role: "status" }, h("strong", "Check these passages. "), r.weak_match));
   add(out, codeChangeNotice(r), editionsNotice(r), unreadNotice(r), namedElsewhere(r), manualCompare(r.manual_compare));

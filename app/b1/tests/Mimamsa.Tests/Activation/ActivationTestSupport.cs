@@ -205,7 +205,7 @@ public sealed class FixtureSite : IDisposable
         Db = new FileActivationDatabase(Layout.FileDbPath);
         Db.Initialise(active);
         Directory.CreateDirectory(Path.GetDirectoryName(Layout.ChannelKeyPath)!);
-        File.WriteAllBytes(Layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
+        File.WriteAllBytes(Layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(Layout))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(Layout), "development\n");   // as an installer leaves it
     }
 
     public static FixtureSite Simple(string label, params string[] gens) =>
