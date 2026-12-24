@@ -46,3 +46,8 @@ The engineer measured the older library through its running service. This check 
 - Condition for a production library without the corrections: the list of picture pages is made for that library, and these pages get the scanner notice or are not quoted.
 
 Numbers of the transcription not found, upper bound as above: 2023 Rules 102 of 186 pages, letters 65 of 79, 2008 Rules 21 of 23, Guwahati 762 of 1,486, High Courts and Supreme Court 43 of 97.
+
+## 5. The engineer's published inventory, d0943969 (25 December, 01:45)
+- **Confirmed:** all 237 rows equal the version checked in section 4; totals and groups are right; the 185 scan pages are exactly the corrected pages of the 20 notifications, all quotable in that library.
+- **One correction asked for:** the list of scan pages gives the hash of each page at extraction, not of the text the library serves. 13 of 185 match the stored text once trailing white space is removed, 172 match in none of eleven forms tried. A notice bound to these hashes would not take effect. Better: make the list anew for the library that is built.
+- **Order of admission agreed:** 2008 Rules and three letters; 2023 Rules and the other letters; Army Rules notifications; the 198 orders and judgments stay on their earlier text for the pilot.
