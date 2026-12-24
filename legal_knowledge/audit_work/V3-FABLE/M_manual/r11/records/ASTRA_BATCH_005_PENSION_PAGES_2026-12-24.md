@@ -23,3 +23,6 @@ All 121 pages stand at AI_NOT_REVIEWED and NOT_REVIEWED today. Neither field app
 
 ## Limits
 Astra is a different company's model, but still an AI: agreement is evidence, not proof. Both models may misread the same faint digit. Planted errors measure whether differences are noticed, not whether every real one is. The true texts are in version 1 and elsewhere on the dataset, so a reader who went looking could still find the controls; Astra should be given only the version 2 files.
+
+## Material for the human reviewer (25 December 2026)
+Four offline check sheets with a guide, in the owner's internal folder `Check-Sheets-Pension-121-pages`: Entitlement Rules 2008 (23 pages), 2023 Rules pp. 1 to 19, the 17 letters (79), and, beyond the 121, the 2023 Rules pp. 20 to 187 (167; page 54 has no typed text). Page and text side by side, enlargement, three answers, a note for each difference, results saved to a file. Tested in a browser. `tools_pkg/read_human_checks.py` reads the results; it refuses a result for a text that is not the registered one and approves nothing. The reviewer is asked not to see the AI review first.
