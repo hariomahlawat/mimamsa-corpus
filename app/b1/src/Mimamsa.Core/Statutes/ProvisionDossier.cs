@@ -134,6 +134,7 @@ public static partial class ProvisionDossier
 
     // ---- held text
     static readonly ConditionalWeakTable<DocumentRecord, SegmentedDocument> Split = new();
+    internal static SegmentedDocument Segmented(DocumentRecord d) => Split.GetValue(d, ProvisionSegmenter.Segment);
 
     /// The provision as printed in the held copy, as paragraphs. Page markers and hard line wraps are removed; no words are.
     /// Every page the printed text of a provision spans (its start page when it cannot be segmented).

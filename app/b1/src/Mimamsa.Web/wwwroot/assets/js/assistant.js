@@ -275,6 +275,24 @@ function answerView(r) {
 }
 
 // The shown words end inside their provision, perhaps before a condition or an exception
+// Words of the held page that the passage leaves out (passage_end): the end of its sentence or provision is shown with it; later
+// conditions, exceptions and time limits are named in one line and open there.
+const goesOnOf = (e) => e.passage_end?.whole ? null : e.goes_on;
+const cut = (e) => e.ends_mid_sentence && !e.passage_end?.completes.length;
+function partsOf(parts, page) {
+  return parts.flatMap((p, i) => [p.page !== (i ? parts[i - 1].page : page) ? h("p.muted.small.ask-rest-page", `Continues on page ${p.page}`) : null, h("blockquote.ask-text", reflow(p.text))]).filter(Boolean);
+}
+function passageEnd(e) {
+  const x = e.passage_end; if (!x) return [];
+  const n = x.conditions.length + x.not_shown, limits = x.time_limits.length ? `: ${x.time_limits.map((t) => `“${t}”`).join(", ")}` : "";
+  return [...partsOf(x.completes, e.rest ? e.rest.page : e.page),
+    ...x.page_notices.map((t) => h("p.small.ask-page-notice", t)),
+    n === 0 ? null : h("details.ask-conditions", { onclick: (ev) => ev.stopPropagation(), onkeydown: (ev) => ev.stopPropagation() },
+      h("summary", h("strong", `Later in ${x.label}: ${n} ${n === 1 ? "sentence that sets" : "sentences that set"} conditions, exceptions or time limits`), limits),
+      ...x.conditions.flatMap((c) => partsOf(c, c[0].page).concat(h("p.muted.small.ask-rest-page", `Page ${c[0].page}`))),
+      x.not_shown ? h("p.small", `${x.not_shown} more ${x.not_shown === 1 ? "is" : "are"} not shown here. Read the whole provision.`) : null,
+      h("p.muted.small", "Picked out by their wording, so one may be missed. Read the whole provision before relying on it."))].filter(Boolean);
+}
 const goesOn = (g) => [h("strong", `${g.label} goes on after these words. `), h("a", { href: g.link, onclick: (ev) => ev.stopPropagation() }, "Read all of it")];
 
 // The Commander pages, for the officer to choose from. The same line on every answer: a page predicted from the answer was the
@@ -325,7 +343,7 @@ function item(e) {
     e.page_restricted ? h("span.chip.chip-warning", { title: "This page has a recorded text defect, or its text has not been checked: read the original page." }, "Not for quotation") : null,
     ...(e.page_notices || []).map((n) => h("span.chip.chip-warning.ask-page-notice", { title: "About this page of the held copy" }, n)),
     e.text_quality_flagged ? h("span.chip.chip-warning", { title: "OCR or low-confidence text: check the original page" }, "Text quality") : null,
-    e.starts_mid_sentence || e.ends_mid_sentence ? h("span.chip", { title: "The excerpt begins or ends mid-sentence" }, "Partial") : null].filter(Boolean);
+    e.starts_mid_sentence || cut(e) ? h("span.chip", { title: "The excerpt begins or ends mid-sentence" }, "Partial") : null].filter(Boolean);
   const li = h(`li.ask-item.kind-${e.kind}${A.openRef === e.ref ? ".is-open" : ""}`, { id: "ask-" + e.ref, tabindex: "0",
     "aria-label": `${e.ref}: ${e.title}, page ${e.page}. Enter opens it in the reader.`,
     onclick: () => open(e),
@@ -347,14 +365,15 @@ function item(e) {
     e.applicability ? h("p.ask-applicability.small", { role: "note" }, h("strong", "Note. "), e.applicability) : null,
     e.opening ? h("blockquote.ask-text", reflow(e.opening.text) + (e.opening.gap ? " […]" : "")) : null,
     e.opening && e.opening.page !== e.page ? h("p.muted.small.ask-rest-page", `Opening words from page ${e.opening.page}. The passage found is on page ${e.page}.`) : null,
-    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence && !e.rest ? " …" : "")),
+    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (cut(e) && !e.rest ? " …" : "")),
     e.rest ? h("p.muted.small.ask-rest-page", `Continues on page ${e.rest.page}`) : null,
-    e.rest ? h("blockquote.ask-text", reflow(e.rest.text) + (e.ends_mid_sentence ? " …" : "")) : null,
-    ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", ...(e.goes_on?.link === v.link ? goesOn(e.goes_on).concat(" · ") : ["More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": "]),
+    e.rest ? h("blockquote.ask-text", reflow(e.rest.text) + (cut(e) ? " …" : "")) : null,
+    ...passageEnd(e),
+    ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", ...(goesOnOf(e)?.link === v.link ? goesOn(goesOnOf(e)).concat(" · ") : ["More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": "]),
       [[v.judgments, "judgment citing it", "judgments citing it"], [v.changes, "recorded change", "recorded changes"], [v.related, "related provision", "related provisions"]]
         .filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`).join(" · "))),
-    e.goes_on ? ((e.provisions || []).some((v) => v.link === e.goes_on.link) ? null : h("p.small.ask-continues", ...goesOn(e.goes_on)))
-      : e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
+    goesOnOf(e) ? ((e.provisions || []).some((v) => v.link === goesOnOf(e).link) ? null : h("p.small.ask-continues", ...goesOn(goesOnOf(e))))
+      : e.continues && !e.passage_end?.whole ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
   return li;
 }
 
