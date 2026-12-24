@@ -5,3 +5,8 @@ The engineer's transcription of the English pages of three Tribunal instruments 
 - Two faint marks remain unsure: page 30, rule 11(1)(iii), and page 32, heading of rule 12. The rest is running heads, press marks and printed blanks.
 - Page 24 is a second scan of page 23 and must not be divided into rules twice.
 - **Limit:** the readers saw the transcription beside the image and belong to one model family. A control with planted errors tests whether this method finds errors; its result follows.
+
+## Control
+A fifth reader had the same instructions for a copy of eight of these pages with 15 planted errors (amounts, days, "not", "may", "and" for "or", rule references, one silent correction of a printing error) and was not told of them. **It found all 15 and reported nothing false.**
+
+**Conclusion:** the transcription of these 30 pages can go into the register as a candidate, read twice by AI. It is not checked by a person, and both readings come from one model family.
