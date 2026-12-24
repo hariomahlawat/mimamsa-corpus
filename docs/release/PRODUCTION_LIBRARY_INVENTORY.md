@@ -34,8 +34,8 @@ What this means:
 - **Three pension letters lose much of their text:** 27 October 1998 (duty and leave), 31 January 2001 (casualty pension) and 1 September
   2005 (stages of decision).
 - **Tribunal orders and judgments lose little for search.** A wrong figure or name can still stand in any of them.
-- **A risk to close first:** the 185 pages of Army Rules notifications may be quoted in that library, from scanner text. The list of scanned
-  pages must be made again for the library that is built, so that each carries the scanner-text warning. The current development
+- **A risk to close first:** the 185 pages of Army Rules notifications may be quoted in that library, from scanner text. [These pages](PRODUCTION_SCAN_PAGES.csv),
+  with the hash of the text each now has, must carry the scanner-text warning in the library that is built, or not be quoted. The current development
   library has 223 of the 237 documents corrected (1,990 pages); 66 pages of the letters are re-pinned for the next one.
 
 ## Other documents that are held but do not serve well
@@ -44,7 +44,8 @@ What this means:
 | AFT (Procedure) Rules 2008 and three more Tribunal instruments | the unreadable half in Hindi comes before the English | 30 English pages transcribed and read a second time by AI; for the next library |
 | Pension Regulations for the Army, Part I, 2008 | filed as an untitled judgment, about 193 regulations not separated | for the next library |
 | 67 pension regulations of Part II | separated wrongly | for the next library |
-| 621 register entries | cannot be quoted, because the permissions recorded for the copy conflict | causes not yet broken down |
+| 572 judgments, 479 of them orders of the Guwahati bench | searchable, not quotable: the older identity record refuses only because completeness was not checked; no defect is recorded | open for the owner (PD-QP-02): let the register override this one reason |
+| 49 register entries | name judgments the library does not hold | removed when the register is bound to a library |
 
 ## Recommended order of admission
 1. Entitlement Rules 2008 (23 pages), then the three letters above (38 pages).

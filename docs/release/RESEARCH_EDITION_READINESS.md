@@ -50,7 +50,7 @@
 | Passages that stop before their limits | PARTIAL | Blocker 4 | |
 | Notice on scanner text | DONE for development | 5,395 scanner pages and 1,990 AI-transcribed pages labelled, seen on screen in the reader and in answers; 104 pages with very little text say so. In evaluation build r3 | |
 | Quotations shown without their last check | FIXED in the code, not in any build | After 200 answers to one user in an hour, answers still appeared but skipped the re-check before display and lost their warning labels. Present since 15 December, so also in the owner's evaluation build of 24 December and in RC-3. Now the user's oldest record makes room, and quotations without a record are withheld. Tested through the real route | RC-3 is frozen: **Owner** to decide if it is ever used; Codex |
-| Copies the register could not release | OPEN | 621 of its 2,745 entries are refused by the application because the permissions recorded for the copy conflict; they stay readable, not quotable | Codex |
+| Copies the register could not release | OPEN | of its 2,745 entries, 49 name judgments the library does not hold and 572 are refused because an older record says completeness was not checked; those stay readable, not quotable (PD-QP-02, owner) | Codex |
 | Third-party notices | DONE for RC-3 | Accepted by Codex for that exact package; to repeat for R1.1 | |
 | On-screen notices | DONE | Research aid, completeness, page defects, service, changes of criminal code | |
 | Exclusion media for the installation test | PARTIAL | The owner allowed a test-only key for DQ-1 alone (24 December). Not issued until the package is fixed ([plan](DQ1_EXECUTION_PLAN.md)) | |
