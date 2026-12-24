@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
+from mimamsa_contract.c16 import components
 from mimamsa_contract.c16.rules import record_issues
 from mimamsa_contract.c16.schemas import registry, schema
 
@@ -48,3 +49,41 @@ def test_an_earlier_verifier_refuses_the_new_kinds():
 def test_earlier_releases_are_unaffected():
     for f in ("knowledge_release_full", "knowledge_release_delta", "knowledge_release_degraded_lexical_only", "intelligence_release_model_change"):
         assert codes(FIX / "positive" / f"{f}.json") == set()
+
+
+# ------------------------------------------------------------------ provision-meaning vectors on site
+MEANING = components.MEANING
+CONTRACTS = {p.stem: json.loads(p.read_text("utf-8")) for d in ("v2_1", "v2_2") for p in (FIX / d / "component_contracts").glob("*.json")}
+ALL = {k: "VERIFIED" for k in components.ACCELERATOR_KINDS}
+
+
+def outcome(results, ships=True, mode="development", **kw):
+    return components.activation_outcome(results, CONTRACTS, mode=mode, ships_meaning=ships, **kw)
+
+
+def test_the_meaning_contract_is_valid_and_belongs_to_2_2():
+    c = CONTRACTS[MEANING]
+    assert components.contract_issues(c) == []
+    assert components.contract_issues(dict(c, contract="mimamsa-corpus-contract/2.1"))
+    assert components.contract_issues(dict(c, on_failure="REBUILD_LOCALLY_CHEAP"))
+    assert components.contract_issues(dict(c, checks=[x for x in c["checks"] if x["check_id"] != "VECTOR_SPOT_REEMBED"]))
+
+
+def test_a_release_without_the_pack_is_judged_as_before():
+    assert outcome(ALL, ships=False) == components.activation_outcome(ALL, CONTRACTS, mode="development")
+    assert outcome(ALL, ships=False)["result"] == "ACTIVE_FULL"
+    assert outcome(dict(ALL, **{MEANING: "VERIFIED"}), ships=False)["refusal"] == "INVALID_INPUT"
+
+
+def test_a_shipped_pack_counts():
+    assert outcome(dict(ALL, **{MEANING: "VERIFIED"}))["result"] == "ACTIVE_FULL"
+    for state in ({MEANING: "FAILED"}, {MEANING: "MISSING"}, {}):   # an unreported result is a missing one, never a silent pass
+        o = outcome(dict(ALL, **state))
+        assert (o["result"], o["service_level"], o["site_embedding"]) == ("ACTIVE_DEGRADED", "DEGRADED_LEXICAL_ONLY", "NEVER")
+        assert o["components"][MEANING]["state"] == "NOT_USED" and any("by words only" in r for r in o["reasons"])
+
+
+def test_the_pack_is_never_rebuilt_on_site_and_production_stays_closed_while_uncalibrated():
+    assert outcome(dict(ALL, **{MEANING: "FAILED"}), rebuilds={MEANING: {}})["refusal"] == "INVALID_INPUT"
+    o = outcome(dict(ALL, **{MEANING: "VERIFIED"}), mode="production")
+    assert o["refusal"] == "UNCALIBRATED_IN_PRODUCTION" and MEANING in o["uncalibrated_in_use"]

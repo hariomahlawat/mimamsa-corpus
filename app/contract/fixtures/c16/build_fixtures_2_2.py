@@ -70,12 +70,27 @@ def negatives():
     return N
 
 
+def meaning_contract():
+    def chk(cid, verifies, method, sel="FULL", size="ALL", tol="EXACT"):
+        return {"check_id": cid, "verifies": verifies, "method": method, "sample": {"selection": sel, "size": size, "tolerance": tol}}
+    return {"contract": C22, "record_kind": "component_verification_contract", "kind": MEANING, "on_failure": "SERVE_LEXICAL_ONLY",
+            "site_embedding": "NEVER", "checks": [
+                chk("SHA256_EACH_FILE", "vector and parameter files are the signed bytes", "sha256 per file"),
+                chk("VECTOR_TRAILER", "the vector file's trailer verifies", "SHA-256 trailer check"),
+                chk("VECTOR_KEYS_RECOMPUTED", "every vector belongs to a text of this generation and the pinned model",
+                    "rebuild the list of provision texts, recompute every key and compare the full set"),
+                chk("VECTOR_SPOT_REEMBED", "sampled vectors equal a fresh embedding within tolerance", "re-embed a stratified seeded sample on site",
+                    "DETERMINISTIC_STRATIFIED_SEEDED_BY_RELEASE_ID", "UNCALIBRATED", "UNCALIBRATED"),
+                chk("SOURCE_DIGEST_EQUALS_SITE", "built for the same provisions, notes and parameters", "recompute the digest of the sorted keys and parameters")]}
+
+
 def dump(o) -> bytes:
     return json.dumps(o, indent=1, sort_keys=True).encode() + b"\n"
 
 
 def outputs() -> dict[str, bytes]:
     files = {"positive/release_with_product.json": dump(manifest()), "positive/release_without_product.json": dump(manifest(shipped=()))}
+    files["component_contracts/PROVISION_MEANING_PACK.json"] = dump(meaning_contract())
     cases = negatives()
     files |= {f"negative/{n}.json": dump(m) for n, (m, _) in cases.items()}
     files["NEGATIVES.json"] = dump({n: codes for n, (_, codes) in cases.items()})

@@ -18,6 +18,7 @@ REQUIRED_CHECKS = {   # the manifest schema's per-kind verify sets (KNOWLEDGE_RE
     "LEXICAL_INDEX": {"SQLITE_QUICK_CHECK", "SAMPLED_POSTINGS_REDERIVE", "SAMPLED_QUERY_PARITY"},
     "TEXT_STORE": {"SQLITE_QUICK_CHECK", "TEXT_STORE_BIND_EXACT", "PAGE_HASH_ON_READ"},
     "VECTOR_PACK": {"VECTOR_TRAILER", "VECTOR_KEYS_RECOMPUTED", "VECTOR_SPOT_REEMBED"},
+    "PROVISION_MEANING_PACK": {"VECTOR_TRAILER", "VECTOR_KEYS_RECOMPUTED", "VECTOR_SPOT_REEMBED"},   # 2.2
 }
 SAMPLED = {"SAMPLED_REBUILD_PARITY", "SAMPLED_POSTINGS_REDERIVE", "SAMPLED_QUERY_PARITY", "VECTOR_SPOT_REEMBED"}
 
@@ -46,6 +47,7 @@ def uncalibrated(c: dict) -> bool:
 
 
 ACCELERATOR_KINDS = ("GRAPH", "KNOWLEDGE_ROWS", "LEXICAL_INDEX", "TEXT_STORE", "VECTOR_PACK")
+MEANING = "PROVISION_MEANING_PACK"   # 2.2, optional: judged only when the release ships it
 STATES = ("VERIFIED", "FAILED", "MISSING")
 MODES = ("production", "development")
 # Owner gate (recorded, OPEN): may PRODUCTION serve lexical-only on accelerators verified with UNCALIBRATED sampled
@@ -87,7 +89,8 @@ def rebuild_issues(kind: str, rec) -> list[str]:
     return out
 
 
-def activation_outcome(results: dict, contracts: dict, *, mode: str, rebuilds: dict | None = None) -> dict:
+def activation_outcome(results: dict, contracts: dict, *, mode: str, rebuilds: dict | None = None,
+                       ships_meaning: bool = False) -> dict:
     """Activation decision over the five accelerator kinds (authoritative components were verified before this point
     or the release refused). Contract 2.1 (review C16-I21-01/02):
     - Inputs are explicit and complete: mode in MODES; results maps kinds to VERIFIED | FAILED | MISSING, an omitted
@@ -100,23 +103,26 @@ def activation_outcome(results: dict, contracts: dict, *, mode: str, rebuilds: d
     - Calibration is gated on the COMPONENTS IN USE, at every service level and whatever the result label: in
       production any in-use contract with an UNCALIBRATED sample refuses (UNCALIBRATED_IN_PRODUCTION), including after
       a rebuild and for lexical-only service (owner gate OD-C16-UNCALIBRATED-PRODUCTION, OPEN, fails closed).
+    - 2.2: ships_meaning says whether the signed release carries provision-meaning vectors. If it does they are judged like
+      the passage vectors, and an omitted result is MISSING; if it does not, a result for them refuses (INVALID_INPUT).
     Returns {result, service_level, site_embedding, refusal, reasons, components, uncalibrated_in_use}."""
     rebuilds = rebuilds or {}
+    kinds = ACCELERATOR_KINDS + ((MEANING,) if ships_meaning else ())
 
     def refuse(code, why, comps=None, uncal=None):
         return {"result": "REFUSED", "service_level": "NOT_SERVING", "site_embedding": "NEVER", "refusal": code,
                 "reasons": why, "components": comps or {}, "uncalibrated_in_use": uncal or []}
     if mode not in MODES:
         return refuse("INVALID_INPUT", ["unknown mode"])
-    if not isinstance(results, dict) or set(results) - set(ACCELERATOR_KINDS):
+    if not isinstance(results, dict) or set(results) - set(kinds):
         return refuse("INVALID_INPUT", ["unknown component kind in results"])
     if set(rebuilds) - set(CHEAP):
         return refuse("INVALID_INPUT", ["rebuild evidence for a kind that is never rebuilt on site"])
-    states = {k: results.get(k, "MISSING") for k in ACCELERATOR_KINDS}
+    states = {k: results.get(k, "MISSING") for k in kinds}
     if any(v not in STATES for v in states.values()):
         return refuse("INVALID_INPUT", ["unknown component state"])
     comps, reasons, missing_rebuild = {}, [], []
-    for k in ACCELERATOR_KINDS:
+    for k in kinds:
         if states[k] == "VERIFIED":
             comps[k] = {"state": "VERIFIED"}
         elif k in CHEAP:
@@ -137,8 +143,12 @@ def activation_outcome(results: dict, contracts: dict, *, mode: str, rebuilds: d
         return refuse("CONTRACT_INVALID", ["missing or invalid verification contract: " + ", ".join(bad)], comps)
     if missing_rebuild:
         return refuse("REBUILD_REQUIRED", ["cheap accelerator failed or missing and not rebuilt and verified: " + ", ".join(missing_rebuild)], comps)
-    level = "FULL" if comps["VECTOR_PACK"]["state"] == "VERIFIED" else "DEGRADED_LEXICAL_ONLY"
-    if level != "FULL":
+    vectors = comps["VECTOR_PACK"]["state"] == "VERIFIED"
+    meaning = not ships_meaning or comps[MEANING]["state"] == "VERIFIED"
+    level = "FULL" if vectors and meaning else "DEGRADED_LEXICAL_ONLY"
+    if not meaning:
+        reasons.append("provision-meaning vectors missing or failed: provisions are found by words only, no site embedding")
+    if not vectors:
         reasons.append("vectors missing or failed: lexical-only service, no site embedding")
     rebuilt = sorted(k for k, c in comps.items() if c["state"] == "REBUILT_VERIFIED")
     if rebuilt:
