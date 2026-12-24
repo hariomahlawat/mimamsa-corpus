@@ -128,7 +128,7 @@ public class PassageEndsTests
         Exact(d, e); Assert.True(e.Whole); Assert.Equal(["and", "the board hears it in the town hall."], e.Completes.Select(p => p.Text));
     }
 
-    [Fact] public void AddedWordsLengthenAListByNoMoreThanATenthAndLimitsComeFirst()
+    [Fact] public void EachProvisionGetsOneLimitFirstAndMoreOnlyWhileTheListStaysShort()
     {
         var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board and is heard there on any working day. " + Later + "No appeal is heard after the expiry of thirty days.\n\n19. Orders.\u2014An order is signed.\n");
         var e = AfterRule(d, "18", "An appeal lies to the board")!;
@@ -136,10 +136,10 @@ public class PassageEndsTests
         if (e.Whole) limit = Split(d, e);
         int finish = limit.Completes.Sum(p => p.Text.Length), cond = limit.Conditions[0].Sum(p => p.Text.Length);
 
-        var all = PassageEnds.Fit([(d, limit), (d, null)], (finish + cond) * 10 + 10);
+        var all = PassageEnds.Fit([(d, limit), (d, null)], (finish + cond) * 13);
         Assert.Null(all[1]); Assert.Equal(limit.Completes, all[0]!.Completes); Assert.Single(all[0]!.Conditions);
 
-        var one = PassageEnds.Fit([(d, limit)], cond * 10 + 10)[0]!;                    // room for the limit only
+        var one = PassageEnds.Fit([(d, limit)], cond * 7)[0]!;                         // the limit has the larger share; the end of the sentence has not
         Exact(d, one); Assert.Empty(one.Completes); Assert.Single(one.Conditions);
         Assert.Equal(limit.Completes[0].Start, one.Rest[0].Start); Assert.Equal(limit.Rest[^1].End, one.Rest[^1].End);
 

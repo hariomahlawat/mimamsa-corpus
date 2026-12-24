@@ -20,9 +20,8 @@ public sealed record PassageEnd(IReadOnlyList<PagePart> Completes, bool Whole, b
 
 public static partial class PassageEnds
 {
-    /// Characters shown with a passage: the end of its sentence, one later limit of up to LimitChars, and more only while all of them fit in
-    /// ShownChars. The rest is opened, up to RestChars.
-    public const int SentenceChars = 300, LimitChars = 500, ShownChars = 250, RestChars = 6000;
+    /// Longest sentence end and longest later limit that may be shown with a passage (Fit chooses among them). The rest is opened, up to RestChars.
+    public const int SentenceChars = 300, LimitChars = 500, RestChars = 6000;
 
     /// After a quotation from an Act, Rules or Regulations ending at `end` on `page`, inside provision `u`. Null when the provision ends there,
     /// or when its numbering cannot be trusted.
@@ -66,12 +65,13 @@ public static partial class PassageEnds
         }
         return Of(d, left, d.Pages[page].Text[..end], ended);
     }
-    /// Most that the added words may lengthen a list of passages, as a share of its own length.
-    public const double ListShare = 0.10;
+    /// Most that the added words may lengthen a list of passages, as a share of its own length: first one limit for each provision, then more
+    /// words only while the whole addition stays within the smaller share.
+    public const double LimitShare = 0.15, ListShare = 0.08;
 
-    /// The ends that may be shown in a list of `chars` characters. Provisos, exceptions, prohibitions and time limits get the room
-    /// first, in the order of the list; then weaker limits; then the shortest of the others. What does
-    /// not fit moves to the rest, which is opened. Null where nothing is left to show or open.
+    /// The ends that may be shown in a list of `chars` characters. Every provision that stops before a proviso, exception, prohibition or time
+    /// limit gets its shortest one first, the shortest of the list before the others. Then come further such limits, then weaker limits and
+    /// the ends of sentences. What does not fit moves to the rest, which is opened. Null where nothing is left to show or open.
     public static PassageEnd?[] Fit(IReadOnlyList<(DocumentRecord D, PassageEnd? End)> ends, int chars)
     {
         static int Size(IReadOnlyList<PagePart> p) => p.Sum(x => x.Text.Length);
@@ -80,9 +80,12 @@ public static partial class PassageEnds
             string t = string.Join(' ', p.Select(x => x.Text));
             return !e.Whole && e.Rest.Count == 0 ? 2 : Strong(t) ? 0 : Limits(t) ? 1 : 2;      // the end of a judgment's sentence is no limit of a provision
         }
-        double room = chars * ListShare; var kept = new HashSet<IReadOnlyList<PagePart>>(ReferenceEqualityComparer.Instance);
-        var items = ends.SelectMany((x, i) => (x.End?.Conditions.Prepend(x.End.Completes) ?? []).Where(p => p.Count > 0).Select(p => (Of: i, P: p, Rank: Rank(x.End!, p), Size: Size(p))));
-        foreach (var x in items.OrderBy(x => x.Rank).ThenBy(x => x.Rank == 2 ? 0 : x.Of).ThenBy(x => x.Size)) if (x.Size <= room) { kept.Add(x.P); room -= x.Size; }
+        var kept = new HashSet<IReadOnlyList<PagePart>>(ReferenceEqualityComparer.Instance); int used = 0;
+        var items = ends.SelectMany((x, i) => (x.End?.Conditions.Prepend(x.End.Completes) ?? []).Where(p => p.Count > 0).Select(p => (Of: i, P: p, Rank: Rank(x.End!, p), Size: Size(p))))
+            .OrderBy(x => x.Rank).ThenBy(x => x.Size).ToList();
+        void Keep(IReadOnlyList<PagePart> p, int size, double share) { if (used + size <= chars * share && kept.Add(p)) used += size; }
+        foreach (var x in items.Where(x => x.Rank == 0).DistinctBy(x => x.Of)) Keep(x.P, x.Size, LimitShare);
+        foreach (var x in items.Where(x => !kept.Contains(x.P)).ToList()) Keep(x.P, x.Size, ListShare);
         return ends.Select(x =>
         {
             if (x.End is not { } e) return null;
@@ -132,12 +135,7 @@ public static partial class PassageEnds
             if (s < 0 || s > SentenceChars) (s, cut) = (t.LastIndexOfAny([';', ':'], Math.Min(t.Length, SentenceChars) - 1) + 1, true);   // a long list: its items that fit
             if (s > 0) (completes, from) = (left.Parts(d, 0, s), s);
         }
-        // provisos, exceptions, prohibitions and time limits before weaker wording, then the shortest; shown in printed order
-        var limits = Sentences(t, from).Where(x => Limits(t[x.A..x.B]) && !Cells(t[x.A..x.B])).OrderBy(x => Strong(t[x.A..x.B]) ? 0 : 1).ThenBy(x => x.B - x.A).ToList();
-        var shown = new List<(int A, int B)>(); int used = 0; bool have = from > 0 && Strong(t[..from]);
-        foreach (var x in limits)
-            if (x.B - x.A <= LimitChars && (shown.Count == 0 && !have || from + used + (x.B - x.A) <= ShownChars)) { shown.Add(x); used += x.B - x.A; }
-        shown.Sort();
+        var shown = Sentences(t, from).Where(x => x.B - x.A <= LimitChars && Limits(t[x.A..x.B]) && !Cells(t[x.A..x.B])).ToList();
         int close = t.Length;
         if (close - from > RestChars) { close = t.LastIndexOfAny(['.', ';', ':'], from + RestChars - 1, RestChars) + 1; if (close <= from) close = from + RestChars; }
         var rest = left.Parts(d, from, close); var named = Named(d, Sentences(t, from).Where(x => !shown.Contains(x)).Select(x => left.Parts(d, x.A, x.B)));
