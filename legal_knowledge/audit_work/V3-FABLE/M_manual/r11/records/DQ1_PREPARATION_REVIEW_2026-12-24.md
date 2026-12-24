@@ -21,3 +21,12 @@ Branch claude/r11-dq1-preparation, 3a3dd2c9. Checked by running the repository's
 - For the test: end date a few days after it, key and media destroyed afterwards with a dated note, as the plan already says.
 
 The plan is otherwise sound. It names 8 January as the day to choose between R1.1 and RC-3. If only RC-3 is tested, the installation test must be repeated for R1.1 and the 26 January pilot is not realistic.
+
+## Review of the production installation proposal (same day)
+Read as a design; nothing is built. The direction is right: fingerprints by a separate route, one decision on the mode, no conversion of a development site. Two ways past it, and three smaller points:
+
+1. **The checker travels with what it checks.** Setup is itself in the bundle. Whoever can change the trust list can change Setup so that it skips the comparison. The installer must first check the bundle with something that did not come with it: the SHA-256 of the bundle's manifest, given by the owner on the same paper and computed with Windows' own tool before Setup is run.
+2. **Silent fall to development.** "Production only if the signature is the owner's" means a damaged or replaced signature produces a development site, which accepts test keys. The installer must state which kind of site is meant, and Setup must refuse when the bundle does not match, never fall back.
+3. A restore on a new computer must ask for the fingerprints again, not take them from the backup.
+4. Key change relies on an owner-signed trust-list update, but the prepared exclusion request has no `trust_list` key. Without one, a lost register key cannot be replaced on an installed site.
+5. Compare whole fingerprints, each for its own purpose.
