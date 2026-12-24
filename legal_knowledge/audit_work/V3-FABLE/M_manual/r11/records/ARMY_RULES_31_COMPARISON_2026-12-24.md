@@ -38,11 +38,19 @@ A script compared the text of the held amending notifications with the typed cop
 | 200 | S.R.O. 44 of 1985 | statements | statement |
 | 200 | S.R.O. 44 of 1985 | prosecution or defence | prosecution on defence |
 
-### Checked against the page images the same day (Claude, AI)
+### Checked against the page images and the latest text of each rule (Claude, AI; corrected the same day)
 
-- **15 confirmed:** the Gazette image shows the Gazette reading in the table, and the held typed copy differs.
-- **Page 26, not an error on this evidence:** the typed copy names a different post, so a later amendment probably replaced the text.
-- **Page 30, open:** the 1979 Gazette has 28 years and the typed copy 27. A later amendment may have changed the figure.
-- **Page 197, first words of rule 182, the reverse case:** the 1993 Gazette sentence lacks words it needs ("shall not be admissible in nor shall any"). The typed copy supplies them, but no held source gives them. Do not correct the typed copy here; look for a corrigendum.
+**Correction.** An earlier version of this section said 15 were confirmed. That was wrong for two of them, which had been compared with the wrong text. **13 are confirmed.** With rule 13(2A), 14 passages go to Astra and the owner.
 
-"Confirmed" means the two texts differ, not that the Gazette wording is the present law: an amendment that is not held could explain a difference. With rule 13(2A) there are 16 passages to put to Astra and the owner in the same side-by-side form. Not yet prepared.
+Not typed-copy errors:
+- **Page 28, Survey of India:** the 1993 notification replaced the whole of rule 16A and has the same words as the typed copy. The earlier check used the 1979 text.
+- **Page 30, 27 or 28 years:** the script had matched a different paragraph. The matching 1979 paragraph also says 27 years.
+- **Page 26:** the typed copy names a different post, so a later amendment probably replaced the text.
+
+Outside the rule in force:
+- **Page 31, "junior officers":** the difference is real, but it is in the old rule 16A, reprinted in the notes.
+
+Left open:
+- **Page 197, first words of rule 182:** the 1993 Gazette sentence lacks words it needs ("shall not be admissible in nor shall any"). The typed copy supplies them, but no held source gives them. Do not correct the typed copy here; look for a corrigendum.
+
+"Confirmed" means the typed copy differs from the last held notification that set the words. The script can miss differences, and an amendment that is not held cannot be ruled out. The side-by-side is on the private dataset under `verification/astra/batch_007_army_rules_amended_14/`; commit and checks are in `tools_pkg/army_rules_amended_14/`.
