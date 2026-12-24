@@ -143,7 +143,9 @@ def test_the_importer_goes_by_what_the_site_is(tmp_path):
                             "--trust", str(tmp_path / "none.json"), "--register", str(tmp_path / "r.json"), "--work", str(tmp_path / "w"), "--mode", mode],
                            capture_output=True, text=True, timeout=120)
         return json.loads(p.stdout.splitlines()[-1])["message"] if p.returncode == 2 else p.stderr
-    assert "not a production site" in run("production")      # a site without the file is a development site
+    assert "not a production site" in run("production")      # a folder that no installer made is a development site
+    (s / "control").mkdir()      # an installed site whose file is gone is no longer a development site
+    assert all("does not say" in run(m) for m in ("development", "production"))
     (s / "SITE_KIND").write_text("production\n")
     assert "not a development site" in run("development")
     assert "only with the owner's sheet" in run("production")

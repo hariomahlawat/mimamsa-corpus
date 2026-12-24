@@ -113,9 +113,14 @@ public class InstallLayoutTests
             ActivationCli.Reader(dev.Site, production: false);
             ModelStaging.RefuseUnsigned(dev.Site, Mimamsa.Web.MeaningSettings.ModelSettings);
             Assert.Equal("SITE_KIND_CHANGED", Assert.Throws<ActivationRefused>(() => InstallLayout.Create(As(dev, "production"), null, "test")).Code);
-            // a site from before the file existed, with something in it, is not turned into a production site either
-            File.Delete(SiteKind.PathOf(dev.Site)); File.WriteAllText(dev.Site.JournalPath, "{}\n");
-            Assert.Equal("SITE_KIND_CHANGED", Assert.Throws<ActivationRefused>(() => InstallLayout.Create(As(dev, "production"), null, "test")).Code);
+            // a lost file never means development: nothing opens the site, and no installation gives it another kind
+            var was = File.ReadAllBytes(SiteKind.PathOf(prod.Site)); File.Delete(SiteKind.PathOf(prod.Site)); File.WriteAllText(prod.Site.JournalPath, "{}\n");
+            foreach (bool p in new[] { true, false })
+                Assert.Equal("SITE_KIND_MISSING", Assert.Throws<ActivationRefused>(() => ActivationCli.Reader(prod.Site, production: p)).Code);
+            Assert.Equal("SITE_KIND_MISSING", Assert.Throws<ActivationRefused>(() => InstallLayout.Create(As(prod, "development"), null, "test")).Code);
+            Directory.Delete(Path.GetDirectoryName(prod.Site.ChannelKeyPath)!, true);      // even without the installer's folder a used site gets no kind
+            Assert.Equal("SITE_KIND_MISSING", Assert.Throws<ActivationRefused>(() => InstallLayout.Create(As(prod, "development"), null, "test")).Code);
+            File.WriteAllBytes(SiteKind.PathOf(prod.Site), was);
             // a damaged file opens nothing: it never means development
             File.WriteAllText(SiteKind.PathOf(prod.Site), "prod");
             Assert.Equal("SITE_KIND_UNREADABLE", Assert.Throws<ActivationRefused>(() => ActivationCli.Reader(prod.Site, production: false)).Code);

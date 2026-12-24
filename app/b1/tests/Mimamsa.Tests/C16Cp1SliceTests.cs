@@ -289,7 +289,7 @@ public class C16Cp1SliceTests
             layout.Initialise(g1, null, snap.Sequence!.Value);   // 2.1 K2: a lexical-only site has NO model
             Check("b06_no_model_installed", layout.ReadPointer("MODELS") is null && !Directory.Exists(layout.ModelsDir) && cat.IsLexicalOnly(g1) && cat.IsLexicalOnly(g2));
             Directory.CreateDirectory(Path.GetDirectoryName(layout.ChannelKeyPath)!);
-            File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
+            File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(layout))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(layout), "development\n");   // as an installer leaves it
             var pipe = "mimamsa-cp1-" + r;
             var pg = new PgAdvisoryLock(Cp1Pg.OwnerDsn(app));
             var kdb = new KnowledgeActivationDatabase(() => pg.Connection, () => { var ec = new NpgsqlConnection(Cp1Pg.OwnerDsn(app)); ec.Open(); return ec; }, gid => seq[gid]);
