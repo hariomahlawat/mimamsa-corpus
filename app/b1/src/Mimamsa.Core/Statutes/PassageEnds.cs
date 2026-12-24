@@ -36,6 +36,7 @@ public static partial class PassageEnds
         var sp = seg.Provisions[k]; bool last = k + 1 == seg.Provisions.Count, ended = !last; int own = Leading(u.Number);
         if (!last && Leading(seg.Provisions[k + 1].Number) is var after && after != own && after != own + 1) ended = false;
         if (last && page != sp.StartPage) return null;      // nothing marks where the last provision ends: forms and other papers follow it
+        bool notes = ended; int note = 1;                   // numbered notes 1, 2, 3 inside a provision that its own next number follows
         var left = new Left();
         for (int i = 0; i < seg.PageNumbers.Count; i++)
         {
@@ -46,11 +47,14 @@ public static partial class PassageEnds
             if (a >= b) continue;
             if (Footnote().Match(pt.Text, a, b - a) is { Success: true } f) b = f.Index;
             if (a == 0) a = PastHead(d, pt.Text);
+            if (b == pt.Text.Length && PageFoot().Match(pt.Text) is { Success: true } foot && foot.Index >= a) b = foot.Index;
+            if (a >= b) continue;
             int stop = -1;
             foreach (Match m in NumberLine().Matches(pt.Text))
             {
                 if (m.Index < a || m.Index >= b) continue;
                 int x = int.Parse(m.Groups["n"].Value);
+                if (notes && x == note && x != own + 1) { note++; continue; }
                 if (x >= 10 && x < own) return null;        // 45 before 16: the number read for this provision is wrong
                 stop = m.Index; ended = x == own + 1; break;
             }
@@ -95,7 +99,7 @@ public static partial class PassageEnds
             : [.. a.Take(a.Count - 1), new(b[0].Page, a[^1].Start, b[0].End, d.Pages[b[0].Page].Text[a[^1].Start..b[0].End]), .. b.Skip(1)];
     /// The time limits printed in these words, never from wording withheld from quotation.
     static List<string> Named(DocumentRecord d, IEnumerable<IReadOnlyList<PagePart>> parts) =>
-        parts.SelectMany(p => TimeLimit().Matches(string.Join(' ', p.Select(x => d.QuoteText(x.Page, x.Text, x.Start)))).Select(m => Regex.Replace(m.Value, @"\s+", " ")))
+        parts.Select(p => string.Join('\n', p.Select(x => d.QuoteText(x.Page, x.Text, x.Start)))).SelectMany(t => TimeLimit().Matches(t).Where(m => !Cells(Around(t, m.Index, m.Index + m.Length))).Select(m => Regex.Replace(m.Value, @"\s+", " ")))
              .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     static int Leading(string number) => int.TryParse(Regex.Match(number, @"^\d+").Value, out int n) ? n : -1;
 
@@ -110,7 +114,7 @@ public static partial class PassageEnds
 
     static PassageEnd? Of(DocumentRecord d, Left left, string before, bool ended)
     {
-        string t = left.Text; int stop = t.Length;
+        string t = left.Text; int stop = NextPart().Match(t) is { Success: true } part ? part.Index : t.Length;
         while (true)
         {   // the title of the next chapter or part, printed in capitals, is not this provision's
             while (stop > 0 && char.IsWhiteSpace(t[stop - 1])) stop--;
@@ -129,7 +133,7 @@ public static partial class PassageEnds
             if (s > 0) (completes, from) = (left.Parts(d, 0, s), s);
         }
         // provisos, exceptions, prohibitions and time limits before weaker wording, then the shortest; shown in printed order
-        var limits = Sentences(t, from).Where(x => Limits(t[x.A..x.B])).OrderBy(x => Strong(t[x.A..x.B]) ? 0 : 1).ThenBy(x => x.B - x.A).ToList();
+        var limits = Sentences(t, from).Where(x => Limits(t[x.A..x.B]) && !Cells(t[x.A..x.B])).OrderBy(x => Strong(t[x.A..x.B]) ? 0 : 1).ThenBy(x => x.B - x.A).ToList();
         var shown = new List<(int A, int B)>(); int used = 0; bool have = from > 0 && Strong(t[..from]);
         foreach (var x in limits)
             if (x.B - x.A <= LimitChars && (shown.Count == 0 && !have || from + used + (x.B - x.A) <= ShownChars)) { shown.Add(x); used += x.B - x.A; }
@@ -138,6 +142,15 @@ public static partial class PassageEnds
         if (close - from > RestChars) { close = t.LastIndexOfAny(['.', ';', ':'], from + RestChars - 1, RestChars) + 1; if (close <= from) close = from + RestChars; }
         var rest = left.Parts(d, from, close); var named = Named(d, Sentences(t, from).Where(x => !shown.Contains(x)).Select(x => left.Parts(d, x.A, x.B)));
         return new(completes, false, cut && completes.Count > 0, shown.Select(x => left.Parts(d, x.A, x.B)).ToList(), rest, !ended || close < t.Length, named);
+    }
+    /// Three or more very short lines are the cells of a table: read alone they do not say whose power or limit it is.
+    static bool Cells(string s) => s.Split('\n').Select(l => l.Trim().Length).Where(n => n > 0).ToList() is { Count: >= 3 } n && n.Average() < 20;
+    /// The lines the words stand on, with the line before and the line after.
+    static string Around(string t, int a, int b)
+    {
+        for (int k = 0; k < 2 && a > 0; k++) a = t.LastIndexOf('\n', a - 1) is var i and >= 0 ? i : 0;
+        for (int k = 0; k < 2 && b < t.Length; k++) b = t.IndexOf('\n', Math.Min(b + 1, t.Length)) is var i and >= 0 ? i : t.Length;
+        return t[a..b];
     }
     static bool Strong(string s) => StrongWords().IsMatch(s) || TimeLimit().IsMatch(s);
     static bool Limits(string s) => Strong(s) || WeakWords().IsMatch(s);
@@ -153,13 +166,18 @@ public static partial class PassageEnds
         var running = Heads.GetValue(d, x => x.Pages.Values.SelectMany(p => Lines(p.Text).Where(l => l.Line.Length > 0).Take(3).Select(l => l.Line).Distinct())
             .Where(l => l.Any(char.IsLetter)).GroupBy(l => l, StringComparer.Ordinal).Where(g => g.Count() >= 5).Select(g => g.Key).ToHashSet(StringComparer.Ordinal));
         int at = 0;
-        foreach (var (_, end, line) in Lines(text).Take(8)) { if (line.Length > 0 && !line.All(char.IsDigit) && !running.Contains(line)) break; at = end; }
+        foreach (var (_, end, line) in Lines(text).Take(8)) { if (line.Length > 0 && !line.All(char.IsDigit) && !PageFoot().IsMatch(line) && !running.Contains(line)) break; at = end; }
         return at;
     }
     /// A line that opens with a number as a provision does; scans read the full stop as a comma, or put the heading on the next line.
-    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\z)")] private static partial Regex NumberLine();
+    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\d{1,4}[ \t]*[.,]|\z)")] private static partial Regex NumberLine();
     /// The opening of another paper bound in the same file.
     [GeneratedRegex(@"(?m)^[ \t]*(?:GOVERNMENT OF INDIA|MINISTRY OF|ANNEXURE|APPENDIX|(?:THE )?(?:[A-Z]+ )?SCHEDULE|FORMS?\b|To[ \t]*,?[ \t]*\r?$|Copy to)")] private static partial Regex NewPaper();
+
+    /// A printed page number between dashes at the foot or head of a page.
+    [GeneratedRegex(@"(?m)^[ \t]*[-\u2013\u2014][ \t]*\d{1,4}[ \t]*[-\u2013\u2014]\s*\z")] private static partial Regex PageFoot();
+    /// The number and title of the next chapter or part at the end of the text.
+    [GeneratedRegex(@"(?m)^[ \t]*(?:CHAPTER|Chapter|PART|Part)[ \t]+(?:[IVXLC]+|\d{1,2})[A-Z]?\b[^\n.;]*(?:\s*\n[^\n.;]+){0,3}\s*\z")] private static partial Regex NextPart();
 
     /// The words left out, page after page, with the way back to each page.
     sealed class Left

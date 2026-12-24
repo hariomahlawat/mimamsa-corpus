@@ -156,4 +156,28 @@ public class PassageEndsTests
         PagePart P(int a, int b) { while (char.IsWhiteSpace(page[a])) a++; return new(w.Page, a, b, page[a..b]); }
         return new([P(w.Start, dot)], false, false, [[P(at, w.End)]], [P(dot, w.End)], false, []);
     }
+
+    [Fact] public void TableCellsAreNeverALimitOnTheirOwn()
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + Later + Later + Later + "(2)\nMajor\n(a) Extra\nwork not\nexceeding\nten\ndays.\n(3) The board keeps a book of appeals and of orders made on them in the form it thinks fit.\n\n19. Orders.\u2014An order is signed.\n");
+        var e = AfterRule(d, "18", "An appeal lies to the board.")!;
+        Exact(d, e); Assert.Empty(e.Conditions); Assert.Empty(e.TimeLimits); Assert.Contains(e.Rest, p => p.Text.Contains("exceeding"));
+    }
+
+    [Fact] public void NumberedNotesInsideAProvisionAreReadWhenItsNextNumberFollows()
+    {
+        string notes = "Notes on the filing of appeals\n1. The form is blue.\n2. No appeal is taken after the expiry of thirty days.\n";
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + Later + Later + Later + notes + "\n19. Orders.\u2014An order is signed.\n");
+        var e = AfterRule(d, "18", "An appeal lies to the board.")!;
+        Exact(d, e); Assert.False(e.RestMore); Assert.Contains(e.Rest, p => p.Text.Contains("thirty days")); Assert.DoesNotContain(e.Rest, p => p.Text.Contains("signed"));
+        var last = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + notes);        // nothing shows that the notes are Rule 18's
+        Assert.DoesNotContain(AfterRule(last, "18", "An appeal lies to the board.")!.Rest, p => p.Text.Contains("thirty days"));
+    }
+
+    [Fact] public void ThePageNumberAndTheNextChaptersTitleAreLeftOut()
+    {
+        var d = Doc("act", "1. Appeals.\u2014An appeal lies to the board and\n- 6 -\n", "- 7 -\nthe board hears it in the town hall." + Later + "\nCHAPTER II\n\nORDERS\n\nOrders and their form\n" + Next);
+        var e = After(d, "lies to the board")!;
+        Exact(d, e); Assert.DoesNotContain(e.Completes.Concat(e.Rest), p => p.Text.Contains("- 6") || p.Text.Contains("- 7") || p.Text.Contains("CHAPTER"));
+    }
 }

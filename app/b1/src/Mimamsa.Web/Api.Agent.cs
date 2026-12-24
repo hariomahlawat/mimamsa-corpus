@@ -592,7 +592,8 @@ public static partial class Api
                 {
                     label = UnitsShown(e) is { Count: > 0 } shown ? ProvisionView.Label(provPix!.Units[shown[^1]]) : null,
                     completes = x.Completes.Select(Part), whole = x.Whole, cut = x.Cut, conditions = x.Conditions.Select(c => c.Select(Part)), rest = x.Rest.Select(Part), rest_more = x.RestMore, time_limits = x.TimeLimits,
-                    page_notices = d.NoticesFor(x.Completes.Concat(x.Conditions.SelectMany(c => c)).Concat(x.Rest).Select(p => p.Page).Except(e.Pages)),
+                    page_notices = x.Completes.Concat(x.Conditions.SelectMany(c => c)).Concat(x.Rest).Select(p => p.Page).Except(e.Pages).Order()
+                        .SelectMany(p => d.NoticesFor([p]).Select(n => (Page: p, Notice: n))).GroupBy(n => n.Notice).Select(g => $"Page {string.Join(", ", g.Select(n => n.Page))}: {g.Key}"),
                 };
             }
             object? ProvisionsJson(EvidenceItem e)
