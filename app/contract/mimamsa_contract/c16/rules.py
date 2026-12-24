@@ -234,7 +234,7 @@ KIND_NAMESPACE = {
     "KNOWLEDGE_ROWS": ("accelerators/rows/",), "GRAPH": ("accelerators/graph/",), "LEXICAL_INDEX": ("accelerators/search-index/",),
     "TEXT_STORE": ("accelerators/text-store/",), "VECTOR_PACK": ("accelerators/vectors/",), "MODEL_FILE": ("models/",),
     "RULE_PACK": ("rule-packs/",),
-    "QUOTATION_REGISTER": ("registers/quotation/",), "RESEARCH_PROFILE": ("research-profile/",),
+    "QUOTATION_REGISTER": ("quotation-register/",), "RESEARCH_PROFILE": ("research-profile/",),
     "PROVISION_MEANING_PACK": ("accelerators/provision-meaning/",),
 }
 RESERVED = ("sessions/", "agent/", "private/", "workflows/", "claims/", "policy/", "site/", "exclusions/", "activation-log/")
