@@ -9,14 +9,37 @@ namespace Mimamsa.Tests.Research;
 /// A question that names a provision is answered with that provision's words, not with the words before it. All texts are made up.
 public class NamedProvisionTests
 {
-    static readonly (int, int, bool) Fifteen = (300, 900, false);
-    [Fact] public void WordsBeforeTheProvisionAskedForGiveWayToIt() => Assert.Equal(Fifteen, ResearchAgent.NamedOutside([Fifteen], 0, 1000, 10, 299));
-    [Fact] public void WordsInsideItStay() => Assert.Null(ResearchAgent.NamedOutside([Fifteen], 0, 1000, 500, 700));
-    [Fact] public void AQuotationThatRunsWellIntoItStays() => Assert.Null(ResearchAgent.NamedOutside([Fifteen], 0, 1000, 100, 520));
-    [Fact] public void AQuotationThatOnlyTouchesItDoesNot() => Assert.Equal(Fifteen, ResearchAgent.NamedOutside([Fifteen], 0, 1000, 100, 320));
-    [Fact] public void AShortProvisionQuotedWholeStays() => Assert.Null(ResearchAgent.NamedOutside([(300, 360, false)], 0, 1000, 100, 360));
-    [Fact] public void OnlyThePassageThatHoldsItsBeginningIsMoved() => Assert.Null(ResearchAgent.NamedOutside([Fifteen], 400, 1000, 950, 990));
-    [Fact] public void NothingNamedNothingMoves() => Assert.Null(ResearchAgent.NamedOutside([], 0, 1000, 10, 299));
+    static EvidenceItem Item(int page, int start, int end, string doc = "x", EvidenceRest? rest = null) =>
+        new("", doc, new string('0', 64), "The Synthetic Rules", page, start, end, "t", EvidenceRole.RELEVANT, "rules", null) { Rest = rest };
+    [Fact] public void TheNamedProvisionComesFirstAndNothingElseIsLost()
+    {
+        var named = Item(3, 300, 900); EvidenceItem before = Item(3, 10, 299), other = Item(9, 0, 50), runsIn = Item(3, 100, 400);
+        Assert.Equal([named, before, other, runsIn], ResearchAgent.PutFirst([named], [before, other, runsIn]));
+    }
+    [Fact] public void WordsItAlreadyShowsAreNotRepeated() =>
+        Assert.Single(ResearchAgent.PutFirst([Item(3, 300, 900, rest: new EvidenceRest(4, 0, 200, "t"))], [Item(3, 500, 700), Item(4, 20, 180)]));
+    [Fact] public void TheSamePlaceInAnotherDocumentStays() => Assert.Equal(2, ResearchAgent.PutFirst([Item(3, 300, 900)], [Item(3, 500, 700, "y")]).Count);
+    [Fact] public void WordsThatOnlyRunOnToAHeadingAreARepeatButAnotherProvisionIsNot()
+    {
+        var named = Item(3, 0, 10); EvidenceItem X(string t) => Item(3, 0, t.Length) with { Text = t };
+        Assert.Single(ResearchAgent.PutFirst([named], [X("15. Medals\nCHAPTER IV\nOF COSTS")]));
+        Assert.Equal(2, ResearchAgent.PutFirst([named], [X("15. Medals\n16. Costs are paid.")]).Count);
+    }
+
+    [Theory]
+    [InlineData("sections 38 and 39 of the X Act", "section 38 and section 39 of the X Act")]
+    [InlineData("Rules 22, 23(1) and 24 of the X Rules", "Rule 22 and Rule 23(1) and Rule 24 of the X Rules")]
+    [InlineData("section 38 and 39 of the X Act", "section 38 and section 39 of the X Act")]
+    [InlineData("section 39 and 14 days in custody", "section 39 and 14 days in custody")]
+    [InlineData("the X Rules 1954 and 2008", "the X Rules 1954 and 2008")]
+    [InlineData("section 39 of the X Act", "section 39 of the X Act")]
+    public void EachNumberOfAListIsAReference(string question, string read) => Assert.Equal(read, ProvisionReferences.EachNumbered(question));
+
+    [Fact] public void TwoNamedProvisionsKeepTheirOrder()
+    {
+        EvidenceItem a = Item(5, 0, 90), b = Item(2, 0, 90);
+        Assert.Equal([a, b], ResearchAgent.PutFirst([a, b], []));
+    }
 
     [Fact] public void TheQuotationEndsWithTheProvisionOrAtASentence()
     {
@@ -24,6 +47,13 @@ public class NamedProvisionTests
         int end = page.IndexOf("\n16.");
         Assert.Equal((end, false), ResearchAgent.EndWithin(page, 0, end, false, 700)); Assert.Equal((end, true), ResearchAgent.EndWithin(page, 0, end, true, 700));
         var (cut, more) = ResearchAgent.EndWithin(page, 0, end, false, 50); Assert.True(more); Assert.EndsWith("next of kin.", page[..cut]);
+    }
+
+    [Fact] public void ADashAtTheFootOfThePageIsLeftOut()
+    {
+        const string page = "15. Medals. No proceedings shall lie before the board:-\n\n";
+        var (end, more) = ResearchAgent.EndWithin(page, 0, page.Length, true, 700);
+        Assert.True(more); Assert.EndsWith("the board:", page[..end]);
     }
 
     [Fact] public void ItsPlaceOnThePageComesFromTheSplit()

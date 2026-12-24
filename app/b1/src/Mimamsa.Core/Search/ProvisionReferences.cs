@@ -86,6 +86,17 @@ public static class ProvisionReferences
         public string State = "not_named";
     }
 
+    /// "sections 38, 39 and 40 of the X Act" -> each number with its own word, so that each is read as a reference. A single "section 38 and 39"
+    /// is read so only before "of" ("section 39 and 14 days" names one section). Years ("Rules 1954 and 2008") are not numbers of provisions.
+    public static string EachNumbered(string question) => NumberList.Replace(question, m =>
+    {
+        var numbers = new[] { m.Groups["a"].Value }.Concat(m.Groups["b"].Captures.Select(c => c.Value)).ToList();
+        if (numbers.Any(n => Regex.IsMatch(n, @"^(?:18|19|20)\d\d$")) || !m.Groups["pl"].Success && !m.Groups["of"].Success) return m.Value;
+        var word = m.Groups["w"].Value;
+        return string.Join(" and ", numbers.Select(n => word + " " + n));
+    });
+    static readonly Regex NumberList = new(@"\b(?<w>section|rule|regulation|paragraph|para)(?<pl>s)?\s+(?<a>\d{1,4}[A-Z]{0,2}(?:\([0-9a-zA-Z]{1,4}\))*)(?:\s*(?:,\s*and|,|and|&|or)\s*(?<b>\d{1,4}[A-Z]{0,2}(?:\([0-9a-zA-Z]{1,4}\))*)(?![\w/]))+(?=(?<of>\s+(?:of|under|in)\b)?)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
     static string WantKind(string? word) => word switch { "Section" => "s", "Rule" => "r", _ => "reg" };
     static string KindWord(string kind) => kind switch { "s" => "section", "r" => "rule", ServiceRegulations.Kind => "paragraph", _ => "regulation" };
 

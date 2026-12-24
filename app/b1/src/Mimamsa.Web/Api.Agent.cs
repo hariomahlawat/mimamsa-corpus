@@ -185,16 +185,53 @@ public static partial class Api
     internal static bool DiscoveryDeliverable(Mimamsa.Core.Generation.DocumentRecord d, int page) =>
         AgentDiscoveryAllowed(d) || d.AccessMarking is null && d.PageRestrictedOnly([page]);
 
-    /// Where the provisions a question names by number begin, for the passages that hold them.
-    static Func<Mimamsa.Core.Generation.Passage, IReadOnlyList<(int, int, bool)>>? NamedIn(AppServices s, Mimamsa.Core.Search.SearchIndex ix, string question)
+    public const int NamedShown = 4;
+    /// The provisions a question names by number and instrument: those that can be shown, and a notice for each that cannot. A number
+    /// without an instrument is left alone: which one is meant is not guessed.
+    static string Letters(string t) => string.Concat(t.Where(char.IsLetterOrDigit)).ToLowerInvariant();
+    static (IReadOnlyList<AskedProvision> Shown, IReadOnlyList<NamedMissing> Missing, IReadOnlyList<string> Titles) NamedIn(AppServices s, Mimamsa.Core.Search.SearchIndex ix, Func<string, bool> seen, string question)
     {
-        if (ProvisionsOf(s) is not { } pix) return null;
-        var named = Mimamsa.Core.Search.ProvisionReferences.Resolve(question, ix.Resolver, pix.Catalog, id => s.VisibleDocument(id) is null).Hits
-            .Where(h => h.Tier == "reference").ToLookup(h => (h.Unit.DocId, h.Unit.StartPage), h => h.Unit);
-        if (named.Count == 0) return null;
-        return p => named[(p.DocId, p.Page)].Select(u => s.Generation.Documents.TryGetValue(u.DocId, out var d) ? Mimamsa.Core.Statutes.ProvisionRemainder.OnItsPage(d, u) : null)
-                                            .OfType<(int, int, bool)>().ToList();
+        var shown = new List<AskedProvision>(); var missing = new List<NamedMissing>(); var titles = new List<string>();   // titles: held instruments the question names
+        if (ProvisionsOf(s) is not { } pix) return (shown, missing, titles);
+        var done = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var o in Mimamsa.Core.Search.ProvisionReferences.Resolve(Mimamsa.Core.Search.ProvisionReferences.EachNumbered(question), ix.Resolver, pix.Catalog, id => !seen(id)).References)
+        {
+            if (o.InstrumentState == "not_named") continue;
+            if (o.InstrumentTitle is not null) titles.Add(o.InstrumentTitle);
+            var choice = o.State == "resolved" ? o.Units : o.Reason == "several_copies" ? o.Candidates : [];
+            if (choice.Any(u => done.Contains(u.Id))) continue;
+            var found = choice.Where(u => seen(u.DocId)).Select(u => (Unit: u, At: ProvisionRemainder.OnItsPage(s.Generation.Documents[u.DocId], u)))
+                              .Where(x => x.At is not null).Select(x => (x.Unit, At: x.At!.Value, First: FirstOf(ix, x.Unit, x.At!.Value.Start))).FirstOrDefault(x => x.First is not null);
+            if (found.First is not null)
+            {
+                foreach (var u in choice) done.Add(u.Id);
+                if (shown.Count < NamedShown) shown.Add(new AskedProvision(found.First, found.At.Start, found.At.End, found.At.GoesOn));
+                else missing.Add(new(o.Label, $"{o.Label} of {found.Unit.DocTitle} is held here but is not quoted: only the first {NamedShown} provisions named are.", ProvisionPage(found.Unit)));
+                continue;
+            }
+            if (!done.Add("?" + o.Label + string.Join(' ', o.InstrumentWords))) continue;
+            if (o.Reason == "kind_mismatch")
+            {   // "rule 45 of the Army Act": the Act has sections
+                missing.Add(new(o.Label, o.Message, o.Candidates.Count > 0 ? ProvisionPage(o.Candidates[0]) : null));
+                continue;
+            }
+            if (o.InstrumentTitle is { } title && s.Generation.Documents.Values.Where(d => seen(d.DocId) && d.Title == title).OrderBy(d => d.DocId.Length).ThenBy(d => d.DocId, StringComparer.Ordinal)
+                    .Select(d => NotSeparated(s, seen, d.DocId, o.Number)).FirstOrDefault(x => x is not null) is { } where)
+                missing.Add(new(o.Label, $"{title}: {where.Notice}", where.Link));
+            else if (o.Reason != "instrument_not_held" && (o.InstrumentTitle is not null || o.ImpliedBy is not null || o.State == "ambiguous"))   // an instrument that is not held has its own notice
+                missing.Add(new(o.Label, o.State == "resolved" ? $"The text of {o.Label} of {o.InstrumentTitle} could not be separated reliably."
+                    : o.Reason == "provision_not_found" ? $"{o.Label} was not found in the copy of {o.InstrumentTitle} held here. That does not show that there is no such provision." : o.Message, choice.Count > 0 ? ProvisionPage(choice[0]) : null));
+        }
+        return (shown, missing, titles);
     }
+    /// Named provisions that were found but could not be quoted exactly: said, with the page to read.
+    static IEnumerable<NamedMissing> NotQuoted(AppServices s, IReadOnlyList<AskedProvision> asked, IReadOnlyList<EvidenceItem> evidence) =>
+        asked.Where(a => !evidence.Any(e => e.DocId == a.First.DocId && e.Page == a.First.Page && e.Start == a.Start))
+             .Select(a => new NamedMissing("", $"A provision you named is held in {s.Generation.Documents.GetValueOrDefault(a.First.DocId)?.Title ?? a.First.DocId}, page {a.First.Page}, but its words could not be quoted here. Read it on that page.",
+                                           $"/d/{Uri.EscapeDataString(a.First.DocId)}?p={a.First.Page}"));
+    static string ProvisionPage(Mimamsa.Core.Search.ProvisionUnit u) => $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}";
+    static Mimamsa.Core.Generation.Passage? FirstOf(Mimamsa.Core.Search.SearchIndex ix, Mimamsa.Core.Search.ProvisionUnit u, int start) =>
+        u.Passages.Select(k => ix.Passages[k]).Where(p => p.Page == u.StartPage).OrderBy(p => p.CharStart <= start && start < p.CharEnd ? 0 : 1).ThenBy(p => Math.Abs(p.CharStart - start)).FirstOrDefault();
 
     static void MapAgent(WebApplication app, ResearchAgentHost host)
     {
@@ -332,6 +369,7 @@ public static partial class Api
                                d.RestrictedPages.Count == 0 ? null : d.RestrictedPages.Keys.ToHashSet(),
                                                               d.RestrictedPassages.Count == 0 ? null : d.QuoteText,
                                d.PageNotices.Count == 0 ? null : d.NoticesFor) : null;
+            var named = NamedIn(s, ix, id => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha), q);
             // PREREG_RL / PREREG_IL: the rows a lane table brings for the shown passages, as passages (first passage of each unit)
             var laneNumbers = new Dictionary<Mimamsa.Core.Generation.Passage, string>();   // PREREG_RQ: the provision a lane chose in a passage
             Mimamsa.Core.Generation.Passage Chosen(Mimamsa.Core.Generation.Passage p, string number) { laneNumbers.TryAdd(p, number); return p; }
@@ -467,7 +505,7 @@ public static partial class Api
                         .Where(u => !army || s.Search.DocService(u.DocId) is not { } sv || sv.Equals("army", StringComparison.OrdinalIgnoreCase))
                         .Select(u => (Chosen(ix.Passages[u.FirstPassage], u.Number), "")).ToList();
                 } : null,
-                NamedProvisions = NamedIn(s, ix, q),
+                NamedProvisions = _ => named.Shown,
                 LaneNumber = exp.LaneStart > 0 ? p => laneNumbers.GetValueOrDefault(p) : null, RemedyFurther = exp.LaneStart == 2, RemedyLinks = exp.LaneStart == 3, NextPage = exp.NextPage == 1,
                 Support = exp.OwnProvision == 1 && ProvisionsOf(s) is { } spix
                     ? p => laneFound.Count == 0 ? [] : spix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, laneFound.GetValueOrDefault(u.Id)?.Count ?? 0)).ToList() : null,
@@ -650,7 +688,8 @@ public static partial class Api
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
                 disclosures, timings_ms = ans.TimingsMs,
-                not_held = s.Search.NotHeldInstruments(ans.Question),
+                not_held = s.Search.NotHeldInstruments(ans.Question).Where(t => !named.Titles.Any(x => Letters(x).Contains(Letters(t), StringComparison.Ordinal))),
+                named_missing = named.Missing.Concat(NotQuoted(s, named.Shown, evidence)).ToList() is not { Count: > 0 } unshown ? null : unshown.Select(m => new { label = m.Label, text = m.Text, link = m.Link }),
                 editions = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null), d => (d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)),
                 editions_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.EditionSet.Text,
                 code_change = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument, d => s.Search.ClosestIn(d, ans.Question))

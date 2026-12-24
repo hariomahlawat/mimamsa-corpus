@@ -161,6 +161,14 @@ function notHeldNotice(r) {
     "No passage below comes from it, so none of them answers for it. Absence here does not mean the instrument does not exist.");
 }
 
+// a provision the question names that could not be quoted: said before any passage, so that none is taken for it
+function namedMissingNotice(r) {
+  if (!r.named_missing?.length) return null;
+  return h("div.notice.ask-named", { role: "status" }, h("strong", "A provision you named is not quoted below."),
+    r.named_missing.map((m) => h("p", m.text, m.link ? [" ", h("a", { href: m.link }, "Open it")] : null)),
+    h("p", "Do not take another passage for it."));
+}
+
 // the 2023 criminal codes and the ones they replaced: commencement, repeal and savings as printed, no view on which applies
 function codeChangeNotice(r) {
   if (!r.code_change?.length) return null;
@@ -233,6 +241,7 @@ function unquotedInstruments(r) {
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
+  add(out, namedMissingNotice(r));
   if (r.service_note) add(out, h("p.muted.ask-service", r.service_note));
   if (r.weak_match) add(out, h("div.notice.ask-weak", { role: "status" }, h("strong", "Check these passages. "), r.weak_match));
   add(out, codeChangeNotice(r), editionsNotice(r), unreadNotice(r), namedElsewhere(r), manualCompare(r.manual_compare));
