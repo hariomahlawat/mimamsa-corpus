@@ -158,6 +158,11 @@ public sealed class InstrumentNames
                 m = m.Fit is Fit.Held or Fit.Differs && m.Docs.All(d => _held.First(h => ReferenceEquals(h.Doc, d)).Name.Words.Count == words)
                     ? m with { Unexplained = m.Fit == Fit.Held, Phrase = m.Fit == Fit.Held ? whole : name } : new(Fit.None, [], whole);
             }
+            if (m is { Fit: Fit.Held, Unexplained: false })
+            {
+                string bare = Regex.Replace(question[f.Start..f.End], @"(?:[\s,]+(?:of|for|in|and|or|the))+$", "", RegexOptions.IgnoreCase);
+                if (After(question[(f.Start + bare.Length)..Math.Max(f.End, to)], m) is { Length: > 0 } more) m = m with { Unexplained = true, Phrase = (bare + more).Trim() };
+            }
             got.Add(m);
         }
         return got.FirstOrDefault(m => m.Fit == Fit.Other) ?? got.FirstOrDefault(m => m.Fit == Fit.Held) ?? got.FirstOrDefault(m => m.Fit != Fit.None) ?? got.FirstOrDefault(m => Read(m.Phrase) is { Kind: not null, Words.Count: > 0 });
@@ -187,6 +192,16 @@ public sealed class InstrumentNames
         var run = Regex.Match(before, @"(?:\p{Lu}[\p{L}'’\-]*\s+)+$").Value; var words = Regex.Matches(run, @"\S+").ToList();
         var first = words.FirstOrDefault(w => !Opening.IsMatch(w.Value));
         return first is null ? "" : run[first.Index..];
+    }
+
+    /// The same behind a name: "of Uganda", "(Uganda)". Whose it is or what it is about is left to the reader; the words of the title itself, a date and
+    /// another instrument are explained.
+    static string After(string rest, Reading held)
+    {
+        var m = Regex.Match(rest, @"^\s*(?:,\s*)?(?:(?:of|for)\s+(?:the\s+)?(?<w>\p{Lu}[\p{L}'’\-]*(?:\s+\p{Lu}[\p{L}'’\-]*)*)|\(\s*(?<w>\p{Lu}\p{Ll}[\p{L}\s\-]*)\)|(?<w>\p{Lu}\p{Ll}[\p{L}\-]*)\s*(?=[?.!,;]|$))");
+        if (!m.Success || Read(m.Groups["w"].Value).Kind is not null) return "";
+        bool Explained(string w) => Bodies.Contains(w.ToLowerInvariant()) || w is "Parliament" || Opening.IsMatch(w) || held.Docs.Any(d => Read(d.Title).Words.Contains(w.ToLowerInvariant()));
+        return m.Groups["w"].Value.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(Explained) ? "" : m.Value.TrimEnd();
     }
 
     /// Other countries, and bodies with an Act or Rules of their own: with one of these the name is another instrument's, in capitals or not.

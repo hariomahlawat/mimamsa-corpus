@@ -131,13 +131,18 @@ public class InstrumentNamesTests
         Assert.Contains(m.Fit, new[] { InstrumentNames.Fit.Other, InstrumentNames.Fit.None }); Assert.Equal(phrase, m.Phrase);
     }
 
-    [Theory]      // held, but words before the name could belong to it: used, and said
+    [Theory]      // held, but words around the name could belong to it: used, and said
     [InlineData("GCM Army Act section 120 time limit", "GCM Army Act", "army-act")]
     [InlineData("Need Army Act section 39 wording", "Need Army Act", "army-act")]
     [InlineData("Major Sharma Army Act section 39", "Major Sharma Army Act", "army-act")]
     [InlineData("What does Statutory Army Act 1950 section 39 say?", "Statutory Army Act 1950", "army-act")]
     [InlineData("Statutory Complaint DSR para 333", "Statutory Complaint DSR", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
-    public void AHeldNameWithUnexplainedWordsBeforeItIsUsedAndMarked(string question, string phrase, string held)
+    [InlineData("section 39 of the Army Act of Uganda", "Army Act of Uganda", "army-act")]      // Codex: no list of countries is complete
+    [InlineData("section 39 of the Army Act 1950 of Uganda", "Army Act 1950 of Uganda", "army-act")]
+    [InlineData("What does section 39 of the Army Act (Uganda) say?", "Army Act (Uganda)", "army-act")]
+    [InlineData("section 39 Army Act Uganda?", "Army Act Uganda", "army-act")]
+    [InlineData("rule 22 of the Army Rules for the Assam Rifles", "Army Rules for the Assam Rifles", "army-rules")]
+    public void AHeldNameWithUnexplainedWordsAroundItIsUsedAndMarked(string question, string phrase, string held)
     {
         var m = Read(question);
         Assert.Equal(InstrumentNames.Fit.Held, m.Fit); Assert.True(m.Unexplained); Assert.Equal(phrase, m.Phrase); Assert.Equal(held.Split(' '), m.Docs.Select(d => d.DocId));
@@ -152,6 +157,9 @@ public class InstrumentNamesTests
     [InlineData("section 39 of the Army Act in Pakistan border postings", "army-act")]
     [InlineData("Does section 39 of the Army Act apply to Sepoy Ram Singh?", "army-act")]
     [InlineData("tell us army act section 39", "army-act")]
+    [InlineData("section 39 of the Army Act of Parliament", "army-act")]
+    [InlineData("section 39 of the Army Act for a sepoy", "army-act")]
+    [InlineData("Under section 39 of the Army Act Sepoy Ram was charged", "army-act")]
     [InlineData("My CO quoted Army Rules rule 22", "army-rules")]
     public void OrdinaryWordsAroundANameAreNotQuestioned(string question, string held)
     {
