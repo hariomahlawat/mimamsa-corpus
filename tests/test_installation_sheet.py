@@ -1,5 +1,6 @@
 """The owner's installation sheet: Setup compares the bundle, the first exclusion media and the kind of site with it; the importer
 compares every key of the trust lists it reads. All keys, lists and sheets here are made up."""
+import base64
 import hashlib
 import importlib.util
 import json
@@ -41,7 +42,7 @@ def site(tmp_path):
 
 def values(root, /, **change):
     v = {"site": "development", "bundle": sha(b"sums\n"), **{f"exclusion.{n}": sha(n.encode()) for n in ("TRUST_LIST.json", "u.json", "u.sig")},
-         "key.register": REG, "key.release": REL, "key.trust_list": LST}
+         "exclusion.sequence": 1, "key.register": REG, "key.release": REL, "key.trust_list": LST}
     v.update({k.replace("__", "."): x for k, x in change.items()})
     return v
 
@@ -73,14 +74,19 @@ def test_a_development_bundle_without_a_sheet_goes_on_and_a_production_bundle_do
 def test_a_matching_sheet_is_kept_and_binds_the_site(site):
     grouped = values(site, bundle=" ".join(sha(b"sums\n").upper()[i:i + 8] for i in range(0, 64, 8)))      # as typed from paper
     assert setup(site, write(site, grouped), Media=site / "media", Save=True) == "OK development"
-    kept = json.loads((site / "program" / "installation-sheet.json").read_text(encoding="utf-8"))
+    kept = json.loads((site / "record.json").read_text(encoding="utf-8"))
     assert kept["bundle"] == sha(b"sums\n") and kept["key.register"] == [REG]
+    assert setup(site, write(site, values(site, key__register=OTHER))) == "OK development"      # no data yet: nothing is bound
+    (site / "install.json").write_text("{}")
     assert setup(site) == "OK development"      # a later step uses the kept sheet
     assert setup(site, write(site, values(site, key__register=OTHER))).startswith("REFUSED SHEET_KEYS_CHANGED")
     assert setup(site, write(site, values(site, site="production"))).startswith("REFUSED SHEET_SITE_CHANGED")
     (site / "bundle" / "SHA256SUMS").write_bytes(b"other sums\n")      # another bundle needs its own sheet
     assert setup(site).startswith("REFUSED SHEET_BUNDLE")
     assert setup(site, write(site, values(site, bundle=sha(b"other sums\n")))) == "OK development"
+    # another bundle may bring another release key, named on its sheet; the keys for exclusions change on the site only
+    assert setup(site, write(site, values(site, bundle=sha(b"other sums\n"), key__release=OTHER))) == "OK development"
+    assert setup(site, write(site, values(site, bundle=sha(b"other sums\n"), key__trust_list=OTHER))).startswith("REFUSED SHEET_KEYS_CHANGED")
 
 
 @windows
@@ -96,10 +102,11 @@ def test_other_exclusion_media_are_refused(site, name):
 @pytest.mark.parametrize("change, code", [
     ({"bundle": OTHER}, "SHEET_BUNDLE"), ({"bundle": OTHER[:40]}, "SHEET_VALUE"), ({"key__release": REL[:-1] + "g"}, "SHEET_VALUE"),
     ({"bundle": f"{sha(b'x')}, {sha(b'y')}"}, "SHEET_VALUE"), ({"key__trust_list": None}, "SHEET_INCOMPLETE"), ({"site": "pilot"}, "SHEET_FORMAT"),
+    ({"exclusion.sequence": "latest"}, "SHEET_VALUE"),
     ({"key__model": OTHER}, "SHEET_FORMAT"), ({"site": "production"}, "SHEET_SITE")])
 def test_a_faulty_or_differing_sheet_stops_setup(site, change, code):
     assert setup(site, write(site, values(site, **change))).startswith(f"REFUSED {code}")
-    assert not (site / "program").exists()
+    assert not (site / "record.json").exists()
 
 
 @windows
@@ -185,6 +192,7 @@ def lists(site, **purposes):
     def entry(raw, ps, revoked=False):
         return {"public_key_hex": raw.hex(), "purposes": ps, "revoked": revoked, "valid_until": purposes.get("until") if raw == b"list key" else None}
     release = purposes.get("release", ["release"])
+    (site / "media" / "u.json").write_text('{"sequence": 7}')
     (site / "media" / "TRUST_LIST.json").write_text(json.dumps({"keys": [entry(b"register key", ["register"]), entry(b"list key", purposes.get("last", ["trust_list"])),
                                                                          entry(b"another key", ["register"], True)] + purposes.get("more", [])}))
     t = site / "bundle" / "corpus" / "trust"
@@ -202,7 +210,7 @@ def test_the_sheet_the_tool_makes_is_the_one_setup_accepts(site):
     lists(site)
     assert make(site, site / "s.txt").returncode == 0
     text = (site / "s.txt").read_text(encoding="utf-8")
-    assert f"key.register = {REG}\n" in text and OTHER not in text
+    assert "exclusion.sequence = 7\n" in text and f"key.register = {REG}\n" in text and OTHER not in text
     assert setup(site, site / "s.txt", Media=site / "media") == "OK development"
 
 
@@ -227,7 +235,7 @@ def test_the_tool_refuses_media_without_a_trust_list_key_and_a_sheet_on_the_medi
 
 
 @windows
-@pytest.mark.parametrize("change, says", [(None, "Checked: 2 files"), ("changed", "STOP"), ("extra", "STOP"), ("missing", "STOP")])
+@pytest.mark.parametrize("change, says", [(None, "Checked: 2 files"), ("changed", "STOP"), ("junction", "STOP"), ("extra", "STOP"), ("missing", "STOP")])
 def test_the_commands_printed_for_the_installer_find_every_difference(site, change, says):
     """The commands are taken from the page itself, as the installer types them."""
     b = site / "bundle"
@@ -241,6 +249,9 @@ def test_the_commands_printed_for_the_installer_find_every_difference(site, chan
         (b / "setup" / "version.dll").write_bytes(b"4")
     elif change == "missing":
         (b / "x.txt").unlink()
+    elif change == "junction":
+        (site / "elsewhere").mkdir()
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(b / "more"), str(site / "elsewhere")], check=True, capture_output=True)
     page = (REPO / "docs" / "release" / "INSTALLATION_SHEET.md").read_text(encoding="utf-8")
     code = "\n".join(part.split("```")[0] for part in page.split("```powershell\n")[1:]).replace(r"'D:\bundle'", f"'{b}'")
     p = subprocess.run([PS, "-NoProfile", "-Command", code], capture_output=True, text=True, timeout=120)
@@ -267,12 +278,80 @@ def test_the_importer_stops_before_it_touches_the_site(tmp_path, wrong):
     sheet = {**{"exclusion." + n: sha(d) for n, d in files.items()}, "key.register": [sha(a)], "key.release": [sha(b)], "key.trust_list": [sha(a)]}
     if wrong != "expired":
         sheet[wrong] = [OTHER] if wrong.startswith("key") else OTHER
-    (tmp_path / "sheet.json").write_text(json.dumps(sheet))
     (tmp_path / "site").mkdir()
     p = subprocess.run([sys.executable, str(SETUP / "import_corpus.py"), "--src", str(REPO), "--libs", str(tmp_path), "--site", str(tmp_path / "site"),
                         "--release", str(tmp_path), "--trust", str(tmp_path / "trust.json"), "--register", str(tmp_path / "r.json"),
-                        "--work", str(tmp_path / "work"), "--mode", "development", "--exclusion-media", str(media), "--sheet", str(tmp_path / "sheet.json")],
+                        "--work", str(tmp_path / "work"), "--mode", "development", "--exclusion-media", str(media), "--sheet", base64.b64encode(json.dumps(sheet).encode()).decode()],
                        capture_output=True, text=True, timeout=120)
     assert p.returncode == 2 and json.loads(p.stdout.splitlines()[-1])["code"] == "SHEET_MISMATCH", p.stdout + p.stderr
     assert ("no usable key for 'register'" in p.stdout) is (wrong == "expired")
     assert not list((tmp_path / "site").iterdir())
+
+
+def signed(tmp_path):
+    """A site with real, throwaway keys: its trust list and one signed exclusion update in force."""
+    pytest.importorskip("jsonschema")
+    ed = pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
+    sys.path[:0] = [str(REPO / "app" / "contract")]
+    from cryptography.hazmat.primitives import serialization as ser
+    k = {n: ed.Ed25519PrivateKey.from_private_bytes(sha(n.encode()).encode()[:32]) for n in ("reg1", "reg2", "list1", "list2")}
+    raw = {n: x.public_key().public_bytes(ser.Encoding.Raw, ser.PublicFormat.Raw) for n, x in k.items()}
+
+    def trust(seq, *names, revoked=()):
+        return json.dumps({"contract_version": "1.0.0", "record_kind": "trust_list", "sequence": seq, "issued_at": "2026-12-24T00:00:00Z",
+                           "keys": [{"key_id": "dev-" + sha(raw[n]), "public_key_hex": raw[n].hex(), "holder": "DEVELOPMENT", "valid_until": None, "revoked": n in revoked,
+                                     "purposes": ["register" if n.startswith("reg") else "trust_list"]} for n in names]}).encode()
+
+    def offer(body, by, name="update"):
+        d = tmp_path / name
+        d.mkdir(exist_ok=True)
+        (d / "TRUST_LIST.json").write_bytes(body)
+        (d / "TRUST_LIST.sig").write_bytes(k[by].sign(body))
+        return d
+    return k, raw, trust, offer
+
+
+@pytest.fixture
+def held(tmp_path, monkeypatch):
+    """The step's own rules on a real trust list. The exclusion store is stood in for: healthy while the first register key is trusted."""
+    k, raw, trust, offer = signed(tmp_path)
+    s = tmp_path / "site"
+    (s / "trust").mkdir(parents=True)
+    (s / "trust" / "TRUST_LIST.json").write_bytes(trust(1, "reg1", "list1"))
+    spec2 = importlib.util.spec_from_file_location("accept_trust_list", SETUP / "accept_trust_list.py")
+    m = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(m)
+    import mimamsa_contract.exclusions as ex
+
+    class Store:
+        def __init__(self, d): pass
+
+        def effective_state(self, t, mode):
+            if not any(x.raw == raw["reg1"] for x in t.usable("register", mode)):
+                raise ValueError("BAD_SIGNATURE")
+    monkeypatch.setattr(ex, "ExclusionStore", Store)
+
+    def run(folder, capsys):
+        monkeypatch.setattr(sys, "argv", ["x", "--src", str(REPO), "--libs", str(tmp_path), "--site", str(s), "--update", str(folder), "--mode", "development"])
+        code = m.main()
+        return code, json.loads(capsys.readouterr().out)
+    return SimpleNamespace(raw=raw, trust=trust, offer=offer, run=run, place=s / "trust" / "TRUST_LIST.json")
+
+
+def test_a_lost_key_is_replaced_by_the_owners_next_list(held, capsys):
+    new = held.trust(2, "reg1", "reg2", "list1", "list2")
+    code, out = held.run(held.offer(new, "list1"), capsys)
+    assert code == 0 and held.place.read_bytes() == new and out["sha256"] == sha(new)
+    assert out["keys"] == {"register": sorted(sha(held.raw[n]) for n in ("reg1", "reg2")), "trust_list": sorted(sha(held.raw[n]) for n in ("list1", "list2"))}
+    code, out = held.run(held.offer(new, "list1"), capsys)      # the step was interrupted and is repeated
+    assert code == 0 and out["already"]
+
+
+@pytest.mark.parametrize("seq, names, revoked, by, why", [
+    (2, ("reg1", "reg2", "list1"), (), "reg1", "not signed"), (2, ("reg1", "list2"), (), "list2", "not signed"), (1, ("reg1", "reg2", "list1"), (), "list1", "sequence"),
+    (2, ("reg1",), (), "list1", "no usable trust_list"), (2, ("list1",), (), "list1", "no usable register"),
+    (2, ("reg1", "reg2", "list1"), ("reg1",), "list1", "BAD_SIGNATURE")])
+def test_a_list_that_would_harm_the_site_is_refused(held, capsys, seq, names, revoked, by, why):
+    before = held.place.read_bytes()
+    code, out = held.run(held.offer(held.trust(seq, *names, revoked=revoked), by), capsys)
+    assert code == 2 and why in out["message"] and held.place.read_bytes() == before

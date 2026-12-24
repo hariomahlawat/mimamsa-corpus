@@ -9,6 +9,7 @@ stdout; exit 0 imported, 2 refused, 1 usage.
                              --trust <trust_list.json> --register <restricted_material.json> --work <dir> --mode development
 """
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -44,7 +45,7 @@ def main():
     ap.add_argument("--base", help="DELTA release: folder of its FULL base release media")
     ap.add_argument("--exclusion-media", help="new site: the register authority's initial exclusion media "
                     "(TRUST_LIST.json with a `register` key, u.json, u.sig); the site uses the signed exclusion channel")
-    ap.add_argument("--sheet", help="the owner's installation sheet as Setup recorded it; the trust lists must agree with it")
+    ap.add_argument("--sheet", help="the owner's installation sheet as Setup read it (JSON, base64); the trust lists must agree with it")
     ap.add_argument("--delta-base", choices=["active", "retained"], default="active",
                     help="DELTA base policy: the ACTIVE release (updates) or any retained generation (restore)")
     a = ap.parse_args()
@@ -56,8 +57,7 @@ def main():
 
     sheet = None
     if a.sheet:
-        with open(a.sheet, encoding="utf-8") as f:
-            sheet = json.load(f)
+        sheet = json.loads(base64.b64decode(a.sheet, validate=True))
 
     def refused(why):
         print(json.dumps({"ok": False, "code": "SHEET_MISMATCH", "message": why + ". Nothing was imported."}))
@@ -126,6 +126,10 @@ def main():
         if why:
             return refused(why)
         exclusions = ExclusionStore(site / "exclusions").effective_state(held, mode=a.mode)
+        # an old backup is valid, but would bring back what has been withdrawn since
+        if sheet and exclusions.sequence < sheet["exclusion.sequence"]:
+            return refused(f"the site's exclusions stand at update {exclusions.sequence}, the owner's sheet asks for {sheet['exclusion.sequence']} or later: "
+                           "accept the later signed exclusion updates first, then repeat this step")
     r = import_release(Path(a.release), site, trust_list=trust, mode=a.mode, register=load_register(a.register), exclusions=exclusions,
                        stage_only=a.stage_only, work_dir=Path(a.work),
                        base_bundle=Path(a.base) if a.base else None, delta_base=a.delta_base)
