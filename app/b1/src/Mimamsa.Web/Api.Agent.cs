@@ -587,7 +587,7 @@ public static partial class Api
             {
                 if (provPix is null || e.Kind != EvidenceKind.QUOTATION || s.Generation.Documents.GetValueOrDefault(e.DocId) is not { } d) return null;
                 var (page, end) = e.Rest is { } r ? (r.Page, r.End) : (e.Page, e.End);
-                if (UnitsShown(e) is not { Count: > 0 } shown || ProvisionRemainder.After(d, provPix.Units[shown[^1]], page, end) is not { } x) return null;
+                if (UnitsShown(e) is not { Count: > 0 } shown || ProvisionRemainder.After(d, provPix.Units[shown[^1]], page, end) is not { } x || !x.Parts.All(p => served.MayShow(d.DocId, p.Page))) return null;
                 var u = provPix.Units[shown[^1]];
                 return new
                 {
