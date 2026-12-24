@@ -314,7 +314,7 @@ if (args.Length >= 2 && args[0] == "--build-meaning")
 {   // build machine only: writes or extends the vector file a site pins, and prints its SHA-256
     if (activationConf || meaningConf is null || meaningEmbedder is null) { Console.Error.WriteLine("--build-meaning needs the meaning model configured and activation off"); return 2; }
     var bpi = provisionIndex ?? ProvisionIndex.Build(index, false);
-    Console.WriteLine("vectors sha256 " + Mimamsa.Hybrid.ProvisionMeaning.WriteVectors(bpi, meaningEmbedder, meaningNotes, args[1], log: Console.WriteLine));
+    Console.WriteLine("vectors sha256 " + Mimamsa.Hybrid.ProvisionMeaning.WriteVectors(bpi, meaningEmbedder, meaningNotes, args[1], args.Contains("--single") ? 1 : 16, log: Console.WriteLine));
     return 0;
 }
 if (args.Length >= 3 && args[0] == "--cut-meaning")

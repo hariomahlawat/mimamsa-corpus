@@ -43,6 +43,8 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
 
     /// Writes (or extends) a vector file for this index on a build machine, keeping vectors already in it, so one file can serve
     /// the current generation and the next. Returns the file's SHA-256, which a site pins (Meaning:VectorsSha256).
+    /// The int8 model's result depends on what a text is batched with. Vectors made one at a time (batch 1) can be reproduced by a site,
+    /// which re-embeds its sample singly (VECTOR_SPOT_REEMBED); vectors made in batches cannot. The evaluated candidate's were batched.
     public static string WriteVectors(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string path, int batch = 16, Action<string>? log = null)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
