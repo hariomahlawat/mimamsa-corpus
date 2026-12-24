@@ -194,11 +194,53 @@ public static partial class Api
         var shown = new List<AskedProvision>(); var missing = new List<NamedMissing>(); var titles = new List<string>();   // titles: held instruments the question names
         if (ProvisionsOf(s) is not { } pix) return (shown, missing, titles);
         var done = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var o in Mimamsa.Core.Search.ProvisionReferences.Resolve(Mimamsa.Core.Search.ProvisionReferences.EachNumbered(question), ix.Resolver, pix.Catalog, id => !seen(id)).References)
+        var text = Mimamsa.Core.Search.ProvisionReferences.EachNumbered(question);
+        var refs = Mimamsa.Core.Search.ProvisionReferences.Resolve(text, ix.Resolver, pix.Catalog, id => !seen(id)).References;
+        if (refs.Count == 0) return (shown, missing, titles);
+        var spans = refs.Select(o => (o.Start, o.End)).Distinct().OrderBy(x => x.Start).ToList();
+        var instruments = new Mimamsa.Core.Search.InstrumentNames(s.Generation.Documents.Values.Where(d => seen(d.DocId)));
+        var beside = instruments.Beside(text, spans);
+        var notHeld = s.Search.NotHeldInstruments(question).Select(Letters).ToList();
+        foreach (var o in refs)
         {
-            if (o.InstrumentState == "not_named") continue;
+            var name = o.ImpliedBy is null ? beside[spans.IndexOf((o.Start, o.End))] : new Mimamsa.Core.Search.InstrumentNames.Reading(Mimamsa.Core.Search.InstrumentNames.Fit.None, [], "");
+            if (name.Fit == Mimamsa.Core.Search.InstrumentNames.Fit.None && o.InstrumentState == "not_named" && name.Phrase.Length == 0) continue;
             if (o.InstrumentTitle is not null) titles.Add(o.InstrumentTitle);
+            void Say(string message, string? link) { if (done.Add("?" + o.Label + name.Phrase + string.Join(' ', o.InstrumentWords))) missing.Add(new(o.Label, message, link)); }
+            string Held() => string.Join("; ", name.Docs.Select(d => d.Title ?? d.DocId).Distinct().Take(6));
+            string DocLink() => $"/d/{Uri.EscapeDataString(name.Docs[0].DocId)}";
             var choice = o.State == "resolved" ? o.Units : o.Reason == "several_copies" ? o.Candidates : [];
+            switch (name.Fit)
+            {
+                case Mimamsa.Core.Search.InstrumentNames.Fit.Differs:   // "Part I" when only Part II is held
+                    titles.Add(name.Phrase);
+                    Say($"“{name.Phrase}” is not held here. What is held is: {Held()}. {o.Label} is not taken from it, because the year, part or volume you gave does not match what is recorded for it.", name.Docs.Select(d => d.DocId).Distinct().Count() == 1 ? DocLink() : null);
+                    continue;
+                case Mimamsa.Core.Search.InstrumentNames.Fit.Several when !choice.Any(u => name.Docs.Any(d => d.DocId == u.DocId)):
+                    titles.Add(name.Phrase);
+                    Say($"“{name.Phrase}” fits more than one instrument held here: {Held()}. Give its full name and year to see {o.Label}.", null);
+                    continue;
+                case Mimamsa.Core.Search.InstrumentNames.Fit.Held:
+                {
+                    titles.Add(name.Phrase);
+                    var at = pix.Units.Where(u => u.Number.Equals(o.Number, StringComparison.OrdinalIgnoreCase) && name.Docs.Any(d => d.DocId == u.DocId))
+                                      .OrderBy(u => o.Units.Any(x => x.Id == u.Id) ? 0 : 1).ThenBy(u => Mimamsa.Core.Legal.LegalIdentifierResolver.PrimaryRank(s.Generation.Documents[u.DocId])).ThenBy(u => u.DocId, StringComparer.Ordinal).ToList();
+                    string want = o.Word == "Section" ? "s" : o.Word == "Rule" ? "r" : "para";
+                    var fits = at.Where(u => u.Kind == want || want == "para" && u.Kind is not ("s" or "r")).ToList();
+                    if (fits.Select(u => instruments.PartOf(s.Generation.Documents[u.DocId])).Distinct().Count() > 1)
+                    {
+                        Say($"{o.Label} is printed in more than one part of that set: {string.Join("; ", fits.Select(u => u.DocTitle).Distinct())}. Say which part or volume you mean.", ProvisionPage(fits[0]));
+                        continue;
+                    }
+                    if (fits.Count == 0 && at.Count > 0)
+                    {
+                        Say($"{at[0].DocTitle} has no {o.Label.ToLowerInvariant()}: its provisions are {(at[0].Kind == "s" ? "sections" : at[0].Kind == "r" ? "rules" : "paragraphs or regulations")}. The link opens number {o.Number}.", ProvisionPage(at[0]));
+                        continue;
+                    }
+                    choice = fits;
+                    break;
+                }
+            }
             if (choice.Any(u => done.Contains(u.Id))) continue;
             var found = choice.Where(u => seen(u.DocId)).Select(u => (Unit: u, At: ProvisionRemainder.OnItsPage(s.Generation.Documents[u.DocId], u)))
                               .Where(x => x.At is not null).Select(x => (x.Unit, At: x.At!.Value, First: FirstOf(ix, x.Unit, x.At!.Value.Start))).FirstOrDefault(x => x.First is not null);
@@ -209,18 +251,16 @@ public static partial class Api
                 else missing.Add(new(o.Label, $"{o.Label} of {found.Unit.DocTitle} is held here but is not quoted: only the first {NamedShown} provisions named are.", ProvisionPage(found.Unit)));
                 continue;
             }
-            if (!done.Add("?" + o.Label + string.Join(' ', o.InstrumentWords))) continue;
-            if (o.Reason == "kind_mismatch")
-            {   // "rule 45 of the Army Act": the Act has sections
-                missing.Add(new(o.Label, o.Message, o.Candidates.Count > 0 ? ProvisionPage(o.Candidates[0]) : null));
-                continue;
-            }
-            if (o.InstrumentTitle is { } title && s.Generation.Documents.Values.Where(d => seen(d.DocId) && d.Title == title).OrderBy(d => d.DocId.Length).ThenBy(d => d.DocId, StringComparer.Ordinal)
-                    .Select(d => NotSeparated(s, seen, d.DocId, o.Number)).FirstOrDefault(x => x is not null) is { } where)
-                missing.Add(new(o.Label, $"{title}: {where.Notice}", where.Link));
-            else if (o.Reason != "instrument_not_held" && (o.InstrumentTitle is not null || o.ImpliedBy is not null || o.State == "ambiguous"))   // an instrument that is not held has its own notice
-                missing.Add(new(o.Label, o.State == "resolved" ? $"The text of {o.Label} of {o.InstrumentTitle} could not be separated reliably."
-                    : o.Reason == "provision_not_found" ? $"{o.Label} was not found in the copy of {o.InstrumentTitle} held here. That does not show that there is no such provision." : o.Message, choice.Count > 0 ? ProvisionPage(choice[0]) : null));
+            var docs = name.Fit == Mimamsa.Core.Search.InstrumentNames.Fit.Held ? name.Docs.OrderBy(d => d.DocId.Length).ThenBy(d => d.DocId, StringComparer.Ordinal).ToList()
+                : s.Generation.Documents.Values.Where(d => o.InstrumentTitle is not null && seen(d.DocId) && d.Title == o.InstrumentTitle).OrderBy(d => d.DocId.Length).ThenBy(d => d.DocId, StringComparer.Ordinal).ToList();
+            if (o.Reason == "kind_mismatch" && name.Fit != Mimamsa.Core.Search.InstrumentNames.Fit.Held) Say(o.Message, o.Candidates.Count > 0 ? ProvisionPage(o.Candidates[0]) : null);   // "rule 45 of the Army Act": the Act has sections
+            else if (docs.Select(d => (d.Title, At: NotSeparated(s, seen, d.DocId, o.Number))).FirstOrDefault(x => x.At is not null) is { At: { } where } w) Say($"{w.Title}: {where.Notice}", where.Link);
+            else if (docs.Count > 0)
+                Say(choice.Count > 0 ? $"The text of {o.Label} of {docs[0].Title} could not be separated reliably."
+                    : $"{o.Label} was not found in the copy of {string.Join("; ", docs.Select(d => d.Title).Distinct().Take(4))} held here. That does not show that there is no such provision.", choice.Count > 0 ? ProvisionPage(choice[0]) : $"/d/{Uri.EscapeDataString(docs[0].DocId)}");
+            else if (o.State == "ambiguous" && o.InstrumentState != "not_named") Say(o.Message, null);
+            else if (name.Phrase.Length > 0 && !notHeld.Any(n => Letters(name.Phrase).Contains(n, StringComparison.Ordinal) || n.Contains(Letters(name.Phrase), StringComparison.Ordinal)))   // that case has its own notice
+                Say($"“{name.Phrase}” could not be matched to an instrument held here, so {o.Label} of it is not shown. It may be held under another name.", null);
         }
         return (shown, missing, titles);
     }

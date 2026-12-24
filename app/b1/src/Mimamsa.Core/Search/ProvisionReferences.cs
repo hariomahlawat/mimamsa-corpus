@@ -62,6 +62,9 @@ public sealed record ProvisionReferenceOutcome(
     string? Connector, string? Detail)
 {
     public string Label => $"{Word} {Number}{Sub}";
+    /// Where the reference stands in the text resolved.
+    public int Start { get; init; } = -1;
+    public int End { get; init; } = -1;
 }
 
 public sealed record ProvisionLookup(List<ProvisionHit> Hits, IReadOnlyList<ProvisionReferenceOutcome> References, IReadOnlyList<string> TopicWords);
@@ -272,7 +275,7 @@ public static class ProvisionReferences
                 else numbers.Add(re);
             }
             foreach (var n in numbers)
-                outcomes.Add(One(r, n, range, resolver, cat, HiddenDoc, hidden));
+                outcomes.Add(One(r, n, range, resolver, cat, HiddenDoc, hidden) with { Start = id.Start, End = id.End });
         }
 
         // hits: resolved records first, then ambiguity candidates; never the kind-mismatch suggestions

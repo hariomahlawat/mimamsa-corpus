@@ -1,0 +1,93 @@
+using Mimamsa.Core.Generation;
+using Mimamsa.Core.Search;
+using Xunit;
+
+namespace Mimamsa.Tests.Research;
+
+/// The instrument a question names beside a number, read from the titles held. No provision text is used.
+public class InstrumentNamesTests
+{
+    static DocumentRecord D(string id, string type, string title, string? issued = null, string? number = null) => new()
+    { DocId = id, Number = number, DocType = type, Title = title, IssueDate = issued, CopySha = new string('0', 64), Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+    static readonly InstrumentNames Names = new([
+        D("army-act", "act", "The Army Act, 1950"), D("navy-act", "act", "The Navy Act, 1957"), D("army-amend", "act", "The Army (Amendment) Act, 1992 (No. 37 of 1992)"),
+        D("army-rules", "rules", "Army Rules,1954"), D("property", "rules", "THE ARMY AND AIR FORCE (DISPOSAL OF PRIVATE PROPERTY) RULES, 1953"),
+        D("aft-act", "act", "The Armed Forces Tribunal Act, 2007"), D("aft-act-copy", "rules", "AFT-Act2007"),
+        D("aft-practice", "rules", "AFT Practice Rules-2009"), D("aft-procedure", "rules", "AFT-Procedure-Rules-2008"), D("aft-inquiry", "rules", "AFT Procedure & Investigation Rules 2008"),
+        D("ent-2008", "rules", "Entitlement Rules for Casualty Pensionary Awards to Armed Forces Personnel, 2008"), D("ent-2023", "rules", "Entitlement Rules for Casualty Pension and Disability Compensation Awards to Armed Forces Personnel, 2023, with the Guide 2023"),
+        D("pension-2", "regulations", "Pension Regulations for the Army, Part II (2008)"),
+        D("regulations-army-1987-vol-1", "regulations", "Regulations for the Army, Volume I (paragraphs 1 to 550), typed copy"), D("regulations-army-1987-vol-2", "regulations", "Regulations for the Army, Volume II (paragraphs 551 to 1405), typed copy"),
+        D("navy-1", "regulations", "Regulations for the Navy Part I"), D("navy-2", "regulations", "Regulations for the Navy Part II"),
+        D("tr-2021", "act", "The Tribunals Reforms Act, 2021"), D("tr-2026", "act", "The Tribunals Reforms Act, 2026"), D("crpc", "act", "The Code of Criminal Procedure 1973"), D("bns", "act", "The Bharatiya Nyaya Sanhita, 2023"), D("ipc", "act", "The Indian Penal Code", number: "45 of 1860")]);
+
+    static InstrumentNames.Reading Read(string q)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(q, @"(?i)\b(?:rule|section|regulation|paragraph|para)\s\d+");
+        return Names.Beside(q, [(m.Index, m.Index + m.Length)])[0];
+    }
+
+    [Theory]
+    [InlineData("What does rule 5 of the Entitlement Rules 2008 say?", "ent-2008")]
+    [InlineData("What does rule 5 of the Entitlement Rules 2023 say?", "ent-2023")]
+    [InlineData("rule 5 of the Armed Forces Tribunal (Practice) Rules 2009", "aft-practice")]
+    [InlineData("rule 5 of the AFT Practice Rules, 2009", "aft-practice")]
+    [InlineData("Explain rule 5 of the Armed Forces Tribunal (Procedure) Rules 2008 and when it applies.", "aft-procedure")]
+    [InlineData("paragraph 5 of the Defence Service Regulations", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
+    [InlineData("DSR para 333", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
+    [InlineData("What does regulation 333 of DSR Volume I say?", "regulations-army-1987-vol-1")]
+    [InlineData("para 700 of the Regulations for the Army, Vol. II", "regulations-army-1987-vol-2")]
+    [InlineData("paragraph 5 of the Regulations for the Army 1987", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
+    [InlineData("paragraph 900 of the Regulations for the Navy", "navy-1 navy-2")]
+    [InlineData("regulation 82 of the Pension Regulations for the Army Part II 2008", "pension-2")]
+    [InlineData("Army Rules 1954 rule 22", "army-rules")]
+    [InlineData("what does rule 22 of army rules say about the hearing", "army-rules")]
+    [InlineData("section 39 of the Army Act 1950 after overstaying leave", "army-act")]
+    [InlineData("section 3 of the Tribunals Reforms Act 2021", "tr-2021")]
+    [InlineData("section 45 of the Code of Criminal Procedure", "crpc")]
+    [InlineData("section 103 of the BNS", "bns")]
+    [InlineData("section 304 of the Indian Penal Code 1860", "ipc")]
+    [InlineData("section 304 of the IPC", "ipc")]
+    [InlineData("section 5 of the Army (Amendment) Act 1992", "army-amend")]
+    [InlineData("rule 9 of the Disposal of Private Property Rules", "property")]
+    public void AShortNameIsReadFromTheTitlesHeld(string question, string docs)
+    {
+        var m = Read(question);
+        Assert.Equal(InstrumentNames.Fit.Held, m.Fit); Assert.Equal(docs.Split(' '), m.Docs.Select(d => d.DocId));
+    }
+
+    [Theory]
+    [InlineData("What does regulation 82 of the Pension Regulations for the Army Part I 2008 say?", "pension-2")]
+    [InlineData("regulation 5 of the Pension Regulations for the Army 1961", "pension-2")]
+    [InlineData("section 5 of the Army Act 1992", "army-act")]
+    [InlineData("rule 5 of the Army Rules 1953", "army-rules")]
+    [InlineData("para 5 of the Regulations for the Army Volume III", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
+    public void AnotherYearPartOrVolumeIsNotTheOneNamed(string question, string held)
+    {
+        var m = Read(question);
+        Assert.Equal(InstrumentNames.Fit.Differs, m.Fit); Assert.Equal(held.Split(' '), m.Docs.Select(d => d.DocId));
+    }
+
+    [Theory]
+    [InlineData("rule 5 of the Entitlement Rules")]
+    [InlineData("section 3 of the Tribunals Reforms Act")]
+    [InlineData("rule 5 of the Armed Forces Tribunal Rules")]
+    public void ANameThatFitsSeveralIsNotGuessed(string question) => Assert.Equal(InstrumentNames.Fit.Several, Read(question).Fit);
+
+    [Theory]
+    [InlineData("section 5 of the Synthetic Matters Act 1931", "Synthetic Matters Act 1931")]
+    [InlineData("What does section 45 say?", "")]
+    [InlineData("rule 5 of fairness", "")]
+    [InlineData("section 39 for overstaying leave. The Army Act 1950 is held.", "")]
+    public void AnUnknownNameIsReportedAndNoNameIsLeftAlone(string question, string phrase)
+    {
+        var m = Read(question);
+        Assert.Equal(InstrumentNames.Fit.None, m.Fit); Assert.Equal(phrase, m.Phrase);
+    }
+
+    [Fact] public void EachReferenceTakesItsOwnInstrumentOrItsNeighbours()
+    {
+        const string q = "section 38 and section 39 of the Army Act 1950 and rule 22 of the Army Rules 1954";
+        var refs = System.Text.RegularExpressions.Regex.Matches(q, @"(?:section|rule) \d+").Select(m => (m.Index, m.Index + m.Length)).ToList();
+        Assert.Equal(["army-act", "army-act", "army-rules"], Names.Beside(q, refs).Select(m => m.Docs.Single().DocId));
+    }
+}
