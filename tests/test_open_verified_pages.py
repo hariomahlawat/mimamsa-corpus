@@ -16,19 +16,32 @@ def reg(pages=(1, 2, 3)):
             "page_notices": [{"doc_id": t.DOC, "sha256": SHA, "pages": list(pages), "notice": "n", "evidence": "e"}]}
 
 
+OLD = t.defect_id({"reason": "NUMBERS_DIFFER_FROM_PAGE_IMAGE", "evidence": "old text"})
+
+
 def rev(*rows): return {"format": "mimamsa-transcription-reviews/1", "pages": [{"doc_id": t.DOC, "page": p, "corrected_page_text_sha256": s or f"{p}" * 64, "ai_review": a, "human_review": None} for p, s, a in rows]}
 
 
 def test_only_accepted_verified_pages_open():
-    r, pages, earlier = t.build(reg(), rev((1, None, {**OK, "outcome": "VERIFIED_WITH_CORRECTIONS"}), (2, None, OK)), CORR, DERIVED)
-    assert pages == earlier == [2]
+    r, pages, withheld = t.build(reg(), rev((1, None, {**OK, "outcome": "VERIFIED_WITH_CORRECTIONS"}), (2, None, {**OK, "settles": [OLD]})), CORR, DERIVED)
+    assert pages == [2] and not withheld
     a, = r["document_authorisations"]
     assert a["verified_pages"] == [2] and a["derivative_text_sha256"] == "f" * 64 and a["basis"] == t.BASIS and "Not checked by a person" in a["evidence"]
     assert [x["doc_id"] for x in r["page_restrictions"]] == ["other"]
 
 
 def test_nothing_passed_changes_nothing():
-    g = reg(); assert t.build(g, rev((1, None, None), (2, None, {**OK, "outcome": "UNRESOLVED"})), CORR, DERIVED) == (g, [], [])
+    g = reg(); assert t.build(g, rev((1, None, None), (2, None, {**OK, "outcome": "UNRESOLVED"})), CORR, DERIVED) == (g, [], {})
+
+
+def test_a_defect_the_review_does_not_settle_keeps_the_page_withheld():
+    g = reg(); later = {"doc_id": t.DOC, "sha256": SHA, "page": 2, "reason": "TABLE_STRUCTURE_LOST", "evidence": "found in the corrected text"}
+    g["page_restrictions"].append(later)
+    assert t.build(g, rev((2, None, {**OK, "settles": [OLD]})), CORR, DERIVED) == (g, [], {2: [t.defect_id(later)]})
+    assert t.build(reg(), rev((2, None, OK)), CORR, DERIVED)[1:] == ([], {2: [OLD]})
+    r, pages, _ = t.build(g, rev((1, None, OK), (2, None, OK)), CORR, DERIVED)   # another page opens; both defects stay
+    assert pages == [1] and len(r["page_restrictions"]) == 3
+    with pytest.raises(SystemExit, match="SETTLES_NO_SUCH_DEFECT"): t.build(reg(), rev((1, None, {**OK, "settles": ["0" * 16]})), CORR, DERIVED)
 
 
 @pytest.mark.parametrize("row,pages,why", [
