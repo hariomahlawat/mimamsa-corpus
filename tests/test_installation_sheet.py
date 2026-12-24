@@ -186,7 +186,7 @@ def lists(site, **purposes):
         return {"public_key_hex": raw.hex(), "purposes": ps, "revoked": revoked, "valid_until": purposes.get("until") if raw == b"list key" else None}
     release = purposes.get("release", ["release"])
     (site / "media" / "TRUST_LIST.json").write_text(json.dumps({"keys": [entry(b"register key", ["register"]), entry(b"list key", purposes.get("last", ["trust_list"])),
-                                                                         entry(b"another key", ["register"], True)]}))
+                                                                         entry(b"another key", ["register"], True)] + purposes.get("more", [])}))
     t = site / "bundle" / "corpus" / "trust"
     t.mkdir(parents=True)
     (t / "trust_list.json").write_text(json.dumps({"keys": [entry(b"release key", release)]}))
@@ -209,6 +209,14 @@ def test_the_sheet_the_tool_makes_is_the_one_setup_accepts(site):
 def test_the_tool_does_not_count_an_expired_key(site):
     lists(site, until="2020-01-01")
     assert "KEY_MISSING" in make(site, site / "s.txt").stderr
+
+
+def test_an_expired_key_beside_a_usable_one_is_on_the_sheet(site):
+    """The importer asks for every key that is not revoked, so the tool lists them all."""
+    lists(site, more=[{"public_key_hex": b"old key".hex(), "purposes": ["register"], "revoked": False, "valid_until": "2020-01-01"}])
+    assert make(site, site / "s.txt").returncode == 0
+    listed = next(x for x in (site / "s.txt").read_text(encoding="utf-8").splitlines() if x.startswith("key.register"))
+    assert sha(b"old key") in listed and REG in listed
 
 
 def test_the_tool_refuses_media_without_a_trust_list_key_and_a_sheet_on_the_media(site):
