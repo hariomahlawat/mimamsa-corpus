@@ -164,6 +164,11 @@ public static class ProductComponents
     }
     static string Fold(string s) => new(s.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
 
+    /// VERIFIED only with an installed model: a sample not run for want of calibration in production is the outcome rule's to refuse
+    /// (UNCALIBRATED_IN_PRODUCTION), but vectors that nothing here can re-embed are never accepted.
+    public static string MeaningState(ComponentEvidence ev, bool modelInstalled, bool production) =>
+        modelInstalled && ev.Verified(VectorPackVerifier.Required.Where(r => !(r == VectorPackVerifier.Spot && production && ev.Checks.GetValueOrDefault(r) == "NOT_RUN"))) ? "VERIFIED" : "FAILED";
+
     /// The provision-meaning vectors, as VectorPackVerifier checks the passage vectors: trailer, every key recomputed from this
     /// generation's provision texts, digests, and a seeded spot re-embedding (not run without the installed model).
     public static ComponentEvidence VerifyMeaning(ProvisionIndex units, IReadOnlyDictionary<string, string>? notes, string gdir, JsonObject comp, string releaseId,

@@ -164,6 +164,11 @@ public sealed class ProductComponentsTests : IDisposable
         Assert.Equal(3, site.Calls);   // the sample only: provision text is never embedded wholesale on a site
         Assert.Equal("NOT_RUN", Meaning(null).Checks[VectorPackVerifier.Spot]);
         Assert.False(Meaning(null).Verified(VectorPackVerifier.Required));   // words only, never assumed
+        foreach (var production in new[] { false, true })
+        {
+            Assert.Equal("VERIFIED", ProductComponents.MeaningState(ok, true, production));
+            Assert.Equal("FAILED", ProductComponents.MeaningState(Meaning(null), false, production));   // no model: never accepted, in production either (Codex, PR 192)
+        }
     }
 
     [Fact]

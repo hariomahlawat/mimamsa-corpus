@@ -253,9 +253,10 @@ public static class GenerationStaging
             if (units is not null && Comp(ActivationOutcome.Meaning) is { } mp)
             {
                 var sample = SampleFor(contracts, ActivationOutcome.Meaning, VectorPackVerifier.Spot, production);
-                var mev = ProductComponents.VerifyMeaning(units, manualNotes, gdir, mp, releaseId, (string?)mp["model_sha256"] is { } ms ? models?.Invoke(ms)?.Embedder : null, sample);
+                var embedder = (string?)mp["model_sha256"] is { } ms ? models?.Invoke(ms)?.Embedder : null;
+                var mev = ProductComponents.VerifyMeaning(units, manualNotes, gdir, mp, releaseId, embedder, sample);
                 verification[ActivationOutcome.Meaning] = mev.ToJson(VectorPackVerifier.Required);
-                inputs[ActivationOutcome.Meaning] = Accept(mev, VectorPackVerifier.Required, VectorPackVerifier.Spot) ? "VERIFIED" : "FAILED";
+                inputs[ActivationOutcome.Meaning] = ProductComponents.MeaningState(mev, embedder is not null, production);
             }
         }
 
