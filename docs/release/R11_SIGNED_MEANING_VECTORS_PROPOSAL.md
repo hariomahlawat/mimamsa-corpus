@@ -113,8 +113,8 @@ inventory: the groups, as lists of text keys, and the few texts that stood in a 
 
 **Withdrawn documents.** The tool stops at any text the library no longer holds unless its document is named with a reason, and stops in
 any case if the library no longer holds the document. If a withdrawn document's text stood in a group, that group has to be embedded again
-without it; those vectors are new and must be evaluated. In the evaluated file the only such texts are earlier scanner readings of the
-2023 Entitlement Rules, a document the library still holds.
+without it; those vectors are new and must be evaluated. In the evaluated file the 46 such texts are earlier scanner readings of the 2008 and
+2023 Entitlement Rules, documents the library still holds.
 
 **A lasting method?** No. It suits the present library. For each new library the vectors are better made one text at a time and
 evaluated once.
