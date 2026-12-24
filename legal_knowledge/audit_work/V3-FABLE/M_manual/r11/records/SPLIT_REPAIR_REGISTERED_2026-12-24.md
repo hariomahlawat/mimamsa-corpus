@@ -18,3 +18,21 @@ A fresh set of about 30 questions, written by someone who has not seen the candi
 - No more questions misleading to both readers than now. An old Act shown as if it governed later facts counts as misleading.
 
 The vectors need rebuilding for changed units only. The evaluated vectors stay as they are for all others; if that is not possible, it is reported before any measurement. Narrow failures go to the owner. The sealed sets W and Z stay unrun.
+
+## Amendment before any result (24 December 2026)
+Opus reports candidate 605c228a: 5,409 units before, 6,013 after; 149 go, 753 are new, 1 changes text. At most 754 vectors to make; all others stay. No vectors made, no question asked. The Pension Regulations Part II, the Navy Regulations Part I and the Tribunal's Procedure Rules 2008 are **not** in it. The marks above stand, with these changes. None is made easier.
+
+**Step 1, added:**
+6. The vectors of all unchanged units are byte for byte the evaluated ones.
+7. On the used questions whose facts are undated or after 1 July 2024: no critical provision found now is lost, for any reason, including a shift in the word statistics. (Stricter than mark 4 for these questions.)
+8. On the same questions, a passage of the old Code or the old Evidence Act stands in the main list of at most 1 in 10 of them.
+9. Each passage and provision page of the two old Acts says that the Act is repealed. For the consolidated Code it also says that the date up to which this copy shows the law is not verified, unless the copy itself states it.
+10. Existing links to the old copy of the Code (relations, tables, task pages, saved links) still open the right section or say why not. Sections of the amending Act bound in at the end are not given out as sections of the Code.
+Also counted, without a mark: questions whose passages change although no new unit appears in them.
+
+**Step 2, changed composition,** because the pension repair is not in the candidate: 30 fresh questions, 15 on facts before 1 July 2024 that turn on criminal procedure or evidence, 15 on facts after it or on other Army matters, pensions included.
+- First 15: more critical provisions than now.
+- Other 15: not fewer, and no more old-Act passages in the main list than mark 8 allows.
+- RB1 v1.1 and the mark on misleading questions apply unchanged.
+
+The pension repair needs its own candidate and comes next.
