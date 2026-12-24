@@ -87,3 +87,16 @@ Same 80 questions, current vectors, same counting; the script was changed only t
 **Critical words, of the 44 cut off:** visible 5 (was 1), in the fold 25 (was 13), missing 14 (was 30). None lost. The 14 are in provisions where the added text stops at a numbered paragraph or note inside the provision.
 
 **Where the added length goes.** 60,700 characters over 80 answers: 39,300 for conditions, 11,200 to finish a broken sentence, 10,200 to complete a provision.
+
+## Step 2 method, fixed 24 December before the version to be read exists
+**Units.** Every main passage on the 40 development cases that gains visible words. Two versions: N without the added words, W with them, as drawn on screen. The fold is shown closed in W, as its line only.
+**Extracts.** Each added text is also judged alone, for mark 3, by an agent that does not see its case's passages.
+**Readers.** Two, four agents each. No agent sees both versions of a passage, and no version is named. Readers have the question and the answer-key points.
+**Reading of the marks.**
+1. Passages misleading for want of a limit, either reader's yes: in W at most half of N. Fewer than 2 in N: too few to decide.
+2. No passage that both readers call misleading in W and do not both call misleading in N. Any such passage fails the mark; I list the reasons and do not explain them away.
+3. At least half of all extracts bear on the facts, by both readers.
+
+Tools (first 16 of SHA-256): *build_cut.py 5ccd3f5ad6625e20; *score_cut.py 060f7ac87858379b; *PROMPT.txt e2df2a1040a58877; 
+**Dry run.** The packing was tried on a54693f5: 381 main passages, 152 changed, 189 added texts. No reader has seen these packs. The final packs are built once, from the version that passes step 1.
+**Limits.** AI readers of the same model family as the builder; development cases already seen by the builder; AI-made keys. Not legal review.
