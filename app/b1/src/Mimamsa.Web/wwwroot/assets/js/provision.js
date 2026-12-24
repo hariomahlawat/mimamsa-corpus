@@ -8,13 +8,6 @@ import { renderRelations } from "./relations.js";
 const add = (el, ...k) => append(el, k);
 const FIRST = 8;
 
-// The whole text of a provision with every notice that goes with it; also used by the Commander page.
-export function provisionText(r) {
-  return [...r.source_notices.map((x) => h("p.prov-flag", { role: "note" }, x)),
-    r.text.length ? h("div.manual-text", ...r.text.map((x) => h("p", x))) : h("p.muted", "The text could not be separated from the page. Open the original."),
-    r.ocr ? h("p.muted", r.quotable === true ? "Read from a scan. Check it against the original page before relying on it." : "Read from a scan, so it may contain errors. Quote from the original page.") : null];
-}
-
 export async function provisionPage(main, nav, docId, number, manualOn) {
   clear(main);
   const body = h("div.page-inner.provision", { "aria-live": "polite" }, h("p.muted", "Loading…"));
@@ -55,7 +48,9 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
     h(`p.prov-status${warn ? ".warn" : ""}`, { role: "note" }, h("strong", r.status.label + ". "), r.status.text),
 
     card("prov-text", p.omitted ? "As printed now" : "Text held here",
-      ...provisionText(r),
+      ...r.source_notices.map((x) => h("p.prov-flag", { role: "note" }, x)),
+      r.text.length ? h("div.manual-text", ...r.text.map((x) => h("p", x))) : h("p.muted", "The text could not be separated from the page. Open the original."),
+      r.ocr ? h("p.muted", r.quotable === true ? "Read from a scan. Check it against the original page before relying on it." : "Read from a scan, so it may contain errors. Quote from the original page.") : null,
       h("p", to(`/d/${encodeURIComponent(r.doc_id)}?p=${r.page}`, `Open the original, page ${r.page}`), r.prints_notes ? h("span.muted", " The held copy also prints notes below this provision.") : null)),
 
     card("prov-history", "Amendments and earlier versions",

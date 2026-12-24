@@ -37,8 +37,7 @@ The first does not need the installer, signing or a second machine. The second n
 | Splitting a long story into separate searches | Experimental, did not pass | Off | |
 | Everyday descriptions of provisions | Experimental, did not pass | Not included | Preserved outside the product |
 | Commander page: provisions by task, safeguards, questions for legal review | Functional | Yes | A navigation aid |
-| Three subject frameworks on it: facts to settle, steps, role of each provision | Experimental | Yes, unless its reading shows no benefit | AI-prepared, not legally reviewed. See [ISSUE_FRAMEWORKS.md](../architecture/ISSUE_FRAMEWORKS.md) |
-| Situation guidance and checklists for a particular case | Incomplete | No | The frameworks are general, not tailored to the case |
+| Situation guidance and checklists | Incomplete | No | Three general subject frameworks were built but did not meet their test, so the earlier task pages stay |
 | Document Studio | Incomplete | Shown as it is | Verified official forms are still few; export is limited |
 | 2023 Entitlement Rules and 17 pension letters quoted | Deferred | Named and linked, not quoted | Owner decision |
 | Legal review and approval of any content | Deferred | No | No Legal Reviewer is appointed |

@@ -246,12 +246,10 @@ public class WorkspaceStudioTests(ServiceFixture f)
     {
         var (user, _) = await f.Login("reader");
         var list = await J(await user.GetAsync("/api/commander/domains"));
-        Assert.Equal(7, list["domains"]!.AsArray().Count);
+        Assert.Equal(6, list["domains"]!.AsArray().Count);
         Assert.Contains("not legal advice", list["label"]!.GetValue<string>());
         var d = await J(await user.GetAsync("/api/commander/domains/disciplinary"));
         Assert.NotEmpty(d["review_questions"]!.AsArray());
-        Assert.True(d["steps"]!.GetValue<bool>()); Assert.NotEmpty(d["facts"]!.AsArray());
-        foreach (var g in d["groups"]!.AsArray()) Assert.Equal(g!["items"]!.AsArray().Count, g["roles"]!.AsArray().Count);
         // the SYN site holds no Army Act or Army Rules: every item is reported as unavailable, with no derived field
         foreach (var it in d["groups"]!.AsArray().SelectMany(g => g!["items"]!.AsArray()))
         {
