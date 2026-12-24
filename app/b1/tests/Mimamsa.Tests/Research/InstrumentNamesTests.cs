@@ -63,6 +63,10 @@ public class InstrumentNamesTests
     [InlineData("On 3 March 2025 Army Act section 39 was invoked", "army-act")]
     [InlineData("In 2026 Army Rules rule 22 was amended", "army-rules")]
     [InlineData("As part of Army Rules rule 22", "army-rules")]
+    [InlineData("What does Army Rules rule 22 say?", "army-rules")]
+    [InlineData("disability pension Army Rules rule 22", "army-rules")]
+    [InlineData("Charge Sheet, Army Rules rule 22", "army-rules")]
+    [InlineData("Explain Army Rules 1954 rule 22", "army-rules")]
     public void AShortNameIsReadFromTheTitlesHeld(string question, string docs)
     {
         var m = Read(question);
@@ -94,6 +98,9 @@ public class InstrumentNamesTests
 
     [Theory]
     [InlineData("section 5 of the Synthetic Matters Act 1931", "Synthetic Matters Act 1931")]
+    [InlineData("Foreign Army Act 1950 section 39", "Foreign Army Act 1950")]
+    [InlineData("What does Foreign Army Act 1950 section 39 say?", "Foreign Army Act 1950")]
+    [InlineData("section 39 of the Foreign Army Act 1950", "Foreign Army Act 1950")]
     [InlineData("What does section 45 say?", "")]
     [InlineData("rule 5 of fairness", "")]
     [InlineData("section 39 for overstaying leave. The Army Act 1950 is held.", "")]

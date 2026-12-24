@@ -153,14 +153,18 @@ public sealed class InstrumentNames
         return !Regex.IsMatch(q[t[keep].Start..t[^1].End], @"\b(?:(?:18|19|20)\d\d|part|pt|volume|vol)\b", RegexOptions.IgnoreCase);
     }
 
-    /// The same for words before a name: "Volume III of DSR" is not DSR, whatever volumes are held. A year in a date, and the name of another
-    /// instrument with its own year, may go.
+    /// Words before a name are left off only when they are not part of it: the words a question opens with, a date, ordinary words in small
+    /// letters, or another instrument. "Volume III of DSR" is not DSR, whatever volumes are held, and the "Foreign X Act" is not the X Act.
     static bool MayDropBefore(string q, int from, int to)
     {
         if (Read(q[from..to]).Kind is not null) return true;
-        return Regex.Matches(q[from..to], @"\b(?:part|pt|volume|vol)\b\.?[\s\-]*(?:[IVX]{1,4}|\d{1,2})\b|\b(?:18|19|20)\d\d\b", RegexOptions.IgnoreCase)
+        bool qualified = !Regex.Matches(q[from..to], @"\b(?:part|pt|volume|vol)\b\.?[\s\-]*(?:[IVX]{1,4}|\d{1,2})\b|\b(?:18|19|20)\d\d\b", RegexOptions.IgnoreCase)
             .All(m => char.IsDigit(m.Value[0]) && InDate.IsMatch(q[..(from + m.Index)]));
+        return !qualified && (Regex.IsMatch(q[from..to], @"(?:,|\band|\bor|&)\s*$", RegexOptions.IgnoreCase)
+                              || Regex.Matches(q[from..to], @"\p{L}+").All(w => char.IsLower(w.Value[0]) || Opening.IsMatch(w.Value)));
     }
+    static readonly Regex Opening = new(@"^(?:what|which|who|whom|whose|when|where|why|how|is|are|was|were|does|do|did|can|could|may|might|must|shall|should|will|would|has|have|had|if|whether|under|in|on|at|by|for|from|with|as|per|and|or|but|the|a|an|any|of|to|his|her|their|my|our|it|this|that|both|also|then|please|kindly|tell|me|about|regarding|concerning|vide|refer|compare|explain|show|quote|read|see|give|summari[sz]e|describe|discuss|state|find|define|interpret|list|open|print|section|rule|regulation|para|paragraph|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|(?:mon|tues|wednes|thurs|fri|satur|sun)day)$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
     static readonly Regex InDate = new(@"(?:\b(?:in|on|since|until|till|before|after|during|dated|year|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?)\s+|\d{1,2}[./-]\d{1,2}[./-])$",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
