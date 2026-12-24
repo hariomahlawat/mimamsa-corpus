@@ -112,6 +112,9 @@ def test_a_page_picture_is_told_from_a_printed_page_with_a_small_image(tmp_path,
         p = f.new_page(); p.insert_image(fitz.Rect(box), pixmap=pix, keep_proportion=False); p.insert_text((72, 200), "Words on the page", render_mode=mode)
     a, b, c = (spp.of(p) for p in f)
     assert a[0] > spp.COVER and a[1] == 1.0
+    turned = fitz.open(); p = turned.new_page(width=500, height=1000); p.insert_image(p.rect, pixmap=pix, keep_proportion=False)
+    p.insert_text((72, 200), "Words on the page", render_mode=3); p.set_rotation(90)
+    assert spp.of(p)[0] > 0.99 and spp.of(p)[1] == 1.0      # a turned page is measured as it is shown
     data = f.tobytes(); sha = __import__("hashlib").sha256(data).hexdigest(); v = tmp_path / "vault/sha256" / sha[:2]; v.mkdir(parents=True); (v / sha).write_bytes(data)
     r = tmp_path / "generations/g/records"; r.mkdir(parents=True)
     (r / "derived_text.jsonl").write_text(json.dumps({"doc_id": "d", "source_copy_sha256": sha, "pages": [{"page": n, "method": "pdf_text", "char_count": 17} for n in (1, 2, 3)]}) + "\n", encoding="utf-8")

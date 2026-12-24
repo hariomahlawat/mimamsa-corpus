@@ -16,8 +16,8 @@ COVER = 0.6
 def of(page):
     """(share of the page the largest image covers, share of the characters drawn invisibly or None without text)"""
     import fitz
-    whole = abs(page.rect)
-    cover = max((abs(fitz.Rect(i["bbox"]) & page.rect) for i in page.get_image_info()), default=0) / whole if whole else 0
+    whole = abs(page.rect)   # as shown; image boxes are given before the page is turned, so they are turned too
+    cover = max((abs(fitz.Rect(i["bbox"]) * page.rotation_matrix & page.rect) for i in page.get_image_info()), default=0) / whole if whole else 0
     if cover <= COVER: return cover, None
     spans = [(len(s["chars"]), s["type"] == 3) for s in page.get_texttrace()]
     n = sum(k for k, _ in spans)
