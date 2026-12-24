@@ -81,3 +81,12 @@ SHA-256, first 16 characters:
 - sv_pack.py: ce3a740266ada8d8
 - sv_read.py: 654368a4c5d4aa40
 - read_PROMPT.txt: 4f50d69f685d89ed
+
+## Addendum 3, 24 December: the arms, before the first question is asked
+
+- **Program, both arms:** commit f193f38e, one folder. SHA-256 begins: Web 6a36fb1d, Core 0eb10781, Hybrid 3979ebc4.
+- **Release:** R16-mkr3d-exp-18g-20261224-277ce6f4. Profile WP7, f03bbee6. Settings as the owner's evaluation build r2; register a122a69d.
+- **B:** vectors 73cc82890fc922d0b6dafb7ffe11c2b2e7bc35178d5f7c311f065aedf5a57d9d. **S:** vectors 4d593b73af8d869592dceddf34d93b37ae5b4e377ca39fa9cead36362abd572f.
+- **Same vectors, same answers (Opus's check):** 10 of 10 seen questions equal in every field except ids and timings.
+- **The other remedy failed:** batched vectors built again from empty matched the evaluated ones for only 208 of the first 5,040 texts (Opus). The evaluated file cannot be reproduced, so this comparison is needed.
+- **Time to answer is not reported:** the computer is short of memory with both arms running.
