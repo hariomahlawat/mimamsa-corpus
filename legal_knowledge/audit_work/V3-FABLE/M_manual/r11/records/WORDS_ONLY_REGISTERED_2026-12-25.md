@@ -42,3 +42,18 @@ All 80 answered with a pack; the log confirms search by words. All 80 answers ch
 **Limits.** Used questions; a key made by AI; a provision counts by its words being shown. The reference itself shows only a third of the critical provisions.
 
 **Reading reduced after this result.** The verdict cannot change any more. Misleading passages are read on 24 questions (12 by lot from those with a loss or gain, 12 from the others), two blind readers each, instead of about 45.
+
+## Result, blind reading (25 December 2026)
+Eight reader agents, 24 questions, both arms, each answer read twice; no reader saw a question twice; every passage judged.
+
+| | Words and meaning | Words only |
+| --- | --- | --- |
+| questions with at least one passage both readers call directly useful | **17 of 24** | **8 of 24** |
+| passages both call directly useful | 21 | 11 |
+| passages of no use for the question | 75% | 84% |
+| questions with a misleading passage | 0 | 0 |
+
+The readers agree on 97% of 466 passages. They are one model family, so this is not independent confirmation. Words only does not mislead more; it finds less. **Three passages in four are of no use even in the reference**, a known weakness of the present build and not a result of this comparison.
+
+## Recommendation to the owner (not adopted)
+Do not commission a production site that searches by words only. If a site must run before a model is authorised, it should offer reading, browsing and opening provisions by number, and mark the question assistant as limited. The better route is to settle the model's signing purpose, calibrate its check and qualify vectors a site can reproduce.
