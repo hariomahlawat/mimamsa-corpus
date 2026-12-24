@@ -550,14 +550,15 @@ public sealed partial class ResearchAgent
         {
             foreach (var x in asked)
             {
-                bool held = !x.D.Quotable || x.D.RestrictedPages?.Contains(x.N.First.Page) == true;
-                if (held ? !(x.D.DiscoveryAllowed || x.D.Quotable) || !DiscoveryTextMatches(_discovery!, x.D.DocId, x.D.CopySha, x.N.First.Page, x.N.Start, x.To, x.Text) : !ok.Contains(x.Id)) continue;
-                if (held && x.D.Quotable) restrictedShown = true;
-                bool rest = !held && x.Over is not null && ok.Contains(x.Id + "+");
-                first.Add(new EvidenceItem("", x.D.DocId, x.D.CopySha, x.D.Title ?? x.D.DocId, x.N.First.Page, x.N.Start, x.To, x.Text, EvidenceRole.RELEVANT, x.D.DocType, x.D.IssueDate, held ? EvidenceKind.DISCOVERY : EvidenceKind.QUOTATION)
+                // held: its first page may not be quoted, or holds too little to be a quotation (the bare heading), while the next page has the words
+                bool restricted = !x.D.Quotable || x.D.RestrictedPages?.Contains(x.N.First.Page) == true, verified = x.Over is not null && ok.Contains(x.Id + "+");
+                bool held = restricted || verified && !ok.Contains(x.Id);
+                bool opening = held ? (x.D.DiscoveryAllowed || x.D.Quotable) && DiscoveryTextMatches(_discovery!, x.D.DocId, x.D.CopySha, x.N.First.Page, x.N.Start, x.To, x.Text) : ok.Contains(x.Id);
+                if (opening && restricted && x.D.Quotable) restrictedShown = true;
+                bool rest = !held && verified;
+                if (opening) first.Add(new EvidenceItem("", x.D.DocId, x.D.CopySha, x.D.Title ?? x.D.DocId, x.N.First.Page, x.N.Start, x.To, x.Text, EvidenceRole.RELEVANT, x.D.DocType, x.D.IssueDate, held ? EvidenceKind.DISCOVERY : EvidenceKind.QUOTATION)
                     { Continues = rest ? x.OverMore : x.More, Rest = rest ? x.Over : null, Applicability = _o.ApplicabilityNote?.Invoke(question, x.N.First) });
-                // its first page may not be quoted but the next one may: those words are a quotation of their own, not lost with the first page
-                if (held && x.Over is { } over && ok.Contains(x.Id + "+"))
+                if (held && verified && x.Over is { } over)      // a quotation of its own, not lost with the first page
                     first.Add(new EvidenceItem("", x.D.DocId, x.D.CopySha, x.D.Title ?? x.D.DocId, over.Page, over.Start, over.End, over.Text, EvidenceRole.RELEVANT, x.D.DocType, x.D.IssueDate) { Continues = x.OverMore });
             }
         }

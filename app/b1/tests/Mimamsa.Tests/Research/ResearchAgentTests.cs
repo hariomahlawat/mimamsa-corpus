@@ -509,7 +509,8 @@ public class ResearchAgentTests
         const string one = "39. Notes. A note on another matter stands here.\n\n40.\nStriking an officer.\n", rest = "(1) Any person who strikes a superior officer is liable to imprisonment for fourteen years.";
         string two = rest + "\n\n41. Disobedience.\u2014Any person who disobeys.";
         int at = one.IndexOf("40."); var p = new Passage("act-x", "p1", 1, 0, one.Length, null, one);
-        IReadOnlyList<EvidenceItem> Ask(params int[] withheld)
+        IReadOnlyList<EvidenceItem> Ask(params int[] withheld) => From(one, at, p, withheld);
+        IReadOnlyList<EvidenceItem> From(string one, int at, Passage p, params int[] withheld)
         {
             var src = new TwoPages(one, two);
             return new ResearchAgent((q, k) => [p], d => new AgentDoc("act-x", ShaA, "The X Act", "act", null, RestrictedPages: withheld.ToHashSet()), new ClaimVerifier(src, new IssuedPackRegistry()), null,
@@ -520,6 +521,10 @@ public class ResearchAgentTests
         Assert.Equal((EvidenceKind.QUOTATION, 2, rest, false), (a[1].Kind, a[1].Page, a[1].Text, a[1].Continues));
         Assert.Equal(rest, Ask()[0].Rest!.Text);                             // nothing withheld: one item, as before
         Assert.DoesNotContain(Ask(1, 2), x => x.Page == 2);                  // the next page is withheld too
+        const string bare = "39. Notes. A note on another matter stands here.\n\n40. Procedure.";      // too short to be verified as a quotation
+        var b = From(bare, bare.IndexOf("40."), new Passage("act-x", "p1", 1, 0, bare.Length, null, bare));
+        Assert.Equal((EvidenceKind.DISCOVERY, "40. Procedure.", true), (b[0].Kind, b[0].Text, b[0].Continues));
+        Assert.Equal((EvidenceKind.QUOTATION, 2, rest), (b[1].Kind, b[1].Page, b[1].Text));
     }
 
     // PREREG_OS
