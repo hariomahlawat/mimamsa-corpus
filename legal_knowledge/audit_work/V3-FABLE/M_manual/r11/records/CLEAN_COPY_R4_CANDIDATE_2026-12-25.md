@@ -34,3 +34,14 @@ Agreed in substance: production opens nothing, unnamed pages and pages without a
 - **PR 212 at d59ad603: agreed.** The list of scanner pages has no hashes any more. The checksum list covers build.json and the start files, and the start stops at a changed one (read, not run).
 - **Task-page candidate at 78a1a36e: agreed as a proposal to the owner.** BNSS 521 and Tribunal Act 15 are in.
 - **The 28 catalogue corrections** (list 7765429d): 28 rows, 7 documents with 4 fields each, as approved by the owner on 17 December. Six are Gazette notifications. **The seventh changes more than a label:** once Pension Regulations Part I (2008) is filed as regulations, the application divides it into provisions, and they enter the search. The evaluated library has none. An earlier trial that added the Pension Regulations Part II lost two critical provisions; so this effect needs its own comparison.
+
+## After Codex became available again (25 December 2026, about 04:00)
+- **Merged into release/r1.1:** PRs 208, 204 and 210, each at exactly the commit agreed here, each with a clean Codex review of that commit.
+- **PR 209 at dfde8e95: agreed.** Codex was right: a long title was cut on paper. A saved answer was printed with the page files of this commit (stand-in server, one passage given the longest title found, 187 characters). Old rule: cut on one line. New rule: complete on two lines. Question as asked, six pages.
+- **PR 213 at a57048f3: the figures agree with the raw result files** (graph, word index, vectors, causes, all 971 groups). Two corrections asked for: the study names commit 95238c56 as its harness, but that commit holds only the method and not the full harness; and the raw results for graph and word index are not among the evidence files. The figures on draws per type (sample sizes) were not checked.
+
+## Memory test V3A-16: correction of my own count
+I had written "15 passes, then 3 failures", reading only the last attempt of each run. Counting every attempt of the last 100 runs of the design checks: **10 failures in 54 completed runs of that job (19%)**, always this one test. The first ones are older than PR 211 and on other branches, PR 204 and PR 209 among them. So:
+- PR 211 is not needed to produce the failure; it does not explain it.
+- Several green checks, that of **PR 204** (now merged) among them, are a second attempt after this failure.
+- The cause is still unknown. The limit of 24 MB stays. A failure must be recorded, not repeated until green.
