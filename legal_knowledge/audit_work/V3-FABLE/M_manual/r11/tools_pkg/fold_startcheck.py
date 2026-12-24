@@ -8,7 +8,7 @@ def check(folder):
         r=json.load(open(g,encoding='utf-8'))
         for e in r['evidence']+(r.get('further_provisions') or []):
             for kind,x in (('fold',e.get('provision_rest')),('goes_on',e.get('goes_on'))):
-                if not x or e['doc_type'] in('judgment','order'): continue
+                if not x or not x.get('label') or e['doc_type'] in('judgment','order'): continue
                 C[kind]+=1; m=re.search(r'(\d+)\s*([A-Z]{0,2})$',x['label']); own=int(m[1]) if m else None; P=pages(e['doc_id'],e['copy_sha256'])
                 last=e.get('rest') or e; lp=last.get('page') or e['page']; z=find(P[lp],norm(last['text'])[-10:])
                 if not z or own is None: C[kind,'not placed']+=1; continue
