@@ -85,7 +85,7 @@ public class ProductServingQualificationTests
         Directory.CreateDirectory(layout.StateDir); Directory.CreateDirectory(layout.ExclusionsDir);
         layout.Initialise(full, null, new DevExclusionStore(layout.ExclusionsDir, key).Append([]));
         var fdb = new FileActivationDatabase(layout.FileDbPath); fdb.Initialise(full);
-        Directory.CreateDirectory(Path.GetDirectoryName(layout.ChannelKeyPath)!); File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
+        Directory.CreateDirectory(Path.GetDirectoryName(layout.ChannelKeyPath)!); File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(layout))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(layout), "development\n");   // as an installer leaves it
         var r = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(4)); string db = "c16s3d_qual_" + r, pipe = "mimamsa-qual-" + r;
         await S3dPg.CreateAsync(db);
         try

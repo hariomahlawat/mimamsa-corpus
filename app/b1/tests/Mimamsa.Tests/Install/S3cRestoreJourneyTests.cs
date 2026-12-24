@@ -158,7 +158,7 @@ public partial class S3cRestoreJourneyTests
             var (pc, po) = Py("setup-site", "--site", siteA.Root);
             Check("site_a_signed_exclusion_channel", pc == 0, po);
             Directory.CreateDirectory(Path.GetDirectoryName(siteA.ChannelKeyPath)!);
-            File.WriteAllBytes(siteA.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
+            File.WriteAllBytes(siteA.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(siteA))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(siteA), "development\n");   // as an installer leaves it
             // local site data the restore must preserve: an Admin upload and a config file
             Directory.CreateDirectory(Path.Combine(cfgA.Root("uploads"), "admin"));
             File.WriteAllText(Path.Combine(cfgA.Root("uploads"), "admin", "local-order.txt"), "local Admin upload (test data)");
@@ -517,7 +517,7 @@ public partial class S3cRestoreJourneyTests
             // ---- serve and compare with what the destroyed site last served
             var pipeB = "mimamsa-s3c-b-" + r;
             Directory.CreateDirectory(Path.GetDirectoryName(siteB.ChannelKeyPath)!);
-            File.WriteAllBytes(siteB.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));   // per-install secret: never backed up
+            File.WriteAllBytes(siteB.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(siteB))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(siteB), "development\n");   // as an installer leaves it   // per-install secret: never backed up
             var wb = await Web(cfgB, dbB, pipeB, "restored");
             var sRestored = await Serve(wb);
             var diff = sLate.Where(kv => sRestored[kv.Key]?.ToString() != kv.Value?.ToString()).Select(kv => kv.Key).ToList();
