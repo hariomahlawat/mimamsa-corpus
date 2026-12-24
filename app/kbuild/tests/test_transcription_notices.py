@@ -8,7 +8,7 @@ _s = importlib.util.spec_from_file_location("atn", Path(__file__).resolve().pare
 atn = importlib.util.module_from_spec(_s); _s.loader.exec_module(atn)
 
 REG = {"format": "mimamsa-quotation-policy/1", "document_authorisations": [{"doc_id": "d"}], "page_restrictions": [], "page_notices": [{"doc_id": "d", "sha256": "a" * 64, "pages": [1], "notice": "A sheet is missing."}]}
-COR = {"entries": [{"doc_id": "d", "page": p, "source_copy_sha256": "a" * 64, "corrected_page_text_sha256": str(p) * 64} for p in (1, 2, 3)]}
+COR = {"entries": [{"doc_id": "d", "page": p, "source_copy_sha256": "a" * 64, "corrected_page_text_sha256": str(p) * 64, "correction_id": f"c{p}", "supersedes": None, "approval": {"state": "EXPERIMENT"}} for p in (1, 2, 3)]}
 OK = {"outcome": "VERIFIED", "by": "x", "date": "2026-12-24", "evidence": "e"}
 
 
@@ -51,6 +51,21 @@ def test_any_other_outcome_leaves_the_page_unverified(o):
 def test_a_review_of_other_text_or_without_its_evidence_is_refused():
     with pytest.raises(SystemExit, match="REVIEW_OF_OTHER_TEXT"): atn.build(REG, COR, rev(2, person=OK, text="f" * 64))
     with pytest.raises(SystemExit, match="REVIEW_INCOMPLETE"): atn.build(REG, COR, rev(2, person={**OK, "evidence": ""}))
+
+
+def test_only_the_live_correction_of_a_page_counts():
+    new = {**COR["entries"][1], "correction_id": "c2b", "corrected_page_text_sha256": "e" * 64, "supersedes": "c2", "approval": {"state": "APPROVED"}}
+    hist = {"entries": COR["entries"] + [new]}
+    assert 2 not in told(atn.build(REG, hist, rev(2, person=OK, text="e" * 64)))
+    with pytest.raises(SystemExit, match="REVIEW_OF_OTHER_TEXT"): atn.build(REG, hist, rev(2, person=OK))
+    waiting = {"entries": COR["entries"] + [{**new, "approval": {"state": "PROPOSED"}}]}
+    assert atn.build(REG, waiting) == atn.build(REG, COR)
+
+
+def test_a_whole_page_restriction_replaces_the_pages_passage_entries():
+    row = lambda p: {"doc_id": "d", "sha256": "a" * 64, "page": p}
+    out = atn.build({**REG, "passage_restrictions": [row(2), row(9)]}, COR)
+    assert [r["page"] for r in out["passage_restrictions"]] == [9]
 
 
 def test_notices_fit_the_application_limit():

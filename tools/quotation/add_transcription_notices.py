@@ -9,6 +9,7 @@ usage: add_transcription_notices.py <register.json> <text_corrections.json> <out
              "ai_review": null | {"outcome","by","date","evidence"}, "human_review": null | {same} } ] }
 The two reviews are separate facts. An AI review never counts as a check by a person: it changes the notice's words, and only a
 human review of the exact text with outcome VERIFIED removes the notice. A review of other text than the page's is refused.
+Always start from the register as it was before this tool: a passage restriction gives way to the restriction of its whole page.
 """
 import hashlib, json, sys
 from pathlib import Path
@@ -27,7 +28,10 @@ def outcome(review, where):
 
 def build(register, corrections, reviews=None):
     pages = {}
+    # the entries a build may apply, chosen as text_corrections.CorrectionRegister chooses them: history and proposals are not in the text
+    replaced = {e["supersedes"] for e in corrections["entries"] if e["supersedes"] and e["approval"]["state"] == "APPROVED"}
     for e in corrections["entries"]:
+        if e["correction_id"] in replaced or e["approval"]["state"] == "PROPOSED": continue
         k = (e["doc_id"], e["page"])
         if k in pages: raise SystemExit(f"DUPLICATE_CORRECTION: {k}")
         pages[k] = e
@@ -52,6 +56,10 @@ def build(register, corrections, reviews=None):
     out = dict(register)
     out["page_restrictions"] = kept + [{"doc_id": d, "sha256": sha, "page": p, "reason": "UNVERIFIED_TRANSCRIPTION", "evidence": "text_corrections.json: transcribed by an AI model from the page image; not checked by a person"}
                                        for (d, sha, _), ps in sorted(groups.items()) if d in general for p in sorted(ps) if (d, sha, p) not in have]
+    # the application refuses a passage entry on a page restricted whole; the page restriction withholds more, so it stands alone
+    whole = {(r["doc_id"], r["sha256"], r["page"]) for r in out["page_restrictions"]}
+    if "passage_restrictions" in register:
+        out["passage_restrictions"] = [r for r in register["passage_restrictions"] if (r["doc_id"], r["sha256"], r["page"]) not in whole]
     out["page_notices"] = [n for n in register.get("page_notices", []) if n["notice"] not in (NONE, AI)] + new
     return out
 
