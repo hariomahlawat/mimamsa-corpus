@@ -26,3 +26,7 @@ The engineer's claim: the evaluated vectors (73cc8289) can be reproduced exactly
 2. **The sample.** A sample of 20 compares 319 of 15,476 vectors (2.1%), so one wrong vector is missed in 97.9% of cases. Recommendation for production: all groups. At the measured 8 seconds a group, with other work running, that is about 2.2 hours, once per installation; about one hour on an idle computer (estimate).
 
 The sample size is a calibration value and is for the owner; point 1 is a condition for agreement.
+
+## PR 211 at 1b0bfc8f: agreed by reading and by the tool test
+The case above was run again. Withdrawn text stops the tool when no document is named, when it is not allowed, when it is allowed by mistake, and when the text also stood in a document that is gone; no file is written. Only an earlier text of a document the site still holds goes in, with document and reason. The site refuses any other.
+**CI is not green:** the memory-plateau test (V3A-16) failed in both runs of this commit, and in one of the calibration branch. Last window 34.7 and 40.3 MB above the first, limit 24. The limit stays; merge only when green and after Codex. The application tests were not run by the reviewer.
