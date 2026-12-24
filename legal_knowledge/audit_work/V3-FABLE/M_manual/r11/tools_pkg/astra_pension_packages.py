@@ -1,19 +1,20 @@
 """Verification packages for the 121 pension pages (owner, 24 Dec 2026): build | check | upload | verify.
 
 Ten packages. Each has two ZIPs: A (page images, identifiers, reading form) and B (transcriptions, opened after A is read).
-One item in each package is a declared control: a page repeated from another package with planted errors in its B text.
-Which item it is stays in a local key; the key's SHA-256 is published. A control text can never be approved as a correction:
-its hash is not in the register. HF writes are additive, pinned to the live head, and verified by re-download.
+One item in each package is a declared control: its B text carries three planted errors. No page is repeated, so nothing in
+the packages shows which item it is (version 1 repeated pages, which gave the controls away). The key, with the true text,
+stays local; its SHA-256 is published. The page is still reviewed: the scorer compares the reader's own reading with the
+true text. A control text can never be approved as a correction: its hash is not in the register. HF writes are additive, pinned to the live head, and verified by re-download.
 
 Environment: PKG_REGISTER (text_corrections.json), PKG_PDFS (';'-separated folders of originals), PKG_STAGE (work folder).
 """
-import csv, glob, hashlib, io, json, os, random, re, sys, tempfile, zipfile
+import csv, glob, hashlib, io, json, os, random, re, sys, tempfile, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STAGE = Path(os.environ["PKG_STAGE"]); REPO = "hariomahlawat/mimamsa-corpus"
-PREFIX = "verification/astra/batch_005_pension_121_pages/"
+PREFIX = "verification/astra/batch_005_v2_pension_121_pages/"
 E08, E23 = "rules-entitlement-casualty-pensionary-awards-2008", "rules-entitlement-casualty-pension-disability-2023"
 T0 = (2026, 12, 24, 0, 0, 0)
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -67,14 +68,14 @@ def build():
     rnd = random.Random(int(sha(json.dumps([x["corrected_page_text_sha256"] for x in P]).encode()) + os.environ["PKG_SEED"].encode().hex(), 16)); key, items = [], []
     for k, g in enumerate(G):
         L = [(x, x["corrected_text"], False) for x in g]
-        cand = [x for x in G[(k + 5) % 10] if len(x["corrected_text"]) > 900]; rnd.shuffle(cand)
-        for x in cand:
-            t, log = plant(x["corrected_text"], rnd)
+        cand = [i for i, x in enumerate(g) if len(x["corrected_text"]) > 900]; rnd.shuffle(cand)
+        for i in cand:
+            t, log = plant(g[i]["corrected_text"], rnd)
             if len(log) == 3: break
-        L.insert(rnd.randrange(1, len(L) + 1), (x, t, True))
+        assert len(log) == 3; L[i] = (g[i], t, True)
         for i, (x, t, ctl) in enumerate(L, 1):
             it = f"P{k+1:02d}-{i:02d}"; items.append((k, it, x, t))
-            if ctl: key.append({"item_id": it, "doc_id": x["doc_id"], "page": x["page"], "true_text_sha256": x["corrected_page_text_sha256"], "control_text_sha256": sha(t.encode()), "planted": log})
+            if ctl: key.append({"item_id": it, "doc_id": x["doc_id"], "page": x["page"], "true_text_sha256": x["corrected_page_text_sha256"], "control_text_sha256": sha(t.encode()), "planted": log, "true_text": x["corrected_text"]})
     def render(j):  # cached in the work folder; the PNG bytes are the same on a rebuild
         cd = STAGE / "png"; cd.mkdir(exist_ok=True); fn = {n: cd / f"{j[0][:16]}_{j[1]}_{n}.png" for n in ("full", "top", "bottom")}
         if all(f.exists() for f in fn.values()): return {n: f.read_bytes() for n, f in fn.items()}
@@ -83,7 +84,7 @@ def build():
         return o
     img = {j: render(j) for j in sorted({(x["source_copy_sha256"], x["page"]) for _, _, x, _ in items})}
     out, allrows = {}, []
-    ks = json.dumps(key, ensure_ascii=False, indent=1).encode(); (STAGE / "LOCAL_KEY_DO_NOT_UPLOAD.json").write_bytes(ks)
+    ks = json.dumps(key, ensure_ascii=False, indent=1).encode(); (STAGE / "LOCAL_KEY_DO_NOT_UPLOAD.json").write_bytes(ks); assert len(items) == 121 == len({(x["doc_id"], x["page"]) for _, _, x, _ in items})
     for k in range(10):
         A, B, ra, rb, form = {}, {}, [], [], []
         for kk, it, x, t in items:
@@ -101,9 +102,24 @@ def build():
     out["PAGE_INDEX.csv"], out["README.md"], out["CONTROL_KEY_SHA256.txt"] = csv_bytes(allrows), README.encode(), (sha(ks) + "\n").encode()
     out["finding.schema.json"] = (HERE / "finding.schema.json").read_bytes()
     out["SHA256SUMS"] = "".join(f"{sha(d)}  {n}\n" for n, d in sorted(out.items())).encode()
+    out[NOTE] = WITHDRAWN
     return out, key
 
-def rows(out): return [{"hf_path": PREFIX + n, "bytes": len(d), "sha256": sha(d)} for n, d in sorted(out.items())]
+OLD = "verification/astra/batch_005_pension_121_pages/"
+NOTE = "WITHDRAWN.md"  # goes into the version 1 folder, which stays unchanged otherwise
+WITHDRAWN = ("# Version 1 is withdrawn\n\nDo not use this folder. Each package repeated one page from another package as its control, so the controls could be "
+             "picked out from the index without reading. Use `" + PREFIX + "`.\n").encode()
+local = lambda h: STAGE / "hf" / Path(h).name
+
+def again(f, tries=12):
+    """The line to the server can drop: try again, with growing pauses. The checks themselves are unchanged."""
+    for i in range(tries):
+        try: return f()
+        except Exception as e:
+            if i == tries - 1: raise
+            print("retry", i + 1, type(e).__name__, flush=True); time.sleep(min(20, 2 + 2 * i))
+
+def rows(out): return [{"hf_path": (OLD if n == NOTE else PREFIX) + n, "bytes": len(d), "sha256": sha(d)} for n, d in sorted(out.items())]
 
 def main(cmd):
     M, C = HERE / "HF_STAGED_MANIFEST.csv", HERE / "HF_COMMITS.csv"
@@ -112,7 +128,7 @@ def main(cmd):
         if cmd == "check": print("rebuild identical:", M.read_bytes().replace(b"\r\n", b"\n") == csv_bytes(r)); return
         for n, d in out.items(): (STAGE / "hf").mkdir(exist_ok=True); (STAGE / "hf" / n).write_bytes(d)
         M.write_bytes(csv_bytes(r)); (HERE / "PAGE_INDEX.csv").write_bytes(out["PAGE_INDEX.csv"])
-        for x in r: print(x["bytes"] // 1024, "KB", x["hf_path"][len(PREFIX):])
+        for x in r: print(x["bytes"] // 1024, "KB", x["hf_path"].split("/", 2)[2])
         print("controls", len(key), [len(k["planted"]) for k in key])
         return
     from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
@@ -122,17 +138,17 @@ def main(cmd):
         head = a.dataset_info(REPO).sha; old = set(a.list_repo_files(REPO, repo_type="dataset", revision=head)); assert not [x for x in r if x["hf_path"] in old]
         ops = []
         for x in r:
-            p = STAGE / "hf" / x["hf_path"][len(PREFIX):]; assert sha(p.read_bytes()) == x["sha256"]; ops.append(CommitOperationAdd(x["hf_path"], str(p)))
-        c = a.create_commit(REPO, operations=ops, repo_type="dataset", parent_commit=head, commit_message="R1.1: verification packages for the 121 pension pages (Astra)",
+            p = local(x["hf_path"]); assert sha(p.read_bytes()) == x["sha256"]; ops.append(CommitOperationAdd(x["hf_path"], str(p)))
+        c = a.create_commit(REPO, operations=ops, repo_type="dataset", parent_commit=head, commit_message="R1.1: verification packages for the 121 pension pages (Astra), version 2: no repeated pages",
             commit_description="Additive only. Candidate AI transcriptions with page images for independent AI review; ten declared control items carry planted errors. No corpus text changes.")
         C.write_bytes(csv_bytes([{"hf_commit": c.oid, "parent_commit": head, "files_added": len(ops), "bytes_added": sum(int(x["bytes"]) for x in r)}])); print(c.oid)
     if cmd == "verify":
-        c = next(csv.DictReader(open(C, encoding="utf-8"))); tmp = tempfile.mkdtemp(dir=STAGE)
+        c = next(csv.DictReader(open(C, encoding="utf-8"))); tmp = STAGE / ("verify_" + c["hf_commit"][:12]); tmp.mkdir(exist_ok=True)
         def one(x):
-            d = Path(hf_hub_download(REPO, x["hf_path"], repo_type="dataset", revision=c["hf_commit"], local_dir=tmp)).read_bytes()
+            d = Path(again(lambda: hf_hub_download(REPO, x["hf_path"], repo_type="dataset", revision=c["hf_commit"], local_dir=tmp))).read_bytes()
             return {"hf_path": x["hf_path"], "expected_sha256": x["sha256"], "downloaded_sha256": sha(d), "result": "MATCH" if sha(d) == x["sha256"] else "MISMATCH"}
-        with ThreadPoolExecutor(6) as ex: res = list(ex.map(one, r))
-        L = lambda s: set(a.list_repo_files(REPO, repo_type="dataset", revision=s)); now, was = L(c["hf_commit"]), L(c["parent_commit"])
+        with ThreadPoolExecutor(2) as ex: res = list(ex.map(one, r))
+        L = lambda s: set(again(lambda: a.list_repo_files(REPO, repo_type="dataset", revision=s))); now, was = L(c["hf_commit"]), L(c["parent_commit"])
         ok = now - was == {x["hf_path"] for x in r} and not was - now
         res.append({"hf_path": "<tree difference from parent>", "expected_sha256": "", "downloaded_sha256": "", "result": "ONLY_STAGED_PATHS_ADDED_NONE_REMOVED" if ok else "UNEXPECTED"})
         (HERE / "HF_VERIFICATION.csv").write_bytes(csv_bytes(res)); print({k: sum(x["result"] == k for x in res) for k in {x["result"] for x in res}})

@@ -1,9 +1,11 @@
-# Pension pages for independent AI verification (Batch 005, 24 December 2026)
+# Pension pages for independent AI verification (Batch 005, version 2, 24 December 2026)
 
 121 pages: Entitlement Rules 2008 (23), Entitlement Rules 2023, PDF pages 1 to 19 (19), and 17 Defence Ministry pension letters (79). The transcriptions were typed by Claude models from the page images. Nobody has verified them. Your task, as a reader from a different model family, is to say whether each transcription is exactly what the page prints. Do not judge whether the law is right or in force.
 
+Use only this folder. Version 1 (`batch_005_pension_121_pages`) is withdrawn.
+
 ## Files
-- `P01` to `P10`: ten packages of 10 to 15 items. Each has `_A_IMAGES.zip` (page images, `PAGES.csv`) and `_B_TRANSCRIPTIONS.zip` (one text file an item).
+- `P01` to `P10`: ten packages of 9 to 14 items. Each has `_A_IMAGES.zip` (page images, `PAGES.csv`) and `_B_TRANSCRIPTIONS.zip` (one text file an item).
 - Each item has three images at 200 dpi: the full page, and its top and bottom halves, which overlap. Work from the halves; the full page is for layout.
 - `ORIGINAL_PDFS.zip`: the source files, named by SHA-256, for closer inspection.
 - `PAGE_INDEX.csv`: every item with its document, PDF page and hashes.
@@ -19,7 +21,7 @@ If you cannot read a complete page, say so. A page counts as reviewed only when 
 Marks in the transcriptions that are not differences in themselves: `[handwriting]`, `[signature]`, `[stamp]`, `[illegible]`, `[?word?]`. Say if you can read what such a mark leaves open. Line breaks and spacing do not matter; the order of the text does.
 
 ## Controls
-Each package holds one control item: a page repeated from another package, with errors planted in its transcription. You are not told which. It shows whether differences are being found. Report it like any other item. The key is held by the preparer; its SHA-256 is in `CONTROL_KEY_SHA256.txt`, and it will be released after your results are in.
+In each package one transcription has a few errors planted in it on purpose. You are not told which. This shows whether differences are being found. Report them like any other difference. Your own reading of that page still counts, because it is compared with the unaltered text afterwards. The key is held by the preparer; its SHA-256 is in `CONTROL_KEY_SHA256.txt`, and it will be released after your results are in.
 
 ## What to return, for each package
 - `readings/<item_id>.txt` for every item
