@@ -16,3 +16,22 @@ The text is there. The Code's body starts on page 19, a poor scan, with a readab
 **All 59 other skipped provisions** on Opus's list were read by their opening words: all are real. With the 67 pension regulations this confirms the 126.
 
 **For the repair candidate:** these two Acts come first with the Pension Regulations, Part II. Marks will be registered before any result.
+
+## Page links corrected (8568d844), checked the same evening
+**Addition to the finding:** the library also holds a consolidated copy of the old Code with clean text. The search index takes only the first copy, the poor scan.
+
+I asked for every section by number and compared the heading at the target page with the Act's own table of contents (own script).
+
+| Asked for | Leads to | Check |
+| --- | --- | --- |
+| Old Code, sections 1 to 484 and lettered ones | 518 to the consolidated copy, which the message names, with a warning that the dates of the copies may differ | 411 headings agree with the contents. Nearly all others have a heading line at the page but could not be compared with the contents as my script read them. 8 found no line by script; read on the page, all right |
+| Same | 6 (1, 16, 28, 38, 42, 194) | the message says that only a list of headings was found |
+| Same | none for 44 | not linked |
+| Evidence Act | 180 to the page | 170 agree; 10 read on the page, all right |
+| Same | 3 (4, 86, 145) to a list, none for 18 and 161 | the message says so, or no link |
+
+No wrong page was found, and no wrong statement about the copy. The pages never run out of order, in 518 and 180 links. The links to a contents page as if it were the section are gone.
+
+**The 80 questions against c6b34409:** passages the same, a pack on all; 10 folds with the same text now say more may follow; one new fold (notes to Army Rule 65, read, right); one gone (Tribunal salary rule 3, correct text). 407 of 407 parts exact, none restricted, 34 of 44 critical word groups.
+
+**Accepted for the new evaluation build.** Still not solved: answers and search by meaning largely miss both old Acts.
