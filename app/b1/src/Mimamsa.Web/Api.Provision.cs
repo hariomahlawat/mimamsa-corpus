@@ -61,11 +61,19 @@ public static partial class Api
             bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
             var pix = ProvisionsOf(s);
             int at = pix is null || !Seen(doc) ? -1 : pix.Units.ToList().FindIndex(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
+            if (at >= 0 && ProvisionRemainder.FromList(s.Generation.Documents[doc], pix!.Units[at])) at = -1;      // only its line in the table of contents was read
             if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var vol) && ProvisionDossier.PrintedBlank(vol, number))
                 return Json(new { state = "blank", notice = $"Paragraph {number} is printed blank in the copy held here." }, 404);
             if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var held) && ProvisionRemainder.PageOfMissed(held, number) is { } inside)
                 return Json(new { state = "not_separated", notice = $"Number {number} is held here, on page {inside}, but it was not separated from the provision before it. Read it on that page.",
                                   link = $"/d/{Uri.EscapeDataString(doc)}?p={inside}", page = inside }, 404);
+            // the page that prints the heading: in this copy first, then in another copy of the same instrument
+            if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var own))
+                foreach (var c in s.Generation.Documents.Values.Where(x => ProvisionRemainder.IsCopyOf(x, doc)).OrderBy(x => x.DocId, StringComparer.Ordinal).Prepend(own))
+                    if (Seen(c.DocId) && ProvisionRemainder.PageOfPrinted(c, number) is { } printed)
+                        return Json(new { state = "not_separated", notice = c.DocId == doc ? $"Number {number} was not separated when this document was read. Its heading is printed on page {printed}. Read it there."
+                                              : $"Number {number} could not be shown from this copy. Another copy held here, \u201c{c.Title}\u201d ({Mimamsa.Core.Legal.LegalIdentifierResolver.VariantLabel(c).ToLowerInvariant()}), prints its heading on page {printed}. The two copies may not show the law on the same date: check which one you need.",
+                                          link = $"/d/{Uri.EscapeDataString(c.DocId)}?p={printed}", page = printed }, 404);
             if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var lists) && ProvisionRemainder.PageOfListed(lists, number) is { } listed)
                 return Json(new { state = "not_separated", notice = $"Number {number} is named in a list of headings on page {listed}, such as a table of contents, but the text of the provision was not separated when this document was read. Open the document and look for it there.",
                                   link = $"/d/{Uri.EscapeDataString(doc)}?p={listed}", page = listed }, 404);

@@ -118,7 +118,7 @@ public static partial class ProvisionRemainder
         return false;
     }
     /// The numbers the split passed over inside provision `k`, with where each stands, up to `before`.
-    public static IEnumerable<(int Number, int Page, int Start)> Missed(DocumentRecord d, SegmentedDocument seg, int k, int before)
+    public static IEnumerable<(string Number, int Page, int Start)> Missed(DocumentRecord d, SegmentedDocument seg, int k, int before)
     {
         var sp = seg.Provisions[k]; int own = Leading(sp.Number), next = Leading(seg.Provisions[k + 1].Number);
         for (int i = 0; i < seg.PageNumbers.Count && next > own + 1; i++)
@@ -129,7 +129,12 @@ public static partial class ProvisionRemainder
             if (a >= b) continue;
             if (NoteAt(pt.Text, a, b) is >= 0 and var f) b = f;      // "2. Subs. by Act ..." at the foot of a page is not rule 2
             foreach (Match m in Numbers(d, pt.Text))
-                if (m.Index >= a && m.Index < b && int.Parse(m.Groups["n"].Value) is var x && x == own + 1) { own = x; yield return (x, seg.PageNumbers[i], m.Index); }
+                if (m.Index >= a && m.Index < b && int.Parse(m.Groups["n"].Value) is var x && x == own + 1)
+                {
+                    var letter = m.Groups["s"].Value;      // 19A is not 19, which may still follow
+                    if (letter.Length == 0) own = x;
+                    yield return (x + letter, seg.PageNumbers[i], m.Index);
+                }
         }
     }
     /// Said on a provision's own page when its text also holds the provisions after it, whose headings the split passed over.
@@ -146,9 +151,8 @@ public static partial class ProvisionRemainder
     /// The one page where a number the split passed over opens a line. Null when it was not passed over, or stands in more than one place.
     public static int? PageOfMissed(DocumentRecord d, string number)
     {
-        if (!int.TryParse(number, out int n)) return null;
         var seg = ProvisionDossier.Segmented(d);
-        var at = Enumerable.Range(0, Math.Max(0, seg.Provisions.Count - 1)).SelectMany(k => Missed(d, seg, k, int.MaxValue)).Where(m => m.Number == n).Take(2).ToList();
+        var at = Enumerable.Range(0, Math.Max(0, seg.Provisions.Count - 1)).SelectMany(k => Missed(d, seg, k, int.MaxValue)).Where(m => m.Number.Equals(number, StringComparison.OrdinalIgnoreCase)).Take(2).ToList();
         return at.Count == 1 ? at[0].Page : null;
     }
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DocumentRecord, HashSet<int>> Lists = new();
@@ -158,7 +162,8 @@ public static partial class ProvisionRemainder
     {
         var at = Entry().Matches(p.Value.Text).Select(m => m.Index).ToList();     // the figures of a table are not entries
         if (at.Count < 10) return false;
-        var entries = at.Zip(at.Skip(1), (a, b) => p.Value.Text[a..b]).ToList();
+        int end = NewPaper().Match(p.Value.Text, at[^1]) is { Success: true } schedule ? schedule.Index : p.Value.Text.Length;      // a contents page goes on with its schedules
+        var entries = at.Zip(at.Skip(1).Append(end), (a, b) => p.Value.Text[a..b]).ToList();
         if (entries.Count(e => HeadingThenWords().IsMatch(e)) * 2 > entries.Count) return false;
         var words = entries.Select(e => e.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length).Order().ToList();
         return words[words.Count / 2] <= 13 && words[^1] <= 45;
@@ -168,6 +173,43 @@ public static partial class ProvisionRemainder
     /// The page whose list of headings names a number that is not separated anywhere in the document. Null when no list names it.
     public static int? PageOfListed(DocumentRecord d, string number) => !int.TryParse(number, out int n) ? null
         : ListPages(d).Order().Where(p => Entry().Matches(d.Pages[p].Text).Any(m => int.Parse(m.Groups["n"].Value) == n)).Select(p => (int?)p).FirstOrDefault();
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DocumentRecord, Dictionary<string, int>> Printed = new();
+    /// The page on which a provision's heading is printed ("51. Grounds of opinion.\u2014"), read from the pages and not from the split. Null when no page
+    /// or more than one prints it, or when its page does not fit the order of the others: an annexure numbers its own items from 1.
+    /// Checked on the 50 held Acts, Rules and Regulations: the same page as the split for every provision that both find, but for one the split had wrong.
+    public static int? PageOfPrinted(DocumentRecord d, string number) => Printed.GetValue(d, x =>
+    {
+        var at = new Dictionary<string, HashSet<int>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (page, pt) in x.Pages)
+        {
+            if (ListPages(x).Contains(page)) continue;
+            foreach (Match m in NumberedLine().Matches(pt.Text))
+            {   // the heading ends in ".\u2014" within its own paragraph
+                int from = m.Index + m.Length, to = Math.Min(pt.Text.Length, from + 300), para = pt.Text.IndexOf("\n\n", from, to - from, StringComparison.Ordinal);
+                if (!HeadingEnd().IsMatch(pt.Text.AsSpan(from, (para < 0 ? to : para) - from))) continue;
+                if (at.TryGetValue(m.Groups["n"].Value, out var on)) on.Add(page); else at[m.Groups["n"].Value] = [page];
+            }
+        }
+        var one = at.Where(e => e.Value.Count == 1).Select(e => (Number: e.Key, Page: e.Value.First())).OrderBy(e => Leading(e.Number)).ThenBy(e => e.Number, StringComparer.OrdinalIgnoreCase).ToList();
+        // the longest run of numbers whose pages never go back
+        var run = new int[one.Count]; var before = new int[one.Count]; int best = -1;
+        for (int i = 0; i < one.Count; i++)
+        {
+            (run[i], before[i]) = (1, -1);
+            for (int j = 0; j < i; j++) if (one[j].Page <= one[i].Page && run[j] + 1 > run[i]) (run[i], before[i]) = (run[j] + 1, j);
+            if (best < 0 || run[i] > run[best]) best = i;
+        }
+        var kept = new HashSet<int>(); for (int i = best; i >= 0; i = before[i]) kept.Add(i);
+        if (kept.Count < 10) return [];      // this document does not print its headings so
+        return one.Where((_, i) => kept.Contains(i)).ToDictionary(e => e.Number, e => e.Page, StringComparer.OrdinalIgnoreCase);
+    }).TryGetValue(number, out int p) ? p : null;
+    [GeneratedRegex(@"(?m)^[ \t]*(?:\d{0,2}\[)?(?<n>\d{1,4}[A-Z]{0,2})[ \t]*[.,:]\s*[A-Z(\[\u2018\u201c""]")] private static partial Regex NumberedLine();
+    [GeneratedRegex(@"\.\]?[ \t]*(?:[\u2013\u2014]|--)")] private static partial Regex HeadingEnd();
+    /// Whether `c` is another English copy of the document `doc`: its consolidated text or another print.
+    public static bool IsCopyOf(DocumentRecord c, string doc) => c.DocId.StartsWith(doc + "-", StringComparison.Ordinal) && Legal.LegalIdentifierResolver.PrimaryRank(c) == 2
+        && (c.DocId.Length == doc.Length + "-consolidated".Length && c.DocId.EndsWith("-consolidated", StringComparison.Ordinal) || c.DocId.Length == doc.Length + "-alt-".Length + 6 && c.DocId[doc.Length..].StartsWith("-alt-", StringComparison.Ordinal));
+    /// Whether the unit was read from a list of headings and not from the provision itself.
+    public static bool FromList(DocumentRecord d, ProvisionUnit u) => ListPages(d).Contains(u.StartPage);
     /// Lines that may open a provision: "16." with words after it, or 16 alone on its line with words on the next. A bare number at the head
     /// of a page is the page's own.
     static IEnumerable<Match> Numbers(DocumentRecord d, string text)
@@ -223,7 +265,7 @@ public static partial class ProvisionRemainder
     }
     /// A line that opens with a number as a provision does; scans read the full stop as a comma or lose it, or put
     /// the heading on the next line. An inserted section opens with its footnote number: "1[19A."
-    [GeneratedRegex(@"(?m)^[ \t]*(?:\d{0,2}\[)?(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,:]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\d{1,4}[ \t]*[.,]|\z)|^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}(?<bare>[ \t]*\r?\n)\s*[A-Z(\[\u201c\u2018""]|^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]+[A-Z][^\n]{2,120}?[\u2013\u2014]")] private static partial Regex NumberLine();
+    [GeneratedRegex(@"(?m)^[ \t]*(?:\d{0,2}\[)?(?<n>\d{1,4})(?<s>[A-Z]{0,2})[ \t]*[.,:]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\d{1,4}[ \t]*[.,]|\z)|^[ \t]*(?<n>\d{1,4})(?<s>[A-Z]{0,2})(?<bare>[ \t]*\r?\n)\s*[A-Z(\[\u201c\u2018""]|^[ \t]*(?<n>\d{1,4})(?<s>[A-Z]{0,2})[ \t]+[A-Z][^\n]{2,120}?[\u2013\u2014]")] private static partial Regex NumberLine();
     /// The opening of another paper bound in the same file.
     [GeneratedRegex(@"(?m)^[ \t]*(?:GOVERNMENT OF INDIA|MINISTRY OF|ANNEXURE|APPENDIX|(?:THE )?(?:[A-Z]+ )?SCHEDULE|FORMS?\b|To[ \t]*,?[ \t]*\r?$|Copy to)")] private static partial Regex NewPaper();
 

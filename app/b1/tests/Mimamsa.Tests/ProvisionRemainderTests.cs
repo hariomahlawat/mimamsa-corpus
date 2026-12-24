@@ -89,19 +89,42 @@ public class ProvisionRemainderTests
         var d = Doc("rules", list, "Of appeals\nAn appeal lies to the board. " + Later);
         Assert.Equal(1, ProvisionRemainder.PageOfListed(d, "7")); Assert.Null(ProvisionRemainder.PageOfListed(d, "9")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "7"));
         Assert.StartsWith("These words are from a list of headings on page 1", ProvisionRemainder.MissedNotice(d, Unit("7")));
-        var body = Doc("rules", string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of rule {n}.\n" + (n == 5 ? string.Concat(Enumerable.Repeat(Later, 6)) : ""))));
+        foreach (int longOne in new[] { 5, 14 })      // Codex: the last entry counts too
+        {
+        var body = Doc("rules", string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of rule {n}.\n" + (n == longOne ? string.Concat(Enumerable.Repeat(Later, 6)) : ""))));
         Assert.Null(ProvisionRemainder.PageOfListed(body, "7")); Assert.Null(ProvisionRemainder.MissedNotice(body, Unit("7")));      // short rules, but one is long
+        }
+    }
+
+    [Fact] public void APrintedHeadingIsFoundOnItsPageWithoutTheSplit()
+    {
+        string list = string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of section {n}.\n"));
+        var d = Doc("act", list, "1. Title.\u2013\u2013This is an Act.\n\n2. Appeals.\u2014An appeal lies.\n\n2. A plain item.\n", "3. Orders.\u2014An order is signed.\n\n1[3A. Copies.\u2014A copy is given.\n\n9. Forms.\u2014See the form.\n", "4. Hearing.\u2014It is public.\n\n5. Fees.\u2014None.\n", "5. Fees.\u2014Printed again.\n\n6. Costs.\u2014None.\n",
+            string.Concat(Enumerable.Range(10, 5).Select(n => $"{n}. Rule {n}.\u2014Words.\n\n")));
+        Assert.Equal([2, 2, 3, 3], new[] { "1", "2", "3", "3a" }.Select(n => ProvisionRemainder.PageOfPrinted(d, n)!.Value));
+        Assert.Null(ProvisionRemainder.PageOfPrinted(d, "5"));      // on two pages
+        Assert.Null(ProvisionRemainder.PageOfPrinted(d, "9"));      // before 6, whose page is later
+        Assert.Null(ProvisionRemainder.PageOfPrinted(d, "7"));      // in the table of contents only
+        Assert.Null(ProvisionRemainder.PageOfPrinted(Doc("act", "Letter.\n1. Reply.\u2014Write soon.\n"), "1"));      // one such line is no proof
+    }
+    [Theory] [InlineData("act-x-1973-consolidated", true)] [InlineData("act-x-1973-alt-0a1b2c", true)] [InlineData("act-x-1973-hi", false)] [InlineData("act-x-1973", false)] [InlineData("act-x-1973-amendment-consolidated", false)]
+    public void OnlyAnotherEnglishCopyOfTheSameInstrumentCounts(string id, bool copy)
+    {
+        var c = new DocumentRecord { DocId = id, DocType = "act", Title = "The X Act", Language = id.EndsWith("-hi") ? "hi" : "en", CopySha = new string('0', 64), Completeness = "COMPLETE", QuotationAuthorisation = "test", Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        Assert.Equal(copy, ProvisionRemainder.IsCopyOf(c, "act-x-1973"));
     }
 
     // Codex on PR 203: a footnote whose number falls in a gap
     [Theory]
     [InlineData("19. Subs. by Act 5 of 1960, s. 2, for the former rule.\n", false)]
     [InlineData("19. \n(a) A register is kept by the clerk of the board.\n", true)]
-    public void AnAmendmentFootnoteIsNotAMissedProvision(string line, bool missed)
+    public void AnAmendmentFootnoteIsNotAMissedProvision(string line, bool missed) => Found(line, missed ? 1 : null, "19");
+    [Fact] public void ALetteredNumberIsNotThePlainOne() { Found("19A. \n(a) A register is kept by the clerk of the board.\n", null, "19"); Found("19A. \n(a) A register is kept by the clerk of the board.\n", 1, "19a"); }
+    static void Found(string line, int? page, string number)
     {
         var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n" + line + "\n20. Orders.\u2014An order is signed.\n");
         var seg = ProvisionSegmenter.Segment(d); Assert.DoesNotContain(seg.Provisions, p => p.Number == "19");
-        Assert.Equal(missed ? 1 : null, ProvisionRemainder.PageOfMissed(d, "19"));
+        Assert.Equal(page, ProvisionRemainder.PageOfMissed(d, number));
     }
 
     [Fact] public void WordsAfterAMissedHeadingAreNotNamedByTheProvisionBefore()
