@@ -573,7 +573,7 @@ public static partial class Api
                 if (provPix is null) return null;
                 quotedUnits ??= evidence.SelectMany(UnitsShown).ToHashSet();
                 var l = UnitsShown(e).SelectMany(i => LimitsOf(s.Generation, provPix, i)).Where(x => !quotedUnits.Contains(x.Unit)).DistinctBy(x => x.Unit).Take(2)
-                    .Select(x => new { how = x.Own ? "Subject to" : "Limited by", label = ProvisionView.Label(provPix.Units[x.Unit]), heading = provPix.Units[x.Unit].Heading,
+                    .Select(x => new { how = x.Own ? "Subject to" : "See also", label = ProvisionView.Label(provPix.Units[x.Unit]), heading = provPix.Units[x.Unit].Heading,
                         link = $"/provision/{Uri.EscapeDataString(provPix.Units[x.Unit].DocId)}/{Uri.EscapeDataString(provPix.Units[x.Unit].Number)}" }).ToList();
                 return l.Count == 0 ? null : l;
             }
