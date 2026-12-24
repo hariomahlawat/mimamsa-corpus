@@ -33,3 +33,8 @@ AI and script checks, not legal review. Nothing in the library was changed.
 A real digital page with a large background image would be counted wrongly. A small picture page would be missed. The unknown-word share finds broken words, not a wrong word that is spelt correctly, such as a wrong year or section number. Pages with low shares can therefore still mislead.
 
 List: SCANNER_TEXT_LAYER_PAGES_2026-12-24.csv. Tools: tools_pkg/scanner_layer_scan.py, scanner_layer_garble.py.
+
+## Correction, same day
+Some listed pages are true digital text over a court watermark or a pasted picture, not scans. Opus found 32, in five Delhi High Court files. My own test (less than half the characters drawn invisibly) finds 31 of them, in four files; they are marked in the CSV. The figures above are therefore slightly too high.
+
+Opus's rule adds 60 pages with 200 characters or fewer, which I had left out, and gives **5,329 pages in 295 documents**. I checked the removals, not the 60 additions. On Opus's branch (e3760a0a) these pages show the scanner-text notice and stay quotable; answers to 114 seen questions are unchanged (Opus's check).
