@@ -593,7 +593,8 @@ public static partial class Api
                 return new
                 {
                     label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}", more = x.More,
-                    parts = x.Parts.Select(p => new { page = p.Page, start = p.Start, end = p.End, text = d.QuoteText(p.Page, p.Text, p.Start), notices = e.Pages.Contains(p.Page) ? [] : d.NoticesFor([p.Page]) }),
+                    parts = x.Parts.Select(p => new { page = p.Page, start = p.Start, end = p.End, text = d.QuoteText(p.Page, p.Text, p.Start), notices = e.Pages.Contains(p.Page) ? [] : d.NoticesFor([p.Page]),
+                                                      text_quality_flagged = served.Page(d.DocId, d.CopySha, p.Page) is not { TextQualityFlagged: false } }),
                 };
             }
             object? ProvisionsJson(EvidenceItem e)

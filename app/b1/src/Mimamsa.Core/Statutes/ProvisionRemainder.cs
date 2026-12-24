@@ -69,10 +69,11 @@ public static partial class ProvisionRemainder
         return seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage) is { } p
             && seg.Global(startPage, start) >= p.Start && seg.Global(endPage, end) <= p.NotesStart;
     }
-    /// Whether another provision's heading may stand between the start of this provision and the end of the quotation: the splitter then
+    /// Whether another provision's heading, or another paper, may stand between the start of this provision and the end of the quotation: the splitter then
     /// put two provisions under one number, and what follows belongs to the second. Its own notes 1, 2, 3 and amendment footnotes do not count.
     static bool OtherHeading(DocumentRecord d, SegmentedDocument seg, ProvisionSpan sp, int at, int own, bool notes)
     {
+        if (PaperBefore(d, seg, sp, at)) return true;
         int note = 1;
         for (int i = 0; i < seg.PageNumbers.Count; i++)
         {
@@ -91,13 +92,26 @@ public static partial class ProvisionRemainder
         return false;
     }
     /// Whether the words at `at` on `page` stand after the heading of a provision that the split passed over: a number missing between this
-    /// provision's and the next one found (19, then 21) opens a line before them. They are then not this provision's words, whatever its span says.
+    /// provision's and the next one found (19, then 21) opens a line before them, or another paper does. They are then not this provision's words, whatever its span says.
     public static bool PastMissedHeading(DocumentRecord d, ProvisionUnit u, int page, int at)
     {
         var seg = ProvisionDossier.Segmented(d);
         int k = seg.Provisions.ToList().FindIndex(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage);
-        if (k < 0 || k + 1 >= seg.Provisions.Count) return false;
-        return Missed(d, seg, k, seg.Global(page, at)).Any();
+        if (k < 0) return false;
+        int before = seg.Global(page, at);
+        return PaperBefore(d, seg, seg.Provisions[k], before) || k + 1 < seg.Provisions.Count && Missed(d, seg, k, before).Any();
+    }
+    /// Whether a letter, a form or a schedule bound after the provision opens before `before`.
+    static bool PaperBefore(DocumentRecord d, SegmentedDocument seg, ProvisionSpan sp, int before)
+    {
+        for (int i = 0; i < seg.PageNumbers.Count; i++)
+        {
+            int open = seg.PageOffsets[i];
+            if (!d.Pages.TryGetValue(seg.PageNumbers[i], out var pt)) continue;
+            int a = Math.Max(sp.Start, open) - open, b = Math.Min(before - open, pt.Text.Length);
+            if (a < b && NewPaper().IsMatch(pt.Text[a..b])) return true;
+        }
+        return false;
     }
     /// The numbers the split passed over inside provision `k`, with where each stands, up to `before`.
     public static IEnumerable<(int Number, int Page, int Start)> Missed(DocumentRecord d, SegmentedDocument seg, int k, int before)
