@@ -49,3 +49,16 @@ New draw of 100 held provisions from 15 instruments under other names than befor
 | 6 | met: a pack on all 400 answers of the draw and all 80 |
 
 **Found with ordinary sentences, outside the marks:** a date straight after the name is taken as part of the name. "… under section 39 of the Army Act 1950 on 3 March 2025" and "… section 80 of the Army Act in 2026" get a notice that the Act could not be matched, and the section is not put first: 3 of 15 such sentences. Officers write dates, so this is repaired before merging. Smaller: "section 45 of the Army Act 1950 and rule 22" says that the Act has no rule 22, though the officer probably means the Army Rules.
+
+## Third repair 74ca6bd3: ACCEPTED (24 December 2026)
+| Check | Result |
+| --- | --- |
+| 40 sentences with dates, written before the repair was seen | 40 of 40: named provision first, no false notice |
+| 4 sentences naming an edition or part not held, with a date | 4 of 4 refused with a notice |
+| New draw of 100 provisions, one wording | 100 of 100 first, a pack on each |
+| The 80 used questions | all unchanged, a pack on each |
+| "section 45 of the Army Act 1950 and rule 22" | section 45 quoted; a notice asks which Rules |
+
+**Correction of my second result:** Army Rule 28 was not a miss. Its text from page 51 was shown as the continuation of the first passage; my script read only the first field. The figure for d154c30d is therefore 100 of 100.
+
+**Open, a fault of the held copy:** rule 1 of the Tribunal's Procedure Rules 2008 is quoted as unreadable scanner text, with the scanner warning. It goes to the text corrections. Print and saved work are not checked.
