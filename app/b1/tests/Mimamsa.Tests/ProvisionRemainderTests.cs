@@ -104,6 +104,16 @@ public class ProvisionRemainderTests
         Assert.Null(AfterRule(past, "18", "after thirty days."));
     }
 
+    // Codex on PR 198: the misplaced heading's number stands alone on its line
+    [Fact] public void ANumberAloneOnItsLineIsAHeadingTooButAPageNumberIsNot()
+    {
+        var d = Rules(14, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n16\nHearing.\u2014No hearing is held after thirty days. " + Later + "\n19. Orders.\u2014An order is signed.\n");
+        Assert.Contains(ProvisionSegmenter.Segment(d).Provisions, p => p.Number == "18" && d.Pages[1].Text[p.Start..p.End].Contains("thirty days"));
+        Assert.Null(AfterRule(d, "18", "An appeal lies to the board.")); Assert.Null(AfterRule(d, "18", "after thirty days."));
+        var two = Doc("act", "1. Appeals.\u2014An appeal lies to the board and\n", "27\nIt is heard in public. " + Later + Next);
+        Assert.Equal(Later.Trim(), Text(After(two, "It is heard in public.", 2)!));
+    }
+
     [Fact] public void NumberedNotesAndFootnotesBeforeTheQuotationDoNotHideTheRest()
     {
         var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board.\nNotes\n1. The form is blue.\n2. The register is green. " + Later + "\n19. Orders.\u2014An order is signed.\n");

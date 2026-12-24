@@ -45,7 +45,7 @@ public static partial class ProvisionRemainder
             if (b == pt.Text.Length && PageFoot().Match(pt.Text) is { Success: true } foot && foot.Index >= a) b = foot.Index;
             if (a >= b) continue;
             int stop = -1;
-            foreach (Match m in NumberLine().Matches(pt.Text))
+            foreach (Match m in Numbers(d, pt.Text))
             {
                 if (m.Index < a || m.Index >= b) continue;
                 int x = int.Parse(m.Groups["n"].Value);
@@ -82,7 +82,7 @@ public static partial class ProvisionRemainder
             int a = Math.Max(sp.Start, open) - open, b = Math.Min(at - open, pt.Text.Length);
             if (a >= b) continue;
             if (Footnote().Match(pt.Text, a, b - a) is { Success: true } f) b = f.Index;
-            foreach (Match m in NumberLine().Matches(pt.Text))
+            foreach (Match m in Numbers(d, pt.Text))
             {
                 if (m.Index < a || m.Index >= b || int.Parse(m.Groups["n"].Value) is var x && x == own) continue;
                 if (notes && x == note) { note++; continue; }
@@ -123,7 +123,7 @@ public static partial class ProvisionRemainder
             if (!d.Pages.TryGetValue(seg.PageNumbers[i], out var pt)) continue;
             int a = Math.Max(sp.Start, open) - open, b = Math.Min(Math.Min(before, sp.End) - open, pt.Text.Length);
             if (a >= b) continue;
-            foreach (Match m in NumberLine().Matches(pt.Text))
+            foreach (Match m in Numbers(d, pt.Text))
                 if (m.Index >= a && m.Index < b && int.Parse(m.Groups["n"].Value) is var x && x == own + 1) { own = x; yield return (x, seg.PageNumbers[i], m.Index); }
         }
     }
@@ -143,6 +143,13 @@ public static partial class ProvisionRemainder
         var seg = ProvisionDossier.Segmented(d);
         var at = Enumerable.Range(0, Math.Max(0, seg.Provisions.Count - 1)).SelectMany(k => Missed(d, seg, k, int.MaxValue)).Where(m => m.Number == n).Take(2).ToList();
         return at.Count == 1 ? at[0].Page : null;
+    }
+    /// Lines that may open a provision: "16." with words after it, or 16 alone on its line with words on the next. A bare number at the head
+    /// of a page is the page's own.
+    static IEnumerable<Match> Numbers(DocumentRecord d, string text)
+    {
+        int head = PastHead(d, text);
+        return NumberLine().Matches(text).Where(m => !m.Groups["bare"].Success || m.Index >= head);
     }
     static int Leading(string number) => int.TryParse(Regex.Match(number, @"^\d+").Value, out int n) ? n : -1;
 
@@ -178,7 +185,7 @@ public static partial class ProvisionRemainder
         return at;
     }
     /// A line that opens with a number as a provision does; scans read the full stop as a comma, or put the heading on the next line.
-    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\d{1,4}[ \t]*[.,]|\z)")] private static partial Regex NumberLine();
+    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\d{1,4}[ \t]*[.,]|\z)|^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}(?<bare>[ \t]*\r?\n)\s*[A-Z(\[\u201c\u2018""]")] private static partial Regex NumberLine();
     /// The opening of another paper bound in the same file.
     [GeneratedRegex(@"(?m)^[ \t]*(?:GOVERNMENT OF INDIA|MINISTRY OF|ANNEXURE|APPENDIX|(?:THE )?(?:[A-Z]+ )?SCHEDULE|FORMS?\b|To[ \t]*,?[ \t]*\r?$|Copy to)")] private static partial Regex NewPaper();
 
