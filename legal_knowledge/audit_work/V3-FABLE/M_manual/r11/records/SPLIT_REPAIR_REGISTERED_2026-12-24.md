@@ -35,4 +35,13 @@ Also counted, without a mark: questions whose passages change although no new un
 - Other 15: not fewer, and no more old-Act passages in the main list than mark 8 allows.
 - RB1 v1.1 and the mark on misleading questions apply unchanged.
 
-The pension repair needs its own candidate and comes next.
+~~The pension repair needs its own candidate and comes next.~~ Overtaken by the second amendment below.
+
+## Second amendment before any result (24 December 2026)
+Opus's message crossed with the first amendment. The candidate is now 0ce27dbf and **includes the Pension Regulations, Part II** (105 of 105 regulations, by Opus's count). 5,409 units before, 6,090 after: 154 go, 835 are new, 23 change text. 2,422 new texts get vectors, made one at a time; 15,541 evaluated vectors are kept. New vectors are being made; no question has been asked.
+
+- **Step 2 returns to the first composition:** 30 fresh questions, a third on pensions, a third on criminal procedure or evidence with facts before 1 July 2024, a third on facts after it or other Army matters. Critical provisions: more than now in the first two thirds together **and not fewer in either of them**; not fewer in the last third.
+- **Mark 1 (95% open by number) is not loosened.** A document that cannot meet it is left out of the candidate and keeps its present units. This applies to the Tribunal Act copy typed as rules (23 of 43; a complete copy of the Act is held and opens), and to any small set of rules that fails.
+- **Mark 3** covers every document left out.
+- **All 23 units with changed text are read,** as well as the sample of 100 in mark 2.
+- Marks 4 to 10 stand as amended.
