@@ -20,6 +20,8 @@
    settled, a signed site would search by words only.
 4. **Passages stop before the exception or time limit that follows.** First priority. A repair is built (PR 198) and is being
    checked independently; it is not merged.
+5. **No production site can be installed.** Setup makes development sites only, a pilot included, and these accept media signed with
+   test keys. Nothing outside the media vouches for the keys they carry. [Proposal](R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md) for review.
 
 ## Register
 
@@ -27,6 +29,7 @@
 | --- | --- | --- | --- |
 | Build from a clean checkout | PARTIAL | Shown for the internal candidate: one script builds and starts it from a fresh clone. Four inputs are not in Git and must be supplied by hash: the library, the vectors, the Manual store and two research tables. The full package build is not yet repeated | |
 | Installation, guided setup | OPEN | Never run end to end ([DQ-1 plan](DQ1_EXECUTION_PLAN.md)) | **2nd machine** |
+| Production installation mode | OPEN | Blocker 5. Design proposed, not built | Codex, Owner |
 | Reinstall and uninstall keep data | PARTIAL | Covered in CI journeys; the bundle's own steps are not run | **2nd machine** |
 | Offline operation | PARTIAL | No runtime service is used; not shown on a host without a network | **2nd machine** |
 | Dependencies and prerequisites | DONE for RC-3 | .NET, VC++, PostgreSQL and Python bundled with checked hashes; to repeat for R1.1 | |
@@ -68,7 +71,8 @@ PowerShell. A virtual machine on a different computer is enough. It must not be 
    confirming that quotation by default (17 December) replaces decision B8 (10 December) for copies with no
    demonstrated defect (PD-QP-01).
 4. Appoint a Legal Reviewer, or confirm that the pilot is research use only without one.
-5. Lift the signing hold when the rest is done.
+5. Say whether the pilot is a production site or a marked development site ([proposal](R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md)).
+6. Lift the signing hold when the rest is done.
 
 ## Critical path to pilot readiness
 1. Internal candidate from a clean checkout, with recorded evaluation (31 December).

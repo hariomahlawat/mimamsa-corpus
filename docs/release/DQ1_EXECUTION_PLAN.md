@@ -45,7 +45,10 @@ The owner allowed a test-only key for the installation test alone. This is not a
 3. Make a new random key outside the repository, sign, and complete. The folder then holds `TEST_ONLY.txt`.
 4. Check the media independently before use. After the test, destroy the key and the media.
 
-A production site refuses these media; `tests/test_exclusion_media.py` proves it.
+**What protects other sites from these media.** The code refuses them in production mode (`tests/test_exclusion_media.py`), but no
+production site can be installed yet: Setup makes development sites only, and those accept them. Relabelling the key's holder and name
+also gets past the refusal. So today the protection is step 4 and the `TEST_ONLY.txt` label, which the site does not read. See the
+[proposal](R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md).
 
 ## Run
 ```
