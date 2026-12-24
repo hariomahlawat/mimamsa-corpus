@@ -24,6 +24,16 @@ public class ProvisionDossierTests
         return d;
     }
 
+    [Fact] public void APassageLinksToTheProvisionItPrintsAndNeverGuessesBetweenTwo()
+    {
+        static List<string> P(string[] units, string? opening, string text) => Mimamsa.Web.Api.ProvisionsPrinted(units, x => x, opening, text);
+        Assert.Equal(["80"], P(["79", "80"], null, "80. Punishment of persons.\u2014Subject to section 79."));
+        Assert.Equal(["22"], P(["21", "22"], "22. Hearing of charge.", "(3) The commanding officer shall"));
+        Assert.Equal(["22"], P(["22"], null, "(3) The commanding officer shall"));      // one candidate: no doubt which
+        Assert.Empty(P(["21", "22"], null, "(3) The commanding officer shall"));          // two and neither printed: none is named
+        Assert.Equal(["8"], P(["8", "80"], null, "8. Officers exercising powers."));
+    }
+
     [Fact] public void AnActThatALaterHeldActRepealsIsNotShownAsUnchanged()
     {
         var old = Act("act-old", "The Synthetic Tribunals Act, 2021", "1. Text.\n35. (1) The Synthetic Tribunals Ordinance, 2021 is hereby repealed.");

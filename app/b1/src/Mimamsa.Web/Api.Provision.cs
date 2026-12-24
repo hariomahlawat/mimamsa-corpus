@@ -18,6 +18,26 @@ public static partial class Api
 
     static ProvisionIndex? ProvisionsOf(AppServices s) => s.Search.Provisions ?? s.Search.AgentProvisions ?? s.Search.BrowseProvisions;
 
+    /// What the page of a provision offers beyond its text, for a one-line link beside a quoted passage; null when it offers nothing more.
+    internal static object? ProvisionMore(GenerationStore g, Mimamsa.Core.Search.ProvisionIndex pix, int at, Func<string, bool> seen)
+    {
+        var u = pix.Units[at];
+        var (from, to) = pix.ReferencesOf(at);
+        int judgments = ProvisionDossier.CitedBy(g, u).Count(c => seen(c.DocId)), changes = ProvisionDossier.History(g, u, seen).Count(h => ProvisionDossier.IsChange(h.Kind)),
+            related = from.Where(r => r.Relation == "refers_to").Select(r => r.To).Concat(to.Where(r => r.Relation == "refers_to").Select(r => r.From)).Distinct().Count(i => seen(pix.Units[i].DocId));
+        return judgments + changes + related == 0 ? null
+            : new { label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}", judgments, changes, related };
+    }
+
+    /// Of the provisions a passage overlaps, those whose printed number opens the shown words. A passage can also touch the end
+    /// of the provision before it: with several and none printed, no provision is named rather than the wrong one.
+    internal static List<T> ProvisionsPrinted<T>(IReadOnlyList<T> units, Func<T, string> number, string? opening, string text)
+    {
+        var printed = units.Where(u => new[] { opening, text }.Any(t => t is not null
+            && System.Text.RegularExpressions.Regex.IsMatch(t, @"(?m)^\W*" + System.Text.RegularExpressions.Regex.Escape(number(u)) + @"\s*\."))).ToList();
+        return printed.Count > 0 ? printed : units.Count == 1 ? [units[0]] : [];
+    }
+
     static void MapProvision(WebApplication app)
     {
         app.MapGet("/api/provision", async (HttpContext ctx, AppServices s) =>
