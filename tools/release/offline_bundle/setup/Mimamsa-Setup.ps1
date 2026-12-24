@@ -669,7 +669,7 @@ function Step-AcceptTrustList {
     if (-not $TrustUpdate) { throw "-TrustUpdate <folder> is required: the owner's TRUST_LIST.json and TRUST_LIST.sig" }
     if (-not $PSCmdlet.ShouldProcess($Site, "replace the exclusion trust list with the one in $TrustUpdate")) { return }
     $r = Invoke-Json $Py @('-I', (Join-Path $PSScriptRoot 'accept_trust_list.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
-                           '--site', $Site, '--update', $TrustUpdate, '--mode', 'development')
+                           '--site', $Site, '--update', $TrustUpdate, '--corpus', (Trust-List), '--mode', 'development')
     if ($r.Code -ne 0) { throw "trust list refused: $($r.Raw)" }
     if ($script:Sheet) {
         $script:Sheet.'exclusion.TRUST_LIST.json' = $r.Out.sha256
