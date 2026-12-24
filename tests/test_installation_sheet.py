@@ -266,13 +266,13 @@ def signed(tmp_path):
     ed = pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
     sys.path[:0] = [str(REPO / "app" / "importer"), str(REPO / "app" / "contract")]
     from cryptography.hazmat.primitives import serialization as ser
-    k = {n: ed.Ed25519PrivateKey.from_private_bytes(sha(n.encode()).encode()[:32]) for n in ("reg1", "reg2", "list1", "list2", "reg3")}
+    k = {n: ed.Ed25519PrivateKey.from_private_bytes(sha(n.encode()).encode()[:32]) for n in ("reg1", "reg2", "list1", "list2", "reg3", "rel1")}
     raw = {n: x.public_key().public_bytes(ser.Encoding.Raw, ser.PublicFormat.Raw) for n, x in k.items()}
 
     def trust(seq, *names, revoked=()):
         return json.dumps({"contract_version": "1.0.0", "record_kind": "trust_list", "sequence": seq, "issued_at": "2026-12-24T00:00:00Z",
                            "keys": [{"key_id": "dev-" + sha(raw[n]), "public_key_hex": raw[n].hex(), "holder": "DEVELOPMENT", "valid_until": None, "revoked": n in revoked,
-                                     "purposes": ["register" if n.startswith("reg") else "trust_list"]} for n in names]}).encode()
+                                     "purposes": ["register" if n.startswith("reg") else "release" if n.startswith("rel") else "trust_list"]} for n in names]}).encode()
 
     def offer(body, by, name="update"):
         d = tmp_path / name
@@ -314,10 +314,10 @@ def held(tmp_path, monkeypatch):
 
 
 def test_a_lost_key_is_replaced_by_the_owners_next_list(held, capsys):
-    new = held.trust(2, "reg1", "reg2", "list1", "list2")
+    new = held.trust(2, "reg1", "reg2", "rel1", "list1", "list2")      # a release key on this list is checked by the import as well
     code, out = held.run(held.offer(new, "list1"), capsys)
     assert code == 0 and held.place.read_bytes() == new and out["sha256"] == sha(new)
-    assert out["keys"] == {"register": sorted(sha(held.raw[n]) for n in ("reg1", "reg2", "reg3")), "trust_list": sorted(sha(held.raw[n]) for n in ("list1", "list2"))}
+    assert out["keys"] == {"register": sorted(sha(held.raw[n]) for n in ("reg1", "reg2", "reg3")), "release": [sha(held.raw["rel1"])], "trust_list": sorted(sha(held.raw[n]) for n in ("list1", "list2"))}
     code, out = held.run(held.offer(new, "list1"), capsys)      # the step was interrupted and is repeated
     assert code == 0 and out["already"]
 
