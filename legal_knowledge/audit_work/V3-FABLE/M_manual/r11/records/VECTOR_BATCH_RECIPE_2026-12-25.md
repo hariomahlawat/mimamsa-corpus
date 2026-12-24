@@ -17,3 +17,12 @@ The engineer's claim: the evaluated vectors (73cc8289) can be reproduced exactly
 5. **A different processor is not tested.** The 8-bit arithmetic can differ between processors with and without VNNI instructions; this one has none. The second computer decides, for vectors made one at a time just as much.
 
 **Assessment.** The best route for the present, frozen library: it keeps the evaluated search data, as the owner decided, and leaves the tolerance alone. It is not a lasting method: for each new library the vectors should be made one at a time and evaluated once, with the usual marks. The unit of the check changes from one text to one batch, which is a change to the verification contract and goes to the owner with the production decisions. Nothing is adopted here.
+
+## PR 211 at 5ce7f090 (source, tool and tests read; the tool run with invented texts)
+**A wrong vector:** none gets past a group that is repeated. Every vector of the site in the group is compared under the key made from the site's own text; a text in no group or in two, a foreign key, a damaged value and an embedder that cannot repeat a group are all refused. The file is in the signed inventory and its hash is checked before it is read. The missing text is now in the list (972 groups).
+
+**Not agreed yet, two points:**
+1. **Text of a withdrawn document travels on.** The tool puts every text the library no longer holds into `others`, without naming its document and without a warning. Test: 400 library texts, 12 of a withdrawn document; all 12 were written into the new file (limit: 20). A document removed because it is restricted would be delivered again this way. Wanted: each further text with its document and the reason it left; the tool stops if the document is excluded, withdrawn or not named as allowed; the site refuses a further text of an excluded document.
+2. **The sample.** A sample of 20 compares 319 of 15,476 vectors (2.1%), so one wrong vector is missed in 97.9% of cases. Recommendation for production: all groups. At the measured 8 seconds a group, with other work running, that is about 2.2 hours, once per installation; about one hour on an idle computer (estimate).
+
+The sample size is a calibration value and is for the owner; point 1 is a condition for agreement.
