@@ -30,3 +30,5 @@ The sample size is a calibration value and is for the owner; point 1 is a condit
 ## PR 211 at 1b0bfc8f: agreed by reading and by the tool test
 The case above was run again. Withdrawn text stops the tool when no document is named, when it is not allowed, when it is allowed by mistake, and when the text also stood in a document that is gone; no file is written. Only an earlier text of a document the site still holds goes in, with document and reason. The site refuses any other.
 **CI is not green:** the memory-plateau test (V3A-16) failed in both runs of this commit, and in one of the calibration branch. Last window 34.7 and 40.3 MB above the first, limit 24. The limit stays; merge only when green and after Codex. The application tests were not run by the reviewer.
+
+**Later the same night:** the engineer repeated all 971 groups and the single text: identical to the last bit (his figures). PR 211 at 7ddd0e48 differs from 1b0bfc8f by one corrected sentence; the agreement carries over. The CI failures of 1b0bfc8f (two) and 71646293 (one) were real test failures, 26 to 40 MB against 24, not cancelled runs; 5ce7f090 passed twice.

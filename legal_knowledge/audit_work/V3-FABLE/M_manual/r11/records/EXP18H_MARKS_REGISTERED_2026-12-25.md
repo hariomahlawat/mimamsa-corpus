@@ -18,3 +18,6 @@ Reference: the present library exp18g with r4-candidate2's code. Same 80 used qu
 **Counted, without a mark:** main list and first six; answers that change without a passage of a changed document; length of the main list; passages off the subject from the Tribunal rules and from Part I.
 
 **Consequences.** Step 1 passes: proposed for the next library. Step 2 passes: Part I still needs fresh pension questions before adoption, because these 80 cannot show its gain reliably. A narrow failure goes to the owner. The sealed sets W and Z stay unrun.
+
+## Step 2 ends at mark 1 (25 December 2026, before any question was asked)
+The unit list of Part I, made with the present divider, has 114 units with numbers up to 196: 58% at most, against 95%. The missing regulations stand inside the unit before them; the longest unit has 26,442 characters. By the rule above, a document that fails mark 1 keeps its present units. **So no questions are put for step 2.** Part I returns with a divider that separates it, and is then judged by the same marks. Step 1 is unchanged.
