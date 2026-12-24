@@ -15,7 +15,7 @@ Folder `verification/astra/batch_005_v2_extracted/`, commit `44a0d673`: 363 imag
 
 ## Follow-up: text inserted by later amendments (candidates only)
 
-A script compared the text of the held amending notifications with the typed copy (`tools_pkg/army_rules_amended_text_candidates.py`). It printed 103 differences; most are Gazette misprints, watermark text, spelling, or places a later amendment explains. The ones below could matter. **None has been checked on a page image, and a later amendment may explain some of them.** Rule 13(2A) above is the only one confirmed on the images.
+A script compared the text of the held amending notifications with the typed copy (`tools_pkg/army_rules_amended_text_candidates.py`). It printed 103 differences; most are Gazette misprints, watermark text, spelling, or places a later amendment explains. The ones below could matter. The image check is reported below the table.
 
 | Typed page | Amending notification | Gazette | Typed copy |
 | --- | --- | --- | --- |
@@ -38,4 +38,11 @@ A script compared the text of the held amending notifications with the typed cop
 | 200 | S.R.O. 44 of 1985 | statements | statement |
 | 200 | S.R.O. 44 of 1985 | prosecution or defence | prosecution on defence |
 
-Next: check these on both page images, then give the confirmed ones to Astra and the owner in the same form.
+### Checked against the page images the same day (Claude, AI)
+
+- **15 confirmed:** the Gazette image shows the Gazette reading in the table, and the held typed copy differs.
+- **Page 26, not an error on this evidence:** the typed copy names a different post, so a later amendment probably replaced the text.
+- **Page 30, open:** the 1979 Gazette has 28 years and the typed copy 27. A later amendment may have changed the figure.
+- **Page 197, first words of rule 182, the reverse case:** the 1993 Gazette sentence lacks words it needs ("shall not be admissible in nor shall any"). The typed copy supplies them, but no held source gives them. Do not correct the typed copy here; look for a corrigendum.
+
+"Confirmed" means the two texts differ, not that the Gazette wording is the present law: an amendment that is not held could explain a difference. With rule 13(2A) there are 16 passages to put to Astra and the owner in the same side-by-side form. Not yet prepared.
