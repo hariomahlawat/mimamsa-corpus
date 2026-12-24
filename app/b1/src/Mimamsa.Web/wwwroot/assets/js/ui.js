@@ -51,6 +51,8 @@ export const noticeLabel = (n) => { const s = n.split(". ")[0]; return s.length 
 export const noticeRest = (n) => (noticeLabel(n) === "Page notice" ? n : n.slice(noticeLabel(n).length + 2));
 /** Text read from the page image by an AI model: it is not the printed text itself. */
 export const aiTranscribed = (notices) => (notices || []).some((n) => /^(Unverified )?AI transcription[.,]/.test(n));
+/** Text a scanner read from the page image: it is not the printed text itself either. */
+export const scannerText = (notices) => (notices || []).some((n) => n.startsWith("Unverified scanner text (OCR)."));
 
 export function chip(kind, text, title) { return h(`span.chip.chip-${kind}`, { title: title || null }, text); }
 export const candidateChip = (title) => chip("candidate", "Candidate", title || "Candidate: produced automatically and not checked by a person");

@@ -1,5 +1,7 @@
 """An AI-transcribed page always says so; an AI review and a person's check stay separate facts."""
+import contextlib
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -88,3 +90,33 @@ def test_an_earlier_transcription_still_served_is_a_transcription_and_unreviewed
     out = atn.build(REG, {"entries": COR["entries"] + [new]}, SRV, rev(2, ai=OK, person=OK, text="e" * 64))
     assert told(out)[2] == atn.NONE
     assert not [n for n in out["page_notices"] if n["notice"] == atn.SCAN]
+
+
+def test_a_picture_with_a_scanners_text_layer_is_labelled_but_stays_quotable():
+    served = {**SRV, ("d", "a" * 64, 7): "7" * 64, ("d", "a" * 64, 8): "8" * 64}
+    pics = {"format": "mimamsa-page-pictures/1", "documents": [{"doc_id": "d", "sha256": "a" * 64, "pages": [2, 7]}]}
+    out = atn.build(REG, COR, served, None, pics)
+    assert [n["pages"] for n in out["page_notices"] if n["notice"] == atn.SCAN] == [[7]]          # page 2 shows the transcription
+    assert out["page_restrictions"] == atn.build(REG, COR, served)["page_restrictions"]
+    assert atn.build(out, COR, served, None, pics) == out
+    with pytest.raises(SystemExit, match="PAGE_NOT_IN_LIBRARY"): atn.build(REG, COR, SRV, None, pics)
+
+
+def test_a_page_picture_is_told_from_a_printed_page_with_a_small_image(tmp_path, monkeypatch):
+    fitz = pytest.importorskip("fitz")
+    s = importlib.util.spec_from_file_location("spp", Path(__file__).resolve().parents[3] / "tools/quotation/scan_page_pictures.py")
+    spp = importlib.util.module_from_spec(s); s.loader.exec_module(spp)
+    pix = fitz.Pixmap(fitz.csRGB, fitz.IRect(0, 0, 20, 20)); pix.clear_with(200)
+    f = fitz.open()
+    for box, mode in (((0, 0, 595, 842), 3), ((0, 0, 100, 100), 0), ((0, 0, 595, 842), 0)):
+        p = f.new_page(); p.insert_image(fitz.Rect(box), pixmap=pix, keep_proportion=False); p.insert_text((72, 200), "Words on the page", render_mode=mode)
+    a, b, c = (spp.of(p) for p in f)
+    assert a[0] > spp.COVER and a[1] == 1.0
+    data = f.tobytes(); sha = __import__("hashlib").sha256(data).hexdigest(); v = tmp_path / "vault/sha256" / sha[:2]; v.mkdir(parents=True); (v / sha).write_bytes(data)
+    r = tmp_path / "generations/g/records"; r.mkdir(parents=True)
+    (r / "derived_text.jsonl").write_text(json.dumps({"doc_id": "d", "source_copy_sha256": sha, "pages": [{"page": n, "method": "pdf_text", "char_count": 17} for n in (1, 2, 3)]}) + "\n", encoding="utf-8")
+    monkeypatch.setattr(spp, "ProcessPoolExecutor", lambda n: contextlib.nullcontext(type("Here", (), {"map": staticmethod(lambda fn, jobs, chunksize: map(fn, jobs))})))
+    spp.main(tmp_path, "g", tmp_path / "out.json", 1)
+    assert json.loads((tmp_path / "out.json").read_text())["documents"] == [{"doc_id": "d", "sha256": sha, "pages": [1], "visible_text_pages": [3]}]
+    assert b == (b[0], None) and b[0] < spp.COVER
+    assert c[0] > spp.COVER and c[1] == 0.0      # a watermark behind printed text: listed apart, not counted

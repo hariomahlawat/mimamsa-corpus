@@ -59,8 +59,10 @@ public static class SourceCompleteness
     /// restricted page.
     public const string NotVerifiedCitationQualifier = " [completeness not verified]";
     public const string NotVerifiedNotice = "Completeness of this copy not verified: quotations are exact from the held copy; nothing about the whole document is inferred from it.";
-    /// The same for a copy with AI-transcribed pages: their words are not claimed to be exact.
-    public const string NotVerifiedTranscribedNotice = "Completeness of this copy not verified. Pages marked as AI transcriptions are not the exact printed text: read their original page image. Nothing about the whole document is inferred from this copy.";
+    /// The same for a copy with pages read from their picture, by an AI or a scanner: their words are not claimed to be exact.
+    public const string NotVerifiedReadNotice = "Completeness of this copy not verified. Pages marked as AI transcription or scanner text may differ from the printed page: read their original page image. Nothing about the whole document is inferred from this copy.";
+    /// A page notice that says the text is a scanner's reading of the page picture (same tool; ui.js reads the same words).
+    public static bool SaysScannerText(string notice) => notice.StartsWith("Unverified scanner text (OCR).", StringComparison.Ordinal);
     public const string AiTranscriptionMethod = "ai_transcription";
     /// A page notice that says the text is an AI transcription (tools/quotation/add_transcription_notices.py; ui.js reads the same words).
     public static bool SaysAiTranscribed(string notice) => notice.StartsWith("Unverified AI transcription.", StringComparison.Ordinal) || notice.StartsWith("AI transcription, ", StringComparison.Ordinal);
@@ -111,7 +113,7 @@ public static class SourceCompleteness
 
     /// The discovery-only notice for `d` (incomplete at source, or completeness not established), or null.
     public static string? DiscoveryNotice(DocumentRecord d) => d.SourceIncomplete ? Notice : d.DiscoveryOnly ? NotEstablishedNotice
-        : d.CompletenessNotVerified ? d.PageNotices.Keys.Any(d.AiTranscribed) ? NotVerifiedTranscribedNotice : NotVerifiedNotice : null;
+        : d.CompletenessNotVerified ? d.PageNotices.Keys.Any(p => d.AiTranscribed(p) || d.ScannerText(p)) ? NotVerifiedReadNotice : NotVerifiedNotice : null;
 
     /// The outcomes-withheld notice for `d`, or null when whole-work inference is permitted.
     public static string? OutcomesWithheldNotice(DocumentRecord d) =>

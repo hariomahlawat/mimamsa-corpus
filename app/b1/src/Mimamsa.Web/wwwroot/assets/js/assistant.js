@@ -5,7 +5,7 @@
 // quotation). Model selection and "possibly contrary" labels are the local model's suggestions, never verification.
 // State lives only in this module's memory: nothing (no question text) is written to storage.
 import { api, state as apiState } from "./api.js";
-import { h, append, clear, toast, aiTranscribed, typeLabel, fmtDate } from "./ui.js";
+import { h, append, clear, toast, aiTranscribed, scannerText, typeLabel, fmtDate } from "./ui.js";
 const add = (el, ...k) => append(el, k);
 
 const STAGES = [["plan", "Plan searches"], ["search", "Search the library"], ["select", "Select passages"], ["match", "Text-match to pages"], ["deliver", "Re-check and deliver"]];
@@ -320,7 +320,7 @@ function group(title, list, cls) {
 }
 function item(e) {
   const flags = [
-    e.kind === "quotation" ? h("span.chip.chip-quotation", { title: aiTranscribed(e.page_notices) ? "Exact words of an AI transcription of the page: check them against the page image" : "Issued by the claim verifier as an exact quotation of the served page" }, aiTranscribed(e.page_notices) ? "Quotation from transcription" : "Quotation") : null,
+    e.kind === "quotation" ? h("span.chip.chip-quotation", { title: aiTranscribed(e.page_notices) ? "Exact words of an AI transcription of the page: check them against the page image" : scannerText(e.page_notices) ? "Exact words of a scanner's reading of the page: check them against the page image" : "Issued by the claim verifier as an exact quotation of the served page" }, aiTranscribed(e.page_notices) ? "Quotation from transcription" : scannerText(e.page_notices) ? "Quotation from scanner text" : "Quotation") : null,
     e.completeness_not_verified ? h("span.chip", { title: "Quoted from a copy whose completeness has not been verified: text may be missing elsewhere in the document." }, "Completeness not verified") : null,
     e.page_restricted ? h("span.chip.chip-warning", { title: "This page has a recorded text defect, or its text has not been checked: read the original page." }, "Not for quotation") : null,
     ...(e.page_notices || []).map((n) => h("span.chip.chip-warning.ask-page-notice", { title: "About this page of the held copy" }, n)),

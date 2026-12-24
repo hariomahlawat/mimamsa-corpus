@@ -608,7 +608,7 @@ public static partial class Api
             text_reliability = TextReliabilityDto(d),
             corpus_status = d.CorpusStatus, corpus_status_note = d.CorpusStatusNote, corpus_status_as_of = d.CorpusStatusAsOf,
             corpus_status_label = "Corpus status (display-only summary from the crawler metadata; not legal applicability)",
-            text_method = d.TextMethod, ai_transcribed_pages = d.PageNotices.Keys.Count(d.AiTranscribed), ocr_confidence = d.OcrConfidence, quoting_permitted = d.QuotingPermitted, text_binding = d.TextBinding,
+            text_method = d.TextMethod, ai_transcribed_pages = d.PageNotices.Keys.Count(d.AiTranscribed), scanner_text_pages = d.PageNotices.Keys.Count(d.ScannerText), ocr_confidence = d.OcrConfidence, quoting_permitted = d.QuotingPermitted, text_binding = d.TextBinding,
             // V3A-03: completeness projected with the quotation and inference decisions it drives
             source_completeness = CompletenessDto(d, s, ctx),
             copy = new { sha256 = d.CopySha, bytes = d.CopyBytes, page_count = d.PageCount, completeness = d.Completeness,

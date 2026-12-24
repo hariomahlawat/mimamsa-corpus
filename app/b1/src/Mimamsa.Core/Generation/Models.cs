@@ -160,8 +160,10 @@ public sealed class DocumentRecord
     /// The served text of this page was read from the page image by an AI model: it is not the text printed in the file, whatever
     /// method the file's own text has.
     public bool AiTranscribed(int page) => PageNotices.TryGetValue(page, out var l) && l.Any(SourceCompleteness.SaysAiTranscribed);
-    /// How the text shown for the page was obtained.
-    public string MethodShown(PageText p) => AiTranscribed(p.Page) ? SourceCompleteness.AiTranscriptionMethod : p.Method;
+    /// The served text of this page is a scanner's reading of its picture, also where the file carries it as its own text.
+    public bool ScannerText(int page) => PageNotices.TryGetValue(page, out var l) && l.Any(SourceCompleteness.SaysScannerText);
+    /// How the text shown for the page was obtained. For display only: search and quotation follow PageText.Method and the register.
+    public string MethodShown(PageText p) => AiTranscribed(p.Page) ? SourceCompleteness.AiTranscriptionMethod : ScannerText(p.Page) ? "ocr" : p.Method;
     /// The page has a withheld passage (shown with SourceCompleteness.PassageWithheldNotice when a quote touches it).
     public bool PageHasWithheldPassage(int page) => RestrictedPassages.ContainsKey(page);
     /// Text of `page` fit to offer as a quotation: `text` (the page text, or an excerpt of it) with every restricted span
