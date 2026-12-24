@@ -292,9 +292,9 @@ def signed(tmp_path):
     """A site with real, throwaway keys: its trust list and one signed exclusion update in force."""
     pytest.importorskip("jsonschema")
     ed = pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
-    sys.path[:0] = [str(REPO / "app" / "contract")]
+    sys.path[:0] = [str(REPO / "app" / "importer"), str(REPO / "app" / "contract")]
     from cryptography.hazmat.primitives import serialization as ser
-    k = {n: ed.Ed25519PrivateKey.from_private_bytes(sha(n.encode()).encode()[:32]) for n in ("reg1", "reg2", "list1", "list2")}
+    k = {n: ed.Ed25519PrivateKey.from_private_bytes(sha(n.encode()).encode()[:32]) for n in ("reg1", "reg2", "list1", "list2", "reg3")}
     raw = {n: x.public_key().public_bytes(ser.Encoding.Raw, ser.PublicFormat.Raw) for n, x in k.items()}
 
     def trust(seq, *names, revoked=()):
@@ -331,20 +331,32 @@ def held(tmp_path, monkeypatch):
                 raise ValueError("BAD_SIGNATURE")
     monkeypatch.setattr(ex, "ExclusionStore", Store)
 
+    corpus = tmp_path / "corpus.json"
+    corpus.write_bytes(trust(5, "reg3"))
+
     def run(folder, capsys):
-        monkeypatch.setattr(sys, "argv", ["x", "--src", str(REPO), "--libs", str(tmp_path), "--site", str(s), "--update", str(folder), "--mode", "development"])
+        monkeypatch.setattr(sys, "argv", ["x", "--src", str(REPO), "--libs", str(tmp_path), "--site", str(s), "--update", str(folder), "--corpus", str(corpus), "--mode", "development"])
         code = m.main()
         return code, json.loads(capsys.readouterr().out)
-    return SimpleNamespace(raw=raw, trust=trust, offer=offer, run=run, place=s / "trust" / "TRUST_LIST.json")
+    return SimpleNamespace(raw=raw, trust=trust, offer=offer, run=run, site=s, place=s / "trust" / "TRUST_LIST.json")
 
 
 def test_a_lost_key_is_replaced_by_the_owners_next_list(held, capsys):
     new = held.trust(2, "reg1", "reg2", "list1", "list2")
     code, out = held.run(held.offer(new, "list1"), capsys)
     assert code == 0 and held.place.read_bytes() == new and out["sha256"] == sha(new)
-    assert out["keys"] == {"register": sorted(sha(held.raw[n]) for n in ("reg1", "reg2")), "trust_list": sorted(sha(held.raw[n]) for n in ("list1", "list2"))}
+    assert out["keys"] == {"register": sorted(sha(held.raw[n]) for n in ("reg1", "reg2", "reg3")), "trust_list": sorted(sha(held.raw[n]) for n in ("list1", "list2"))}
     code, out = held.run(held.offer(new, "list1"), capsys)      # the step was interrupted and is repeated
     assert code == 0 and out["already"]
+
+
+def test_two_updates_at_once_do_not_undo_each_other(held, capsys, monkeypatch):
+    from mimamsa_importer import siteops
+    monkeypatch.setattr(siteops, "TIMEOUT_SECONDS", 0.1)
+    before = held.place.read_bytes()
+    with siteops.site_lock(held.site):
+        code, out = held.run(held.offer(held.trust(2, "reg1", "list1"), "list1"), capsys)
+    assert code == 2 and "Contended" in out["message"] and held.place.read_bytes() == before
 
 
 @pytest.mark.parametrize("seq, names, revoked, by, why", [
