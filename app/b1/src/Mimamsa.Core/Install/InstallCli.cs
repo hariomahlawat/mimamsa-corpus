@@ -276,9 +276,7 @@ public static class InstallCli
         InstalledModel? ModelFor(string sha)
         {
             if (model is not null || a["meaning-model"] is not { } dir || MeaningModel is null) return model?.Embedder.ModelSha256 == sha ? model : null;
-            try { return model = new InstalledModel("provision-meaning", MeaningModel(dir, sha)); }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or TypeInitializationException or DllNotFoundException)
-            { log?.Invoke($"stage: the meaning model is not usable ({e.GetType().Name}: {e.Message})"); return null; }
+            return model = OpenMeaningModel(MeaningModel, dir, sha, log);
         }
         using var opened = new Closer(() => (model?.Embedder as IDisposable)?.Dispose());
         var rep = await GenerationStaging.VerifyAndStageAsync(site, gen, loader, textDir, contracts, log, production: !a.Flag("development"), models: ModelFor,
@@ -296,6 +294,14 @@ public static class InstallCli
         };
         stdout.WriteLine(Result(rep.Ok, rep.Ok ? "STAGED" : "STAGING_REFUSED", "stage", o));
         return rep.Ok ? 0 : 2;
+    }
+    /// The model of an accelerator, or null with the reason logged. Whatever the runtime throws counts (this assembly does not know the
+    /// model runtime's own exception types): a model that cannot be opened costs the search by meaning, never the release.
+    public static InstalledModel? OpenMeaningModel(Func<string, string, ComponentVerification.IPassageEmbedder> open, string dir, string sha, Action<string>? log)
+    {
+        try { return new InstalledModel("provision-meaning", open(dir, sha)); }
+        catch (Exception e) when (e is not (OutOfMemoryException or OperationCanceledException))
+        { log?.Invoke($"stage: the meaning model is not usable ({e.GetType().Name}: {e.Message}); provisions will be found by words"); return null; }
     }
     sealed class Closer(Action close) : IDisposable { public void Dispose() => close(); }
 }
