@@ -47,3 +47,22 @@ Opus's message crossed with the first amendment. The candidate is now 0ce27dbf a
 - Marks 4 to 10 stand as amended.
 
 **Prepared before the candidate was served:** all 80 used questions have undated facts or facts after 1 July 2024, so marks 7 and 8 apply to all of them (at most 8 questions with an old-Act passage in the main list). They cannot show the gain on older cases; only step 2 can. My own list of printed provisions, made from the held text: old Code 484 plus lettered sections, Evidence Act 167 plus 19 lettered, BNS 358, BSA 170, Pension Regulations Part II 105. The candidate is measured against this list, not against its own count.
+
+## Step 1 result: NOT PASSED (64c2cb1a, 24 December 2026)
+By script and by reading; AI judgement, not legal review.
+
+| Mark | Result |
+| --- | --- |
+| 1 open by number | met: old Code 534 of 534, Evidence Act 182 of 186, Pension Regulations Part II 105 of 105, Private Property Rules 33 of 34, BNS 357 of 358, BSA 170 of 170, Entitlement Rules 2008 14 of 14. The opening words stand on the named page in every case |
+| 2 clean units | no fault found, reading incomplete: no second heading found by script in any of the 1,395 opened provisions; 30 read, not 100. All 16 changed units: their beginnings and ends read, each now stops before the next number |
+| 3 other documents | by Opus's list only (5,240 units the same) |
+| **4 critical provisions** | **not met: 49, now 51** |
+| 5 and 8 old Acts in the main list | met: 3 of 80 questions |
+| 6 vectors | met: all 15,522 kept byte for byte, own check |
+| **7 none lost** | **not met: 2 lost** |
+| 9 repealed label | met on all provision pages and on the passage read in an answer |
+| 10 old links | numbers met by Opus's check; task pages, relations and saved links not checked |
+
+**The two losses.** Both come from the Pension Regulations, not from the old Acts. An officer asking about a company job after retirement lost Regulation 341 (the President's permission) to a regulation about a declaration form. A discharge question lost Regulation 168 (the certificate must not mention the disease); one of the two pension regulations that came in concerns commutation and does not help. The answer key holds no pension regulations of Part II, so it cannot credit them; reading the two cases, the losses are still real. 12 of 36 changed questions changed although no passage of a repaired document came in.
+
+**Decision:** not adopted, no exception recommended, no step 2. The marks stay. The old Acts and the pension regulations may be brought separately, each against the same marks.
