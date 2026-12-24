@@ -90,3 +90,25 @@ SHA-256, first 16 characters:
 - **Same vectors, same answers (Opus's check):** 10 of 10 seen questions equal in every field except ids and timings.
 - **The other remedy failed:** batched vectors built again from empty matched the evaluated ones for only 208 of the first 5,040 texts (Opus). The evaluated file cannot be reproduced, so this comparison is needed.
 - **Time to answer is not reported:** the computer is short of memory with both arms running.
+
+## Addendum 4, 24 December: a fault in the scoring script, found after asking and before any reading
+
+All 160 answers were received without error. The first scoring reported one loss (question d1, Regulations para 393). Checking it by eye showed a script fault.
+
+- **Fault:** the script could match one passage to several places in the print where the wording repeats. One short Army Act passage was credited with sections 40 to 58. Para 393 was never shown by either arm.
+- **Correction:** each word of a passage may match one place only, in order. On 300 cut-out stretches of print the corrected script was exact 297 times. New provs.py: a601b7ad59bbe8dd. No test, limit, key or answer was changed.
+- **Second method, sharing no matching code:** strings of 8 words found only in the key provision. It gives the same totals, the same 7 gains and no complete loss.
+
+| | First script | Corrected |
+| --- | --- | --- |
+| Critical provisions in the main list, B / S (of 150) | 53 / 58 | 48 / 53 |
+| First six, B / S | 46 / 50 | 42 / 46 |
+| Anywhere, B / S | 57 / 63 | 51 / 58 |
+| Lost / gained | 1 / 7 | 0 / 7 |
+| Condition 1 | +3.3 points, −1.3 to +8.0 | +3.3 points, −1.3 to +8.0: met |
+| Condition 2 | +2.7 points | +2.7 points: met |
+| Condition 4 | 1.050; changed questions 1.000 | the same: met |
+
+**Test 1 is recorded as NOT PASSED, although the corrected script finds no loss.** Looking for the exact critical words, not only the provision, shows one real loss. For question a10, S still shows section 30 of the Tribunal Act but stops before the ninety-day limit for appeal, which writer and marker both called critical. By the same check S gains four critical limbs. The correction would turn a fail into a pass, so the stricter reading is taken. Adoption needs the owner's explicit exception.
+
+**Both arms miss most of what matters.** B shows 51 of the 150 critical provisions, S 58. That is a finding about the search itself, not about the vectors.
