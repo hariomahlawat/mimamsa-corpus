@@ -25,6 +25,7 @@ param(
     [string[]] $CorpusMedia = @(),
     [string] $BaseCorpusMedia = '',
     [string] $ExclusionMedia = '',
+    [string] $InstallSheet = '',
     [int] $Port = 8080,
     [switch] $AcceptDevelopmentBuild
 )
@@ -252,6 +253,65 @@ function Invoke-Change([string]$cmd, [string]$to) {
     if ($r.Code -ne 0 -and $from) { Set-RegisterFor $from }
     $r
 }
+# ---- the owner's installation sheet (docs/release/INSTALLATION_SHEET.md): reaches the installer by another route than the media and names
+# the bundle, the first exclusion media and every signing key by purpose. Its values are kept beside the program files (administrators
+# only), never in config\, which a restore replaces with the backup's copy.
+$SheetNames = @('site', 'bundle', 'exclusion.TRUST_LIST.json', 'exclusion.u.json', 'exclusion.u.sig', 'key.register', 'key.release', 'key.trust_list')
+function Sheet-Record { Join-Path $InstallRoot 'installation-sheet.json' }
+function Read-Sheet([string]$file) {
+    $lines = @([IO.File]::ReadAllLines($file) | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
+    if (-not $lines.Count -or $lines[0] -cne 'MIMAMSA INSTALLATION SHEET 1') { throw "SHEET_FORMAT: the first line must be MIMAMSA INSTALLATION SHEET 1" }
+    $v = [ordered]@{}
+    foreach ($l in @($lines | Select-Object -Skip 1)) {
+        if ($l -notmatch '^([A-Za-z_.]+)\s*=\s*(.+)$') { throw "SHEET_FORMAT: a line is not 'name = value'" }
+        $n = $Matches[1]; $x = $Matches[2]
+        if ($SheetNames -cnotcontains $n) { throw "SHEET_FORMAT: unknown entry '$n'" }
+        if ($v.Contains($n)) { throw "SHEET_FORMAT: '$n' is written twice" }
+        if ($n -eq 'site') { if ($x -cnotin @('production', 'development')) { throw "SHEET_FORMAT: site must be production or development" }; $v[$n] = $x; continue }
+        # the values are copied from paper: spaces between groups and capital letters are allowed, a shortened value is not
+        $h = @($x -split ',' | ForEach-Object { ($_ -replace '\s', '').ToLowerInvariant() })
+        if (@($h | Where-Object { $_ -cnotmatch '^[0-9a-f]{64}$' }).Count) { throw "SHEET_VALUE: '$n' must be 64 characters 0-9 a-f" }
+        if ($n -notlike 'key.*' -and $h.Count -ne 1) { throw "SHEET_VALUE: '$n' takes one value" }
+        $v[$n] = if ($n -like 'key.*') { ,@($h | Sort-Object -Unique) } else { $h[0] }
+    }
+    $missing = @($SheetNames | Where-Object { -not $v.Contains($_) })
+    if ($missing.Count) { throw "SHEET_INCOMPLETE: missing $($missing -join ', ')" }
+    [pscustomobject]$v
+}
+function Sheet-Keys($s) { (@('register', 'release', 'trust_list') | ForEach-Object { "$_=$(@($s."key.$_" | Sort-Object) -join ',')" }) -join ';' }
+function Full-Path([string]$p) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($p).TrimEnd('\') }
+function Is-Under([string]$p, [string]$root) { $root -and ((Full-Path $p) + '\').StartsWith((Full-Path $root) + '\', [StringComparison]::OrdinalIgnoreCase) }
+# Before any step that uses this bundle's files. No sheet: a development installation works as before. A site that was installed with a
+# sheet never goes on without one.
+function Assert-Sheet {
+    $rec = Sheet-Record; $kept = if (Test-Path -LiteralPath $rec) { Get-Content -Raw $rec | ConvertFrom-Json } else { $null }
+    if ($InstallSheet) {
+        foreach ($m in @($Bundle, $ExclusionMedia) + $CorpusMedia + @($BaseCorpusMedia, $BackupPath)) {
+            if ($m -and (Is-Under $InstallSheet $m)) { throw "SHEET_ON_MEDIA: the sheet must not come from the media it checks ($m). Type it from the owner's paper copy." }
+        }
+        $s = Read-Sheet $InstallSheet
+        if ($kept -and $kept.site -cne $s.site) { throw "SHEET_SITE_CHANGED: this site was installed as '$($kept.site)'; a site never changes its kind" }
+        if ($kept -and (Sheet-Keys $kept) -cne (Sheet-Keys $s)) { throw "SHEET_KEYS_CHANGED: the sheet names other signing keys than this site was installed with. Keys change only by an owner-signed trust-list update." }
+    } elseif ($kept) { $s = $kept }
+    elseif (-not $IsDev) { throw "SHEET_REQUIRED: a production-signed bundle is installed only with the owner's sheet (-InstallSheet)" }
+    else { $script:Sheet = $null; return }
+    if ($s.bundle -cne $script:BundleId) { throw "SHEET_BUNDLE: this bundle is not the one on the sheet (bundle $script:BundleId, sheet $($s.bundle)). Do not install from this copy." }
+    if (($s.site -ceq 'production') -eq $IsDev) { throw "SHEET_SITE: the sheet says a $($s.site) site, the bundle is signed $($Meta.signing.class). Nothing is installed." }
+    if ($s.site -ceq 'production') { throw "PRODUCTION_NOT_AVAILABLE: this Setup cannot install a production site yet (docs/release/R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md, part 3). Nothing is installed." }
+    if ($ExclusionMedia) {
+        foreach ($f in 'TRUST_LIST.json', 'u.json', 'u.sig') {
+            $p = Join-Path $ExclusionMedia $f
+            if (-not (Test-Path -LiteralPath $p)) { throw "SHEET_EXCLUSION: $f is missing from the exclusion media" }
+            if ((Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLowerInvariant() -cne $s."exclusion.$f") { throw "SHEET_EXCLUSION: $f is not the file on the sheet. Nothing is imported." }
+        }
+    }
+    $script:Sheet = $s
+}
+function Save-Sheet {
+    if (-not $script:Sheet) { return }
+    $rec = Sheet-Record; New-Item -ItemType Directory -Force (Split-Path $rec) | Out-Null
+    Write-Text "$rec.tmp" ($script:Sheet | Select-Object -Property $SheetNames | ConvertTo-Json -Depth 4); Move-Item -Force "$rec.tmp" $rec
+}
 # Corpus trust lists are archived by hash (config\trust-lists\<sha256>.json; backups carry config\, so a restore brings
 # back the lists later updates installed). Imports use the newest list by sequence among this bundle's and the archive's.
 function Save-TrustList([string]$file) {
@@ -426,6 +486,7 @@ function Step-Install {
     Assert-PayloadSpace
     $script:AppFromBundle = $true
     if (-not $PSCmdlet.ShouldProcess("$InstallRoot and $DataRoot", 'install Mimamsa (services, ACLs, firewall rule, database)')) { return }
+    Save-Sheet
     $roots = [ordered]@{ application = $AppDir }
     foreach ($k in 'site', 'text_store', 'search_index', 'vectors', 'uploads', 'config', 'backup', 'logs', 'import', 'scratch') { $roots[$k] = Join-Path $DataRoot $k }
     New-Item -ItemType Directory -Force $Cfg | Out-Null
@@ -538,6 +599,7 @@ function Import-Corpus([switch]$StageOnly, [string]$Release = (Corpus-Dir), [has
     $argv = @('-I', (Join-Path $AppDir 'setup\import_corpus.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
               '--site', $Site, '--release', $Release, '--trust', (Trust-List),
               '--register', (Register-ForRelease $Release), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
+    if ($script:Sheet) { Save-Sheet; $argv += @('--sheet', (Sheet-Record)) }   # the importer checks the lists it reads, key by key and by hash
     if ($StageOnly) { $argv += '--stage-only' }
     else {
         # first corpus on a new site: the register authority's initial exclusion media (signed exclusion channel)
@@ -834,6 +896,7 @@ $script:BundleId = if (Test-Path $sumsFile) { (Get-FileHash -Algorithm SHA256 $s
 if (-not $script:BundleId -and $Step -notin @('Status', 'Backup', 'VerifyBackup', 'Rollback', 'StartService', 'CreateAdmin')) {
     throw "-Step $Step needs the bundle media (this copy of setup has no SHA256SUMS): run it from the bundle"
 }
+if ($script:BundleId -and $Step -in @('Guided', 'InstallPrerequisites', 'Install', 'LoadCorpus', 'Restore', 'ApplyUpdate')) { Assert-Sheet }
 switch ($Step) {
     'Verify' { Step-Verify }
     'Prerequisites' { Step-Prerequisites | Out-Null }

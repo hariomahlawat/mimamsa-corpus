@@ -1,0 +1,219 @@
+"""The owner's installation sheet: Setup compares the bundle, the first exclusion media and the kind of site with it; the importer
+compares every key of the trust lists it reads. All keys, lists and sheets here are made up."""
+import hashlib
+import importlib.util
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+SETUP = REPO / "tools" / "release" / "offline_bundle" / "setup"
+HARNESS = REPO / "tests" / "fixtures" / "setup_sheet_harness.ps1"
+PS = shutil.which("powershell") or shutil.which("pwsh")
+windows = pytest.mark.skipif(sys.platform != "win32" or PS is None, reason="Windows Setup harness; needs Windows PowerShell")
+
+spec = importlib.util.spec_from_file_location("import_corpus", SETUP / "import_corpus.py")
+importer = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(importer)
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+REG, REL, LST, OTHER = (sha(x) for x in (b"register key", b"release key", b"list key", b"another key"))
+
+
+@pytest.fixture
+def site(tmp_path):
+    (tmp_path / "bundle").mkdir()
+    (tmp_path / "bundle" / "SHA256SUMS").write_bytes(b"sums\n")
+    (tmp_path / "media").mkdir()
+    for n in ("TRUST_LIST.json", "u.json", "u.sig"):
+        (tmp_path / "media" / n).write_bytes(n.encode())
+    return tmp_path
+
+
+def values(root, /, **change):
+    v = {"site": "development", "bundle": sha(b"sums\n"), **{f"exclusion.{n}": sha(n.encode()) for n in ("TRUST_LIST.json", "u.json", "u.sig")},
+         "key.register": REG, "key.release": REL, "key.trust_list": LST}
+    v.update({k.replace("__", "."): x for k, x in change.items()})
+    return v
+
+
+def write(site, v, name="sheet.txt", head="MIMAMSA INSTALLATION SHEET 1"):
+    p = site / name
+    p.write_text("\n".join(["# from paper", head, *(f"{k} = {x}" for k, x in v.items() if x is not None)]) + "\n", encoding="utf-8")
+    return p
+
+
+def setup(site, sheet=None, **kw):
+    a = [PS, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(HARNESS), "-Script", str(SETUP / "Mimamsa-Setup.ps1"), "-Root", str(site)]
+    if sheet:
+        a += ["-SheetFile", str(sheet)]
+    for k, x in kw.items():
+        a += [f"-{k}"] if x is True else [f"-{k}", str(x)]
+    p = subprocess.run(a, capture_output=True, text=True, timeout=120)
+    assert p.stdout.strip(), p.stderr
+    return p.stdout.strip().splitlines()[-1]
+
+
+@windows
+def test_a_development_bundle_without_a_sheet_goes_on_and_a_production_bundle_does_not(site):
+    assert setup(site) == "OK no sheet"
+    assert setup(site, Class="PRODUCTION").startswith("REFUSED SHEET_REQUIRED")
+
+
+@windows
+def test_a_matching_sheet_is_kept_and_binds_the_site(site):
+    grouped = values(site, bundle=" ".join(sha(b"sums\n").upper()[i:i + 8] for i in range(0, 64, 8)))      # as typed from paper
+    assert setup(site, write(site, grouped), Media=site / "media", Save=True) == "OK development"
+    kept = json.loads((site / "program" / "installation-sheet.json").read_text(encoding="utf-8"))
+    assert kept["bundle"] == sha(b"sums\n") and kept["key.register"] == [REG]
+    assert setup(site) == "OK development"      # a later step uses the kept sheet
+    assert setup(site, write(site, values(site, key__register=OTHER))).startswith("REFUSED SHEET_KEYS_CHANGED")
+    assert setup(site, write(site, values(site, site="production"))).startswith("REFUSED SHEET_SITE_CHANGED")
+    (site / "bundle" / "SHA256SUMS").write_bytes(b"other sums\n")      # another bundle needs its own sheet
+    assert setup(site).startswith("REFUSED SHEET_BUNDLE")
+    assert setup(site, write(site, values(site, bundle=sha(b"other sums\n")))) == "OK development"
+
+
+@windows
+@pytest.mark.parametrize("name", ["TRUST_LIST.json", "u.json", "u.sig"])
+def test_other_exclusion_media_are_refused(site, name):
+    (site / "media" / name).write_bytes(b"changed")
+    assert setup(site, write(site, values(site)), Media=site / "media").startswith(f"REFUSED SHEET_EXCLUSION: {name}")
+    (site / "media" / name).unlink()
+    assert setup(site, write(site, values(site)), Media=site / "media").startswith(f"REFUSED SHEET_EXCLUSION: {name} is missing")
+
+
+@windows
+@pytest.mark.parametrize("change, code", [
+    ({"bundle": OTHER}, "SHEET_BUNDLE"), ({"bundle": OTHER[:40]}, "SHEET_VALUE"), ({"key__release": REL[:-1] + "g"}, "SHEET_VALUE"),
+    ({"bundle": f"{sha(b'x')}, {sha(b'y')}"}, "SHEET_VALUE"), ({"key__trust_list": None}, "SHEET_INCOMPLETE"), ({"site": "pilot"}, "SHEET_FORMAT"),
+    ({"key__model": OTHER}, "SHEET_FORMAT"), ({"site": "production"}, "SHEET_SITE")])
+def test_a_faulty_or_differing_sheet_stops_setup(site, change, code):
+    assert setup(site, write(site, values(site, **change))).startswith(f"REFUSED {code}")
+    assert not (site / "program").exists()
+
+
+@windows
+def test_a_sheet_never_turns_one_kind_of_site_into_the_other(site):
+    assert setup(site, write(site, values(site)), Class="PRODUCTION").startswith("REFUSED SHEET_SITE")
+    assert setup(site, write(site, values(site, site="production")), Class="PRODUCTION").startswith("REFUSED PRODUCTION_NOT_AVAILABLE")
+
+
+@windows
+def test_a_sheet_on_the_media_it_checks_is_refused(site):
+    for folder in ("bundle", "media"):
+        assert setup(site, write(site, values(site), f"{folder}/sheet.txt"), Media=site / "media").startswith("REFUSED SHEET_ON_MEDIA")
+    (site / "saved").mkdir()
+    assert setup(site, write(site, values(site), "saved/sheet.txt"), Backup=site / "saved").startswith("REFUSED SHEET_ON_MEDIA")
+
+
+def key(raw, *purposes, revoked=False):
+    return SimpleNamespace(raw=raw, purposes=frozenset(purposes), revoked=revoked, holder="OWNER", key_id="x")
+
+
+@pytest.mark.parametrize("keys, fits", [
+    ([key(b"register key", "register")], True),
+    ([key(b"another key", "register")], False),
+    ([key(b"register key", "register", "release")], False),      # a register key never vouches for a release
+    ([key(b"register key", "register"), key(b"another key", "trust_list")], False),
+    ([key(b"register key", "register"), key(b"another key", "register", revoked=True)], True)])
+def test_every_usable_key_is_on_the_sheet_for_every_purpose(keys, fits):
+    sheet = {"key.register": [REG], "key.release": [REL], "key.trust_list": [LST], "exclusion.TRUST_LIST.json": sha(b"list")}
+    assert (importer.check_list(sheet, b"list", SimpleNamespace(keys=keys), "the list") is None) is fits
+
+
+def test_the_right_keys_in_another_list_are_not_enough():
+    sheet = {"key.register": [REG], "exclusion.TRUST_LIST.json": sha(b"list")}
+    t = SimpleNamespace(keys=[key(b"register key", "register")])
+    assert importer.check_list(sheet, b"list", t, "x", "exclusion.TRUST_LIST.json") is None
+    assert "is not the file" in importer.check_list(sheet, b"list with a raised sequence", t, "x", "exclusion.TRUST_LIST.json")
+
+
+def lists(site, **purposes):
+    def entry(raw, ps, revoked=False):
+        return {"public_key_hex": raw.hex(), "purposes": ps, "revoked": revoked}
+    (site / "media" / "TRUST_LIST.json").write_text(json.dumps({"keys": [entry(b"register key", ["register"]), entry(b"list key", purposes.get("last", ["trust_list"])),
+                                                                         entry(b"another key", ["register"], True)]}))
+    t = site / "bundle" / "corpus" / "trust"
+    t.mkdir(parents=True)
+    (t / "trust_list.json").write_text(json.dumps({"keys": [entry(b"release key", ["release"])]}))
+
+
+def make(site, out, kind="development"):
+    return subprocess.run([sys.executable, "-I", str(REPO / "tools" / "release" / "make_installation_sheet.py"), "--bundle", str(site / "bundle"),
+                           "--exclusion-media", str(site / "media"), "--site", kind, "--out", str(out)], capture_output=True, text=True)
+
+
+@windows
+def test_the_sheet_the_tool_makes_is_the_one_setup_accepts(site):
+    lists(site)
+    assert make(site, site / "s.txt").returncode == 0
+    text = (site / "s.txt").read_text(encoding="utf-8")
+    assert f"key.register = {REG}\n" in text and OTHER not in text
+    assert setup(site, site / "s.txt", Media=site / "media") == "OK development"
+
+
+def test_the_tool_refuses_media_without_a_trust_list_key_and_a_sheet_on_the_media(site):
+    lists(site, last=["register"])
+    assert "KEY_MISSING" in make(site, site / "s.txt").stderr
+    assert "SHEET_ON_MEDIA" in make(site, site / "media" / "s.txt").stderr
+    assert not (site / "s.txt").exists()
+
+
+@windows
+@pytest.mark.parametrize("change, says", [(None, "Checked: 2 files"), ("changed", "STOP"), ("extra", "STOP"), ("missing", "STOP")])
+def test_the_commands_printed_for_the_installer_find_every_difference(site, change, says):
+    """The commands are taken from the page itself, as the installer types them."""
+    b = site / "bundle"
+    (b / "setup").mkdir()
+    (b / "setup" / "a b.ps1").write_bytes(b"1")
+    (b / "x.txt").write_bytes(b"2")
+    (b / "SHA256SUMS").write_bytes(f"{sha(b'1')} *setup/a b.ps1\n{sha(b'2')} *x.txt\n".encode())
+    if change == "changed":
+        (b / "setup" / "a b.ps1").write_bytes(b"3")
+    elif change == "extra":
+        (b / "setup" / "version.dll").write_bytes(b"4")
+    elif change == "missing":
+        (b / "x.txt").unlink()
+    page = (REPO / "docs" / "release" / "INSTALLATION_SHEET.md").read_text(encoding="utf-8")
+    code = "\n".join(part.split("```")[0] for part in page.split("```powershell\n")[1:]).replace(r"'D:\bundle'", f"'{b}'")
+    p = subprocess.run([PS, "-NoProfile", "-Command", code], capture_output=True, text=True, timeout=120)
+    out = p.stdout.split()
+    assert out[0].lower() == sha((b / "SHA256SUMS").read_bytes()) and says in p.stdout, p.stdout + p.stderr
+
+
+@pytest.mark.parametrize("wrong", ["key.release", "exclusion.TRUST_LIST.json", "key.register", "exclusion.u.sig"])
+def test_the_importer_stops_before_it_touches_the_site(tmp_path, wrong):
+    """The real importer with real trust lists: refused on each difference, and nothing is written to the site."""
+    pytest.importorskip("jsonschema")
+    pytest.importorskip("cryptography")
+    def trust_list(raw, purpose):
+        return json.dumps({"contract_version": "1.0.0", "record_kind": "trust_list", "sequence": 1, "issued_at": "2026-12-24T00:00:00Z",
+                           "keys": [{"key_id": "dev-" + sha(raw), "public_key_hex": raw.hex(), "holder": "DEVELOPMENT", "purposes": [purpose],
+                                     "valid_until": None, "revoked": False}]}).encode()
+    a, b = bytes(range(32)), bytes(range(32, 64))
+    files = {"TRUST_LIST.json": trust_list(a, "register"), "u.json": b"{}", "u.sig": b"s"}
+    media = tmp_path / "media"
+    media.mkdir()
+    for n, d in files.items():
+        (media / n).write_bytes(d)
+    (tmp_path / "trust.json").write_bytes(trust_list(b, "release"))
+    sheet = {**{"exclusion." + n: sha(d) for n, d in files.items()}, "key.register": [sha(a)], "key.release": [sha(b)], "key.trust_list": [LST]}
+    sheet[wrong] = [OTHER] if wrong.startswith("key") else OTHER
+    (tmp_path / "sheet.json").write_text(json.dumps(sheet))
+    (tmp_path / "site").mkdir()
+    p = subprocess.run([sys.executable, str(SETUP / "import_corpus.py"), "--src", str(REPO), "--libs", str(tmp_path), "--site", str(tmp_path / "site"),
+                        "--release", str(tmp_path), "--trust", str(tmp_path / "trust.json"), "--register", str(tmp_path / "r.json"),
+                        "--work", str(tmp_path / "work"), "--mode", "development", "--exclusion-media", str(media), "--sheet", str(tmp_path / "sheet.json")],
+                       capture_output=True, text=True, timeout=120)
+    assert p.returncode == 2 and json.loads(p.stdout.splitlines()[-1])["code"] == "SHEET_MISMATCH", p.stdout + p.stderr
+    assert not list((tmp_path / "site").iterdir())

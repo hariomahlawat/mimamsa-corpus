@@ -1,0 +1,68 @@
+# The owner's installation sheet
+
+**Status:** built for review, 24 December 2026: parts 1 and 2 of the [production installation proposal](R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md).
+Setup still installs development sites only. Signing and production activation are on hold.
+
+**Why.** The installation media vouch for themselves: whoever can change a trust list can also change Setup and the list of checksums.
+The sheet comes to the installer by another route, on paper, and says what the media must be. **It never travels with the media.**
+
+## What it holds
+```
+MIMAMSA INSTALLATION SHEET 1
+site = development
+bundle = <SHA-256 of the bundle's SHA256SUMS>
+exclusion.TRUST_LIST.json = <SHA-256>
+exclusion.u.json = <SHA-256>
+exclusion.u.sig = <SHA-256>
+key.register = <SHA-256 of the raw public key>
+key.release = <SHA-256 of the raw public key>
+key.trust_list = <SHA-256 of the raw public key>
+```
+Every line is needed. More than one key for a purpose: separate them with commas. Spaces between groups and capital letters are allowed.
+
+**The owner makes it** with `tools/release/make_installation_sheet.py`, on a computer where the bundle and the exclusion media are known to be
+right, and compares each key with the owner's own record of it. The tool can only repeat what the media say.
+
+## Before starting Setup
+The installer opens Windows PowerShell and types these commands **from the paper copy of this page**, not from the media. `$b` is the bundle's folder.
+Nothing on the media runs.
+
+```powershell
+$b = 'D:\bundle'
+(Get-FileHash -Algorithm SHA256 "$b\SHA256SUMS").Hash
+```
+This must be the `bundle` value on the sheet. Then every file, with nothing missing, changed or added:
+
+```powershell
+$want = @{}; Get-Content "$b\SHA256SUMS" | Where-Object { $_ } | ForEach-Object { $want[$_.Substring(66)] = $_.Substring(0, 64) }
+$have = @{}; Get-ChildItem $b -Recurse -File -Force | ForEach-Object { $have[$_.FullName.Substring($b.TrimEnd('\').Length + 1).Replace('\', '/')] = $_.FullName }
+$bad = @($have.Keys | Where-Object { $_ -ne 'SHA256SUMS' -and -not $want.ContainsKey($_) }) + @($want.Keys | Where-Object { -not $have.ContainsKey($_) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $have[$_]).Hash -ne $want[$_] })
+if ($bad.Count) { 'STOP: do not start Setup'; $bad } else { "Checked: $($want.Count) files" }
+```
+**Stop unless both agree.** Setup repeats both checks, but a changed Setup could skip them. That is why they are done first.
+
+## What Setup does with it
+Type the sheet into a text file on the computer, outside the media, and pass it with the exclusion media:
+`Setup.cmd -Step Install -InstallSheet C:\sheet.txt -ExclusionMedia E:\exclusion -AcceptDevelopmentBuild`
+
+| Difference | Result |
+| --- | --- |
+| Another bundle, or a site of another kind than the bundle's signature allows | Setup stops before it changes anything |
+| Another file in the exclusion media, even if signed with the right key | Setup stops; the importer compares again, on the bytes it uses |
+| A trust list with a usable key, or a purpose of a key, that is not on the sheet | the import is refused; nothing is imported. The key's holder and name play no part |
+| The sheet lies on the media, or in the backup, that it checks | refused |
+| A missing, repeated, shortened or unknown entry | refused |
+| `site = production` | refused until part 3 is built |
+
+- Setup keeps the values beside the program files, where only administrators write, not in the data folder: a restore replaces that folder with
+  the backup's copy. Every later step compares with them again.
+- **An update** is another bundle, so it needs its own sheet. Its keys must be the ones the site was installed with.
+- **A restore on a new computer** needs the sheet again. The exclusion trust list in the backup must be the very file on the sheet. If the owner
+  has replaced that list since, the owner issues a sheet that names the present one.
+- A development installation without a sheet works as before, unless the site was once installed with one. A production-signed bundle needs a sheet.
+
+**Stricter than the proposal:** the proposal would also accept a restored trust list that follows from the one on the sheet through signed updates.
+Asking for a new sheet is simpler and leaves nothing to judge on site.
+
+**What it does not do.** It does not protect against a wrong sheet, or against someone who already administers the computer. A bundle was
+never signed as a whole; its identity is the value on the sheet.
