@@ -1,7 +1,8 @@
 # Production installation mode: proposal for review
 
 **Status:** PROPOSED, 24 December 2026. Nothing here is built or switched on. Signing and production activation are on HOLD.
-It touches release security, so Codex reviews it before any code is written.
+It touches release security, so Codex reviews it before any code is written. Revised the same day after an independent review found
+two ways past the first version: the checker travelled with what it checks, and a broken signature could fall back to development.
 
 ## The problem
 **No production site can be installed today.** Every site made by Setup is a development site, a pilot included. A development
@@ -23,43 +24,63 @@ signs. An independent check on 24 December changed two fields, the holder and th
 production mode. The trust list for the library is carried in the bundle in the same way. This takes a deliberate act and a
 signature by the relabelled key. It is not an accident, but nothing on the site would notice it.
 
+**The checker travels with what it checks.** Setup and its list of checksums (`SHA256SUMS`) are in the bundle, and that list is not
+signed. Whoever can change the trust list can also change Setup so that it skips a comparison. Setup also reads the signing class
+from `BUNDLE.json` as written there, without verifying a signature.
+
 ## Proposal
 
-### 1. The owner's fingerprints come by a separate route
-- Setup takes two values, typed by the installer: the fingerprint of the **register** key and of the **library release** key. The
-  owner hands them over on paper or by another route, never on the installation media.
-- Setup compares them with the raw public keys in the two trust lists before anything is imported. A missing or different value stops
-  the installation. The key's holder and name play no part in the comparison.
-- Every usable key in a trust list must be named by the owner, or it is refused, `trust_list` keys included.
-- The accepted fingerprints are written to the installation record with the date, and checked again on restore and update. A later
-  change of key is accepted only through the existing owner-signed trust-list update.
+### 1. The bundle is checked before anything in it runs
+- The owner gives the installer one sheet by a separate route, on paper, never on the installation media. It holds the SHA-256 of
+  the bundle's `SHA256SUMS`, the fingerprints in part 2 and the kind of site to install.
+- The installer computes that SHA-256 with Windows' own tool (`certutil -hashfile` or `Get-FileHash`) and compares it with the sheet
+  **before** starting Setup. A difference ends the installation. This is a written step for a person; Setup cannot do it for itself.
+- `SHA256SUMS` covers every other file, Setup included. Setup cannot be trusted to check itself, so the instructions also check
+  Setup's own files against the list with the same Windows tool.
 
-This part is useful alone. A pilot could require it **even as a development site**, and it would then refuse the DQ-1 test list.
+### 2. The owner's key fingerprints come by the same sheet
+- Setup asks for the fingerprint of each key **by purpose**: register, library release and trust-list update. It compares the whole
+  64-character value for that purpose with the raw public key. A register fingerprint never vouches for a release key.
+- The key's holder and name play no part. Every usable key and every purpose it claims must be on the sheet, or the trust list is
+  refused. Nothing has been imported at that point.
+- The accepted fingerprints are written to the installation record with the date and checked on every update. A later change of key
+  is accepted only through the existing owner-signed trust-list update.
+- **A restore on a new computer asks for the fingerprints again.** Those in the backup are compared with the sheet, never used in
+  place of it.
+- **The trust list needs a `trust_list` key.** The prepared exclusion request has only a register key. A site installed with it could
+  never accept a replacement if that key were lost. The owner's request must add one, held separately.
 
-### 2. Production mode is one decision, made once
-- The mode follows the bundle's **verified** signature: production only if the bundle is signed with a key the owner has named. It is
-  never chosen by a switch alone.
-- Setup writes it once in the installation record. `InstallConfig`, the import, staging, activation and the web read it from there.
-  Two parts that disagree stop the service.
+Parts 1 and 2 are useful alone. A pilot could require them **even as a development site**, and it would then refuse the DQ-1 test list.
+
+### 3. The kind of site is stated, and never falls back
+- The installer states which kind of site is meant, from the sheet. Setup verifies the bundle's signature and **stops on any
+  mismatch**. A missing, damaged or unknown signature is a failure. It never turns a production installation into a development one,
+  since otherwise breaking the signature would be the attack.
+- Production needs both: the stated kind, and a signature by a release key on the sheet.
+- Setup writes the kind once in the installation record. `InstallConfig`, the import, staging, activation and the web read it from
+  there. Two parts that disagree stop the service.
 - A development site is never turned into a production site. A production site is a new installation.
 - `-AcceptDevelopmentBuild` and `DevelopmentTrust` are refused on a production site.
 
-### 3. What stays refused until the owner decides
+### 4. What stays refused until the owner decides
 Development keys, uncalibrated checks and model releases. Search by meaning is therefore not available on a production site until the
 model gate is settled.
 
 ## Tests before it may be used
 1. The DQ-1 test list is refused by a production site, also after relabelling its holder and key name.
-2. A wrong, missing or swapped fingerprint stops Setup, and nothing has been written to the site.
-3. A bundle signed for development cannot make a production site by any switch.
-4. A release staged in development mode is refused; a restored backup keeps the site's mode and fingerprints.
-5. The whole installation on the second machine, with throwaway keys standing in for the owner's.
+2. A wrong, missing, shortened or swapped fingerprint stops Setup, also one given for another purpose, and nothing has been written
+   to the site.
+3. A bundle with a changed Setup or trust list fails the check made before Setup starts, following the written steps alone.
+4. Production stated with a missing, damaged or development signature stops. No development site results.
+5. A release staged in development mode is refused. A restore on a new computer asks for the fingerprints and refuses others.
+6. A lost register key is replaced through the trust-list update on an installed site.
+7. The whole installation on the second machine, with throwaway keys standing in for the owner's.
 
 ## Decisions for the owner
 1. **What the pilot is.** Either a production site, which also needs owner keys, calibrated checks and the model gate; or a development
-   site, marked as not for production, with part 1 required. *Recommended for 26 January: the second*, because the first depends on
+   site, marked as not for production, with parts 1 and 2 required. *Recommended for 26 January: the second*, because the first depends on
    gates that are still open. It is a pilot for evaluation, not operational use.
-2. Who holds the register key and the release key, and how the fingerprints reach the installer.
+2. Who holds the register, release and trust-list keys, and how the sheet reaches the installer.
 
 ## Order of work
-Part 1, then part 2, each reviewed by Codex. Neither is needed for the January installation test.
+Parts 1 and 2, then part 3, each reviewed by Codex. None is needed for the January installation test.
