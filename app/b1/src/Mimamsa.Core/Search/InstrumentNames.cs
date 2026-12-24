@@ -111,13 +111,17 @@ public sealed class InstrumentNames
     {
         var after = Regex.Match(question[end..nextStart], @"^\s*(?:,\s*)?(?:(?:of|under|in)\s+)?(?:the\s+)?", RegexOptions.IgnoreCase);
         int from = end + after.Length;
-        var tail = Tokens(question, from, nextStart, false);
+        // "section 39 and the X Rules rule 22": what follows "and" belongs to the next reference
+        var tail = Regex.IsMatch(question[end..nextStart], @"^\s*,?\s*(?:and|or|&)\s", RegexOptions.IgnoreCase) ? [] : Tokens(question, from, nextStart, false);
         var best = Best(question, Enumerable.Range(1, tail.Count).Reverse().Where(n => n == tail.Count || MayDrop(question, tail, n)).Select(n => (tail[0].Start, tail[n - 1].End)));
-        if (best is { Fit: not Fit.None }) return best;
+        // "X Act section 39, X Rules rule 22": the name after the comma leads to the next reference, when section 39 has one before it
+        bool leads = tail.Count > 0 && nextStart < question.Length && !Regex.IsMatch(after.Value, @"\b(?:of|under|in)\b", RegexOptions.IgnoreCase) && string.IsNullOrWhiteSpace(question[tail[^1].End..nextStart]);
+        if (!leads && best is { Fit: not Fit.None }) return best;
         nextStart = Math.Max(nextStart, end);
         var lead = Tokens(question, previousEnd, start, true);
         bool shared = previousEnd > 0 && Regex.IsMatch(question[previousEnd..start], @"(?:\band|\bor|&|,)\s*$", RegexOptions.IgnoreCase);   // the words before belong to the reference before
         var before = Best(question, Enumerable.Range(0, lead.Count).Select(n => (lead[n].Start, lead[^1].End)));
+        if (leads && shared && best is { Fit: not Fit.None }) return best;
         return before is { Fit: not Fit.None } ? before with { Neighbours = shared } : best ?? before ?? new(Fit.None, [], "");
     }
 

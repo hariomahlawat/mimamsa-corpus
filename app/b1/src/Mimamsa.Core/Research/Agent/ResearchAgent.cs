@@ -199,7 +199,8 @@ public sealed record AgentDoc(string DocId, string CopySha, string? Title, strin
 public sealed record SynthesisSentence(string Text, IReadOnlyList<string> Cites);
 
 /// A provision the question names: [Start, End) on the page it begins on, and whether it goes on overleaf. First: the passage it begins in.
-public sealed record AskedProvision(Passage First, int Start, int End, bool GoesOn);
+/// NextEnd: where it ends on the next page; null when it ends on its own page or goes on beyond the next.
+public sealed record AskedProvision(Passage First, int Start, int End, bool GoesOn, int? NextEnd = null);
 /// A provision the question names that is not quoted, why, and where to read it if that is known.
 public sealed record NamedMissing(string Label, string Text, string? Link);
 
@@ -489,7 +490,7 @@ public sealed partial class ResearchAgent
             var (to, more) = EndWithin(page, n.Start, Math.Min(n.End, page.Length), n.GoesOn, _o.MaxSectionChars);
             EvidenceRest? over = null; bool overMore = false;
             if (_o.NextPage && more && page.AsSpan(to).Trim(" \t\r\n-\u2010\u2011/'\u2019").IsEmpty && d.RestrictedPages?.Contains(n.First.Page + 1) != true
-                && _discovery.Page(d.DocId, d.CopySha, n.First.Page + 1)?.Text is { } leaf && NextPageRest(leaf, _o.MaxSectionChars - (to - n.Start)) is { } r && r.end > r.start)
+                && _discovery.Page(d.DocId, d.CopySha, n.First.Page + 1)?.Text is { } leaf && RestTo(leaf, n.NextEnd, _o.MaxSectionChars - (to - n.Start)) is { } r && r.end > r.start)
                 (over, overMore) = (new EvidenceRest(n.First.Page + 1, r.start, r.end, leaf[r.start..r.end]), r.more);
             var nid = "n" + asked.Count;
             asked.Add((nid, n, d, to, more, page[n.Start..to], over, overMore));
@@ -608,6 +609,19 @@ public sealed partial class ResearchAgent
         [.. named, .. others.Where(x => !named.Any(n => n.DocId == x.DocId && (n.Page == x.Page && n.Start <= x.Start && x.Start < n.End && (x.End <= n.End
                                                            || x.Text.Length == x.End - x.Start && !NumberedLine().IsMatch(x.Text[(n.End - x.Start)..]))   // it only runs on to a heading or a note
                                                        || n.Rest is { } r && r.Page == x.Page && r.Start <= x.Start && x.End <= r.End)))];
+    /// What stands on the next page of a provision known to end there at `end` (null: it goes on beyond that page). Its recorded end decides, not
+    /// the look of the next heading: rules and four-digit paragraphs are headed in several ways.
+    public static (int start, int end, bool more)? RestTo(string page, int? end, int maxChars)
+    {
+        int stop = Math.Min(end ?? page.Length, page.Length), s = PageNumberLine().Match(page) is { Success: true } n ? n.Length : 0;
+        if (s >= stop) return null;
+        var (a, b) = Trim(page, (s, stop));
+        if (b - a < 3) return null;
+        if (b - a <= maxChars) return (a, b, end is null);
+        if (maxChars < 80) return null;
+        int cut = page.LastIndexOfAny(['.', ';', ':'], a + maxChars - 1, maxChars);
+        return cut > a ? (a, cut + 1, true) : null;
+    }
     /// [from, end) of a page, cut at the last sentence that fits. More: it was cut, or goes on overleaf.
     public static (int end, bool more) EndWithin(string page, int from, int end, bool goesOn, int maxChars)
     {

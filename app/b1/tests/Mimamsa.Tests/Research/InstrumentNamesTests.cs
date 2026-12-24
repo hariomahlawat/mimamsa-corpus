@@ -100,6 +100,18 @@ public class InstrumentNamesTests
         Assert.Equal(["army-act", "army-act", "army-rules"], Names.Beside(q, refs).Select(m => m.Docs.Single().DocId));
     }
 
+    [Theory]
+    [InlineData("Compare Army Act 1950 section 39 and Army Rules 1954 rule 22", "army-act army-rules")]
+    [InlineData("Army Act 1950 section 39, Army Rules 1954 rule 22", "army-act army-rules")]
+    [InlineData("Army Act section 39 or the Navy Act section 45", "army-act navy-act")]
+    [InlineData("section 39, Army Act 1950 and rule 22, Army Rules 1954", "army-act army-rules")]
+    [InlineData("section 39 Army Act 1950 rule 22 Army Rules 1954", "army-act army-rules")]
+    public void ANameBeforeTheNextReferenceIsNotTheLastOnes(string q, string docs)
+    {
+        var refs = System.Text.RegularExpressions.Regex.Matches(q, @"(?:section|rule) \d+").Select(m => (m.Index, m.Index + m.Length)).ToList();
+        Assert.Equal(docs.Split(' '), Names.Beside(q, refs).Select(m => m.Docs.Single().DocId));
+    }
+
     [Fact] public void AReferenceWithoutAnInstrumentOfItsOwnIsMarked()
     {
         IReadOnlyList<InstrumentNames.Reading> Of(string q) => Names.Beside(q, System.Text.RegularExpressions.Regex.Matches(q, @"(?:section|rule) \d+").Select(m => (m.Index, m.Index + m.Length)).ToList());

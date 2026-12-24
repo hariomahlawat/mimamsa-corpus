@@ -56,6 +56,16 @@ public class NamedProvisionTests
         Assert.True(more); Assert.EndsWith("the board:", page[..end]);
     }
 
+    [Fact] public void TheNextPageIsReadToTheProvisionsOwnEnd()
+    {
+        const string leaf = "12\n(2) The medals are sent by post.\n90.\nSwearing of the clerk. The clerk is sworn.";
+        int end = leaf.IndexOf("90.");
+        var (a, b, more) = ResearchAgent.RestTo(leaf, end, 700)!.Value;
+        Assert.Equal("(2) The medals are sent by post.", leaf[a..b]); Assert.False(more);
+        Assert.True(ResearchAgent.RestTo(leaf, null, 700)!.Value.more);          // it goes on beyond this page
+        Assert.Null(ResearchAgent.RestTo("12\n90.\nSwearing", 3, 700));         // nothing of it stands here
+    }
+
     [Fact] public void ItsPlaceOnThePageComesFromTheSplit()
     {
         var d = new DocumentRecord { DocId = "x", DocType = "act", Title = "The Synthetic Act, 2020", Language = "en", CopySha = new string('0', 64), Completeness = "COMPLETE",
@@ -63,7 +73,7 @@ public class NamedProvisionTests
         string Page(int from) => string.Concat(Enumerable.Range(from, 6).Select(n => $"{n}. Matter of kind {n}.\u2014The board shall keep a register of the matter.\n"));
         d.Pages[1] = new PageText(1, Page(1), "pdf_text", false, null); d.Pages[2] = new PageText(2, Page(7), "pdf_text", false, null);
         ProvisionUnit U(int n, int page) => new($"x#s{n}", 0, "x", "The Synthetic Act, 2020", "s", n.ToString(), "Matter of kind " + n, false, page, 0, [0], false);
-        var (s, e, over) = ProvisionRemainder.OnItsPage(d, U(9, 2))!.Value;
+        var (s, e, over, _) = ProvisionRemainder.OnItsPage(d, U(9, 2))!.Value;
         Assert.Equal("9. Matter of kind 9.\u2014The board shall keep a register of the matter.", d.Pages[2].Text[s..e].Trim()); Assert.False(over);
         Assert.Null(ProvisionRemainder.OnItsPage(d, U(9, 1)));
     }

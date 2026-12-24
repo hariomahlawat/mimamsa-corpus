@@ -252,7 +252,7 @@ public static partial class Api
             if (found.First is not null)
             {
                 foreach (var u in choice) done.Add(u.Id);
-                if (shown.Count < NamedShown) shown.Add(new AskedProvision(found.First, found.At.Start, found.At.End, found.At.GoesOn));
+                if (shown.Count < NamedShown) shown.Add(new AskedProvision(found.First, found.At.Start, found.At.End, found.At.GoesOn, found.At.NextEnd));
                 else missing.Add(new(o.Label, $"{o.Label} of {found.Unit.DocTitle} is held here but is not quoted: only the first {NamedShown} provisions named are.", ProvisionPage(found.Unit)));
                 continue;
             }
