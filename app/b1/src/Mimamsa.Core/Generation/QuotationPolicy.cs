@@ -13,6 +13,11 @@
 //   qualified against the page images. Only when the served text hashes to it does the entry also lift the OCR refusal;
 //   any other text of the same copy (for example the uncorrected OCR) stays refused and is reported.
 //
+//   verified pages (owner, 24 Dec 2026, 2023 Entitlement Rules: "Permit quotation in evaluation builds once Astra has verified the
+//   relevant pages, with the appropriate transcription notice and original-page link"): under that basis the entry names the pages
+//   that passed. Every other page of the copy stays withheld, and so does a named page without a notice on it. The basis opens
+//   nothing in a register bound to a signed release: an AI check is not admission to production.
+//
 //   page restrictions: an exact page of an exact copy with a demonstrated defect (for example numbers that differ from the
 //   page image, or a negation missing against the Gazette) is not offered as a quotation; the page stays searchable and
 //   openable, with the reason, so the reader goes to the original page.
@@ -50,16 +55,19 @@ public sealed class QuotationPolicy
         "OWNER_2026-12-17_ARMY_RULES_CONDITIONAL_QUOTATION",
         "OWNER_2026-12-17_QUOTATION_BY_DEFAULT_NO_DEMONSTRATED_DEFECT",
         "OWNER_2026-12-19_PD-QUAL-ER2008",
+        VerifiedPagesBasis,
     };
+    /// The one basis that opens page by page, on evaluation builds only.
+    public const string VerifiedPagesBasis = "OWNER_2026-12-24_ER2023_VERIFIED_PAGES_EVALUATION";
     /// Bases that may qualify an exact OCR-origin transcription (derivative_text_sha256).
-    public static readonly IReadOnlySet<string> TextBases = new HashSet<string>(StringComparer.Ordinal) { "OWNER_2026-12-19_PD-QUAL-ER2008" };
+    public static readonly IReadOnlySet<string> TextBases = new HashSet<string>(StringComparer.Ordinal) { "OWNER_2026-12-19_PD-QUAL-ER2008", VerifiedPagesBasis };
     public const int MaxNoticeLength = 300;
     public static readonly IReadOnlySet<string> Reasons = new HashSet<string>(StringComparer.Ordinal)
     {
         "NUMBERS_DIFFER_FROM_PAGE_IMAGE", "WORDING_DIFFERS_FROM_GAZETTE", "TEXT_DIFFERS_FROM_PAGE_IMAGE", "TABLE_STRUCTURE_LOST", "UNVERIFIED_TRANSCRIPTION",
     };
 
-    public sealed record DocEntry(string DocId, string Sha256, string Basis, string? TextSha256 = null);
+    public sealed record DocEntry(string DocId, string Sha256, string Basis, string? TextSha256 = null, IReadOnlyList<int>? VerifiedPages = null);
     public sealed record PageEntry(string DocId, string Sha256, int Page, string Reason, string Evidence);
     public sealed record PassageEntry(string DocId, string Sha256, int Page, string PageTextSha256, int Start, int End, string Reason, string Evidence);
     public sealed record NoticeEntry(string DocId, string Sha256, IReadOnlyList<int> Pages, string Notice, string Evidence);
@@ -103,6 +111,16 @@ public sealed class QuotationPolicy
                 if (ts.Length != 64 || !ts.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f')) throw Bad($"derivative_text_sha256 at {i} must be lower-case 64-hex");
                 if (!TextBases.Contains(e.Basis)) throw Bad($"basis {e.Basis} at {i} may not qualify a transcription");
                 e = e with { TextSha256 = ts };
+            }
+            bool named = (n as JsonObject)!.ContainsKey("verified_pages");
+            if (named != (e.Basis == VerifiedPagesBasis)) throw Bad($"verified_pages at {i} belong to basis {VerifiedPagesBasis}, which needs them");
+            if (named)
+            {
+                if (e.TextSha256 is null) throw Bad($"derivative_text_sha256 missing at {i}: pages are verified in one exact text");
+                var vp = (n!["verified_pages"] as JsonArray ?? throw Bad($"verified_pages at {i} must be a list"))
+                    .Select(x => x is JsonValue v && v.TryGetValue<int>(out var p) && p > 0 ? p : throw Bad($"verified_pages at {i} must be positive integers")).ToList();
+                if (vp.Count == 0 || vp.Distinct().Count() != vp.Count) throw Bad($"verified_pages at {i} must name each page once");
+                e = e with { VerifiedPages = vp };
             }
             if (n?["evidence"] is not JsonValue) throw Bad($"evidence missing at {i}");
             if (!seen.Add((e.DocId, e.Sha256))) throw Bad($"duplicate copy {e.DocId} at {i}");
@@ -155,7 +173,7 @@ public sealed class QuotationPolicy
 
     public sealed record Outcome(int Authorised, int Restricted, IReadOnlyList<string> NotApplied, int PassagesRestricted = 0)
     {
-        static readonly HashSet<string> NoSuchThing = ["NOT_IN_GENERATION", "SOURCE_COPY_DIFFERS", "QUALIFIED_TEXT_DIFFERS", "NO_SUCH_PAGE", "PAGE_ALREADY_RESTRICTED",
+        static readonly HashSet<string> NoSuchThing = ["NOT_IN_GENERATION", "SOURCE_COPY_DIFFERS", "QUALIFIED_TEXT_DIFFERS", "NO_SUCH_PAGE", "PAGE_ALREADY_RESTRICTED", "EVALUATION_BUILDS_ONLY",
                                                        "PAGE_TEXT_DIFFERS_WHOLE_PAGE_RESTRICTED", "SPAN_OUTSIDE_TEXT_WHOLE_PAGE_RESTRICTED"];
         IReadOnlyDictionary<string, int> Count(bool unbound) => NotApplied.Select(n => n[(n.LastIndexOf(": ", StringComparison.Ordinal) + 2)..])
             .Where(r => NoSuchThing.Contains(r) == unbound).GroupBy(r => r, StringComparer.Ordinal).ToDictionary(x => x.Key, x => x.Count(), StringComparer.Ordinal);
@@ -167,7 +185,8 @@ public sealed class QuotationPolicy
 
     /// Applies the register to the documents of one generation. An entry applies only to the exact copy it names; a
     /// document authorisation applies only where completeness is the sole refusal. Returns what was and was not applied.
-    public Outcome Apply(IReadOnlyDictionary<string, DocumentRecord> documents)
+    /// `evaluation`: the register is a setting of a development instance, not part of a signed release.
+    public Outcome Apply(IReadOnlyDictionary<string, DocumentRecord> documents, bool evaluation = false)
     {
         var notApplied = new List<string>(); int a = 0, r = 0;
         foreach (var e in Documents)
@@ -175,10 +194,16 @@ public sealed class QuotationPolicy
             if (!documents.TryGetValue(e.DocId, out var d)) { notApplied.Add($"{e.DocId}: NOT_IN_GENERATION"); continue; }
             if (d.CopySha != e.Sha256) { notApplied.Add($"{e.DocId}: SOURCE_COPY_DIFFERS"); continue; }
             if (e.TextSha256 is not null && d.DerivativeTextSha != e.TextSha256) { notApplied.Add($"{e.DocId}: QUALIFIED_TEXT_DIFFERS"); continue; }
+            if (e.VerifiedPages is not null && !evaluation) { notApplied.Add($"{e.DocId}: EVALUATION_BUILDS_ONLY"); continue; }
+            if (e.VerifiedPages?.FirstOrDefault(p => !d.Pages.ContainsKey(p)) is > 0 and var none) { notApplied.Add($"{e.DocId} p{none}: NO_SUCH_PAGE"); continue; }
             bool qualified = e.TextSha256 is not null && d.QuoteRefusal == SourceCompleteness.RefusalOcr;
             if (qualified) d.OcrTextQualified = true;   // the pinned text only; what else refuses is checked next
             if (!(qualified && d.QuoteRefusal is null) && d.QuoteRefusal != SourceCompleteness.RefusalNotEstablished) { notApplied.Add($"{e.DocId}: {d.QuoteRefusal ?? "ALREADY_QUOTABLE"}"); continue; }
             d.QuotationAuthorisation = e.Basis; a++;
+            if (e.VerifiedPages is not null)
+                foreach (var p in d.Pages.Keys)
+                    if (!e.VerifiedPages.Contains(p) || !Notices.Any(x => x.DocId == e.DocId && x.Sha256 == e.Sha256 && x.Pages.Contains(p)))
+                    { d.RestrictedPages[p] = new PageRestriction("UNVERIFIED_TRANSCRIPTION", "no accepted check of this page's text, or no notice on it"); r++; }
         }
         foreach (var e in Pages)
         {
