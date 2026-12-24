@@ -29,7 +29,15 @@ The library behind the internal preview replaces the extracted text of **2,056 p
 | AFT Guwahati judgments | 186 | 1,486 | 129 | later |
 | High Court and Supreme Court judgments | 12 | 97 | 14 | later |
 
-Four batches (433 pages, 2,718 listed differences, 373 marked critical) were prepared on 18 December. Only Batch 001 came back, in part: 138 observations, all marked unresolved. Batches 002 to 004 have no findings. Of the 423 distinct pages sent, 243 are among the 2,056 above.
+Four batches (433 pages, 2,718 listed differences, 373 marked critical) were prepared on 18 December. Only Batch 001 came back, in part: 138 observations, all marked unresolved. They are short extracts, not page checks (section 2a). Batches 002 to 004 have no findings. Of the 423 distinct pages sent, 243 are among the 2,056 above.
+
+### 2a. What has been read a second time
+
+One row per document: `CORPUS_CORRECTIONS_BY_DOCUMENT_2026-12-24.csv`.
+
+- **Whole pages, second reader of the same model family:** both Entitlement Rules only. 2008: 23 pages, 22 pass, page 13 fails on an uncertain heading numeral. 2023: 186 pages, all pass. This is not independent verification. No second reading is recorded for the other 235 documents (1,847 pages).
+- **One short extract a page, read blind by another company's model (Astra, 18 December):** 100 pages in this register: all 23 pages of the 2008 Rules, 50 of the 2023 Rules (pp. 1 to 19 included) and 27 of the 1954 Gazette print. Compared by script today: 95 extracts agree word for word. For the other five the extract image was looked at (by Fable): the transcription follows the print each time. **No error was found in 100 extracts.** An extract is a line or so; it says nothing about the rest of its page, and no page is cleared by it.
+- **A person:** none.
 
 ## 3. A defect found while counting
 In the preview, the 20 Army Rules notifications (185 pages) are served as ordinary PDF text, quotable, with the line that quotations are exact from the held copy. The words are the AI transcription. None is linked from the 40 test answers, but 26 of the 40 link to some AI-transcribed document, mostly the 2023 Rules, whose words are withheld. The builder has been told; it must be fixed before the owner uses the build.
