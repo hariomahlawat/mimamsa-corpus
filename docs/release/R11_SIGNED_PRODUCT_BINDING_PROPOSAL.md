@@ -19,7 +19,7 @@ The refusals are right. Whoever can edit the configuration can change a file and
 
 | Kind | Holds | Authority | Folder | If it cannot be verified |
 | --- | --- | --- | --- | --- |
-| `QUOTATION_REGISTER` | the register | AUTHORITATIVE | `registers/quotation/` | The release is refused |
+| `QUOTATION_REGISTER` | the register | AUTHORITATIVE | `quotation-register/` | The release is refused |
 | `RESEARCH_PROFILE` | one profile and the tables it names | AUTHORITATIVE | `research-profile/` | The release is refused |
 | `PROVISION_MEANING_PACK` | the vector file and its parameters | ACCELERATOR | `accelerators/provision-meaning/` | Search by words only, with a visible state |
 
@@ -53,8 +53,8 @@ The refusals are right. Whoever can edit the configuration can change a file and
 
 | Step | Change | Proof |
 | --- | --- | --- |
-| 1 | Contract 2.2: the three kinds in the manifest schema and rules (`rules.py`: namespace, accounting, authority) | Positive fixture; negative fixtures for wrong folder, missing table, undeclared refused entries, unknown setting |
-| 2 | Verification contract for the vectors, `SERVE_LEXICAL_ONLY` | As for the passage vectors |
+| 1 | **Drafted for review.** Contract 2.2: the three kinds in the manifest schema and rules (`rules.py`: namespace, accounting, authority) | Positive fixture; negative fixtures for wrong folder, missing table, undeclared refused entries, unknown setting |
+| 2 | **Drafted for review.** Verification contract for the vectors, `SERVE_LEXICAL_ONLY` | As for the passage vectors |
 | 3 | Build: S9 writes the three components from pinned inputs | Same inputs, same bytes, twice |
 | 4 | Site staging and installer accept 2.2 | A 2.1 verifier refuses a 2.2 release; a 2.2 verifier accepts both |
 | 5 | Loading from the staged release, per generation | Swap and rollback tests: replies change and return exactly |
