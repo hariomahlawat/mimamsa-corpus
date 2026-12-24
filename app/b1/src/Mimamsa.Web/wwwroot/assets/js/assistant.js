@@ -24,6 +24,10 @@ export function leaveAnswer(a) {
 export function showLeftLink() {
   if (A.answer && A.leftBy) [...document.querySelectorAll("[data-ask-answer] a")].find((a) => a.getAttribute("href") === A.leftBy)?.scrollIntoView({ block: "center" });
 }
+// On paper nothing can be unfolded: the rest of a provision and the further provisions are opened for the print, then closed again.
+let unfolded = [];
+window.addEventListener("beforeprint", () => { unfolded = [...document.querySelectorAll(".ask-answer details:not([open], .ask-trace)")]; for (const d of unfolded) d.open = true; });
+window.addEventListener("afterprint", () => { for (const d of unfolded) d.open = false; unfolded = []; });
 export function askRunning() { return A.running; }
 
 // PE-18: Esc cancels a running question wherever the focus is (the question box is re-rendered while the run is active).
@@ -232,6 +236,7 @@ function unquotedInstruments(r) {
 
 function answerView(r) {
   const out = h("div.ask-answer");
+  add(out, h("p.ask-printed", h("strong", "Question: "), A.question));      // on paper only: the question box is not printed
   add(out, notHeldNotice(r));
   if (r.service_note) add(out, h("p.muted.ask-service", r.service_note));
   if (r.weak_match) add(out, h("div.notice.ask-weak", { role: "status" }, h("strong", "Check these passages. "), r.weak_match));
