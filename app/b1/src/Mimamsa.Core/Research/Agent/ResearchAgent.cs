@@ -609,9 +609,20 @@ public sealed partial class ResearchAgent
 
     /// The named provisions, then the other items; an item whose words a named provision already shows is not shown twice.
     public static IReadOnlyList<EvidenceItem> PutFirst(IReadOnlyList<EvidenceItem> named, IReadOnlyList<EvidenceItem> others) =>
-        [.. named, .. others.Where(x => !named.Any(n => n.DocId == x.DocId && (n.Page == x.Page && n.Start <= x.Start && x.Start < n.End && (x.End <= n.End
-                                                           || x.Text.Length == x.End - x.Start && !NumberedLine().IsMatch(x.Text[(n.End - x.Start)..]))   // it only runs on to a heading or a note
-                                                       || n.Rest is { } r && r.Page == x.Page && r.Start <= x.Start && x.End <= r.End)))];
+        [.. named, .. others.Where(x => !named.Any(n => n.DocId == x.DocId && Shows(n, x)))];
+    /// All of the item's words are in the named provision, or only a heading or a note follows them. When the named provision was cut short, what
+    /// the item has beyond the cut is the provision's own text, and so is what it shows overleaf: such an item stays.
+    static bool Shows(EvidenceItem n, EvidenceItem x)
+    {
+        if (n.Rest is { } r && r.Page == x.Page) return r.Start <= x.Start && x.End <= r.End;
+        if (n.Page != x.Page || x.Start < n.Start || x.Start >= n.End) return false;
+        bool cut = n.Continues && n.Rest is null;
+        if (x.Rest is { } o && n.Continues && !(n.Rest is { } m && m.Page == o.Page && m.Start <= o.Start && o.End <= m.End)) return false;
+        if (x.End <= n.End) return true;
+        if (x.Text.Length != x.End - x.Start) return false;
+        var beyond = x.Text[(n.End - x.Start)..];
+        return cut ? !beyond.Any(char.IsLetterOrDigit) : !NumberedLine().IsMatch(beyond);
+    }
     static bool MidSentence(ReadOnlySpan<char> s) { s = s.TrimEnd(); return !s.IsEmpty && (char.IsLetterOrDigit(s[^1]) || s[^1] == ','); }
     /// What stands on the next page of a provision known to end there at `end` (null: it goes on beyond that page). Its recorded end decides, not
     /// the look of the next heading: rules and four-digit paragraphs are headed in several ways. A heading in capitals after its last sentence

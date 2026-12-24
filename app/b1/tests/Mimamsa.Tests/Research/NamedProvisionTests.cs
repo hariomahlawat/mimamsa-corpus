@@ -26,6 +26,17 @@ public class NamedProvisionTests
         Assert.Equal(2, ResearchAgent.PutFirst([named], [X("15. Medals\n16. Costs are paid.")]).Count);
     }
 
+    [Fact] public void WordsBeyondTheCutOfALongProvisionStay()
+    {
+        var cut = Item(3, 0, 10) with { Continues = true }; EvidenceItem X(string t) => Item(3, 0, t.Length) with { Text = t };
+        Assert.Equal(2, ResearchAgent.PutFirst([cut], [X("15. Medals are sent to the next of kin by post.")]).Count);
+        Assert.Single(ResearchAgent.PutFirst([cut], [X("15. Medals:-\n\n")]));
+        Assert.Single(ResearchAgent.PutFirst([cut], [Item(3, 2, 9)]));
+        var rest = new EvidenceRest(4, 0, 200, "t");      // the same for what the item shows overleaf
+        Assert.Equal(2, ResearchAgent.PutFirst([cut], [Item(3, 2, 9, rest: rest)]).Count);
+        Assert.Single(ResearchAgent.PutFirst([Item(3, 0, 10, rest: rest)], [Item(3, 2, 9, rest: new EvidenceRest(4, 0, 150, "t"))]));
+    }
+
     [Theory]
     [InlineData("sections 38 and 39 of the X Act", "section 38 and section 39 of the X Act")]
     [InlineData("Rules 22, 23(1) and 24 of the X Rules", "Rule 22 and Rule 23(1) and Rule 24 of the X Rules")]
