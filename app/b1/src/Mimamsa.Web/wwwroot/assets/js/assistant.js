@@ -9,11 +9,17 @@ import { h, append, clear, toast, typeLabel, fmtDate } from "./ui.js";
 const add = (el, ...k) => append(el, k);
 
 const STAGES = [["plan", "Plan searches"], ["search", "Search the library"], ["select", "Select passages"], ["match", "Text-match to pages"], ["deliver", "Re-check and deliver"]];
-export const A = { question: "", answer: null, running: false, error: null, stage: null, count: 0, started: 0, ctrl: null, timer: null, poll: null, openRef: null, clarified: "" };
+export const A = { question: "", answer: null, running: false, error: null, stage: null, count: 0, started: 0, ctrl: null, timer: null, poll: null, openRef: null, clarified: "", scroll: 0 };
 
 let ctx = null;   // { openPassage(e), searchFor(q), rerender() }
 
-export function resetAsk() { cancelAsk(true); Object.assign(A, { question: "", answer: null, error: null, openRef: null, clarified: "" }); }
+export function resetAsk() { cancelAsk(true); Object.assign(A, { question: "", answer: null, error: null, openRef: null, clarified: "", scroll: 0 }); }
+/** A link followed from the shown answer: remember the place, so that coming back shows it again. False when it is not in the answer. */
+export function leaveAnswer(a) {
+  const pane = A.answer && a.closest("[data-ask-answer]");
+  if (!pane) return false;
+  A.scroll = pane.scrollTop; return true;
+}
 export function askRunning() { return A.running; }
 
 // PE-18: Esc cancels a running question wherever the focus is (the question box is re-rendered while the run is active).
@@ -30,7 +36,7 @@ function stopTimers() { clearInterval(A.timer); clearInterval(A.poll); A.timer =
 /** Render Ask into the results pane. c = { openPassage(e), searchFor(q), rerender() } */
 export function renderAsk(head, list, c) {
   ctx = c;
-  clear(head); clear(list);
+  clear(head); clear(list); delete list.dataset.askAnswer;
   // N1 (dev only): when the session reports a raised limit, no maxlength (a paste is never cut silently); a counter shows the length
   const qmax = apiState.session?.capabilities?.question_max;
   const ta = h("textarea.ask-input#ask-q", { rows: 2, ...(qmax ? {} : { maxlength: 1000 }), spellcheck: "true", "aria-label": "Research question",
@@ -56,7 +62,8 @@ export function renderAsk(head, list, c) {
   if (A.running) { add(list, progressView()); return; }
   if (A.error) { add(list, errorView()); return; }
   if (!A.answer) { add(list, introView()); setTimeout(() => { if (document.activeElement === document.body) ta.focus(); }, 0); return; }
-  add(list, answerView(A.answer));
+  add(list, answerView(A.answer)); list.dataset.askAnswer = "1";
+  if (A.scroll) { const y = A.scroll; A.scroll = 0; requestAnimationFrame(() => { list.scrollTop = y; }); }
 }
 
 function introView() {
@@ -323,6 +330,9 @@ function item(e) {
     h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence && !e.rest ? " …" : "")),
     e.rest ? h("p.muted.small.ask-rest-page", `Continues on page ${e.rest.page}`) : null,
     e.rest ? h("blockquote.ask-text", reflow(e.rest.text) + (e.ends_mid_sentence ? " …" : "")) : null,
+    ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", "More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": ",
+      [[v.judgments, "judgment citing it", "judgments citing it"], [v.changes, "recorded change", "recorded changes"], [v.related, "related provision", "related provisions"]]
+        .filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`).join(" · "))),
     e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
   return li;
 }

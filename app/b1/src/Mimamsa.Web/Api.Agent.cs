@@ -549,6 +549,17 @@ public static partial class Api
                 .SelectMany(m => m.Groups["n"].Value.Replace(" and ", ", ").Split(", ").Select(n => (Word: m.Groups["w"].Value, Number: n)))
                 .Select(x => (x.Word, Unit: unitPix?.Units.FirstOrDefault(u => u.DocId == docId && u.Number == x.Number && !u.Omitted))).Where(x => x.Unit is not null).DistinctBy(x => x.Unit!.Id).Where(x => !line.Contains($"{x.Word} {x.Unit!.Number} covers only", StringComparison.Ordinal))
                 .Select(x => new { label = $"{x.Word} {x.Unit!.Number}. {x.Unit.Heading}", link = $"/d/{Uri.EscapeDataString(docId)}?p={x.Unit.StartPage}" }).ToList();
+            // what the provision's own page holds (Api.Provision.cs): judgments citing it, recorded changes, printed cross-references.
+            // Counted with the same visibility rules as that page, never used to choose or order passages.
+            var provPix = ProvisionViewOn && host.NoticesEnabled ? ProvisionsOf(s) : null;
+            object? ProvisionsJson(EvidenceItem e)
+            {
+                if (provPix is null || s.Generation.Documents.GetValueOrDefault(e.DocId) is null or { IsCaseLaw: true }) return null;
+                bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
+                var held = Enumerable.Range(0, provPix.Units.Count).Where(i => provPix.Units[i].DocId == e.DocId && provPix.Units[i].Passages.Any(k => ix.Passages[k] is var p && p.Page == e.Page && p.CharStart <= e.Start && e.Start < p.CharEnd)).ToList();
+                var links = ProvisionsPrinted(held, i => provPix.Units[i].Number, e.Opening?.Text, e.Text).Take(2).Select(i => ProvisionMore(s.Generation, provPix, i, Seen)).OfType<object>().ToList();
+                return links.Count == 0 ? null : links;
+            }
             object EvidenceJson(EvidenceItem e) => new
                 {
                     @ref = e.Ref, doc_id = e.DocId, copy_sha256 = e.CopySha256, title = e.Title, page = e.Page, start = e.Start, end = e.End,
@@ -565,6 +576,7 @@ public static partial class Api
                     covers = CoversOf(e) is not { } cv ? null : new { text = cv, others = OthersNamed(e.DocId, cv) },
                     opening = e.Opening is not { } eo ? null : new { page = eo.Page, start = eo.Start, end = eo.End, gap = e.OpeningGap, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } od ? od.QuoteText(eo.Page, eo.Text, eo.Start) : eo.Text },
                     rest = e.Rest is not { } er ? null : new { page = er.Page, start = er.Start, end = er.End, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } rd ? rd.QuoteText(er.Page, er.Text, er.Start) : er.Text },
+                    provisions = ProvisionsJson(e),
                     law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 };
             return Json(new

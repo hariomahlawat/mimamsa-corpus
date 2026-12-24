@@ -10,6 +10,7 @@ import { commanderPage, studioPage, refreshWorkspace, workspaceShown, workspaceR
 import { refreshRelations, liveRelationViews, relationsRefreshPending } from "./relations.js";
 import { manualPage } from "./manual.js";
 import { provisionPage } from "./provision.js";
+import { leaveAnswer } from "./assistant.js";
 import { researchLayerPage, refreshResearchLayer, researchLayerShown } from "./researchlayer.js";
 const add = (el, ...k) => append(el, k);
 
@@ -23,6 +24,14 @@ const nav = {
   replace(url) { if (location.pathname + location.search !== url) history.replaceState({}, "", url); },
 };
 window.addEventListener("popstate", () => route());
+// A link inside an answer opens within the app: a page load would discard the answer, which lives only in memory. Links
+// opened in a new tab or with a modifier key keep the browser's own behaviour.
+main.addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest?.("a[href^='/']");
+  if (!a || a.target || a.hasAttribute("download") || research.R.mode !== "ask" || !leaveAnswer(a)) return;
+  e.preventDefault(); e.stopPropagation(); nav.go(a.getAttribute("href"));
+}, true);
 // Review (PR #57): on an expired or rejected session every trace of the previous user's research context is destroyed
 // before the login page appears (viewers, tabs, cached metadata, results, pending requests, the search field).
 function clearUserState() {
