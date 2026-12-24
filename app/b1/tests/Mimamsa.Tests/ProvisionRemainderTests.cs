@@ -158,6 +158,8 @@ public class ProvisionRemainderTests
         var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + notes + "\n19. Orders.\u2014An order is signed.\n");
         var e = AfterRule(d, "18", "An appeal lies to the board.")!;
         Exact(d, e); Assert.False(e.More); Assert.Contains("thirty days", Text(e)); Assert.DoesNotContain("signed", Text(e));
+        e = AfterRule(d, "18", "The form is blue.")!;                                       // the quotation ends among the notes: the count goes on
+        Exact(d, e); Assert.False(e.More); Assert.StartsWith("2. No appeal", Text(e)); Assert.DoesNotContain("signed", Text(e));
         var last = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + notes);        // nothing shows that the notes are Rule 18's
         Assert.DoesNotContain("thirty days", Text(AfterRule(last, "18", "An appeal lies to the board.")!));
     }
