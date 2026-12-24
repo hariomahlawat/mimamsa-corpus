@@ -1,0 +1,12 @@
+{
+ "format": "mimamsa-page-notices/1",
+ "basis": "Owner, 24 Dec 2026: correct the AFT Procedure Rules issue; preserve both language versions. Pages looked at one by one as images on 24 Dec 2026.",
+ "page_notices": [
+  {"doc_id": "rules-aft-procedure-rules-2008", "sha256": "590cf7cd393564eacab37566d605357662429f900ea58a96f0ce0e5bb0e0e317", "page_ranges": [[1, 22]],
+   "notice": "This page is the Hindi text of the Rules, which the scanner could not read: the words shown here are not usable. The English text of the same Rules begins on page 23.",
+   "evidence": "page images 1 to 24 looked at; page 23 holds the end of the Hindi text and the beginning of the English notification S.R.O. 26(E)"},
+  {"doc_id": "rules-aft-procedure-investigation-rules-2008", "sha256": "9565ce774a1fd1fb0d1e6da829d3af0acca8b346918ed1204025e3b59a4f8641", "page_ranges": [[1, 2], [6, 6]],
+   "notice": "This page is the Hindi text of the Rules, which the scanner could not read: the words shown here are not usable. The English text is on pages 3 to 5 and 7.",
+   "evidence": "page images 1 to 7 looked at"}
+ ]
+}
