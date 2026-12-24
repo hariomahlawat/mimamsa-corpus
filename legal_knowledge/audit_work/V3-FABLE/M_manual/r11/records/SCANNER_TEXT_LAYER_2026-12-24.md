@@ -38,3 +38,8 @@ List: SCANNER_TEXT_LAYER_PAGES_2026-12-24.csv. Tools: tools_pkg/scanner_layer_sc
 Some listed pages are true digital text over a court watermark or a pasted picture, not scans. Opus found 32, in five Delhi High Court files. My own test (less than half the characters drawn invisibly) finds 31 of them, in four files; they are marked in the CSV. The figures above are therefore slightly too high.
 
 Opus's rule adds 60 pages with 200 characters or fewer, which I had left out, and gives **5,329 pages in 295 documents**. I checked the removals, not the 60 additions. On Opus's branch (e3760a0a) these pages show the scanner-text notice and stay quotable; answers to 114 seen questions are unchanged (Opus's check).
+
+## Second check, at the owner's request (24 December)
+- **The disputed page is settled.** It is page 3 of hc-delhi-2023-w-p-c-12949-2021. It has only 186 characters, so it was never on my list. By eye it is digital court text with a pasted Navy recruitment advertisement. Opus is right to leave it out. The words in the advertisement are not in the library's text.
+- **Short pages: 59, not 60.** 5,301 − 31 + 59 = 5,329, which matches Opus's total. I found them with my own script and looked at every page: all 59 are scans.
+- **What is wrong with them is mostly missing text, not misread text.** 56 are Gazette pages, almost all in Hindi, where only the page heading was captured. One Delhi judgment page (hc-delhi-2004-w-p-c-8573-2003, page 8) is a full English page of which about 15 words were captured. For these the notice should say that most of the page is not in the text.
