@@ -11,7 +11,11 @@ public sealed class InstrumentNames
     public enum Fit { None, Held, Differs, Several }
     /// Held: the documents of the one instrument named. Differs: the same name is held only with another year, part or volume. Several: more than
     /// one held instrument fits. Phrase: the words read as the name.
-    public sealed record Reading(Fit Fit, IReadOnlyList<DocumentRecord> Docs, string Phrase);
+    public sealed record Reading(Fit Fit, IReadOnlyList<DocumentRecord> Docs, string Phrase)
+    {
+        /// The reference names no instrument itself: this is the one beside its neighbour ("section 45 of the X Act and rule 22").
+        public bool Neighbours { get; init; }
+    }
 
     /// "part": parts and volumes as numbers; a set printed in volumes is one instrument.
     sealed record Name(HashSet<string> Words, string? Kind, HashSet<int> Years, int? Part, int? Volume);
@@ -96,8 +100,8 @@ public sealed class InstrumentNames
     {
         var got = references.Select((r, i) => Beside(question, r.Start, r.End, i > 0 ? references[i - 1].End : 0, i + 1 < references.Count ? references[i + 1].Start : question.Length)).ToList();
         bool Joined(int i) => Regex.IsMatch(question[references[i].End..Math.Max(references[i].End, references[i + 1].Start)], @"^[\s,]*(?:and|or|&|read with|r/w)?[\s,]*$", RegexOptions.IgnoreCase);
-        for (int i = got.Count - 2; i >= 0; i--) if (got[i].Phrase.Length == 0 && Joined(i)) got[i] = got[i + 1];
-        for (int i = 1; i < got.Count; i++) if (got[i].Phrase.Length == 0 && Joined(i - 1)) got[i] = got[i - 1];
+        for (int i = got.Count - 2; i >= 0; i--) if (got[i].Phrase.Length == 0 && Joined(i)) got[i] = got[i + 1] with { Neighbours = true };
+        for (int i = 1; i < got.Count; i++) if (got[i].Phrase.Length == 0 && Joined(i - 1)) got[i] = got[i - 1] with { Neighbours = true };
         return got;
     }
 
@@ -110,9 +114,11 @@ public sealed class InstrumentNames
         var tail = Tokens(question, from, nextStart, false);
         var best = Best(question, Enumerable.Range(1, tail.Count).Reverse().Where(n => n == tail.Count || MayDrop(question, tail, n)).Select(n => (tail[0].Start, tail[n - 1].End)));
         if (best is { Fit: not Fit.None }) return best;
+        nextStart = Math.Max(nextStart, end);
         var lead = Tokens(question, previousEnd, start, true);
+        bool shared = previousEnd > 0 && Regex.IsMatch(question[previousEnd..start], @"(?:\band|\bor|&|,)\s*$", RegexOptions.IgnoreCase);   // the words before belong to the reference before
         var before = Best(question, Enumerable.Range(0, lead.Count).Select(n => (lead[n].Start, lead[^1].End)));
-        return before is { Fit: not Fit.None } ? before : best ?? before ?? new(Fit.None, [], "");
+        return before is { Fit: not Fit.None } ? before with { Neighbours = shared } : best ?? before ?? new(Fit.None, [], "");
     }
 
     /// The longest form that fits an instrument; else the longest that nearly does; else, when a kind of instrument is named, the words themselves.
@@ -130,9 +136,14 @@ public sealed class InstrumentNames
         return !Regex.IsMatch(q[t[keep].Start..t[^1].End], @"\b(?:(?:18|19|20)\d\d|part|pt|volume|vol)\b", RegexOptions.IgnoreCase);
     }
 
+    /// "on 3 March 2025", "in 2026": when something happened, not part of a name. A year straight after the name is ("the X Act 1950").
+    static readonly Regex When = new(@"\s(?:on|in|by|from|since|until|till|before|after|during|dated|w\.?e\.?f\.?)\s+(?:the\s+|about\s+|early\s+|late\s+|mid[-\s])?(?:\d{1,2}(?:st|nd|rd|th)?\b[\s./-]|(?:18|19|20)\d\d\b|year\b|(?:last|next|this)\s|(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b)",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
     /// The run of name-like words from (or, backwards, up to) the reference: capitals, title words, years, parts and the small words between them.
     List<Token> Tokens(string q, int from, int to, bool backwards)
     {
+        if (!backwards && from < to && When.Match(q, from, to - from) is { Success: true } date) to = date.Index;
         var all = Regex.Matches(q[from..to], @"[^\s]+").Select(m => new Token(m.Value, from + m.Index, from + m.Index + m.Length)).ToList();
         if (backwards) all.Reverse();
         var run = new List<Token>();

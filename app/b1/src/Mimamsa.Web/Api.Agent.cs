@@ -209,6 +209,11 @@ public static partial class Api
             void Say(string message, string? link) { if (done.Add("?" + o.Label + name.Phrase + string.Join(' ', o.InstrumentWords))) missing.Add(new(o.Label, message, link)); }
             string Held() => string.Join("; ", name.Docs.Select(d => d.Title ?? d.DocId).Distinct().Take(6));
             string DocLink() => $"/d/{Uri.EscapeDataString(name.Docs[0].DocId)}";
+            if (name.Neighbours && name.Docs.Count > 0 && (o.Word == "Section") != (name.Docs[0].DocType == "act"))   // "section 45 of the X Act and rule 22": which Rules is not said
+            {
+                Say($"The question does not say which instrument {o.Label} belongs to. Give the name of the {(o.Word == "Rule" ? "Rules" : o.Word == "Section" ? "Act" : "Regulations")} to see it.", null);
+                continue;
+            }
             var choice = o.State == "resolved" ? o.Units : o.Reason == "several_copies" ? o.Candidates : [];
             switch (name.Fit)
             {

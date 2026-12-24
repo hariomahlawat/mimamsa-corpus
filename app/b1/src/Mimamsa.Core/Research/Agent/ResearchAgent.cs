@@ -488,7 +488,7 @@ public sealed partial class ResearchAgent
             if (_doc(n.First.DocId) is not { } d || _discovery?.Page(d.DocId, d.CopySha, n.First.Page)?.Text is not { } page || n.Start < 0 || Math.Min(n.End, page.Length) <= n.Start) continue;
             var (to, more) = EndWithin(page, n.Start, Math.Min(n.End, page.Length), n.GoesOn, _o.MaxSectionChars);
             EvidenceRest? over = null; bool overMore = false;
-            if (_o.NextPage && more && page.AsSpan(to).IsWhiteSpace() && d.RestrictedPages?.Contains(n.First.Page + 1) != true
+            if (_o.NextPage && more && page.AsSpan(to).Trim(" \t\r\n-\u2010\u2011/'\u2019").IsEmpty && d.RestrictedPages?.Contains(n.First.Page + 1) != true
                 && _discovery.Page(d.DocId, d.CopySha, n.First.Page + 1)?.Text is { } leaf && NextPageRest(leaf, _o.MaxSectionChars - (to - n.Start)) is { } r && r.end > r.start)
                 (over, overMore) = (new EvidenceRest(n.First.Page + 1, r.start, r.end, leaf[r.start..r.end]), r.more);
             var nid = "n" + asked.Count;

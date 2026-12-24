@@ -43,6 +43,14 @@ public class InstrumentNamesTests
     [InlineData("what does rule 22 of army rules say about the hearing", "army-rules")]
     [InlineData("section 39 of the Army Act 1950 after overstaying leave", "army-act")]
     [InlineData("section 3 of the Tribunals Reforms Act 2021", "tr-2021")]
+    [InlineData("He was tried under section 39 of the Army Act 1950 on 3 March 2025.", "army-act")]
+    [InlineData("Punishment under section 80 of the Army Act in 2026 was set aside.", "army-act")]
+    [InlineData("Can he appeal under section 80 of the Army Act 1950 in 2026?", "army-act")]
+    [InlineData("charged under rule 22 of the Army Rules on 12.04.2024", "army-rules")]
+    [InlineData("rule 22 of the Army Rules 1954 since January 2026", "army-rules")]
+    [InlineData("Under rule 22 of the Army Rules 1954 on Monday, 7 October 2024, he was marched up.", "army-rules")]
+    [InlineData("para 333 of DSR by 1st June 2025", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
+    [InlineData("rule 22 of the Army Rules after 2020 and before 2024", "army-rules")]
     [InlineData("section 45 of the Code of Criminal Procedure", "crpc")]
     [InlineData("section 103 of the BNS", "bns")]
     [InlineData("section 304 of the Indian Penal Code 1860", "ipc")]
@@ -60,6 +68,7 @@ public class InstrumentNamesTests
     [InlineData("regulation 5 of the Pension Regulations for the Army 1961", "pension-2")]
     [InlineData("section 5 of the Army Act 1992", "army-act")]
     [InlineData("rule 5 of the Army Rules 1953", "army-rules")]
+    [InlineData("section 39 of the Army Act 1911 on 3 March 2025", "army-act")]
     [InlineData("para 5 of the Regulations for the Army Volume III", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
     public void AnotherYearPartOrVolumeIsNotTheOneNamed(string question, string held)
     {
@@ -89,5 +98,13 @@ public class InstrumentNamesTests
         const string q = "section 38 and section 39 of the Army Act 1950 and rule 22 of the Army Rules 1954";
         var refs = System.Text.RegularExpressions.Regex.Matches(q, @"(?:section|rule) \d+").Select(m => (m.Index, m.Index + m.Length)).ToList();
         Assert.Equal(["army-act", "army-act", "army-rules"], Names.Beside(q, refs).Select(m => m.Docs.Single().DocId));
+    }
+
+    [Fact] public void AReferenceWithoutAnInstrumentOfItsOwnIsMarked()
+    {
+        IReadOnlyList<InstrumentNames.Reading> Of(string q) => Names.Beside(q, System.Text.RegularExpressions.Regex.Matches(q, @"(?:section|rule) \d+").Select(m => (m.Index, m.Index + m.Length)).ToList());
+        Assert.Equal([false, true], Of("section 45 of the Army Act 1950 and rule 22").Select(m => m.Neighbours));
+        Assert.Equal([false, false], Of("section 45 of the Army Act 1950 and rule 22 of the Army Rules").Select(m => m.Neighbours));
+        Assert.Equal([false], Of("Army Rules 1954 rule 22").Select(m => m.Neighbours));
     }
 }
