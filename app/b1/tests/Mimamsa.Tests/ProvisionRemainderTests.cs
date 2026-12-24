@@ -60,6 +60,10 @@ public class ProvisionRemainderTests
     {
         var d = Doc("act", "1. Appeals.\u2014An appeal lies to the board.\n1. Subs. by Act 9 of 2021, s. 4, for \"within ten days, unless the board allows\" (w.e.f. 1-1-2021).\n", Next);
         Assert.Null(After(d, "An appeal lies to the board."));
+        Assert.Null(After(d, "Act 9 of 2021"));                                       // Codex on PR 198: the quotation ends inside the footnote
+        var over = Doc("act", d.Pages[1].Text, "(i) any sum ordered to be paid for the maintenance of a wife or child." + Next);
+        foreach (var end in new[] { "Act 9 of 2021", "1-1-2021)." })                                   // clause (i) overleaf is still the provision's
+            Assert.Equal("(i) any sum ordered to be paid for the maintenance of a wife or child.", Text(After(over, end)!));
     }
 
     // Words of another provision or paper must never stand under this one's name.
