@@ -22,6 +22,7 @@ from pathlib import Path
 NONE = "Unverified AI transcription. No person has checked this page's text against the original page image."
 AI = "AI transcription, checked only by AI. No person has checked this page's text against the original page image."
 SCAN = "Unverified scanner text (OCR). It may contain reading errors. No person has checked this page's text against the original page image."
+FEW = SCAN + " The text has only a few words of this page: anything else printed there cannot be searched or quoted."
 OUTCOMES = {"VERIFIED", "VERIFIED_WITH_CORRECTIONS", "PARTIALLY_VERIFIED", "UNRESOLVED", "SOURCE_DEFECT", "HUMAN_REVIEW_REQUIRED"}
 
 
@@ -73,8 +74,8 @@ def build(register, corrections, served, reviews=None, pictures=None):
             for p in d["pages"]:
                 if (d["doc_id"], d["sha256"], p) not in served: raise SystemExit(f"PAGE_NOT_IN_LIBRARY: {(d['doc_id'], p)}")
                 if (d["doc_id"], p) in pages: continue        # its text was dealt with above
-                groups.setdefault((d["doc_id"], d["sha256"], SCAN), []).append(p)
-    new = [{"doc_id": d, "sha256": sha, "pages": sorted(ps), "notice": n, "evidence": "the page is a picture and the served text is a scanner's reading of it (derived_text.jsonl, page_pictures.json)" if n == SCAN else "text_corrections.json: transcribed by an AI model from the page image"}
+                groups.setdefault((d["doc_id"], d["sha256"], FEW if p in d.get("few_words_pages", []) else SCAN), []).append(p)
+    new = [{"doc_id": d, "sha256": sha, "pages": sorted(ps), "notice": n, "evidence": "the page is a picture and the served text is a scanner's reading of it (derived_text.jsonl, page_pictures.json)" if n in (SCAN, FEW) else "text_corrections.json: transcribed by an AI model from the page image"}
            for (d, sha, n), ps in sorted(groups.items())]
     general = {d["doc_id"] for d in register["document_authorisations"] if "derivative_text_sha256" not in d}
     kept = [r for r in register["page_restrictions"] if r["reason"] != "UNVERIFIED_TRANSCRIPTION"]
@@ -86,7 +87,7 @@ def build(register, corrections, served, reviews=None, pictures=None):
     whole = {(r["doc_id"], r["sha256"], r["page"]) for r in out["page_restrictions"]}
     if "passage_restrictions" in register:
         out["passage_restrictions"] = [r for r in register["passage_restrictions"] if (r["doc_id"], r["sha256"], r["page"]) not in whole]
-    out["page_notices"] = [n for n in register.get("page_notices", []) if n["notice"] not in (NONE, AI, SCAN)] + new
+    out["page_notices"] = [n for n in register.get("page_notices", []) if n["notice"] not in (NONE, AI, SCAN, FEW)] + new
     return out
 
 
@@ -102,4 +103,4 @@ if __name__ == "__main__":
     Path(a[3]).write_bytes(b)
     q = sum(x["reason"] == "UNVERIFIED_TRANSCRIPTION" for x in r["page_restrictions"])
     t = [n for n in r["page_notices"] if n["notice"] in (NONE, AI)]
-    print(f"{sum(len(n['pages']) for n in t)} pages in {len({n['doc_id'] for n in t})} documents; {sum(len(n['pages']) for n in r['page_notices'] if n['notice'] == SCAN)} more show scanner text; {q} pages not for quotation; sha256 {hashlib.sha256(b).hexdigest()}")
+    print(f"{sum(len(n['pages']) for n in t)} pages in {len({n['doc_id'] for n in t})} documents; {sum(len(n['pages']) for n in r['page_notices'] if n['notice'] in (SCAN, FEW))} more show scanner text; {q} pages not for quotation; sha256 {hashlib.sha256(b).hexdigest()}")
