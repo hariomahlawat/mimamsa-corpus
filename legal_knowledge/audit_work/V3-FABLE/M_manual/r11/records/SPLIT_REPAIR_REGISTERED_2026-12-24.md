@@ -66,3 +66,21 @@ By script and by reading; AI judgement, not legal review.
 **The two losses.** Both come from the Pension Regulations, not from the old Acts. An officer asking about a company job after retirement lost Regulation 341 (the President's permission) to a regulation about a declaration form. A discharge question lost Regulation 168 (the certificate must not mention the disease); one of the two pension regulations that came in concerns commutation and does not help. The answer key holds no pension regulations of Part II, so it cannot credit them; reading the two cases, the losses are still real. 12 of 36 changed questions changed although no passage of a repaired document came in.
 
 **Decision:** not adopted, no exception recommended, no step 2. The marks stay. The old Acts and the pension regulations may be brought separately, each against the same marks.
+
+## Candidate A, "Acts only" (31e81db7), step 1: NOT PASSED AS SERVED, for one document (25 December 2026, 02:30)
+By script and by reading; AI judgement, not legal review. Reference: the same library with the present division.
+
+| Mark | Result |
+| --- | --- |
+| 1 open by number | old Code 534 of 534, Evidence Act 185 of 186 (114B missing), BNS 357 of 358, BSA 170 of 170, Penal Code 510 of 511. **Tribunal's Procedure Rules 2008: 24 of 34. Not met** |
+| 2 clean units | 1,246 opened provisions of four Acts: no second heading. 100 of 202 new or changed units read at both ends, no fault; all 10 changed units read, each now stops at the right place. **Procedure Rules: "Rule 5" shows the opening of a notification, Rules 12 and 21 hold the rules after them. Not met** |
+| 3 other documents | own check, 5,943 earlier provisions opened one by one: none changed outside the announced documents, **except the Procedure Rules 2008 (all 18) and their Amendment Rules 2011 (all 3), which the engineer's unit list does not show** |
+| 4 and 7 critical provisions | met: 51 before, 51 now, none lost. One (Army Rule 22, question i11) moved from the main list to "Further provisions" |
+| 5 and 8 old Acts in the main list | met: 3 of 80, the matching new sections stay (BNSS 186 and 194) |
+| 6 vectors | met: 15,522 of 15,522 kept byte for byte |
+| 9 repealed label | met on 719 provision pages and on all three passages |
+| 10 old links | 63 provision links of the task pages open; the 147 numbers of the old copy of the Code say where to read them |
+
+**Reading the 28 changed answers.** 25 changed although no passage of a repaired Act came in; the changes are mostly filler for filler. The Procedure Rules came in 8 times, nearly always off the subject (office hours, registration of a clerk, commissions for local inquiry), and one of these pushed Army Rule 22 out of the main list. In question i16 a useless section of the old Code (s.196) came in, and Army Rule 184, on copies of statements, dropped out of the further provisions; it is not in the key.
+
+**Decision.** The rule of the second amendment applies: a document that cannot meet mark 1 stays out and keeps its present units. The Procedure Rules and their Amendment Rules are taken out of A; they return with the transcribed English pages in the next library. A is then served again, and marks 3, 4, 5, 7 and 8 are measured again. Step 2 follows only if they hold, in the composition of the first amendment (15 and 15), because the pension repair is not in A.
