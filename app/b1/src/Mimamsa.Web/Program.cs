@@ -317,6 +317,13 @@ if (args.Length >= 2 && args[0] == "--build-meaning")
     Console.WriteLine("vectors sha256 " + Mimamsa.Hybrid.ProvisionMeaning.WriteVectors(bpi, meaningEmbedder, meaningNotes, args[1], log: Console.WriteLine));
     return 0;
 }
+if (args.Length >= 3 && args[0] == "--cut-meaning")
+{   // build machine only (contract 2.2): the vectors of this library alone, from a file that may hold an earlier build's too
+    if (activationConf || meaningConf is null || meaningEmbedder is null) { Console.Error.WriteLine("--cut-meaning needs the meaning model configured and activation off"); return 2; }
+    var cut = Mimamsa.Hybrid.ProvisionMeaning.CutVectors(provisionIndex ?? ProvisionIndex.Build(index, false), meaningEmbedder, meaningNotes, args[1], args[2]);
+    Console.WriteLine($"vectors sha256 {cut.Sha256}, {cut.LeftOut} of other libraries left out");
+    return 0;
+}
 var agentProvisionIndex = provisionIndex is null && agentLane ? ProvisionIndex.Build(index, false) : null;
 if (provExp.UnitsDump is { } dumpPath && (provisionIndex ?? agentProvisionIndex) is { } dumpPix)
 {   // development only: this generation's provision unit ids, the reference list for another instance's D2a/D2b

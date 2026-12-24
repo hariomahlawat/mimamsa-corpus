@@ -51,6 +51,21 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
         return Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(f));
     }
 
+    /// The vectors of `from` that belong to this index's provision texts, written to `to` (contract 2.2: a release carries no others).
+    /// Nothing is embedded; a text without a vector is an error. Returns how many were left out and the new file's SHA-256.
+    public static (int LeftOut, string Sha256) CutVectors(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string from, string to)
+    {
+        if (!File.Exists(from) || File.Exists(to)) throw new InvalidOperationException("the vector file to cut must exist and the new one must not");
+        var store = VectorStore.Load(from, emb.Dim);
+        if (store.LoadIssue is { } issue) throw new InvalidOperationException("vector file " + issue);
+        var keys = TextsFor(pi, emb, notes).Texts.Select(t => VectorStore.Key(emb.ModelSha256, MaxTokens, t)).ToHashSet();
+        int lacking = keys.Count(k => !store.TryGet(k, out _));
+        if (lacking > 0) throw new InvalidOperationException($"the vector file lacks {lacking} texts of this generation");
+        int all = store.Keys().Count();
+        store.Save(to, keys);
+        return (all - keys.Count, Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(to))));
+    }
+
     /// For a site: never embeds provision text. The vector file must match its pinned SHA-256 and hold every text of this index;
     /// otherwise null and why (the assistant then searches by words only). The embedder is shared and is not disposed here.
     public static (ProvisionMeaning? Meaning, string? Why) Load(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string path, string pinnedSha256, string modelLabel)
