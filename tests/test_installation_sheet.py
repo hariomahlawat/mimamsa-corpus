@@ -42,7 +42,7 @@ def site(tmp_path):
 
 def values(root, /, **change):
     v = {"site": "development", "bundle": sha(b"sums\n"), **{f"exclusion.{n}": sha(n.encode()) for n in ("TRUST_LIST.json", "u.json", "u.sig")},
-         "exclusion.sequence": 1, "key.register": REG, "key.release": REL, "key.trust_list": LST}
+         "exclusion.sequence": 1, "exclusion.key.register": REG, "exclusion.key.trust_list": LST, "corpus.key.release": REL}
     v.update({k.replace("__", "."): x for k, x in change.items()})
     return v
 
@@ -75,18 +75,18 @@ def test_a_matching_sheet_is_kept_and_binds_the_site(site):
     grouped = values(site, bundle=" ".join(sha(b"sums\n").upper()[i:i + 8] for i in range(0, 64, 8)))      # as typed from paper
     assert setup(site, write(site, grouped), Media=site / "media", Save=True) == "OK development"
     kept = json.loads((site / "record.json").read_text(encoding="utf-8"))
-    assert kept["bundle"] == sha(b"sums\n") and kept["key.register"] == [REG]
-    assert setup(site, write(site, values(site, key__register=OTHER))) == "OK development"      # no data yet: nothing is bound
+    assert kept["bundle"] == sha(b"sums\n") and kept["exclusion.key.register"] == [REG]
+    assert setup(site, write(site, values(site, exclusion__key__register=OTHER))) == "OK development"      # no data yet: nothing is bound
     (site / "install.json").write_text("{}")
     assert setup(site) == "OK development"      # a later step uses the kept sheet
-    assert setup(site, write(site, values(site, key__register=OTHER))).startswith("REFUSED SHEET_KEYS_CHANGED")
+    assert setup(site, write(site, values(site, exclusion__key__register=OTHER))).startswith("REFUSED SHEET_KEYS_CHANGED")
     assert setup(site, write(site, values(site, site="production"))).startswith("REFUSED SHEET_SITE_CHANGED")
     (site / "bundle" / "SHA256SUMS").write_bytes(b"other sums\n")      # another bundle needs its own sheet
     assert setup(site).startswith("REFUSED SHEET_BUNDLE")
     assert setup(site, write(site, values(site, bundle=sha(b"other sums\n")))) == "OK development"
     # another bundle may bring another release key, named on its sheet; the keys for exclusions change on the site only
-    assert setup(site, write(site, values(site, bundle=sha(b"other sums\n"), key__release=OTHER))) == "OK development"
-    assert setup(site, write(site, values(site, bundle=sha(b"other sums\n"), key__trust_list=OTHER))).startswith("REFUSED SHEET_KEYS_CHANGED")
+    assert setup(site, write(site, values(site, bundle=sha(b"other sums\n"), corpus__key__release=OTHER))) == "OK development"
+    assert setup(site, write(site, values(site, bundle=sha(b"other sums\n"), exclusion__key__trust_list=OTHER))).startswith("REFUSED SHEET_KEYS_CHANGED")
 
 
 @windows
@@ -100,10 +100,10 @@ def test_other_exclusion_media_are_refused(site, name):
 
 @windows
 @pytest.mark.parametrize("change, code", [
-    ({"bundle": OTHER}, "SHEET_BUNDLE"), ({"bundle": OTHER[:40]}, "SHEET_VALUE"), ({"key__release": REL[:-1] + "g"}, "SHEET_VALUE"),
-    ({"bundle": f"{sha(b'x')}, {sha(b'y')}"}, "SHEET_VALUE"), ({"key__trust_list": None}, "SHEET_INCOMPLETE"), ({"site": "pilot"}, "SHEET_FORMAT"),
+    ({"bundle": OTHER}, "SHEET_BUNDLE"), ({"bundle": OTHER[:40]}, "SHEET_VALUE"), ({"corpus__key__release": REL[:-1] + "g"}, "SHEET_VALUE"),
+    ({"bundle": f"{sha(b'x')}, {sha(b'y')}"}, "SHEET_VALUE"), ({"exclusion__key__trust_list": None}, "SHEET_INCOMPLETE"), ({"site": "pilot"}, "SHEET_FORMAT"),
     ({"exclusion.sequence": "latest"}, "SHEET_VALUE"),
-    ({"key__model": OTHER}, "SHEET_FORMAT"), ({"site": "production"}, "SHEET_SITE")])
+    ({"corpus__key__model": OTHER}, "SHEET_FORMAT"), ({"site": "production"}, "SHEET_SITE")])
 def test_a_faulty_or_differing_sheet_stops_setup(site, change, code):
     assert setup(site, write(site, values(site, **change))).startswith(f"REFUSED {code}")
     assert not (site / "record.json").exists()
@@ -134,8 +134,8 @@ def key(raw, *purposes, revoked=False):
     ([key(b"register key", "register"), key(b"another key", "trust_list")], False),
     ([key(b"register key", "register"), key(b"another key", "register", revoked=True)], True)])
 def test_every_usable_key_is_on_the_sheet_for_every_purpose(keys, fits):
-    sheet = {"key.register": [REG], "key.release": [REL], "key.trust_list": [LST], "exclusion.TRUST_LIST.json": sha(b"list")}
-    assert (importer.check_list(sheet, b"list", SimpleNamespace(keys=keys), "the list") is None) is fits
+    sheet = {"exclusion.key.register": [REG], "exclusion.key.trust_list": [LST], "corpus.key.register": [OTHER], "corpus.key.release": [REL], "exclusion.TRUST_LIST.json": sha(b"list")}
+    assert (importer.check_list(sheet, "exclusion", b"list", SimpleNamespace(keys=keys), "the list") is None) is fits
 
 
 class Trust(SimpleNamespace):
@@ -144,20 +144,20 @@ class Trust(SimpleNamespace):
 
 
 def test_the_exclusion_list_needs_its_own_keys():
-    sheet = {"key.register": [REG], "key.trust_list": [LST]}
+    sheet = {"exclusion.key.register": [REG], "exclusion.key.trust_list": [LST]}
     one, two = key(b"register key", "register"), key(b"list key", "trust_list")
     need = ("register", "trust_list")
-    assert importer.check_list(sheet, b"", Trust(keys=[one, two]), "x", None, need) is None
-    assert "no usable key for 'trust_list'" in importer.check_list(sheet, b"", Trust(keys=[one]), "x", None, need)
+    assert importer.check_list(sheet, "exclusion", b"", Trust(keys=[one, two]), "x", None, need) is None
+    assert "no usable key for 'trust_list'" in importer.check_list(sheet, "exclusion", b"", Trust(keys=[one]), "x", None, need)
     two.revoked = True
-    assert "no usable key for 'trust_list'" in importer.check_list(sheet, b"", Trust(keys=[one, two]), "x", None, need)
+    assert "no usable key for 'trust_list'" in importer.check_list(sheet, "exclusion", b"", Trust(keys=[one, two]), "x", None, need)
 
 
 def test_the_right_keys_in_another_list_are_not_enough():
-    sheet = {"key.register": [REG], "exclusion.TRUST_LIST.json": sha(b"list")}
+    sheet = {"exclusion.key.register": [REG], "exclusion.TRUST_LIST.json": sha(b"list")}
     t = SimpleNamespace(keys=[key(b"register key", "register")])
-    assert importer.check_list(sheet, b"list", t, "x", "exclusion.TRUST_LIST.json") is None
-    assert "is not the file" in importer.check_list(sheet, b"list with a raised sequence", t, "x", "exclusion.TRUST_LIST.json")
+    assert importer.check_list(sheet, "exclusion", b"list", t, "x", "exclusion.TRUST_LIST.json") is None
+    assert "is not the file" in importer.check_list(sheet, "exclusion", b"list with a raised sequence", t, "x", "exclusion.TRUST_LIST.json")
 
 
 def lists(site, **purposes):
@@ -170,11 +170,17 @@ def lists(site, **purposes):
     t = site / "bundle" / "corpus" / "trust"
     t.mkdir(parents=True)
     (t / "trust_list.json").write_text(json.dumps({"keys": [entry(b"release key", release)]}))
+    seal(site / "bundle")
 
 
-def make(site, out, kind="development"):
+def seal(bundle):
+    files = sorted(f.relative_to(bundle).as_posix() for f in bundle.rglob("*") if f.is_file() and f.name != "SHA256SUMS")
+    (bundle / "SHA256SUMS").write_text("".join(f"{sha((bundle / f).read_bytes())} *{f}\n" for f in files), newline="\n")
+
+
+def make(site, out, kind="development", *more):
     return subprocess.run([sys.executable, "-I", str(REPO / "tools" / "release" / "make_installation_sheet.py"), "--bundle", str(site / "bundle"),
-                           "--exclusion-media", str(site / "media"), "--site", kind, "--out", str(out)], capture_output=True, text=True)
+                           "--exclusion-media", str(site / "media"), "--site", kind, "--out", str(out), *map(str, more)], capture_output=True, text=True)
 
 
 @windows
@@ -182,8 +188,42 @@ def test_the_sheet_the_tool_makes_is_the_one_setup_accepts(site):
     lists(site)
     assert make(site, site / "s.txt").returncode == 0
     text = (site / "s.txt").read_text(encoding="utf-8")
-    assert "exclusion.sequence = 7\n" in text and f"key.register = {REG}\n" in text and OTHER not in text
+    assert "exclusion.sequence = 7\n" in text and f"exclusion.key.register = {REG}\n" in text and OTHER not in text
     assert setup(site, site / "s.txt", Media=site / "media") == "OK development"
+
+
+@windows
+def test_an_update_that_leaves_the_library_list_out_gets_its_sheet_from_the_bundle_before(site):
+    lists(site)
+    assert make(site, site / "s1.txt").returncode == 0
+    assert setup(site, site / "s1.txt", Media=site / "media", Save=True) == "OK development"
+    (site / "install.json").write_text("{}")
+    shutil.move(site / "bundle", site / "base")
+    (site / "bundle").mkdir()
+    made_from = {"bundle_id": sha((site / "base" / "SHA256SUMS").read_bytes())}
+    (site / "bundle" / "BUNDLE.json").write_text(json.dumps({"components": [{"name": "corpus-trust", "unchanged_from_base": True}], "applies_to": made_from}))
+    seal(site / "bundle")
+    assert "BASE_BUNDLE_NEEDED" in make(site, site / "s2.txt").stderr
+    shutil.copytree(site / "base", site / "other")
+    (site / "other" / "x.txt").write_text("x")
+    seal(site / "other")
+    assert "BASE_BUNDLE_OTHER" in make(site, site / "s2.txt", "development", "--base-bundle", site / "other").stderr
+    assert make(site, site / "s2.txt", "development", "--base-bundle", site / "base").returncode == 0
+    assert setup(site, site / "s2.txt") == "OK development"
+    (site / "base" / "corpus" / "trust" / "trust_list.json").write_text("{}")
+    assert "BUNDLE_DAMAGED" in make(site, site / "s3.txt", "development", "--base-bundle", site / "base").stderr
+
+
+@windows
+def test_new_keys_in_the_librarys_own_list_come_with_another_bundle(site):
+    """They are not the keys for exclusions, whatever purpose they claim."""
+    assert setup(site, write(site, values(site)), Save=True) == "OK development"
+    (site / "install.json").write_text("{}")
+    more = {"corpus__key__register": OTHER, "corpus__key__trust_list": OTHER}
+    assert setup(site, write(site, values(site, **more))).startswith("REFUSED SHEET_KEYS_CHANGED")      # the same bundle has the same list
+    (site / "bundle" / "SHA256SUMS").write_bytes(b"other sums\n")
+    assert setup(site, write(site, values(site, bundle=sha(b"other sums\n"), **more))) == "OK development"
+    assert setup(site, write(site, values(site, bundle=sha(b"other sums\n"), exclusion__key__release=OTHER))).startswith("REFUSED SHEET_KEYS_CHANGED")
 
 
 def test_the_tool_does_not_count_an_expired_key(site):
@@ -195,7 +235,7 @@ def test_an_expired_key_beside_a_usable_one_is_on_the_sheet(site):
     """The importer asks for every key that is not revoked, so the tool lists them all."""
     lists(site, more=[{"public_key_hex": b"old key".hex(), "purposes": ["register"], "revoked": False, "valid_until": "2020-01-01"}])
     assert make(site, site / "s.txt").returncode == 0
-    listed = next(x for x in (site / "s.txt").read_text(encoding="utf-8").splitlines() if x.startswith("key.register"))
+    listed = next(x for x in (site / "s.txt").read_text(encoding="utf-8").splitlines() if x.startswith("exclusion.key.register"))
     assert sha(b"old key") in listed and REG in listed
 
 
@@ -231,7 +271,7 @@ def test_the_commands_printed_for_the_installer_find_every_difference(site, chan
     assert out[0].lower() == sha((b / "SHA256SUMS").read_bytes()) and says in p.stdout, p.stdout + p.stderr
 
 
-@pytest.mark.parametrize("wrong", ["key.release", "exclusion.TRUST_LIST.json", "key.register", "exclusion.u.sig", "expired"])
+@pytest.mark.parametrize("wrong", ["corpus.key.release", "exclusion.TRUST_LIST.json", "exclusion.key.register", "exclusion.u.sig", "expired"])
 def test_the_importer_stops_before_it_touches_the_site(tmp_path, wrong):
     """The real importer with real trust lists: refused on each difference, and nothing is written to the site."""
     pytest.importorskip("jsonschema")
@@ -247,9 +287,9 @@ def test_the_importer_stops_before_it_touches_the_site(tmp_path, wrong):
     for n, d in files.items():
         (media / n).write_bytes(d)
     (tmp_path / "trust.json").write_bytes(trust_list(b, "release"))
-    sheet = {**{"exclusion." + n: sha(d) for n, d in files.items()}, "key.register": [sha(a)], "key.release": [sha(b)], "key.trust_list": [sha(a)]}
+    sheet = {**{"exclusion." + n: sha(d) for n, d in files.items()}, "exclusion.key.register": [sha(a)], "corpus.key.release": [sha(b)], "exclusion.key.trust_list": [sha(a)]}
     if wrong != "expired":
-        sheet[wrong] = [OTHER] if wrong.startswith("key") else OTHER
+        sheet[wrong] = [OTHER] if ".key." in wrong else OTHER
     (tmp_path / "site").mkdir()
     p = subprocess.run([sys.executable, str(SETUP / "import_corpus.py"), "--src", str(REPO), "--libs", str(tmp_path), "--site", str(tmp_path / "site"),
                         "--release", str(tmp_path), "--trust", str(tmp_path / "trust.json"), "--register", str(tmp_path / "r.json"),
@@ -303,11 +343,8 @@ def held(tmp_path, monkeypatch):
                 raise ValueError("BAD_SIGNATURE")
     monkeypatch.setattr(ex, "ExclusionStore", Store)
 
-    corpus = tmp_path / "corpus.json"
-    corpus.write_bytes(trust(5, "reg3"))
-
     def run(folder, capsys):
-        monkeypatch.setattr(sys, "argv", ["x", "--src", str(REPO), "--libs", str(tmp_path), "--site", str(s), "--update", str(folder), "--corpus", str(corpus), "--mode", "development"])
+        monkeypatch.setattr(sys, "argv", ["x", "--src", str(REPO), "--libs", str(tmp_path), "--site", str(s), "--update", str(folder), "--mode", "development"])
         code = m.main()
         return code, json.loads(capsys.readouterr().out)
     return SimpleNamespace(raw=raw, trust=trust, offer=offer, run=run, site=s, place=s / "trust" / "TRUST_LIST.json")
@@ -317,7 +354,7 @@ def test_a_lost_key_is_replaced_by_the_owners_next_list(held, capsys):
     new = held.trust(2, "reg1", "reg2", "rel1", "list1", "list2")      # a release key on this list is checked by the import as well
     code, out = held.run(held.offer(new, "list1"), capsys)
     assert code == 0 and held.place.read_bytes() == new and out["sha256"] == sha(new)
-    assert out["keys"] == {"register": sorted(sha(held.raw[n]) for n in ("reg1", "reg2", "reg3")), "release": [sha(held.raw["rel1"])], "trust_list": sorted(sha(held.raw[n]) for n in ("list1", "list2"))}
+    assert out["keys"] == {"register": sorted(sha(held.raw[n]) for n in ("reg1", "reg2")), "release": [sha(held.raw["rel1"])], "trust_list": sorted(sha(held.raw[n]) for n in ("list1", "list2"))}
     code, out = held.run(held.offer(new, "list1"), capsys)      # the step was interrupted and is repeated
     assert code == 0 and out["already"]
 

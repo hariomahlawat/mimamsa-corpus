@@ -18,9 +18,9 @@ import time
 from pathlib import Path
 
 
-def check_list(sheet, data: bytes, trust, what: str, exact: str | None = None, need: tuple = (), mode: str = "production"):
-    """The owner's sheet against a trust list, on the bytes this run uses. Every key that is not revoked must be on the sheet for every
-    purpose it claims; its holder and name play no part. `exact`: the list must also be that very file. `need`: purposes the list itself
+def check_list(sheet, group: str, data: bytes, trust, what: str, exact: str | None = None, need: tuple = (), mode: str = "production"):
+    """The owner's sheet against a trust list, on the bytes this run uses. Every key that is not revoked must be on the sheet, under this list's
+    own entries (`group`: exclusion or corpus), for every purpose it claims; its holder and name play no part. `exact`: the list must also be that very file. `need`: purposes the list itself
     must have a key for that still works in this mode today. None, or the reason."""
     if exact and hashlib.sha256(data).hexdigest() != sheet[exact]:
         return f"{what} is not the file on the owner's sheet"
@@ -28,7 +28,7 @@ def check_list(sheet, data: bytes, trust, what: str, exact: str | None = None, n
         if k.revoked:
             continue
         for p in sorted(k.purposes):
-            if hashlib.sha256(k.raw).hexdigest() not in sheet.get("key." + p, []):
+            if hashlib.sha256(k.raw).hexdigest() not in (sheet.get(f"{group}.key.{p}") or []):
                 return f"{what} trusts a key for '{p}' that is not on the owner's sheet"
     for p in need:
         if not any(trust.usable(p, mode)):
@@ -66,7 +66,7 @@ def main():
     with open(a.trust, "rb") as f:
         trust_bytes = f.read()
     trust = parse_trust_list(json.loads(trust_bytes))
-    why = check_list(sheet, trust_bytes, trust, "the corpus trust list") if sheet else None
+    why = check_list(sheet, "corpus", trust_bytes, trust, "the corpus trust list") if sheet else None
     if why:
         return refused(why)
     gdir = os.path.join(a.site, "generations")
@@ -93,7 +93,7 @@ def main():
         site_trust_bytes, update, signature = ((m / n).read_bytes() for n in ("TRUST_LIST.json", "u.json", "u.sig"))
         site_trust = parse_trust_list(json.loads(site_trust_bytes))
         if sheet:
-            why = check_list(sheet, site_trust_bytes, site_trust, "the exclusion trust list", "exclusion.TRUST_LIST.json",
+            why = check_list(sheet, "exclusion", site_trust_bytes, site_trust, "the exclusion trust list", "exclusion.TRUST_LIST.json",
                              ("register", "trust_list"), a.mode)   # without its own trust_list key the site could never replace a lost key
             for n, b in (("u.json", update), ("u.sig", signature)):
                 if not why and hashlib.sha256(b).hexdigest() != sheet["exclusion." + n]:
@@ -116,7 +116,7 @@ def main():
         held_bytes = (site / "trust" / "TRUST_LIST.json").read_bytes()
         held = parse_trust_list(json.loads(held_bytes))
         # after a restore this list came from the backup: it is compared with the sheet, never used in place of it
-        why = check_list(sheet, held_bytes, held, "the site's exclusion trust list", "exclusion.TRUST_LIST.json") if sheet else None
+        why = check_list(sheet, "exclusion", held_bytes, held, "the site's exclusion trust list", "exclusion.TRUST_LIST.json") if sheet else None
         if why:
             return refused(why)
         exclusions = ExclusionStore(site / "exclusions").effective_state(held, mode=a.mode)

@@ -15,14 +15,16 @@ exclusion.TRUST_LIST.json = <SHA-256>
 exclusion.u.json = <SHA-256>
 exclusion.u.sig = <SHA-256>
 exclusion.sequence = <number of that exclusion update>
-key.register = <SHA-256 of the raw public key>
-key.release = <SHA-256 of the raw public key>
-key.trust_list = <SHA-256 of the raw public key>
+exclusion.key.register = <SHA-256 of the raw public key>
+exclusion.key.trust_list = <SHA-256 of the raw public key>
+corpus.key.release = <SHA-256 of the raw public key>
 ```
-Every line is needed. More than one key for a purpose: separate them with commas. Spaces between groups and capital letters are allowed.
+Every line is needed. The `exclusion.key` lines describe the exclusion trust list, the `corpus.key` line the library's own list in the bundle.
+If a list also has keys for another purpose, the tool adds a line for them; without that line such a key is refused. More than one key for a purpose: separate them with commas. Spaces between groups and capital letters are allowed.
 
 **The owner makes it** with `tools/release/make_installation_sheet.py`, on a computer where the bundle and the exclusion media are known to be
 right, and compares each key with the owner's own record of it. The tool can only repeat what the media say.
+For an update bundle that left out the library's unchanged trust list, add `--base-bundle` with the bundle it was made from.
 
 ## Before starting Setup
 The installer opens Windows PowerShell and types these commands **from the paper copy of this page**, not from the media. `$b` is the bundle's folder.
@@ -63,7 +65,7 @@ Type the sheet into a text file on the computer, outside the media, and pass it 
   restore replaces that folder with the backup's copy. Every later step compares with them again.
 - They belong to the installed data. After the services are uninstalled they still bind the data that stay. When the data folder is gone too, a new
   installation starts from its own sheet.
-- **An update** is another bundle, so it needs its own sheet. It may name another release key; the keys for exclusions
+- **An update** is another bundle, so it needs its own sheet. It may name other keys for the library's own list; the keys for exclusions
   must be the ones the site has.
 - **A restore on a new computer** needs the sheet again. The exclusion trust list in the backup must be the very file on the sheet. If the owner
   has replaced that list since, the owner issues a sheet that names the present one.

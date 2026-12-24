@@ -257,14 +257,16 @@ function Invoke-Change([string]$cmd, [string]$to) {
 # ---- the owner's installation sheet (docs/release/INSTALLATION_SHEET.md): reaches the installer by another route than the media and names
 # the bundle, the first exclusion media and every signing key by purpose. Its values are kept in the machine's registry, where only
 # administrators write whatever folders were chosen, and never in config\, which a restore replaces with the backup's copy.
-$SheetNames = @('site', 'bundle', 'exclusion.TRUST_LIST.json', 'exclusion.u.json', 'exclusion.u.sig', 'exclusion.sequence', 'key.register', 'key.release', 'key.trust_list')
+$SheetNames = @('site', 'bundle', 'exclusion.TRUST_LIST.json', 'exclusion.u.json', 'exclusion.u.sig', 'exclusion.sequence', 'exclusion.key.register', 'exclusion.key.trust_list', 'corpus.key.release')
+# a list may carry keys for other purposes too; without the entry it must have none
+$SheetOptional = @('exclusion.key.release', 'corpus.key.register', 'corpus.key.trust_list')
 $SheetKey = 'HKLM:\SOFTWARE\Mimamsa\Setup'
 function Get-SheetRecord { (Get-ItemProperty -LiteralPath $SheetKey -Name InstallationSheet -ErrorAction SilentlyContinue).InstallationSheet }
 function Set-SheetRecord([string]$json) {
     if (-not (Test-Path -LiteralPath $SheetKey)) { New-Item -Path $SheetKey -Force | Out-Null }
     Set-ItemProperty -LiteralPath $SheetKey -Name InstallationSheet -Value $json
 }
-function Sheet-Json { $script:Sheet | Select-Object -Property $SheetNames | ConvertTo-Json -Depth 4 -Compress }
+function Sheet-Json { $script:Sheet | Select-Object -Property ($SheetNames + $SheetOptional) | ConvertTo-Json -Depth 4 -Compress }
 function Read-Sheet([string]$file) {
     $lines = @([IO.File]::ReadAllLines($file) | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
     if (-not $lines.Count -or $lines[0] -cne 'MIMAMSA INSTALLATION SHEET 1') { throw "SHEET_FORMAT: the first line must be MIMAMSA INSTALLATION SHEET 1" }
@@ -272,21 +274,21 @@ function Read-Sheet([string]$file) {
     foreach ($l in @($lines | Select-Object -Skip 1)) {
         if ($l -notmatch '^([A-Za-z_.]+)\s*=\s*(.+)$') { throw "SHEET_FORMAT: a line is not 'name = value'" }
         $n = $Matches[1]; $x = $Matches[2]
-        if ($SheetNames -cnotcontains $n) { throw "SHEET_FORMAT: unknown entry '$n'" }
+        if (($SheetNames + $SheetOptional) -cnotcontains $n) { throw "SHEET_FORMAT: unknown entry '$n'" }
         if ($v.Contains($n)) { throw "SHEET_FORMAT: '$n' is written twice" }
         if ($n -eq 'site') { if ($x -cnotin @('production', 'development')) { throw "SHEET_FORMAT: site must be production or development" }; $v[$n] = $x; continue }
         if ($n -eq 'exclusion.sequence') { if ($x -cnotmatch '^[1-9][0-9]{0,9}$') { throw "SHEET_VALUE: 'exclusion.sequence' must be a whole number" }; $v[$n] = [int64]$x; continue }
         # the values are copied from paper: spaces between groups and capital letters are allowed, a shortened value is not
         $h = @($x -split ',' | ForEach-Object { ($_ -replace '\s', '').ToLowerInvariant() })
         if (@($h | Where-Object { $_ -cnotmatch '^[0-9a-f]{64}$' }).Count) { throw "SHEET_VALUE: '$n' must be 64 characters 0-9 a-f" }
-        if ($n -notlike 'key.*' -and $h.Count -ne 1) { throw "SHEET_VALUE: '$n' takes one value" }
-        $v[$n] = if ($n -like 'key.*') { ,@($h | Sort-Object -Unique) } else { $h[0] }
+        if ($n -notlike '*.key.*' -and $h.Count -ne 1) { throw "SHEET_VALUE: '$n' takes one value" }
+        $v[$n] = if ($n -like '*.key.*') { ,@($h | Sort-Object -Unique) } else { $h[0] }
     }
     $missing = @($SheetNames | Where-Object { -not $v.Contains($_) })
     if ($missing.Count) { throw "SHEET_INCOMPLETE: missing $($missing -join ', ')" }
     [pscustomobject]$v
 }
-function Sheet-Keys($s, [string[]]$purposes) { ($purposes | ForEach-Object { "$_=$(@($s."key.$_" | Sort-Object) -join ',')" }) -join ';' }
+function Sheet-Keys($s, [string[]]$lists) { (@($SheetNames + $SheetOptional | Where-Object { $_ -like '*.key.*' -and $lists -ccontains $_.Split('.')[0] } | Sort-Object) | ForEach-Object { "$_=$(@($s.$_ | Where-Object { $_ } | Sort-Object) -join ',')" }) -join ';' }
 function Full-Path([string]$p) { $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($p).TrimEnd('\') }
 function Is-Under([string]$p, [string]$root) { $root -and ((Full-Path $p) + '\').StartsWith((Full-Path $root) + '\', [StringComparison]::OrdinalIgnoreCase) }
 # Before any step that uses this bundle's files. No sheet: a development installation works as before. A site that was installed with a
@@ -299,9 +301,9 @@ function Assert-Sheet {
         }
         $s = Read-Sheet $InstallSheet
         if ($kept -and $kept.site -cne $s.site) { throw "SHEET_SITE_CHANGED: this site was installed as '$($kept.site)'; a site never changes its kind" }
-        # the keys for exclusions change only by the owner-signed list the site itself checked (AcceptTrustList renews the record); a new release
-        # key comes with another bundle, which the owner's sheet names
-        $fixed = @('register', 'trust_list') + @(if ($kept -and $kept.bundle -ceq $s.bundle) { 'release' })
+        # the keys for exclusions change only by the owner-signed list the site itself checked (AcceptTrustList renews the record); the keys
+        # of the library's own list come with another bundle, which the owner's sheet names
+        $fixed = @('exclusion') + @(if ($kept -and $kept.bundle -ceq $s.bundle) { 'corpus' })
         if ($kept -and (Sheet-Keys $kept $fixed) -cne (Sheet-Keys $s $fixed)) { throw "SHEET_KEYS_CHANGED: the sheet names other signing keys than this site has. A key is replaced with the owner-signed trust list: -Step AcceptTrustList." }
     } elseif ($kept) { $s = $kept }
     elseif (-not $IsDev) { throw "SHEET_REQUIRED: a production-signed bundle is installed only with the owner's sheet (-InstallSheet)" }
@@ -669,11 +671,11 @@ function Step-AcceptTrustList {
     if (-not $TrustUpdate) { throw "-TrustUpdate <folder> is required: the owner's TRUST_LIST.json and TRUST_LIST.sig" }
     if (-not $PSCmdlet.ShouldProcess($Site, "replace the exclusion trust list with the one in $TrustUpdate")) { return }
     $r = Invoke-Json $Py @('-I', (Join-Path $PSScriptRoot 'accept_trust_list.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
-                           '--site', $Site, '--update', $TrustUpdate, '--corpus', (Trust-List), '--mode', 'development')
+                           '--site', $Site, '--update', $TrustUpdate, '--mode', 'development')
     if ($r.Code -ne 0) { throw "trust list refused: $($r.Raw)" }
     if ($script:Sheet) {
         $script:Sheet.'exclusion.TRUST_LIST.json' = $r.Out.sha256
-        foreach ($p in 'register', 'release', 'trust_list') { $script:Sheet."key.$p" = @($r.Out.keys.$p) }
+        foreach ($p in 'register', 'release', 'trust_list') { $script:Sheet | Add-Member -Force -NotePropertyName "exclusion.key.$p" -NotePropertyValue @($r.Out.keys.$p) }
         Save-Sheet
     }
     Log 'AcceptTrustList' 'DONE' @{ sequence = $r.Out.sequence; sha256 = $r.Out.sha256 }

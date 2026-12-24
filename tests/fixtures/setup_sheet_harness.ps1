@@ -6,7 +6,7 @@ $ast = [System.Management.Automation.Language.Parser]::ParseFile($Script, [ref]$
 foreach ($f in $ast.FindAll({ $args[0] -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $false)) {
     if ($f.Parent.Parent -eq $ast -and $f.Name -in 'Sheet-Json', 'Read-Sheet', 'Sheet-Keys', 'Full-Path', 'Is-Under', 'Assert-Sheet', 'Save-Sheet', 'Write-Text') { . ([scriptblock]::Create($f.Extent.Text)) }
 }
-$n = $ast.Find({ $args[0] -is [System.Management.Automation.Language.AssignmentStatementAst] -and $args[0].Left.Extent.Text -eq '$SheetNames' }, $false); . ([scriptblock]::Create($n.Extent.Text))
+foreach ($n in $ast.FindAll({ $args[0] -is [System.Management.Automation.Language.AssignmentStatementAst] -and $args[0].Left.Extent.Text -in '$SheetNames', '$SheetOptional' }, $false)) { . ([scriptblock]::Create($n.Extent.Text)) }
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
 $Bundle = Join-Path $Root 'bundle'; $InstallRoot = Join-Path $Root 'program'; $InstallSheet = $SheetFile; $ExclusionMedia = $Media; $CorpusMedia = @(); $BaseCorpusMedia = ''; $BackupPath = $Backup
 $IsDev = $Class -ne 'PRODUCTION'; $Meta = [pscustomobject]@{ signing = [pscustomobject]@{ class = $Class } }
