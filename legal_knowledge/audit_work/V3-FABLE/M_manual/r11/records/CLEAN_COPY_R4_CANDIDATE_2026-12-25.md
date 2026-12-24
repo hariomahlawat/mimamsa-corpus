@@ -45,3 +45,8 @@ I had written "15 passes, then 3 failures", reading only the last attempt of eac
 - PR 211 is not needed to produce the failure; it does not explain it.
 - Several green checks, that of **PR 204** (now merged) among them, are a second attempt after this failure.
 - The cause is still unknown. The limit of 24 MB stays. A failure must be recorded, not repeated until green.
+
+**Same morning, later:**
+- **PR 204 stays agreed.** The engineer reported that it was merged on a repeated check. The failure is always the one memory test and also occurs on branches without this change; it says nothing against or for PR 204. No revert.
+- **PR 211 at 7cca4e7a: agreed.** The tool refuses a record the site would refuse, before writing either file; a test ties its limit to the program's own. Its 10 tests pass here. Merge conditions as before.
+- **PR 213, the code: agreed by reading.** When every passage has been derived again, a word of the index that no document contains is named; a sample behaves as before. The two corrections to the study remain open.
