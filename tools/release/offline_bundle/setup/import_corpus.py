@@ -9,11 +9,31 @@ stdout; exit 0 imported, 2 refused, 1 usage.
                              --trust <trust_list.json> --register <restricted_material.json> --work <dir> --mode development
 """
 import argparse
+import base64
+import hashlib
 import json
 import os
 import sys
 import time
 from pathlib import Path
+
+
+def check_list(sheet, group: str, data: bytes, trust, what: str, exact: str | None = None, need: tuple = (), mode: str = "production"):
+    """The owner's sheet against a trust list, on the bytes this run uses. Every key that is not revoked must be on the sheet, under this list's
+    own entries (`group`: exclusion or corpus), for every purpose it claims; its holder and name play no part. `exact`: the list must also be that very file. `need`: purposes the list itself
+    must have a key for that still works in this mode today. None, or the reason."""
+    if exact and hashlib.sha256(data).hexdigest() != sheet[exact]:
+        return f"{what} is not the file on the owner's sheet"
+    for k in trust.keys:
+        if k.revoked:
+            continue
+        for p in sorted(k.purposes):
+            if hashlib.sha256(k.raw).hexdigest() not in (sheet.get(f"{group}.key.{p}") or []):
+                return f"{what} trusts a key for '{p}' that is not on the owner's sheet"
+    for p in need:
+        if not any(trust.usable(p, mode)):
+            return f"{what} has no usable key for '{p}'"
+    return None
 
 
 def main():
@@ -25,6 +45,7 @@ def main():
     ap.add_argument("--base", help="DELTA release: folder of its FULL base release media")
     ap.add_argument("--exclusion-media", help="new site: the register authority's initial exclusion media "
                     "(TRUST_LIST.json with a `register` key, u.json, u.sig); the site uses the signed exclusion channel")
+    ap.add_argument("--sheet", help="the owner's installation sheet as Setup read it (JSON, base64); the trust lists must agree with it")
     ap.add_argument("--delta-base", choices=["active", "retained"], default="active",
                     help="DELTA base policy: the ACTIVE release (updates) or any retained generation (restore)")
     a = ap.parse_args()
@@ -34,6 +55,20 @@ def main():
     from mimamsa_importer import configure_site, import_release
     from mimamsa_contract.exclusions import ExclusionStore
 
+    sheet = None
+    if a.sheet:
+        sheet = json.loads(base64.b64decode(a.sheet, validate=True))
+
+    def refused(why):
+        print(json.dumps({"ok": False, "code": "SHEET_MISMATCH", "message": why + ". Nothing was imported."}))
+        return 2
+
+    with open(a.trust, "rb") as f:
+        trust_bytes = f.read()
+    trust = parse_trust_list(json.loads(trust_bytes))
+    why = check_list(sheet, "corpus", trust_bytes, trust, "the corpus trust list") if sheet else None
+    if why:
+        return refused(why)
     gdir = os.path.join(a.site, "generations")
     # the importer's own working entries (".tmp-<id>" from an interrupted run) do not make a site "not new":
     # the next import quarantines an unrenamed generation itself
@@ -55,25 +90,40 @@ def main():
         if need:
             print(json.dumps({"ok": False, "code": "EXCLUSION_MEDIA_INCOMPLETE", "message": "missing " + ", ".join(need)}))
             return 2
+        site_trust_bytes, update, signature = ((m / n).read_bytes() for n in ("TRUST_LIST.json", "u.json", "u.sig"))
+        site_trust = parse_trust_list(json.loads(site_trust_bytes))
+        if sheet:
+            why = check_list(sheet, "exclusion", site_trust_bytes, site_trust, "the exclusion trust list", "exclusion.TRUST_LIST.json",
+                             ("register", "trust_list"), a.mode)   # without its own trust_list key the site could never replace a lost key
+            for n, b in (("u.json", update), ("u.sig", signature)):
+                if not why and hashlib.sha256(b).hexdigest() != sheet["exclusion." + n]:
+                    why = f"{n} is not the file on the owner's sheet"
+            if why:
+                return refused(why)
         configure_site(site, exclusion_channel="signed")
         (site / "trust").mkdir(parents=True, exist_ok=True)
-        site_trust_bytes = (m / "TRUST_LIST.json").read_bytes()
-        site_trust = parse_trust_list(json.loads(site_trust_bytes))
         (site / "trust" / "TRUST_LIST.json").write_bytes(site_trust_bytes)
         store = ExclusionStore(site / "exclusions")
         try:
             store.effective_state(site_trust, mode=a.mode)          # resumed run: the initial update is already accepted
         except Exception:
-            store.append((m / "u.json").read_bytes(), (m / "u.sig").read_bytes(), site_trust, mode=a.mode)
+            store.append(update, signature, site_trust, mode=a.mode)
             store.effective_state(site_trust, mode=a.mode)          # fails closed if the accepted state is not healthy
     t = time.perf_counter()
-    with open(a.trust, encoding="utf-8") as f:
-        trust = parse_trust_list(json.load(f))
     # a signed-channel site supplies its accepted exclusion state to the import (as the accepted journeys do)
     exclusions = None
     if (site / "trust" / "TRUST_LIST.json").is_file() and (site / "exclusions").is_dir():
-        with open(site / "trust" / "TRUST_LIST.json", encoding="utf-8") as f:
-            exclusions = ExclusionStore(site / "exclusions").effective_state(parse_trust_list(json.load(f)), mode=a.mode)
+        held_bytes = (site / "trust" / "TRUST_LIST.json").read_bytes()
+        held = parse_trust_list(json.loads(held_bytes))
+        # after a restore this list came from the backup: it is compared with the sheet, never used in place of it
+        why = check_list(sheet, "exclusion", held_bytes, held, "the site's exclusion trust list", "exclusion.TRUST_LIST.json") if sheet else None
+        if why:
+            return refused(why)
+        exclusions = ExclusionStore(site / "exclusions").effective_state(held, mode=a.mode)
+        # an old backup is valid, but would bring back what has been withdrawn since
+        if sheet and exclusions.sequence < sheet["exclusion.sequence"]:
+            return refused(f"the site's exclusions stand at update {exclusions.sequence}, the owner's sheet asks for {sheet['exclusion.sequence']} or later: "
+                           "accept the later signed exclusion updates first, then repeat this step")
     r = import_release(Path(a.release), site, trust_list=trust, mode=a.mode, register=load_register(a.register), exclusions=exclusions,
                        stage_only=a.stage_only, work_dir=Path(a.work),
                        base_bundle=Path(a.base) if a.base else None, delta_base=a.delta_base)

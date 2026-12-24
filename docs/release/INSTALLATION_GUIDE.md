@@ -30,6 +30,9 @@ This checks every file against `SHA256SUMS`, then checks each component (applica
 against its own manifest. It prints the **bundle id**, which is the SHA-256 of `SHA256SUMS`. Compare it with the id in
 the release record you were given. **If they differ, or the check fails, stop.**
 
+If the owner gave you an installation sheet, do its checks first, before you start Setup, and pass the sheet with `-InstallSheet`
+(`docs/release/INSTALLATION_SHEET.md`; use the paper copy, not the media).
+
 ## 3. Check the prerequisites (read-only)
 
 ```
