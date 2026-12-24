@@ -33,3 +33,13 @@ Reported besides: results by task area and by instrument, page length in screens
 - pick_a.json: a174fe5ba7f1a3a2ec042e4761f9ff7120ceb26a1a5a42fb4a9dc554bec42066
 - pick_b.json: 2ce54f0ed897f32f899d8161d8299772816d7586feeb44253e17247c830a1b43
 - reach_tp.py: d88adb2bbc0efe13cbab7383b06805dc68ef34fc9bee1b221d276c4701dcdca9
+
+## Addendum, 24 December, before any new page was seen by the reviewer
+
+The builder's first pages failed its own grounding check (8 of 60 entries wrong, all powers shown without a limit printed elsewhere) and were not sent. The repair adds up to five links on a power's "Limited by" line that need not be entries. Ruling on those links:
+- **Part 1, reach:** entries only decide. Reach with the links counted is reported beside it.
+- **Condition 3, share that bears:** entries only decide. The share of the limit links that bear is reported beside it.
+- **Part 2, provisions found:** the reader may name any provision the page links to, entry or limit link, within the same five. A critical provision named through a limit link counts, because the officer can open it there.
+- **Misleading items:** entries and limit links both count.
+
+All pass marks are unchanged. The sealed problems stay unused until the builder's check passes.
