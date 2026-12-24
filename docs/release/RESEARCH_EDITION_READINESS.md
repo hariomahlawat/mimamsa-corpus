@@ -19,6 +19,9 @@
    depend on how the texts were batched. The replacement that passes was tested and the owner granted no exception. Until this is
    settled, a signed site would search by words only,
    which the review found not acceptable as the only search (item 9).
+   **Update, 25 December:** the evaluated vectors can be checked exactly after all, by repeating the groups of texts they were made
+   in. On the real library the site's own check then passes with no difference and the tolerance unchanged (PR 211, waits for
+   review). Not yet shown on another processor, and a signed site still needs a key that may sign the model.
 4. **Passages stop before the exception or time limit that follows.** Repaired in the application (PR 198) and in evaluation build r3.
    Provisions that the library itself divides wrongly are still to be repaired.
    A production site has one more gate: no key may yet sign a search model, so it refuses the model, and the evaluated research
@@ -46,8 +49,9 @@
 | Update and rollback of the library | PARTIAL | Works in CI; RC-3 refuses it by design (register 5.6) | **2nd machine** |
 | Corpus integrity | DONE for RC-3 | Signed inventory, 5,138 documents verified on import; to repeat for the pilot library | |
 | Corrected texts in a governed library | OPEN | Blocker 2 | Owner, Codex |
+| Corrected document details | OPEN | The 28 corrections to titles, dates and types that the owner approved on 17 December were never switched on in any build; Pension Regulations Part I is still filed as a judgment. Switched on for the first time in the next trial library | |
 | Quotation register and research profile bound to a release | PARTIAL | Built and merged (PR 195); no package carries them yet | Codex |
-| Search by meaning on a signed site | OPEN | Blocker 3 | Owner |
+| Search by meaning on a signed site | PARTIAL | Blocker 3: the exact check is built (PR 211) | Codex, **2nd machine**, Owner (model key) |
 | Passages that stop before their limits | PARTIAL | Blocker 4 | |
 | Notice on scanner text | DONE for development | 5,395 scanner pages and 1,990 AI-transcribed pages labelled, seen on screen in the reader and in answers; 104 pages with very little text say so. In evaluation build r3 | |
 | Quotations shown without their last check | FIXED in the code, not in any build | After 200 answers to one user in an hour, answers still appeared but skipped the re-check before display and lost their warning labels. Present since 15 December, so also in the owner's evaluation build of 24 December and in RC-3. Now the user's oldest record makes room, and quotations without a record are withheld. Tested through the real route | RC-3 is frozen: **Owner** to decide if it is ever used; Codex |
@@ -98,9 +102,9 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | 3 | 2023 Rules quotable in evaluation builds, page by page. The mechanism is built and opens nothing yet (PR 210) | Astra's result for each page; Codex | Astra, Opus | within a day of each result |
 | 4 | Production installer, parts 1 and 2: bundle hash and key fingerprints on a signed sheet. **Merged** (PR 207) | done | Opus | 25 December |
 | 5 | Installer part 3: the kind of site is stated and never falls back; no unsigned model. Built and accepted by Fable (PR 208) | Codex | Opus | the day Codex answers |
-| 6 | Limits for the sampled checks. Production refuses the **whole** library until they are measured, search by words included | method agreed first; the second computer | Opus, Codex; owner accepts | here by 5 January; second computer after 12 January |
+| 6 | Limits for the sampled checks. Production refuses the **whole** library until they are accepted, search by words included. Measured here at full size; for the word index and the graph the recommendation is to check everything (67 s and 7 s) | review; the second computer | Opus, Codex; owner accepts | here done; second computer after 12 January |
 | 7 | Production library: the 198 corrected judgments and orders (196 of them in the present library) keep their earlier text, the approved pages in, two-language instruments and Pension Regulations Part I corrected | Astra, the owner's nominee, Codex | Opus, Fable | a trial library by 6 January; the approved one: no basis |
-| 8 | Search by meaning that a site can reproduce. **A condition for commissioning:** words alone are not enough | fresh independent questions; the model gate (owner) | Opus, Fable | candidate by 8 January; use in production: no basis |
+| 8 | Search by meaning that a site can check. **A condition for commissioning:** words alone are not enough. The evaluated vectors can be checked exactly (PR 211), so no replacement is needed; texts that differ in the production library need vectors of their own | Codex; the second computer; the model gate (owner) | Opus, Fable | check merged the day Codex answers; use in production: no basis |
 | 10 | R1.1 package, development key | 4, 5; a library from 7 | Opus, Codex | 8 January with the trial library |
 | 11 | Installation without a network, backup and restore on the second computer | 10; the computer (12 January) | Opus, owner | 12 to 15 January |
 | 12 | Repeat of 11 with the approved library | 6, 7 | Opus, owner | no basis |
