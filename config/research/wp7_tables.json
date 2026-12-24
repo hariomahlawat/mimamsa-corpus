@@ -1,0 +1,91 @@
+{
+  "format": "mimamsa-research-table-inputs/1",
+  "note": "Inputs of tools/research/build_wp7_tables.py. label and act_number: the instrument records of site generation R16-mkr3d-exp-18e-20261218-3f403e38 (accelerators/graph/graph_nodes.jsonl). units_sha256: the provision files the evaluated tables were made from, read on 19 Dec 2026 through the provision page of a development instance; the words of every provision in them stand in that generation's text store. act-crpc-1973 and act-evidence-1872 are not fully split into provisions there (147 and 1), so few or no provision notes exist for them.",
+  "instruments": {
+    "act-air-force-1950": {
+      "label": "The Air Force Act, 1950",
+      "act_number": "45 of 1950",
+      "units_sha256": "9fff96fafd27f60028c9325af4f0855d33cd0d6ed964faa1de1830d3df4cd0fd"
+    },
+    "act-armed-forces-tribunal-2007": {
+      "label": "The Armed Forces Tribunal Act, 2007",
+      "act_number": "55 of 2007",
+      "units_sha256": "60abff6aea250d42e279f670199398384cee0e8cbf54a6155517143b8e435a68"
+    },
+    "act-army-1950": {
+      "label": "The Army Act, 1950",
+      "act_number": "46 of 1950",
+      "units_sha256": "df18c99931fce850c53848e6a16a8eeae141c3629ef26194e0bea046f7b7150d"
+    },
+    "act-army-af-disposal-private-property-1950": {
+      "label": "The Army and Air Force (Disposal of Private Property) Act, 1950",
+      "act_number": "40 of 1950",
+      "units_sha256": "2e5f965dd0ecdbd7c80c570a1738e577b40149399705abcba56bb3842f980197"
+    },
+    "act-bns-2023": {
+      "label": "The Bharatiya Nyaya Sanhita, 2023",
+      "act_number": "45 of 2023",
+      "units_sha256": "d2b8f4a30dab651efd400edb0fdcbc802965657e65b89eb1998ff026c36ca2a4"
+    },
+    "act-bnss-2023": {
+      "label": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "act_number": "46 of 2023",
+      "units_sha256": "2a5979457ba0294f13a4ac74ede26f3f4e1d2bc0947c27338270ca6dc135e866"
+    },
+    "act-bsa-2023": {
+      "label": "The Bharatiya Sakshya Adhiniyam, 2023",
+      "act_number": "47 of 2023",
+      "units_sha256": "8fdefe1e39ce8f6a15ea3344adbaf9773cd8080cc0422c21d0026dde0df24298"
+    },
+    "act-crpc-1973": {
+      "label": "The Code of Criminal Procedure 1973",
+      "act_number": "2 of 1974",
+      "units_sha256": "610b2b773448ca8750f99482728cfc52528c3564394c617efa4a8b26a9bd794b"
+    },
+    "act-evidence-1872": {
+      "label": "The Indian Evidence Act, 1872",
+      "act_number": "1 of 1872",
+      "units_sha256": "69a76e107c3062ca989d8ca6ce42451f01524dba2279ee81693aa4e040f55ca6"
+    },
+    "act-inter-services-organisations-2023": {
+      "label": "The Inter-services Organisations (Command, Control and Discipline) Act, 2023",
+      "act_number": "28 of 2023",
+      "units_sha256": "f94b0f82a4a413a6f1b8185c8e7ccff4c7e37c74043ff51dec5b30797ecc387c"
+    },
+    "act-ipc-1860": {
+      "label": "The Indian Penal Code",
+      "act_number": "45 of 1860",
+      "units_sha256": "c61d059d33c288aecb0dc1b150c79a8cff7d611a0b482fe1be45405a658cb58d"
+    },
+    "act-navy-1957": {
+      "label": "The Navy Act, 1957",
+      "act_number": "62 of 1957",
+      "units_sha256": "84c6b7ca50183d7a2e21b987b85ccaf37def75852ec8806bd16e43e4830ea80b"
+    },
+    "regulations-army-1987-vol-1": {
+      "label": "Regulations for the Army, Volume I (paragraphs 1 to 550), typed copy",
+      "act_number": null,
+      "units_sha256": "55648858f9860ae2e2d7494970cee6cba2830a3b96005cf4bcf0a2438224bdfc"
+    },
+    "regulations-army-1987-vol-2": {
+      "label": "Regulations for the Army, Volume II (paragraphs 551 to 1405), typed copy",
+      "act_number": null,
+      "units_sha256": "2b57cce669bc96464fcbf9fbe240d96f25d10a0df4442cac3d26d5834b879021"
+    },
+    "rules-army-rules-1954": {
+      "label": "Army Rules,1954",
+      "act_number": null,
+      "units_sha256": "de7504ad26d1c9983480de50e48fa596142193cdc4875150a52bd7754926aea9"
+    }
+  },
+  "exceptions": {
+    "remedy_not_linked": [
+      {
+        "doc": "rules-army-rules-1954",
+        "number": "15A",
+        "reason": "Stays in the remedy table and stays searchable, but is not offered as a one-line link: its printed heading does not say that it gives a petition, or against what.",
+        "record": "PREREG_RQ.md, RQ3b, 24 Dec 2026"
+      }
+    ]
+  }
+}
