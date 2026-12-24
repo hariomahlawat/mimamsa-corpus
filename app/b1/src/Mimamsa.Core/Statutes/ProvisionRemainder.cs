@@ -30,8 +30,8 @@ public static partial class ProvisionRemainder
         var sp = seg.Provisions[k]; bool last = k + 1 == seg.Provisions.Count, ended = !last; int own = Leading(u.Number);
         if (!last && Leading(seg.Provisions[k + 1].Number) is var after && after != own && after != own + 1) ended = false;
         if (last && page != sp.StartPage) return null;      // nothing marks where the last provision ends: forms and other papers follow it
-        if (OtherHeading(d, seg, sp, at, own, ended)) return null;
         bool notes = ended; int note = 1;                   // numbered notes 1, 2, 3 inside a provision that its own next number follows
+        if (OtherHeading(d, seg, sp, at, notes, ref note)) return null;
         var left = new Left();
         for (int i = 0; i < seg.PageNumbers.Count; i++)
         {
@@ -73,10 +73,10 @@ public static partial class ProvisionRemainder
     }
     /// Whether another provision's heading, or another paper, may stand between the start of this provision and the end of the quotation: the splitter then
     /// put two provisions under one number, and what follows belongs to the second. Its own notes 1, 2, 3 and amendment footnotes do not count.
-    static bool OtherHeading(DocumentRecord d, SegmentedDocument seg, ProvisionSpan sp, int at, int own, bool notes)
+    /// `note`: the number its next note would have after the quotation.
+    static bool OtherHeading(DocumentRecord d, SegmentedDocument seg, ProvisionSpan sp, int at, bool notes, ref int note)
     {
         if (PaperBefore(d, seg, sp, at)) return true;
-        int note = 1;
         for (int i = 0; i < seg.PageNumbers.Count; i++)
         {
             int open = seg.PageOffsets[i];
