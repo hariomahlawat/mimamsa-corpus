@@ -11,6 +11,7 @@ from pathlib import Path
 
 FORMAT = "mimamsa-page-pictures/1"
 COVER = 0.6
+FEW = 400   # characters: a full printed page holds far more, so most of what is printed is probably not in the text
 
 
 def of(page):
@@ -39,19 +40,21 @@ def document(job):
 
 
 def main(site, generation, out, workers):
-    site = Path(site); jobs = []
+    site = Path(site); jobs = []; count = {}
     for line in open(site / "generations" / generation / "records/derived_text.jsonl", encoding="utf-8"):
         d = json.loads(line); pages = [p["page"] for p in d["pages"] if p["method"] == "pdf_text" and p["char_count"] > 0]
+        count.update({(d["doc_id"], d["source_copy_sha256"], p["page"]): p["char_count"] for p in d["pages"]})
         if pages: jobs.append((str(site / "vault/sha256"), d["doc_id"], d["source_copy_sha256"], pages))
     docs, looked = [], sum(len(j[3]) for j in jobs)
     with ProcessPoolExecutor(workers) as ex:
         for doc_id, sha, found in ex.map(document, jobs, chunksize=8):
             seen = sorted(p for p, h in found.items() if h is not None and h < 0.5)
-            if found: docs.append({"doc_id": doc_id, "sha256": sha, "pages": sorted(set(found) - set(seen)), "visible_text_pages": seen})
+            hidden = sorted(set(found) - set(seen))
+            if found: docs.append({"doc_id": doc_id, "sha256": sha, "pages": hidden, "few_words_pages": [p for p in hidden if count[doc_id, sha, p] <= FEW], "visible_text_pages": seen})
     docs.sort(key=lambda d: (d["doc_id"], d["sha256"]))
     r = {"format": FORMAT, "generation": generation, "rule": f"one image covers more than {COVER:.0%} of a pdf_text page that has text, and at least half of its characters are drawn invisibly", "pages_looked_at": looked, "documents": docs}
     b = (json.dumps(r, indent=1) + "\n").encode(); Path(out).write_bytes(b)
-    print(f"{looked} pages looked at; {sum(len(d['pages']) for d in docs)} pictures in {sum(bool(d['pages']) for d in docs)} documents; {sum(len(d['visible_text_pages']) for d in docs)} pages with a large image and visible text left out; sha256 {hashlib.sha256(b).hexdigest()}")
+    print(f"{looked} pages looked at; {sum(len(d['pages']) for d in docs)} pictures in {sum(bool(d['pages']) for d in docs)} documents, {sum(len(d['few_words_pages']) for d in docs)} of them with at most {FEW} characters; {sum(len(d['visible_text_pages']) for d in docs)} pages with a large image and visible text left out; sha256 {hashlib.sha256(b).hexdigest()}")
 
 
 if __name__ == "__main__":
