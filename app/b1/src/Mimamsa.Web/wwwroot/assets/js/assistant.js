@@ -276,7 +276,8 @@ function answerView(r) {
 
 // The Commander pages, for the officer to choose from. The same line on every answer: a page predicted from the answer was the
 // right one on 57.5% of offers (PREREG_TA), so none is suggested.
-const TASK_PAGES = [["investigation", "Arrest, hearing and inquiry"], ["disciplinary", "Summary disposal and trial"], ["administrative-action", "Administrative action"], ["service-pension", "Service and pension"]];
+const TASK_PAGES = [["disciplinary", "Disciplinary matters"], ["court-of-inquiry", "Court of Inquiry"], ["summary-of-evidence", "Summary of Evidence"],
+  ["administrative-action", "Administrative action"], ["service-pension", "Service and pension"]];
 function taskPages() {
   return h("p.ask-tasks", h("strong", "Provisions and safeguards, by kind of matter: "),
     ...TASK_PAGES.flatMap(([id, t], i) => [i ? " · " : "", h("a", { href: `/c/${id}` }, t)]));
