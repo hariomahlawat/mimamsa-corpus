@@ -236,7 +236,7 @@ function unquotedInstruments(r) {
 
 function answerView(r) {
   const out = h("div.ask-answer");
-  add(out, h("p.ask-printed", h("strong", "Question: "), A.question));      // on paper only: the question box is not printed
+  add(out, h("p.ask-printed", h("strong", "Question: "), r.question));      // on paper only: the question box is not printed
   add(out, notHeldNotice(r));
   if (r.service_note) add(out, h("p.muted.ask-service", r.service_note));
   if (r.weak_match) add(out, h("div.notice.ask-weak", { role: "status" }, h("strong", "Check these passages. "), r.weak_match));
