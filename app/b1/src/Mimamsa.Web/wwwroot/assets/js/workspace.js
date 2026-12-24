@@ -40,9 +40,10 @@ export async function commanderPage(main, nav, id) {
         h("h3", x.title), h("p.muted", x.purpose)))));
     return;
   }
-  const prov = (it) => it.found
+  const prov = (it, role) => it.found
     ? h("li.ws-prov", { "data-provision": `${it.kind} ${it.number}` },
         h("div.ws-prov-head", h("a", { href: it.link, onclick: go(nav, it.link) }, h("span.num", `${it.kind} ${it.number}`), " ", h("span", it.heading || "")),
+          role ? h("span.muted.small.ws-role", `(${role})`) : null,
           it.omitted_as_printed ? chip("warning", "Printed as omitted") : null,
           h("button.btn.btn-small.btn-quiet", { type: "button", title: "Add a copy-pinned citation of this provision to a Studio document",
             onclick: () => openAddToStudio({ doc_id: it.doc_id, copy: it.copy, page: it.page, passage_id: null, label: `${it.kind} ${it.number}, ${it.instrument}` }) }, "Add to Studio")),
@@ -61,11 +62,14 @@ export async function commanderPage(main, nav, id) {
     : h("li.ws-prov.unavailable", { "data-provision": `${it.kind} ${it.number}` }, h("span.num", `${it.kind} ${it.number}`), h("span.muted", " not available in this library"));
   add(page,
     h("header.ws-head", h("h1", d.title), label, h("p", d.purpose), h("p.muted", d.disclaimer)), nav2,
-    h("section.ws-sect", { "data-sect": "provisions" }, h("h2", "Provisions in the held text"),
-      h("p.muted", "Grouped for this task. The order is the order of the held instrument, not a prescribed sequence."),
-      d.groups.map((g) => h("div.ws-group", h("h3", g.label), h("p.muted", g.note), h("ul.ws-list", g.items.map(prov))))),
+    d.facts?.length ? h("section.ws-sect", { "data-sect": "facts" }, h("h2", "Facts to settle first"), h("p.muted", d.facts_note),
+      h("ol.ws-questions", d.facts.map((q) => h("li", q)))) : null,
+    h("section.ws-sect", { "data-sect": "provisions" }, h("h2", d.steps ? "Steps, with the provisions in the held text" : "Provisions in the held text"),
+      h("p.muted", d.steps ? "The order in which these matters usually come up. An AI-prepared guide, not legally reviewed: a step may not apply, and none is prescribed by this page."
+        : "Grouped for this task. The order is the order of the held instrument, not a prescribed sequence."),
+      d.groups.map((g, n) => h("div.ws-group", h("h3", d.steps ? `${n + 1}. ${g.label}` : g.label), h("p.muted", g.note), h("ul.ws-list", g.items.map((it, i) => prov(it, g.roles?.[i])))))),
     d.safeguards.length ? h("section.ws-sect", { "data-sect": "safeguards" }, h("h2", "Safeguards in the held text"),
-      h("p.muted", "Provisions that protect the person concerned. Whether and how they apply needs legal review."), h("ul.ws-list", d.safeguards.map(prov))) : null,
+      h("p.muted", "Provisions that protect the person concerned. Whether and how they apply needs legal review."), h("ul.ws-list", d.safeguards.map((it) => prov(it)))) : null,
     h("section.ws-sect", { "data-sect": "forms" }, h("h2", "Forms and procedural references ", candidateChip("Search results, not a form registry")),
       h("p.muted", d.forms_note),
       d.forms.length ? d.forms.map((f) => h("div.ws-group", h("h3.mono", f.query),

@@ -15,8 +15,10 @@ namespace Mimamsa.Core.Commander;
 
 /// One provision reference: instrument family ("doc:<id>" or "no:<act number>"), kind (Section/Rule) and number. Expect: a word
 /// the held heading must carry, where a copy also numbers other lines (a covering letter's addressees): otherwise not found.
-public sealed record ProvisionRef(string Family, string Kind, string Number, string? Expect = null)
+public sealed record ProvisionRef(string Family, string Kind, string Number, string? Expect = null, string? Role = null)
 {
+    /// What the item is for in its step: authority, procedure, safeguard, limit, exception or remedy. Navigation wording only.
+    public ProvisionRef As(string role) => this with { Role = role };
     public bool Fits(string? heading) => Expect is null || heading?.Contains(Expect, StringComparison.OrdinalIgnoreCase) == true;
 }
 
@@ -34,7 +36,13 @@ public interface ICommanderSource
 public sealed record CommanderGroup(string Label, string Note, IReadOnlyList<ProvisionRef> Items);
 
 public sealed record CommanderDomain(string Id, string Title, string Purpose, IReadOnlyList<CommanderGroup> Groups,
-                                     IReadOnlyList<ProvisionRef> Safeguards, IReadOnlyList<string> FormQueries, IReadOnlyList<string> ReviewQuestions);
+                                     IReadOnlyList<ProvisionRef> Safeguards, IReadOnlyList<string> FormQueries, IReadOnlyList<string> ReviewQuestions)
+{
+    /// The groups are the usual steps of the matter, in order, not a list by instrument.
+    public bool Steps { get; init; }
+    /// Facts to establish first; most of these provisions turn on them.
+    public IReadOnlyList<string> Facts { get; init; } = Array.Empty<string>();
+}
 
 public static class CommanderDomains
 {
@@ -48,23 +56,59 @@ public static class CommanderDomains
     static ProvisionRef S(string n) => new(AA, "Section", n);
     static ProvisionRef R(string n) => new(AR, "Rule", n);
     static ProvisionRef T(string n) => new(AFT, "Section", n);
+    static ProvisionRef G1(string n, string heading) => new("doc:regulations-army-1987-vol-1", "Paragraph", n, heading);
     static ProvisionRef E8(string n, string heading) => new(ER08, "Rule", n, heading);
     static ProvisionRef E23(string n, string heading) => new(ER23, "Rule", n, heading);
 
+    /// "investigation", "disciplinary" and "administrative-action" carry the steps, roles and facts of the three subject
+    /// frameworks (docs/architecture/ISSUE_FRAMEWORKS.md): an AI-prepared navigation aid, not legally reviewed.
     /// The six initial domains (owner directive, Cycle 15 WP5). Provision numbers were checked against the headings printed
     /// in the held copies (see WORKSPACE_STUDIO_REPORT.md §2); an item whose heading does not fit is removed, not relabelled.
     public static readonly IReadOnlyList<CommanderDomain> All = new List<CommanderDomain>
     {
-        new("disciplinary", "Disciplinary matters",
-            "Offences, investigation and hearing of a charge, and disposal by a commanding officer or a court-martial.",
+        new("investigation", "Arrest, hearing and inquiry",
+            "Custody and report of an offence, the hearing of the charge, and the choice of a court of inquiry or a summary of evidence.",
             new[]
             {
-                new CommanderGroup("Hearing the charge", "Rules on the hearing of a charge, the summary of evidence and remand.", new[] { R("22"), R("23"), R("24") }),
-                new CommanderGroup("Disposal by a commanding officer", "Summary disposal and its limits.", new[] { S("80"), S("81"), S("83"), S("84") }),
-                new CommanderGroup("Courts-martial", "Kinds of courts-martial and the summary court-martial.", new[] { S("108"), S("116"), S("120") }),
-                new CommanderGroup("Custody", "Custody of a person charged and the commanding officer's duties.", new[] { S("101"), S("102"), S("103") }),
+                new CommanderGroup("Taking a person into custody", "Provisions on who may order custody and on help from civil authorities.", new[] { S("101").As("authority"), S("104").As("procedure"), S("105").As("procedure") }),
+                new CommanderGroup("Time in custody and reports", "Provisions on periods of custody, reports on delay, sanction levels and complaints.", new[] { S("102").As("limit"), S("103").As("procedure"), R("27").As("limit"), S("26").As("remedy") }),
+                new CommanderGroup("Hearing of the charge", "Provisions on the hearing itself, summoning of witnesses and the time bar.", new[] { R("22").As("procedure"), S("135").As("authority"), S("122").As("limit") }),
+                new CommanderGroup("Courses open after the hearing", "Provisions on summary disposal, reference upward and summary court-martial, by class of person.", new[] { S("80").As("authority"), S("120").As("limit"), S("84").As("safeguard"), R("26").As("safeguard") }),
+                new CommanderGroup("Recording the summary of evidence", "Provisions on taking evidence in writing, what follows it, and suspension of these rules.", new[] { R("23").As("procedure"), R("24").As("authority"), R("36").As("exception") }),
+                new CommanderGroup("Court of inquiry: assembly and conduct", "Provisions on composition, assembling officer, instructions, oath and the affected person's participation.", new[] { R("177").As("authority"), R("179").As("procedure"), R("181").As("procedure"), R("180").As("safeguard") }),
+                new CommanderGroup("Court of inquiry: absence, later use, copies", "Provisions on the absence inquiry, later use of proceedings and supply of copies.", new[] { S("106").As("procedure"), R("183").As("procedure"), R("182").As("limit"), R("184").As("safeguard") }),
             },
-            new[] { S("122"), R("180") },
+            new[] { R("22"), R("23"), R("180"), R("184"), R("26") },
+            new[] { "\"summary of evidence\" act:\"Army Rules\"" },
+            new[]
+            {
+                "Which procedural stage has been reached, and which version of each provision applied on the date of each step?",
+                "Is the officer acting competent for this step and this person's rank and service status?",
+                "Which use may be made of the inquiry's record in later proceedings?",
+                "Is there any defect in the procedure so far that a court has treated as material?",
+            })
+        { Steps = true, Facts = new[]
+            {
+                "What is the rank or class of the person: officer, junior commissioned officer, warrant officer or other?",
+                "Is the person on active service at the relevant time?",
+                "When was committal into custody reported to the commanding officer, and how long has custody lasted?",
+                "Did the charge arise from a court of inquiry, and what part did the person take in it?",
+                "On what dates did the alleged offence occur and become known, and to whom?",
+                "Who is the acting authority: the commanding officer, another officer, or the officer who assembled the court?",
+            } },
+        new("disciplinary", "Disciplinary matters",
+            "From the hearing of a charge to summary disposal or trial by court-martial, including the summary court-martial.",
+            new[]
+            {
+                new CommanderGroup("Hearing the charge and first decision", "Groups the rule on hearing a charge with the provisions on bars, time limits and custody reporting that bear on that stage.", new[] { R("22").As("procedure"), R("23").As("procedure"), R("24").As("authority"), R("180").As("exception"), S("121").As("limit"), S("122").As("limit"), R("27").As("limit") }),
+                new CommanderGroup("Summary disposal: persons below warrant officer", "Groups the power to award summary punishments to this class and the provisions fixing its extent.", new[] { S("80").As("authority"), S("81").As("limit"), R("192").As("limit") }),
+                new CommanderGroup("Summary disposal: officers, JCOs and warrant officers", "Groups the powers of higher authorities over these ranks, the rule on how such disposal is conducted, and review of the award.", new[] { S("83").As("authority"), S("84").As("authority"), S("85").As("authority"), R("26").As("procedure"), S("87").As("remedy") }),
+                new CommanderGroup("Choosing trial by summary court-martial", "Groups the provisions on who holds this court, what and whom it may try, and notice to the accused before trial.", new[] { S("108").As("authority"), S("116").As("authority"), S("120").As("limit"), R("34").As("safeguard") }),
+                new CommanderGroup("Conduct of the summary court-martial", "Groups the trial rules on plea, the courses after each plea, and assistance to the accused.", new[] { R("115").As("safeguard"), R("116").As("procedure"), R("118").As("procedure"), R("129").As("safeguard") }),
+                new CommanderGroup("Sentence, effect and transmission of proceedings", "Groups the scale of punishments with the provisions on when a summary court-martial result takes effect and where its record goes.", new[] { S("71").As("authority"), S("161").As("exception"), S("162").As("procedure") }),
+                new CommanderGroup("Correction and petition after the result", "Groups the provisions on later alteration of a finding or sentence and on petitions by the person affected.", new[] { S("163").As("authority"), S("164").As("remedy"), T("15").As("remedy") }),
+            },
+            new[] { R("34"), R("115"), R("129"), R("26"), R("182") },
             new[] { "charge-sheet" },
             new[]
             {
@@ -73,7 +117,16 @@ public static class CommanderDomains
                 "Is the officer acting competent for this step and this person's rank and service status?",
                 "Do the time limits for trial apply, and have they been checked against the held text?",
                 "Are there adverse or contrary judgments on this procedure?",
-            }),
+            })
+        { Steps = true, Facts = new[]
+            {
+                "What is the rank or class of the person charged (officer, JCO, warrant officer, NCO including acting rank, or other), now and at the date of the alleged offence?",
+                "Who is the authority proposing to act, what is that officer's rank and command, and is the person under that command?",
+                "What stage has been reached: has the charge been heard, was a court of inquiry held with the person present, and has the evidence been reduced to writing?",
+                "What are the dates of the alleged offence, of first knowledge of it and of the offender, and has the person been dealt with or tried before for it?",
+                "Is the person in military custody, since what date, and is the person on active service?",
+                "Which offence do the allegations amount to, and has any reference to a superior authority been made or recorded as not practicable?",
+            } },
         new("court-of-inquiry", "Court of Inquiry",
             "Assembly and procedure of courts of inquiry, and protections where a person's character or military reputation is involved.",
             new[]
@@ -109,14 +162,17 @@ public static class CommanderDomains
                 "Is there any defect in the summary that a court has treated as material?",
             }),
         new("administrative-action", "Administrative action",
-            "Termination of service, dismissal, removal or reduction, and remedies of aggrieved persons.",
+            "Ending of service otherwise than by sentence of a court-martial, and the remedies of aggrieved persons.",
             new[]
             {
-                new CommanderGroup("Tenure and termination", "Statutory provisions on tenure and termination of service.", new[] { S("18"), S("19"), S("20"), S("22") }),
-                new CommanderGroup("Remedies of aggrieved persons", "Complaints by officers and other persons.", new[] { S("26"), S("27") }),
-                new CommanderGroup("Rules on termination", "Rules made under the Act.", new[] { R("13"), R("14"), R("17") }),
+                new CommanderGroup("Tenure and source of the power", "Sections of the Act that found the tenure and the administrative powers to end service.", new[] { S("18").As("limit"), S("19").As("authority"), S("20").As("authority"), S("22").As("authority") }),
+                new CommanderGroup("Route and class of person", "Provisions that sort cases by class of person and by the available route, including the court-martial alternative.", new[] { G1("103", "Undesirable").As("authority"), G1("104", "Retirement").As("limit"), R("16").As("authority") }),
+                new CommanderGroup("Officers: notice and reference upward", "Rules and a paragraph on the steps for officers by ground: misconduct, other grounds, examination failure, medical unfitness.", new[] { R("14").As("procedure"), R("15").As("procedure"), R("13A").As("procedure"), R("15A").As("procedure"), G1("111", "Unfit").As("procedure") }),
+                new CommanderGroup("Other ranks: competent authority and notice", "The rule and table naming who may act for each class, the notice rule, and paragraphs on how recommendations are submitted.", new[] { R("13").As("authority"), R("17").As("safeguard"), G1("166", "Dismissal").As("procedure") }),
+                new CommanderGroup("Effective date, certificate and carrying out", "Provisions on when the order takes effect, how it is carried out, and the document handed over.", new[] { R("18").As("limit"), S("23").As("procedure"), R("12").As("procedure"), S("24").As("procedure") }),
+                new CommanderGroup("Remedies of the person affected", "Complaint provisions of the Act, the complaints paragraph, and the rule on cancelling a discharge.", new[] { S("26").As("remedy"), S("27").As("remedy"), G1("364", "Complaints").As("remedy"), R("11").As("authority"), T("14").As("remedy"), T("21").As("limit"), T("22").As("limit") }),
             },
-            new[] { R("14"), S("27") },
+            new[] { R("17"), R("14"), R("15"), R("13"), R("15A") },
             Array.Empty<string>(),
             new[]
             {
@@ -124,7 +180,16 @@ public static class CommanderDomains
                 "Which authority is competent for this action, rank and service status?",
                 "Has the show-cause or opportunity requirement of the held rule been met and recorded?",
                 "Are there judgments on the use of administrative action where a trial was practicable?",
-            }),
+            })
+        { Steps = true, Facts = new[]
+            {
+                "Is the person an officer, a JCO, a warrant officer, an attested enrolled person, or enrolled but not attested?",
+                "What is the ground relied on: misconduct, inefficiency, examination failure, medical unfitness, or another ground?",
+                "Has there been a conviction by a criminal court or court-martial, and has any court-martial verdict been confirmed?",
+                "Which authority proposes to act, and what is that authority's rank and command over the person?",
+                "Has a show-cause notice been given and answered, or has dispensing with it been recorded or certified?",
+                "What dates apply: date of authorisation, date duty ceased, any future date specified, and any notice period running?",
+            } },
         new("service-pension", "Service and pension matters",
             "Entitlement to casualty and disability awards, the Armed Forces Tribunal's jurisdiction over service matters, and the conditions for an application.",
             new[]

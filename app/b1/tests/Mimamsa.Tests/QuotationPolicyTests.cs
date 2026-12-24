@@ -187,6 +187,22 @@ public class QuotationPolicyTests
         Assert.Equal([41, 42, 43], seg.PagesSpanned(3, 9));
         Assert.Equal([43], seg.PagesSpanned(8, 12));
     }
+    // The three subject frameworks: every item says what it is for, and each subject reaches a remedy and names facts to settle
+    [Fact]
+    public void AFrameworkGivesEachProvisionARole()
+    {
+        string[] roles = ["authority", "procedure", "safeguard", "limit", "exception", "remedy"];
+        var fw = Mimamsa.Core.Commander.CommanderDomains.All.Where(d => d.Steps).ToList();
+        Assert.Equal(["investigation", "disciplinary", "administrative-action"], fw.Select(d => d.Id));
+        foreach (var d in fw)
+        {
+            var items = d.Groups.SelectMany(g => g.Items).ToList();
+            Assert.All(items, i => Assert.Contains(i.Role, roles));
+            Assert.Contains(items, i => i.Role == "authority"); Assert.Contains(items, i => i.Role == "remedy");
+            Assert.Equal(items.Count, items.Select(i => (i.Family, i.Number)).Distinct().Count());
+            Assert.NotEmpty(d.Facts); Assert.NotEmpty(d.Safeguards);
+        }
+    }
     // A copy can number other lines before its provisions (a covering letter's addressees): a task page never shows those as the rule
     [Fact]
     public void ATaskItemNeedsAHeadingThatFits()
