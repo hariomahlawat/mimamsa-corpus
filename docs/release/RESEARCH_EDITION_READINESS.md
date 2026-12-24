@@ -10,10 +10,16 @@
    (`AGENT_EXPERIMENT_REFUSED`). Both refusals are correct today, because neither file is bound to a signed release.
    Until they are bound, a pilot would run an older product than the one evaluated: the 2,125 copies the register
    permits, the Army Rules 1954 among them, could not be quoted.
+   **Update, 24 December:** the engineering is authorised (PD-BIND-01) and merged (PR 195). A package that carries them is not built.
 2. **The evaluation library is an experiment.** The current development library (5,168 documents) carries 196
    texts marked `EXPERIMENT_UNVERIFIED`, which production loads never accept. A pilot needs a library built from approved corrections.
 3. **The meaning-search vectors are pinned only in site configuration**, not in the signed release
    ([proposal](R11_SIGNED_MEANING_VECTORS_PROPOSAL.md)). One contract revision could cover items 1 and 3.
+   **Update, 24 December:** contract 2.2 can bind them, but the evaluated vectors fail an installed site's own check, because they
+   depend on how the texts were batched. The replacement that passes was tested and the owner granted no exception. Until this is
+   settled, a signed site would search by words only.
+4. **Passages stop before the exception or time limit that follows.** First priority. A repair is built (PR 198) and is being
+   checked independently; it is not merged.
 
 ## Register
 
@@ -32,11 +38,15 @@
 | Update and rollback of the library | PARTIAL | Works in CI; RC-3 refuses it by design (register 5.6) | **2nd machine** |
 | Corpus integrity | DONE for RC-3 | Signed inventory, 5,138 documents verified on import; to repeat for the pilot library | |
 | Corrected texts in a governed library | OPEN | Blocker 2 | Owner, Codex |
-| Quotation register and research profile bound to a release | OPEN | Blocker 1 | Owner, Codex |
+| Quotation register and research profile bound to a release | PARTIAL | Built and merged (PR 195); no package carries them yet | Codex |
+| Search by meaning on a signed site | OPEN | Blocker 3 | Owner |
+| Passages that stop before their limits | OPEN | Blocker 4 | |
+| Notice on scanner text | DONE for development | 5,395 scanner pages and 1,990 AI-transcribed pages labelled, seen on screen in the reader and in answers; 104 pages with very little text say so. Not yet in the owner's evaluation build | |
 | Copies the register could not release | OPEN | 621 of its 2,745 entries are refused by the application because the permissions recorded for the copy conflict; they stay readable, not quotable | Codex |
 | Third-party notices | DONE for RC-3 | Accepted by Codex for that exact package; to repeat for R1.1 | |
 | On-screen notices | DONE | Research aid, completeness, page defects, service, changes of criminal code | |
-| Exclusion media for a new site | BLOCKED | None issued. DQ-1 phases L, C, S, B, R and X wait on it | **Owner** (register authority) |
+| Exclusion media for the installation test | PARTIAL | The owner allowed a test-only key for DQ-1 alone (24 December). Not issued until the package is fixed ([plan](DQ1_EXECUTION_PLAN.md)) | |
+| Exclusion media for a pilot site | BLOCKED | None issued; the test media must not be used | **Owner** (register authority) |
 | Legal review of content | OPEN | No Legal Reviewer appointed; nothing is legally validated | **Owner**, **Reviewer** |
 | Production signing | HOLD | Development key only | **Owner** |
 | Application signing (Authenticode) | HOLD | None | **Owner** |
@@ -50,10 +60,11 @@ PowerShell. A virtual machine on a different computer is enough. It must not be 
 3. The same questions asked on the development instance, to compare replies and times.
 
 ## What only the owner can do
-1. Provide that machine, or name who will.
-2. Issue, or appoint the authority that issues, the initial exclusion media.
-3. Decide whether the quotation register, the research profile and the vectors may be bound into a signed release. This
-   includes confirming that quotation by default (17 December) replaces decision B8 (10 December) for copies with no
+1. Provide that machine. **Agreed on 24 December, for 12 January 2027.**
+2. Issue, or appoint the authority that issues, the initial exclusion media for a pilot site. For the installation test alone, a
+   test-only key is agreed.
+3. Binding the register, the profile and the vectors: **the engineering is authorised**; production signing stays on hold. Open:
+   confirming that quotation by default (17 December) replaces decision B8 (10 December) for copies with no
    demonstrated defect (PD-QP-01).
 4. Appoint a Legal Reviewer, or confirm that the pilot is research use only without one.
 5. Lift the signing hold when the rest is done.
@@ -65,4 +76,5 @@ PowerShell. A virtual machine on a different computer is enough. It must not be 
 4. Exclusion media, then DQ-1 and the restore on the second machine.
 5. Owner gates: legal review position, signing, commissioning.
 
-Items 2 and 4 decide the date. Without the machine and the media by about 12 January, 26 January is not realistic.
+Items 3 and 4 decide the date. The machine and the test media are agreed for about 12 January; the R1.1 package is the open part.
+If only RC-3 is tested then, the installation test must be repeated for R1.1, and 26 January is not realistic.

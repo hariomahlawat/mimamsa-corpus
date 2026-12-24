@@ -127,6 +127,8 @@ def complete(a):
             os.remove(os.path.join(a.out, f))
         os.rmdir(a.out)
         raise Refused(f"signature does not verify against the given public key ({e}); no media written")
+    if k["holder"] == "DEVELOPMENT":
+        write_bytes(os.path.join(a.out, "TEST_ONLY.txt"), b"TEST MEDIA. Signed with a development key for an installation test. A production site refuses them. Never use them on any other site.\n")
     write_bytes(os.path.join(a.out, "MEDIA.json"), json.dumps(r, indent=2).encode("utf-8"))
     return r
 
