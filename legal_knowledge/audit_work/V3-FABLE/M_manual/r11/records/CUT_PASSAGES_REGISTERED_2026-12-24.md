@@ -65,3 +65,8 @@ These matter most: a time limit shown under the wrong rule is worse than one lef
 
 ## Scanner-text warning, checked on screen (39425194)
 Shown in the reader above the page, and on the answer passage with a link to the page image. Absent on the digital page I opened. All 69 answer passages in the set that come from listed pages carry it. The wording for pages where most of the text is missing is not there yet.
+
+## Correction to step 1, same day: five provisions, not four
+The table says none of 564 parts in the five main prints came from elsewhere. **That is wrong.** One did: words from the Tribunal Act's Statement of Objects and Reasons appear as a condition of section 43, the last section. My script let the last section run to the end of the file, so it could not see this.
+
+A new checker (cut_passages_wrong_provision.py) looks in every statute for another provision's heading, an annexed letter or a statement of objects between the passage and the added words. On these 80 answers it lists 12 provisions. All five known faults are among them; the other seven are numbered notes or footnotes, by eye. It cannot see a heading the scan has lost.
