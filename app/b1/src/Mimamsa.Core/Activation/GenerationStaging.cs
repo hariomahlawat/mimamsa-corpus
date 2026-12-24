@@ -140,6 +140,11 @@ public static class GenerationStaging
         if (production && (string?)meta["import_mode"] != "production")
             return new(generation, seq, false, ["DEVELOPMENT_RELEASE_IN_PRODUCTION: the generation was imported in development mode (development-signed)"],
                        inputs, tables, null, level) { LexicalOnly = lexicalOnly };
+        // no model is trusted in production yet: a release that needs one is refused, and none is taken from the command line for the passage vectors
+        if (production) models = null;
+        if (production && Comp(ActivationOutcome.Meaning) is not null)
+            return new(generation, seq, false, [ModelStaging.NotAuthorised + ": the release carries provision-meaning vectors; they are refused in production until the owner authorises the `model` signing purpose"],
+                       inputs, tables, null, level) { LexicalOnly = lexicalOnly };
 
         // C16 S3-B: the verified generation (memory text) that every B04 check compares against.
         // C16 S3-C (integration): loaded as shipped, including copies the site marked `locally_excluded`, so the B03/B04

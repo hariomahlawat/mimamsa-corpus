@@ -40,7 +40,7 @@ def main():
     ap = argparse.ArgumentParser()
     for k in ("src", "libs", "site", "release", "trust", "register", "work"):
         ap.add_argument("--" + k, required=True)
-    ap.add_argument("--mode", required=True, choices=["development"])  # production media are not issued yet
+    ap.add_argument("--mode", required=True, choices=["development", "production"])
     ap.add_argument("--stage-only", action="store_true", help="update: write the generation, leave activation to the journal")
     ap.add_argument("--base", help="DELTA release: folder of its FULL base release media")
     ap.add_argument("--exclusion-media", help="new site: the register authority's initial exclusion media "
@@ -63,6 +63,15 @@ def main():
         print(json.dumps({"ok": False, "code": "SHEET_MISMATCH", "message": why + ". Nothing was imported."}))
         return 2
 
+    # what the site was installed as (written once by the installer) decides, not this command line
+    kind = Path(a.site) / "SITE_KIND"
+    said = kind.read_bytes().strip() if kind.exists() else b"" if (Path(a.site) / "control").exists() else b"development"      # a folder no installer made; an installed site has a control folder, and its lost file never means development
+    if said not in (b"production", b"development", b"test"):
+        return refused("SITE_KIND does not say what this site is")
+    if (said == b"production") != (a.mode == "production"):
+        return refused("the site is not a " + a.mode + " site")
+    if a.mode == "production" and not sheet:
+        return refused("a production site is loaded only with the owner's sheet")
     with open(a.trust, "rb") as f:
         trust_bytes = f.read()
     trust = parse_trust_list(json.loads(trust_bytes))

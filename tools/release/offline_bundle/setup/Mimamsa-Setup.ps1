@@ -73,6 +73,7 @@ function Test-Admin { ([Security.Principal.WindowsPrincipal][Security.Principal.
 function Assert-Mutating([string]$what) {
     if (-not (Test-Admin)) { throw "$what needs an elevated (Administrator) PowerShell" }
     if ($Meta.status -ne 'COMPLETE') { throw "this bundle is $($Meta.status): it must not be installed" }
+    if (-not $IsDev -and $AcceptDevelopmentBuild) { throw "-AcceptDevelopmentBuild is refused: this is a production-signed bundle. Nothing was changed." }
     if ($IsDev -and -not $AcceptDevelopmentBuild) {
         throw "This bundle is DEVELOPMENT-signed ($($Meta.signing.restrictions -join '; ')). $what is allowed only for a development/test installation: re-run with -AcceptDevelopmentBuild."
     }
@@ -260,6 +261,8 @@ function Invoke-Change([string]$cmd, [string]$to) {
 $SheetNames = @('site', 'bundle', 'exclusion.TRUST_LIST.json', 'exclusion.u.json', 'exclusion.u.sig', 'exclusion.sequence', 'exclusion.key.register', 'exclusion.key.trust_list', 'corpus.key.release')
 # a list may carry keys for other purposes too; without the entry it must have none
 $SheetOptional = @('exclusion.key.release', 'corpus.key.register', 'corpus.key.trust_list')
+# decided by the sheet for a production site; every program then reads it from the site itself (SITE_KIND)
+function Site-Mode { if ($script:Sheet -and $script:Sheet.site -ceq 'production') { 'production' } else { 'development' } }
 $SheetKey = 'HKLM:\SOFTWARE\Mimamsa\Setup'
 function Get-SheetRecord { (Get-ItemProperty -LiteralPath $SheetKey -Name InstallationSheet -ErrorAction SilentlyContinue).InstallationSheet }
 function Set-SheetRecord([string]$json) {
@@ -310,7 +313,7 @@ function Assert-Sheet {
     else { $script:Sheet = $null; return }
     if ($s.bundle -cne $script:BundleId) { throw "SHEET_BUNDLE: this bundle is not the one on the sheet (bundle $script:BundleId, sheet $($s.bundle)). Do not install from this copy." }
     if (($s.site -ceq 'production') -eq $IsDev) { throw "SHEET_SITE: the sheet says a $($s.site) site, the bundle is signed $($Meta.signing.class). Nothing is installed." }
-    if ($s.site -ceq 'production') { throw "PRODUCTION_NOT_AVAILABLE: this Setup cannot install a production site yet (docs/release/R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md, part 3). Nothing is installed." }
+    if ($s.site -ceq 'production') { throw "PRODUCTION_NOT_AVAILABLE: production sites are not released for installation yet; the owner decides (docs/release/R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md). Nothing is installed." }
     if ($ExclusionMedia) {
         foreach ($f in 'TRUST_LIST.json', 'u.json', 'u.sig') {
             $p = Join-Path $ExclusionMedia $f
@@ -504,7 +507,7 @@ function Step-Install {
     $roots = [ordered]@{ application = $AppDir }
     foreach ($k in 'site', 'text_store', 'search_index', 'vectors', 'uploads', 'config', 'backup', 'logs', 'import', 'scratch') { $roots[$k] = Join-Path $DataRoot $k }
     New-Item -ItemType Directory -Force $Cfg | Out-Null
-    $conf = [ordered]@{ format = 'mimamsa-dev-install/1'; mode = 'development'; roots = $roots; headroom_fraction = 0.1; retention = @{ keep_previous = 2 }
+    $conf = [ordered]@{ format = 'mimamsa-dev-install/1'; mode = (Site-Mode); roots = $roots; headroom_fraction = 0.1; retention = @{ keep_previous = 2 }
                         database = [ordered]@{ name = $DbName; role_prefix = 'mimamsa_'; pg_bin = $pg }
                         # the web stores create their tables in public; backups and the backup role's grants cover both
                         # schemas, as in the accepted restore journeys
@@ -612,7 +615,7 @@ function Base-Media([string]$release, [hashtable]$media) {
 function Import-Corpus([switch]$StageOnly, [string]$Release = (Corpus-Dir), [hashtable]$Media = $null, [string]$DeltaBase = 'active') {
     $argv = @('-I', (Join-Path $AppDir 'setup\import_corpus.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
               '--site', $Site, '--release', $Release, '--trust', (Trust-List),
-              '--register', (Register-ForRelease $Release), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
+              '--register', (Register-ForRelease $Release), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', (Site-Mode))
     if ($script:Sheet) { Save-Sheet; $argv += @('--sheet', [Convert]::ToBase64String($Utf8.GetBytes((Sheet-Json)))) }   # the importer checks the lists it reads, key by key and by hash
     if ($StageOnly) { $argv += '--stage-only' }
     else {
@@ -671,7 +674,7 @@ function Step-AcceptTrustList {
     if (-not $TrustUpdate) { throw "-TrustUpdate <folder> is required: the owner's TRUST_LIST.json and TRUST_LIST.sig" }
     if (-not $PSCmdlet.ShouldProcess($Site, "replace the exclusion trust list with the one in $TrustUpdate")) { return }
     $r = Invoke-Json $Py @('-I', (Join-Path $PSScriptRoot 'accept_trust_list.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
-                           '--site', $Site, '--update', $TrustUpdate, '--mode', 'development')
+                           '--site', $Site, '--update', $TrustUpdate, '--mode', (Site-Mode))
     if ($r.Code -ne 0) { throw "trust list refused: $($r.Raw)" }
     if ($script:Sheet) {
         $script:Sheet.'exclusion.TRUST_LIST.json' = $r.Out.sha256
