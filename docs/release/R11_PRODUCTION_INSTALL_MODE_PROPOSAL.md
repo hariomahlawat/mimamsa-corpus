@@ -1,6 +1,6 @@
 # Production installation mode: proposal for review
 
-**Status:** PROPOSED, 24 December 2026. Nothing here is built or switched on. Signing and production activation are on HOLD.
+**Status:** parts 1 and 2 are built for review ([installation sheet](INSTALLATION_SHEET.md)); part 3 is not built. Nothing is switched on. Signing and production activation are on HOLD.
 It touches release security, so Codex reviews it before any code is written. Revised the same day after an independent review found
 two ways past the first version: the checker travelled with what it checks, and a broken signature could fall back to development.
 
