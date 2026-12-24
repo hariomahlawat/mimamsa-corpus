@@ -9,16 +9,20 @@ import { h, append, clear, toast, typeLabel, fmtDate } from "./ui.js";
 const add = (el, ...k) => append(el, k);
 
 const STAGES = [["plan", "Plan searches"], ["search", "Search the library"], ["select", "Select passages"], ["match", "Text-match to pages"], ["deliver", "Re-check and deliver"]];
-export const A = { question: "", answer: null, running: false, error: null, stage: null, count: 0, started: 0, ctrl: null, timer: null, poll: null, openRef: null, clarified: "", scroll: 0 };
+export const A = { question: "", answer: null, running: false, error: null, stage: null, count: 0, started: 0, ctrl: null, timer: null, poll: null, openRef: null, clarified: "", scroll: 0, leftBy: null };
 
 let ctx = null;   // { openPassage(e), searchFor(q), rerender() }
 
-export function resetAsk() { cancelAsk(true); Object.assign(A, { question: "", answer: null, error: null, openRef: null, clarified: "", scroll: 0 }); }
+export function resetAsk() { cancelAsk(true); Object.assign(A, { question: "", answer: null, error: null, openRef: null, clarified: "", scroll: 0, leftBy: null }); }
 /** A link followed from the shown answer: remember the place, so that coming back shows it again. False when it is not in the answer. */
 export function leaveAnswer(a) {
   const pane = A.answer && a.closest("[data-ask-answer]");
   if (!pane) return false;
-  A.scroll = pane.scrollTop; return true;
+  A.scroll = pane.scrollTop; A.leftBy = a.getAttribute("href"); return true;
+}
+/** Bring the link last followed into view: the pane may be narrower than when it was left, so the scroll offset says nothing. */
+export function showLeftLink() {
+  if (A.answer && A.leftBy) [...document.querySelectorAll("[data-ask-answer] a")].find((a) => a.getAttribute("href") === A.leftBy)?.scrollIntoView({ block: "center" });
 }
 export function askRunning() { return A.running; }
 
@@ -36,6 +40,8 @@ function stopTimers() { clearInterval(A.timer); clearInterval(A.poll); A.timer =
 /** Render Ask into the results pane. c = { openPassage(e), searchFor(q), rerender() } */
 export function renderAsk(head, list, c) {
   ctx = c;
+  // the pane is drawn more than once on the way back: keep the place on each drawing
+  const y = (list.dataset.askAnswer && list.scrollTop) || A.scroll;
   clear(head); clear(list); delete list.dataset.askAnswer;
   // N1 (dev only): when the session reports a raised limit, no maxlength (a paste is never cut silently); a counter shows the length
   const qmax = apiState.session?.capabilities?.question_max;
@@ -63,7 +69,7 @@ export function renderAsk(head, list, c) {
   if (A.error) { add(list, errorView()); return; }
   if (!A.answer) { add(list, introView()); setTimeout(() => { if (document.activeElement === document.body) ta.focus(); }, 0); return; }
   add(list, answerView(A.answer)); list.dataset.askAnswer = "1";
-  if (A.scroll) { const y = A.scroll; A.scroll = 0; requestAnimationFrame(() => { list.scrollTop = y; }); }
+  if (y) list.scrollTop = y;
 }
 
 function introView() {
@@ -82,7 +88,7 @@ async function ask(raw) {
   const q = (raw || "").trim();
   if (q.length < 3) { toast("Enter a question of at least 3 characters."); return; }
   if (A.running) return;
-  Object.assign(A, { question: q, answer: null, error: null, openRef: null, clarified: "", running: true, stage: "queued", count: 0, started: Date.now(), ctrl: new AbortController() });
+  Object.assign(A, { question: q, answer: null, error: null, openRef: null, clarified: "", scroll: 0, leftBy: null, running: true, stage: "queued", count: 0, started: Date.now(), ctrl: new AbortController() });
   const nonce = (crypto.randomUUID?.() || (Math.random().toString(36).slice(2) + Date.now().toString(36))).replace(/[^A-Za-z0-9-]/g, "");
   ctx.rerender();
   A.timer = setInterval(() => { const t = document.getElementById("ask-elapsed"); if (t) t.textContent = elapsed(); }, 500);
