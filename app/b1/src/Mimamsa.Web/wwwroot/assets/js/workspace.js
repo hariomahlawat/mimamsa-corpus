@@ -43,7 +43,7 @@ export async function commanderPage(main, nav, id) {
   }
   // On a step page a provision is one line, and its text opens whole: a rule cut short can read as saying what its remainder denies
   const line = (it, role) => h("li.ws-prov", { "data-provision": `${it.kind} ${it.number}` },
-    h("div.ws-prov-head", h("a", { href: it.link, onclick: go(nav, it.link) }, h("span.num", `${it.kind} ${it.number}`), " ", h("span", it.heading || "")),
+    h("div.ws-prov-head", h("a", { href: it.link, onclick: go(nav, it.link) }, h("span.num", `${it.kind} ${it.number}`), " ", h("span", (it.heading || "").split(/\.\s/)[0])),   // a held heading can run on into the rule's first words
       role ? h("span.muted.small.ws-role", `(${role})`) : null, it.omitted_as_printed ? chip("warning", "Printed as omitted") : null, h("span.muted.small", ` ${it.instrument} · p.${it.page}`)),
     h("details.ws-text", { ontoggle: async (ev) => {
       const box = ev.target, out = box.lastElementChild; if (!box.open || box.dataset.state) return;
