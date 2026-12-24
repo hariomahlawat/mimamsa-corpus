@@ -20,3 +20,5 @@
 | **Not acceptable as the only search** | otherwise |
 
 The verdict is a recommendation. AI judgement; readers and questions come from one model family.
+
+**Amended before any answer.** With the meaning settings removed the program refuses to start: the research profile requires them. Arm W therefore keeps the settings and has no model files in the folder. The program then turns meaning off by its own rule ("searches by words") and keeps the rest of the profile, as a site that may not install the model would. Its log must say so, or the run does not count.
