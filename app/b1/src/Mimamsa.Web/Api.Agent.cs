@@ -286,7 +286,10 @@ public static partial class Api
         asked.Where(a => !evidence.Any(e => e.DocId == a.First.DocId && e.Page == a.First.Page && e.Start == a.Start))
              .Select(a => new NamedMissing("", $"A provision you named is held in {s.Generation.Documents.GetValueOrDefault(a.First.DocId)?.Title ?? a.First.DocId}, page {a.First.Page}, but its words could not be quoted here. Read it on that page.",
                                            $"/d/{Uri.EscapeDataString(a.First.DocId)}?p={a.First.Page}"));
-    static string ProvisionPage(Mimamsa.Core.Search.ProvisionUnit u) => $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}";
+    static string ProvisionPage(Mimamsa.Core.Search.ProvisionUnit u) => ProvisionPage(u, ProvisionViewOn);
+    /// The provision's own page, or its page of the document where the provision view is off and has no route.
+    internal static string ProvisionPage(Mimamsa.Core.Search.ProvisionUnit u, bool view) => view
+        ? $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}" : $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.StartPage}";
     static Mimamsa.Core.Generation.Passage? FirstOf(Mimamsa.Core.Search.SearchIndex ix, Mimamsa.Core.Search.ProvisionUnit u, int start) =>
         u.Passages.Select(k => ix.Passages[k]).Where(p => p.Page == u.StartPage).OrderBy(p => p.CharStart <= start && start < p.CharEnd ? 0 : 1).ThenBy(p => Math.Abs(p.CharStart - start)).FirstOrDefault();
 

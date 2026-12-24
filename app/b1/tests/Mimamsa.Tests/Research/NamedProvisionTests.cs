@@ -12,6 +12,9 @@ public class NamedProvisionTests
 {
     static EvidenceItem Item(int page, int start, int end, string doc = "x", EvidenceRest? rest = null) =>
         new("", doc, new string('0', 64), "The Synthetic Rules", page, start, end, "t", EvidenceRole.RELEVANT, "rules", null) { Rest = rest };
+    [Theory] [InlineData(true, "/provision/act%20x/12A")] [InlineData(false, "/d/act%20x?p=7")]      // without the provision view its page has no route
+    public void ALinkToAProvisionOpensInEitherSetting(bool view, string link) =>
+        Assert.Equal(link, Mimamsa.Web.Api.ProvisionPage(new Mimamsa.Core.Search.ProvisionUnit("act x#s12A", 0, "act x", "The X Act", "s", "12A", "Boards", false, 7, 0, new[] { 0 }, false), view));
     [Fact] public void TheNamedProvisionComesFirstAndNothingElseIsLost()
     {
         var named = Item(3, 300, 900); EvidenceItem before = Item(3, 10, 299), other = Item(9, 0, 50), runsIn = Item(3, 100, 400);
