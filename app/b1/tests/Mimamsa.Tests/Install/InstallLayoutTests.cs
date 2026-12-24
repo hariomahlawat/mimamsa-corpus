@@ -99,10 +99,15 @@ public class InstallLayoutTests
             // development trust is refused for every program that opens the site, whatever its own settings say
             Assert.Equal("SITE_KIND_PRODUCTION", Assert.Throws<ActivationRefused>(() => ActivationCli.Reader(prod.Site, production: false)).Code);
             ActivationCli.Reader(prod.Site, production: true);
+            // no model by way of the settings either, while no key may sign one
+            foreach (var k in Mimamsa.Web.MeaningSettings.ModelSettings)
+                Assert.Equal(ModelStaging.NotAuthorised, Assert.Throws<ActivationRefused>(() => ModelStaging.RefuseUnsigned(prod.Site, [k])).Code);
+            ModelStaging.RefuseUnsigned(prod.Site, []);
 
             var dev = As(S3cDirs.Config(Path.Combine(b, "d")), "development");
             InstallLayout.Create(dev, null, "test");
             ActivationCli.Reader(dev.Site, production: false);
+            ModelStaging.RefuseUnsigned(dev.Site, Mimamsa.Web.MeaningSettings.ModelSettings);
             Assert.Equal("SITE_KIND_CHANGED", Assert.Throws<ActivationRefused>(() => InstallLayout.Create(As(dev, "production"), null, "test")).Code);
             // a site from before the file existed, with something in it, is not turned into a production site either
             File.Delete(SiteKind.PathOf(dev.Site)); File.WriteAllText(dev.Site.JournalPath, "{}\n");

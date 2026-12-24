@@ -156,6 +156,7 @@ var indexBuildMs = phase.ElapsedMilliseconds;
 // in-process swap (C16 Stage 3) is not kept alive by this lambda. Behaviour is unchanged.
 var appBox = new System.Runtime.CompilerServices.StrongBox<AppServices?>();
 static Func<string, bool> HiddenVia(System.Runtime.CompilerServices.StrongBox<AppServices?> box) => docId => box.Value!.VisibleDocument(docId) is null;
+Mimamsa.Core.Activation.ModelStaging.RefuseUnsigned(new Mimamsa.Core.Activation.SiteLayout(site), Mimamsa.Web.MeaningSettings.ModelSettings.Where(k => !string.IsNullOrEmpty(conf[k])));
 // C14 S4 hybrid-retrieval PoC: off unless Mimamsa:Hybrid:Enabled=true. The model directory and its pinned SHA-256
 // are required when enabled; a mismatch stops start-up. No network access at run time.
 ISemanticScorer? semantic = null;

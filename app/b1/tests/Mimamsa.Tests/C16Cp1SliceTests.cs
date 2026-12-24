@@ -246,6 +246,17 @@ public class C16Cp1SliceTests
                 var prod = await GenerationStaging.VerifyAndStageAsync(layout, g2, loader, Path.Combine(work, $"verify-text-{r}-{g2}-p"), contracts, production: true);
                 Check("production_staging_refuses_dev_signed_release", !prod.Ok && prod.Issues.Any(i => i.StartsWith("DEVELOPMENT_RELEASE_IN_PRODUCTION"))
                       && !File.Exists(markerPath), string.Join("; ", prod.Issues));
+                // the same release imported as production's own and carrying provision-meaning vectors: refused while no key may sign a model
+                string gj = Path.Combine(g2dir, "generation.json"), kj = Path.Combine(g2dir, "KNOWLEDGE_RELEASE.json");
+                byte[] gWas = File.ReadAllBytes(gj), kWas = File.ReadAllBytes(kj);
+                File.SetAttributes(gj, FileAttributes.Normal); File.SetAttributes(kj, FileAttributes.Normal);
+                var gn = JsonNode.Parse(gWas)!; gn["import_mode"] = "production"; File.WriteAllText(gj, gn.ToJsonString());
+                var kn = JsonNode.Parse(kWas)!; kn["components"]!.AsArray().Add(new JsonObject { ["kind"] = ActivationOutcome.Meaning, ["files"] = new JsonArray() }); File.WriteAllText(kj, kn.ToJsonString());
+                var unsignedModel = await GenerationStaging.VerifyAndStageAsync(layout, g2, loader, Path.Combine(work, $"verify-text-{r}-{g2}-m"), contracts, production: true,
+                    models: _ => throw new InvalidOperationException("no model is opened"));
+                Check("production_staging_refuses_vectors_of_an_unauthorised_model", !unsignedModel.Ok && unsignedModel.Issues.Single().StartsWith(ModelStaging.NotAuthorised)
+                      && !File.Exists(markerPath), string.Join("; ", unsignedModel.Issues));
+                File.WriteAllBytes(gj, gWas); File.WriteAllBytes(kj, kWas);
                 // restage for real (development fixture)
                 var again = await GenerationStaging.VerifyAndStageAsync(layout, g2, loader, Path.Combine(work, $"verify-text-{r}-{g2}-z"), contracts, production: false);
                 // contract 2.2: G2's quotation register and research profile are checked, bound by the marker, and refused when changed
