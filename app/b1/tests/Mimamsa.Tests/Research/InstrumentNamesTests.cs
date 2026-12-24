@@ -57,6 +57,12 @@ public class InstrumentNamesTests
     [InlineData("section 304 of the IPC", "ipc")]
     [InlineData("section 5 of the Army (Amendment) Act 1992", "army-amend")]
     [InlineData("rule 9 of the Disposal of Private Property Rules", "property")]
+    [InlineData("Volume II of DSR para 700", "regulations-army-1987-vol-2")]
+    [InlineData("Vol. I, DSR para 333", "regulations-army-1987-vol-1")]
+    [InlineData("the 2008 Entitlement Rules rule 5", "ent-2008")]
+    [InlineData("On 3 March 2025 Army Act section 39 was invoked", "army-act")]
+    [InlineData("In 2026 Army Rules rule 22 was amended", "army-rules")]
+    [InlineData("As part of Army Rules rule 22", "army-rules")]
     public void AShortNameIsReadFromTheTitlesHeld(string question, string docs)
     {
         var m = Read(question);
@@ -70,6 +76,10 @@ public class InstrumentNamesTests
     [InlineData("rule 5 of the Army Rules 1953", "army-rules")]
     [InlineData("section 39 of the Army Act 1911 on 3 March 2025", "army-act")]
     [InlineData("para 5 of the Regulations for the Army Volume III", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
+    [InlineData("Volume III of DSR para 333", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
+    [InlineData("Volume III, DSR para 333", "regulations-army-1987-vol-1 regulations-army-1987-vol-2")]
+    [InlineData("the 1953 Army Rules rule 22", "army-rules")]
+    [InlineData("Part I of the Pension Regulations for the Army regulation 82", "pension-2")]
     public void AnotherYearPartOrVolumeIsNotTheOneNamed(string question, string held)
     {
         var m = Read(question);

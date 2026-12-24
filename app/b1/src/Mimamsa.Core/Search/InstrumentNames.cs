@@ -133,7 +133,7 @@ public sealed class InstrumentNames
         nextStart = Math.Max(nextStart, end);
         var lead = Tokens(question, previousEnd, start, true);
         bool shared = previousEnd > 0 && Regex.IsMatch(question[previousEnd..start], @"(?:\band|\bor|&|,)\s*$", RegexOptions.IgnoreCase);   // the words before belong to the reference before
-        var before = Best(question, Enumerable.Range(0, lead.Count).Select(n => (lead[n].Start, lead[^1].End)));
+        var before = Best(question, Enumerable.Range(0, lead.Count).Where(n => n == 0 || MayDropBefore(question, lead[0].Start, lead[n].Start)).Select(n => (lead[n].Start, lead[^1].End)));
         if (leads && shared && best is { Fit: not Fit.None }) return best;
         return before is { Fit: not Fit.None } ? before with { Neighbours = shared } : best ?? before ?? new(Fit.None, [], "");
     }
@@ -152,6 +152,17 @@ public sealed class InstrumentNames
         if (next is "and" or "or" or "&" || q[t[keep - 1].End..t[keep].Start].Contains(',') && !Regex.IsMatch(next, @"^\(?(?:\d|part|pt|vol)")) return true;
         return !Regex.IsMatch(q[t[keep].Start..t[^1].End], @"\b(?:(?:18|19|20)\d\d|part|pt|volume|vol)\b", RegexOptions.IgnoreCase);
     }
+
+    /// The same for words before a name: "Volume III of DSR" is not DSR, whatever volumes are held. A year in a date, and the name of another
+    /// instrument with its own year, may go.
+    static bool MayDropBefore(string q, int from, int to)
+    {
+        if (Read(q[from..to]).Kind is not null) return true;
+        return Regex.Matches(q[from..to], @"\b(?:part|pt|volume|vol)\b\.?[\s\-]*(?:[IVX]{1,4}|\d{1,2})\b|\b(?:18|19|20)\d\d\b", RegexOptions.IgnoreCase)
+            .All(m => char.IsDigit(m.Value[0]) && InDate.IsMatch(q[..(from + m.Index)]));
+    }
+    static readonly Regex InDate = new(@"(?:\b(?:in|on|since|until|till|before|after|during|dated|year|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?)\s+|\d{1,2}[./-]\d{1,2}[./-])$",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     /// "on 3 March 2025", "in 2026": when something happened, not part of a name. A year straight after the name is ("the X Act 1950").
     static readonly Regex When = new(@"\s(?:on|in|by|from|since|until|till|before|after|during|dated|w\.?e\.?f\.?)\s+(?:the\s+|about\s+|early\s+|late\s+|mid[-\s])?(?:\d{1,2}(?:st|nd|rd|th)?\b[\s./-]|(?:18|19|20)\d\d\b|year\b|(?:last|next|this)\s|(?:mon|tues|wednes|thurs|fri|satur|sun)day\b|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b)",
