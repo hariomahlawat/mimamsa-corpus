@@ -66,6 +66,9 @@ public static partial class Api
             if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var held) && ProvisionRemainder.PageOfMissed(held, number) is { } inside)
                 return Json(new { state = "not_separated", notice = $"Number {number} is held here, on page {inside}, but it was not separated from the provision before it. Read it on that page.",
                                   link = $"/d/{Uri.EscapeDataString(doc)}?p={inside}", page = inside }, 404);
+            if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var lists) && ProvisionRemainder.PageOfListed(lists, number) is { } listed)
+                return Json(new { state = "not_separated", notice = $"Number {number} is named in a list of headings on page {listed}, such as a table of contents, but the text of the provision was not separated when this document was read. Open the document and look for it there.",
+                                  link = $"/d/{Uri.EscapeDataString(doc)}?p={listed}", page = listed }, 404);
             if (at < 0) return Json(new { state = "unavailable", notice = NotAvailable }, 404);
             var g = s.Generation; var u = pix!.Units[at]; var d = g.Documents[doc];
             var history = ProvisionDossier.History(g, u, Seen);

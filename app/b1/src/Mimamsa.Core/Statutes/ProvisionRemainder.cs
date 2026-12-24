@@ -101,6 +101,7 @@ public static partial class ProvisionRemainder
         var seg = ProvisionDossier.Segmented(d);
         int k = seg.Provisions.ToList().FindIndex(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage);
         if (k < 0) return false;
+        if (ListPages(d).Contains(u.StartPage)) return true;      // a line of the table of contents, not the provision
         int before = seg.Global(page, at);
         return PaperBefore(d, seg, seg.Provisions[k], before) || k + 1 < seg.Provisions.Count && Missed(d, seg, k, before).Any();
     }
@@ -123,7 +124,7 @@ public static partial class ProvisionRemainder
         for (int i = 0; i < seg.PageNumbers.Count && next > own + 1; i++)
         {
             int open = seg.PageOffsets[i];
-            if (!d.Pages.TryGetValue(seg.PageNumbers[i], out var pt)) continue;
+            if (!d.Pages.TryGetValue(seg.PageNumbers[i], out var pt) || ListPages(d).Contains(seg.PageNumbers[i])) continue;
             int a = Math.Max(sp.Start, open) - open, b = Math.Min(Math.Min(before, sp.NotesStart) - open, pt.Text.Length);
             if (a >= b) continue;
             if (NoteAt(pt.Text, a, b) is >= 0 and var f) b = f;      // "2. Subs. by Act ..." at the foot of a page is not rule 2
@@ -134,6 +135,8 @@ public static partial class ProvisionRemainder
     /// Said on a provision's own page when its text also holds the provisions after it, whose headings the split passed over.
     public static string? MissedNotice(DocumentRecord d, ProvisionUnit u)
     {
+        if (ListPages(d).Contains(u.StartPage))
+            return $"These words are from a list of headings on page {u.StartPage}, such as a table of contents. The text of the provision itself was not separated when the document was read. Open the document and look for it there.";
         var seg = ProvisionDossier.Segmented(d);
         int k = seg.Provisions.ToList().FindIndex(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage);
         if (k < 0 || k + 1 >= seg.Provisions.Count || Missed(d, seg, k, int.MaxValue).ToList() is not { Count: > 0 } found) return null;
@@ -148,6 +151,23 @@ public static partial class ProvisionRemainder
         var at = Enumerable.Range(0, Math.Max(0, seg.Provisions.Count - 1)).SelectMany(k => Missed(d, seg, k, int.MaxValue)).Where(m => m.Number == n).Take(2).ToList();
         return at.Count == 1 ? at[0].Page : null;
     }
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DocumentRecord, HashSet<int>> Lists = new();
+    /// Pages that only list headings, as a table of contents does: ten or more numbers with a few words after each. A page of provisions has at
+    /// least one long entry, or prints "Heading.\u2014" before the words of each.
+    static HashSet<int> ListPages(DocumentRecord d) => Lists.GetValue(d, x => x.Pages.Where(p =>
+    {
+        var at = Entry().Matches(p.Value.Text).Select(m => m.Index).ToList();     // the figures of a table are not entries
+        if (at.Count < 10) return false;
+        var entries = at.Zip(at.Skip(1), (a, b) => p.Value.Text[a..b]).ToList();
+        if (entries.Count(e => HeadingThenWords().IsMatch(e)) * 2 > entries.Count) return false;
+        var words = entries.Select(e => e.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length).Order().ToList();
+        return words[words.Count / 2] <= 13 && words[^1] <= 45;
+    }).Select(p => p.Key).ToHashSet());
+    [GeneratedRegex(@"(?m)^[ \t]*(?:\d{0,2}\[)?(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,:]\s*[A-Z(\[]")] private static partial Regex Entry();
+    [GeneratedRegex(@"\.[ \t]*[\u2013\u2014-]\s*[A-Z(\[\u201c""]")] private static partial Regex HeadingThenWords();
+    /// The page whose list of headings names a number that is not separated anywhere in the document. Null when no list names it.
+    public static int? PageOfListed(DocumentRecord d, string number) => !int.TryParse(number, out int n) ? null
+        : ListPages(d).Order().Where(p => Entry().Matches(d.Pages[p].Text).Any(m => int.Parse(m.Groups["n"].Value) == n)).Select(p => (int?)p).FirstOrDefault();
     /// Lines that may open a provision: "16." with words after it, or 16 alone on its line with words on the next. A bare number at the head
     /// of a page is the page's own.
     static IEnumerable<Match> Numbers(DocumentRecord d, string text)

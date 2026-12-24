@@ -82,6 +82,17 @@ public class ProvisionRemainderTests
     }
 
     /// "20." with "(a)" on the next line is not taken for a heading, so regulation 20 stands under 19. Its words are not to be named by 19.
+    // Found by Fable in the Code of Criminal Procedure 1973: the splitter had read the table of contents
+    [Fact] public void ALineOfTheTableOfContentsIsNeverCalledTheProvision()
+    {
+        string list = string.Concat(Enumerable.Range(1, 14).Where(n => n != 9).Select(n => $"{n}. Heading of rule {n}.\n"));
+        var d = Doc("rules", list, "Of appeals\nAn appeal lies to the board. " + Later);
+        Assert.Equal(1, ProvisionRemainder.PageOfListed(d, "7")); Assert.Null(ProvisionRemainder.PageOfListed(d, "9")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "7"));
+        Assert.StartsWith("These words are from a list of headings on page 1", ProvisionRemainder.MissedNotice(d, Unit("7")));
+        var body = Doc("rules", string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of rule {n}.\n" + (n == 5 ? string.Concat(Enumerable.Repeat(Later, 6)) : ""))));
+        Assert.Null(ProvisionRemainder.PageOfListed(body, "7")); Assert.Null(ProvisionRemainder.MissedNotice(body, Unit("7")));      // short rules, but one is long
+    }
+
     // Codex on PR 203: a footnote whose number falls in a gap
     [Theory]
     [InlineData("19. Subs. by Act 5 of 1960, s. 2, for the former rule.\n", false)]
