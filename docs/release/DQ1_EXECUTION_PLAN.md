@@ -31,6 +31,10 @@ nobody, from the offline media only. **Never run it on a development machine.**
 | Test media | Not issued. They wait for the package | The day the package is fixed |
 | An empty removable drive for the media, another for the evidence | To be provided with the computer | 12 January |
 
+**Checked here, before the day.** `tools/release/bundle_dependencies.py <package>` reads every program in the package, installs nothing and
+names any native library that neither the package nor Windows has. RC-3, 25 December: 41 programs and libraries, none missing. Repeat it for the
+R1.1 package. It does not look inside the PostgreSQL installer, nor at libraries loaded by name at run time.
+
 **Which package.** R1.1 if it is ready by 8 January, because that is what a pilot would run. Otherwise RC-3: it tests the installer,
 backup and restore, but the installation test must then be repeated for R1.1 before a pilot.
 
