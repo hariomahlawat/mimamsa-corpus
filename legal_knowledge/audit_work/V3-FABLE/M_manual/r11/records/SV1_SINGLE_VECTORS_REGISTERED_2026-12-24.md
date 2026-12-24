@@ -46,3 +46,16 @@ Results by area and by question type; the distance from the frozen CAND-3 anchor
 
 ## Limits
 Questions, keys and reading come from one model family, which also built the application. Agreement among them is not independent confirmation. A pass approves neither the law shown nor signing; signing stays on hold.
+
+## Addendum 1, 24 December: the set is sealed, before either arm is asked anything
+
+- **Written:** 80 questions, 16 in each of five areas: discipline, courts of inquiry, summary of evidence, administrative action (with complaints and petitions), service and pension (with appeals). Remedies have no area of their own.
+- **Key:** writers named 162 provisions and markers 171; both named 151. One is taken out below, leaving **150 critical provisions on 77 questions** (106 on officer problems, 44 on plain questions).
+- **One flawed question:** its facts fall before 1 January 2008, and the rules held for that date are not the ones its key names. It has no critical provision. It stays in for conditions 3 to 6. Two other questions have no provision named by both, and are treated the same way.
+- **Checks:** every writer's anchor was found on its page by script; no question names a provision or an instrument.
+- **Two small departures by the agents:** a search by one writer returned lines from a law file outside its list, and one marker's search ran over such a file without a match. Neither says it used anything from them.
+
+SHA-256 (files held outside the repository):
+- PROBLEMS.json: 937d153298013ed0c8978261ba0a9306642fe2f3e8c7450d3743a8bfdc04cbf3
+- KEY_FINAL.json: fc7a1cd71d22b332a2e0e615ad4884d96cb1fa98bfb04ee6055ff34d248bb9f5
+- KEY_BOTH.json, before the flawed question was taken out: 5a8a169e366c31a418a9c3bb33ae15db4c618f5adf7505009a9f1ad2e7d23296
