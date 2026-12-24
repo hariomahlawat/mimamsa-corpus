@@ -22,3 +22,23 @@
 The verdict is a recommendation. AI judgement; readers and questions come from one model family.
 
 **Amended before any answer.** With the meaning settings removed the program refuses to start: the research profile requires them. Arm W therefore keeps the settings and has no model files in the folder. The program then turns meaning off by its own rule ("searches by words") and keeps the rest of the profile, as a site that may not install the model would. Its log must say so, or the run does not count.
+
+## Result, mechanical part (25 December 2026)
+All 80 answered with a pack; the log confirms search by words. All 80 answers changed.
+
+| Of 150 critical provisions | Words and meaning | Words only |
+| --- | --- | --- |
+| shown anywhere | 51 | **27** (27 lost, 3 gained) |
+| in the main list | 48 | 25 (−15.3 points; 95% interval −22.3 to −9.2) |
+| in the first six | 42 | 20 |
+| Discipline / inquiry / summary of evidence / administrative / service and pension, main list | 7 / 14 / 6 / 12 / 9 | 3 / 7 / 4 / 4 / 7 |
+| officer problems / plain questions, main list | 23 / 25 | 13 / 12 |
+| median characters in the main list | 100% | 82% |
+
+**Verdict by the marks fixed beforehand: NOT ACCEPTABLE AS THE ONLY SEARCH.** Net loss 24 of 51 (47%); the limit was 10%.
+
+**What is lost, read one by one.** 12 of the 27 stood first in the reference answer. Among them: leave to appeal to the Supreme Court with its time limits (AFT Act 31), complaints (Regulations 364) and petitions by former soldiers (368), reporting absence (377), inquiry into lost weapons, injuries, secret documents and prisoners of war (Army Rule 185; Regulations 520, 524, 525), release on medical grounds (Rule 15A), summary disposal of charges against officers and junior commissioned officers (Rule 26), start of a sentence (Army Act 167). They share no single subject, so no one sentence could warn an officer.
+
+**Limits.** Used questions; a key made by AI; a provision counts by its words being shown. The reference itself shows only a third of the critical provisions.
+
+**Reading reduced after this result.** The verdict cannot change any more. Misleading passages are read on 24 questions (12 by lot from those with a loss or gain, 12 from the others), two blind readers each, instead of about 45.
