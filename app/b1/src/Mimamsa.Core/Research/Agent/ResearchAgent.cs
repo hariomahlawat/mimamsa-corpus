@@ -504,7 +504,13 @@ public sealed partial class ResearchAgent
         }
         var (sent, within) = NamedFirst(askedUnits, units);
         var outcome = sent.Count > 0 ? _verifier.Verify(ctx, sent) : new VerificationOutcome([], null, null, null);
-        var ok = outcome.Units.Where(u => u.Verdict == UnitVerdict.ACCEPTED).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
+        HashSet<string> Accepted() => outcome.Units.Where(u => u.Verdict == UnitVerdict.ACCEPTED).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
+        var ok = Accepted();
+        if (within.Values.Any(by => !ok.Contains(by)))
+        {   // a named one was refused: the passages that stand in it are asked for themselves
+            (sent, within) = NamedFirst(askedUnits.Where(u => ok.Contains(u.Id)).ToList(), units);
+            outcome = _verifier.Verify(ctx, sent); ok = Accepted();
+        }
         foreach (var (id, by) in within) if (ok.Contains(by)) ok.Add(id);
         var evidence = new List<EvidenceItem>();
         foreach (var pr in proposals.Where(x => ok.Contains(x.id)))
@@ -676,7 +682,9 @@ public sealed partial class ResearchAgent
             return (e, goesOn);
         }
         int stop = page.LastIndexOfAny(['.', ';', ':'], from + maxChars - 1, Math.Max(1, maxChars - 20));
-        return (Trim(page, (from, stop > from ? stop + 1 : from + maxChars)).e, true);
+        int cut = stop > from ? stop + 1 : from + maxChars;
+        while (stop <= from && cut > from + maxChars / 2 && !char.IsWhiteSpace(page[cut - 1]) && !char.IsWhiteSpace(page[cut])) cut--;      // no sentence ends here: never inside a word, which could not be quoted
+        return (Trim(page, (from, cut)).e, true);
     }
 
     /// PREREG_AQ2: `added` items replace items after the first `keep` that may be given up, the last ones first, one for one.
