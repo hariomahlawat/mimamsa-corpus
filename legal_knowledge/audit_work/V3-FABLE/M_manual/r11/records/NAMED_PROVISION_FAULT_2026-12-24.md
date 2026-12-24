@@ -84,3 +84,20 @@ Small: three continuations end with a chapter or group heading; "Compare Army Ac
 Codex found two more faults: "Rule 7 of the Air Force Rules" was read as the Army and Air Force (Disposal of Private Property) Rules, with no "not held" notice; and where the library had missed a heading, a named rule was still quoted together with the next one. My 413 provisions did not show either: I asked only for instruments that are held, by their full names, and looked for following provisions only by a number printed at the start of a line.
 
 **Added to my check for the final commit, before seeing it:** names that resemble a held instrument but are not one (must be refused, with a notice that is true); shortened names; and every provision whose next number the library lacks, read to its end by eye where the pattern finds nothing. Marks: no wrong instrument, no words of another provision, no false notice, and the earlier marks unchanged.
+
+## Fifth version 77164b5c: NOT ACCEPTED (24 December 2026, 23:58)
+Checked with the widened marks: no wrong instrument, no words of another provision, no false notice, and the earlier marks unchanged.
+
+| Check | Result |
+| --- | --- |
+| New draw of 100 provisions | 100 first, a pack on each |
+| 40 dated sentences, 4 refusals | all right |
+| The 80 used questions | unchanged, a pack on each |
+| 410 provisions in a new draw, 131 long ones | no following provision overleaf |
+| 18 names that resemble a held instrument | all refused with a notice |
+| Shortened names, 16 fixed beforehand | **15 of 16**: "DSR 364" brings an unreadable page of another instrument |
+| Every provision whose next number the library lacks | **2 with another provision's words**: paras 216 and 865 of the Regulations for the Army |
+| Every Army Rule (187), Army Act section (194), Tribunal Act section (43) | **Army Rule 30 shows only its heading**, and nothing says so: the rule stands on the next page |
+| Further names added during review | "Indian Army Act" is said not to be held; "Army Act of Pakistan" is quoted as the Army Act |
+
+The sweep of the Regulations was not finished: the engineer had begun a new version. The next commit is measured afresh.
