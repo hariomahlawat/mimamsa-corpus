@@ -153,7 +153,17 @@ public sealed class QuotationPolicy
         return cp == codePoints ? k : -1;
     }
 
-    public sealed record Outcome(int Authorised, int Restricted, IReadOnlyList<string> NotApplied, int PassagesRestricted = 0);
+    public sealed record Outcome(int Authorised, int Restricted, IReadOnlyList<string> NotApplied, int PassagesRestricted = 0)
+    {
+        static readonly HashSet<string> NoSuchThing = ["NOT_IN_GENERATION", "SOURCE_COPY_DIFFERS", "QUALIFIED_TEXT_DIFFERS", "NO_SUCH_PAGE", "PAGE_ALREADY_RESTRICTED",
+                                                       "PAGE_TEXT_DIFFERS_WHOLE_PAGE_RESTRICTED", "SPAN_OUTSIDE_TEXT_WHOLE_PAGE_RESTRICTED"];
+        IReadOnlyDictionary<string, int> Count(bool unbound) => NotApplied.Select(n => n[(n.LastIndexOf(": ", StringComparison.Ordinal) + 2)..])
+            .Where(r => NoSuchThing.Contains(r) == unbound).GroupBy(r => r, StringComparer.Ordinal).ToDictionary(x => x.Key, x => x.Count(), StringComparer.Ordinal);
+        /// Entries written for a copy, page or text this generation does not hold, by reason (the register is another library's).
+        public IReadOnlyDictionary<string, int> Unbound => Count(true);
+        /// Entries that name a held copy which the application still refuses to quote, by its refusal code.
+        public IReadOnlyDictionary<string, int> Refused => Count(false);
+    }
 
     /// Applies the register to the documents of one generation. An entry applies only to the exact copy it names; a
     /// document authorisation applies only where completeness is the sole refusal. Returns what was and was not applied.

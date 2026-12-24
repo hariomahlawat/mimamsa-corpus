@@ -1,4 +1,4 @@
-"""C16 signed-import stage (Tranche B, B01): contract 2.0 exchanges with contract 2.1 typed receipts, carried in a
+"""C16 signed-import stage (Tranche B, B01): contract 2.0 to 2.2 exchanges with contract 2.1 typed receipts, carried in a
 signed v1 bundle under `corpus-v2/` (contract section 13).
 
 The stage runs after the v1 steps 1-4 (signature, checksums, v1 rules, original/derivative/candidate byte checks) and
@@ -9,7 +9,7 @@ Bundle level (refuse the whole bundle):
   - transport: every `corpus-v2/` and `registers/` file is listed in RELEASE.json as kind `other`;
   - strict exchange only (I2): `rules.exchange_issues(mode="strict")` with the site register and the bundle's
     AUTH-LEDGER version; a partial exchange (no GENERATION.json, missing population) is refused by construction;
-  - contract: 2.0 or 2.1 only; an unknown major or minor is refused (consumer section 4);
+  - contract: 2.0, 2.1 or 2.2 only; an unknown major or minor is refused (consumer section 4);
   - restricted material (site register or the exclusion state's restriction tombstones) in any C16 record;
   - label readings (D1, D2): every folder and file-name classification is recomputed with the pinned adapter
     (`adapters.classify_path`); its output is mandatory with identical semantics, anything else is refused with a
@@ -43,7 +43,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from mimamsa_contract.c16 import accounting, adapters, canonical, evidence, legacy, receipts
-from mimamsa_contract.c16.rules import component_inventory_issues, exchange_issues, record_issues
+from mimamsa_contract.c16.rules import PRODUCT_KINDS, component_inventory_issues, exchange_issues, record_issues
 from mimamsa_contract.issues import Issue
 
 from . import pdf_images, safe_archive
@@ -57,7 +57,7 @@ CANDIDATE_SET_PREFIX = accounting.CANDIDATE_SET_PREFIX              # v7 candida
 INTEGRITY_REGISTER_PATH = "registers/integrity.jsonl"                # B02's INTEGRITY_REGISTER file (2.0 namespace registers/)
 KNOWLEDGE_MANIFEST = "KNOWLEDGE_RELEASE.json"
 DECISION_INDEX = "C16_DECISION_INDEX.json"
-SUPPORTED_CONTRACTS = ("mimamsa-corpus-contract/2.0", "mimamsa-corpus-contract/2.1")
+SUPPORTED_CONTRACTS = ("mimamsa-corpus-contract/2.0", "mimamsa-corpus-contract/2.1", "mimamsa-corpus-contract/2.2")
 C21 = "mimamsa-corpus-contract/2.1"
 LABEL_BASES = ("FOLDER_PATH", "FILENAME_PATTERN")
 MIME_FORMAT = {"application/pdf": "PDF", "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "DOCX",
@@ -102,6 +102,7 @@ class C16Result:
     site_accounting: bytes | None = None                    # register_bytes of the site's recomputation
     knowledge_manifest: bytes | None = None                 # KNOWLEDGE_RELEASE.json (validated, in SHA256SUMS)
     accelerator_files: dict = field(default_factory=dict)  # ACCELERATOR component files: path -> VerifiedFile (streamed)
+    product_files: dict = field(default_factory=dict)      # 2.2 register and profile files: path -> VerifiedFile
     resolved_receipts: list = field(default_factory=list)
     receipt_files: dict = field(default_factory=dict)       # path -> bytes of artefacts resolved for served copies
     index_entries: list = field(default_factory=list)
@@ -665,11 +666,13 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
         inventory = {f["path"] for c in kmanifest["components"] if c["kind"] == "ADMISSION_REGISTER" for f in c["files"]}
         integrity_files = {f["path"] for c in kmanifest["components"] if c["kind"] == "INTEGRITY_REGISTER" for f in c["files"]}
         # accelerator components travel with the generation (verbatim, re-hashed against the signed inventory) so the
-        # site can verify and adopt them (B03 rows and graph, B04 text store) or rebuild them locally
+        # site can verify and adopt them (B03 rows and graph, B04 text store) or rebuild them locally; so do the 2.2
+        # quotation register and research profile, which staging verifies against the generation or refuses
         res.knowledge_manifest = km_bytes
         for c in kmanifest["components"]:
-            if c["authority"] != "ACCELERATOR":
+            if c["authority"] != "ACCELERATOR" and c["kind"] not in PRODUCT_KINDS:
                 continue
+            carried = res.accelerator_files if c["authority"] == "ACCELERATOR" else res.product_files
             for f in c["files"]:
                 # streamed (C16 Stage 3): hashed in chunks and copied later by a re-hashing copy, never held in memory
                 try:
@@ -677,9 +680,9 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
                 except OSError:
                     vf = None
                 if vf is None or vf.sha256 != f["sha256"]:
-                    refuse(_e("KR_INVENTORY", "accelerator file does not hash to the signed component inventory", f["path"]))
+                    refuse(_e("KR_INVENTORY", "component file does not hash to the signed component inventory", f["path"]))
                     return res
-                res.accelerator_files[f["path"]] = vf
+                carried[f["path"]] = vf
 
     # per-source accounting register: required on a C16-aware import
     decl = None
@@ -713,7 +716,7 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             gen_manifest = None
         contract = gen_manifest.get("contract") if isinstance(gen_manifest, dict) else None
         if gen_manifest is not None and contract not in SUPPORTED_CONTRACTS:
-            refuse(_e("C16_CONTRACT_UNSUPPORTED", "unknown contract version (only 2.0 and 2.1 are importable)", "GENERATION.json"))
+            refuse(_e("C16_CONTRACT_UNSUPPORTED", "unknown contract version (only 2.0, 2.1 and 2.2 are importable)", "GENERATION.json"))
             return res
         # I2: strict only. exchange_issues refuses a missing manifest, a missing population and any record problem.
         issues = [i for i in exchange_issues(files, mode="strict", auth_ledger_version=ledger, register=register) if i.severity == "error"]
@@ -993,8 +996,11 @@ def materialize(res: C16Result) -> dict:
     if res.knowledge_manifest is not None:
         files[KNOWLEDGE_MANIFEST] = res.knowledge_manifest
         files.update(res.accelerator_files)
+        files.update(res.product_files)
         knowledge = {"manifest_sha256": _sha(res.knowledge_manifest),
                      "accelerators": {p: _digest(b) for p, b in sorted(res.accelerator_files.items())}}
+        if res.product_files:   # 2.2 only (keeps older generations byte-identical)
+            knowledge["product"] = {p: _digest(b) for p, b in sorted(res.product_files.items())}
     section = {"contract": res.contract, "corpus_generation_id": res.corpus_generation_id,
                "served_copies": sorted([c["doc_id"], c["sha256"]] for c in res.copies if c["served"]),
                "governed": sorted([c["doc_id"], c["sha256"]] for c in res.copies),

@@ -1,6 +1,6 @@
 # Proposal: bind the evaluated product into the signed release (contract 2.2)
 
-**Status:** PROPOSAL, 24 December 2026. No code, contract file or signing step is changed by it. It needs review by Codex, and the owner decisions in section 7.
+**Status:** 24 December 2026. The owner authorised the engineering and its qualification (PD-BIND-01). Production signing stays on hold. Section 5 steps 1 to 4 are built; steps 5 to 7 are open.
 **Why:** an installed site refuses three things the evaluated candidate depends on. Until they are bound to a signed release, a pilot would run an older product than the one evaluated ([readiness register](RESEARCH_EDITION_READINESS.md), blockers 1 and 3).
 **Extends:** [R11_SIGNED_MEANING_VECTORS_PROPOSAL.md](R11_SIGNED_MEANING_VECTORS_PROPOSAL.md), so that one contract revision covers everything.
 
@@ -63,13 +63,23 @@ The refusals are right. Whoever can edit the configuration can change a file and
 
 Steps 1 to 6 need no signing authority and no second machine. Step 1 should be reviewed by Codex before step 3 starts.
 
+### Step 4 as built, and what the real files showed
+A site imports a 2.2 release, receives its register and profile, and checks them in staging before the generation is installed (`ProductComponents`). The marker binds both files, so a later change makes the generation uninstalled. The checks were run on the real development register, profile, tables and vectors against the library they were evaluated with:
+- the profile and both tables pass: every provision they name is held, and every quotation is found in its document;
+- the register refuses to bind. **49 of its entries name judgments the library does not hold.** The application refuses 572 more for conflicting permissions. The figure of 621 given earlier was the two added together;
+- the vectors cover all 15,476 provision texts, but the file also holds 46 vectors of an earlier build.
+
+The checks stay strict. The register and vectors must be cut to the library before step 6: entries for documents that are not held, and vectors of texts that are not there, change no answer. Until step 5 gives staging the installed model, the vectors cannot pass their spot check and a site finds provisions by words only.
+
 ## 6. Not solved by this
 - **Library with approved corrections.** 196 texts of the present library are marked `EXPERIMENT_UNVERIFIED`, and production loads never accept them. The register and tables must be rebuilt against the governed library, and step 6 repeated.
 - **The Manual store.** The profile requires the Manual reader, and the provision-meaning texts include private Manual notes. The store is not in the release and must not be. A pilot site therefore needs a separate, checked way to receive it, or a profile evaluated without it.
 - **Vectors made from Manual notes.** They cannot be treated as public data. The release medium must be handled as the Manual store is.
 - **Memory on repeated library changes** (V3A-16) stays open. One change per service start remains the limit.
 
-## 7. Decisions needed
+## 7. Decisions
+The owner has authorised 1 for engineering and qualification. 2 and 3 are still needed before a pilot release, and 4 is for review.
+
 1. **Owner:** may the quotation register be bound into a signed release? This confirms that quotation by default (17 December) replaces decision B8 (10 December) for copies with no demonstrated defect (PD-QP-01).
 2. **Owner:** may WP7 be the profile of a pilot release? The exception of 24 December (PD-Y-02) made it a *development* candidate only, and it is not a pass.
 3. **Owner:** may a pilot site hold the Manual store and vectors made from its notes?

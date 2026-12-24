@@ -90,6 +90,31 @@ def _sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def g2_product(spec: dict, folder: Path) -> Path:
+    """Contract 2.2: G2 also carries a quotation register (one entry, one page notice) and a research profile (settings only: the
+    fixture corpus has no provisions for a table to name), so that staging's product checks run on a real signed release."""
+    import c16_cases as cc
+    from mimamsa_kbuild import product_inputs as pi
+    copy = cc.h(cc.Corpus().a)
+    doc = {"doc_id": cc.DOC_A, "sha256": copy, "evidence": "CP-1 fixture"}
+    files = {"register.json": {"format": "mimamsa-quotation-policy/1", "owner_decision": "CP-1 fixture",
+                               "document_authorisations": [{**doc, "basis": "OWNER_2026-12-17_QUOTATION_BY_DEFAULT_NO_DEMONSTRATED_DEFECT"}],
+                               "page_restrictions": [], "page_notices": [{**doc, "pages": [1], "notice": "Synthetic fixture notice."}]},
+             "profile.json": {"format": pi.PROFILE_FORMAT, "id": "cp1", "requires_set": ["Mimamsa:Quotation:PolicyFile"], "settings": {"ClauseCap": 10}, "tables": {}}}
+    folder.mkdir(parents=True, exist_ok=True)
+    pins = {}
+    for name, body in files.items():
+        b = json.dumps(body, sort_keys=True).encode("utf-8")
+        (folder / name).write_bytes(b)
+        pins[name.split(".")[0]] = {"file": name, "sha256": hashlib.sha256(b).hexdigest()}
+    pins["register"].update(entries=1, not_applied={"OCR_TEXT": 1})   # the fixture copy has OCR text, which a register never makes quotable
+    plan = json.dumps({"record_kind": pi.RECORD_KIND, "format": pi.FORMAT, "owner_decision": "CP-1 fixture", **pins}, sort_keys=True).encode("utf-8")
+    (folder / pi.PLAN).write_bytes(plan)
+    spec["inputs"]["contracts"]["corpus"] = "mimamsa-corpus-contract/2.2"
+    spec["inputs"]["tools"].append({"name": pi.TOOL, "version": "1", "commit": None, "config_sha256": hashlib.sha256(plan).hexdigest()})
+    return folder
+
+
 def build_releases(work: Path) -> dict:
     # V3A-05 gate: CP-1 fixture-mirror releases are built under the FIXTURE-ONLY MIML arrangement (fixture_miml.py);
     # kbuild refuses that arrangement for any real pinned corpus build
@@ -110,7 +135,8 @@ def _build_releases(work: Path) -> dict:
         mirror = work / f"mirror-{name}"
         prepare(mirror, exchange=exchange)
         spec = json.loads((REPO / "app" / "kbuild" / "specs" / spec_file).read_text(encoding="utf-8"))
-        res = run_build(spec, work / f"out-{name}", mirror=mirror, dev_key=key, accel=accel, apply_budget=False)
+        product = g2_product(spec, work / "product-G2") if name == "G2" else None
+        res = run_build(spec, work / f"out-{name}", mirror=mirror, dev_key=key, accel=accel, apply_budget=False, product=product)
         root = work / f"out-{name}" / spec["output_dir"]
         verify = json.loads((root / "S9" / "VERIFY.json").read_text(encoding="utf-8"))
         out[name] = {"spec": spec_file, "release_id": spec["release"]["release_id"], "release_sequence": spec["release"]["release_sequence"],

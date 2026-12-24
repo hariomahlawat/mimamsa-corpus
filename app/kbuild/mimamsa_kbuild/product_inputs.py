@@ -6,9 +6,10 @@ come from one folder given on the command line (--product), and the folder's PRO
 spec: tool `mimamsa_kbuild.product_inputs` with its `config_sha256`. PRODUCT_INPUTS.json pins every other file.
 
   {"record_kind": "kbuild_product_inputs", "format": "mimamsa-kbuild-product-inputs/1", "owner_decision": "...",
-   "register": {"file": "...", "sha256": "...", "entries": 2745, "not_applied": {"PERMISSION_CONFLICT": 621}},
+   "register": {"file": "...", "sha256": "...", "entries": 2755, "not_applied": {"QUOTE_PERMISSION_CONFLICT": 572}},
    "profile":  {"file": "...", "sha256": "..."},                         tables: the names and hashes the profile itself pins
-   "meaning":  {"file": "...", "sha256": "...", "model_sha256": "...", "max_tokens": 256}}
+   "meaning":  {"file": "...", "sha256": "...", "model_sha256": "...", "tokenizer_sha256": "...",
+                "max_tokens": 256, "pooling": "cls", "passage_prefix": "", "query_prefix": ""}}
 
 Any of the three may be left out, but a profile that needs a register or vectors is refused without them. Whether a
 register entry applies to a served copy is decided by the application; the build carries the declared counts and activation
@@ -37,7 +38,7 @@ KINDS = ("QUOTATION_REGISTER", "RESEARCH_PROFILE", "PROVISION_MEANING_PACK")
 MEANING_CONTRACT = ("component_contract:PROVISION_MEANING_PACK", "app/contract/fixtures/c16/v2_2/component_contracts/PROVISION_MEANING_PACK.json")
 _SHA, _NAME = re.compile(r"[0-9a-f]{64}"), re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}")
 _KEYS = {"register": {"file", "sha256", "entries", "not_applied"}, "profile": {"file", "sha256"},
-         "meaning": {"file", "sha256", "model_sha256", "max_tokens"}}
+         "meaning": {"file", "sha256", "model_sha256", "tokenizer_sha256", "max_tokens", "pooling", "passage_prefix", "query_prefix"}}
 
 
 def _bad(msg, stage, code="BUILD_PRODUCT_INPUTS"):
@@ -154,6 +155,10 @@ def load_pinned(spec: dict, folder: Path | None, stage: str = "S0") -> dict | No
             _bad("provision-meaning vectors were made with a model the spec does not pin as EMBEDDER", stage)
         if type(v["max_tokens"]) is not int or v["max_tokens"] < 1:
             _bad("max_tokens must be a positive integer", stage)
+        if not (isinstance(v["tokenizer_sha256"], str) and _SHA.fullmatch(v["tokenizer_sha256"])):
+            _bad("provision-meaning vectors need the tokenizer's SHA-256", stage)
+        if v["pooling"] not in verification.POOLINGS or not all(isinstance(v[k], str) for k in ("passage_prefix", "query_prefix")):
+            _bad("provision-meaning vectors need the pooling (mean or cls) and the prefixes they were made with", stage)
         files[f"{MEANING_DIR}/meaning.mvs"] = (v["file"], data)
     return {"plan": plan, "plan_bytes": raw, "files": files}
 
@@ -177,7 +182,8 @@ def accelerator_files(inp) -> dict[str, bytes]:
     data, v = inp.local(name), json.loads(inp.local(PREFIX + "plan"))["meaning"]
     dim, _, _ = verification.read_mimvec(data)
     return {f"{MEANING_DIR}/meaning.mvs": data,
-            f"{MEANING_DIR}/params.json": json_pretty(verification.vector_params(v["model_sha256"], dim, v["max_tokens"]))}
+            f"{MEANING_DIR}/params.json": json_pretty(verification.meaning_params(
+                v["model_sha256"], v["tokenizer_sha256"], dim, v["max_tokens"], v["pooling"], v["passage_prefix"], v["query_prefix"]))}
 
 
 def components(inp, rel: Path, file_entries, concat_digest, tool) -> list[dict]:

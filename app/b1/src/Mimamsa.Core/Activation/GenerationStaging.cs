@@ -10,6 +10,8 @@
 //       TEXT_STORE             adopted shipped store bound by Bind() = VERIFIED; a store the site had to build is FAILED
 //                              as shipped, with REBUILD evidence (builder, source/result digests, the required checks)
 //                              so the rule can mark it REBUILT_VERIFIED - distinct from MISSING;
+//       2.2 product components  register and profile are authoritative (ProductComponents: any issue refuses); the
+//                              provision-meaning vectors are judged like the passage vectors, when shipped;
 //       VECTOR_PACK            absent = MISSING (lexical-only); present = FAILED (not verifiable here yet, B04);
 //     and the decision is ActivationOutcome.Decide (the .NET mirror of components.activation_outcome): REFUSED in any
 //     form (INVALID_INPUT, CONTRACT_INVALID, REBUILD_REQUIRED, UNCALIBRATED_IN_PRODUCTION) never stages;
@@ -25,6 +27,7 @@ using System.Text.Json.Nodes;
 using Mimamsa.Core.ComponentVerification;
 using Mimamsa.Core.Generation;
 using Mimamsa.Core.Knowledge;
+using Mimamsa.Core.Search;
 
 namespace Mimamsa.Core.Activation;
 
@@ -59,7 +62,7 @@ public static class GenerationStaging
     public static async Task<StagingReport> VerifyAndStageAsync(SiteLayout site, string generation, KnowledgeRowLoader loader, string textRoot,
                                                                 IReadOnlyDictionary<string, JsonObject?> contracts, Action<string>? log = null,
                                                                 bool production = true, CancellationToken ct = default,
-                                                                Func<string, InstalledModel?>? models = null)
+                                                                Func<string, InstalledModel?>? models = null, IReadOnlyDictionary<string, string>? manualNotes = null)
     {
         SiteLayout.CheckId(generation);
         Directory.CreateDirectory(site.GenerationsDir);
@@ -70,7 +73,7 @@ public static class GenerationStaging
         {
             var cat = new GenerationCatalog(site);
             cat.Invalidate(generation);   // a failed (re-)verification must leave no marker
-            return await StageLockedAsync(site, cat, generation, loader, textRoot, contracts, log, production, models, ct);
+            return await StageLockedAsync(site, cat, generation, loader, textRoot, contracts, log, production, models, manualNotes, ct);
         }
     }
 
@@ -113,7 +116,7 @@ public static class GenerationStaging
 
     static async Task<StagingReport> StageLockedAsync(SiteLayout site, GenerationCatalog cat, string generation, KnowledgeRowLoader loader, string textRoot,
                                                       IReadOnlyDictionary<string, JsonObject?> contracts, Action<string>? log, bool production,
-                                                      Func<string, InstalledModel?>? models, CancellationToken ct)
+                                                      Func<string, InstalledModel?>? models, IReadOnlyDictionary<string, string>? manualNotes, CancellationToken ct)
     {
         var verification = new Dictionary<string, JsonObject>(StringComparer.Ordinal);
         var gdir = Path.Combine(site.GenerationsDir, generation);
@@ -235,8 +238,30 @@ public static class GenerationStaging
         catch (TextIntegrityException e) { issues.Add("TEXT_STORE: " + e.Message); }
         Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
 
-        var outcome = ActivationOutcome.Decide(inputs, contracts, production ? "production" : "development", rebuilds);
-        var states = ActivationOutcome.Kinds.ToDictionary(k => k, k => (string?)outcome["components"]?[k]?["state"] ?? "NOT_DECIDED", StringComparer.Ordinal);
+        // 2.2: the quotation register, the research profile and the provision-meaning vectors. Last, because applying the register
+        // changes what this in-memory generation may quote. The first two are authoritative: any issue refuses the release.
+        bool shipsMeaning = Comp(ActivationOutcome.Meaning) is not null;
+        if (shipsMeaning || Comp(ProductComponents.Register) is not null || Comp(ProductComponents.Profile) is not null)
+        {
+            // the shipped index, already verified above, opened read-only; without it (a refused release) nothing more is claimed
+            if (inputs["LEXICAL_INDEX"] != "VERIFIED") issues.Add("PRODUCT_COMPONENTS: not checked, because the lexical index is not verified");
+            var lexical = inputs["LEXICAL_INDEX"] == "VERIFIED" ? SearchIndex.OpenForVerification(g, Local(gdir, LexicalDb)) : null;
+            var units = lexical is null ? null : ProvisionIndex.Build(lexical);
+            lexical?.Release();
+            if (Comp(ProductComponents.Register) is { } reg) issues.AddRange(ProductComponents.VerifyRegister(g, gdir, reg));
+            if (units is not null && Comp(ProductComponents.Profile) is { } prof) issues.AddRange(ProductComponents.VerifyProfile(g, units, gdir, prof, Comp(ProductComponents.Register) is not null, shipsMeaning));
+            if (units is not null && Comp(ActivationOutcome.Meaning) is { } mp)
+            {
+                var sample = SampleFor(contracts, ActivationOutcome.Meaning, VectorPackVerifier.Spot, production);
+                var mev = ProductComponents.VerifyMeaning(units, manualNotes, gdir, mp, releaseId, (string?)mp["model_sha256"] is { } ms ? models?.Invoke(ms)?.Embedder : null, sample);
+                verification[ActivationOutcome.Meaning] = mev.ToJson(VectorPackVerifier.Required);
+                inputs[ActivationOutcome.Meaning] = Accept(mev, VectorPackVerifier.Required, VectorPackVerifier.Spot) ? "VERIFIED" : "FAILED";
+            }
+        }
+
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        var outcome = ActivationOutcome.Decide(inputs, contracts, production ? "production" : "development", rebuilds, shipsMeaning);
+        var states = ActivationOutcome.KindsOf(shipsMeaning).ToDictionary(k => k, k => (string?)outcome["components"]?[k]?["state"] ?? "NOT_DECIDED", StringComparer.Ordinal);
         if ((string?)outcome["result"] == "REFUSED")
             issues.Add($"OUTCOME_REFUSED {(string?)outcome["refusal"]}: {string.Join("; ", outcome["reasons"]!.AsArray().Select(x => (string?)x))}");
         // B06 2.1: a release whose vector pack is not in use (missing or failed) is served lexical-only (K2)
@@ -247,7 +272,7 @@ public static class GenerationStaging
             long bytes = Directory.EnumerateFiles(gdir, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length);
             var digests = components.ToDictionary(c => (string)c["component_id"]!, c => (string)c["result_digest"]!, StringComparer.Ordinal);
             var recorded = new Dictionary<string, string>(StringComparer.Ordinal);
-            foreach (var k in ActivationOutcome.Kinds) { recorded["input:" + k] = inputs[k]; recorded["state:" + k] = states[k]; }
+            foreach (var k in ActivationOutcome.KindsOf(shipsMeaning)) { recorded["input:" + k] = inputs[k]; recorded["state:" + k] = states[k]; }
             recorded["result"] = (string)outcome["result"]!; recorded["service_level"] = (string)outcome["service_level"]!;
             var evidence = new StagingEvidence(lexicalOnly, production, bytes, recorded, digests,
                 KnowledgeAllowlist.StagingSchema(seq), KnowledgeAllowlist.ActiveSchema(seq), staged);

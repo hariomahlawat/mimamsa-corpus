@@ -16,6 +16,8 @@ from mimamsa_contract.c16 import components  # noqa: E402
 CONTRACTS = {k: json.loads((REPO / "app" / "contract" / "fixtures" / "c16" / "v2_1" / "component_contracts" / f"{k}.json").read_text(encoding="utf-8"))
              for k in components.ACCELERATOR_KINDS}
 
+MEANING = {components.MEANING: json.loads((REPO / "app" / "contract" / "fixtures" / "c16" / "v2_2" / "component_contracts" / f"{components.MEANING}.json").read_text(encoding="utf-8"))}
+
 
 def calibrated(c):
     c = copy.deepcopy(c)
@@ -73,12 +75,26 @@ CASES = [
     ("lexical_rebuilt_full_calibrated", {**FULL, "LEXICAL_INDEX": "FAILED"}, CAL, "production", {"LEXICAL_INDEX": rebuild("LEXICAL_INDEX")}),
 ]
 
+# contract 2.2: the release ships provision-meaning vectors, judged like the passage vectors
+M, CON22, CAL22 = components.MEANING, {**CONTRACTS, **MEANING}, {**CAL, **{k: calibrated(c) for k, c in MEANING.items()}}
+CASES_2_2 = [
+    ("meaning_verified_full", {**FULL, M: "VERIFIED"}, CAL22, "production", None),
+    ("meaning_verified_no_passage_vectors", {**LEX_ONLY, M: "VERIFIED"}, CON22, "development", None),
+    ("meaning_failed_passage_vectors_verified", {**FULL, M: "FAILED"}, CAL22, "production", None),
+    ("meaning_shipped_result_omitted", LEX_ONLY, CON22, "development", None),
+    ("meaning_verified_without_contract", {**LEX_ONLY, M: "VERIFIED"}, CONTRACTS, "development", None),
+    ("meaning_uncalibrated_in_production", {**LEX_ONLY, M: "VERIFIED"}, {**CAL, **MEANING}, "production", None),
+    ("meaning_rebuilt_on_site", {**LEX_ONLY, M: "FAILED"}, CON22, "development", {M: {"status": "VERIFIED"}}),
+]
+CASES.append(("meaning_result_not_shipped", {**LEX_ONLY, M: "VERIFIED"}, CON22, "development", None))
+
 
 def build():
     out = []
-    for name, results, contracts, mode, rebuilds in CASES:
-        out.append({"name": name, "results": results, "contracts": contracts, "mode": mode, "rebuilds": rebuilds,
-                    "expected": components.activation_outcome(results, contracts, mode=mode, rebuilds=rebuilds)})
+    for ships, cases in ((False, CASES), (True, CASES_2_2)):
+        for name, results, contracts, mode, rebuilds in cases:
+            out.append({"name": name, "results": results, "contracts": contracts, "mode": mode, "rebuilds": rebuilds, "ships_meaning": ships,
+                        "expected": components.activation_outcome(results, contracts, mode=mode, rebuilds=rebuilds, ships_meaning=ships)})
     return json.dumps(out, indent=1, sort_keys=True) + "\n"
 
 
@@ -90,4 +106,4 @@ if __name__ == "__main__":
         print("outcome vectors match the reference" if same else "outcome vectors DIFFER from the reference")
         sys.exit(0 if same else 1)
     target.write_text(text, encoding="utf-8", newline="\n")
-    print(f"{len(CASES)} cases written")
+    print(f"{len(CASES) + len(CASES_2_2)} cases written")

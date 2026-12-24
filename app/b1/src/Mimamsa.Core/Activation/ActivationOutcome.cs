@@ -12,6 +12,9 @@ public static class ActivationOutcome
 {
     public static readonly string[] Cheap = ["KNOWLEDGE_ROWS", "GRAPH", "LEXICAL_INDEX", "TEXT_STORE"];
     public static readonly string[] Kinds = ["GRAPH", "KNOWLEDGE_ROWS", "LEXICAL_INDEX", "TEXT_STORE", "VECTOR_PACK"];
+    /// 2.2, optional: judged only when the signed release ships it.
+    public const string Meaning = "PROVISION_MEANING_PACK";
+    public static string[] KindsOf(bool shipsMeaning) => shipsMeaning ? [.. Kinds, Meaning] : Kinds;
     public static readonly string[] States = ["VERIFIED", "FAILED", "MISSING"];
     public static readonly string[] Modes = ["production", "development"];
     public const string OwnerGateUncalibratedProduction = "OD-C16-UNCALIBRATED-PRODUCTION";
@@ -22,6 +25,7 @@ public static class ActivationOutcome
         ["LEXICAL_INDEX"] = ["SQLITE_QUICK_CHECK", "SAMPLED_POSTINGS_REDERIVE", "SAMPLED_QUERY_PARITY"],
         ["TEXT_STORE"] = ["SQLITE_QUICK_CHECK", "TEXT_STORE_BIND_EXACT", "PAGE_HASH_ON_READ"],
         ["VECTOR_PACK"] = ["VECTOR_TRAILER", "VECTOR_KEYS_RECOMPUTED", "VECTOR_SPOT_REEMBED"],
+        [Meaning] = ["VECTOR_TRAILER", "VECTOR_KEYS_RECOMPUTED", "VECTOR_SPOT_REEMBED"],
     };
     static readonly HashSet<string> Sampled = ["SAMPLED_REBUILD_PARITY", "SAMPLED_POSTINGS_REDERIVE", "SAMPLED_QUERY_PARITY", "VECTOR_SPOT_REEMBED"];
 
@@ -70,9 +74,10 @@ public static class ActivationOutcome
 
     /// Mirror of activation_outcome: {result, service_level, site_embedding, refusal, reasons, components, uncalibrated_in_use}.
     public static JsonObject Decide(IReadOnlyDictionary<string, string> results, IReadOnlyDictionary<string, JsonObject?> contracts, string mode,
-                                    IReadOnlyDictionary<string, JsonObject?>? rebuilds = null)
+                                    IReadOnlyDictionary<string, JsonObject?>? rebuilds = null, bool shipsMeaning = false)
     {
         rebuilds ??= new Dictionary<string, JsonObject?>();
+        var kinds = KindsOf(shipsMeaning);
         JsonObject Refuse(string code, IEnumerable<string> why, JsonObject? comps = null, IEnumerable<string>? uncal = null) => new()
         {
             ["result"] = "REFUSED", ["service_level"] = "NOT_SERVING", ["site_embedding"] = "NEVER", ["refusal"] = code,
@@ -80,12 +85,12 @@ public static class ActivationOutcome
             ["uncalibrated_in_use"] = new JsonArray((uncal ?? []).Select(u => (JsonNode)u).ToArray()),
         };
         if (!Modes.Contains(mode)) return Refuse("INVALID_INPUT", ["unknown mode"]);
-        if (results.Keys.Any(k => !Kinds.Contains(k))) return Refuse("INVALID_INPUT", ["unknown component kind in results"]);
+        if (results.Keys.Any(k => !kinds.Contains(k))) return Refuse("INVALID_INPUT", ["unknown component kind in results"]);
         if (rebuilds.Keys.Any(k => !Cheap.Contains(k))) return Refuse("INVALID_INPUT", ["rebuild evidence for a kind that is never rebuilt on site"]);
-        var states = Kinds.ToDictionary(k => k, k => results.GetValueOrDefault(k) ?? "MISSING", StringComparer.Ordinal);
+        var states = kinds.ToDictionary(k => k, k => results.GetValueOrDefault(k) ?? "MISSING", StringComparer.Ordinal);
         if (states.Values.Any(v => !States.Contains(v))) return Refuse("INVALID_INPUT", ["unknown component state"]);
         var comps = new JsonObject(); var reasons = new List<string>(); var missingRebuild = new List<string>();
-        foreach (var k in Kinds)
+        foreach (var k in kinds)
         {
             if (states[k] == "VERIFIED") comps[k] = new JsonObject { ["state"] = "VERIFIED" };
             else if (Cheap.Contains(k))
@@ -106,14 +111,16 @@ public static class ActivationOutcome
             else comps[k] = new JsonObject { ["state"] = "NOT_USED", ["input_state"] = states[k] };
         }
         string St(string k) => S(comps[k]!["state"])!;
-        var inUse = Kinds.Where(k => St(k) is "VERIFIED" or "REBUILT_VERIFIED").Order(StringComparer.Ordinal).ToList();
+        var inUse = kinds.Where(k => St(k) is "VERIFIED" or "REBUILT_VERIFIED").Order(StringComparer.Ordinal).ToList();
         var bad = inUse.Where(k => contracts.GetValueOrDefault(k) is not { } c || S(c["kind"]) != k || ContractRuleIssues(c).Count > 0).ToList();
         if (bad.Count > 0) return Refuse("CONTRACT_INVALID", ["missing or invalid verification contract: " + string.Join(", ", bad)], comps);
         if (missingRebuild.Count > 0)
             return Refuse("REBUILD_REQUIRED", ["cheap accelerator failed or missing and not rebuilt and verified: " + string.Join(", ", missingRebuild.Order(StringComparer.Ordinal))], comps);
-        var level = St("VECTOR_PACK") == "VERIFIED" ? "FULL" : "DEGRADED_LEXICAL_ONLY";
-        if (level != "FULL") reasons.Add("vectors missing or failed: lexical-only service, no site embedding");
-        var rebuilt = Kinds.Where(k => St(k) == "REBUILT_VERIFIED").Order(StringComparer.Ordinal).ToList();
+        bool vectors = St("VECTOR_PACK") == "VERIFIED", meaning = !shipsMeaning || St(Meaning) == "VERIFIED";
+        var level = vectors && meaning ? "FULL" : "DEGRADED_LEXICAL_ONLY";
+        if (!meaning) reasons.Add("provision-meaning vectors missing or failed: provisions are found by words only, no site embedding");
+        if (!vectors) reasons.Add("vectors missing or failed: lexical-only service, no site embedding");
+        var rebuilt = kinds.Where(k => St(k) == "REBUILT_VERIFIED").Order(StringComparer.Ordinal).ToList();
         if (rebuilt.Count > 0) reasons.Add("rebuilt locally and verified: " + string.Join(", ", rebuilt));
         var uncal = inUse.Where(k => Uncalibrated(contracts[k]!)).ToList();
         if (uncal.Count > 0 && mode == "production")
