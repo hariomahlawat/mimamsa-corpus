@@ -1191,7 +1191,7 @@ def main(argv):
             p.write_bytes(data)
     stale = sorted(str(p.relative_to(HERE)).replace("\\", "/") for p in HERE.rglob("*")
                    if p.is_file() and p.suffix in (".json", ".jsonl") and str(p.relative_to(HERE)).replace("\\", "/") not in out
-                   and not str(p.relative_to(HERE)).replace("\\", "/").startswith("v2_1/"))   # 2.1 fixtures: build_fixtures_2_1.py
+                   and not str(p.relative_to(HERE)).replace("\\", "/").startswith(("v2_1/", "v2_2/")))   # later minors: build_fixtures_2_1.py, build_fixtures_2_2.py
     if check and (diff or stale):
         print("fixtures differ from builder output:", ", ".join(diff + [f"stale {s}" for s in stale]))
         return 1

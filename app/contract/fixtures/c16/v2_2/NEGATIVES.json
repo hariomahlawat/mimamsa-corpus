@@ -1,0 +1,36 @@
+{
+ "P01_product_component_under_contract_2_1": [
+  "KR_CONTRACT_MINOR"
+ ],
+ "P02_register_outside_its_folder": [
+  "KR_NAMESPACE"
+ ],
+ "P03_profile_left_out_as_degraded": [
+  "KR_FULL_CAPABILITY_CLAIM",
+  "KR_PRODUCT_COMPONENT"
+ ],
+ "P04_profile_not_accounted": [
+  "KR_ACCOUNTING"
+ ],
+ "P05_two_profiles": [
+  "KR_PRODUCT_COMPONENT"
+ ],
+ "P06_meaning_vectors_of_another_model": [
+  "KR_MODEL_NOT_REQUIRED"
+ ],
+ "P07_register_without_refused_entry_count": [
+  "SCHEMA"
+ ],
+ "P08_register_may_fall_back": [
+  "SCHEMA"
+ ],
+ "P09_profile_tables_not_checked": [
+  "SCHEMA"
+ ],
+ "P10_meaning_vectors_not_spot_checked": [
+  "SCHEMA"
+ ],
+ "P11_refused_entry_count_on_another_kind": [
+  "SCHEMA"
+ ]
+}
