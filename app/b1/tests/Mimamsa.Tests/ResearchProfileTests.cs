@@ -11,8 +11,9 @@ public class ResearchProfileTests : IDisposable
     Func<string, string?> Conf(string? tableSha = null, string? profileSha = null, params (string K, string V)[] more)
     {
         var table = Put("facts.json", "{}");
-        var p = Put("p.json", """{"format":"mimamsa-research-profile/1","settings":{"Applicability":5,"Further":1},"tables":{"FactsTable":{"file":"facts.json","sha256":"SHA"}}}""".Replace("SHA", tableSha ?? Sha(table)));
-        var d = new Dictionary<string, string> { [ResearchProfile.FileKey] = p, [ResearchProfile.ShaKey] = profileSha ?? Sha(p), [ResearchProfile.DataKey] = _dir };
+        var p = Put("p.json", """{"format":"mimamsa-research-profile/1","requires":{"Mimamsa:Research:Agent:Improved":"true"},"requires_set":["Mimamsa:Quotation:PolicyFile"],"settings":{"Applicability":5,"Further":1},"tables":{"FactsTable":{"file":"facts.json","sha256":"SHA"}}}""".Replace("SHA", tableSha ?? Sha(table)));
+        var d = new Dictionary<string, string> { [ResearchProfile.FileKey] = p, [ResearchProfile.ShaKey] = profileSha ?? Sha(p), [ResearchProfile.DataKey] = _dir,
+            ["Mimamsa:Research:Agent:Improved"] = "true", ["Mimamsa:Quotation:PolicyFile"] = "policy.json" };
         foreach (var (k, v) in more) d[k] = v;
         return k => d.GetValueOrDefault(k);
     }
@@ -35,6 +36,8 @@ public class ResearchProfileTests : IDisposable
         Assert.StartsWith("RESEARCH_PROFILE_TABLE_SHA_MISMATCH", Refusal(Conf(tableSha: new string('0', 64))));
         Assert.StartsWith("RESEARCH_PROFILE_OVERRIDE", Refusal(Conf(more: (AgentExperiment.Prefix + "Further", "0"))));
         Assert.StartsWith("RESEARCH_PROFILE_OVERRIDE", Refusal(Conf(more: (AgentExperiment.Prefix + "Carry", "1"))));
+        Assert.StartsWith("RESEARCH_PROFILE_REQUIRES", Refusal(Conf(more: ("Mimamsa:Research:Agent:Improved", "false"))));
+        Assert.StartsWith("RESEARCH_PROFILE_REQUIRES", Refusal(Conf(more: ("Mimamsa:Quotation:PolicyFile", ""))));
         Assert.StartsWith("AGENT_EXPERIMENT_REFUSED", Refusal(Conf(), act: true));
     }
 
@@ -46,7 +49,8 @@ public class ResearchProfileTests : IDisposable
         Assert.NotNull(d);
         var file = Path.Combine(d!.FullName, "config", "research", "wp7.json");
         // the tables are data, not in this repository: without them the profile must refuse rather than start partly configured
-        Func<string, string?> c = k => k == ResearchProfile.FileKey ? file : k == ResearchProfile.ShaKey ? Sha(file) : k == ResearchProfile.DataKey ? _dir : null;
+        Func<string, string?> c = k => k == ResearchProfile.FileKey ? file : k == ResearchProfile.ShaKey ? Sha(file) : k == ResearchProfile.DataKey ? _dir
+            : k.StartsWith("Mimamsa:Research:Agent:Meaning:") || k == "Mimamsa:Quotation:PolicyFile" ? "x" : k.EndsWith(":Enabled") || k.EndsWith(":Improved") || k.EndsWith(":Notices") ? "true" : null;
         Assert.StartsWith("RESEARCH_PROFILE_TABLE_MISSING", Refusal(c));
     }
 }

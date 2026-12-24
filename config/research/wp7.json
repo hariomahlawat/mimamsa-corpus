@@ -2,7 +2,14 @@
   "format": "mimamsa-research-profile/1",
   "id": "wp7",
   "status": "Development candidate by explicit owner exception (PD-Y-02, 24 Dec 2026) to RB1-5. Not a pass, not an approval for release.",
-  "requires": { "Mimamsa:Research:Agent:Improved": "true", "Mimamsa:Research:Agent:Notices": "true" },
+  "requires": {
+    "Mimamsa:Research:Agent:Enabled": "true", "Mimamsa:Research:Agent:Improved": "true", "Mimamsa:Research:Agent:Notices": "true",
+    "Mimamsa:Manual:Reader:Enabled": "true"
+  },
+  "requires_set": [
+    "Mimamsa:Research:Agent:Meaning:ModelDir", "Mimamsa:Research:Agent:Meaning:VectorsFile", "Mimamsa:Research:Agent:Meaning:VectorsSha256",
+    "Mimamsa:Quotation:PolicyFile"
+  ],
   "settings": {
     "ClauseCap": 10, "MeaningAdmissible": 1, "Applicability": 5,
     "ServiceDemote": 1, "ServiceNamed": 1, "ServiceNote": 1,

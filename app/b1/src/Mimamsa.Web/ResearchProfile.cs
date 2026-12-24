@@ -27,6 +27,13 @@ public static class ResearchProfile
         var over = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         using var doc = JsonDocument.Parse(bytes); var r = doc.RootElement;
         if (r.GetProperty("format").GetString() != Format) throw Bad("FORMAT", $"expected {Format}");
+        // what the candidate was evaluated with and these settings do not carry: without it the same profile would search differently
+        if (r.TryGetProperty("requires", out var req))
+            foreach (var q in req.EnumerateObject())
+                if (!string.Equals(conf(q.Name)?.Trim(), q.Value.GetString(), StringComparison.OrdinalIgnoreCase)) throw Bad("REQUIRES", $"{q.Name} must be {q.Value.GetString()}");
+        if (r.TryGetProperty("requires_set", out var set))
+            foreach (var q in set.EnumerateArray())
+                if (string.IsNullOrWhiteSpace(conf(q.GetString()!))) throw Bad("REQUIRES", $"{q.GetString()} must be set");
         foreach (var s in r.GetProperty("settings").EnumerateObject()) Add(s.Name, s.Value.GetInt32().ToString(System.Globalization.CultureInfo.InvariantCulture));
         foreach (var t in r.GetProperty("tables").EnumerateObject())
         {
