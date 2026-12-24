@@ -1,0 +1,38 @@
+# The 237 corrected documents: independent check and proposed order of admission (night of 24–25 December 2026)
+By script, from the register of corrections and the library itself. Not a legal review; no person has checked any text.
+
+## 1. The inventory is right about the register and wrong about the library
+| | Documents | Pages |
+| --- | --- | --- |
+| Register of corrections (all EXPERIMENT, none independently verified) | 237 | 2,056 |
+| **Really in the present library** | **223** | **1,990** |
+| **Refused by the build** | 14 wholly, 3 in part | **66** |
+
+All 1,990 applied pages carry the registered words. All 66 refused pages are in the 17 Defence Ministry letters (13 of their 79 pages were applied, the ones that had no text before, or nearly). Reason: the original text each correction is pinned to is not the text this build extracted. The rule "never apply to a changed original" worked; that nobody was told did not.
+
+**What the library therefore serves for the letters is the old scanner text.** Compared with the transcription, on 56 of 66 pages at least one number is missing or different (181 of 1,502 numbers), and on 18 a word such as "not", "only" or "provided" is missing. In the letter of 31 January 2001 the scanner text reads 160% where the transcription has 100%, 80% where it has 50% and 60%, and 2100 where it has 3100. The transcription is itself unchecked; the letters are not quotable and none appears in the 80 used answers.
+
+**Consequences.** (a) Statements to the owner that the evaluation build carries corrected letters are wrong for 66 pages. (b) Astra's packages were made from the transcription and the page images, so that check is not affected. (c) Approving the letters would change nothing until the 66 entries are pinned to the right original text. (d) A build must fail, or at least report, when a registered correction is not applied.
+
+## 2. What a production library would lose if nothing is approved
+| Group | Documents | Pages | Reaches the 80 answers |
+| --- | --- | --- | --- |
+| Entitlement Rules 2008 | 1 | 23, of which 15 had no text | main list in 9 |
+| Army Rules 1954, Gazette print | 1 | 53 | main list in 1 |
+| Entitlement Rules 2023 | 1 | 186, of which 29 had no text | none |
+| Army Rules amendments | 19 | 132 | none |
+| Defence Ministry letters | 17 | 79, of which 13 in the library | none |
+| Guwahati Tribunal | 186 | 1,486 | none |
+| High Courts and Supreme Court | 12 | 97 | none |
+
+## 3. Proposed order of admission
+Only what has evidence of use, or of harm without it, goes first.
+1. **Entitlement Rules 2008**, 23 pages. The only group that matters to present answers.
+2. **Entitlement Rules 2023, pages 1 to 19**. The rules now in force for later cases, by their own terms; the guide and forms after them can wait.
+3. **The 17 letters**, 79 pages, after the 66 entries are pinned again. The numbers are what matters: check every figure.
+4. **Army Rules 1954, Gazette print**, 53 pages, together with the 31 and 14 passages Astra is examining.
+5. **Army Rules amendments**, 132 pages: they prove which wording was in force when.
+6. **Rest of the 2023 Rules**, 167 pages.
+7. **Judgments, 198 documents**: leave out. The earlier text comes back; to be confirmed on a build that no document disappears.
+
+Each page: Astra against the image, differences settled against the image, then a person, then approval by the owner. Nothing here approves anything.
