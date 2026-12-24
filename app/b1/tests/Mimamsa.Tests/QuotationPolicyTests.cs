@@ -196,6 +196,7 @@ public class QuotationPolicyTests
         Assert.False(Mimamsa.Web.Api.GoesOnAfter(rule, "(2) No report is needed where the accused is on active service."));
         Assert.False(Mimamsa.Web.Api.GoesOnAfter(rule, "Words of some other provision that are not in this one."));
         Assert.False(Mimamsa.Web.Api.GoesOnAfter(rule, "A report"));
+        Assert.False(Mimamsa.Web.Api.GoesOnAfter([rule[0], "1. Subs. by Act 37 of 1992, s. 14, for certain words (w.e.f. 6-9-1992)."], rule[0]));
     }
     // Codex PR 181: a task item opens the provision page only when that page exists for it
     [Fact]

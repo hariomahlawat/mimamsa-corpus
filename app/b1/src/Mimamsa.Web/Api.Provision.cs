@@ -46,8 +46,11 @@ public static partial class Api
         string whole = Plain(string.Concat(paragraphs)), tail = Plain(shown);
         if (tail.Length > 50) tail = tail[^50..];
         int at = tail.Length < 20 ? -1 : whole.LastIndexOf(tail, StringComparison.Ordinal);
-        return at >= 0 && whole.Length - at - tail.Length > 25;
+        return at >= 0 && whole.Length - at - tail.Length > 25 && !FootnoteOpens().IsMatch(whole[(at + tail.Length)..]);
     }
+    /// What is left opens with a numbered amendment footnote: the provision itself has ended.
+    [System.Text.RegularExpressions.GeneratedRegex(@"^\d{1,3}(?:subsby|insby|omittedby|addedby|repby|thewords?)")]
+    private static partial System.Text.RegularExpressions.Regex FootnoteOpens();
 
     static void MapProvision(WebApplication app)
     {
