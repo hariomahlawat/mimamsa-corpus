@@ -154,3 +154,22 @@ AI judgement, not legal review. Two readers judged each of the 154 answers to th
 - **Weakest areas:** summary of evidence (officer problems 3 of 19 in both arms) and pensions (3 of 21 with B, 6 with S).
 - **About three passages in four are of no use** for the question, by both readers.
 - Narrative problems do much worse than plain questions about the same law.
+
+## Diagnosis with the passage repair (2d74eeb8, replacement vectors), 24 December
+The owner's first point, on the 80 used questions, by script. Diagnosis only: nothing is adopted, and SV1 stays not passed. The passages are the same as in the SV1 run in 80 of 80 answers, so only the added words differ.
+
+| Question | Answer |
+| --- | --- |
+| Are the seven additional critical provisions kept? | **Yes.** 58 against 51 with the current vectors; none that the current ones show is lost |
+| Is the ninety-day appeal limit back? | **Only one click away.** The passage still stops before it. The fold holds it. The current vectors print it outright |
+| Are the misleading additions gone? | **Not shown.** Every passage is still there. The pension one has no added words and no fold. The one on Army Rules now prints a proviso; whether that is enough has not been read |
+
+Exact critical words, 201 checked (visible / in the fold / missing):
+- current vectors, no repair: 35 / 0 / 166
+- replacement, no repair: 38 / 0 / 163
+- current, with repair: 39 / 32 / 130
+- replacement, with repair: 41 / 40 / 120
+
+These include the outright limits that failed the blind reading. A fold-only version would have to be counted again.
+
+**Conclusion.** The gains can be kept and the deadline reached by a click, but not seen at once, and the pension problem remains. That does not support changing the search data now.
