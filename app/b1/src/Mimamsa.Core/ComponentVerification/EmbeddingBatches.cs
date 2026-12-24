@@ -3,8 +3,10 @@
 // different vector than the same text alone, and a check that embeds it alone refuses correct vectors. With the groups recorded a
 // site repeats the call exactly as it was made. The tolerance does not change, and every vector of the site in a repeated group is
 // compared, not only the sampled one. Without the file the check embeds one text at a time, as before.
-//   { "format": …, "model_sha256": …, "max_tokens": 256, "batches": [["<key>", …], …], "others": { "<key>": "text", … } }
+//   { "format": …, "model_sha256": …, "max_tokens": 256, "batches": [["<key>", …], …], "others": { "<key>": { "doc": …, "why": …, "text": … }, … } }
 // `others` are texts that stood in a group but are no longer among this library's provisions: needed to repeat the call, never served.
+// Each names its document and why it left the library, and that document must still be one of the library's: an earlier reading of a page
+// may travel, the text of a withdrawn or excluded document may not.
 using System.Text.Json;
 
 namespace Mimamsa.Core.ComponentVerification;
@@ -26,7 +28,7 @@ public sealed class EmbeddingBatches
     public string Text(UInt128 key, IReadOnlyDictionary<UInt128, string> site) => site.TryGetValue(key, out var t) ? t : _others[key];
 
     /// Reads the file against the site's own texts. Throws FormatException unless every site text stands in exactly one group.
-    public static EmbeddingBatches Parse(byte[] json, string modelSha256, int maxTokens, IReadOnlyDictionary<UInt128, string> site)
+    public static EmbeddingBatches Parse(byte[] json, string modelSha256, int maxTokens, IReadOnlyDictionary<UInt128, string> site, IReadOnlySet<string> siteDocuments)
     {
         static FormatException Bad(string s) => new("embedding batches: " + s);
         try
@@ -38,7 +40,9 @@ public sealed class EmbeddingBatches
             var others = new Dictionary<UInt128, string>();
             foreach (var o in r.GetProperty("others").EnumerateObject())
             {
-                var k = K(o.Name); var t = o.Value.GetString()!;
+                var k = K(o.Name); var t = o.Value.GetProperty("text").GetString()!;
+                if (o.Value.GetProperty("why").GetString() is not { Length: > 0 }) throw Bad("a further text does not say why it left the library");
+                if (!siteDocuments.Contains(o.Value.GetProperty("doc").GetString()!)) throw Bad("a further text belongs to a document this library does not hold");
                 if (VectorPackVerifier.Key(modelSha256, maxTokens, t) != k) throw Bad("a further text does not have the key it is listed under");
                 if (site.ContainsKey(k) || !others.TryAdd(k, t)) throw Bad("a further text is one of the library's own, or listed twice");
             }

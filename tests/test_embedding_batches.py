@@ -30,21 +30,37 @@ def test_length_is_counted_as_dotnet_counts_it():
 
 def test_record_drops_foreign_groups_and_lists_other_texts():
     g = eb.groups([["a", "bb", "ccc", "dddd"]], M, 256, batch=2)
-    r = eb.record(g, ["a"], M, 256)
-    assert len(r["batches"]) == 1 and list(r["others"].values()) == ["bb"]
+    r = eb.record(g, ["a"], M, 256, {"bb": {"doc-1"}}, {"doc-1"}, {"doc-1": "page read again"})
+    assert len(r["batches"]) == 1 and list(r["others"].values()) == [{"doc": "doc-1", "why": "page read again", "text": "bb"}]
     with pytest.raises(SystemExit):
         eb.record(g, ["a", "never listed"], M, 256)
+
+
+@pytest.mark.parametrize("docs, held, allow", [
+    ({}, {"doc-1"}, {"doc-1": "x"}),                                    # its document is not known
+    ({"bb": {"doc-1"}}, {"doc-1"}, {}),                                 # not allowed by name
+    ({"bb": {"doc-2"}}, {"doc-1"}, {"doc-2": "x"}),                     # allowed, but the document is gone
+    ({"bb": {"doc-1", "doc-2"}}, {"doc-1"}, {"doc-1": "x"}),            # stood in a second document that is gone
+])
+def test_withdrawn_text_never_travels(docs, held, allow):
+    with pytest.raises(SystemExit) as e:
+        eb.record(eb.groups([["a", "bb"]], M, 256), ["a"], M, 256, docs, held, allow)
+    assert "bb" not in str(e.value).split()
 
 
 def test_run_writes_the_record_and_the_sites_own_vectors(tmp_path, capsys):
     texts = ["a", "bb", "ccc"]
     for name, t in (("one", texts), ("site", texts[:2])):
-        (tmp_path / name).write_text("\n".join(json.dumps({"t": x}) for x in t), encoding="utf-8")
+        (tmp_path / name).write_text("\n".join(json.dumps({"t": x, "doc": "doc-1"}) for x in t), encoding="utf-8")
     vectors(tmp_path / "v", texts)
     args = ["--listing", str(tmp_path / "one"), "--site", str(tmp_path / "site"), "--vectors", str(tmp_path / "v"),
             "--model-sha256", M, "--out", str(tmp_path / "b.json"), "--pack-out", str(tmp_path / "p")]
+    with pytest.raises(SystemExit):
+        eb.main(args)
+    assert not (tmp_path / "b.json").exists() and not (tmp_path / "p").exists()
+    args += ["--allow", "doc-1=page read again"]
     assert eb.main(args) == 0
-    assert "1 groups, 2 texts of the site, 1 other texts" in capsys.readouterr().out
+    assert "1 groups, 2 texts of the site, 1 other texts of 1 documents" in capsys.readouterr().out
     _, dim, rows = eb.read_vectors(tmp_path / "p")
     assert dim == 2 and rows.keys() == {eb.key(M, 256, t) for t in texts[:2]}
     raw = bytearray((tmp_path / "v").read_bytes())

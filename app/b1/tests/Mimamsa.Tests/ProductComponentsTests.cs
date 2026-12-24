@@ -159,7 +159,7 @@ public sealed class ProductComponentsTests : IDisposable
         {
             var b = new JsonObject { ["format"] = EmbeddingBatches.Format, ["model_sha256"] = S3b.ModelA, ["max_tokens"] = 256,
                 ["batches"] = new JsonArray(together.Select(g => (JsonNode)new JsonArray(g.Select(t => (JsonNode)Hex(t)).ToArray())).ToArray()),
-                ["others"] = new JsonObject(together.SelectMany(g => g).Where(t => !texts.Contains(t)).Select(t => KeyValuePair.Create(Hex(t), (JsonNode?)t))) };
+                ["others"] = new JsonObject(together.SelectMany(g => g).Where(t => !texts.Contains(t)).Select(t => KeyValuePair.Create(Hex(t), (JsonNode?)new JsonObject { ["doc"] = _units.Units[0].DocId, ["why"] = "earlier reading of a page", ["text"] = t }))) };
             recipe?.Invoke(b);
             c["files"]!.AsArray().Add(Put(ProductComponents.MeaningBatchesPath, B(b.ToJsonString())));
         }
@@ -231,7 +231,13 @@ public sealed class ProductComponentsTests : IDisposable
         Assert.Contains("another model", Bad(r => r["model_sha256"] = S3b.ModelB));
         Assert.Contains("unknown format", Bad(r => r["format"] = "x"));
         Assert.Contains("unreadable", Bad(r => r.Remove("others")));
-        Assert.Contains("the key it is listed under", Bad(r => r["others"]![new string('b', 32)] = "a made-up text"));
+        JsonObject Further(string doc, string why) => new() { ["doc"] = doc, ["why"] = why, ["text"] = "a made-up text" };
+        string held = _units.Units[0].DocId;
+        Assert.Contains("the key it is listed under", Bad(r => r["others"]![new string('b', 32)] = Further(held, "corrected")));
+        // the text of a document this library does not hold (withdrawn, excluded) is never accepted, whatever reason is given
+        Assert.Contains("this library does not hold", Bad(r => r["others"]![new string('b', 32)] = Further("rules-withdrawn", "corrected")));
+        Assert.Contains("why it left", Bad(r => r["others"]![new string('b', 32)] = Further(held, "")));
+        Assert.Contains("unreadable", Bad(r => r["others"]![new string('b', 32)] = "a made-up text"));
         Assert.Contains("empty", Bad(r => r["batches"]!.AsArray().Add(new JsonArray())));
         // texts of another library, beyond one in twenty of this one's
         Assert.Contains("too many texts", Bad(_ => { }, t => Threes(t).Append(Enumerable.Range(0, t.Count / EmbeddingBatches.OthersOneIn + 1).Select(i => "a made-up text " + i).ToArray()).ToList()));

@@ -28,7 +28,8 @@ public class MeaningGroupsQualificationTests
         if (S("listing") is { } listing)
         {
             using var o = new StreamWriter(listing);
-            foreach (var t in ProvisionTexts.For(units, "", notes).Texts) o.WriteLine(JsonSerializer.Serialize(new { t }));
+            var (texts, owner) = ProvisionTexts.For(units, "", notes);
+            for (int i = 0; i < texts.Count; i++) o.WriteLine(JsonSerializer.Serialize(new { t = texts[i], doc = units.Units[owner[i]].DocId }));
             return;
         }
         var dir = S3b.NewDir("groups");

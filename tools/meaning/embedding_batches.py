@@ -4,10 +4,13 @@ The build (ProvisionMeaning.Embed) takes the texts a vector file lacks, each onc
 them sixteen at a time. So the groups follow from the text listings of the libraries the file was built over, in build order.
 
   python tools/meaning/embedding_batches.py --listing first.jsonl --listing second.jsonl --site site.jsonl \
-         --vectors meaning.mvs --model-sha256 <sha> --out batches.json [--pack-out meaning.mvs]
+         --vectors meaning.mvs --model-sha256 <sha> --out batches.json [--pack-out meaning.mvs] \
+         [--allow "<doc id>=<why its earlier text left the library>"]
 
---listing   one library's texts in index order, one {"t": text} per line; repeat in the order the file was extended
+--listing   one library's texts in index order, one {"t": text, "doc": document} per line; repeat in the order the file was extended
 --site      the texts of the library the vectors will travel with
+--allow     a document whose earlier texts may travel for the check. Any other text the site lacks stops the tool, and so does a
+            document the site does not hold: withdrawn or excluded text must not be delivered again this way
 --pack-out  the vector file reduced to the site's own texts (a site refuses vectors of texts it does not hold)
 The outputs hold provision texts and may hold private notes: never commit or publish them. Only counts are printed.
 """
@@ -39,14 +42,27 @@ def groups(listings, model, max_tokens, batch=BATCH):
     return out
 
 
-def record(all_groups, site_texts, model, max_tokens):
-    """Groups holding no text of the site are left out; texts the site lacks are listed so that a call can be repeated."""
+def record(all_groups, site_texts, model, max_tokens, docs_of=None, site_docs=(), allow=None):
+    """Groups holding no text of the site are left out; texts the site lacks are listed so that a call can be repeated, each with its
+    document and why it left. `docs_of`: text -> documents it stood in."""
+    docs_of, allow = docs_of or {}, allow or {}
     site = {key(model, max_tokens, t) for t in site_texts}
     kept = [g for g in all_groups if any(k in site for k, _ in g)]
     missing = site - {k for g in kept for k, _ in g}
     if missing:
         raise SystemExit(f"{len(missing)} texts of the site are in no group: a listing is missing or out of order")
-    others = {k.hex(): t for g in kept for k, t in g if k not in site}
+    others, refused = {}, {}
+    for k, t in (x for g in kept for x in g if x[0] not in site):
+        docs = sorted(docs_of.get(t, ()))
+        # a text that stood in two documents travels only if both may
+        bad = [d for d in docs if d not in allow or d not in site_docs] or ([] if docs else ["(no document named)"])
+        for d in bad:
+            refused[d] = refused.get(d, 0) + 1
+        if not bad:
+            others[k.hex()] = {"doc": docs[0], "why": allow[docs[0]], "text": t}
+    if refused:
+        raise SystemExit("texts the site no longer holds, of documents not allowed or not held by the site: "
+                         + ", ".join(f"{d} ({n})" for d, n in sorted(refused.items())))
     return {"format": "mimamsa-embedding-batches/1", "model_sha256": model, "max_tokens": max_tokens,
             "batches": [[k.hex() for k, _ in g] for g in kept], "others": others}
 
@@ -68,9 +84,9 @@ def write_vectors(path, header, rows):
         f.write(body + hashlib.sha256(body).digest())
 
 
-def texts_of(path):
+def lines_of(path):
     with open(path, encoding="utf-8") as f:
-        return [json.loads(line)["t"] for line in f if line.strip()]
+        return [(x["t"], x["doc"]) for x in map(json.loads, filter(str.strip, f))]
 
 
 def main(argv=None):
@@ -82,9 +98,17 @@ def main(argv=None):
     a.add_argument("--max-tokens", type=int, default=256)
     a.add_argument("--out", required=True)
     a.add_argument("--pack-out")
+    a.add_argument("--allow", action="append", default=[])
     o = a.parse_args(argv)
-    site = texts_of(o.site)
-    r = record(groups([texts_of(p) for p in o.listing], o.model_sha256, o.max_tokens), site, o.model_sha256, o.max_tokens)
+    allow = dict(x.split("=", 1) for x in o.allow if "=" in x)
+    if len(allow) != len(o.allow) or not all(w.strip() for w in allow.values()):
+        raise SystemExit("--allow needs <doc id>=<why>")
+    site, listings = lines_of(o.site), [lines_of(p) for p in o.listing]
+    docs_of = {}
+    for t, d in (x for one in listings for x in one):
+        docs_of.setdefault(t, set()).add(d)
+    r = record(groups([[t for t, _ in one] for one in listings], o.model_sha256, o.max_tokens), [t for t, _ in site], o.model_sha256,
+               o.max_tokens, docs_of, {d for _, d in site}, allow)
     header, _, rows = read_vectors(o.vectors)
     named = {bytes.fromhex(k) for g in r["batches"] for k in g}
     if named - rows.keys():
@@ -94,7 +118,7 @@ def main(argv=None):
     own = named - {bytes.fromhex(k) for k in r["others"]}
     if o.pack_out:
         write_vectors(o.pack_out, header, {k: rows[k] for k in own})
-    print(f"{len(r['batches'])} groups, {len(own)} texts of the site, {len(r['others'])} other texts, {len(rows) - len(named)} vectors of the file in no group")
+    print(f"{len(r['batches'])} groups, {len(own)} texts of the site, {len(r['others'])} other texts of {len({x['doc'] for x in r['others'].values()})} documents, {len(rows) - len(named)} vectors of the file in no group")
     return 0
 
 
