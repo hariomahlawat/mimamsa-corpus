@@ -35,7 +35,9 @@ What this means:
   2005 (stages of decision).
 - **Tribunal orders and judgments lose little for search.** A wrong figure or name can still stand in any of them.
 - **A risk to close first:** the 185 pages of Army Rules notifications may be quoted in that library, from scanner text. [These pages](PRODUCTION_SCAN_PAGES.csv),
-  with the hash of the text each now has, must carry the scanner-text warning in the library that is built, or not be quoted. The current development
+  must carry the scanner-text warning in the library that is built, or not be quoted. The list names the pages only: for each library it is made
+  again from the text that library serves (`scan_page_pictures.py`, `add_transcription_notices.py`), and the build must fail if one of these
+  pages can be quoted without a notice. The current development
   library has 223 of the 237 documents corrected (1,990 pages); 66 pages of the letters are re-pinned for the next one.
 
 ## Other documents that are held but do not serve well
