@@ -42,6 +42,7 @@ public static partial class Api
         completeness_not_verified = d.CompletenessNotVerified,
         identity_completeness = d.IdentityCompleteness,
         quotation_permitted = d.QuotingPermitted,
+        quotable_pages = d.Pages.Keys.Count(d.PageQuotable),
         quote_refusal = d.QuoteRefusal,
         // R2-B1 (B1): the C16 identity's quotation permission (null: no identity governs the copy) and whether it conflicts
         identity_quoting = d.IdentityQuoting,

@@ -8,7 +8,7 @@ not the installer, not signed, and not a release.
   { "port": 5402, "pgBin": "<PostgreSQL>/bin", "pgPort": 55499, "pgData": "<cluster folder>", "adminRole": "...", "adminPasswordFile": "...",
     "appRole": "...", "appPasswordFile": "...", "database": "..." }
 The register, vectors and the profile's tables are copied into the folder by hash, so later work on the originals cannot change it.
-The library, search index, Manual store and model stay where they are (they are large) and are read only.
+The search model is copied too. The library, search index and Manual store stay where they are (they are large) and are read only.
 #>
 param([Parameter(Mandatory)][string]$Settings, [Parameter(Mandatory)][string]$PdfjsDist, [Parameter(Mandatory)][string]$Out, [Parameter(Mandatory)][string]$Launch)
 $ErrorActionPreference = 'Stop'
@@ -35,6 +35,9 @@ $profileFile = Join-Path $repo 'config/research/wp7.json'; $psha = Sha $profileF
 foreach ($t in (Get-Content -Raw $profileFile | ConvertFrom-Json -AsHashtable).tables.Values) { [void](Keep (Join-Path $s['Mimamsa:Research:Agent:ProfileData'] $t.file) $t.file $t.sha256) }
 $s['Mimamsa:Quotation:PolicyFile'] = Keep $s['Mimamsa:Quotation:PolicyFile'] 'register.json' $s['Mimamsa:Quotation:PolicySha256']
 $s['Mimamsa:Research:Agent:Meaning:VectorsFile'] = Keep $s['Mimamsa:Research:Agent:Meaning:VectorsFile'] 'meaning.mvs' $s['Mimamsa:Research:Agent:Meaning:VectorsSha256']
+$model = Join-Path $data 'model'; Copy-Item -LiteralPath $s['Mimamsa:Research:Agent:Meaning:ModelDir'] $model -Recurse
+if ((Sha (Join-Path $model 'onnx/model_int8.onnx')) -ne $s['Mimamsa:Research:Agent:Meaning:ModelSha256']) { throw 'HASH: the search model is not the pinned file' }
+$s['Mimamsa:Research:Agent:Meaning:ModelDir'] = $model
 $s['Mimamsa:Research:Agent:Profile'] = Keep $profileFile 'profile.json' $psha
 $s['Mimamsa:Research:Agent:ProfileSha256'] = $psha
 $s['Mimamsa:Research:Agent:ProfileData'] = $data

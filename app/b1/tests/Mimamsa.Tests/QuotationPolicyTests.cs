@@ -286,6 +286,6 @@ public class QuotationPolicyTests
         var js = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "wwwroot", "assets", "js", "research.js"));
         Assert.Contains("\"data-source-completeness\": \"NOT_VERIFIED\"", js);
         Assert.Contains("else if (notVerifiedSource(tab.doc)) box.addEventListener(\"copy\"", js);
-        Assert.Contains("completeness not verified; exact from the held copy", js);
+        Assert.Contains("completeness not verified; ${tab.doc.ai_transcribed_pages ? \"may include AI transcription, not the exact printed text\" : \"exact from the held copy\"}", js);
     }
 }

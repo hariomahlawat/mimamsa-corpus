@@ -132,7 +132,7 @@ public static partial class Api
                 // R1.1 quotation policy (Fable on 5396): each page says whether it may be quoted, and why not when restricted
                 .Select(x => (x, q: d.QuotePage(x.Page)))
                 // R1.1 (owner 18 Dec 2026): a withheld passage is replaced by its marker; anchors are mapped to the marked text
-                .Select(t => new { page = t.x.Page, method = t.x.Method, low_confidence = t.x.LowConfidence, ocr = t.x.Method == "ocr", text = t.q.Text,
+                .Select(t => new { page = t.x.Page, method = d.MethodShown(t.x), low_confidence = t.x.LowConfidence, ocr = t.x.Method == "ocr", text = t.q.Text,
                                    quotable = d.PageQuotable(t.x.Page) && d.AccessMarking is null,
                                    page_restricted = d.RestrictedPages.GetValueOrDefault(t.x.Page)?.Reason,
                                    restriction_notice = d.PageRestrictedOnly([t.x.Page]) ? SourceCompleteness.RestrictedPageNotice : null,
@@ -608,7 +608,7 @@ public static partial class Api
             text_reliability = TextReliabilityDto(d),
             corpus_status = d.CorpusStatus, corpus_status_note = d.CorpusStatusNote, corpus_status_as_of = d.CorpusStatusAsOf,
             corpus_status_label = "Corpus status (display-only summary from the crawler metadata; not legal applicability)",
-            text_method = d.TextMethod, ocr_confidence = d.OcrConfidence, quoting_permitted = d.QuotingPermitted, text_binding = d.TextBinding,
+            text_method = d.TextMethod, ai_transcribed_pages = d.PageNotices.Keys.Count(d.AiTranscribed), ocr_confidence = d.OcrConfidence, quoting_permitted = d.QuotingPermitted, text_binding = d.TextBinding,
             // V3A-03: completeness projected with the quotation and inference decisions it drives
             source_completeness = CompletenessDto(d, s, ctx),
             copy = new { sha256 = d.CopySha, bytes = d.CopyBytes, page_count = d.PageCount, completeness = d.Completeness,
@@ -637,7 +637,7 @@ public static partial class Api
                 pipeline = new { id = d.DerivativeId, name = d.PipelineName, version = d.PipelineVersion, text_sha256 = d.DerivativeTextSha },
                 access_marking = d.AccessMarking, publication_history = new[] { new { channel = "RELEASE_ACTIVATION", release_id = rel.ReleaseId, actor = p.IsAdmin ? "site import (B1 build)" : null } },
             },
-            pages = d.Pages.Values.OrderBy(x => x.Page).Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, chars = x.Length,
+            pages = d.Pages.Values.OrderBy(x => x.Page).Select(x => new { page = x.Page, method = d.MethodShown(x), ocr = x.Method == "ocr", low_confidence = x.LowConfidence, chars = x.Length,
                 // owner PD-QUAL-ER2008: page notices reach the Original view too (exact copy only)
                 page_notices = d.NoticesFor([x.Page]) }),
             // V3A-03: a disposition is a whole-work inference; it is withheld for a copy incomplete at source
