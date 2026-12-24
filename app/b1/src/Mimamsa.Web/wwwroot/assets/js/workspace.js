@@ -7,6 +7,7 @@
 // All text is inserted with text nodes (h()), never as HTML.
 import { api } from "./api.js";
 import { h, append, clear, $, chip, candidateChip, toast, openDialog, fmtDate } from "./ui.js";
+import { provisionText } from "./provision.js";
 
 const add = (el, ...k) => append(el, k);
 const go = (nav, url) => (e) => { e.preventDefault(); nav.go(url); };
@@ -40,7 +41,19 @@ export async function commanderPage(main, nav, id) {
         h("h3", x.title), h("p.muted", x.purpose)))));
     return;
   }
-  const prov = (it, role) => it.found
+  // On a step page a provision is one line, and its text opens whole: a rule cut short can read as saying what its remainder denies
+  const line = (it, role) => h("li.ws-prov", { "data-provision": `${it.kind} ${it.number}` },
+    h("div.ws-prov-head", h("a", { href: it.link, onclick: go(nav, it.link) }, h("span.num", `${it.kind} ${it.number}`), " ", h("span", it.heading || "")),
+      role ? h("span.muted.small.ws-role", `(${role})`) : null, it.omitted_as_printed ? chip("warning", "Printed as omitted") : null, h("span.muted.small", ` ${it.instrument} · p.${it.page}`)),
+    h("details.ws-text", { ontoggle: async (ev) => {
+      const box = ev.target, out = box.lastElementChild; if (!box.open || box.dataset.state) return;
+      box.dataset.state = "loading"; out.replaceChildren("Loading…");
+      try { const r = await api(`/api/provision?doc=${encodeURIComponent(it.doc_id)}&number=${encodeURIComponent(it.number)}`); out.replaceChildren(...provisionText(r).filter(Boolean),
+        h("button.btn.btn-small.btn-quiet", { type: "button", title: "Add a copy-pinned citation of this provision to a Studio document",
+          onclick: () => openAddToStudio({ doc_id: it.doc_id, copy: it.copy, page: it.page, passage_id: null, label: `${it.kind} ${it.number}, ${it.instrument}` }) }, "Add to Studio")); }
+      catch { out.replaceChildren(h("p.muted", "The text could not be loaded. Close and open this to try again.")); delete box.dataset.state; }
+    } }, h("summary", "Read the text"), h("div", { "aria-live": "polite" })));
+  const prov = (it, role) => d.steps && it.found && it.link.startsWith("/provision/") ? line(it, role) : it.found
     ? h("li.ws-prov", { "data-provision": `${it.kind} ${it.number}` },
         h("div.ws-prov-head", h("a", { href: it.link, onclick: go(nav, it.link) }, h("span.num", `${it.kind} ${it.number}`), " ", h("span", it.heading || "")),
           role ? h("span.muted.small.ws-role", `(${role})`) : null,
