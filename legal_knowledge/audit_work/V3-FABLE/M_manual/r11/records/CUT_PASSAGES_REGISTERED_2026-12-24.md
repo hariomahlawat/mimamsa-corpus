@@ -128,3 +128,20 @@ The registered length mark is on the median, not on every answer. The simulation
 Built before Opus had my third result, so it does not answer it. Limits mark: 81 of 184 show at least one (44%), 29 show all (16%): **not met**. Length +8.7% on the median list: met. Same passages 80 of 80, no words found from another provision, 0 of 226 pages restricted, no table cells as conditions: met. The stray chapter heading is gone.
 
 Critical words, of 44: visible 3, in the fold 28, missing 13. Reading past numbered notes recovered one and brought in no other provision's words.
+
+## Step 1, fifth run (2d74eeb8), 24 December: goes on to step 2
+| Pass mark | Fourth run | Fifth run | |
+| --- | --- | --- | --- |
+| 1. Same passages, same order | 80 of 80 | 80 of 80 | met |
+| 2. Words from another provision | none found | none found | met |
+| 3. Cut passages showing limiting words, of 184 | 81 at least one, 29 all | **102 at least one (55%)**, 44 all (24%) | met for at least one; not met for all |
+| 4. Main list at most 10% longer | +8.7% | +8.9% on the median list, +7.8% on the median answer, +12.7% for the longest tenth | met |
+| 5. Restricted pages | 0 | 0 of 213 | met |
+
+Critical words, of 44: visible 4, in the fold 27, missing 13.
+
+**Mark 3 stays as recorded at the second run:** my wording allowed two readings, both are reported, and step 2 judges whether the limits that matter are there. This is not a clean pass of step 1.
+
+**The word list.** Opus says my list counts some words that are not limits ("subject to this Act") and misses some that are. That is fair: it was described as rough when registered. I keep it unchanged for this measure, so that the runs can be compared.
+
+**Step 2 started** on the 40 development cases: 381 main passages, 111 changed, 132 added texts. Tools match the registered fingerprints. No judgement had been seen when this was written.
