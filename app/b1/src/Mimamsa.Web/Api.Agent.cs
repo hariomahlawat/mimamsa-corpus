@@ -575,9 +575,17 @@ public static partial class Api
                 var (page, end) = e.Rest is { } r ? (r.Page, r.End) : (e.Page, e.End);
                 return UnitsShown(e) is { Count: > 0 } shown ? PassageEnds.OfProvision(d, provPix.Units[shown[^1]], page, end) : PassageEnds.OfSentence(d, page, end);
             }
+            // both lists have their own room for added words, so neither grows by more than PassageEnds.ListShare
+            var ends = new Dictionary<EvidenceItem, PassageEnd>(ReferenceEqualityComparer.Instance);
+            foreach (var list in new[] { evidence, further ?? [] })
+            {
+                var found = list.Select(e => (E: e, D: s.Generation.Documents.GetValueOrDefault(e.DocId), End: EndOf(e))).Where(x => x.D is not null).ToList();
+                var fit = PassageEnds.Fit(found.Select(x => (x.D!, x.End)).ToList(), list.Sum(e => e.Text.Length + (e.Opening?.Text.Length ?? 0) + (e.Rest?.Text.Length ?? 0)));
+                for (int i = 0; i < fit.Length; i++) if (fit[i] is { } end) ends[found[i].E] = end;
+            }
             object? EndJson(EvidenceItem e)
             {
-                if (EndOf(e) is not { } x) return null;
+                if (ends.GetValueOrDefault(e) is not { } x) return null;
                 var d = s.Generation.Documents[e.DocId];
                 object Part(PagePart p) => new { page = p.Page, start = p.Start, end = p.End, text = d.QuoteText(p.Page, p.Text, p.Start) };
                 return new

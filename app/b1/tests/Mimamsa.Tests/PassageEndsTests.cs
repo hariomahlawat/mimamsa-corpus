@@ -127,4 +127,33 @@ public class PassageEndsTests
         var e = After(d, "lies to the board")!;
         Exact(d, e); Assert.True(e.Whole); Assert.Equal(["and", "the board hears it in the town hall."], e.Completes.Select(p => p.Text));
     }
+
+    [Fact] public void AddedWordsLengthenAListByNoMoreThanATenthAndLimitsComeFirst()
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board and is heard there on any working day. " + Later + "No appeal is heard after the expiry of thirty days.\n\n19. Orders.\u2014An order is signed.\n");
+        var e = AfterRule(d, "18", "An appeal lies to the board")!;
+        var limit = new PassageEnd(e.Completes, false, false, [e.Whole ? [] : e.Conditions[0]], e.Rest, false, []);
+        if (e.Whole) limit = Split(d, e);
+        int finish = limit.Completes.Sum(p => p.Text.Length), cond = limit.Conditions[0].Sum(p => p.Text.Length);
+
+        var all = PassageEnds.Fit([(d, limit), (d, null)], (finish + cond) * 10 + 10);
+        Assert.Null(all[1]); Assert.Equal(limit.Completes, all[0]!.Completes); Assert.Single(all[0]!.Conditions);
+
+        var one = PassageEnds.Fit([(d, limit)], cond * 10 + 10)[0]!;                    // room for the limit only
+        Exact(d, one); Assert.Empty(one.Completes); Assert.Single(one.Conditions);
+        Assert.Equal(limit.Completes[0].Start, one.Rest[0].Start); Assert.Equal(limit.Rest[^1].End, one.Rest[^1].End);
+
+        var none = PassageEnds.Fit([(d, limit)], 100)[0]!;                              // no room: all of it is in the rest, and the time limit is named
+        Exact(d, none); Assert.Empty(none.Conditions); Assert.Contains(none.TimeLimits, x => x.Contains("thirty days"));
+
+        var whole = PassageEnds.Fit([(d, e with { Whole = true, Conditions = [], Rest = [] })], 100)[0]!;
+        Assert.False(whole.Whole); Assert.Equal(e.Completes, whole.Rest);
+    }
+    // the same words as a finished sentence, a limit and the rest
+    static PassageEnd Split(DocumentRecord d, PassageEnd e)
+    {
+        var w = Assert.Single(e.Completes); string page = d.Pages[w.Page].Text; int dot = page.IndexOf("working day.", w.Start, StringComparison.Ordinal) + 12, at = page.IndexOf("No appeal", StringComparison.Ordinal);
+        PagePart P(int a, int b) { while (char.IsWhiteSpace(page[a])) a++; return new(w.Page, a, b, page[a..b]); }
+        return new([P(w.Start, dot)], false, false, [[P(at, w.End)]], [P(dot, w.End)], false, []);
+    }
 }

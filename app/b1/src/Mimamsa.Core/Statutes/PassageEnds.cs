@@ -62,6 +62,41 @@ public static partial class PassageEnds
         }
         return Of(d, left, d.Pages[page].Text[..end], ended);
     }
+    /// Most that the added words may lengthen a list of passages, as a share of its own length.
+    public const double ListShare = 0.10;
+
+    /// The ends that may be shown in a list of `chars` characters. Provisos, exceptions, prohibitions and time limits get the room
+    /// first, in the order of the list; then weaker limits; then the shortest of the others. What does
+    /// not fit moves to the rest, which is opened. Null where nothing is left to show or open.
+    public static PassageEnd?[] Fit(IReadOnlyList<(DocumentRecord D, PassageEnd? End)> ends, int chars)
+    {
+        static int Size(IReadOnlyList<PagePart> p) => p.Sum(x => x.Text.Length);
+        static int Rank(PassageEnd e, IReadOnlyList<PagePart> p)
+        {
+            string t = string.Join(' ', p.Select(x => x.Text));
+            return !e.Whole && e.Rest.Count == 0 ? 2 : Strong(t) ? 0 : Limits(t) ? 1 : 2;      // the end of a judgment's sentence is no limit of a provision
+        }
+        double room = chars * ListShare; var kept = new HashSet<IReadOnlyList<PagePart>>(ReferenceEqualityComparer.Instance);
+        var items = ends.SelectMany((x, i) => (x.End?.Conditions.Prepend(x.End.Completes) ?? []).Where(p => p.Count > 0).Select(p => (Of: i, P: p, Rank: Rank(x.End!, p), Size: Size(p))));
+        foreach (var x in items.OrderBy(x => x.Rank).ThenBy(x => x.Rank == 2 ? 0 : x.Of).ThenBy(x => x.Size)) if (x.Size <= room) { kept.Add(x.P); room -= x.Size; }
+        return ends.Select(x =>
+        {
+            if (x.End is not { } e) return null;
+            bool finish = e.Completes.Count == 0 || kept.Contains(e.Completes);
+            if (!finish && e.Rest.Count == 0 && !e.Whole) return null;       // a judgment: the page itself is one step away
+            var dropped = e.Conditions.Where(c => !kept.Contains(c)).Concat(finish ? [] : [e.Completes]).ToList();
+            var rest = finish ? e.Rest : Joined(x.D, e.Completes, e.Rest);
+            return e with { Completes = finish ? e.Completes : [], Whole = e.Whole && finish, Cut = e.Cut && finish, Conditions = e.Conditions.Where(kept.Contains).ToList(), Rest = rest,
+                            TimeLimits = Named(x.D, dropped).Concat(e.TimeLimits).Distinct(StringComparer.OrdinalIgnoreCase).ToList() };
+        }).ToArray();
+    }
+    static IReadOnlyList<PagePart> Joined(DocumentRecord d, IReadOnlyList<PagePart> a, IReadOnlyList<PagePart> b) =>
+        a.Count == 0 || b.Count == 0 || a[^1].Page != b[0].Page ? [.. a, .. b]
+            : [.. a.Take(a.Count - 1), new(b[0].Page, a[^1].Start, b[0].End, d.Pages[b[0].Page].Text[a[^1].Start..b[0].End]), .. b.Skip(1)];
+    /// The time limits printed in these words, never from wording withheld from quotation.
+    static List<string> Named(DocumentRecord d, IEnumerable<IReadOnlyList<PagePart>> parts) =>
+        parts.SelectMany(p => TimeLimit().Matches(string.Join(' ', p.Select(x => d.QuoteText(x.Page, x.Text, x.Start)))).Select(m => Regex.Replace(m.Value, @"\s+", " ")))
+             .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     static int Leading(string number) => int.TryParse(Regex.Match(number, @"^\d+").Value, out int n) ? n : -1;
 
     /// After a quotation from any other document: the end of a broken sentence, on the same page only. Null when none is broken or its end is not found.
@@ -101,10 +136,7 @@ public static partial class PassageEnds
         shown.Sort();
         int close = t.Length;
         if (close - from > RestChars) { close = t.LastIndexOfAny(['.', ';', ':'], from + RestChars - 1, RestChars) + 1; if (close <= from) close = from + RestChars; }
-        var rest = left.Parts(d, from, close); var named = new List<string>();
-        foreach (var x in Sentences(t, from).Where(x => !shown.Contains(x)))
-            foreach (Match m in TimeLimit().Matches(string.Join(' ', left.Parts(d, x.A, x.B).Select(p => d.QuoteText(p.Page, p.Text, p.Start)))))
-                if (Regex.Replace(m.Value, @"\s+", " ") is var w && !named.Contains(w, StringComparer.OrdinalIgnoreCase)) named.Add(w);
+        var rest = left.Parts(d, from, close); var named = Named(d, Sentences(t, from).Where(x => !shown.Contains(x)).Select(x => left.Parts(d, x.A, x.B)));
         return new(completes, false, cut && completes.Count > 0, shown.Select(x => left.Parts(d, x.A, x.B)).ToList(), rest, !ended || close < t.Length, named);
     }
     static bool Strong(string s) => StrongWords().IsMatch(s) || TimeLimit().IsMatch(s);
