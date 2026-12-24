@@ -130,7 +130,11 @@ public sealed class InstrumentNames
         int from = end + after.Length;
         // "section 39 and the X Rules rule 22": what follows "and" belongs to the next reference
         var tail = Regex.IsMatch(question[end..nextStart], @"^\s*,?\s*(?:and|or|&)\s", RegexOptions.IgnoreCase) ? [] : Tokens(question, from, nextStart, false);
-        var best = Best(question, Enumerable.Range(1, tail.Count).Reverse().Select(n => (tail[0].Start, tail[n - 1].End, n == tail.Count || MayDrop(question, tail, n) ? Extra.None : Extra.Another)), from, nextStart);
+        Reading? Named(List<Token> t) => t.Count == 0 ? null : Best(question, Enumerable.Range(1, t.Count).Reverse().Select(n => (t[0].Start, t[n - 1].End, n == t.Count || MayDrop(question, t, n) ? Extra.None : Extra.Another)), t[0].Start, nextStart);
+        var best = Named(tail);
+        // "the Indian X Act 1950" for a held "X Act 1950": read so, and said, since an older Act may have had that very name
+        if (best is null or { Fit: Fit.None } && tail.Count > 1 && tail[0].Text.Equals("Indian", StringComparison.OrdinalIgnoreCase) && Named(tail.Skip(1).ToList()) is { Fit: not Fit.None } without)
+            best = without with { Unexplained = without.Fit == Fit.Held, Phrase = tail[0].Text + " " + without.Phrase };
         // "X Act section 39, X Rules rule 22": the name after the comma leads to the next reference, when section 39 has one before it
         bool leads = tail.Count > 0 && nextStart < question.Length && !Regex.IsMatch(after.Value, @"\b(?:of|under|in)\b", RegexOptions.IgnoreCase) && string.IsNullOrWhiteSpace(question[tail[^1].End..nextStart]);
         if (!leads && best is { Fit: not Fit.None }) return best;

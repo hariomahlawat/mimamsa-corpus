@@ -148,6 +148,17 @@ public class InstrumentNamesTests
         Assert.Equal(InstrumentNames.Fit.Held, m.Fit); Assert.True(m.Unexplained); Assert.Equal(phrase, m.Phrase); Assert.Equal(held.Split(' '), m.Docs.Select(d => d.DocId));
     }
 
+    [Theory]      // an older Act had this name: how it is read is said, and another year is not taken for it
+    [InlineData("What does section 63 of the Indian Army Act, 1950 say?", InstrumentNames.Fit.Held, true, "Indian Army Act, 1950")]
+    [InlineData("section 63 of the Indian Army Act", InstrumentNames.Fit.Held, true, "Indian Army Act")]
+    [InlineData("section 63 of the Indian Army Act 1911", InstrumentNames.Fit.Differs, false, "Indian Army Act 1911")]
+    [InlineData("section 304 of the Indian Penal Code 1860", InstrumentNames.Fit.Held, false, "Indian Penal Code 1860")]
+    [InlineData("section 5 of the Indian Forest Act 1927", InstrumentNames.Fit.None, false, "Indian Forest Act 1927")]
+    public void IndianBeforeAHeldNameIsReadAndSaid(string question, InstrumentNames.Fit fit, bool said, string phrase)
+    {
+        var m = Read(question); Assert.Equal((fit, said, phrase), (m.Fit, m.Unexplained, m.Phrase));
+    }
+
     [Theory]      // nothing to say
     [InlineData("Indian Army Act section 39", "army-act")]
     [InlineData("Sir, Army Act section 39 please", "army-act")]
