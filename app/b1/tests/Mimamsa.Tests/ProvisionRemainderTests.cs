@@ -246,6 +246,14 @@ public class ProvisionRemainderTests
         Assert.DoesNotContain("thirty days", Text(AfterRule(last, "18", "An appeal lies to the board.")!));
     }
 
+    [Fact] public void ALetteredProvisionIsNotANote()      // Codex on PR 203: 1A, which the split passes over, is not note 1 of rule 1
+    {
+        var d = Doc("rules", "1. Appeals.\u2014An appeal lies to the board. " + Later + "\n1A. \n(a) No appeal is taken after thirty days.\n\n2. Orders.\u2014An order is signed.\n");
+        Assert.Equal(["1", "2"], ProvisionSegmenter.Segment(d).Provisions.Select(p => p.Number));
+        if (AfterRule(d, "1", "An appeal lies to the board.") is { } e) Assert.DoesNotContain("thirty days", Text(e));
+        Assert.Null(AfterRule(d, "1", "No appeal is taken"));
+    }
+
     [Fact] public void PageNumbersAndRunningTitlesAreLeftOut()
     {
         string[] pages = ["An appeal lies to the board and\n- 6 -\n", "the board hears it in the town hall. " + Later + "\nCHAPTER II\n\nORDERS\n\nOrders and their form\n" + Next, "Third.\n", "Fourth.\n", "Fifth.\n"];

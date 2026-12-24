@@ -51,7 +51,7 @@ public static partial class ProvisionRemainder
             {
                 if (m.Index < a || m.Index >= b) continue;
                 int x = int.Parse(m.Groups["n"].Value);
-                if (notes && x == note) { note++; continue; }      // the next provision was read further on: "2." here is a note, even in provision 1
+                if (notes && x == note && m.Groups["s"].Length == 0) { note++; continue; }      // the next provision was read further on: "2." here is a note, even in provision 1
                 if (x >= 10 && x < own) return null;        // 45 before 16: the number read for this provision is wrong
                 stop = m.Index; ended = x == own + 1; break;
             }
@@ -88,7 +88,7 @@ public static partial class ProvisionRemainder
             {
                 if (m.Index < a || m.Index >= b || m.Index <= sp.Start - open) continue;      // the last: its own heading
                 int x = int.Parse(m.Groups["n"].Value);
-                if (notes && x == note) { note++; continue; }
+                if (notes && x == note && m.Groups["s"].Length == 0) { note++; continue; }
                 return true;
             }
         }
