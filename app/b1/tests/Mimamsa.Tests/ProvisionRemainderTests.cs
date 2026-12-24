@@ -72,6 +72,84 @@ public class ProvisionRemainderTests
     static ProvisionRest? AfterRule(DocumentRecord d, string n, string words) => ProvisionRemainder.After(d, Unit(n), 1, d.Pages[1].Text.IndexOf(words, StringComparison.Ordinal) + words.Length);
     const string Later = "Filing is done at the office of the board on any working day.\n";
 
+    [Fact] public void WordsArePlacedByWhereTheyStandAndNotByTheProvisionBefore()
+    {
+        var d = Rules(17, "18. Appeals.\u2014\nAn appeal lies to the board. " + Later + "\n19. Orders.\u2014An order is signed.\n"); string t = d.Pages[1].Text;
+        int start = t.IndexOf("An appeal lies", StringComparison.Ordinal), end = start + "An appeal lies to the board.".Length;
+        Assert.True(ProvisionRemainder.Holds(d, Unit("18"), 1, start, 1, end)); Assert.False(ProvisionRemainder.Holds(d, Unit("17"), 1, start, 1, end));
+        Assert.False(ProvisionRemainder.Holds(d, Unit("18"), 1, t.IndexOf("Words of rule 17", StringComparison.Ordinal), 1, end));    // begins in the rule before
+        Assert.False(ProvisionRemainder.Holds(d, Unit("18"), 1, start, 1, t.IndexOf("An order", StringComparison.Ordinal) + 5));      // ends in the rule after
+    }
+
+    /// "20." with "(a)" on the next line is not taken for a heading, so regulation 20 stands under 19. Its words are not to be named by 19.
+    // Found by Fable in the Code of Criminal Procedure 1973: the splitter had read the table of contents
+    [Fact] public void ALineOfTheTableOfContentsIsNeverCalledTheProvision()
+    {
+        string list = string.Concat(Enumerable.Range(1, 14).Where(n => n != 9).Select(n => $"{n}. Heading of rule {n}.\n"));
+        var d = Doc("rules", list, "Of appeals\nAn appeal lies to the board. " + Later);
+        Assert.Equal(1, ProvisionRemainder.PageOfListed(d, "7")); Assert.Null(ProvisionRemainder.PageOfListed(d, "9")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "7"));
+        string longList = string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of rule {n} with words that go on for a while.\n"));      // Codex: no fold there
+        var goesOn = Doc("act", longList, string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of rule {n}.\u2014" + Later + "\n")));
+        Assert.Null(ProvisionRemainder.After(goesOn, Unit("7"), 1, longList.IndexOf("rule 7", StringComparison.Ordinal) + 6));
+        var lettered = Doc("rules", list.Replace("8. Heading", "8A. Heading"));
+        Assert.Equal(1, ProvisionRemainder.PageOfListed(lettered, "8a")); Assert.Null(ProvisionRemainder.PageOfListed(lettered, "8"));
+        Assert.StartsWith("These words are from a list of headings on page 1", ProvisionRemainder.MissedNotice(d, Unit("7")));
+        foreach (int longOne in new[] { 5, 14 })      // Codex: the last entry counts too
+        {
+        var body = Doc("rules", string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of rule {n}.\n" + (n == longOne ? string.Concat(Enumerable.Repeat(Later, 6)) : ""))));
+        Assert.Null(ProvisionRemainder.PageOfListed(body, "7")); Assert.Null(ProvisionRemainder.MissedNotice(body, Unit("7")));      // short rules, but one is long
+        }
+    }
+
+    [Fact] public void APrintedHeadingIsFoundOnItsPageWithoutTheSplit()
+    {
+        string list = string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of section {n}.\n"));
+        var d = Doc("act", list, "1. Title.\u2013\u2013This is an Act.\n\n2. Appeals.\u2014An appeal lies.\n\n2. A plain item.\n", "3. Orders.\u2014An order is signed.\n\n1[3A. Copies.\u2014A copy is given.\n\n9. Forms.\u2014See the form.\n", "4. Hearing.\u2014It is public.\n\n5. Fees.\u2014None.\n", "5. Fees.\u2014Printed again.\n\n6. Costs.\u2014None.\n",
+            string.Concat(Enumerable.Range(10, 5).Select(n => $"{n}. Rule {n}.\u2014Words.\n\n")));
+        Assert.Equal([2, 2, 3, 3], new[] { "1", "2", "3", "3a" }.Select(n => ProvisionRemainder.PageOfPrinted(d, n)!.Value));
+        Assert.Null(ProvisionRemainder.PageOfPrinted(d, "5"));      // on two pages
+        Assert.Null(ProvisionRemainder.PageOfPrinted(d, "9"));      // before 6, whose page is later
+        Assert.Null(ProvisionRemainder.PageOfPrinted(d, "7"));      // in the table of contents only
+        ProvisionUnit At(string n, int page) => new("x#s" + n, 0, "x", "x", "s", n, "Orders", false, page, 0, new[] { 0 }, false);
+        Assert.True(ProvisionRemainder.Misread(d, At("3", 1))); Assert.True(ProvisionRemainder.Misread(d, At("3", 5)));      // the contents; another page
+        Assert.False(ProvisionRemainder.Misread(d, At("3", 3))); Assert.False(ProvisionRemainder.Misread(d, At("5", 4)));    // right; not known
+        Assert.Null(ProvisionRemainder.PageOfPrinted(Doc("act", "Letter.\n1. Reply.\u2014Write soon.\n"), "1"));      // one such line is no proof
+    }
+    [Theory] [InlineData("act-x-1973-consolidated", true)] [InlineData("act-x-1973-alt-0a1b2c", true)] [InlineData("act-x-1973-hi", false)] [InlineData("act-x-1973", false)] [InlineData("act-x-1973-amendment-consolidated", false)]
+    public void OnlyAnotherEnglishCopyOfTheSameInstrumentCounts(string id, bool copy)
+    {
+        var c = new DocumentRecord { DocId = id, DocType = "act", Title = "The X Act", Language = id.EndsWith("-hi") ? "hi" : "en", CopySha = new string('0', 64), Completeness = "COMPLETE", QuotationAuthorisation = "test", Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        Assert.Equal(copy, ProvisionRemainder.IsCopyOf(c, "act-x-1973"));
+    }
+
+    // Codex on PR 203: a footnote whose number falls in a gap
+    [Theory]
+    [InlineData("19. Subs. by Act 5 of 1960, s. 2, for the former rule.\n", false)]
+    [InlineData("19. \n(a) A register is kept by the clerk of the board.\n", true)]
+    public void AnAmendmentFootnoteIsNotAMissedProvision(string line, bool missed) => Found(line, missed ? 1 : null, "19");
+    [Fact] public void ALetteredNumberIsNotThePlainOne() { Found("19A. \n(a) A register is kept by the clerk of the board.\n", null, "19"); Found("19A. \n(a) A register is kept by the clerk of the board.\n", 1, "19a"); }
+    static void Found(string line, int? page, string number)
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n" + line + "\n20. Orders.\u2014An order is signed.\n");
+        var seg = ProvisionSegmenter.Segment(d); Assert.DoesNotContain(seg.Provisions, p => p.Number == "19");
+        Assert.Equal(page, ProvisionRemainder.PageOfMissed(d, number));
+    }
+
+    [Fact] public void WordsAfterAMissedHeadingAreNotNamedByTheProvisionBefore()
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board.\n\n19. \n(a) The office keeps a register.\n\n20. Orders.\u2014An order is signed. See\n3. below.\n");
+        var pix = ProvisionSegmenter.Segment(d); var text = d.Pages[1].Text;
+        Assert.DoesNotContain(pix.Provisions, p => p.Number == "19");
+        var u = Unit("18");
+        Assert.False(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("to the board")));
+        Assert.True(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("a register")));
+        Assert.StartsWith("Number 19 (page 1) was not separated", ProvisionRemainder.MissedNotice(d, u));
+        Assert.Null(ProvisionRemainder.MissedNotice(d, Unit("17")));
+        Assert.Equal(1, ProvisionRemainder.PageOfMissed(d, "19")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "18")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "99"));
+        var twenty = Unit("20");
+        Assert.False(ProvisionRemainder.PastMissedHeading(d, twenty, 1, text.Length));      // no number is missing after it
+    }
+
     [Fact] public void ANumberReadWrongGivesNothing()
     {
         var d = Rules(14, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n16. Hearing.\u2014No hearing is held after thirty days.\n\n19. Orders.\u2014An order is signed.\n");
@@ -160,8 +238,29 @@ public class ProvisionRemainderTests
         Exact(d, e); Assert.False(e.More); Assert.Contains("thirty days", Text(e)); Assert.DoesNotContain("signed", Text(e));
         e = AfterRule(d, "18", "The form is blue.")!;                                       // the quotation ends among the notes: the count goes on
         Exact(d, e); Assert.False(e.More); Assert.StartsWith("2. No appeal", Text(e)); Assert.DoesNotContain("signed", Text(e));
+        var one = Doc("rules", "1. Appeals.\u2014An appeal lies to the board. " + Later + notes + "\n2. Orders.\u2014An order is signed.\n");      // Codex: provision 1 has a note 2
+        if (ProvisionSegmenter.Segment(one).Provisions is [_, { Number: "2" } two] && one.Pages[1].Text[two.Start..].StartsWith("2. Orders"))
+            { e = AfterRule(one, "1", "An appeal lies to the board.")!; Assert.False(e.More); Assert.Contains("thirty days", Text(e)); Assert.DoesNotContain("signed", Text(e)); }
+        else Assert.Fail("the split read the note as rule 2");
         var last = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + notes);        // nothing shows that the notes are Rule 18's
         Assert.DoesNotContain("thirty days", Text(AfterRule(last, "18", "An appeal lies to the board.")!));
+    }
+
+    [Fact] public void ANoteThatExplainsAWordIsNotAnAmendmentFootnote()      // Codex on PR 203
+    {
+        string Notes(string first) => "18. Appeals.\u2014An appeal lies to the board. " + Later + $"Notes on appeals\n1. {first}\n2. No appeal is taken after thirty days.\n\n19. Orders.\u2014An order is signed.\n";
+        var e = AfterRule(Rules(17, Notes("The word \"day\" means a working day for the purpose of this rule.")), "18", "An appeal lies to the board.")!;
+        Assert.Contains("working day for", Text(e)); Assert.Contains("thirty days", Text(e)); Assert.False(e.More);
+        e = AfterRule(Rules(17, Notes("The word \"day\" omitted by Act 5 of 1960, s. 2.")), "18", "An appeal lies to the board.")!;
+        Assert.DoesNotContain("omitted by", Text(e));
+    }
+
+    [Fact] public void ALetteredProvisionIsNotANote()      // Codex on PR 203: 1A, which the split passes over, is not note 1 of rule 1
+    {
+        var d = Doc("rules", "1. Appeals.\u2014An appeal lies to the board. " + Later + "\n1A. \n(a) No appeal is taken after thirty days.\n\n2. Orders.\u2014An order is signed.\n");
+        Assert.Equal(["1", "2"], ProvisionSegmenter.Segment(d).Provisions.Select(p => p.Number));
+        if (AfterRule(d, "1", "An appeal lies to the board.") is { } e) Assert.DoesNotContain("thirty days", Text(e));
+        Assert.Null(AfterRule(d, "1", "No appeal is taken"));
     }
 
     [Fact] public void PageNumbersAndRunningTitlesAreLeftOut()

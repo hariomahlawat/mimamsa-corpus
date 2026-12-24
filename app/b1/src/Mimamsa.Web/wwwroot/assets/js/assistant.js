@@ -275,7 +275,8 @@ function answerView(r) {
 }
 
 // The shown words end inside their provision, perhaps before a condition or an exception
-const goesOn = (g) => [h("strong", `${g.label} goes on after these words. `), h("a", { href: g.link, onclick: (ev) => ev.stopPropagation() }, "Read all of it")];
+// No label: the provision's number could not be read with certainty, so none is given and the link opens the page.
+const goesOn = (g) => [h("strong", g.label ? `${g.label} goes on after these words. ` : "The text may go on after these words. "), h("a", { href: g.link, onclick: (ev) => ev.stopPropagation() }, g.label ? "Read all of it" : "Open the page and check the number there")];
 const textQuality = () => h("span.chip.chip-warning", { title: "OCR or low-confidence text: check the original page" }, "Text quality");
 // The rest of the provision, closed until asked for. Nothing in it is picked out or named: limits chosen by their wording misled readers.
 function restOfProvision(e) {
