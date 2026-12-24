@@ -568,32 +568,17 @@ public static partial class Api
                 return GoesOnAfter(Mimamsa.Core.Statutes.ProvisionDossier.Paragraphs(s.Generation.Documents[u.DocId], u), e.Rest?.Text ?? e.Text)
                     ? new { label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}" } : null;
             }
-            // what the shown words leave out: the end of a broken sentence, or later conditions of the same provision (exact page text)
-            PassageEnd? EndOf(EvidenceItem e)
+            // the rest of the provision the shown words stop inside, to be opened under them (exact page text)
+            object? RestOfProvision(EvidenceItem e)
             {
                 if (provPix is null || e.Kind != EvidenceKind.QUOTATION || s.Generation.Documents.GetValueOrDefault(e.DocId) is not { } d) return null;
                 var (page, end) = e.Rest is { } r ? (r.Page, r.End) : (e.Page, e.End);
-                return UnitsShown(e) is { Count: > 0 } shown ? PassageEnds.OfProvision(d, provPix.Units[shown[^1]], page, end) : PassageEnds.OfSentence(d, page, end);
-            }
-            // both lists have their own room for added words, so neither grows by more than PassageEnds.ListShare
-            var ends = new Dictionary<EvidenceItem, PassageEnd>(ReferenceEqualityComparer.Instance);
-            foreach (var list in new[] { evidence, further ?? [] })
-            {
-                var found = list.Select(e => (E: e, D: s.Generation.Documents.GetValueOrDefault(e.DocId), End: EndOf(e))).Where(x => x.D is not null).ToList();
-                var fit = PassageEnds.Fit(found.Select(x => (x.D!, x.End)).ToList(), list.Sum(e => e.Text.Length + (e.Opening?.Text.Length ?? 0) + (e.Rest?.Text.Length ?? 0)));
-                for (int i = 0; i < fit.Length; i++) if (fit[i] is { } end) ends[found[i].E] = end;
-            }
-            object? EndJson(EvidenceItem e)
-            {
-                if (ends.GetValueOrDefault(e) is not { } x) return null;
-                var d = s.Generation.Documents[e.DocId];
-                object Part(PagePart p) => new { page = p.Page, start = p.Start, end = p.End, text = d.QuoteText(p.Page, p.Text, p.Start) };
+                if (UnitsShown(e) is not { Count: > 0 } shown || ProvisionRemainder.After(d, provPix.Units[shown[^1]], page, end) is not { } x) return null;
+                var u = provPix.Units[shown[^1]];
                 return new
                 {
-                    label = UnitsShown(e) is { Count: > 0 } shown ? ProvisionView.Label(provPix!.Units[shown[^1]]) : null,
-                    completes = x.Completes.Select(Part), whole = x.Whole, cut = x.Cut, conditions = x.Conditions.Select(c => c.Select(Part)), rest = x.Rest.Select(Part), rest_more = x.RestMore, time_limits = x.TimeLimits,
-                    page_notices = x.Completes.Concat(x.Conditions.SelectMany(c => c)).Concat(x.Rest).Select(p => p.Page).Except(e.Pages).Order()
-                        .SelectMany(p => d.NoticesFor([p]).Select(n => (Page: p, Notice: n))).GroupBy(n => n.Notice).Select(g => $"Page {string.Join(", ", g.Select(n => n.Page))}: {g.Key}"),
+                    label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}", more = x.More,
+                    parts = x.Parts.Select(p => new { page = p.Page, start = p.Start, end = p.End, text = d.QuoteText(p.Page, p.Text, p.Start), notices = e.Pages.Contains(p.Page) ? [] : d.NoticesFor([p.Page]) }),
                 };
             }
             object? ProvisionsJson(EvidenceItem e)
@@ -618,7 +603,7 @@ public static partial class Api
                     covers = CoversOf(e) is not { } cv ? null : new { text = cv, others = OthersNamed(e.DocId, cv) },
                     opening = e.Opening is not { } eo ? null : new { page = eo.Page, start = eo.Start, end = eo.End, gap = e.OpeningGap, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } od ? od.QuoteText(eo.Page, eo.Text, eo.Start) : eo.Text },
                     rest = e.Rest is not { } er ? null : new { page = er.Page, start = er.Start, end = er.End, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } rd ? rd.QuoteText(er.Page, er.Text, er.Start) : er.Text },
-                    provisions = ProvisionsJson(e), goes_on = GoesOn(e), passage_end = EndJson(e),
+                    provisions = ProvisionsJson(e), goes_on = GoesOn(e), provision_rest = RestOfProvision(e),
                     law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 };
             return Json(new
