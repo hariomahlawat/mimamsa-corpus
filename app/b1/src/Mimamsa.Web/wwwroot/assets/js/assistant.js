@@ -275,8 +275,8 @@ function answerView(r) {
 }
 
 // The shown words end inside their provision, perhaps before a condition or an exception
-// Words of the held page that the passage leaves out (passage_end): the end of its sentence or provision is shown with it; later
-// conditions, exceptions and time limits are named in one line and open there.
+// Words of the held page that the passage leaves out (passage_end): the end of its sentence and later limits are shown with it; the rest
+// of the provision opens there.
 const goesOnOf = (e) => e.passage_end?.whole ? null : e.goes_on;
 const finished = (e) => e.passage_end?.completes.length > 0;
 const cut = (e) => finished(e) ? e.passage_end.cut : e.ends_mid_sentence;
@@ -285,14 +285,13 @@ function partsOf(parts, page, more = false) {
 }
 function passageEnd(e) {
   const x = e.passage_end; if (!x) return [];
-  const n = x.conditions.length + x.not_shown, limits = x.time_limits.length ? `: ${x.time_limits.map((t) => `“${t}”`).join(", ")}` : "";
+  const own = (ev) => ev.stopPropagation(), chars = x.rest.reduce((n, p) => n + p.text.length, 0);
   return [...partsOf(x.completes, e.rest ? e.rest.page : e.page, x.cut),
+    ...x.conditions.flatMap((c) => [h("p.muted.small.ask-rest-page", `[…] Later in ${x.label}, page ${c[0].page}`), ...partsOf(c, c[0].page)]),
     ...x.page_notices.map((t) => h("p.small.ask-page-notice", t)),
-    n === 0 ? null : h("details.ask-conditions", { onclick: (ev) => ev.stopPropagation(), onkeydown: (ev) => ev.stopPropagation() },
-      h("summary", h("strong", `Later in ${x.label}: ${n} ${n === 1 ? "sentence that sets" : "sentences that set"} conditions, exceptions or time limits`), limits),
-      ...x.conditions.flatMap((c) => partsOf(c, c[0].page).concat(h("p.muted.small.ask-rest-page", `Page ${c[0].page}`))),
-      x.not_shown ? h("p.small", `${x.not_shown} more ${x.not_shown === 1 ? "is" : "are"} not shown here. Read the whole provision.`) : null,
-      h("p.muted.small", "Picked out by their wording, so one may be missed. Read the whole provision before relying on it."))].filter(Boolean);
+    x.rest.length ? h("details.ask-conditions", { onclick: own, onkeydown: own },
+      h("summary", h("strong", `Read the rest of ${x.label} here`), ` (${chars.toLocaleString("en-IN")} characters)`, x.time_limits.length ? `. It also names: ${x.time_limits.map((t) => `“${t}”`).join(", ")}` : ""),
+      ...partsOf(x.rest, 0), x.rest_more ? h("p.muted.small", `${x.label} may go on after this. Open the whole provision to check.`) : null) : null].filter(Boolean);
 }
 const goesOn = (g) => [h("strong", `${g.label} goes on after these words. `), h("a", { href: g.link, onclick: (ev) => ev.stopPropagation() }, "Read all of it")];
 

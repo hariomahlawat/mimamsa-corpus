@@ -1,7 +1,9 @@
 // What a quoted passage leaves out. A passage is stored in pieces, so a quotation can stop in the middle of a sentence or before the
 // proviso, exception or time limit printed later in the same provision. This finds those words in the held page text: it finishes the
-// sentence, gives the rest of the provision when little is left, and otherwise names the later sentences that set conditions.
+// sentence, shows the later sentences that limit the rule within a fixed length, and gives the rest of the provision to be opened.
 // It adds words after a passage and never chooses, moves or removes one. Every part is an exact slice of one held page.
+// Words under the wrong provision's name are worse than words left out: a line that opens with any provision-like number ends the
+// provision, and a number out of order means the numbering was misread and nothing is added.
 using System.Text.RegularExpressions;
 using Mimamsa.Core.Generation;
 using Mimamsa.Core.Search;
@@ -10,40 +12,57 @@ namespace Mimamsa.Core.Statutes;
 
 /// An exact slice of one held page.
 public sealed record PagePart(int Page, int Start, int End, string Text);
-/// Completes: words that follow the quotation directly. Whole: with them the provision is shown to its end. Conditions: later sentences
-/// that set a condition, an exception or a time limit, each in one or more parts. NotShown: how many more there are. TimeLimits: as printed,
-/// from all the words left out, shown or not, but never from wording withheld from quotation. Cut: Completes stops inside a long sentence.
-public sealed record PassageEnd(IReadOnlyList<PagePart> Completes, bool Whole, IReadOnlyList<IReadOnlyList<PagePart>> Conditions, int NotShown, IReadOnlyList<string> TimeLimits, bool Cut = false);
+/// Completes: words that follow the quotation directly. Whole: with them the provision is shown to its end. Conditions: later sentences that
+/// limit the rule, in printed order. Rest: all that follows Completes, with RestMore when the provision may go on after it. TimeLimits: as
+/// printed in Rest and not already shown, never from wording withheld from quotation. Cut: Completes stops inside a long sentence.
+public sealed record PassageEnd(IReadOnlyList<PagePart> Completes, bool Whole, bool Cut, IReadOnlyList<IReadOnlyList<PagePart>> Conditions,
+                                IReadOnlyList<PagePart> Rest, bool RestMore, IReadOnlyList<string> TimeLimits);
 
 public static partial class PassageEnds
 {
-    /// The rest of a provision is given whole up to WholeChars; a broken sentence is finished within SentenceChars; later conditions share ConditionChars.
-    public const int WholeChars = 600, SentenceChars = 900, ConditionChars = 1500;
+    /// Characters shown with a passage: the end of its sentence, one later limit of up to LimitChars, and more only while all of them fit in
+    /// ShownChars. The rest is opened, up to RestChars.
+    public const int SentenceChars = 300, LimitChars = 500, ShownChars = 250, RestChars = 6000;
 
-    /// After a quotation from an Act, Rules or Regulations ending at `end` on `page`, inside provision `u`. Null when the provision ends there.
+    /// After a quotation from an Act, Rules or Regulations ending at `end` on `page`, inside provision `u`. Null when the provision ends there,
+    /// or when its numbering cannot be trusted.
     public static PassageEnd? OfProvision(DocumentRecord d, ProvisionUnit u, int page, int end)
     {
         if (!d.QuotingPermitted) return null;
         var seg = ProvisionDossier.Segmented(d);
-        var sp = seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage);
+        int k = seg.Provisions.ToList().FindIndex(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage);
         int at = seg.Global(page, end);
-        if (sp is null || at < sp.Start || at >= sp.NotesStart) return null;
+        if (k < 0 || at < seg.Provisions[k].Start || at >= seg.Provisions[k].NotesStart) return null;
+        var sp = seg.Provisions[k]; bool last = k + 1 == seg.Provisions.Count, ended = !last; int own = Leading(u.Number);
+        if (!last && Leading(seg.Provisions[k + 1].Number) is var after && after != own && after != own + 1) ended = false;
+        if (last && page != sp.StartPage) return null;      // nothing marks where the last provision ends: forms and other papers follow it
         var left = new Left();
         for (int i = 0; i < seg.PageNumbers.Count; i++)
         {
             int n = seg.PageNumbers[i], open = seg.PageOffsets[i];
+            if (last && n > page) break;
             if (!d.Pages.TryGetValue(n, out var pt)) continue;
             int a = Math.Max(at, open) - open, b = Math.Min(sp.NotesStart - open, pt.Text.Length);
             if (a >= b) continue;
             if (Footnote().Match(pt.Text, a, b - a) is { Success: true } f) b = f.Index;
             if (a == 0) a = PastHead(d, pt.Text);
-            // a later provision the splitter did not separate: its words are not this one's
-            bool other = NextNumber(pt.Text, a, b, u.Number) is { } x && (b = x) >= 0;
+            int stop = -1;
+            foreach (Match m in NumberLine().Matches(pt.Text))
+            {
+                if (m.Index < a || m.Index >= b) continue;
+                int x = int.Parse(m.Groups["n"].Value);
+                if (x >= 10 && x < own) return null;        // 45 before 16: the number read for this provision is wrong
+                stop = m.Index; ended = x == own + 1; break;
+            }
+            if (NewPaper().Match(pt.Text, a, b - a) is { Success: true } paper && (stop < 0 || paper.Index < stop)) (stop, ended) = (paper.Index, false);
+            if (stop >= 0) b = stop;
+            if (a < b && d.RestrictedPages.ContainsKey(n)) { ended = false; break; }
             if (a < b) left.Add(n, a, pt.Text[a..b]);
-            if (other) break;
+            if (stop >= 0) break;
         }
-        return Of(d, left, d.Pages[page].Text[..end]);
+        return Of(d, left, d.Pages[page].Text[..end], ended);
     }
+    static int Leading(string number) => int.TryParse(Regex.Match(number, @"^\d+").Value, out int n) ? n : -1;
 
     /// After a quotation from any other document: the end of a broken sentence, on the same page only. Null when none is broken or its end is not found.
     public static PassageEnd? OfSentence(DocumentRecord d, int page, int end)
@@ -51,10 +70,10 @@ public static partial class PassageEnds
         if (!d.QuotingPermitted || !d.Pages.TryGetValue(page, out var pt) || end >= pt.Text.Length || !Broken(pt.Text[..end])) return null;
         var left = new Left(); left.Add(page, end, pt.Text[end..]);
         int stop = SentenceEnd(left.Text, 0);
-        return stop < 0 || stop > SentenceChars || left.Parts(d, 0, stop) is not { Count: > 0 } p ? null : new(p, false, [], 0, []);
+        return stop < 0 || stop > SentenceChars || left.Parts(d, 0, stop) is not { Count: > 0 } p ? null : new(p, false, false, [], [], false, []);
     }
 
-    static PassageEnd? Of(DocumentRecord d, Left left, string before)
+    static PassageEnd? Of(DocumentRecord d, Left left, string before, bool ended)
     {
         string t = left.Text; int stop = t.Length;
         while (true)
@@ -66,26 +85,30 @@ public static partial class PassageEnds
         }
         t = t[..stop];
         if (t.Count(char.IsLetterOrDigit) <= 25) return null;
-        if (t.Length <= WholeChars) return left.Parts(d, 0, stop) is { Count: > 0 } all ? new(all, true, [], 0, []) : null;
+        if (ended && t.Length <= SentenceChars) return new(left.Parts(d, 0, stop), true, false, [], [], false, []);
         int from = 0; IReadOnlyList<PagePart> completes = []; bool cut = false;
         if (Broken(before))
         {
             int s = SentenceEnd(t, 0);
-            if (s < 0 || s > SentenceChars) (s, cut) = (t.LastIndexOf(';', Math.Min(t.Length, SentenceChars) - 1) + 1, true);   // a long list: its items that fit
-            if (s > 0 && left.Parts(d, 0, s) is { Count: > 0 } p) { completes = p; from = s; }
+            if (s < 0 || s > SentenceChars) (s, cut) = (t.LastIndexOfAny([';', ':'], Math.Min(t.Length, SentenceChars) - 1) + 1, true);   // a long list: its items that fit
+            if (s > 0) (completes, from) = (left.Parts(d, 0, s), s);
         }
-        var conditions = new List<IReadOnlyList<PagePart>>(); int used = 0, missed = 0; var limits = new List<string>();
-        foreach (var (a, b) in Sentences(t, from))
-        {
-            var words = t[a..b];
-            if (!ConditionWords().IsMatch(words) && !TimeLimit().IsMatch(words)) continue;
-            if (left.Parts(d, a, b) is not { Count: > 0 } p) { missed++; continue; }   // a page not for quotation: counted, never shown
-            foreach (Match m in TimeLimit().Matches(string.Join(' ', p.Select(x => d.QuoteText(x.Page, x.Text, x.Start))))) if (Regex.Replace(m.Value, @"\s+", " ") is var w && !limits.Contains(w, StringComparer.OrdinalIgnoreCase)) limits.Add(w);
-            if (used + (b - a) > ConditionChars) { missed++; continue; }
-            used += b - a; conditions.Add(p);
-        }
-        return completes.Count == 0 && conditions.Count == 0 && missed == 0 ? null : new(completes, false, conditions, missed, limits, cut && completes.Count > 0);
+        // provisos, exceptions, prohibitions and time limits before weaker wording, then the shortest; shown in printed order
+        var limits = Sentences(t, from).Where(x => Limits(t[x.A..x.B])).OrderBy(x => Strong(t[x.A..x.B]) ? 0 : 1).ThenBy(x => x.B - x.A).ToList();
+        var shown = new List<(int A, int B)>(); int used = 0; bool have = from > 0 && Strong(t[..from]);
+        foreach (var x in limits)
+            if (x.B - x.A <= LimitChars && (shown.Count == 0 && !have || from + used + (x.B - x.A) <= ShownChars)) { shown.Add(x); used += x.B - x.A; }
+        shown.Sort();
+        int close = t.Length;
+        if (close - from > RestChars) { close = t.LastIndexOfAny(['.', ';', ':'], from + RestChars - 1, RestChars) + 1; if (close <= from) close = from + RestChars; }
+        var rest = left.Parts(d, from, close); var named = new List<string>();
+        foreach (var x in Sentences(t, from).Where(x => !shown.Contains(x)))
+            foreach (Match m in TimeLimit().Matches(string.Join(' ', left.Parts(d, x.A, x.B).Select(p => d.QuoteText(p.Page, p.Text, p.Start)))))
+                if (Regex.Replace(m.Value, @"\s+", " ") is var w && !named.Contains(w, StringComparer.OrdinalIgnoreCase)) named.Add(w);
+        return new(completes, false, cut && completes.Count > 0, shown.Select(x => left.Parts(d, x.A, x.B)).ToList(), rest, !ended || close < t.Length, named);
     }
+    static bool Strong(string s) => StrongWords().IsMatch(s) || TimeLimit().IsMatch(s);
+    static bool Limits(string s) => Strong(s) || WeakWords().IsMatch(s);
 
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DocumentRecord, HashSet<string>> Heads = new();
     static IEnumerable<(int Start, int End, string Line)> Lines(string text)
@@ -101,13 +124,10 @@ public static partial class PassageEnds
         foreach (var (_, end, line) in Lines(text).Take(8)) { if (line.Length > 0 && !line.All(char.IsDigit) && !running.Contains(line)) break; at = end; }
         return at;
     }
-    /// Where a line opens with one of the next ten provision numbers. Numbered notes count from 1, so numbers below ten are left alone.
-    static int? NextNumber(string text, int from, int to, string own)
-    {
-        if (!int.TryParse(Regex.Match(own, @"^\d+").Value, out int n) || n < 10) return null;
-        return NumberLine().Matches(text).FirstOrDefault(m => m.Index >= from && m.Index < to && int.Parse(m.Groups["n"].Value) is var v && v > n && v <= n + 10)?.Index;
-    }
-    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}\.\s*(?:[A-Z(\[\u201c""]|\z)")] private static partial Regex NumberLine();
+    /// A line that opens with a number as a provision does; scans read the full stop as a comma, or put the heading on the next line.
+    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\z)")] private static partial Regex NumberLine();
+    /// The opening of another paper bound in the same file.
+    [GeneratedRegex(@"(?m)^[ \t]*(?:GOVERNMENT OF INDIA|MINISTRY OF|ANNEXURE|APPENDIX|(?:THE )?(?:[A-Z]+ )?SCHEDULE|FORMS?\b|To[ \t]*,?[ \t]*\r?$|Copy to)")] private static partial Regex NewPaper();
 
     /// The words left out, page after page, with the way back to each page.
     sealed class Left
@@ -120,7 +140,6 @@ public static partial class PassageEnds
             if (_b.Length > 0) _b.Append('\n');
             _from.Add((_b.Length, page, start, text.Length)); _b.Append(text);
         }
-        /// Empty when any page may not be quoted: part of a condition would mislead.
         public IReadOnlyList<PagePart> Parts(DocumentRecord d, int a, int b)
         {
             var r = new List<PagePart>();
@@ -132,7 +151,6 @@ public static partial class PassageEnds
                 while (s < e && char.IsWhiteSpace(text[s])) s++;
                 while (e > s && char.IsWhiteSpace(text[e - 1])) e--;
                 if (s >= e) continue;
-                if (d.RestrictedPages.ContainsKey(x.Page)) return [];
                 r.Add(new(x.Page, s, e, text[s..e]));
             }
             return r;
@@ -169,8 +187,9 @@ public static partial class PassageEnds
     }
 
     /// The words of legal drafting that limit a rule. General on purpose: a sentence these miss is still behind the link to the whole provision.
-    [GeneratedRegex(@"\bprovided\s+(?:that|further|also|always)\b|\bprovided,\s+however\b|\bexcept(?:ion|ing)?\b|\bunless\b|\bnotwithstanding\b|\bsubject\s+to\s+(?:the\s+(?:provisions|condition|approval|sanction|prior)|such|any|sub-|section|rule|para)|\b(?:shall|will|may)\s+not\b|\bonly\s+(?:if|when|after|with|where)\b|\bno\s+(?:person|officer|appeal|such|suit|trial|court|sentence|order)\b|\bnot\s+(?:later|earlier|less|more)\s+than\b|\bin\s+(?:computing|reckoning|calculating)\b|\bexclud(?:e|ed|es|ing)\b|\bshall\s+be\s+(?:disregarded|deemed)\b|\bsave\s+(?:as|in|that|where)\b|\botherwise\s+than\b|\bif\s+(?:he|she|it|they|the|any|such|no)\b", RegexOptions.IgnoreCase)]
-    private static partial Regex ConditionWords();
+    [GeneratedRegex(@"\bprovided\s+(?:that|further|also|always)\b|\bprovided,\s+however\b|\bexcept(?:ion|ing)?\b|\bunless\b|\bnotwithstanding\b|\bsubject\s+to\s+(?:the\s+(?:provisions|condition|approval|sanction|prior)|such|any|sub-|section|rule|para)|\b(?:shall|will|may)\s+not\b|\bonly\s+(?:if|when|after|with|where)\b|\bno\s+(?:person|officer|appeal|such|suit|trial|court|sentence|order)\b|\bnot\s+(?:later|earlier|less|more)\s+than\b", RegexOptions.IgnoreCase)]
+    private static partial Regex StrongWords();
+    [GeneratedRegex(@"\bin\s+(?:computing|reckoning|calculating)\b|\bexclud(?:e|ed|es|ing)\b|\bshall\s+be\s+(?:disregarded|deemed)\b|\bsave\s+(?:as|in|that|where)\b|\botherwise\s+than\b|\bif\s+(?:he|she|it|they|the|no)\b", RegexOptions.IgnoreCase)] private static partial Regex WeakWords();
     [GeneratedRegex(@"\b(?:within|beyond|up\s*to|at\s+least|not\s+(?:later|earlier|less|more)\s+than|after\s+(?:the\s+)?expir(?:y|ation)\s+of|before\s+the\s+expir(?:y|ation)\s+of|exceed(?:s|ing)?|for\s+a\s+period\s+of)\s+(?:a\s+(?:period|term)\s+of\s+)?(?:[\w()-]+\s+){1,5}?(?:hours?|days?|weeks?|months?|years?)\b", RegexOptions.IgnoreCase)]
     private static partial Regex TimeLimit();
     [GeneratedRegex(@"(?m)^[ \t]*(?:\(\d{1,2}[A-Z]?\)|Provided\b|Explanation\b|Exceptions?\b|Illustrations?\b|Note\b)")] private static partial Regex Opens();
