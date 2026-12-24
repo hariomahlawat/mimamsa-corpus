@@ -145,3 +145,25 @@ Critical words, of 44: visible 4, in the fold 27, missing 13.
 **The word list.** Opus says my list counts some words that are not limits ("subject to this Act") and misses some that are. That is fair: it was described as rough when registered. I keep it unchanged for this measure, so that the runs can be compared.
 
 **Step 2 started** on the 40 development cases: 381 main passages, 111 changed, 132 added texts. Tools match the registered fingerprints. No judgement had been seen when this was written.
+
+## Step 2 result (2d74eeb8), 24 December: NOT MET on all three marks
+111 changed passages on the 40 development cases, each read with and without the added words; 132 added texts read alone. Two AI readers, unaware of the version. AI judgement, not legal review.
+
+| Pass mark | Without | With | |
+| --- | --- | --- | --- |
+| 1. Passages misleading for want of a limit: at least halved | 3 | 4 | **NOT MET** |
+| 2. No passage newly misleading to both readers | | 3 | **NOT MET** |
+| 3. At least half of the added texts bear on the facts | | 15 of 132 (11%) | **NOT MET** |
+
+Misleading for any reason, both readers: 3 without, 5 with. The readers agreed on 220 of 222 passages and 127 of 132 added texts.
+
+**The three newly misleading passages**
+- Regulation 392: "in all other cases" no leave, without the exception printed before it. Opus had warned of this kind; the readers were not told.
+- The regulation on plural marriage: more of the law is shown, but not the bar on trial that decides the case.
+- The 2008 Entitlement Rules: a rule is shown more fully, without a word that the 2023 Rules replaced them.
+
+**One real gain:** a passage on who constitutes a summary court-martial no longer misleads, because the requirement of two others attending is now shown.
+
+**Why it fails.** The rule picks sentences by their drafting words. It cannot know which limit matters to the officer's case, and a limit lifted out of its place can be worse than a missing one. Showing more by word choice will not cure that, so I advise against further tuning.
+
+**What may still be kept.** The fold with the whole remainder makes no choice. In step 1 it put 27 of the 44 cut-off critical word groups one click away. Printing nothing extra outright avoids the harm found here. It would not meet mark 3 of step 1, so it is not this repair passing: it needs its own marks, registered before it is built. Not tested: whether officers open it.
