@@ -33,6 +33,9 @@ public sealed class AppServices
     /// Mimamsa:Research:Surface:Enabled is "true"; process-wide and immutable (shared by every generation's services).
     public ResearchSurface? Research { get; init; }
 
+    /// Contract 2.2: the product parts of the served release (its register, research profile and provision vectors). Activation only.
+    public ReleaseProduct Product { get; init; } = ReleaseProduct.None;
+
     /// C16 B06 response boundary (CP-1): set ONLY when Mimamsa:Activation:Enabled is on. True when the CURRENT signed
     /// exclusion state (re-read per call, never the state at pin time) excludes the copy, or cannot be read (fail
     /// closed). Null by default, so default behaviour is unchanged.

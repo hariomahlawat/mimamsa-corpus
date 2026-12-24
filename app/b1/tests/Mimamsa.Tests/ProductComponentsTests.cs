@@ -172,6 +172,23 @@ public sealed class ProductComponentsTests : IDisposable
     }
 
     [Fact]
+    public void AModelThatCannotBeOpenedOrRunCostsTheSearchByMeaningNotTheRelease()
+    {
+        // the model runtime's own exception type, which Mimamsa.Core does not know (Codex, PR 195)
+        var real = Assert.ThrowsAny<Exception>(() => { using var s = new Microsoft.ML.OnnxRuntime.InferenceSession(B("not a model")); });
+        Assert.IsType<Microsoft.ML.OnnxRuntime.OnnxRuntimeException>(real);
+        var log = new List<string>();
+        Assert.Null(Mimamsa.Core.Install.InstallCli.OpenMeaningModel((_, _) => throw real, "model", S3b.ModelA, log.Add));
+        Assert.Contains("OnnxRuntimeException", Assert.Single(log));
+        Assert.NotNull(Mimamsa.Core.Install.InstallCli.OpenMeaningModel((_, _) => Emb(), "model", S3b.ModelA, log.Add));
+        var broken = Emb(); broken.Throws = real;
+        var ev = Meaning(broken);
+        Assert.Equal("FAIL", ev.Checks[VectorPackVerifier.Spot]);
+        Assert.False(ev.Verified(VectorPackVerifier.Required));
+        Assert.Contains(ev.Issues, i => i.Contains("could not embed a sampled text"));
+    }
+
+    [Fact]
     public void MeaningVectorsOfAnotherLibraryModelOrMethodAreNotUsed()
     {
         string Bad(ComponentEvidence e) { Assert.False(e.Verified(VectorPackVerifier.Required)); return string.Join("; ", e.Issues); }

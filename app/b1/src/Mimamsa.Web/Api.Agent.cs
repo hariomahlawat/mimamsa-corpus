@@ -98,20 +98,20 @@ public static partial class Api
         if (e.Applicability is not (1 or 2)) return null;
         lock (_applicabilityLock) return _applicability ??= Mimamsa.Core.Search.Applicability.Load(e.ScopeTable, e.RankTerms);
     }
-    // PREREG_A3 (dev only): provision-fact notes, loaded once per process
-    static Mimamsa.Core.Search.ProvisionFacts? _facts;
-    static Mimamsa.Core.Search.ProvisionFacts? FactsOf(AgentExperiment e)
+    // PREREG_A3: provision-fact notes, loaded once per table file (2.2: each release has its own)
+    static readonly Dictionary<(string, int), Mimamsa.Core.Search.ProvisionFacts> _facts = new();
+    public static Mimamsa.Core.Search.ProvisionFacts? FactsOf(AgentExperiment e)
     {
         if (e.Applicability is not (3 or 4 or 5)) return null;
-        lock (_applicabilityLock) return _facts ??= Mimamsa.Core.Search.ProvisionFacts.Load(e.FactsTable, e.Applicability >= 4, headingAware: e.Applicability == 5);
+        lock (_applicabilityLock) return _facts.TryGetValue((e.FactsTable, e.Applicability), out var f) ? f : _facts[(e.FactsTable, e.Applicability)] = Mimamsa.Core.Search.ProvisionFacts.Load(e.FactsTable, e.Applicability >= 4, headingAware: e.Applicability == 5);
     }
 
-    // PREREG_RL (dev only): the remedy-lane table, loaded once per process
-    static Mimamsa.Core.Search.RemedyLane? _remedy;
-    static Mimamsa.Core.Search.RemedyLane? RemedyOf(AgentExperiment e)
+    // PREREG_RL: the remedy-lane table, loaded once per table file (2.2: each release has its own)
+    static readonly Dictionary<string, Mimamsa.Core.Search.RemedyLane> _remedy = new(StringComparer.Ordinal);
+    public static Mimamsa.Core.Search.RemedyLane? RemedyOf(AgentExperiment e)
     {
         if (e.RemedyTable.Length == 0) return null;
-        lock (_applicabilityLock) return _remedy ??= Mimamsa.Core.Search.RemedyLane.Load(e.RemedyTable);
+        lock (_applicabilityLock) return _remedy.TryGetValue(e.RemedyTable, out var r) ? r : _remedy[e.RemedyTable] = Mimamsa.Core.Search.RemedyLane.Load(e.RemedyTable);
     }
     static Mimamsa.Core.Search.RemedyLane? _implement;
     static Mimamsa.Core.Search.RemedyLane? ImplementOf(AgentExperiment e)
@@ -206,13 +206,14 @@ public static partial class Api
             Stage("queued", 0);
             try {
             var q = b?["question"] is JsonValue qv && qv.TryGetValue<string>(out var qs) ? qs.Trim() : "";
-            int qmax = host.Experiment.QuestionMax;   // N1 (dev only): 1000 unless raised
+            var exp = s.Product.Research ?? host.Experiment;   // 2.2: the served release's evaluated profile
+            int qmax = exp.QuestionMax;   // N1 (dev only): 1000 unless raised
             if (q.Length < 3 || q.Length > qmax) return Json(new { error = qmax == 1000 ? "question must be 3 to 1000 characters" : $"question must be 3 to {qmax:N0} characters" }, 400);
             var ix = s.Search.Index;
             var notQuotable = new UnquotedInstruments();
             var candTrace = CandidateLog.Path is null ? null : new List<object>();   // D1 diagnostic (development only)
             // exact provision-level measurement (development only, candidate log on): the provision units a passage lies in
-            var unitPix = candTrace is null && host.Experiment.ClarifyTable.Length + host.Experiment.PresupposesTable.Length + host.Experiment.FactsTable.Length == 0 ? null : ProvisionsOf(s);
+            var unitPix = candTrace is null && exp.ClarifyTable.Length + exp.PresupposesTable.Length + exp.FactsTable.Length == 0 ? null : ProvisionsOf(s);
             string[]? UnitsOf(string docId, int page, int charStart) => unitPix?.UnitsAt(docId, page, charStart).Select(u => u.Id).ToArray();
             // a shown item's start is its quotation's offset on the page: find the passage that holds it, then that passage's units
             string[]? UnitsOfSpan(string docId, int page, int at)
@@ -263,7 +264,7 @@ public static partial class Api
                     return pis.Select(pi => ix.Passages[pi]).ToList();
                 }
                 if (!searched.Contains(query)) searched.Add(query);
-                if (host.Experiment.OwnProvision == 1)
+                if (exp.OwnProvision == 1)
                     foreach (var line in s.Search.AgentLaneTrace ?? [])
                     { var id = line.Split('|')[0]; (laneFound.TryGetValue(id, out var by) ? by : laneFound[id] = new(StringComparer.Ordinal)).Add(query); }
                 if (s.Search.AgentAgreeOut is { Count: > 0 } agOut)   // PREREG_AG: read here, before the diagnostic call below adds its own
@@ -338,21 +339,21 @@ public static partial class Api
             };
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
-            var agent = new ResearchAgent((x, k) => Retrieve(x, k), Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, host.Experiment.ReserveJudgments, host.Experiment.Pool) with { ClauseCap = host.Experiment.ClauseCap, MaxQuestionChars = host.Experiment.QuestionMax, QuestionSplitAbove = host.Experiment.QuestionSplit,
-                ClauseStatutes = host.Experiment.ClauseCap == 0 && host.Experiment.ClauseFusion == 0 ? null : c => Retrieve(c, 8, c).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations").ToList(),
-                AskStatutes = host.Experiment.AskFirst != 2 ? null : c => Retrieve(c, 8, c, ownLookup: true).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations").ToList(),
-                AskSupport = host.Experiment.OwnProvision == 1 && ProvisionsOf(s) is { } aspix ? p => aspix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, (laneFound.GetValueOrDefault(u.Id)?.Count ?? 0) + (askFound.GetValueOrDefault(u.Id)?.Count ?? 0))).ToList() : null,
-                RemedyPassages = RemedyOf(host.Experiment) is { } rl && ProvisionsOf(s) is { } rpix ? LaneOf(rl, rpix) : null,
-                ImplementingPassages = ImplementOf(host.Experiment) is { } il && ProvisionsOf(s) is { } ipix ? LaneOf(il, ipix) : null,
+            var agent = new ResearchAgent((x, k) => Retrieve(x, k), Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, exp.ReserveJudgments, exp.Pool) with { ClauseCap = exp.ClauseCap, MaxQuestionChars = exp.QuestionMax, QuestionSplitAbove = exp.QuestionSplit,
+                ClauseStatutes = exp.ClauseCap == 0 && exp.ClauseFusion == 0 ? null : c => Retrieve(c, 8, c).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations").ToList(),
+                AskStatutes = exp.AskFirst != 2 ? null : c => Retrieve(c, 8, c, ownLookup: true).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations").ToList(),
+                AskSupport = exp.OwnProvision == 1 && ProvisionsOf(s) is { } aspix ? p => aspix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, (laneFound.GetValueOrDefault(u.Id)?.Count ?? 0) + (askFound.GetValueOrDefault(u.Id)?.Count ?? 0))).ToList() : null,
+                RemedyPassages = RemedyOf(exp) is { } rl && ProvisionsOf(s) is { } rpix ? LaneOf(rl, rpix) : null,
+                ImplementingPassages = ImplementOf(exp) is { } il && ProvisionsOf(s) is { } ipix ? LaneOf(il, ipix) : null,
                 // PREREG_ILS: main list when a section bringing the rule in is among the first six results and was found in at least two ways.
                 // PREREG_ILS2: the rule itself must also rank among the Army Rules for one of the agent's searches; by neither measure = not shown.
-                ImplementingPlace = host.Experiment.IlSplit > 0 && ImplementOf(host.Experiment) is { } ils && ProvisionsOf(s) is { } ilspix ? Placer(ils, ilspix, host.Experiment.IlSplit, host.Experiment.IlRank, null) : null,
+                ImplementingPlace = exp.IlSplit > 0 && ImplementOf(exp) is { } ils && ProvisionsOf(s) is { } ilspix ? Placer(ils, ilspix, exp.IlSplit, exp.IlRank, null) : null,
                 // PREREG_RMS: the same test for a remedy provision, ranked among the Army Act, Army Rules and AFT Act together
-                RemedyPlace = host.Experiment.RemSplit > 0 && RemedyOf(host.Experiment) is { } rms && ProvisionsOf(s) is { } rmspix
-                    ? Placer(rms, rmspix, host.Experiment.RemSplit, host.Experiment.RemRank, ["act-army-1950", "rules-army-rules-1954", "act-armed-forces-tribunal-2007"]) : null,
-                DisposalPassages = DisposalOf(host.Experiment) is { } dl && ProvisionsOf(s) is { } dpix ? LaneOf(dl, dpix) : null,
+                RemedyPlace = exp.RemSplit > 0 && RemedyOf(exp) is { } rms && ProvisionsOf(s) is { } rmspix
+                    ? Placer(rms, rmspix, exp.RemSplit, exp.RemRank, ["act-army-1950", "rules-army-rules-1954", "act-armed-forces-tribunal-2007"]) : null,
+                DisposalPassages = DisposalOf(exp) is { } dl && ProvisionsOf(s) is { } dpix ? LaneOf(dl, dpix) : null,
                 // PREREG_IL_X: IX2 quotes an appended Army Rule's exception or proviso; IX3 also brings the Army Act section it names
-                RefTargets = host.Experiment.Xr > 0 && RefsOf(host.Experiment) is { } rt && ProvisionsOf(s) is { } rtpix ? shown =>
+                RefTargets = exp.Xr > 0 && RefsOf(exp) is { } rt && ProvisionsOf(s) is { } rtpix ? shown =>
                 {
                     var shownUnits = shown.SelectMany(p => rtpix.UnitsAt(p.DocId, p.Page, p.CharStart)).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
                     var byId = rtpix.Units.Select((u, i) => (u, i)).ToDictionary(x => x.u.Id, x => x.u, StringComparer.Ordinal);
@@ -360,58 +361,58 @@ public static partial class Api
                     foreach (var su in shown.SelectMany(p => rtpix.UnitsAt(p.DocId, p.Page, p.CharStart)).Select(u => u.Id).Distinct())
                         foreach (var e in rt.GetValueOrDefault(su) ?? [])
                             if (!shownUnits.Contains(e.Target) && byId.TryGetValue(e.Target, out var tu) && !tu.Omitted && tu.Passages.Count > 0 && Doc(tu.DocId) is not null)
-                            { if ((host.Experiment.Xr & 2) == 0 || outp.Count >= 2) continue; var tp = ix.Passages[tu.FirstPassage];
-                              if ((host.Experiment.Xr & 4) != 0 && rtpix.UnitsAt(tp.DocId, tp.Page, tp.CharStart).Any(x => shownUnits.Contains(x.Id))) continue;   // XRc2: the passage also holds a shown provision
+                            { if ((exp.Xr & 2) == 0 || outp.Count >= 2) continue; var tp = ix.Passages[tu.FirstPassage];
+                              if ((exp.Xr & 4) != 0 && rtpix.UnitsAt(tp.DocId, tp.Page, tp.CharStart).Any(x => shownUnits.Contains(x.Id))) continue;   // XRc2: the passage also holds a shown provision
                               bool Held(Mimamsa.Core.Search.ProvisionUnit cu) { if (cu.Omitted || cu.Passages.Count == 0 || Doc(cu.DocId) is null) return false;
-                                  var cp = ix.Passages[cu.FirstPassage]; return (host.Experiment.Xr & 4) == 0 || !rtpix.UnitsAt(cp.DocId, cp.Page, cp.CharStart).Any(x => shownUnits.Contains(x.Id)); }
+                                  var cp = ix.Passages[cu.FirstPassage]; return (exp.Xr & 4) == 0 || !rtpix.UnitsAt(cp.DocId, cp.Page, cp.CharStart).Any(x => shownUnits.Contains(x.Id)); }
                               // XRc2 (bit 8): the carried provision's own exception/proviso/limitation targets, held and not shown, come with it within the cap; else it is not carried
-                              var chain = (host.Experiment.Xr & 8) == 0 ? [] : (rt.GetValueOrDefault(tu.Id) ?? []).Where(c => c.Target != tu.Id && c.Target != e.Target && !shownUnits.Contains(c.Target)
+                              var chain = (exp.Xr & 8) == 0 ? [] : (rt.GetValueOrDefault(tu.Id) ?? []).Where(c => c.Target != tu.Id && c.Target != e.Target && !shownUnits.Contains(c.Target)
                                   && byId.TryGetValue(c.Target, out var cu) && Held(cu)).GroupBy(c => c.Target).Select(g => g.First()).ToList();
-                              if ((host.Experiment.Xr & 8) != 0 && outp.Count + 1 + chain.Count > 2) continue;
+                              if ((exp.Xr & 8) != 0 && outp.Count + 1 + chain.Count > 2) continue;
                               outp.Add((ix.Passages[tu.FirstPassage], "")); refAdded[ix.Passages[tu.FirstPassage]] = (UnitLabel(byId[su]), e.Class, e.Cue); shownUnits.Add(e.Target);
                               foreach (var c in chain) { var cp = ix.Passages[byId[c.Target].FirstPassage]; outp.Add((cp, "")); refAdded[cp] = (UnitLabel(tu), c.Class, c.Cue); shownUnits.Add(c.Target); } }
                     refShown = shownUnits;
-                    return (host.Experiment.Xr & 2) != 0 ? outp : [];   // XR note-only: the shown set is still recorded for the note
+                    return (exp.Xr & 2) != 0 ? outp : [];   // XR note-only: the shown set is still recorded for the note
                 } : null,
-                LaneNote = (host.Experiment.Xr & 1) != 0 && RefsOf(host.Experiment) is { } rn && ProvisionsOf(s) is { } rnpix ? p =>
+                LaneNote = (exp.Xr & 1) != 0 && RefsOf(exp) is { } rn && ProvisionsOf(s) is { } rnpix ? p =>
                 {   // PREREG_XR SG1b: an added item whose exception/proviso/limitation names a provision not shown; XR1: why a target was added
                     if (refAdded.TryGetValue(p, out var why)) return $"Added because {why.Label} refers to it in {(why.Class == "limitation" ? "a \u201csubject to\u201d or \u201cnotwithstanding\u201d clause" : "an " + why.Class)}: \u201c{why.Cue}\u201d.";
                     var notes = rnpix.UnitsAt(p.DocId, p.Page, p.CharStart).SelectMany(u => (rn.GetValueOrDefault(u.Id) ?? []).Select(e => (u, e)))
                         .Where(x => refShown is null || !refShown.Contains(x.e.Target)).Select(x => $"Its {(x.e.Class == "limitation" ? "\u201csubject to\u201d or \u201cnotwithstanding\u201d clause" : x.e.Class)} refers to {(rnpix.Units.FirstOrDefault(v => v.Id == x.e.Target) is { } tv ? UnitLabel(tv) : x.e.Target)}, which is not shown; read them together before relying on it: \u201c{x.e.Cue}\u201d.").Distinct().ToList();
                     return notes.Count > 0 ? string.Join(" ", notes) : null;
-                } : host.Experiment.ImplementKinds >= 2 && ImplementOf(host.Experiment) is { Exceptions.Count: > 0 } xl && ProvisionsOf(s) is { } xpix ? p =>
+                } : exp.ImplementKinds >= 2 && ImplementOf(exp) is { Exceptions.Count: > 0 } xl && ProvisionsOf(s) is { } xpix ? p =>
                     xpix.UnitsAt(p.DocId, p.Page, p.CharStart).FirstOrDefault(u => u.DocId == "rules-army-rules-1954" && xl.Exceptions.ContainsKey(u.Number)) is { } ru
                         ? string.Join(" ", xl.Exceptions[ru.Number].Select(c => $"This rule has an exception or proviso: \u201c{c.Clause}\u201d")) : null : null,
-                ExceptionTargets = host.Experiment.ImplementKinds >= 3 && ImplementOf(host.Experiment) is { Exceptions.Count: > 0 } tl && ProvisionsOf(s) is { } tpix ? added =>
+                ExceptionTargets = exp.ImplementKinds >= 3 && ImplementOf(exp) is { Exceptions.Count: > 0 } tl && ProvisionsOf(s) is { } tpix ? added =>
                     added.SelectMany(p => tpix.UnitsAt(p.DocId, p.Page, p.CharStart)).Where(u => u.DocId == "rules-army-rules-1954" && tl.Exceptions.ContainsKey(u.Number))
                          .SelectMany(u => tl.Exceptions[u.Number]).Select(c => tpix.Units.FirstOrDefault(v => v.DocId == "act-army-1950" && v.Number == c.Section && !v.Omitted))
                          .OfType<Mimamsa.Core.Search.ProvisionUnit>().Select(v => ix.Passages[v.FirstPassage]).Where(rp => Doc(rp.DocId) is not null)
                          .Select(rp => (rp, "")).ToList() : null,
                 // PREREG_REL: printed cross-reference neighbours of the lane's lead provisions, best score first, excluding shown units
                 // PREREG_B1: added searches in legal terms; the original searches and their results are untouched
-                VocabPassages = host.Experiment.VocabAdd > 0 && ProvisionsOf(s) is { } vpix ? shown =>
+                VocabPassages = exp.VocabAdd > 0 && ProvisionsOf(s) is { } vpix ? shown =>
                 {
-                    var terms = ((host.Experiment.VocabAdd & 1) != 0 ? _glossary.Value.Match(q).Terms : [])
-                        .Concat((host.Experiment.VocabAdd & 2) != 0 ? Mimamsa.Hybrid.ProvisionMeaning.AbbreviationsSpelt(q) : []).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                    var terms = ((exp.VocabAdd & 1) != 0 ? _glossary.Value.Match(q).Terms : [])
+                        .Concat((exp.VocabAdd & 2) != 0 ? Mimamsa.Hybrid.ProvisionMeaning.AbbreviationsSpelt(q) : []).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
                     if (terms.Count == 0) return [];
                     var shownUnits = shown.SelectMany(p => vpix.UnitsAt(p.DocId, p.Page, p.CharStart)).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
                     var aq = string.Join(" ", terms);
-                    bool b1g2 = (host.Experiment.VocabAdd & 4) != 0;   // PREREG_B1g2: the main list's S-D2 order (question service from the question) before the cap
+                    bool b1g2 = (exp.VocabAdd & 4) != 0;   // PREREG_B1g2: the main list's S-D2 order (question service from the question) before the cap
                     var got = Retrieve(aq, 8, aq).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations")
                         .Where(p => !vpix.UnitsAt(p.DocId, p.Page, p.CharStart).Any(u => shownUnits.Contains(u.Id))).ToList();
-                    if (b1g2 && host.Experiment.ServiceDemote == 1)
+                    if (b1g2 && exp.ServiceDemote == 1)
                     {
-                        var qs = (host.Experiment.ServiceNamed == 1 ? s.Search.NamedQuestionService(q) : s.Search.QuestionService(q));
+                        var qs = (exp.ServiceNamed == 1 ? s.Search.NamedQuestionService(q) : s.Search.QuestionService(q));
                         if (qs == "army") got = got.OrderBy(p => s.Search.DocService(p.DocId) is { } sv && sv != "army" ? 1 : 0).ToList();
                     }
                     return got.Select(p => (p, "")).ToList();
                 } : null,
                 // PREREG_A1: RT1 neighbours of the lane's lead provisions (best rank <= 5 over all queries); Rel 3: exception, proviso,
                 // limitation and operative edges; Rel 4: exception, proviso and limitation only. Score: sum over seeds of 1/rank.
-                RelatedPassages = host.Experiment.Rel >= 3 && RtAllOf(host.Experiment) is { } rta && ProvisionsOf(s) is { } a1pix ? shown =>
+                RelatedPassages = exp.Rel >= 3 && RtAllOf(exp) is { } rta && ProvisionsOf(s) is { } a1pix ? shown =>
                 {
                     var shownUnits = shown.SelectMany(p => a1pix.UnitsAt(p.DocId, p.Page, p.CharStart)).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
-                    var ok = host.Experiment.Rel == 3 ? new[] { "exception", "proviso", "limitation", "operative" } : new[] { "exception", "proviso", "limitation" };
+                    var ok = exp.Rel == 3 ? new[] { "exception", "proviso", "limitation", "operative" } : new[] { "exception", "proviso", "limitation" };
                     var byId = a1pix.Units.ToDictionary(u => u.Id, StringComparer.Ordinal);
                     var sc = new Dictionary<string, double>(StringComparer.Ordinal);
                     foreach (var c in carried.Values.Where(c => c.Rank <= 5))
@@ -421,7 +422,7 @@ public static partial class Api
                     return sc.OrderByDescending(x => x.Value).ThenBy(x => x.Key, StringComparer.Ordinal)
                         .Where(x => byId.TryGetValue(x.Key, out var u) && !u.Omitted && u.Passages.Count > 0 && Doc(u.DocId) is not null)
                         .Select(x => (ix.Passages[byId[x.Key].FirstPassage], "")).ToList();
-                } : host.Experiment.Rel is 1 or 2 && ProvisionsOf(s) is { } relPix ? shown =>
+                } : exp.Rel is 1 or 2 && ProvisionsOf(s) is { } relPix ? shown =>
                 {
                     var shownUnits = shown.SelectMany(p => relPix.UnitsAt(p.DocId, p.Page, p.CharStart)).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
                     return relatedTo.Values.OrderByDescending(c => c.Score).ThenBy(c => c.Order)
@@ -429,7 +430,7 @@ public static partial class Api
                         .Select(c => (c.Passage, "")).ToList();
                 } : null,
                 // PREREG_LC: lane passages received but not shown, best rank first, excluding units a shown passage belongs to
-                CarryPassages = host.Experiment.Carry > 0 && ProvisionsOf(s) is { } cpix ? shown =>
+                CarryPassages = exp.Carry > 0 && ProvisionsOf(s) is { } cpix ? shown =>
                 {
                     var shownUnits = shown.SelectMany(p => cpix.UnitsAt(p.DocId, p.Page, p.CharStart)).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
                     return carried.Values.OrderBy(c => c.Rank).ThenBy(c => c.Order)
@@ -437,31 +438,31 @@ public static partial class Api
                         .Select(c => (c.Passage, "")).ToList();
                 } : null,
                 // PREREG_AG: provisions found independently by separate searches or methods, not shown; most agreement first
-                AgreePassages = host.Experiment.Agree > 0 && ProvisionsOf(s) is { } agix ? shown =>
+                AgreePassages = exp.Agree > 0 && ProvisionsOf(s) is { } agix ? shown =>
                 {
                     var shownUnits = shown.SelectMany(p => agix.UnitsAt(p.DocId, p.Page, p.CharStart)).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
-                    bool army = (host.Experiment.ServiceNamed == 1 ? s.Search.NamedQuestionService(q) : s.Search.QuestionService(q)).Equals("army", StringComparison.OrdinalIgnoreCase);
-                    return Mimamsa.Core.Search.ProvisionAgreement.Select(agreed, host.Experiment.Agree)
+                    bool army = (exp.ServiceNamed == 1 ? s.Search.NamedQuestionService(q) : s.Search.QuestionService(q)).Equals("army", StringComparison.OrdinalIgnoreCase);
+                    return Mimamsa.Core.Search.ProvisionAgreement.Select(agreed, exp.Agree)
                         .Where(u => !u.Omitted && u.Passages.Count > 0 && !shownUnits.Contains(u.Id) && Doc(u.DocId) is not null)
                         .Where(u => !army || s.Search.DocService(u.DocId) is not { } sv || sv.Equals("army", StringComparison.OrdinalIgnoreCase))
                         .Select(u => (Chosen(ix.Passages[u.FirstPassage], u.Number), "")).ToList();
                 } : null,
-                LaneNumber = host.Experiment.LaneStart > 0 ? p => laneNumbers.GetValueOrDefault(p) : null, RemedyFurther = host.Experiment.LaneStart == 2, RemedyLinks = host.Experiment.LaneStart == 3, NextPage = host.Experiment.NextPage == 1,
-                Support = host.Experiment.OwnProvision == 1 && ProvisionsOf(s) is { } spix
+                LaneNumber = exp.LaneStart > 0 ? p => laneNumbers.GetValueOrDefault(p) : null, RemedyFurther = exp.LaneStart == 2, RemedyLinks = exp.LaneStart == 3, NextPage = exp.NextPage == 1,
+                Support = exp.OwnProvision == 1 && ProvisionsOf(s) is { } spix
                     ? p => laneFound.Count == 0 ? [] : spix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, laneFound.GetValueOrDefault(u.Id)?.Count ?? 0)).ToList() : null,
-                Openings = host.Experiment.Opening == 1 && ProvisionsOf(s) is { } opix
+                Openings = exp.Opening == 1 && ProvisionsOf(s) is { } opix
                     ? p => opix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, u.Heading, u.StartPage)).ToList() : null,
-                AskFirst = host.Experiment.AskFirst == 1, AskSwap = host.Experiment.AskFirst == 2, LaneAppend = host.Experiment.LaneAppend == 1, FurtherLanes = host.Experiment.Further == 1,
-                ServiceNote = host.Experiment.ServiceNote == 1,
-                ServiceDemote = host.Experiment.ServiceDemote == 1, QuestionService = host.Experiment.ServiceNamed == 1 ? s.Search.NamedQuestionService : s.Search.QuestionService, DocService = s.Search.DocService,
-                ApplicabilityNote = ApplicabilityOf(host.Experiment) is { } appl && ProvisionsOf(s) is { } apix
+                AskFirst = exp.AskFirst == 1, AskSwap = exp.AskFirst == 2, LaneAppend = exp.LaneAppend == 1, FurtherLanes = exp.Further == 1,
+                ServiceNote = exp.ServiceNote == 1,
+                ServiceDemote = exp.ServiceDemote == 1, QuestionService = exp.ServiceNamed == 1 ? s.Search.NamedQuestionService : s.Search.QuestionService, DocService = s.Search.DocService,
+                ApplicabilityNote = ApplicabilityOf(exp) is { } appl && ProvisionsOf(s) is { } apix
                     ? (question, p) => appl.NoteFor(appl.PersonOf(question), p.DocId, apix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, ProvisionView.Label(u))).ToList())
-                    : FactsOf(host.Experiment) is { } facts && ProvisionsOf(s) is { } fpix
+                    : FactsOf(exp) is { } facts && ProvisionsOf(s) is { } fpix
                     ? (_, p) => facts.NoteFor(p.DocId, fpix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, ProvisionView.Label(u))).ToList(),
                                              facts.HeadingAware ? p.Text : null, facts.HeadingAware ? fpix.UnitsAt(p.DocId, p.Page, p.CharStart).ToDictionary(u => u.Number, u => u.Heading) : null)
                     : null,
-                ApplicabilityDemote = host.Experiment.Applicability == 2, ClauseFusion = host.Experiment.ClauseFusion,
-                ProvisionKey = (host.Experiment.ClauseFusion & 8) == 8 && ProvisionsOf(s) is { } kpix
+                ApplicabilityDemote = exp.Applicability == 2, ClauseFusion = exp.ClauseFusion,
+                ProvisionKey = (exp.ClauseFusion & 8) == 8 && ProvisionsOf(s) is { } kpix
                     ? p => p.DocId + "#p" + p.Page + "#" + string.Join(",", kpix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => u.Number))
                     : null }, served) { Progress = Stage };
             var rc = new RequestContext("r-" + Guid.NewGuid().ToString("N")[..20], p!.UserId, p.SessionId, OutputClass.ORIGINAL_SOURCE_RESEARCH);
@@ -531,7 +532,7 @@ public static partial class Api
                     rule_ranks = ruleLog.Count > 0 ? ruleLog : null,
                     further = further?.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, units = UnitsOfSpan(e.DocId, e.Page, e.Start) }).ToList() });
             // PREREG_PCA (dev only): what a further provision's own text presupposes; one note per unit, further provisions only
-            string[]? PresupposesOf(EvidenceItem e) => PresupposesNotes(host.Experiment) is not { } pn || further?.Contains(e) != true ? null
+            string[]? PresupposesOf(EvidenceItem e) => PresupposesNotes(exp) is not { } pn || further?.Contains(e) != true ? null
                 : (UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []) is not { Length: > 0 } un ? null
                 : un.Where(pn.ContainsKey).Select(u => (un.Length > 1 ? (u.Contains("#r") ? "Rule " : "Section ") + u[(u.IndexOf('#') + 2)..] + ": " : "") + pn[u]).ToArray() is { Length: > 0 } got ? got : null;
             // PREREG_RQ3b: the remedies held for the question's service, by their own printed headings; none already quoted
@@ -543,7 +544,7 @@ public static partial class Api
                     .OrderBy(u => u.DocId.StartsWith("act-army", StringComparison.Ordinal) ? 0 : 1).ThenBy(u => u.StartPage)
                     .Select(u => new { doc_id = u.DocId, title = u.DocTitle, kind = u.Kind, number = u.Number, heading = u.Heading, page = u.StartPage, link = $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.StartPage}" }).ToList();
             }
-            string? CoversOf(EvidenceItem e) => FactsOf(host.Experiment)?.CoversFor(e.DocId, (UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).Select(u => u[(u.IndexOf('#') + 2)..]).ToList(), (e.Opening is { } op1 ? op1.Text + "\n" : "") + e.Text + (e.Rest is { } re1 ? "\n" + re1.Text : ""));
+            string? CoversOf(EvidenceItem e) => FactsOf(exp)?.CoversFor(e.DocId, (UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).Select(u => u[(u.IndexOf('#') + 2)..]).ToList(), (e.Opening is { } op1 ? op1.Text + "\n" : "") + e.Text + (e.Rest is { } re1 ? "\n" + re1.Text : ""));
             // the sections a class line names, each opening at its own page
             object OthersNamed(string docId, string line) => System.Text.RegularExpressions.Regex.Matches(line, @"(?<w>Section|Rule)s? (?<n>\d+[A-Z]*(?:(?:, | and )\d+[A-Z]*)*)")
                 .SelectMany(m => m.Groups["n"].Value.Replace(" and ", ", ").Split(", ").Select(n => (Word: m.Groups["w"].Value, Number: n)))
@@ -597,10 +598,10 @@ public static partial class Api
                 abstained, model = ans.ModelId, synthesis_state = synthState, selected_by = ans.SelectedBy,
                 synthesis = synthesis.Select(x => new { text = x.Text, cites = x.Cites }), synthesis_dropped = ans.SynthesisDropped,
                 evidence = evidence.Select(EvidenceJson),
-                clarification = ClarificationOf(host.Experiment) is not { } clar || further is not { Count: > 0 } || abstained ? null
+                clarification = ClarificationOf(exp) is not { } clar || further is not { Count: > 0 } || abstained ? null
                     : clar.For(evidence.SelectMany(e => UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase), further.Select(e => (e.Ref, (IReadOnlyList<string>)(UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []))).ToList()) is not { } offer ? null
                     : new { id = offer.Id, question = offer.Question, choices = offer.Choices.Select(c => new { value = c.Value, label = c.Label }), placements = offer.Placements.ToDictionary(x => x.Key, x => new { promote = x.Value.Promote, withhold = x.Value.Withhold }) },
-                remedy_links = abstained || evidence.Count == 0 || host.Experiment.LaneStart != 3 || RemedyOf(host.Experiment) is not { } rll || ProvisionsOf(s) is not { } rlix ? null   // PREREG_RQ3b (dev only)
+                remedy_links = abstained || evidence.Count == 0 || exp.LaneStart != 3 || RemedyOf(exp) is not { } rll || ProvisionsOf(s) is not { } rlix ? null   // PREREG_RQ3b (dev only)
                     : RemedyLinksJson(rll, rlix, evidence.Concat(further ?? []).SelectMany(e => UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase)),
                 further_provisions = further?.Select(EvidenceJson),   // PREREG_FP (dev only): shown under a collapsed "Further provisions" heading
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
@@ -614,7 +615,7 @@ public static partial class Api
                 also_close = s.Search.AlsoClose(ans.Question, evidence.Select(e => (e.DocId, e.Page, e.Start, e.End))).Where(u => s.VisibleDocument(u.DocId) is not null)
                     .Select(u => new { doc_id = u.DocId, title = u.DocTitle, kind = u.Kind, number = u.Number, heading = u.Heading, page = u.StartPage, link = $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.StartPage}" }),
                 // L2 experiment (development only): counted apart from the evidence; quotable pages only
-                annexe = host.Experiment.Annexe == 0 ? null : s.Search.Annexe(evidence.Select(e => (e.DocId, e.Page, e.Start, e.End)).ToList())
+                annexe = exp.Annexe == 0 ? null : s.Search.Annexe(evidence.Select(e => (e.DocId, e.Page, e.Start, e.End)).ToList())
                     .Where(a => s.VisibleDocument(a.P.DocId) is { } ad && ad.QuotingPermitted && ad.AccessMarking is null && !s.BoundaryExcluded(ctx, ad.DocId, ad.CopySha)
                                 && s.Generation.Documents.GetValueOrDefault(a.P.DocId)?.RestrictedPages.GetValueOrDefault(a.P.Page) is null)
                     .Select(a => new { of = evidence[a.Shown].Ref, doc_id = a.P.DocId, number = a.Unit.Number, heading = a.Unit.Heading, page = a.P.Page, start = a.P.CharStart, end = a.P.CharEnd,

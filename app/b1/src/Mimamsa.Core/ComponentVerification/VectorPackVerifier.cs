@@ -310,7 +310,10 @@ public static class VectorPackVerifier
         foreach (var hex in chosen)
         {
             var k = byHex[hex];
-            var fresh = embedder.EmbedOne(inputs[k], maxTokens);
+            float[] fresh;
+            try { fresh = embedder.EmbedOne(inputs[k], maxTokens); }
+            catch (Exception e) when (e is not (OutOfMemoryException or OperationCanceledException))
+            { ev.Fail(Spot, $"the installed model could not embed a sampled text ({e.GetType().Name}: {e.Message})"); return; }
             var d = MaxAbsDifference(file.Read(k), fresh);
             worst = Math.Max(worst, d);
             if (!(d <= tol)) ok = false;

@@ -31,8 +31,10 @@ public sealed class HashEmbedder(string modelSha256, int dim = 8, double noise =
     public string? PassagePrefix { get; init; } = "passage: ";
     public int? QueryMaxTokens { get; init; } = 128;
     public int Calls;
+    public Exception? Throws;   // a model that opens and then cannot run
     public float[] EmbedOne(string input, int maxTokens)
     {
+        if (Throws is not null) throw Throws;
         Interlocked.Increment(ref Calls);
         var h = SHA256.HashData(Encoding.UTF8.GetBytes(modelSha256 + "|" + (pooling == "mean" ? "" : pooling + "|") + input));
         var v = new float[dim];

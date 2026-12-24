@@ -210,6 +210,8 @@ public static partial class Api
             return Json(new
             {
                 release = ReleaseDto(s), generation = g.GenerationId,
+                // 2.2: which register, research profile and vectors the served release brought (SHA-256), and whether search by meaning is on
+                product = s.Product.Digests.Count == 0 ? null : new { digests = s.Product.Digests, search_by_meaning = !s.Product.ShipsMeaning ? (bool?)null : s.Search.AgentMeaning is not null },
                 verified = new { documents = docs.Count(), derivatives = docs.Count(d => d.DerivativeId is not null),
                                  candidates = docs.Sum(d => d.Candidates.Count), originals_rehashed_ok = docs.Count(d => d.OriginalVerified) },
                 load_issues = g.LoadIssues, quarantine,

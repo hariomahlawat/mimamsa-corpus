@@ -43,12 +43,29 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
 
     /// Writes (or extends) a vector file for this index on a build machine, keeping vectors already in it, so one file can serve
     /// the current generation and the next. Returns the file's SHA-256, which a site pins (Meaning:VectorsSha256).
+    /// The int8 model's result depends on what a text is batched with. Vectors made one at a time (batch 1) can be reproduced by a site,
+    /// which re-embeds its sample singly (VECTOR_SPOT_REEMBED); vectors made in batches cannot. The evaluated candidate's were batched.
     public static string WriteVectors(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string path, int batch = 16, Action<string>? log = null)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         Embed(pi, emb, notes, path, keepOthers: true, "build", batch, log, ownsEmbedder: false);
         using var f = File.OpenRead(path);
         return Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(f));
+    }
+
+    /// The vectors of `from` that belong to this index's provision texts, written to `to` (contract 2.2: a release carries no others).
+    /// Nothing is embedded; a text without a vector is an error. Returns how many were left out and the new file's SHA-256.
+    public static (int LeftOut, string Sha256) CutVectors(ProvisionIndex pi, E5Embedder emb, IReadOnlyDictionary<string, string>? notes, string from, string to)
+    {
+        if (!File.Exists(from) || File.Exists(to)) throw new InvalidOperationException("the vector file to cut must exist and the new one must not");
+        var store = VectorStore.Load(from, emb.Dim);
+        if (store.LoadIssue is { } issue) throw new InvalidOperationException("vector file " + issue);
+        var keys = TextsFor(pi, emb, notes).Texts.Select(t => VectorStore.Key(emb.ModelSha256, MaxTokens, t)).ToHashSet();
+        int lacking = keys.Count(k => !store.TryGet(k, out _));
+        if (lacking > 0) throw new InvalidOperationException($"the vector file lacks {lacking} texts of this generation");
+        int all = store.Keys().Count();
+        store.Save(to, keys);
+        return (all - keys.Count, Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(to))));
     }
 
     /// For a site: never embeds provision text. The vector file must match its pinned SHA-256 and hold every text of this index;

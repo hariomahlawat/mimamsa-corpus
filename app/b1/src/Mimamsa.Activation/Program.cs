@@ -6,6 +6,8 @@
 using Mimamsa.Core.Activation;
 using Mimamsa.Core.Install;
 
+// the settings the web service uses for the same model (Mimamsa.Web/MeaningSettings.cs)
+InstallCli.MeaningModel = (dir, sha) => new Mimamsa.Hybrid.E5Embedder(dir, 0, false, sha, onnxFile: "onnx/model_int8.onnx", pooling: "cls") { QueryPrefix = "", PassagePrefix = "" };
 if (args.Length > 0 && args[0] == "service-job") return ServiceJob.Main(args);
 if (args.Length > 0 && InstallCli.Commands.Contains(args[0])) return InstallCli.Run(args, Console.Out, m => Console.Error.WriteLine(m));
 return ActivationCli.Run(args, Console.Out, stepHook: null, log: m => Console.Error.WriteLine(m));

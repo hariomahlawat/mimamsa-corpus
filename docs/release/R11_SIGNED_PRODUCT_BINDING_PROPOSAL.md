@@ -1,6 +1,6 @@
 # Proposal: bind the evaluated product into the signed release (contract 2.2)
 
-**Status:** 24 December 2026. The owner authorised the engineering and its qualification (PD-BIND-01). Production signing stays on hold. Section 5 steps 1 to 4 are built; steps 5 to 7 are open.
+**Status:** 24 December 2026. The owner authorised the engineering and its qualification (PD-BIND-01). Production signing stays on hold. Section 5 steps 1 to 5 are built. Step 6 shows equal replies, but the evaluated vectors fail their own check, so step 6 is not closed. Step 7 is open.
 **Why:** an installed site refuses three things the evaluated candidate depends on. Until they are bound to a signed release, a pilot would run an older product than the one evaluated ([readiness register](RESEARCH_EDITION_READINESS.md), blockers 1 and 3).
 **Extends:** [R11_SIGNED_MEANING_VECTORS_PROPOSAL.md](R11_SIGNED_MEANING_VECTORS_PROPOSAL.md), so that one contract revision covers everything.
 
@@ -69,7 +69,37 @@ A site imports a 2.2 release, receives its register and profile, and checks them
 - the register refuses to bind. **49 of its entries name judgments the library does not hold.** The application refuses 572 more for conflicting permissions. The figure of 621 given earlier was the two added together;
 - the vectors cover all 15,476 provision texts, but the file also holds 46 vectors of an earlier build.
 
-The checks stay strict. The register and vectors must be cut to the library before step 6: entries for documents that are not held, and vectors of texts that are not there, change no answer. Until step 5 gives staging the installed model, the vectors cannot pass their spot check and a site finds provisions by words only.
+The checks stay strict. The register and vectors must be cut to the library before step 6: entries for documents that are not held, and vectors of texts that are not there, change no answer.
+
+### Step 5 as built
+Under activation the web service reads these files from the release it is about to serve, at start-up and before each swap (`ReleaseProduct`):
+- a register, profile or table that is missing, changed or not covered by the staging marker is refused. The new release is then not served, and the one being served stays;
+- a research setting of the site's own beside a release's profile is refused, as before;
+- tables are kept per release. Until now they were read once per process, so a swapped-in release would have used the previous release's tables;
+- vectors are used only when staging recorded them as verified and the installed model is the one they were made with. Otherwise provisions are found by words, and the reason is logged. The site configures the model alone; the vectors come with the release;
+- the Admin overview shows the SHA-256 of the register, profile and vectors in use, and whether search by meaning is on.
+
+`stage --meaning-model DIR` gives staging the installed model for the sampled re-embedding. The activation tool therefore ships with the ONNX runtime (41 MB published). The option itself has not been run on a real release; step 6 ran the same check with the same model.
+
+The activation journey swaps to a release with a register and a profile and back again, and checks that each is applied, shown and gone after rollback. It has no vectors and does not compare replies. Reply-for-reply equality is step 6.
+
+### Step 6: what the real library showed (24 December 2026)
+`app/b1/build/c22_product_qualification.py` with `ProductServingQualificationTests` serves the present library in activation mode, on development trust and keys, from a release that carries its own files. The register was cut to the library with `tools/quotation/cut_register.py` (49 entries for judgments not held left out) and the vectors with `--cut-meaning` (46 left out).
+
+| Check | Result |
+| --- | --- |
+| Register, profile and both tables against the library | Pass, no issue |
+| 104 development questions against the evaluated candidate's stored replies | 104 equal |
+| 10 pension questions against the development instance asked at the same time | 10 equal |
+| Live swap to the same library without these files, 10 questions | All 10 replies change |
+| Swap back | 10 equal to before the swap |
+| Sampled re-embedding of the evaluated vectors | **Fail**: largest difference 0.029, tolerance 0.0001 |
+
+Equal means every field except the call's id, its timings and the evidence pack reference. For this test alone the vectors were served although their check failed; the results file says so. A real site would refuse them and find provisions by words.
+
+**Why the vectors fail.** They were embedded 16 texts at a time. The int8 model's result depends on which texts share a batch, so a site that re-embeds one text cannot reproduce them. The tolerance is not at fault and was not changed. Vectors made one at a time (`--build-meaning FILE --single`) pass with no difference at all, but they are another candidate: in the same 114 questions 149 of 933 main passages differ. An earlier library's set made this way gained 15 keyed provisions and lost 5 on 19 December, which failed the rule of no loss (PD-V1-01, open).
+
+**The 572 refused register entries** have one cause. Each copy's identity record refuses quotation only because its completeness was not checked (`COMPLETENESS_NOT_CHECKED`). None records a defect. 479 are Guwahati Tribunal orders; nearly all the others are High Court judgments.
 
 ## 6. Not solved by this
 - **Library with approved corrections.** 196 texts of the present library are marked `EXPERIMENT_UNVERIFIED`, and production loads never accept them. The register and tables must be rebuilt against the governed library, and step 6 repeated.
@@ -83,6 +113,7 @@ The owner has authorised 1 for engineering and qualification. 2 and 3 are still 
 1. **Owner:** may the quotation register be bound into a signed release? This confirms that quotation by default (17 December) replaces decision B8 (10 December) for copies with no demonstrated defect (PD-QP-01).
 2. **Owner:** may WP7 be the profile of a pilot release? The exception of 24 December (PD-Y-02) made it a *development* candidate only, and it is not a pass.
 3. **Owner:** may a pilot site hold the Manual store and vectors made from its notes?
-4. **Codex:** is refusing the release, rather than falling back, right for the register and the profile?
+4. **Owner, after an evaluation:** may vectors made one at a time replace the evaluated ones (PD-V1-01)? Without them, or another way to check batched vectors, a signed site has no search by meaning.
+5. **Codex:** is refusing the release, rather than falling back, right for the register and the profile?
 
 **Recommendation:** yes to 1 and 2 for a controlled pilot, after step 6 shows equality. For 3, decide before the governed library is built, because the answer changes the vectors.
