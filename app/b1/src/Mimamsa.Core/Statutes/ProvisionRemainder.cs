@@ -45,7 +45,7 @@ public static partial class ProvisionRemainder
             if (b == pt.Text.Length && PageFoot().Match(pt.Text) is { Success: true } foot && foot.Index >= a) b = foot.Index;
             if (a >= b) continue;
             int stop = -1;
-            foreach (Match m in NumberLine().Matches(pt.Text))
+            foreach (Match m in Numbers(d, pt.Text))
             {
                 if (m.Index < a || m.Index >= b) continue;
                 int x = int.Parse(m.Groups["n"].Value);
@@ -74,7 +74,7 @@ public static partial class ProvisionRemainder
             if (a >= b) continue;
             if (NewPaper().IsMatch(pt.Text[a..b])) return true;      // another paper bound after it: a letter, a form, a schedule
             if (Footnote().Match(pt.Text, a, b - a) is { Success: true } f) b = f.Index;
-            foreach (Match m in NumberLine().Matches(pt.Text))
+            foreach (Match m in Numbers(d, pt.Text))
             {
                 if (m.Index < a || m.Index >= b || int.Parse(m.Groups["n"].Value) is var x && x == own) continue;
                 if (notes && x == note) { note++; continue; }
@@ -82,6 +82,13 @@ public static partial class ProvisionRemainder
             }
         }
         return false;
+    }
+    /// Lines that may open a provision: "16." with words after it, or 16 alone on its line with words on the next. A bare number at the head
+    /// of a page is the page's own.
+    static IEnumerable<Match> Numbers(DocumentRecord d, string text)
+    {
+        int head = PastHead(d, text);
+        return NumberLine().Matches(text).Where(m => !m.Groups["bare"].Success || m.Index >= head);
     }
     static int Leading(string number) => int.TryParse(Regex.Match(number, @"^\d+").Value, out int n) ? n : -1;
 
@@ -117,7 +124,7 @@ public static partial class ProvisionRemainder
         return at;
     }
     /// A line that opens with a number as a provision does; scans read the full stop as a comma, or put the heading on the next line.
-    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\d{1,4}[ \t]*[.,]|\z)")] private static partial Regex NumberLine();
+    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}[ \t]*[.,]\s*(?:[A-Z(\[\u201c\u2018""_\u2014-]|\d{1,4}[ \t]*[.,]|\z)|^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}(?<bare>[ \t]*\r?\n)\s*[A-Z(\[\u201c\u2018""]")] private static partial Regex NumberLine();
     /// The opening of another paper bound in the same file.
     [GeneratedRegex(@"(?m)^[ \t]*(?:GOVERNMENT OF INDIA|MINISTRY OF|ANNEXURE|APPENDIX|(?:THE )?(?:[A-Z]+ )?SCHEDULE|FORMS?\b|To[ \t]*,?[ \t]*\r?$|Copy to)")] private static partial Regex NewPaper();
 
