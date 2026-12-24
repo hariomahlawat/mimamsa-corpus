@@ -83,8 +83,10 @@ public static class CommanderDomains
                 new CommanderGroup("Disposal by a commanding officer", "Summary disposal and its limits.", new[] { S("80"), S("81"), S("83"), S("84") }),
                 new CommanderGroup("Courts-martial", "Kinds of courts-martial and the summary court-martial.", new[] { S("108"), S("116"), S("120") }),
                 new CommanderGroup("Custody", "Custody of a person charged and the commanding officer's duties.", new[] { S("101"), S("102"), S("103") }),
+                new CommanderGroup("Civil police and criminal courts", "Civil offences, arrest and delivery by the civil authorities, and which court tries the case.", new[] { S("69"), S("70"), S("104"), S("105"), S("125"), S("126") }),
+                new CommanderGroup("After a summary court-martial", "Carrying out the sentence, forwarding and review of the proceedings, and the convicted person's petition.", new[] { S("161"), S("162"), R("133"), S("164"), S("165") }),
             },
-            new[] { S("122"), R("180") },
+            new[] { S("121"), S("122"), R("180") },
             new[] { "charge-sheet" },
             new[]
             {
