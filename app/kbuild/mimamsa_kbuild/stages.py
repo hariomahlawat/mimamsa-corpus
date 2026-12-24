@@ -34,6 +34,7 @@ from . import generations as genmod
 from . import completeness_register, held_copies, metadata_overlays, text_corrections
 from . import miml_integration as miml
 from . import page_format
+from . import product_inputs
 from . import real_corpus
 from .devkeys import dev_key_id, dev_trust_list, load_dev_key
 from .engine import STAGE_FILE, BuildContext, read_manifest
@@ -80,7 +81,7 @@ def _refuse(code, msg, stage, details=None):
 def spec_support_issues(spec: dict) -> list[dict]:
     """What the build refuses (fail closed). Stage 3 builds DELTA releases (against a verified FULL base, S0/S1) and
     takes any number of producer generations; PRODUCTION signing stays Stage 4 (B05/B10, owner gate OG-2)."""
-    out = []
+    out = product_inputs.support_issues(spec)
     if spec["release"]["signing_mode"] != "DEVELOPMENT":
         out.append({"code": "BUILD_UNSUPPORTED", "message": "PRODUCTION signing (owner offline signature) is Stage 4 (B05/B10)"})
     hf = {(h["repo"], h["revision"]) for h in spec["inputs"]["hf"]}
@@ -118,6 +119,10 @@ def context_issues(ctx: BuildContext) -> list[dict]:
         text_corrections.load_pinned(ctx.spec, INPUT_REPO)
     except BuildRefused as exc:
         out.append({"code": exc.code, "message": exc.message})
+    try:
+        product_inputs.load_pinned(ctx.spec, ctx.product)
+    except BuildRefused as exc:
+        out.append({"code": exc.code, "message": exc.message})
     return out
 
 
@@ -143,7 +148,8 @@ def s0_spec(ctx: BuildContext, work: Path) -> None:
         **({"held_copies_sha256": held_copies.pin(ctx.spec)} if held_copies.pin(ctx.spec) else {}),
         **({"completeness_register_sha256": completeness_register.pin(ctx.spec)} if completeness_register.pin(ctx.spec) else {}),
         **({"metadata_overlays_sha256": metadata_overlays.pin(ctx.spec)} if metadata_overlays.pin(ctx.spec) else {}),
-        **({"text_corrections_sha256": text_corrections.pin(ctx.spec)} if text_corrections.pin(ctx.spec) else {})}))
+        **({"text_corrections_sha256": text_corrections.pin(ctx.spec)} if text_corrections.pin(ctx.spec) else {}),
+        **({"product_inputs_sha256": product_inputs.pin(ctx.spec)} if product_inputs.pin(ctx.spec) else {})}))
 
 
 def s0_fresh(ctx: BuildContext) -> bool:
@@ -363,6 +369,7 @@ def collect_inventory(ctx: BuildContext, *, dry_run: bool = False, offline: bool
     wanted = list(LOCAL_INPUTS) + ([PAGE_CONFIG] if page_pin else []) + ([held_copies.CONFIG] if held_pin else []) \
         + ([completeness_register.CONFIG] if comp_pin else []) + ([metadata_overlays.CONFIG] if ovl_pin else []) \
         + ([text_corrections.CONFIG] if tc_pin else []) \
+        + ([product_inputs.MEANING_CONTRACT] if product_inputs.pin(spec) else []) \
         + (real_corpus.CONVERSION_LOCAL_INPUTS if plan else [])
     for name, rel in wanted:
         p = INPUT_REPO / rel
@@ -384,6 +391,12 @@ def collect_inventory(ctx: BuildContext, *, dry_run: bool = False, offline: bool
         _refuse("BUILD_PIN_MISMATCH", f"metadata-overlay register does not hash to the spec pin (tool {metadata_overlays.TOOL})", "S1")
     if tc_pin and next(x for x in local if x["name"] == text_corrections.CONFIG[0])["sha256"] != tc_pin:
         _refuse("BUILD_PIN_MISMATCH", f"text-correction register does not hash to the spec pin (tool {text_corrections.TOOL})", "S1")
+    if (product := product_inputs.load_pinned(spec, ctx.product, "S1")) is not None:
+        sources = {product_inputs.PREFIX + "plan": product_inputs.PLAN,
+                   **{product_inputs.PREFIX + rel: name for rel, (name, _) in product["files"].items()}}
+        for row in product_inputs.inventory(product):
+            blobs.setdefault(row["sha256"], Path(ctx.product) / sources[row["name"]])
+            local.append(row)
     code = build_inputs.code_inventory(INPUT_REPO)
     if dry_run and (ctx.dev_key_path is None or not Path(ctx.dev_key_path).is_file()):
         dev = None   # a dry run never creates a key
@@ -1059,6 +1072,7 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
                                                    recs["documents"], exp) if inp.generation is not None else None}))
     for name, hashes in inp.v7_sets().items():   # 2.1 CS1-CS5: one file per declared V7_REFERENCE source
         c16[accounting.candidate_set_path(f"v7:{name}")] = accounting.candidate_set_bytes(hashes)
+    c16.update(product_inputs.tree_files(inp))   # contract 2.2: listed in RELEASE.json and read by the disclosure pre-check
     write_release_tree(work / "tree", release_manifest_template=inp.template, spec=ctx.spec, defaults=inp.defaults, register=inp.register,
                        key_id=inp.inv["dev_signing"]["key_id"], v1_source=inp.v1_source, records=recs, originals=originals,
                        texts=texts, research=inp.v1_group("research/"), c16_files=c16)
@@ -1357,12 +1371,14 @@ def knowledge_release_manifest(ctx: BuildContext, inp: Inputs, rel: Path, acc: d
                               acc["text_store"]["documents"], acc["text_store"]["source_digest"], "text-store-builder",
                               ["SHA256_EACH_FILE", "SQLITE_QUICK_CHECK", "TEXT_STORE_BIND_EXACT", "PAGE_HASH_ON_READ", "SOURCE_DIGEST_EQUALS_SITE"],
                               binding="BIND_EXACT_TO_GENERATION_RECORDS"))
+    comps += product_inputs.components(inp, rel, file_entries, concat_digest, _TOOL)
     shipped = {c["kind"] for c in comps}
     accounting = [{"kind": k, "status": "SHIPPED", "reason": "shipped in this release"} for k in c16rules.KNOWLEDGE_KINDS if k in shipped]
     if "TEXT_STORE" not in shipped:
         accounting.append({"kind": "TEXT_STORE", "status": "SITE_BUILDS_CHEAP", "reason": "text store not shipped in this build"})
     accounting.append({"kind": "VECTOR_PACK", "status": "OMITTED_DEGRADED",
                        "reason": "no vectors built (CP-1 lexical-only); the site never embeds passages (SG-4)"})
+    accounting += product_inputs.accounting(spec, shipped)
     gates = sorted(g["gate"] for g in inp.gate_status["gates"] if g["status"] == "OPEN" and "KNOWLEDGE" in g["applies_to"])
     return {
         "contract": spec["inputs"]["contracts"]["corpus"], "record_kind": "knowledge_release_manifest", "manifest_format": "MKR-1",
@@ -1452,6 +1468,8 @@ def _assemble_full(ctx: BuildContext, inp: "Inputs", rel: Path) -> None:
             if base.name == "S6" and not r.startswith("accelerators/"):
                 continue
             link_or_copy(p, rel / r)
+    for r, data in product_inputs.accelerator_files(inp).items():
+        write_bytes(rel / r, data)
     m = knowledge_release_manifest(ctx, inp, rel, ctx.stage_json("S6", "ACCELERATORS.json"))
     assert_release_manifest(m, None, "S7")
     write_bytes(rel / "KNOWLEDGE_RELEASE.json", json.dumps(m, indent=1, sort_keys=True, ensure_ascii=False).encode("utf-8"))
@@ -1812,7 +1830,9 @@ def _verify_full(ctx: BuildContext, inp: "Inputs", bundle: Path, trust, sid: str
         _refuse("BUILD_TEXT_STORE_SOURCE_DIGEST", "the shipped text store's 2.1 source digest differs from the fresh site's", "S9")
     results = {"KNOWLEDGE_ROWS": "VERIFIED", "GRAPH": "VERIFIED", "LEXICAL_INDEX": "VERIFIED",
                "TEXT_STORE": "VERIFIED" if shipped_ts else "MISSING", "VECTOR_PACK": "MISSING"}
-    outcome = components.activation_outcome(results, inp.contracts, mode="development")
+    # provision-meaning vectors are carried and hashed here; the keys and a sample are checked by the site (MISSING until then)
+    outcome = components.activation_outcome(results, inp.contracts, mode="development",
+                                            ships_meaning=any(c["kind"] == components.MEANING for c in m["components"]))
     if outcome["result"] == "ACTIVE_FULL" or outcome["service_level"] == "FULL":
         _refuse("BUILD_CLAIMS_FULL", "CP-1 must never reach ACTIVE_FULL", "S9")
     checks["accelerator_rebuild_parity"] = "byte-identical on a fresh site: lexical index, text store, graph rows and digest, knowledge rows"

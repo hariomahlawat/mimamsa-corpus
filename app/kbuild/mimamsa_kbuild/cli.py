@@ -53,7 +53,7 @@ def build_accel(artifacts: Path) -> Path:
 
 
 def make_context(spec: dict, out_root: Path, mirror, dev_key, accel, *, apply: bool = True, fetch_plan=None, hf_cache=None,
-                 base_bundle=None, hf_transport=None):
+                 base_bundle=None, hf_transport=None, product=None):
     from .engine import BuildContext
     from .resources import apply_budget, effective_budget, measure_host
     budget = effective_budget(spec, measure_host(out_root))
@@ -62,11 +62,11 @@ def make_context(spec: dict, out_root: Path, mirror, dev_key, accel, *, apply: b
     res = lambda p: Path(p).resolve() if p else None  # noqa: E731
     return BuildContext(spec=spec, out_root=Path(out_root).resolve(), mirror=res(mirror), dev_key_path=res(dev_key),
                         accel_tool=res(accel), budget=budget, fetch_plan=res(fetch_plan), hf_cache=res(hf_cache),
-                        base_bundle=res(base_bundle), hf_transport=hf_transport)
+                        base_bundle=res(base_bundle), hf_transport=hf_transport, product=res(product))
 
 
 def run_build(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=None, from_stage=None, apply_budget: bool = True,
-              fetch_plan=None, hf_cache=None, base_bundle=None, hf_transport=None, lock=None) -> dict:
+              fetch_plan=None, hf_cache=None, base_bundle=None, hf_transport=None, lock=None, product=None) -> dict:
     """Run (or resume) a build. Raises BuildRefused. Returns the engine result plus the build record path.
 
     R2 gate-5 (C1, whole-transaction lock): ONE build-root lock is held from before the start-of-run cleanup until
@@ -80,7 +80,7 @@ def run_build(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=No
     from . import engine, stages
     from .buildlock import BuildRootLock
     ctx = make_context(spec, out_root, mirror, dev_key, accel, apply=apply_budget, fetch_plan=fetch_plan, hf_cache=hf_cache,
-                       base_bundle=base_bundle, hf_transport=hf_transport)
+                       base_bundle=base_bundle, hf_transport=hf_transport, product=product)
     issues = bs.spec_issues(spec)   # fail before anything is written (S0 re-checks and records)
     if issues:
         raise BuildRefused(issues[0].code, issues[0].message, "S0", [{"code": i.code, "message": i.message} for i in issues])
@@ -201,13 +201,15 @@ def _observed(ctx) -> dict:
     return out
 
 
-def dry_run(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=None, fetch_plan=None, hf_cache=None, base_bundle=None) -> dict:
+def dry_run(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=None, fetch_plan=None, hf_cache=None, base_bundle=None,
+            product=None) -> dict:
     """What would be fetched (counts per source) and which stages would run. Writes nothing and, for a real-corpus
     build, uses no network (counts come from the pinned plan)."""
     from mimamsa_contract.c16 import build_spec as bs
 
     from . import completeness_register, engine, held_copies, real_corpus, stages
-    ctx = make_context(spec, out_root, mirror, dev_key, accel, apply=False, fetch_plan=fetch_plan, hf_cache=hf_cache, base_bundle=base_bundle)
+    ctx = make_context(spec, out_root, mirror, dev_key, accel, apply=False, fetch_plan=fetch_plan, hf_cache=hf_cache,
+                       base_bundle=base_bundle, product=product)
     issues = [{"code": i.code, "message": i.message} for i in bs.spec_issues(spec)] + stages.spec_support_issues(spec)
     out = {"build_id": spec["build_id"], "spec_sha256": bs.spec_sha256(spec), "spec_issues": issues, "writes": "nothing (dry run)"}
     if issues:
@@ -324,6 +326,7 @@ def main(argv=None) -> int:
     b.add_argument("--fetch-plan", type=Path, help="real corpus: the fetch plan the spec pins (tool mimamsa_kbuild.fetch_plan)")
     b.add_argument("--hf-cache", type=Path, help="real corpus: content-addressed HF fetch cache, e.g. E:/Mimamsa-Data/c16s3a/cache")
     b.add_argument("--base-bundle", type=Path, help="DELTA: the signed FULL base release (its S8/bundle)")
+    b.add_argument("--product", type=Path, help="contract 2.2: folder with PRODUCT_INPUTS.json and the files it pins (tool mimamsa_kbuild.product_inputs)")
     m = sub.add_parser("prepare-fixture-mirror")
     m.add_argument("--out", type=Path, required=True)
     m.add_argument("--exchange", choices=["positive", "v2_1", "cp1"], default="positive",
@@ -408,7 +411,7 @@ def main(argv=None) -> int:
         accel = a.accel_tool
         if a.dry_run:
             print(json.dumps(dry_run(spec, out_root, mirror=a.source_mirror, dev_key=dev_key, accel=accel, fetch_plan=a.fetch_plan,
-                                    hf_cache=a.hf_cache, base_bundle=a.base_bundle), indent=1, sort_keys=True))
+                                    hf_cache=a.hf_cache, base_bundle=a.base_bundle, product=a.product), indent=1, sort_keys=True))
             return 0
         from mimamsa_contract.c16 import build_spec as bs
 
@@ -424,7 +427,7 @@ def main(argv=None) -> int:
                 if not accel.is_file():
                     build_accel(out_root / "tools" / "dotnet")
             res = run_build(spec, out_root, mirror=a.source_mirror, dev_key=dev_key, accel=accel, from_stage=a.from_stage,
-                            fetch_plan=a.fetch_plan, hf_cache=a.hf_cache, base_bundle=a.base_bundle, lock=lock)
+                            fetch_plan=a.fetch_plan, hf_cache=a.hf_cache, base_bundle=a.base_bundle, lock=lock, product=a.product)
         finally:
             if lock is not None:
                 lock.release()
