@@ -1,5 +1,7 @@
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
+using Mimamsa.Core.Generation;
+using Mimamsa.Core.Statutes;
 using Mimamsa.Web;
 
 namespace Mimamsa.Tests;
@@ -70,6 +72,25 @@ public class UncheckedQuotationTests
             Assert.NotEmpty(x["evidence"]!.AsArray()); Assert.All(x["evidence"]!.AsArray(), e => Assert.Equal("discovery", (string)e!["kind"]!));
         }
         finally { File.Delete(file); }
+    }
+
+    // Codex on PR 202: the notice on the change of codes prints a savings text that is in no evidence pack.
+    [Fact] public void WordsBesideTheAnswerAreShownOnlyWhileTheyStandOnAPageThatMayBeShown()
+    {
+        DocumentRecord Doc(string text)
+        {
+            var d = new DocumentRecord { DocId = "x", DocType = "act", Title = "X", Language = "en", CopySha = new string('0', 64), Completeness = "COMPLETE", QuotationAuthorisation = "test",
+                Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+            d.Pages[1] = new PageText(1, text, "pdf_text", false, null); return d;
+        }
+        var e = new RelationEvidence("x", 1, "Anything done under the old Act shall be deemed done under this Act.");
+        Assert.Equal(e, e.Now(Doc("2. Savings.\nAnything done under the old\nAct shall be deemed done under this Act.")));     // line breaks aside
+        Assert.Equal("", e.Now(null).Quote); Assert.Equal(1, e.Now(null).Page);                                                // withheld or withdrawn: the link stays
+        Assert.Equal("", e.Now(Doc("Anything done under the old Act is void.")).Quote);                                        // the text changed
+        var restricted = Doc(e.Quote); restricted.RestrictedPages[1] = new PageRestriction("TEXT_DEFECT", "e");
+        Assert.Equal("", e.Now(restricted).Quote);
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Agent.cs"));
+        foreach (var part in new[] { "CommencementEvidence", "Repeal", "Savings" }) Assert.Contains($"{part} = served.Beside(c.{part}, synthState == \"WITHHELD\")", api);
     }
     static void NotWithheld(JsonNode x) => Assert.DoesNotContain(x["disclosures"]!.AsArray(), d => ((string)d!).Contains("could not be checked"));
 }

@@ -89,6 +89,11 @@ sealed class ServedEvidenceSource(AppServices s, HttpContext ctx) : IClaimEviden
         return new SourcePage(d.DocId, d.CopySha, page, pt.Text, servable, d.PageQuotable(page) && d.AccessMarking is null, d.Title ?? d.DocId,
                               pt.LowConfidence || pt.Method == "ocr");
     }
+    /// Whether words of this page may be shown NOW: the same questions delivery asks of a quotation in the evidence pack.
+    public bool MayShow(string docId, int page) => s.VisibleDocument(docId) is { } d && Page(docId, d.CopySha, page) is { Servable: true, QuotingPermitted: true };
+    /// A printed text beside the answer, not in its evidence pack: never with its words when the answer itself is withheld.
+    public Mimamsa.Core.Statutes.RelationEvidence? Beside(Mimamsa.Core.Statutes.RelationEvidence? e, bool withheld) =>
+        e?.Now(!withheld && MayShow(e.DocId, e.Page) ? s.VisibleDocument(e.DocId) : null);
 }
 
 public static partial class Api
@@ -619,14 +624,14 @@ public static partial class Api
                 not_held = s.Search.NotHeldInstruments(ans.Question),
                 editions = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null), d => (d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)),
                 editions_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.EditionSet.Text,
-                code_change = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument, d => s.Search.ClosestIn(d, ans.Question)),
+                code_change = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument, d => s.Search.ClosestIn(d, ans.Question))
+                    .Select(c => c with { CommencementEvidence = served.Beside(c.CommencementEvidence, synthState == "WITHHELD"), Repeal = served.Beside(c.Repeal, synthState == "WITHHELD"), Savings = served.Beside(c.Savings, synthState == "WITHHELD") }).ToList(),
                 weak_match = host.NoticesEnabled && s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? Mimamsa.Core.Search.SearchService.WeakMatchText : null,
                 also_close = s.Search.AlsoClose(ans.Question, evidence.Select(e => (e.DocId, e.Page, e.Start, e.End))).Where(u => s.VisibleDocument(u.DocId) is not null)
                     .Select(u => new { doc_id = u.DocId, title = u.DocTitle, kind = u.Kind, number = u.Number, heading = u.Heading, page = u.StartPage, link = $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.StartPage}" }),
                 // L2 experiment (development only): counted apart from the evidence; quotable pages only
                 annexe = exp.Annexe == 0 ? null : s.Search.Annexe(evidence.Select(e => (e.DocId, e.Page, e.Start, e.End)).ToList())
-                    .Where(a => s.VisibleDocument(a.P.DocId) is { } ad && ad.QuotingPermitted && ad.AccessMarking is null && !s.BoundaryExcluded(ctx, ad.DocId, ad.CopySha)
-                                && s.Generation.Documents.GetValueOrDefault(a.P.DocId)?.RestrictedPages.GetValueOrDefault(a.P.Page) is null)
+                    .Where(a => served.MayShow(a.P.DocId, a.P.Page))
                     .Select(a => new { of = evidence[a.Shown].Ref, doc_id = a.P.DocId, number = a.Unit.Number, heading = a.Unit.Heading, page = a.P.Page, start = a.P.CharStart, end = a.P.CharEnd,
                                        text = s.Generation.Documents.GetValueOrDefault(a.P.DocId) is { } xd ? xd.QuoteText(a.P.Page, a.P.Text, a.P.CharStart) : a.P.Text }),
                 unquoted_instruments = unquoted.Count == 0 ? null : new
