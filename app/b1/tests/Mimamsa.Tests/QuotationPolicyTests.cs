@@ -203,6 +203,14 @@ public class QuotationPolicyTests
             Assert.NotEmpty(d.Facts); Assert.NotEmpty(d.Safeguards);
         }
     }
+    // Codex PR 181: a task item opens the provision page only when that page exists for it
+    [Fact]
+    public void ATaskItemKeepsItsStatutesLinkWithoutAProvisionPage()
+    {
+        var api = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Api.Workspace.cs"));
+        Assert.Contains("HasProvisionPage(s, r.DocId, pr.Number) ? $\"/provision/", api);
+        Assert.Contains(": $\"/s/{r.DocId}/", api);
+    }
     // A copy can number other lines before its provisions (a covering letter's addressees): a task page never shows those as the rule
     [Fact]
     public void ATaskItemNeedsAHeadingThatFits()

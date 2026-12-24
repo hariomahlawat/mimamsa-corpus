@@ -49,6 +49,10 @@ public static partial class Api
         return new ResolvedProvision(t.DocId, t.Instrument, r.Kind, u.Number, u.Heading, u.StartPage, passage, u.Omitted, TocCommanderSource.Excerpt(d, u.Number, u.StartPage), true);
     }
 
+    /// The provision page answers only for a provision in the index; one known from the table of contents alone keeps its Statutes link.
+    static bool HasProvisionPage(AppServices s, string doc, string number) =>
+        ProvisionViewOn && ProvisionsOf(s) is { } pix && pix.Units.Any(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
+
     static object ProvisionDto(ResolvedProvision? r, ProvisionRef pr, AppServices s)
     {
         var vd = r is { Found: true } ? s.VisibleDocument(r.DocId) : null;
@@ -74,7 +78,7 @@ public static partial class Api
                     // PE-33: the same discovery excerpt Ask shows, under the same rule (AgentDiscoveryAllowed): exact text,
                     // labelled discovery only, never a quotation
                     discovery_excerpt = (pRestricted || !vd.QuotingPermitted && AgentDiscoveryAllowed(vd)) ? r.Excerpt : null,
-                    link = (string?)(ProvisionViewOn && ProvisionsOf(s) is not null ? $"/provision/{Uri.EscapeDataString(r.DocId)}/{Uri.EscapeDataString(pr.Number)}" : $"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}") }
+                    link = (string?)(HasProvisionPage(s, r.DocId, pr.Number) ? $"/provision/{Uri.EscapeDataString(r.DocId)}/{Uri.EscapeDataString(pr.Number)}" : $"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}") }
             : new { kind = pr.Kind, number = pr.Number, found = false, doc_id = (string?)null, copy = (string?)null, instrument = (string?)null, heading = (string?)null, page = (int?)null,
                     passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, discovery_only = false, completeness_not_verified = false, page_restricted = false, discovery_excerpt = (string?)null, link = (string?)null };
     }
