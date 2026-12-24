@@ -323,3 +323,20 @@ def test_only_the_corrected_page_gets_the_shorter_passages(corpus):
     for k, v in _derived(files).items():
         if k != did:
             assert v == base[k]
+
+
+@pytest.mark.parametrize("reason, refused", [("ORIGINAL_TEXT_DIFFERS", True), ("SOURCE_COPY_DIFFERS", True), ("NO_SUCH_PAGE", True),
+                                             ("C16_GOVERNED_NEEDS_NEW_ADMISSION", False)])
+def test_a_build_stops_on_a_correction_that_does_not_fit(reason, refused):
+    """66 pages kept their scanner text because a refused correction was only listed in a report nobody read."""
+    rep = {"text_corrections_not_applied": [{"correction_id": "TC-9", "doc_id": "x", "page": 4, "reason": reason}]}
+    if not refused:
+        return tc.require_applied(rep, "S2")
+    with pytest.raises(BuildRefused) as exc:
+        tc.require_applied(rep, "S2")
+    assert exc.value.code == "BUILD_CORRECTION_NOT_APPLIED" and "x page 4" in str(exc.value.as_dict())
+
+
+def test_a_build_without_corrections_goes_on():
+    tc.require_applied({}, "S2")
+    tc.require_applied({"text_corrections_not_applied": []}, "S2")
