@@ -70,3 +70,20 @@ Shown in the reader above the page, and on the answer passage with a link to the
 The table says none of 564 parts in the five main prints came from elsewhere. **That is wrong.** One did: words from the Tribunal Act's Statement of Objects and Reasons appear as a condition of section 43, the last section. My script let the last section run to the end of the file, so it could not see this.
 
 A new checker (cut_passages_wrong_provision.py) looks in every statute for another provision's heading, an annexed letter or a statement of objects between the passage and the added words. On these 80 answers it lists 12 provisions. All five known faults are among them; the other seven are numbered notes or footnotes, by eye. It cannot see a heading the scan has lost.
+
+## Step 1, second run (a54693f5), 24 December: NOT PASSED, one clear failure left
+Same 80 questions, current vectors, same counting; the script was changed only to read the new fields. Later conditions are now printed with the passage; the fold holds the whole remainder.
+
+| Pass mark | First run | Second run | |
+| --- | --- | --- | --- |
+| 1. Same passages, same order | 80 of 80 | 80 of 80 | met |
+| 2. Words from another provision | 5 provisions | none found; one stray chapter heading in a fold | met |
+| 3. Cut passages now showing their limiting words, of 184 | 33 at least one, 29 all | 111 at least one (60%), 45 all (24%) | see below |
+| 4. Main list at most 10% longer | +15% | +13.1% on the median list, +13.6% on the median answer | **NOT MET** |
+| 5. No quotation from a restricted page | not tested | none of 245 pages used | met |
+
+**Mark 3 can be read two ways.** I wrote "show them" and did not say whether one limit or all of them. At least one: met. All: not met. I record it as **not settled**, not as a pass. It does not decide this run, because mark 4 fails either way. From here on both counts are reported, and step 2 (blind reading) judges whether the limits that matter are there.
+
+**Critical words, of the 44 cut off:** visible 5 (was 1), in the fold 25 (was 13), missing 14 (was 30). None lost. The 14 are in provisions where the added text stops at a numbered paragraph or note inside the provision.
+
+**Where the added length goes.** 60,700 characters over 80 answers: 39,300 for conditions, 11,200 to finish a broken sentence, 10,200 to complete a provision.

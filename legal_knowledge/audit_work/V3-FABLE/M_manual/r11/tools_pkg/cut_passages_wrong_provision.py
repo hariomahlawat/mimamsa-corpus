@@ -20,7 +20,7 @@ def scan(files):
             if not x or e['doc_type'] in('judgment','order'): continue
             pg=pages(e['doc_id'],e['copy_sha256']); last=e.get('rest') or e; lp=last.get('page') or e['page']; m=find(pg[lp],norm(last['text'])[-10:]); a=m.end() if m else 0
             own=re.search(r'\d+',x['label'] or ''); own=int(own[0]) if own else None
-            for kind,parts in [('completes',x['completes'])]+[('condition',c) for c in x['conditions']]:
+            for kind,parts in [('completes',x['completes'])]+[('condition',c) for c in x['conditions']]+[('rest',x.get('rest',[]))]:
                 for q in parts:
                     C['parts']+=1; w=find(pg[q['page']],norm(q['text'])[:12],a if q['page']==lp else 0)
                     if not w: C['not placed']+=1; continue

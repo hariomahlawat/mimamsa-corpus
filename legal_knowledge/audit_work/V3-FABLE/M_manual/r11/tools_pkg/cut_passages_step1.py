@@ -2,11 +2,11 @@ import sys,json,re,glob,collections,statistics as st
 sys.path.insert(0,'SETS/holdback19'); from provs import *
 from size import Q
 D='SETS/holdback19/'; ids=[p['id'] for p in json.load(open(D+'PROBLEMS.json',encoding='utf-8'))]
-R={a:{i:json.load(open(f'{D}out_{a}/{i}.json',encoding='utf-8')) for i in ids} for a in 'BE'}; KEY=json.load(open(D+'KEY_FINAL.json'))
+R={a:{i:json.load(open(f'{D}{dict(B="out_B",E="out_E2")[a]}/{i}.json',encoding='utf-8')) for i in ids} for a in 'BE'}; KEY=json.load(open(D+'KEY_FINAL.json'))
 n=lambda t:' '.join(re.findall(r'[a-z0-9]+',t.lower()))
 def base(e): return ' '.join([(e.get('opening') or {}).get('text',''),e['text'],(e.get('rest') or {}).get('text','')])
-def vis(e): x=e.get('passage_end') or {}; return base(e)+' '+' '.join(p['text'] for p in x.get('completes',[]))
-def fold(e): x=e.get('passage_end') or {}; return ' '.join(p['text'] for c in x.get('conditions',[]) for p in c)
+def vis(e): x=e.get('passage_end') or {}; return base(e)+' '+' '.join(p['text'] for p in x.get('completes',[])+[p for c in x.get('conditions',[]) for p in c])
+def fold(e): x=e.get('passage_end') or {}; return ' '.join(p['text'] for p in x.get('rest',[]))
 W={}
 for f in 'disap':
     for q in json.load(open(D+f'w_{f}.json',encoding='utf-8')): W[q['id']]=q['critical']
@@ -35,7 +35,7 @@ for i in ids:
         nn=[k for k in S if m and S[k][0]<=m.end()-3<S[k][1]]
         if not nn: K['not placed']+=1; continue
         s0,_=S[nn[0]]; oe=own_end(f,nn[0]); left=T[m.end():oe]; add=n(vis(e)[len(base(e)):]); fd=n(fold(e))
-        for part in [p for p in x.get('completes',[])]+[p for c in x.get('conditions',[]) for p in c]:
+        for part in [p for p in x.get('completes',[])]+[p for c in x.get('conditions',[])+[x.get('rest',[])] for p in c]:
             K['parts']+=1; w=re.findall(r'[A-Za-z0-9]+',part['text']); z=re.compile(r'[^A-Za-z0-9]+'.join(map(re.escape,w[:40]))).search(T,off.get(part['page'],0))
             if not z: K['part not found in print']+=1; continue
             if not (s0<=z.start()<oe+3): K['part outside its provision']+=1; out.append((i,f,nn[0],part['page'],part['text'][:60]))
