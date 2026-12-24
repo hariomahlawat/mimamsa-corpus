@@ -337,13 +337,15 @@ public class ClaimVerificationTests
         var s = Sources(); var reg = new IssuedPackRegistry(maxEntries: 10, maxPerOwner: 2, ttl: TimeSpan.FromMinutes(5), clock: () => now);
         var v = new ClaimVerifier(s, reg);
         var q = Quote("q1", "syn-rule-7", ShaA, PageA1, "shall report within ten days");
-        var a = v.Verify(Ctx, [q]); v.Verify(Ctx, [q]);
-        Assert.Equal("OWNER_QUOTA_EXCEEDED", v.Verify(Ctx, [q]).RefusedReason);
-        Assert.NotNull(v.Verify(Ctx with { Owner = "user-2" }, [q]).PackReference);   // others are not denied
+        bool Held(VerificationOutcome o) => v.Deliver(o.PackReference!, "user-1", "sess-1", o.IssuedSha256!).Allowed;
+        var other = v.Verify(Ctx with { Owner = "user-2" }, [q]);
+        var a = v.Verify(Ctx, [q]); now = now.AddSeconds(1); var b = v.Verify(Ctx, [q]); now = now.AddSeconds(1);
+        var c = v.Verify(Ctx, [q]);                                                  // over the quota: the owner's own oldest goes
+        Assert.False(Held(a)); Assert.True(Held(b)); Assert.True(Held(c)); Assert.Equal(3, reg.Count);
+        Assert.True(v.Deliver(other.PackReference!, "user-2", "sess-1", other.IssuedSha256!).Allowed);   // others lose nothing
         now = now.AddMinutes(6);
-        Assert.Equal("NOT_ISSUED", v.Deliver(a.PackReference!, "user-1", "sess-1", a.IssuedSha256!).Reason);
+        Assert.Equal("NOT_ISSUED", v.Deliver(c.PackReference!, "user-1", "sess-1", c.IssuedSha256!).Reason);
         Assert.Equal(0, reg.Count);
-        Assert.NotNull(v.Verify(Ctx, [q]).PackReference);                            // quota freed by expiry
     }
 
     [Theory]

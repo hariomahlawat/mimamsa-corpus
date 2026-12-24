@@ -30,6 +30,7 @@ public static partial class ProvisionRemainder
         var sp = seg.Provisions[k]; bool last = k + 1 == seg.Provisions.Count, ended = !last; int own = Leading(u.Number);
         if (!last && Leading(seg.Provisions[k + 1].Number) is var after && after != own && after != own + 1) ended = false;
         if (last && page != sp.StartPage) return null;      // nothing marks where the last provision ends: forms and other papers follow it
+        if (OtherHeading(d, seg, sp, at, own, ended)) return null;
         bool notes = ended; int note = 1;                   // numbered notes 1, 2, 3 inside a provision that its own next number follows
         var left = new Left();
         for (int i = 0; i < seg.PageNumbers.Count; i++)
@@ -67,6 +68,50 @@ public static partial class ProvisionRemainder
         var seg = ProvisionDossier.Segmented(d);
         return seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage) is { } p
             && seg.Global(startPage, start) >= p.Start && seg.Global(endPage, end) <= p.NotesStart;
+    }
+    /// Whether another provision's heading may stand between the start of this provision and the end of the quotation: the splitter then
+    /// put two provisions under one number, and what follows belongs to the second. Its own notes 1, 2, 3 and amendment footnotes do not count.
+    static bool OtherHeading(DocumentRecord d, SegmentedDocument seg, ProvisionSpan sp, int at, int own, bool notes)
+    {
+        int note = 1;
+        for (int i = 0; i < seg.PageNumbers.Count; i++)
+        {
+            int open = seg.PageOffsets[i];
+            if (!d.Pages.TryGetValue(seg.PageNumbers[i], out var pt)) continue;
+            int a = Math.Max(sp.Start, open) - open, b = Math.Min(at - open, pt.Text.Length);
+            if (a >= b) continue;
+            if (Footnote().Match(pt.Text, a, b - a) is { Success: true } f) b = f.Index;
+            foreach (Match m in NumberLine().Matches(pt.Text))
+            {
+                if (m.Index < a || m.Index >= b || int.Parse(m.Groups["n"].Value) is var x && x == own) continue;
+                if (notes && x == note) { note++; continue; }
+                return true;
+            }
+        }
+        return false;
+    }
+    /// Whether the words at `at` on `page` stand after the heading of a provision that the split passed over: a number missing between this
+    /// provision's and the next one found (19, then 21) opens a line before them. They are then not this provision's words, whatever its span says.
+    public static bool PastMissedHeading(DocumentRecord d, ProvisionUnit u, int page, int at)
+    {
+        var seg = ProvisionDossier.Segmented(d);
+        int k = seg.Provisions.ToList().FindIndex(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage);
+        if (k < 0 || k + 1 >= seg.Provisions.Count) return false;
+        return Missed(d, seg, k, seg.Global(page, at)).Any();
+    }
+    /// The numbers the split passed over inside provision `k`, with where each stands, up to `before`.
+    public static IEnumerable<(int Number, int Page, int Start)> Missed(DocumentRecord d, SegmentedDocument seg, int k, int before)
+    {
+        var sp = seg.Provisions[k]; int own = Leading(sp.Number), next = Leading(seg.Provisions[k + 1].Number);
+        for (int i = 0; i < seg.PageNumbers.Count && next > own + 1; i++)
+        {
+            int open = seg.PageOffsets[i];
+            if (!d.Pages.TryGetValue(seg.PageNumbers[i], out var pt)) continue;
+            int a = Math.Max(sp.Start, open) - open, b = Math.Min(Math.Min(before, sp.End) - open, pt.Text.Length);
+            if (a >= b) continue;
+            foreach (Match m in NumberLine().Matches(pt.Text))
+                if (m.Index >= a && m.Index < b && int.Parse(m.Groups["n"].Value) is var x && x == own + 1) { own = x; yield return (x, seg.PageNumbers[i], m.Index); }
+        }
     }
     static int Leading(string number) => int.TryParse(Regex.Match(number, @"^\d+").Value, out int n) ? n : -1;
 

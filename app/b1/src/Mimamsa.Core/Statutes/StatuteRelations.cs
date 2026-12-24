@@ -12,6 +12,14 @@ public sealed record RelationEvidence(string DocId, int Page, string Quote)
 {
     /// The evidence with its words only where the source copy may be quoted; otherwise the document and page alone.
     public RelationEvidence Shown(DocumentRecord? source) => MayQuote(source) ? this : this with { Quote = "" };
+    /// The evidence as it may be shown at this moment: with its words only when they still stand on the page of `source`, withheld wording
+    /// masked. Null `source`: the page may not be shown now, so the document and page alone.
+    public RelationEvidence Now(DocumentRecord? source)
+    {
+        static string Plain(string t) => new(t.Where(char.IsLetterOrDigit).ToArray());
+        return Quote.Length > 0 && MayQuote(source) && source!.PageQuotable(Page) && source.Pages.TryGetValue(Page, out var p) && Plain(p.Text).Contains(Plain(Quote), StringComparison.Ordinal)
+            ? this with { Quote = source.QuoteText(Page, Quote) } : this with { Quote = "" };
+    }
     public static bool MayQuote(DocumentRecord? source) => source is { QuotingPermitted: true, AccessMarking: null };
 }
 

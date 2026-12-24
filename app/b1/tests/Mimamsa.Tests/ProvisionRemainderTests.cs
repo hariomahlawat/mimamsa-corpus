@@ -77,11 +77,36 @@ public class ProvisionRemainderTests
         Assert.False(ProvisionRemainder.Holds(d, Unit("18"), 1, start, 1, t.IndexOf("An order", StringComparison.Ordinal) + 5));      // ends in the rule after
     }
 
+    /// "20." with "(a)" on the next line is not taken for a heading, so regulation 20 stands under 19. Its words are not to be named by 19.
+    [Fact] public void WordsAfterAMissedHeadingAreNotNamedByTheProvisionBefore()
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board.\n\n19. \n(a) The office keeps a register.\n\n20. Orders.\u2014An order is signed. See\n3. below.\n");
+        var pix = ProvisionSegmenter.Segment(d); var text = d.Pages[1].Text;
+        Assert.DoesNotContain(pix.Provisions, p => p.Number == "19");
+        var u = Unit("18");
+        Assert.False(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("to the board")));
+        Assert.True(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("a register")));
+        var twenty = Unit("20");
+        Assert.False(ProvisionRemainder.PastMissedHeading(d, twenty, 1, text.Length));      // no number is missing after it
+    }
+
     [Fact] public void ANumberReadWrongGivesNothing()
     {
         var d = Rules(14, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n16. Hearing.\u2014No hearing is held after thirty days.\n\n19. Orders.\u2014An order is signed.\n");
         Assert.Contains(ProvisionSegmenter.Segment(d).Provisions, p => p.Number == "18" && d.Pages[1].Text[p.Start..p.End].Contains("thirty days"));   // the splitter puts rule 16 under 18
         Assert.Null(AfterRule(d, "18", "An appeal lies to the board."));
+        // the same when the quotation already stands past the misread heading: what follows is rule 16's, not rule 18's
+        var past = Rules(14, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n16. Hearing.\u2014No hearing is held after thirty days. " + Later + "\n19. Orders.\u2014An order is signed.\n");
+        Assert.Contains(ProvisionSegmenter.Segment(past).Provisions, p => p.Number == "18" && past.Pages[1].Text[p.Start..p.End].Contains("thirty days"));
+        Assert.Null(AfterRule(past, "18", "after thirty days."));
+    }
+
+    [Fact] public void NumberedNotesAndFootnotesBeforeTheQuotationDoNotHideTheRest()
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board.\nNotes\n1. The form is blue.\n2. The register is green. " + Later + "\n19. Orders.\u2014An order is signed.\n");
+        Assert.Equal(Later.Trim(), Text(AfterRule(d, "18", "The register is green.")!));
+        var two = Doc("act", "1. Appeals.\u2014An appeal lies to the board and\n4. Subs. by Act 9 of 2021, s. 4, for \"court\" (w.e.f. 1-1-2021).\n", "is heard in public. " + Later + Next);
+        Assert.Equal(Later.Trim(), Text(After(two, "is heard in public.", 2)!));
     }
 
     [Fact] public void ACommaAfterTheNextNumberStillEndsTheProvision()
