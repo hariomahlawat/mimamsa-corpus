@@ -28,6 +28,7 @@ static class FullLibrary
         _a = args;
         try { Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.BelowNormal; } catch (Exception) { }
         var sw = Stopwatch.StartNew();
+        if (Opt("--full") == "recipe") return Recipe();
         var g = GenerationStore.Load(Opt("--site")!, null, TextStoreOptions.Memory, null);
         var gdir = Path.Combine(Opt("--site")!, "generations", g.GenerationId);
         var section = Opt("--full")!;
@@ -280,6 +281,36 @@ static class FullLibrary
         }
         o["control_swapped"] = Spread(order.Select((i, n) => Diff(fresh[i], fresh[order[(n + 1) % order.Length]])).ToList());
         Log(o["difference"]!.ToJsonString());
+    }
+
+    /// Recomputes recorded batches as they were computed and compares every text with the stored vector.
+    /// --recipe: a local file [[text, ...], ...]; its texts carry private notes and are never committed.
+    static int Recipe()
+    {
+        using var emb = Model(Int("--threads", 6)); int M = ProvisionMeaning.MaxTokens;
+        var batches = JsonSerializer.Deserialize<string[][]>(File.ReadAllText(Opt("--recipe")!))!;
+        var stored = VectorStore.Load(Opt("--vectors")!, emb.Dim); if (stored.LoadIssue is { } why) throw new InvalidOperationException(why);
+        var order = Enumerable.Range(0, batches.Length).ToArray(); if (Opt("--order") == "shuffled") new Random(7).Shuffle(order);
+        if (Int("--limit", 0) is > 0 and var lim) order = order.Take(lim).ToArray();
+        List<double> whole = [], alone = []; int lacking = 0, exact = 0; var ms = new List<double>();
+        foreach (var b in order)
+        {
+            var t = Stopwatch.StartNew(); var e = emb.Embed(batches[b], M); ms.Add(t.Elapsed.TotalMilliseconds); bool all = true;
+            for (int i = 0; i < e.Length; i++)
+            {
+                if (!stored.TryGet(VectorStore.Key(emb.ModelSha256, M, batches[b][i]), out var v)) { lacking++; all = false; continue; }
+                whole.Add(Diff(v, e[i])); all &= whole[^1] == 0;
+                if (i == 0 && alone.Count < 200) alone.Add(Diff(v, emb.EmbedOne(batches[b][i], M)));
+            }
+            if (all) exact++;
+            if (ms.Count % 50 == 0) Log($"{ms.Count} of {order.Length} batches, {exact} exact, largest difference {whole.Max():0.0e0}");
+        }
+        ms.Sort();
+        var o = new JsonObject { ["section"] = "recipe", ["model"] = emb.ModelSha256, ["threads"] = Int("--threads", 6), ["vectors_sha256"] = Sha(Opt("--vectors")!), ["cpu"] = Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER"),
+            ["batches_recorded"] = batches.Length, ["batches_computed"] = order.Length, ["batches_exact"] = exact, ["texts_without_a_vector"] = lacking,
+            ["whole_batch"] = Spread(whole), ["control_first_text_alone"] = Spread(alone), ["ms_per_batch_median"] = Math.Round(ms[ms.Count / 2], 1), ["note"] = "Proposal only; no contract value changed." };
+        File.WriteAllText(Opt("--out")!, o.ToJsonString(new JsonSerializerOptions { WriteIndented = true })); Log(o["whole_batch"]!.ToJsonString()); Log("written " + Opt("--out"));
+        return 0;
     }
 
     /// Why vectors made in batches differ: one cause at a time, on the same texts.
