@@ -79,3 +79,8 @@ Codex found that 74ca6bd3 showed **following rules as part of the rule asked for
 Small: three continuations end with a chapter or group heading; "Compare Army Act 1950 …" adds a wrong line that "Compare Army Act 1950" is not held, though the section is shown.
 
 **Tribunal's Procedure Rules 2008:** pages 1 to 22 are the Hindi text, unreadable as scanned; the English starts on page 23. Asked for: a page notice saying so before the build, since most of these rules bring up unreadable words. The copy is next for correction.
+
+## Acceptance of 062d7527 WITHDRAWN (24 December 2026, late)
+Codex found two more faults: "Rule 7 of the Air Force Rules" was read as the Army and Air Force (Disposal of Private Property) Rules, with no "not held" notice; and where the library had missed a heading, a named rule was still quoted together with the next one. My 413 provisions did not show either: I asked only for instruments that are held, by their full names, and looked for following provisions only by a number printed at the start of a line.
+
+**Added to my check for the final commit, before seeing it:** names that resemble a held instrument but are not one (must be refused, with a notice that is true); shortened names; and every provision whose next number the library lacks, read to its end by eye where the pattern finds nothing. Marks: no wrong instrument, no words of another provision, no false notice, and the earlier marks unchanged.
