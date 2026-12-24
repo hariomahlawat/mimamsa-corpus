@@ -249,6 +249,9 @@ public static class SiteRestore
         {
             // ---- 2: authenticate and extract everything first
             var sitePart = Extract(Path.Combine(o.BackupDir, SiteBackup.PartFile(SiteBackup.SitePart)), SiteBackup.SitePart, key, Path.Combine(work, "site"), o.MaxEntries);
+            // a backup is restored only onto a site of its own kind: a development backup brings development trust with it
+            if (((string?)sitePart.Manifest["mode"] == SiteKind.Production) != (cfg.Mode == SiteKind.Production))
+                throw new BackupException("BACKUP_SITE_KIND", $"this backup is of a '{(string?)sitePart.Manifest["mode"]}' site and this is a '{cfg.Mode}' site");
             var cands = new List<Candidate>();
             if (ownAo)
             {

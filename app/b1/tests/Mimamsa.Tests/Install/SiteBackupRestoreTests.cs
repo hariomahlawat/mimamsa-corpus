@@ -106,6 +106,18 @@ public class SiteBackupRestoreTests : IClassFixture<BackupFixture>
             : new();
 
     [Fact]
+    public void A_backup_is_restored_only_onto_a_site_of_its_own_kind()
+    {
+        var o = System.Text.Json.Nodes.JsonNode.Parse(S3cDirs.Config(Path.Combine(F.Base, "kind")).SourceBytes)!.AsObject();
+        o["mode"] = "production"; o["database"]!.AsObject().Remove("disposable_prefix");
+        var t = InstallConfig.Parse(Encoding.UTF8.GetBytes(o.ToJsonString()));
+        InstallLayout.Create(t, null, "test");
+        var before = Snapshot(t.Root("site"));
+        Assert.Equal("BACKUP_SITE_KIND", Code(() => F.Restore(t, F.B2)));
+        Assert.Equal(before, Snapshot(t.Root("site")));
+    }
+
+    [Fact]
     public void Backup_is_encrypted_checksummed_and_excludes_knowledge_and_secrets()
     {
         var entries = BackupRepack.Read(Path.Combine(F.B2, "site.mbk"), F.Key, "site").Select(e => e.Name).ToList();

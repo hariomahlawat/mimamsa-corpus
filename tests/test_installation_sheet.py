@@ -116,6 +116,34 @@ def test_a_sheet_on_the_media_it_checks_is_refused(site):
     assert setup(site, write(site, values(site), "saved/sheet.txt"), Backup=site / "saved").startswith("REFUSED SHEET_ON_MEDIA")
 
 
+@windows
+def test_the_development_switch_is_refused_with_a_production_bundle_and_needed_with_a_development_one(site):
+    assert setup(site, Mutating=True, Class="PRODUCTION") == "OK"
+    assert "-AcceptDevelopmentBuild is refused" in setup(site, Mutating=True, Class="PRODUCTION", Accept=True)
+    assert "DEVELOPMENT-signed" in setup(site, Mutating=True)
+    assert setup(site, Mutating=True, Accept=True) == "OK"
+
+
+def test_the_importer_goes_by_what_the_site_is(tmp_path):
+    """The command line cannot make a production site take development media, nor the other way round. Without a sheet: nothing."""
+    pytest.importorskip("jsonschema")
+    pytest.importorskip("cryptography")
+    s = tmp_path / "site"
+    s.mkdir()
+
+    def run(mode):
+        p = subprocess.run([sys.executable, str(SETUP / "import_corpus.py"), "--src", str(REPO), "--libs", str(tmp_path), "--site", str(s), "--release", str(tmp_path),
+                            "--trust", str(tmp_path / "none.json"), "--register", str(tmp_path / "r.json"), "--work", str(tmp_path / "w"), "--mode", mode],
+                           capture_output=True, text=True, timeout=120)
+        return json.loads(p.stdout.splitlines()[-1])["message"] if p.returncode == 2 else p.stderr
+    assert "not a production site" in run("production")      # a site without the file is a development site
+    (s / "SITE_KIND").write_text("production\n")
+    assert "not a development site" in run("development")
+    assert "only with the owner's sheet" in run("production")
+    (s / "SITE_KIND").write_text("development\n")
+    assert "none.json" in run("development")      # goes on, to the missing trust list
+
+
 def key(raw, *purposes, revoked=False):
     return SimpleNamespace(raw=raw, purposes=frozenset(purposes), revoked=revoked, holder="OWNER", key_id="x")
 

@@ -584,6 +584,8 @@ app.Use(async (ctx, next) =>
 // two slots are resident (disk text store and disk index required; see GenerationHost). The response boundary covers
 // every surface (ActivationRouteInventory, ActivationBoundary); facets and totals are counted over surviving results.
 bool activationEnabled = false;
+// a production site is served only with activation on and without development trust, whatever the service's settings say
+Mimamsa.Core.Activation.SiteKind.Check(new Mimamsa.Core.Activation.SiteLayout(site), production: activationConf && !conf.GetValue("Mimamsa:Activation:DevelopmentTrust", false));
 if (activationConf)
 {
     var actSite = new Mimamsa.Core.Activation.SiteLayout(site);

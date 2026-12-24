@@ -52,7 +52,7 @@ Type the sheet into a text file on the computer, outside the media, and pass it 
 | A trust list with a usable key, or a purpose of a key, that is not on the sheet | the import is refused; nothing is imported. The key's holder and name play no part |
 | The sheet lies on the media, or in the backup, that it checks | refused |
 | A missing, repeated, shortened or unknown entry | refused |
-| `site = production` | refused until part 3 is built |
+| `site = production` | refused until the owner releases production installation |
 
 - Setup keeps the values beside the program files, where only administrators write, not in the data folder: a restore replaces that folder with
   the backup's copy. Every later step compares with them again.
@@ -60,6 +60,17 @@ Type the sheet into a text file on the computer, outside the media, and pass it 
 - **A restore on a new computer** needs the sheet again. The exclusion trust list in the backup must be the very file on the sheet. If the owner
   has replaced that list since, the owner issues a sheet that names the present one.
 - A development installation without a sheet works as before, unless the site was once installed with one. A production-signed bundle needs a sheet.
+
+## The kind of site
+Setup writes what the site is, once, in `SITE_KIND` in the site folder. The web service, the activation tool, staging and the import read it there:
+
+- a production site refuses development trust, whatever a service's settings or a command line say, and is not served without activation;
+- a site never changes its kind, and a site already in use never becomes a production site: that is a new installation;
+- a backup is restored only onto a site of its own kind. The file is not part of a backup;
+- a damaged file opens nothing.
+
+The kind comes from the sheet. The library's own signature is then checked in production mode with the release key on the sheet: a missing,
+damaged or development signature is refused, and nothing falls back to development. `-AcceptDevelopmentBuild` is refused with a production bundle.
 
 **Stricter than the proposal:** the proposal would also accept a restored trust list that follows from the one on the sheet through signed updates.
 Asking for a new sheet is simpler and leaves nothing to judge on site.
