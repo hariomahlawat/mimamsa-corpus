@@ -25,7 +25,8 @@
    profile does not start without it (PR 208).
 5. **No production site can be installed.** Setup makes development sites only, a pilot included, and these accept media signed with
    test keys. Nothing outside the media vouches for the keys they carry. [Proposal](R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md).
-   **Update, 25 December:** built and in review (PR 207, PR 208). Setup still refuses until the owner releases the step.
+   **Update, 25 December:** the signed installation sheet is merged (PR 207); the stated kind of site is built and accepted by the
+   independent reviewer, and waits for Codex (PR 208). Setup still refuses until the owner releases the step.
 
 ## Register
 
@@ -33,7 +34,7 @@
 | --- | --- | --- | --- |
 | Build from a clean checkout | PARTIAL | Shown for the internal candidate: one script builds and starts it from a fresh clone. Four inputs are not in Git and must be supplied by hash: the library, the vectors, the Manual store and two research tables. The full package build is not yet repeated | |
 | Installation, guided setup | OPEN | Never run end to end ([DQ-1 plan](DQ1_EXECUTION_PLAN.md)) | **2nd machine** |
-| Production installation mode | PARTIAL | Blocker 5. Built, in review; checklist items 4 and 5 | Codex, Owner |
+| Production installation mode | PARTIAL | Blocker 5. PR 207 merged, PR 208 waits for Codex; the step stays closed in Setup | Codex, Owner |
 | Reinstall and uninstall keep data | PARTIAL | Covered in CI journeys; the bundle's own steps are not run | **2nd machine** |
 | Offline operation | PARTIAL | No runtime service is used; not shown on a host without a network | **2nd machine** |
 | Dependencies and prerequisites | DONE for RC-3 | .NET, VC++, PostgreSQL and Python bundled with checked hashes; to repeat for R1.1 | |
@@ -52,6 +53,8 @@
 | Quotations shown without their last check | FIXED in the code, not in any build | After 200 answers to one user in an hour, answers still appeared but skipped the re-check before display and lost their warning labels. Present since 15 December, so also in the owner's evaluation build of 24 December and in RC-3. Now the user's oldest record makes room, and quotations without a record are withheld. Tested through the real route | RC-3 is frozen: **Owner** to decide if it is ever used; Codex |
 | Copies the register could not release | OPEN | of its 2,745 entries, 49 name judgments the library does not hold and 572 are refused because an older record says completeness was not checked; those stay readable, not quotable (PD-QP-02, owner) | Codex |
 | Third-party notices | DONE for RC-3 | Accepted by Codex for that exact package; to repeat for R1.1 | |
+| Everyday use by an officer | OPEN | Fourteen everyday tasks on the r4 candidate, marked by the independent reviewer (AI): 26 critical provisions, 10 in the main list, 2 under further provisions, 5 only as a link, 9 absent. By the marks fixed beforehand 1 task of 14 is fully served; counting only missing provisions, 5 are complete, 4 lack one, 5 lack two or more | |
+| Printing an answer | PARTIAL | An answer printed as a blank sheet; repaired in PR 209, waits for Codex. An answer or passage cannot yet be saved | Codex |
 | On-screen notices | DONE | Research aid, completeness, page defects, service, changes of criminal code | |
 | Exclusion media for the installation test | PARTIAL | The owner allowed a test-only key for DQ-1 alone (24 December). Not issued until the package is fixed ([plan](DQ1_EXECUTION_PLAN.md)) | |
 | Exclusion media for a pilot site | BLOCKED | None issued; the test media must not be used | **Owner** (register authority) |
@@ -90,11 +93,11 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 ### Outstanding, in order
 | # | Item | Waits on | Who | Date |
 | --- | --- | --- | --- | --- |
-| 1 | A provision named in a question comes first (PR 204); then evaluation build r4 and its independent check | Codex, checks, Fable | Opus, Fable | 25 December |
+| 1 | A provision named in a question comes first (PR 204); then evaluation build r4 and its independent check. Accepted by Fable, checks green; a candidate of r4 is built and tested. r3 stays the evaluation build | Codex, at its usage limit since 25 December 01:07 | Opus, Fable | the day Codex answers |
 | 2 | Two-language instruments: page notices in r4; English text divided and corrected in the next library | the second reading is done; the next library | Opus, Fable | notices 25 December; text 28 December |
-| 3 | 2023 Rules quotable in evaluation builds, page by page | Astra's result for each page | Astra, Opus | within a day of each result |
-| 4 | Production installer, parts 1 and 2: bundle hash and key fingerprints on a signed sheet. Built (PR 207) | Fable | Opus | 29 December |
-| 5 | Installer part 3: the kind of site is stated and never falls back; no unsigned model. Built (PR 208) | 4, Codex, Fable | Opus | 2 January |
+| 3 | 2023 Rules quotable in evaluation builds, page by page. The mechanism is built and opens nothing yet (PR 210) | Astra's result for each page; Codex | Astra, Opus | within a day of each result |
+| 4 | Production installer, parts 1 and 2: bundle hash and key fingerprints on a signed sheet. **Merged** (PR 207) | done | Opus | 25 December |
+| 5 | Installer part 3: the kind of site is stated and never falls back; no unsigned model. Built and accepted by Fable (PR 208) | Codex | Opus | the day Codex answers |
 | 6 | Limits for the sampled checks. Production refuses the **whole** library until they are measured, search by words included | method agreed first; the second computer | Opus, Codex; owner accepts | here by 5 January; second computer after 12 January |
 | 7 | Production library: the 198 corrected judgments and orders (196 of them in the present library) keep their earlier text, the approved pages in, two-language instruments and Pension Regulations Part I corrected | Astra, the owner's nominee, Codex | Opus, Fable | a trial library by 6 January; the approved one: no basis |
 | 8 | Search by meaning that a site can reproduce. **A condition for commissioning:** words alone are not enough | fresh independent questions; the model gate (owner) | Opus, Fable | candidate by 8 January; use in production: no basis |
