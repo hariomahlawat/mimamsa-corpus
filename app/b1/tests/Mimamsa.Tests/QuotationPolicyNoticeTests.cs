@@ -103,9 +103,18 @@ public class QuotationPolicyNoticeTests
 
     // Fable, 23 Dec 2026: the notice was only among the reply's notes, not beside the passage it concerns
     [Fact]
+    public void A_passage_answers_for_every_page_its_text_comes_from()
+    {
+        var e = new Mimamsa.Core.Research.Agent.EvidenceItem("E1", "d", "c", "t", 5, 0, 1, "x", Mimamsa.Core.Research.Agent.EvidenceRole.RELEVANT, null, null);
+        Assert.Equal(new[] { 5 }, e.Pages);
+        Assert.Equal(new[] { 4, 5, 6 }, (e with { Opening = new(4, 0, 1, "o"), Rest = new(6, 0, 1, "r") }).Pages);
+        Assert.Equal(new[] { 5 }, (e with { Opening = new(5, 0, 1, "o") }).Pages);
+    }
+
+    [Fact]
     public void Research_passages_carry_their_page_notices()
     {
-        Assert.Contains("page_notices = s.Generation.Documents.GetValueOrDefault(e.DocId)?.NoticesFor([e.Page]) ?? []", Web("Api.Agent.cs"));
+        Assert.Contains("page_notices = s.Generation.Documents.GetValueOrDefault(e.DocId)?.NoticesFor(e.Pages) ?? []", Web("Api.Agent.cs"));
         Assert.Contains("...(e.page_notices || []).map(", Web("wwwroot", "assets", "js", "assistant.js"));
     }
 

@@ -173,7 +173,11 @@ public enum EvidenceKind { QUOTATION, DISCOVERY }
 
 public sealed record EvidenceItem(string Ref, string DocId, string CopySha256, string Title, int Page, int Start, int End, string Text,
                                   EvidenceRole Role, string? DocType, string? IssueDate, EvidenceKind Kind = EvidenceKind.QUOTATION, bool Continues = false,
-                                  string? Applicability = null, EvidenceRest? Rest = null, EvidenceRest? Opening = null, bool OpeningGap = false);
+                                  string? Applicability = null, EvidenceRest? Rest = null, EvidenceRest? Opening = null, bool OpeningGap = false)
+{
+    // every page whose text this item displays: its own, and those of its opening words and continuation
+    public IReadOnlyList<int> Pages => new[] { Page, Opening?.Page ?? Page, Rest?.Page ?? Page }.Distinct().OrderBy(p => p).ToList();
+}
 
 /// PREREG_WP: the rest of a section that runs on to the next printed page: a verified quotation with its own page anchor.
 public sealed record EvidenceRest(int Page, int Start, int End, string Text);
@@ -502,7 +506,7 @@ public sealed partial class ResearchAgent
         if (restrictedShown && evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.RestrictedPages?.Contains(x.Page) == true))
             disclosures.Add(Generation.SourceCompleteness.RestrictedPageNotice);
         // owner PD-QUAL-ER2008: a page notice (e.g. a printed sheet missing from the held copy) goes with every shown page it names
-        foreach (var g in evidence.Select(x => (x.DocId, x.Page)).Distinct()
+        foreach (var g in evidence.SelectMany(x => x.Pages.Select(p => (x.DocId, Page: p))).Distinct()
                      .SelectMany(k => (_doc(k.DocId)?.NoticesFor?.Invoke([k.Page]) ?? []).Select(n => (k.DocId, k.Page, n)))
                      .GroupBy(x => (x.DocId, x.n)))
         {
