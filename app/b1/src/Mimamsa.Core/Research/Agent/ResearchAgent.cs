@@ -102,6 +102,10 @@ public sealed record AgentOptions
     /// PREREG_RQ (dev only): the number of the provision a lane chose in this passage. Its quote then starts at that provision's
     /// printed number: a stored passage can begin with the end of the section before it. Null = quote by words, as before.
     public Func<Passage, string?>? LaneNumber { get; init; }
+    /// Where the provisions the question names by number are printed on this passage's page: [Start, End) on the page, and whether the
+    /// provision goes on overleaf. A quotation chosen by shared words can stop short of the very provision asked for ("rule 15 of the X
+    /// Rules" shares no word with rule 15); it then starts at that provision. Null or empty = quote by words, as before.
+    public Func<Passage, IReadOnlyList<(int Start, int End, bool GoesOn)>>? NamedProvisions { get; init; }
     /// PREREG_RQ2 (dev only): remedies go under Further provisions after the other items there, FurtherCap in all.
     public bool RemedyFurther { get; init; }
     public int FurtherCap { get; init; } = 3;
@@ -418,13 +422,19 @@ public sealed partial class ResearchAgent
                 (s, e, hits, ownStart) = (own.start, own.end, 1, true);   // PREREG_RQ
             if (!ownStart && laneTerms?.ContainsKey(p) != true && (askNew.Contains(p) ? _o.AskSupport : _o.Support)?.Invoke(p) is { Count: > 1 } sup && BetterSupported(p.Text, s, e, sup, _o.MaxQuoteChars) is { } bs)
                 (s, e, hits, ownStart) = (bs.start, bs.end, 1, true);     // PREREG_OS
+            (int Start, int End, bool GoesOn)? asked = NamedOutside(_o.NamedProvisions?.Invoke(p) ?? [], p.CharStart, p.CharStart + p.Text.Length, p.CharStart + s, p.CharStart + e);
+            if (asked is { } ask)
+            {
+                s = ask.Start - p.CharStart; hits = 1; ownStart = true;
+                e = EndWithin(p.Text, s, Math.Min(p.Text.Length, ask.End - p.CharStart), false, _o.MaxQuoteChars).end;
+            }
             if (e - s < 20 || hits < 1) continue;   // review M4: a quotation must share at least one term with the question
             var d = _doc(p.DocId); if (d is null) continue;
             int from = p.CharStart + s, to = p.CharStart + e; var quote = p.Text[s..e];
             // a section is stored in several passages: a quote that starts at its heading goes on to its end on the page, so
             // the reader gets the rule and not only its opening words
             if ((d.DocType == "act" || ownStart) && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } page && to <= page.Length && page.AsSpan(from, to - from).SequenceEqual(quote)
-                && SectionEnd(page, from, _o.MaxSectionChars) is { } whole)
+                && (asked is { } own2 ? EndWithin(page, from, Math.Min(own2.End, page.Length), own2.GoesOn, _o.MaxSectionChars) : SectionEnd(page, from, _o.MaxSectionChars)) is { } whole)
             {
                 if (whole.end > to) { to = whole.end; quote = page[from..to]; }
                 if (whole.more) continues.Add((p.DocId, p.Page, from));
@@ -924,6 +934,20 @@ public sealed partial class ResearchAgent
             next = stop > from ? stop + 1 : from + maxChars; more = true;
         }
         return (Trim(page, (from, next)).e, more);
+    }
+    /// The first provision asked for that begins in the passage, when the quotation [s, e) shares nothing with any of them (all on the page).
+    public static (int Start, int End, bool GoesOn)? NamedOutside(IReadOnlyList<(int Start, int End, bool GoesOn)> named, int from, int to, int s, int e)
+    {
+        if (named.Any(n => s >= n.Start && s < n.End || s < n.Start && e - n.Start >= Math.Min(200, n.End - n.Start))) return null;   // already quoted, or enough of its opening
+        var here = named.Where(n => n.Start >= from && n.Start < to).OrderBy(n => n.Start).ToList();
+        return here.Count == 0 ? null : here[0];
+    }
+    /// [from, end) of a page, cut at the last sentence that fits. More: it was cut, or goes on overleaf.
+    public static (int end, bool more) EndWithin(string page, int from, int end, bool goesOn, int maxChars)
+    {
+        if (end - from <= maxChars) return (Trim(page, (from, end)).e, goesOn);
+        int stop = page.LastIndexOfAny(['.', ';', ':'], from + maxChars - 1, Math.Max(1, maxChars - 20));
+        return (Trim(page, (from, stop > from ? stop + 1 : from + maxChars)).e, true);
     }
     /// PREREG_OS: the span of the provision with the most searches behind it, when it is not in the quoted span and has strictly more than
     /// every provision that is. A provision is in the span when its printed number is, or when the span lies in its text.

@@ -185,6 +185,17 @@ public static partial class Api
     internal static bool DiscoveryDeliverable(Mimamsa.Core.Generation.DocumentRecord d, int page) =>
         AgentDiscoveryAllowed(d) || d.AccessMarking is null && d.PageRestrictedOnly([page]);
 
+    /// Where the provisions a question names by number begin, for the passages that hold them.
+    static Func<Mimamsa.Core.Generation.Passage, IReadOnlyList<(int, int, bool)>>? NamedIn(AppServices s, Mimamsa.Core.Search.SearchIndex ix, string question)
+    {
+        if (ProvisionsOf(s) is not { } pix) return null;
+        var named = Mimamsa.Core.Search.ProvisionReferences.Resolve(question, ix.Resolver, pix.Catalog, id => s.VisibleDocument(id) is null).Hits
+            .Where(h => h.Tier == "reference").ToLookup(h => (h.Unit.DocId, h.Unit.StartPage), h => h.Unit);
+        if (named.Count == 0) return null;
+        return p => named[(p.DocId, p.Page)].Select(u => s.Generation.Documents.TryGetValue(u.DocId, out var d) ? Mimamsa.Core.Statutes.ProvisionRemainder.OnItsPage(d, u) : null)
+                                            .OfType<(int, int, bool)>().ToList();
+    }
+
     static void MapAgent(WebApplication app, ResearchAgentHost host)
     {
         app.MapGet("/api/research/agent/status", async (HttpContext ctx, AppServices s) =>
@@ -456,6 +467,7 @@ public static partial class Api
                         .Where(u => !army || s.Search.DocService(u.DocId) is not { } sv || sv.Equals("army", StringComparison.OrdinalIgnoreCase))
                         .Select(u => (Chosen(ix.Passages[u.FirstPassage], u.Number), "")).ToList();
                 } : null,
+                NamedProvisions = NamedIn(s, ix, q),
                 LaneNumber = exp.LaneStart > 0 ? p => laneNumbers.GetValueOrDefault(p) : null, RemedyFurther = exp.LaneStart == 2, RemedyLinks = exp.LaneStart == 3, NextPage = exp.NextPage == 1,
                 Support = exp.OwnProvision == 1 && ProvisionsOf(s) is { } spix
                     ? p => laneFound.Count == 0 ? [] : spix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, laneFound.GetValueOrDefault(u.Id)?.Count ?? 0)).ToList() : null,
