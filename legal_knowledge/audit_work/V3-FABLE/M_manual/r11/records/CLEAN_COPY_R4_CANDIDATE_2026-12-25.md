@@ -20,3 +20,11 @@ Not tested: a second computer, a clean Windows account, the installer. The copy 
 - **An answer now prints.** Three answers were printed. In the longest (10 passages, 8 pages) the beginning and end of every passage, overleaf part and further provision are on paper, with their warnings.
 - **One fault: the printed question can be one that was never asked.** If the officer changes the question box after the answer, leaves the page and returns, the sheet carries the changed text above the old answer. Reported; the answer's own question must be printed.
 - The library release and the pack reference are not on the sheet. Asked for.
+
+## PR 209 at a49f7e26: the printed question (25 December 2026)
+Printed through the running test copy, whose page script already has the corrected line. The question box was changed after asking: the sheet (4 pages) shows the question that was answered (section 39), not the text in the box. A second answer (section 142) prints its own question. **The fault is gone; agreed.** Not included, and not a condition: library release and pack on the sheet. The test copy on 5411 lacks the PDF viewer files (404), so its pages stay empty in a browser; I supplied those files from candidate 2 for the test. The build itself has them.
+
+## PR 210 at f83e8c85: 2023 Entitlement Rules page by page (read, not run)
+Agreed in substance: production opens nothing, unnamed pages and pages without a notice stay withheld, a passage running on to an unchecked page is not quoted. The 19 pages of these Rules in Astra's batch have exactly the hash of the served text; so have the 23 pages of the 2008 Rules.
+**One change asked for:** the tool removes every recorded page defect of an opened page, whatever text the defect was found in. Five of the 19 pages have one (6, 8, 10, 14, 17), all found in the scanner's earlier text. A defect found later in the corrected text would be removed without a question, although the description says a recorded defect still withholds the page.
+66 of the 121 pages in the batch, all letters of the Ministry, still show the scanner's text in this library, marked as unverified. Astra's result on them applies only once the transcription is in a library.
