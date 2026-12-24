@@ -236,6 +236,10 @@ public static class SiteRestore
         var cfg = o.Config;
         var site = cfg.Site;
         var key = o.Key;
+        // what the target was installed as decides, not the configuration given for this run
+        bool productionSite = SiteKind.Read(site) == SiteKind.Production;
+        if (productionSite != (cfg.Mode == SiteKind.Production))
+            throw new BackupException("TARGET_SITE_KIND", $"the configuration says '{cfg.Mode}', but the target site was {(productionSite ? "" : "not ")}installed as a production site");
         // checksums + end-to-end authentication of every part used, before anything is extracted
         var verify = new JsonObject { ["site"] = SiteBackup.VerifyPart(o.BackupDir, key, SiteBackup.SitePart) };
         bool ownAo = SiteBackup.HasPart(o.BackupDir, SiteBackup.AppendOnlyPart);
@@ -250,7 +254,7 @@ public static class SiteRestore
             // ---- 2: authenticate and extract everything first
             var sitePart = Extract(Path.Combine(o.BackupDir, SiteBackup.PartFile(SiteBackup.SitePart)), SiteBackup.SitePart, key, Path.Combine(work, "site"), o.MaxEntries);
             // a backup is restored only onto a site of its own kind: a development backup brings development trust with it
-            if (((string?)sitePart.Manifest["mode"] == SiteKind.Production) != (cfg.Mode == SiteKind.Production))
+            if (((string?)sitePart.Manifest["mode"] == SiteKind.Production) != productionSite)
                 throw new BackupException("BACKUP_SITE_KIND", $"this backup is of a '{(string?)sitePart.Manifest["mode"]}' site and this is a '{cfg.Mode}' site");
             var cands = new List<Candidate>();
             if (ownAo)

@@ -42,8 +42,8 @@ The owner allowed a test-only key for the installation test alone. This is not a
    RC-3's (`fc7ea07e...`), so the bytes to sign, `u.json` `741e3895...`, fit both. Check again when the package is fixed.
 2. Run `exclusion_media.py prepare --holder DEVELOPMENT --issued-at 2026-12-16T00:00:00Z --valid-until <a date soon after the test>`
    with `--release <package>`. The tool refuses another register. Only the trust list differs from the RC-3 request.
-3. Make a new random key outside the repository, sign, and complete. The folder then holds `TEST_ONLY.txt`.
-4. Check the media independently before use. After the test, destroy the key and the media.
+3. Make two new random keys outside the repository: one signs the update, the other is the `trust_list` key. Sign, and complete with both public keys. The folder then holds `TEST_ONLY.txt`.
+4. Check the media independently before use. After the test, destroy both keys and the media.
 
 **What protects other sites from these media.** The code refuses them in production mode (`tests/test_exclusion_media.py`), but no
 production site can be installed yet: Setup makes development sites only, and those accept them. Relabelling the key's holder and name
