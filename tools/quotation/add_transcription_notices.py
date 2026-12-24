@@ -1,0 +1,61 @@
+"""Give every AI-transcribed page a page notice in a quotation register (owner, 24 Dec 2026: "Clearly identify unverified AI
+transcriptions"). Deterministic: same inputs, same bytes. Nothing else in the register changes, and nothing is authorised.
+
+usage: add_transcription_notices.py <register.json> <text_corrections.json> <out.json> [--reviews <reviews.json>]
+
+--reviews: { "format": "mimamsa-transcription-reviews/1", "pages": [ { "doc_id", "page", "corrected_page_text_sha256",
+             "ai_review": null | {"outcome","by","date","evidence"}, "human_review": null | {same} } ] }
+The two reviews are separate facts. An AI review never counts as a check by a person: it changes the notice's words, and only a
+human review of the exact text with outcome VERIFIED removes the notice. A review of other text than the page's is refused.
+"""
+import hashlib, json, sys
+from pathlib import Path
+
+NONE = "Unverified AI transcription. No person has checked this page's text against the original page image."
+AI = "AI transcription, checked only by AI. No person has checked this page's text against the original page image."
+OUTCOMES = {"VERIFIED", "VERIFIED_WITH_CORRECTIONS", "PARTIALLY_VERIFIED", "UNRESOLVED", "SOURCE_DEFECT", "HUMAN_REVIEW_REQUIRED"}
+
+
+def outcome(review, where):
+    if review is None: return None
+    if review.get("outcome") not in OUTCOMES or not review.get("by") or not review.get("date") or not review.get("evidence"):
+        raise SystemExit(f"REVIEW_INCOMPLETE: {where}")
+    return review["outcome"]
+
+
+def build(register, corrections, reviews=None):
+    pages = {}
+    for e in corrections["entries"]:
+        k = (e["doc_id"], e["page"])
+        if k in pages: raise SystemExit(f"DUPLICATE_CORRECTION: {k}")
+        pages[k] = e
+    said = {}
+    if reviews is not None:
+        if reviews.get("format") != "mimamsa-transcription-reviews/1": raise SystemExit("REVIEWS_FORMAT")
+        for r in reviews["pages"]:
+            k = (r["doc_id"], r["page"])
+            if k in said: raise SystemExit(f"DUPLICATE_REVIEW: {k}")
+            if k not in pages or pages[k]["corrected_page_text_sha256"] != r["corrected_page_text_sha256"]: raise SystemExit(f"REVIEW_OF_OTHER_TEXT: {k}")
+            said[k] = (outcome(r["ai_review"], k), outcome(r["human_review"], k))
+    groups = {}
+    for k, e in pages.items():
+        ai, person = said.get(k, (None, None))
+        if person == "VERIFIED": continue
+        groups.setdefault((e["doc_id"], e["source_copy_sha256"], AI if ai == "VERIFIED" else NONE), []).append(e["page"])
+    new = [{"doc_id": d, "sha256": sha, "pages": sorted(ps), "notice": n, "evidence": "text_corrections.json: transcribed by an AI model from the page image"}
+           for (d, sha, n), ps in sorted(groups.items())]
+    out = dict(register)
+    out["page_notices"] = [n for n in register.get("page_notices", []) if n["notice"] not in (NONE, AI)] + new
+    return out
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]; reviews = None
+    if "--reviews" in a:
+        i = a.index("--reviews"); reviews = json.loads(Path(a[i + 1]).read_text(encoding="utf-8")); del a[i:i + 2]
+    if len(a) != 3: raise SystemExit(__doc__)
+    r = build(json.loads(Path(a[0]).read_text(encoding="utf-8")), json.loads(Path(a[1]).read_text(encoding="utf-8")), reviews)
+    b = (json.dumps(r, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    Path(a[2]).write_bytes(b)
+    t = [n for n in r["page_notices"] if n["notice"] in (NONE, AI)]
+    print(f"{sum(len(n['pages']) for n in t)} pages in {len({n['doc_id'] for n in t})} documents; sha256 {hashlib.sha256(b).hexdigest()}")

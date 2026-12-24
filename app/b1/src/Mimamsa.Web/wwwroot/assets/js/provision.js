@@ -73,7 +73,7 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
 
     card("prov-judgments", `Judgments that cite it${r.judgments.length ? ` (${r.judgments.length})` : ""}`,
       r.judgments.length ? more(r.judgments, (j) => h("li", page(j), h("div.muted", [j.court, j.date ? fmtDate(j.date) : null, j.mentions > 1 ? `${j.mentions} mentions` : null].filter(Boolean).join(" · ")),
-        j.quote ? h("blockquote", j.quote) : null), "judgments") : h("p", "No citing judgment has been recorded for this provision."),
+        j.quote ? h("blockquote", j.quote) : null, ...(j.page_notices || []).map((x) => h("p.prov-flag", { role: "note" }, x))), "judgments") : h("p", "No citing judgment has been recorded for this provision."),
       h("p.muted", r.judgments_note, " ", to("/r?q=" + encodeURIComponent(`${p.label.toLowerCase()} ${r.title}`), "Search all judgments for it"))),
     notHeldCard,
     h("p.manual-steps", step(r.previous, "Previous"), step(r.next, "Next")));

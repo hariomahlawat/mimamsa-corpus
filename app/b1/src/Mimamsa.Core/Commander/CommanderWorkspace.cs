@@ -33,8 +33,17 @@ public interface ICommanderSource
 
 public sealed record CommanderGroup(string Label, string Note, IReadOnlyList<ProvisionRef> Items);
 
+/// A page of a held copy that a note rests on.
+public sealed record NoteSource(string DocId, int Page, string Label);
+
+/// One statement of a note with the pages it rests on. It is shown only when every one of those documents can be read here.
+public sealed record NotePoint(string Text, IReadOnlyList<NoteSource> Sources);
+
+public sealed record CommanderNote(string Title, IReadOnlyList<NotePoint> Points);
+
 public sealed record CommanderDomain(string Id, string Title, string Purpose, IReadOnlyList<CommanderGroup> Groups,
-                                     IReadOnlyList<ProvisionRef> Safeguards, IReadOnlyList<string> FormQueries, IReadOnlyList<string> ReviewQuestions);
+                                     IReadOnlyList<ProvisionRef> Safeguards, IReadOnlyList<string> FormQueries, IReadOnlyList<string> ReviewQuestions,
+                                     CommanderNote? Note = null);
 
 public static class CommanderDomains
 {
@@ -50,6 +59,17 @@ public static class CommanderDomains
     static ProvisionRef T(string n) => new(AFT, "Section", n);
     static ProvisionRef E8(string n, string heading) => new(ER08, "Rule", n, heading);
     static ProvisionRef E23(string n, string heading) => new(ER23, "Rule", n, heading);
+
+    /// Owner PD-ED-01 (24 Dec 2026): which edition applies, with the pages it is read from. The words are ours, not the Rules'.
+    static readonly CommanderNote Editions = new("Which edition of the Entitlement Rules applies", new[]
+    {
+        new NotePoint("2008 Rules: in effect from 1 January 2008, for personnel who became non-effective on or after that date. Rule 1(a) supersedes the 1982 Rules.",
+            new[] { new NoteSource(ER08[4..], 1, "Letter of 18 January 2010"), new NoteSource(ER08[4..], 2, "2008 Rules, rule 1(a)") }),
+        new NotePoint("2023 Rules: in effect from 21 September 2023. Rule 1 supersedes the 2008 Rules. Rule 2(ii) supersedes all earlier Entitlement Rules, and prevails over earlier rules, regulations and policies on casualty pensionary awards that are contrary to it.",
+            new[] { new NoteSource(ER23[4..], 1, "Letter of 21 September 2023"), new NoteSource(ER23[4..], 2, "2023 Rules, rules 1 and 2(ii)") }),
+        new NotePoint("Not settled: unlike the 2008 letter, the 2023 letter does not say which event must fall on or after its start date: the disablement or death, becoming non-effective, or the claim. If any of these was before 21 September 2023, take legal advice on which edition applies.",
+            new[] { new NoteSource(ER08[4..], 1, "2008 Rules, covering letter"), new NoteSource(ER23[4..], 1, "2023 Rules, covering letter") }),
+    });
 
     /// The six initial domains (owner directive, Cycle 15 WP5). Provision numbers were checked against the headings printed
     /// in the held copies (see WORKSPACE_STUDIO_REPORT.md §2); an item whose heading does not fit is removed, not relabelled.
@@ -143,7 +163,7 @@ public static class CommanderDomains
                 "Which pension or entitlement rules apply on the relevant dates? (The Entitlement Rules have 1982, 2008 and 2023 editions.)",
                 "Have the remedies required before an application been exhausted, and is the application within time?",
                 "Do recent judgments on attributability or aggravation bear on the facts?",
-            }),
+            }, Editions),
         new("forms", "Forms and procedural references",
             "Forms and appendices printed in the held Rules and Acts, found by search. Not a form registry.",
             new[]

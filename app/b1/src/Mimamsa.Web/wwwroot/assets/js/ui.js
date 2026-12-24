@@ -45,6 +45,9 @@ export function icon(name) {
   return svg;
 }
 
+/** What a page notice says at a glance: its opening words when they are short, as in "Unverified AI transcription". */
+export const noticeLabel = (n) => { const s = n.split(". ")[0]; return s.length <= 40 && s !== n ? s : "Page notice"; };
+
 export function chip(kind, text, title) { return h(`span.chip.chip-${kind}`, { title: title || null }, text); }
 export const candidateChip = (title) => chip("candidate", "Candidate", title || "Candidate: produced automatically and not checked by a person");
 

@@ -339,6 +339,7 @@ function item(e) {
       } } },
     h("div.ask-item-head", h("span.mono.ref", e.ref), h("span.ask-title", { title: e.title }, e.title)),
     h("div.ask-meta", h("span", [typeLabel(e.doc_type) || e.doc_type, e.issue_date ? fmtDate(e.issue_date) : null].filter(Boolean).join(" · ")), h("span.mono", `p. ${e.page}`), ...flags),
+    e.page_notices?.length ? h("p.small.ask-original", h("a", { href: `/d/${encodeURIComponent(e.doc_id)}?p=${e.page}`, onclick: (ev) => ev.stopPropagation() }, `Open the original page image, page ${e.page}`)) : null,
     e.law_status ? h("p.ask-law-status", { role: "note" }, h("strong", e.law_status.label + ". "), e.law_status.text) : null,
     e.presupposes?.length ? h("p.ask-presupposes.muted.small", { role: "note" }, h("strong", "Research note. "), e.presupposes.map((n) => n.replace(/[.\s]+$/, "") + ".").join(" "), " Read the text to check whether it fits.") : null,
     e.covers ? h("p.ask-covers", { role: "note" }, h("strong", e.covers.text)) : null,
