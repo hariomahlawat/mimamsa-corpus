@@ -22,7 +22,7 @@ public static partial class ProvisionRemainder
     /// or when its numbering cannot be trusted.
     public static ProvisionRest? After(DocumentRecord d, ProvisionUnit u, int page, int end)
     {
-        if (!d.QuotingPermitted) return null;
+        if (!d.QuotingPermitted || Misread(d, u)) return null;
         var seg = ProvisionDossier.Segmented(d);
         int k = seg.Provisions.ToList().FindIndex(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage);
         int at = seg.Global(page, end);

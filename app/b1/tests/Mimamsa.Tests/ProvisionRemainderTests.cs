@@ -88,6 +88,9 @@ public class ProvisionRemainderTests
         string list = string.Concat(Enumerable.Range(1, 14).Where(n => n != 9).Select(n => $"{n}. Heading of rule {n}.\n"));
         var d = Doc("rules", list, "Of appeals\nAn appeal lies to the board. " + Later);
         Assert.Equal(1, ProvisionRemainder.PageOfListed(d, "7")); Assert.Null(ProvisionRemainder.PageOfListed(d, "9")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "7"));
+        string longList = string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of rule {n} with words that go on for a while.\n"));      // Codex: no fold there
+        var goesOn = Doc("act", longList, string.Concat(Enumerable.Range(1, 14).Select(n => $"{n}. Heading of rule {n}.\u2014" + Later + "\n")));
+        Assert.Null(ProvisionRemainder.After(goesOn, Unit("7"), 1, longList.IndexOf("rule 7", StringComparison.Ordinal) + 6));
         var lettered = Doc("rules", list.Replace("8. Heading", "8A. Heading"));
         Assert.Equal(1, ProvisionRemainder.PageOfListed(lettered, "8a")); Assert.Null(ProvisionRemainder.PageOfListed(lettered, "8"));
         Assert.StartsWith("These words are from a list of headings on page 1", ProvisionRemainder.MissedNotice(d, Unit("7")));
