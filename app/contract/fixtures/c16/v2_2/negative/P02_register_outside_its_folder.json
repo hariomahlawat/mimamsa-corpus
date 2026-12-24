@@ -528,9 +528,9 @@
    "fallback": "REFUSE_RELEASE",
    "files": [
     {
-     "bytes": 1033,
+     "bytes": 1032,
      "path": "registers/register.json",
-     "sha256": "ecab2567b526ae368fd782c161a0fb5be64c55c9b338b6f1904a22cc8378cd3f"
+     "sha256": "083ed7b0cfd8e0a98a3b6dc2a18fb7fa7ee8091a09ef16f00b11537be8b27c88"
     }
    ],
    "format": "mimamsa-quotation-policy/2",

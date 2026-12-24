@@ -19,7 +19,7 @@ The refusals are right. Whoever can edit the configuration can change a file and
 
 | Kind | Holds | Authority | Folder | If it cannot be verified |
 | --- | --- | --- | --- | --- |
-| `QUOTATION_REGISTER` | the register | AUTHORITATIVE | `registers/quotation/` | The release is refused |
+| `QUOTATION_REGISTER` | the register | AUTHORITATIVE | `quotation-register/` | The release is refused |
 | `RESEARCH_PROFILE` | one profile and the tables it names | AUTHORITATIVE | `research-profile/` | The release is refused |
 | `PROVISION_MEANING_PACK` | the vector file and its parameters | ACCELERATOR | `accelerators/provision-meaning/` | Search by words only, with a visible state |
 

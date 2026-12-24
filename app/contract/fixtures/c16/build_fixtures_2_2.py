@@ -23,7 +23,7 @@ REGISTER, PROFILE, MEANING = "QUOTATION_REGISTER", "RESEARCH_PROFILE", "PROVISIO
 
 
 def product_components():
-    reg = bf.component("quotation-register", REGISTER, "mimamsa-quotation-policy/2", ["registers/quotation/register.json"], count=2745,
+    reg = bf.component("quotation-register", REGISTER, "mimamsa-quotation-policy/2", ["quotation-register/register.json"], count=2745,
                        verify=["SHA256_EACH_FILE", "RESULT_DIGEST", "RESTRICTED_REGISTER", "REGISTER_BOUND_TO_COPIES"], fallback="REFUSE_RELEASE")
     reg["not_applied"] = {"PERMISSION_CONFLICT": 621}
     prof = bf.component("research-profile", PROFILE, "mimamsa-research-profile/1",
