@@ -94,9 +94,10 @@ def test_an_earlier_transcription_still_served_is_a_transcription_and_unreviewed
 
 def test_a_picture_with_a_scanners_text_layer_is_labelled_but_stays_quotable():
     served = {**SRV, ("d", "a" * 64, 7): "7" * 64, ("d", "a" * 64, 8): "8" * 64}
-    pics = {"format": "mimamsa-page-pictures/1", "documents": [{"doc_id": "d", "sha256": "a" * 64, "pages": [2, 7]}]}
+    pics = {"format": "mimamsa-page-pictures/1", "documents": [{"doc_id": "d", "sha256": "a" * 64, "pages": [2, 7, 8], "few_words_pages": [8]}]}
     out = atn.build(REG, COR, served, None, pics)
     assert [n["pages"] for n in out["page_notices"] if n["notice"] == atn.SCAN] == [[7]]          # page 2 shows the transcription
+    assert [n["pages"] for n in out["page_notices"] if n["notice"] == atn.FEW] == [[8]] and atn.FEW.startswith(atn.SCAN)
     assert out["page_restrictions"] == atn.build(REG, COR, served)["page_restrictions"]
     assert atn.build(out, COR, served, None, pics) == out
     with pytest.raises(SystemExit, match="PAGE_NOT_IN_LIBRARY"): atn.build(REG, COR, SRV, None, pics)
@@ -120,6 +121,6 @@ def test_a_page_picture_is_told_from_a_printed_page_with_a_small_image(tmp_path,
     (r / "derived_text.jsonl").write_text(json.dumps({"doc_id": "d", "source_copy_sha256": sha, "pages": [{"page": n, "method": "pdf_text", "char_count": 17} for n in (1, 2, 3)]}) + "\n", encoding="utf-8")
     monkeypatch.setattr(spp, "ProcessPoolExecutor", lambda n: contextlib.nullcontext(type("Here", (), {"map": staticmethod(lambda fn, jobs, chunksize: map(fn, jobs))})))
     spp.main(tmp_path, "g", tmp_path / "out.json", 1)
-    assert json.loads((tmp_path / "out.json").read_text())["documents"] == [{"doc_id": "d", "sha256": sha, "pages": [1], "visible_text_pages": [3]}]
+    assert json.loads((tmp_path / "out.json").read_text())["documents"] == [{"doc_id": "d", "sha256": sha, "pages": [1], "few_words_pages": [1], "visible_text_pages": [3]}]
     assert b == (b[0], None) and b[0] < spp.COVER
     assert c[0] > spp.COVER and c[1] == 0.0      # a watermark behind printed text: listed apart, not counted
