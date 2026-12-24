@@ -131,6 +131,16 @@ def test_every_usable_key_is_on_the_sheet_for_every_purpose(keys, fits):
     assert (importer.check_list(sheet, b"list", SimpleNamespace(keys=keys), "the list") is None) is fits
 
 
+def test_the_exclusion_list_needs_its_own_keys():
+    sheet = {"key.register": [REG], "key.trust_list": [LST]}
+    one, two = key(b"register key", "register"), key(b"list key", "trust_list")
+    need = ("register", "trust_list")
+    assert importer.check_list(sheet, b"", SimpleNamespace(keys=[one, two]), "x", None, need) is None
+    assert "no key for 'trust_list'" in importer.check_list(sheet, b"", SimpleNamespace(keys=[one]), "x", None, need)
+    two.revoked = True
+    assert "no key for 'trust_list'" in importer.check_list(sheet, b"", SimpleNamespace(keys=[one, two]), "x", None, need)
+
+
 def test_the_right_keys_in_another_list_are_not_enough():
     sheet = {"key.register": [REG], "exclusion.TRUST_LIST.json": sha(b"list")}
     t = SimpleNamespace(keys=[key(b"register key", "register")])
@@ -141,11 +151,12 @@ def test_the_right_keys_in_another_list_are_not_enough():
 def lists(site, **purposes):
     def entry(raw, ps, revoked=False):
         return {"public_key_hex": raw.hex(), "purposes": ps, "revoked": revoked}
+    release = purposes.get("release", ["release"])
     (site / "media" / "TRUST_LIST.json").write_text(json.dumps({"keys": [entry(b"register key", ["register"]), entry(b"list key", purposes.get("last", ["trust_list"])),
                                                                          entry(b"another key", ["register"], True)]}))
     t = site / "bundle" / "corpus" / "trust"
     t.mkdir(parents=True)
-    (t / "trust_list.json").write_text(json.dumps({"keys": [entry(b"release key", ["release"])]}))
+    (t / "trust_list.json").write_text(json.dumps({"keys": [entry(b"release key", release)]}))
 
 
 def make(site, out, kind="development"):
@@ -163,7 +174,7 @@ def test_the_sheet_the_tool_makes_is_the_one_setup_accepts(site):
 
 
 def test_the_tool_refuses_media_without_a_trust_list_key_and_a_sheet_on_the_media(site):
-    lists(site, last=["register"])
+    lists(site, last=["register"], release=["release", "trust_list"])      # a list key in the library's list does not help the exclusion list
     assert "KEY_MISSING" in make(site, site / "s.txt").stderr
     assert "SHEET_ON_MEDIA" in make(site, site / "media" / "s.txt").stderr
     assert not (site / "s.txt").exists()

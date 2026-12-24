@@ -25,7 +25,7 @@ def case(name):
 
 def test_application_update_creates_the_schema_then_switches_the_service_to_the_web_role():
     out = case("update")
-    assert out[0].split(" => ")[1].split(" > ")[:5] == ["stop", "installer", "replace:model", "ensure-schema", "grant-backup"]
+    assert out[0].split(" => ")[1].split(" > ")[:6] == ["sheet", "stop", "installer", "replace:model", "ensure-schema", "grant-backup"]
     assert "Username=mimamsa_web" in out[1] and "Maximum Pool Size=12" in out[1]
     assert "Mimamsa__DbSchema=setup" in out[1] and "Mimamsa__Activation__AllowedSids=S-1-5-32-544" in out[1]
     assert out[0].index("ensure-schema") < out[0].index("env:") < out[0].index("> start")

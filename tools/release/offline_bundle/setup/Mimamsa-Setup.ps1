@@ -803,6 +803,7 @@ function Step-ApplyUpdate {
     if ($changed -contains 'application') { $script:AppFromBundle = $true }   # applied before the corpus below
     if ($changed -contains 'corpus') { Assert-GenerationChange 'a corpus update' }
     if (-not $PSCmdlet.ShouldProcess(($changed -join ', '), 'apply update')) { return }
+    Save-Sheet      # whatever this update changes: from here on the site belongs to this bundle's sheet, a resumed run too
     Say "Back up first (-Step Backup) and keep the backup key: an application failure is reverted automatically, a corpus change can be rolled back (-Step Rollback), and a damaged installation is rebuilt by a clean reinstall plus -Step Restore." Yellow
     if (-not $resuming) { $inst | Add-Member -Force pending_update ([pscustomobject]@{ bundle_id = $script:BundleId; release = $Meta.release; done = @() }); Save-Installed $inst }
     function Done([string]$n) { $inst.pending_update.done = @($inst.pending_update.done) + $n; Save-Installed $inst }
