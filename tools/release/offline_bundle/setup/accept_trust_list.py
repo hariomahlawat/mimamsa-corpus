@@ -14,7 +14,34 @@ import hashlib
 import json
 import os
 import sys
+import time
 from pathlib import Path
+
+GUARD_SECONDS = 10.0
+
+
+def exclusion_guard(site: Path):
+    """The journal guard the activation tool holds while it accepts an exclusion update (WriterLease.UnderGuard): so no update signed by a
+    key this list withdraws is accepted between the check and the replacement. The tool opens LOCK.guard shared with nobody, so an
+    open file keeps it out on Windows; elsewhere .NET uses flock. Close the file to release it."""
+    p = site / "journal" / "LOCK.guard"
+    p.parent.mkdir(exist_ok=True)
+    until = time.monotonic() + GUARD_SECONDS
+    while True:
+        try:
+            f = open(p, "a+b")
+            if sys.platform != "win32":
+                import fcntl
+                try:
+                    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except OSError:
+                    f.close()
+                    raise
+            return f
+        except OSError as e:
+            if time.monotonic() >= until:
+                raise RuntimeError("LOCK_CONTENDED: another program is changing the site's exclusions or its library") from e
+            time.sleep(0.02)
 
 
 def main():
@@ -31,7 +58,7 @@ def main():
 
     place = Path(a.site) / "trust" / "TRUST_LIST.json"
     try:
-        with site_lock(Path(a.site)):       # two updates at once: the later one is compared with the list the earlier one left
+        with exclusion_guard(Path(a.site)), site_lock(Path(a.site)):       # in the activation tool's order; two updates at once: the later one is compared with the list the earlier one left
             held = place.read_bytes()
             update, signature = ((Path(a.update) / n).read_bytes() for n in ("TRUST_LIST.json", "TRUST_LIST.sig"))
             already = held == update

@@ -347,7 +347,7 @@ def held(tmp_path, monkeypatch):
         monkeypatch.setattr(sys, "argv", ["x", "--src", str(REPO), "--libs", str(tmp_path), "--site", str(s), "--update", str(folder), "--mode", "development"])
         code = m.main()
         return code, json.loads(capsys.readouterr().out)
-    return SimpleNamespace(raw=raw, trust=trust, offer=offer, run=run, site=s, place=s / "trust" / "TRUST_LIST.json")
+    return SimpleNamespace(raw=raw, trust=trust, offer=offer, run=run, module=m, site=s, place=s / "trust" / "TRUST_LIST.json")
 
 
 def test_a_lost_key_is_replaced_by_the_owners_next_list(held, capsys):
@@ -366,6 +366,35 @@ def test_two_updates_at_once_do_not_undo_each_other(held, capsys, monkeypatch):
     with siteops.site_lock(held.site):
         code, out = held.run(held.offer(held.trust(2, "reg1", "list1"), "list1"), capsys)
     assert code == 2 and "Contended" in out["message"] and held.place.read_bytes() == before
+
+
+def test_no_exclusion_update_is_accepted_while_the_list_is_replaced(held, capsys, monkeypatch):
+    m = held.module
+    monkeypatch.setattr(m, "GUARD_SECONDS", 0.1)
+    guard = held.site / "journal" / "LOCK.guard"
+    before = held.place.read_bytes()
+    folder = held.offer(held.trust(2, "reg1", "list1"), "list1")
+    if sys.platform == "win32":      # as .NET holds it: FileShare.None
+        import ctypes
+        from ctypes import wintypes
+        guard.parent.mkdir()
+        make = ctypes.WinDLL("kernel32", use_last_error=True).CreateFileW
+        make.restype = wintypes.HANDLE
+        make.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+        INVALID = ctypes.c_void_p(-1).value
+        h = make(str(guard), 0xC0000000, 0, None, 4, 0, None)
+        assert h != INVALID
+        try:
+            code, out = held.run(folder, capsys)
+        finally:
+            ctypes.WinDLL("kernel32").CloseHandle(wintypes.HANDLE(h))
+        with m.exclusion_guard(held.site):      # and the tool cannot open it while this step holds it
+            assert make(str(guard), 0xC0000000, 0, None, 4, 0, None) == INVALID
+    else:
+        with m.exclusion_guard(held.site):
+            code, out = held.run(folder, capsys)
+    assert code == 2 and "LOCK_CONTENDED" in out["message"] and held.place.read_bytes() == before
+    assert held.run(folder, capsys)[0] == 0
 
 
 @pytest.mark.parametrize("seq, names, revoked, by, why", [
