@@ -330,9 +330,11 @@ var search = new SearchService(index, HiddenVia(appBox))
     // R1 research agent statute lane: its own provision index when the UI provision list is off (agent only).
     AgentProvisions = agentProvisionIndex,
     AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
+    AgentGlossary = (agentExp.Vocab & 1) != 0 ? Mimamsa.Core.Search.LegalGlossary.LoadBuiltIn() : null,   // PREREG_VOC (dev only)
+    AgentAbbreviations = (agentExp.Vocab & 2) != 0 ? Mimamsa.Hybrid.ProvisionMeaning.AbbreviationsSpelt : null,
     AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
-    AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin,
-    AgentTrace = candLog is null ? null : new Dictionary<int, string>(),   // D1 diagnostic: lane of each candidate (development only)
+    AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin, AgentMeaningAdmissible = agentExp.MeaningAdmissible == 1,
+    AgentTrace = candLog is null ? null : new Dictionary<int, string>(), AgentLaneTrace = candLog is null && agentExp.OwnProvision == 0 ? null : new List<string>(), AgentScoreTrace = candLog is null ? null : new Dictionary<int, double>(), AgentLaneOut = agentExp.Carry > 0 || agentExp.Rel >= 3 ? new List<(int, int, bool)>() : null, AgentAgreeOut = agentExp.Agree > 0 || agentExp.IlSplit > 0 || agentExp.RemSplit > 0 ? new List<(Mimamsa.Core.Search.ProvisionUnit, bool, int)>() : null, AgentLaneBelow = agentExp.Carry == 2 ? 2 : 0, AgentRelatedOut = agentExp.Rel is 1 or 2 ? new List<(int, double)>() : null, AgentRelatedOutgoing = agentExp.Rel == 2,   // D1 diagnostic: lane of each candidate (development only)
     // R1.1 provision view and Manual reader: the same records for display when no other index is built. Never read by
     // search or the agent, so switching a page on cannot change results or answers.
     BrowseProvisions = provisionIndex is null && !agentLane && browsePages
@@ -638,9 +640,11 @@ if (activationConf)
                 // as at start-up: without these a swapped-in generation lost the agent's statute lane and the display records
                 AgentProvisions = agentPix,
                 AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
+    AgentGlossary = (agentExp.Vocab & 1) != 0 ? Mimamsa.Core.Search.LegalGlossary.LoadBuiltIn() : null,   // PREREG_VOC (dev only)
+    AgentAbbreviations = (agentExp.Vocab & 2) != 0 ? Mimamsa.Hybrid.ProvisionMeaning.AbbreviationsSpelt : null,
                 AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
-                AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin,
-                AgentTrace = candLog is null ? null : new Dictionary<int, string>(),   // D1 diagnostic: lane of each candidate (development only)
+                AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin, AgentMeaningAdmissible = agentExp.MeaningAdmissible == 1,
+                AgentTrace = candLog is null ? null : new Dictionary<int, string>(), AgentLaneTrace = candLog is null && agentExp.OwnProvision == 0 ? null : new List<string>(), AgentScoreTrace = candLog is null ? null : new Dictionary<int, double>(), AgentLaneOut = agentExp.Carry > 0 || agentExp.Rel >= 3 ? new List<(int, int, bool)>() : null, AgentAgreeOut = agentExp.Agree > 0 || agentExp.IlSplit > 0 || agentExp.RemSplit > 0 ? new List<(Mimamsa.Core.Search.ProvisionUnit, bool, int)>() : null, AgentLaneBelow = agentExp.Carry == 2 ? 2 : 0, AgentRelatedOut = agentExp.Rel is 1 or 2 ? new List<(int, double)>() : null, AgentRelatedOutgoing = agentExp.Rel == 2,   // D1 diagnostic: lane of each candidate (development only)
                 BrowseProvisions = pix is null && !agentLane && browsePages ? ProvisionIndex.Build(ix, false) : null,
                 Glossary = GlossaryFor(pix),
                 RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),

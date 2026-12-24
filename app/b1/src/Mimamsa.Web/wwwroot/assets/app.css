@@ -579,6 +579,9 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
 .prov-k.prov-warn { color: var(--status-warning-fg); }
 .ask-summary { margin: 0 0 var(--space-4); font-size: var(--size-sm); }
 .ask-group { margin: 0 0 var(--space-5); }
+.ask-clarify { margin: 0 0 var(--space-4); }
+.ask-clarify select { max-width: 100%; }
+.ask-presupposes { margin: var(--space-1) 0; }
 .ask-group > h3 { font-size: var(--size-xs); text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); margin: 0 0 var(--space-2); font-weight: 600; }
 .ask-group.contrary > h3 { color: var(--prov-contrary-fg); }
 .ask-items { list-style: none; margin: 0; padding: 0; }

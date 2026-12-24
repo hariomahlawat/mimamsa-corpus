@@ -92,6 +92,8 @@ public sealed partial class SearchService
     /// most of the gap to the provision ranking without lowering the judgment queries.
     public int AgentLaneDivisor { get; init; } = 3;
     public int AgentLaneMin { get; init; } = 2;
+    /// F1 experiment (development only): a provision none of whose passages this reply may show does not take a meaning slot.
+    public bool AgentMeaningAdmissible { get; init; }
     public int AgentLanePassagesPerProvision { get; init; } = 1;
     /// R1.1 PE-13: the research agent's candidates prefer the service the question concerns (a rank or service noun,
     /// or a named service instrument): same-service material is raised and other services' lowered, in the statute lane
@@ -101,6 +103,8 @@ public sealed partial class SearchService
     /// statute lane's provision lookup for the research agent, so "overstayed leave" reaches "absence without leave".
     /// Terms are added to the user's words, never replace them; plain ranking is unchanged. Null = off.
     public LegalGlossary? AgentGlossary { get; init; }
+    /// PREREG_VOC (dev only): spelt-out forms of the abbreviations a query uses, added to the statute lookup's expansion terms.
+    public Func<string, IReadOnlyList<string>>? AgentAbbreviations { get; init; }
     /// R1.1 MIML configuration 3: the Manual's paragraph map. The provisions cited by the Manual paragraphs that best match
     /// the question are put at the head of the statute lane (at most AgentMimlProvisions); the lane then continues with
     /// the ranked lookup. The provisions are retrieved and quoted from the held Acts and Rules. Null = off.
@@ -131,6 +135,22 @@ public sealed partial class SearchService
     public bool AgentLaneFirst { get; init; }
     /// Bench/diagnostic: when set, AgentCandidates records how each returned passage entered (lookup, miml, graph, plain).
     public Dictionary<int, string>? AgentTrace { get; init; }
+    /// D1 diagnostic (development only): the statute lane's ordered provisions (unit id, tier, score) for the last query.
+    public List<string>? AgentLaneTrace { get; init; }
+    /// Base-reach diagnostic (development only): the score each returned passage entered with (plain ranking score, or its provision's lane score).
+    public Dictionary<int, double>? AgentScoreTrace { get; init; }
+    /// PREREG_LC (dev only): when set, AgentCandidates records the statute-lane passages it returned with their lane rank (1..n), and,
+    /// when AgentLaneBelow > 0, the next AgentLaneBelow eligible lane provisions' first passages ranked n+1.., marked Below (not returned).
+    public List<(int Passage, int Rank, bool Below)>? AgentLaneOut { get; init; }
+    public int AgentLaneBelow { get; init; }
+    /// PREREG_AG (dev only): when set, AgentCandidates records the first AgentAgreeDepth provisions by words and by meaning, each list
+    /// before the two are merged. Recording only: the returned candidates do not change.
+    public List<(ProvisionUnit Unit, bool ByMeaning, int Rank)>? AgentAgreeOut { get; init; }
+    public const int AgentAgreeDepth = 5;
+    /// PREREG_REL (dev only): when set, AgentCandidates records the provisions one printed cross-reference away from the statute lane's
+    /// lead provisions (ProvisionIndex.Related: refers_to edges, both directions unless AgentRelatedOutgoing), as (first passage, score).
+    public List<(int Passage, double Score)>? AgentRelatedOut { get; init; }
+    public bool AgentRelatedOutgoing { get; init; }
     /// No Manual guidance when the question itself cites a section or rule number ("Army Rule 180", "s. 69").
     [System.Text.RegularExpressions.GeneratedRegex(@"\b(?:section|sections|sec\.?|ss?\.|rule|rules|r\.)\s*\d+", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
     private static partial System.Text.RegularExpressions.Regex CitedProvision();
@@ -143,7 +163,7 @@ public sealed partial class SearchService
     /// opening passages of the best-matching, not omitted provisions of Acts and Rules, via the provision index), then
     /// plain passage ranking. `admit` applies the caller's eligibility rules to every candidate (both lanes); the order
     /// is statute lane first. Without a provision index this is exactly the plain passage ranking.
-    public List<int> AgentCandidates(string query, int k, Func<int, bool> admit, string? question = null)
+    public List<int> AgentCandidates(string query, int k, Func<int, bool> admit, string? question = null, Func<int, bool>? quietAdmit = null)
     {
         var outp = new List<int>(k);
         List<ProvisionHit>? laneLead = null;
@@ -166,7 +186,8 @@ public sealed partial class SearchService
             int lane = Math.Min(k, Math.Max(AgentLaneMin, k / Math.Max(1, AgentLaneDivisor)));
             try
             {
-                var terms = (AgentGlossary?.Match(query + " " + cueText).Terms ?? []).Concat(AgentPlainWords ? PlainWords.For(cueText) : []).Distinct().ToList();
+                var terms = (AgentGlossary?.Match(query + " " + cueText).Terms ?? []).Concat(AgentPlainWords ? PlainWords.For(cueText) : [])
+                    .Concat(AgentAbbreviations?.Invoke(query + " " + cueText) ?? []).Distinct().ToList();
                 var expand = terms.Count > 0 ? new ProvisionQuery(Expansion: terms) : null;
                 var successorLead = new List<ProvisionHit>();
                 var hits = pix.Lookup(query, _ix.Resolver, _docHidden, 30, expand).Hits;
@@ -242,11 +263,17 @@ public sealed partial class SearchService
                 }
                 // the Manual predates the successor codes, so fusing it in must not move their provisions back
                 if (successorLead.Count > 0) hits = successorLead.Concat(hits.Where(h => successorLead.All(x => x.Unit.Id != h.Unit.Id))).ToList();
+                if (AgentAgreeOut is { } ago)
+                {
+                    foreach (var (h, i) in hits.Where(h => h.Tier == "ranked").Take(AgentAgreeDepth).Select((h, i) => (h, i))) ago.Add((h.Unit, false, i + 1));
+                    foreach (var (h, i) in Meant(cueText, agentService).Take(AgentAgreeDepth).Select((h, i) => (h, i))) ago.Add((h.Unit, true, i + 1));
+                }
                 if (AgentMeaning is not null && omittedAsked.Count == 0 && !explicitName && !codeMentioned && !CitedProvision().IsMatch(cueText))
                 {   // the provisions nearest in meaning lead, then the ordinary lookup, whose best result keeps a place
                     var phrases = AgentPlainWords && (agentService ?? ArmyService) == ArmyService ? PlainWords.For(cueText) : [];
                     var printed = phrases.Count == 0 ? [] : PlainHeadings(pix.Units.Where(u => !_docHidden(u.DocId)), phrases, hits).Take(1).ToList();   // a heading known to say it keeps the first place
-                    var meant = printed.Concat(Meant(cueText, agentService).Where(h => printed.All(x => x.Unit.Id != h.Unit.Id))).Take(MeantStatutes + MeantRegulations).ToList();
+                    var meant = printed.Concat(Meant(cueText, agentService).Where(h => printed.All(x => x.Unit.Id != h.Unit.Id))
+                                       .Where(h => !AgentMeaningAdmissible || h.Unit.Passages.Take(Math.Max(1, AgentLanePassagesPerProvision)).Any(p => !seen.Contains(p) && admit(p)))).Take(MeantStatutes + MeantRegulations).ToList();
                     hits = OtherServiceLast(meant.Concat(hits.Where(h => meant.All(x => x.Unit.Id != h.Unit.Id))).ToList(), h => _ix.Service[h.Unit.Doc], agentService ?? ArmyService);
                     if (meant.Count > 0) lane = Math.Min(k, Math.Max(lane, meant.Count + 1));
                 }
@@ -268,7 +295,12 @@ public sealed partial class SearchService
                     hits = hits.Where(h => h.Unit.Id == byName.Id).DefaultIfEmpty(new ProvisionHit(byName, "heading", 0, new[] { "The question names this provision's heading" }))
                                .Concat(hits.Where(h => h.Unit.Id != byName.Id)).ToList();
                 laneLead = hits;
+                if (AgentRelatedOut is { } ro)
+                    foreach (var rp in pix.Related(hits, _docHidden, seeds: 5, keep: Math.Max(6, lane * 2), add: 4, outgoingOnly: AgentRelatedOutgoing))
+                        if (!rp.Unit.Omitted && rp.Unit.Passages.Count > 0 && (quietAdmit ?? admit)(rp.Unit.FirstPassage)) ro.Add((rp.Unit.FirstPassage, rp.Score));
+                if (AgentLaneTrace is { } lt) { lt.Clear(); lt.AddRange(hits.Take(Math.Max(6, lane * 2)).Select(h => $"{h.Unit.Id}|{h.Tier}|{h.Score:G6}|lane {lane}")); }
                 bool hist = HistoricalCue(cueText);
+                var seenBefore = AgentLaneOut is not null && AgentLaneBelow > 0 ? new HashSet<int>(seen) : null;
                 var lanePs = LanePassages(hits.Where(h => hist || !h.Unit.Omitted || omittedAsked.Contains(h.Unit.Id)), lane, AgentLanePassagesPerProvision,
                                           admit, seen, includeOmitted: true);
                 if (additive is { Count: > 0 })
@@ -278,10 +310,21 @@ public sealed partial class SearchService
                                              AgentLanePassagesPerProvision, admit, seen, includeOmitted: HistoricalCue(cueText));
                     lanePs.InsertRange(Math.Min(AgentMimlAfter, lanePs.Count), extra);
                 }
+                if (AgentLaneOut is { } lo)
+                {   // PREREG_LC: the lane as returned, then (LC1b) the provisions just below the cut, by the same eligibility, never returned
+                    for (int i = 0; i < lanePs.Count; i++) lo.Add((lanePs[i], i + 1, false));
+                    if (seenBefore is not null)
+                    {
+                        var got = lanePs.ToHashSet();
+                        var below = LanePassages(hits.Where(h => hist || !h.Unit.Omitted || omittedAsked.Contains(h.Unit.Id)), lanePs.Count + AgentLaneBelow,
+                                                 AgentLanePassagesPerProvision, quietAdmit ?? admit, seenBefore, includeOmitted: true).Where(p => !got.Contains(p)).Take(AgentLaneBelow).ToList();
+                        for (int i = 0; i < below.Count; i++) lo.Add((below[i], lanePs.Count + i + 1, true));
+                    }
+                }
                 if (AgentTrace is { } tr0)
                 {
                     var tierOf = new Dictionary<int, string>();
-                    foreach (var h in hits.Concat(additive ?? new List<ProvisionHit>())) foreach (var pi0 in h.Unit.Passages) tierOf.TryAdd(pi0, h.Tier);
+                    foreach (var h in hits.Concat(additive ?? new List<ProvisionHit>())) foreach (var pi0 in h.Unit.Passages) { tierOf.TryAdd(pi0, h.Tier); AgentScoreTrace?.TryAdd(pi0, h.Score); }
                     foreach (var pi0 in lanePs) tr0[pi0] = tierOf.GetValueOrDefault(pi0) == "miml" ? "lane:miml" : "lane:lookup";
                 }
                 outp.AddRange(lanePs);
@@ -295,7 +338,7 @@ public sealed partial class SearchService
         foreach (var h in Search(query, new SearchFilters(), plainAfterConfirmation: true, service: agentService).Hits)
         {
             if (lanePart.Count + plain.Count >= k) break;
-            if (seen.Add(h.PassageIndex) && admit(h.PassageIndex)) plain.Add(h.PassageIndex);
+            if (seen.Add(h.PassageIndex) && admit(h.PassageIndex)) { plain.Add(h.PassageIndex); AgentScoreTrace?.TryAdd(h.PassageIndex, h.Score); }
         }
         // a service or tribunal cue with no code named: general criminal-code passages from plain ranking go last (Q08)
         if (serviceCue) plain = plain.OrderBy(pi => GeneralCode(_ix.DocOf(pi)) ? 1 : 0).ToList();
@@ -346,6 +389,17 @@ public sealed partial class SearchService
     /// take part in the meaning ranking; the lexical lookup is unaffected.
     public static IReadOnlySet<string>? ExperimentalMeaningReference { get; private set; }
     public static void SetExperimentalMeaningReference(IReadOnlySet<string>? reference) => ExperimentalMeaningReference = reference;
+
+    /// PREREG_ILS2 / RMS (dev only): the rank of each unit of the given instruments among those instruments' units, by words and by meaning, for a text.
+    public (IReadOnlyDictionary<string, int> Words, IReadOnlyDictionary<string, int> Meaning) RanksWithin(IReadOnlyCollection<string> docIds, string text)
+    {
+        var words = new Dictionary<string, int>(StringComparer.Ordinal); var near = new Dictionary<string, int>(StringComparer.Ordinal);
+        if ((Provisions ?? AgentProvisions) is not { } pix) return (words, near);
+        foreach (var h in pix.Lookup(text, _ix.Resolver, _docHidden, int.MaxValue).Hits.Where(h => docIds.Contains(h.Unit.DocId) && !h.Unit.Omitted)) words.TryAdd(h.Unit.Id, words.Count + 1);
+        if (AgentMeaning is { } meaning)
+            foreach (var (u, _) in meaning.TopK(text, int.MaxValue, i => docIds.Contains(pix.Units[i].DocId) && !pix.Units[i].Omitted)) near.TryAdd(pix.Units[u].Id, near.Count + 1);
+        return (words, near);
+    }
 
     /// The Act or Rules provisions next closest in meaning that the passages shown do not include: a list of headings to look at, not evidence.
     /// On development questions three of them held the expected provision for 24 of 71 questions whose passages missed it.
@@ -456,6 +510,35 @@ public sealed partial class SearchService
     }
     static bool IsArmyStatute(string id) => id is MimlArmyAct or MimlArmyRules || id.StartsWith("act-armed-forces-tribunal", StringComparison.Ordinal);
 
+    /// L2 experiment (development only): passages of a shown provision that open a proviso, explanation or exception, found by
+    /// the drafting markers printed at a line start, and not already inside a shown span. An annexe to the shown item, never
+    /// evidence: it cannot bring in a provision that is not shown. Shown: index of the shown span the passage belongs to.
+    public List<(int Shown, ProvisionUnit Unit, Passage P)> Annexe(IReadOnlyList<(string DocId, int Page, int Start, int End)> shown, int perProvision = 2, int max = 4)
+    {
+        var outp = new List<(int, ProvisionUnit, Passage)>();
+        if ((Provisions ?? AgentProvisions) is not { } pix) return outp;
+        bool Shown(Passage x) => shown.Any(sp => sp.DocId == x.DocId && sp.Page == x.Page && sp.Start < x.CharEnd && x.CharStart < sp.End);
+        for (int i = 0; i < shown.Count && outp.Count < max; i++)
+        {
+            var (d, pg, s, e) = shown[i];
+            foreach (var u in pix.Units.Where(u => u.DocId == d && !u.Omitted && u.Passages.Any(p => _ix.Passages[p] is var x && x.Page == pg && x.CharStart < e && s < x.CharEnd)))
+            {
+                int n = 0;
+                foreach (var pi in u.Passages)
+                {
+                    var x = _ix.Passages[pi];
+                    if (Shown(x) || outp.Any(o => o.Item3.DocId == x.DocId && o.Item3.PassageId == x.PassageId) || !DraftingMarker.IsMatch(x.Text)) continue;
+                    outp.Add((i, u, x));
+                    if (++n >= perProvision || outp.Count >= max) break;
+                }
+                if (outp.Count >= max) break;
+            }
+        }
+        return outp;
+    }
+    static readonly System.Text.RegularExpressions.Regex DraftingMarker = new(@"(?m)^[\s\[(\d.]*(?:Provided\s+(?:further\s+|also\s+)?that|Explanation\b|Exception\b)",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
+
     /// Numbers of the provisions whose passages overlap a span of a page ("106"); empty when not known.
     public IReadOnlyCollection<string> ProvisionsAt(string docId, int page, int start, int end) =>
         (Provisions ?? AgentProvisions)?.Units.Where(u => u.DocId == docId && u.Passages.Any(p => _ix.Passages[p] is var x && x.Page == page && x.CharStart < end && start < x.CharEnd)).Select(u => u.Number).ToList() ?? [];
@@ -496,6 +579,16 @@ public sealed partial class SearchService
     }
 
     /// Stable reorder: items of a service other than `service` go last; same-service and general items keep their order.
+    /// The research agent's service for a question: named instrument or service words, else context, else the Army (default).
+    public string QuestionService(string question) => AgentServiceOf(question, PhraseServices) ?? ContextService(question, false) ?? ArmyService;
+    /// PREREG_SD2 (owner PD-A-SVC-01: "When navy and airforce are not mentioned specifically, army is the default"): the
+    /// service a question NAMES (instrument phrase or service/rank words), otherwise the Army; no meaning-based guess.
+    public string NamedQuestionService(string question) => AgentServiceOf(question, PhraseServices) ?? ArmyService;
+    Dictionary<string, string?>? _docService;
+    /// The single service of a held document, or null (tri-service and general instruments).
+    public string? DocService(string docId) =>
+        (_docService ??= Enumerable.Range(0, _ix.Docs.Count).GroupBy(i => _ix.Docs[i].DocId).ToDictionary(g => g.Key, g => _ix.Service[g.First()])).GetValueOrDefault(docId);
+
     internal static List<T> OtherServiceLast<T>(List<T> items, Func<T, string?> serviceOf, string? service) =>
         service is null ? items : items.OrderBy(x => serviceOf(x) is { } s && s != service ? 1 : 0).ToList();
 

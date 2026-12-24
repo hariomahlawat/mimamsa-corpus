@@ -59,3 +59,6 @@ config/quotation/*.json -text
 # TC-1 text-correction register: a kbuild spec pins its SHA-256 (tool mimamsa_kbuild.text_corrections config_sha256), so
 # its bytes must not change with the checkout platform (an exp18b checkout with core.autocrlf=true failed S0 BUILD_PIN_MISMATCH).
 app/kbuild/config/text_corrections.json -text
+
+# Hash-pinned: a development instance pins the research profile it starts with.
+config/research/*.json -text

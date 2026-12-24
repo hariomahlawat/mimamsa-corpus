@@ -409,7 +409,7 @@ public static partial class Api
         if (s.Research is not null) c["research_layer"] = true;
         if (Manual is not null) c["manual_reader"] = true;
         if (ProvisionViewOn) c["provision_view"] = true;
-        if (AgentHost is { } ah) { c["research_agent"] = true; c["research_agent_synthesis"] = ah.SynthesisEnabled; }
+        if (AgentHost is { } ah) { c["research_agent"] = true; c["research_agent_synthesis"] = ah.SynthesisEnabled; if (ah.Experiment.QuestionMax != 1000) c["question_max"] = ah.Experiment.QuestionMax; }
         return c;
     }
     internal static ResearchAgentHost? AgentHost;
