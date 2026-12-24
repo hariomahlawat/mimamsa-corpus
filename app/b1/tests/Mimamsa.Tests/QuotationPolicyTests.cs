@@ -187,6 +187,17 @@ public class QuotationPolicyTests
         Assert.Equal([41, 42, 43], seg.PagesSpanned(3, 9));
         Assert.Equal([43], seg.PagesSpanned(8, 12));
     }
+    // A copy can number other lines before its provisions (a covering letter's addressees): a task page never shows those as the rule
+    [Fact]
+    public void ATaskItemNeedsAHeadingThatFits()
+    {
+        var r = new Mimamsa.Core.Commander.ProvisionRef("doc:x", "Rule", "4", "Invalidment");
+        Assert.True(r.Fits("Invalidment from Service")); Assert.False(r.Fits("The Controller, Somewhere")); Assert.False(r.Fits(null));
+        Assert.True((r with { Expect = null }).Fits(null));
+        var all = Mimamsa.Core.Commander.CommanderDomains.All.SelectMany(d => d.Groups.SelectMany(g => g.Items).Concat(d.Safeguards)).ToList();
+        Assert.All(all.Where(i => i.Family.Contains("entitlement")), i => Assert.False(string.IsNullOrEmpty(i.Expect)));
+        Assert.DoesNotContain(Mimamsa.Core.Commander.CommanderDomains.All.SelectMany(d => d.ReviewQuestions), q => q.Contains("not held"));
+    }
     // Codex PR 150: the Commander excerpt of an authorised copy carries the completeness indicator, rendered by workspace.js
     [Fact]
     public void CommanderExcerptsCarryTheCompletenessIndicator()

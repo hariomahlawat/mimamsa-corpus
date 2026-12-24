@@ -13,8 +13,12 @@ using Mimamsa.Core.Statutes;
 
 namespace Mimamsa.Core.Commander;
 
-/// One provision reference: instrument family ("doc:<id>" or "no:<act number>"), kind (Section/Rule) and number.
-public sealed record ProvisionRef(string Family, string Kind, string Number);
+/// One provision reference: instrument family ("doc:<id>" or "no:<act number>"), kind (Section/Rule) and number. Expect: a word
+/// the held heading must carry, where a copy also numbers other lines (a covering letter's addressees): otherwise not found.
+public sealed record ProvisionRef(string Family, string Kind, string Number, string? Expect = null)
+{
+    public bool Fits(string? heading) => Expect is null || heading?.Contains(Expect, StringComparison.OrdinalIgnoreCase) == true;
+}
 
 /// A provision resolved against a held copy. Heading and excerpt are verbatim from the held text, never paraphrased.
 public sealed record ResolvedProvision(string DocId, string Instrument, string Kind, string Number, string? Heading, int? Page,
@@ -40,9 +44,12 @@ public static class CommanderDomains
         "decide which provision applies to a case, and is not legal advice. Applicability, dates, amendments and savings need legal review.";
 
     const string AA = "no:46 of 1950", AR = "doc:rules-army-rules-1954", AFT = "no:55 of 2007";
+    const string ER08 = "doc:rules-entitlement-casualty-pensionary-awards-2008", ER23 = "doc:rules-entitlement-casualty-pension-disability-2023";
     static ProvisionRef S(string n) => new(AA, "Section", n);
     static ProvisionRef R(string n) => new(AR, "Rule", n);
     static ProvisionRef T(string n) => new(AFT, "Section", n);
+    static ProvisionRef E8(string n, string heading) => new(ER08, "Rule", n, heading);
+    static ProvisionRef E23(string n, string heading) => new(ER23, "Rule", n, heading);
 
     /// The six initial domains (owner directive, Cycle 15 WP5). Provision numbers were checked against the headings printed
     /// in the held copies (see WORKSPACE_STUDIO_REPORT.md §2); an item whose heading does not fit is removed, not relabelled.
@@ -119,9 +126,12 @@ public static class CommanderDomains
                 "Are there judgments on the use of administrative action where a trial was practicable?",
             }),
         new("service-pension", "Service and pension matters",
-            "The Armed Forces Tribunal's jurisdiction over service matters and the conditions for an application.",
+            "Entitlement to casualty and disability awards, the Armed Forces Tribunal's jurisdiction over service matters, and the conditions for an application.",
             new[]
             {
+                new CommanderGroup("Disability and death: 2008 Entitlement Rules", "Which edition applies turns on the dates of the case.", new[] { E8("4", "Invalidment"), E8("5", "Medical Test"), E8("6", "Causal"), E8("7", "Onus"), E8("9", "Duty"), E8("10", "Attributability"), E8("11", "Aggravation"), E8("12", "Competent"), E8("13", "Death") }),
+                new CommanderGroup("Disability and death: 2023 Entitlement Rules", "Which edition applies turns on the dates of the case.", new[] { E23("5", "Invaliding"), E23("7", "Medical Test"), E23("8", "Causal"), E23("10", "Duty"), E23("11", "Attributability"), E23("12", "Aggravation"), E23("13", "Competent"), E23("14", "Death") }),
+                new CommanderGroup("Appeals on entitlement", "The rule on appeals in each edition.", new[] { E8("14", "Appeal"), E23("17", "Appeal") }),
                 new CommanderGroup("Tribunal jurisdiction", "Jurisdiction of the Armed Forces Tribunal.", new[] { T("14"), T("15") }),
                 new CommanderGroup("Applications", "Conditions and limitation for applications.", new[] { T("21"), T("22") }),
                 new CommanderGroup("Release and discharge", "Rules on release and discharge.", new[] { R("13") }),
@@ -130,7 +140,7 @@ public static class CommanderDomains
             new[] { "\"disability pension\"", "\"invalided\" act:\"Army Rules\"" },
             new[]
             {
-                "Which pension or entitlement rules apply on the relevant dates? (The Army pension regulations and Entitlement Rules are not held in this library.)",
+                "Which pension or entitlement rules apply on the relevant dates? (The Entitlement Rules have 1982, 2008 and 2023 editions.)",
                 "Have the remedies required before an application been exhausted, and is the application within time?",
                 "Do recent judgments on attributability or aggravation bear on the facts?",
             }),
@@ -182,7 +192,7 @@ public sealed partial class TocCommanderSource(GenerationStore g) : ICommanderSo
         if (t is null) return null;
         var (d, toc) = t.Value;
         var e = toc.FirstOrDefault(x => x.Number.Equals(r.Number, StringComparison.OrdinalIgnoreCase));
-        if (e is null) return new ResolvedProvision(d.DocId, d.Title ?? d.DocId, r.Kind, r.Number, null, null, null, false, null, false);
+        if (e is null || !r.Fits(e.Heading)) return new ResolvedProvision(d.DocId, d.Title ?? d.DocId, r.Kind, r.Number, null, null, null, false, null, false);
         int page = BodyPage(d, e);
         var passage = page == e.Page ? e.PassageId : d.Passages.FirstOrDefault(p => p.Page == page)?.PassageId;
         return new ResolvedProvision(d.DocId, d.Title ?? d.DocId, r.Kind, r.Number, e.Heading, page, passage, e.Omitted, Excerpt(d, e.Number, page), true);
@@ -201,7 +211,7 @@ public sealed partial class TocCommanderSource(GenerationStore g) : ICommanderSo
         return pages.Count == 0 ? e.Page : pages.Max();
     }
 
-    static string? Excerpt(DocumentRecord d, string number, int page)
+    public static string? Excerpt(DocumentRecord d, string number, int page)
     {
         if (!d.Pages.TryGetValue(page, out var pg)) return null;
         var m = Regex.Match(pg.Text, @"(?m)^[ \t]*" + Regex.Escape(number) + @"\.\s+");
