@@ -576,9 +576,10 @@ public static partial class Api
             {
                 if (UnitsShown(e) is not { Count: > 0 } shown) return null;
                 var u = provPix!.Units[shown[^1]];
-                if (ProvisionRemainder.PastMissedHeading(s.Generation.Documents[u.DocId], u, e.Rest?.Page ?? e.Page, e.Rest?.End ?? e.End)) return null;
+                if (ProvisionRemainder.PastMissedHeading(s.Generation.Documents[u.DocId], u, e.Rest?.Page ?? e.Page, e.Rest?.End ?? e.End))   // whose words these are is not certain: no number, the page itself
+                    return new { label = (string?)null, link = $"/d/{Uri.EscapeDataString(u.DocId)}?p={e.Rest?.Page ?? e.Page}" };
                 return GoesOnAfter(Mimamsa.Core.Statutes.ProvisionDossier.Paragraphs(s.Generation.Documents[u.DocId], u), e.Rest?.Text ?? e.Text)
-                    ? new { label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}" } : null;
+                    ? new { label = (string?)ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}" } : null;
             }
             // the rest of the provision the shown words stop inside, to be opened under them (exact page text)
             object? RestOfProvision(EvidenceItem e)

@@ -29,7 +29,8 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
   catch (e) {
     if (!body.isConnected) return;
     live.pending = e?.status !== 404;
-    clear(body); add(body, h("h2", "Not available"), h("p", { role: "alert" }, e?.status === 404 ? (e.body?.state === "blank" ? e.body.notice : "This provision was not found in the text held here.") : "The provision could not be loaded. Try again."),
+    clear(body); add(body, h("h2", e?.body?.state === "not_separated" ? "Not shown on its own" : "Not available"), h("p", { role: "alert" }, e?.status === 404 ? (["blank", "not_separated"].includes(e.body?.state) ? e.body.notice : "This provision was not found in the text held here.") : "The provision could not be loaded. Try again."),
+      e?.body?.state === "not_separated" ? h("p", h("a", { href: e.body.link }, `Open page ${e.body.page}`)) : null,
       h("p", to("/s", "Acts, Rules and Regulations")));
     return;
   }

@@ -63,6 +63,9 @@ public static partial class Api
             int at = pix is null || !Seen(doc) ? -1 : pix.Units.ToList().FindIndex(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
             if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var vol) && ProvisionDossier.PrintedBlank(vol, number))
                 return Json(new { state = "blank", notice = $"Paragraph {number} is printed blank in the copy held here." }, 404);
+            if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var held) && ProvisionRemainder.PageOfMissed(held, number) is { } inside)
+                return Json(new { state = "not_separated", notice = $"Number {number} is held here, on page {inside}, but it was not separated from the provision before it. Read it on that page.",
+                                  link = $"/d/{Uri.EscapeDataString(doc)}?p={inside}", page = inside }, 404);
             if (at < 0) return Json(new { state = "unavailable", notice = NotAvailable }, 404);
             var g = s.Generation; var u = pix!.Units[at]; var d = g.Documents[doc];
             var history = ProvisionDossier.History(g, u, Seen);
@@ -97,7 +100,7 @@ public static partial class Api
                 passage_withheld_notice = spanned.Any(d.PageHasWithheldPassage) ? SourceCompleteness.PassageWithheldNotice : null,
                 ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.PagesQuotable(spanned) && d.AccessMarking is null,
                 page_restricted_notice = d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null, completeness_not_verified = d.CompletenessNotVerified,
-                source_notices = ProvisionDossier.SourceNotices(d).Prepend(ProvisionDossier.CommencementNotice(d)).Prepend(start).Prepend(ProvisionDossier.GapNotice(d, u.Number, at + 1 < pix.Units.Count && pix.Units[at + 1].DocId == doc ? pix.Units[at + 1].Number : null)).Append(ProvisionDossier.LayoutNotice(d))
+                source_notices = ProvisionDossier.SourceNotices(d).Prepend(ProvisionDossier.CommencementNotice(d)).Prepend(start).Prepend(ProvisionRemainder.MissedNotice(d, u) ?? ProvisionDossier.GapNotice(d, u.Number, at + 1 < pix.Units.Count && pix.Units[at + 1].DocId == doc ? pix.Units[at + 1].Number : null)).Append(ProvisionDossier.LayoutNotice(d))
                     // Codex PR 150: the page-defect notice is shown with the text (provision.js renders source_notices)
                     .Append(d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null).OfType<string>()
                     .Concat(d.NoticesFor(spanned)),   // owner PD-QUAL-ER2008: page notices go with the text

@@ -86,6 +86,9 @@ public class ProvisionRemainderTests
         var u = Unit("18");
         Assert.False(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("to the board")));
         Assert.True(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("a register")));
+        Assert.StartsWith("Number 19 (page 1) was not separated", ProvisionRemainder.MissedNotice(d, u));
+        Assert.Null(ProvisionRemainder.MissedNotice(d, Unit("17")));
+        Assert.Equal(1, ProvisionRemainder.PageOfMissed(d, "19")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "18")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "99"));
         var twenty = Unit("20");
         Assert.False(ProvisionRemainder.PastMissedHeading(d, twenty, 1, text.Length));      // no number is missing after it
     }

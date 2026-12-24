@@ -113,6 +113,23 @@ public static partial class ProvisionRemainder
                 if (m.Index >= a && m.Index < b && int.Parse(m.Groups["n"].Value) is var x && x == own + 1) { own = x; yield return (x, seg.PageNumbers[i], m.Index); }
         }
     }
+    /// Said on a provision's own page when its text also holds the provisions after it, whose headings the split passed over.
+    public static string? MissedNotice(DocumentRecord d, ProvisionUnit u)
+    {
+        var seg = ProvisionDossier.Segmented(d);
+        int k = seg.Provisions.ToList().FindIndex(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase) && p.StartPage == u.StartPage);
+        if (k < 0 || k + 1 >= seg.Provisions.Count || Missed(d, seg, k, int.MaxValue).ToList() is not { Count: > 0 } found) return null;
+        var at = found.Count == 1 ? $"Number {found[0].Number} (page {found[0].Page}) was" : $"Numbers {found[0].Number} (page {found[0].Page}) to {found[^1].Number} (page {found[^1].Page}) were";
+        return at + " not separated from this provision when the document was read. " + (found.Count == 1 ? "Its text" : "Their text") + " appears below as if it were part of this one. Check the number on the original page.";
+    }
+    /// The one page where a number the split passed over opens a line. Null when it was not passed over, or stands in more than one place.
+    public static int? PageOfMissed(DocumentRecord d, string number)
+    {
+        if (!int.TryParse(number, out int n)) return null;
+        var seg = ProvisionDossier.Segmented(d);
+        var at = Enumerable.Range(0, Math.Max(0, seg.Provisions.Count - 1)).SelectMany(k => Missed(d, seg, k, int.MaxValue)).Where(m => m.Number == n).Take(2).ToList();
+        return at.Count == 1 ? at[0].Page : null;
+    }
     static int Leading(string number) => int.TryParse(Regex.Match(number, @"^\d+").Value, out int n) ? n : -1;
 
     static ProvisionRest? Of(DocumentRecord d, Left left, bool ended)
