@@ -102,6 +102,9 @@ public sealed record AgentOptions
     /// PREREG_RQ (dev only): the number of the provision a lane chose in this passage. Its quote then starts at that provision's
     /// printed number: a stored passage can begin with the end of the section before it. Null = quote by words, as before.
     public Func<Passage, string?>? LaneNumber { get; init; }
+    /// The held provisions a question names by number and instrument ("rule 15 of the X Rules"), in the order named. Each is quoted from
+    /// its opening words before every other passage; the other passages are chosen as if this were not set. Null = off.
+    public Func<string, IReadOnlyList<AskedProvision>>? NamedProvisions { get; init; }
     /// PREREG_RQ2 (dev only): remedies go under Further provisions after the other items there, FurtherCap in all.
     public bool RemedyFurther { get; init; }
     public int FurtherCap { get; init; } = 3;
@@ -194,6 +197,12 @@ public sealed record AgentDoc(string DocId, string CopySha, string? Title, strin
 // its support checks read the masked text, so withheld wording is never relied on or repeated (Codex PR 157).
 
 public sealed record SynthesisSentence(string Text, IReadOnlyList<string> Cites);
+
+/// A provision the question names: [Start, End) on the page it begins on, and whether it goes on overleaf. First: the passage it begins in.
+/// NextEnd: where it ends on the next page; null when it ends on its own page or goes on beyond the next.
+public sealed record AskedProvision(Passage First, int Start, int End, bool GoesOn, int? NextEnd = null);
+/// A provision the question names that is not quoted, why, and where to read it if that is known.
+public sealed record NamedMissing(string Label, string Text, string? Link);
 
 public sealed record ResearchAnswer(
     string Question,
@@ -473,8 +482,36 @@ public sealed partial class ResearchAgent
                 rests[(p.DocId, p.Page, from)] = (id + "+", r, more.more);
             }
         }
-        var outcome = units.Count > 0 ? _verifier.Verify(ctx, units) : new VerificationOutcome([], null, null, null);
-        var ok = outcome.Units.Where(u => u.Verdict == UnitVerdict.ACCEPTED).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
+        // the provisions the question names, from their opening words; added to what was chosen above, never in its place
+        var askedUnits = new List<ProposedUnit>();
+        var asked = new List<(string Id, AskedProvision N, AgentDoc D, int To, bool More, string Text, EvidenceRest? Over, bool OverMore)>();
+        foreach (var n in _o.NamedProvisions?.Invoke(question) ?? [])
+        {
+            if (_doc(n.First.DocId) is not { } d || _discovery?.Page(d.DocId, d.CopySha, n.First.Page)?.Text is not { } page || n.Start < 0 || Math.Min(n.End, page.Length) <= n.Start) continue;
+            var (to, more) = EndWithin(page, n.Start, Math.Min(n.End, page.Length), n.GoesOn, _o.MaxSectionChars);
+            EvidenceRest? over = null; bool overMore = false;
+            if (_o.NextPage && more && page.AsSpan(to).Trim(" \t\r\n-\u2010\u2011/'\u2019").IsEmpty && d.RestrictedPages?.Contains(n.First.Page + 1) != true
+                && _discovery.Page(d.DocId, d.CopySha, n.First.Page + 1)?.Text is { } leaf && RestTo(leaf, n.NextEnd, _o.MaxSectionChars - (to - n.Start), MidSentence(page.AsSpan(0, to))) is { } r)
+            {
+                if (r.end > r.start) (over, overMore) = (new EvidenceRest(n.First.Page + 1, r.start, r.end, leaf[r.start..r.end]), r.more);
+                else more = false;   // only the next heading stands there: it ended on its own page
+            }
+            var nid = "n" + asked.Count;
+            asked.Add((nid, n, d, to, more, page[n.Start..to], over, overMore));
+            if (!d.Quotable) continue;
+            if (d.RestrictedPages?.Contains(n.First.Page) != true) askedUnits.Add(new ProposedUnit(nid, UnitKind.SOURCE_QUOTATION, page[n.Start..to], new QuoteAnchor(d.DocId, d.CopySha, n.First.Page, n.Start, to)));
+            if (over is not null) askedUnits.Add(new ProposedUnit(nid + "+", UnitKind.SOURCE_QUOTATION, over.Text, new QuoteAnchor(d.DocId, d.CopySha, over.Page, over.Start, over.End)));
+        }
+        var (sent, within) = NamedFirst(askedUnits, units);
+        var outcome = sent.Count > 0 ? _verifier.Verify(ctx, sent) : new VerificationOutcome([], null, null, null);
+        HashSet<string> Accepted() => outcome.Units.Where(u => u.Verdict == UnitVerdict.ACCEPTED).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
+        var ok = Accepted();
+        if (within.Values.Any(by => !ok.Contains(by)))
+        {   // a named one was refused: the passages that stand in it are asked for themselves
+            (sent, within) = NamedFirst(askedUnits.Where(u => ok.Contains(u.Id)).ToList(), units);
+            outcome = _verifier.Verify(ctx, sent); ok = Accepted();
+        }
+        foreach (var (id, by) in within) if (ok.Contains(by)) ok.Add(id);
         var evidence = new List<EvidenceItem>();
         foreach (var pr in proposals.Where(x => ok.Contains(x.id)))
         {
@@ -515,17 +552,33 @@ public sealed partial class ResearchAgent
             var at = _o.LaneAppend ? rest.Count : _o.MaxEvidence;                                    // RL2b/IL2: after every base item
             evidence = rest.Take(at).Concat(evidence.Where(IsLane)).Concat(rest.Skip(at)).Select((x, i) => x with { Ref = "E" + (i + 1) }).ToList();
         }
-        if (restrictedShown && evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.RestrictedPages?.Contains(x.Page) == true))
+        var first = new List<EvidenceItem>();
+        {
+            foreach (var x in asked)
+            {
+                // held: its first page may not be quoted, or holds too little to be a quotation (the bare heading), while the next page has the words
+                bool restricted = !x.D.Quotable || x.D.RestrictedPages?.Contains(x.N.First.Page) == true, verified = x.Over is not null && ok.Contains(x.Id + "+");
+                bool held = restricted || verified && !ok.Contains(x.Id);
+                bool opening = held ? (x.D.DiscoveryAllowed || x.D.Quotable) && DiscoveryTextMatches(_discovery!, x.D.DocId, x.D.CopySha, x.N.First.Page, x.N.Start, x.To, x.Text) : ok.Contains(x.Id);
+                if (opening && restricted && x.D.Quotable) restrictedShown = true;
+                bool rest = !held && verified;
+                if (opening) first.Add(new EvidenceItem("", x.D.DocId, x.D.CopySha, x.D.Title ?? x.D.DocId, x.N.First.Page, x.N.Start, x.To, x.Text, EvidenceRole.RELEVANT, x.D.DocType, x.D.IssueDate, held ? EvidenceKind.DISCOVERY : EvidenceKind.QUOTATION)
+                    { Continues = rest ? x.OverMore : x.More, Rest = rest ? x.Over : null, Applicability = _o.ApplicabilityNote?.Invoke(question, x.N.First) });
+                if (held && verified && x.Over is { } over)      // a quotation of its own, not lost with the first page
+                    first.Add(new EvidenceItem("", x.D.DocId, x.D.CopySha, x.D.Title ?? x.D.DocId, over.Page, over.Start, over.End, over.Text, EvidenceRole.RELEVANT, x.D.DocType, x.D.IssueDate) { Continues = x.OverMore });
+            }
+        }
+        if (restrictedShown && first.Concat(evidence).Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.RestrictedPages?.Contains(x.Page) == true))
             disclosures.Add(Generation.SourceCompleteness.RestrictedPageNotice);
         // owner PD-QUAL-ER2008: a page notice (e.g. a printed sheet missing from the held copy) goes with every shown page it names
-        foreach (var g in evidence.SelectMany(x => x.Pages.Select(p => (x.DocId, Page: p))).Distinct()
+        foreach (var g in first.Concat(evidence).SelectMany(x => x.Pages.Select(p => (x.DocId, Page: p))).Distinct()
                      .SelectMany(k => (_doc(k.DocId)?.NoticesFor?.Invoke([k.Page]) ?? []).Select(n => (k.DocId, k.Page, n)))
                      .GroupBy(x => (x.DocId, x.n)))
         {
             var pages = g.Select(x => x.Page).Distinct().OrderBy(p => p).ToList();
             disclosures.Add($"{_doc(g.Key.DocId)?.Title ?? g.Key.DocId}, page{(pages.Count > 1 ? "s" : "")} {string.Join(", ", pages)}: {g.Key.n}");
         }
-        if (evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.Quotable == false))
+        if (first.Concat(evidence).Any(x => x.Kind == EvidenceKind.DISCOVERY && _doc(x.DocId)?.Quotable == false))
             disclosures.Add("Passages marked \"discovery only\" come from documents whose completeness has not been established. They are the exact text of the held copy, but they are not quotations: check the original document before relying on or citing them.");
         int proposedTotal = evidence.Count;
         List<EvidenceItem>? further = null;
@@ -540,6 +593,11 @@ public sealed partial class ResearchAgent
             bool In(EvidenceItem x, HashSet<Passage> set) => At(x) is var k && k >= 0 && set.Contains(selected[k].Item1);
             var (list, added) = SwapAfter(evidence.Where(x => !In(x, askNew)).ToList(), evidence.Where(x => In(x, askNew)).ToList(), _o.MaxEvidence, x => In(x, narrativeOnly));
             evidence = list.Concat(added).Select((x, i) => x with { Ref = "E" + (i + 1) }).ToList();
+        }
+        if (first.Count > 0)
+        {   // after every placement: nothing above moves or drops a provision the question names
+            evidence = PutFirst(first, evidence).Select((x, i) => x with { Ref = "E" + (i + 1) }).ToList();
+            further = further is null ? null : PutFirst(first, further).Skip(first.Count).Select((x, i) => x with { Ref = "F" + (i + 1) }).ToList();
         }
         t["verify"] = sw.ElapsedMilliseconds; sw.Restart();
         if (evidence.Count == 0)
@@ -560,6 +618,73 @@ public sealed partial class ResearchAgent
         disclosures.Add("Research aid only, not legal advice: passages are exact text from held sources; currency, amendments, applicability and later treatment are not checked.");
         return new ResearchAnswer(question, queries, plannedBy, evidence, cand.Count, proposals.Count + discovery.Count, proposals.Count + discovery.Count - proposedTotal,
             outcome.PackReference, outcome.IssuedSha256, synth, dropped, state, false, disclosures, _model?.ModelId, t, _selectedBy, further) { RemedyLinks = links is { Count: > 0 } ? links : null };
+    }
+
+    /// The named provisions, then the other items; an item whose words a named provision already shows is not shown twice.
+    /// The verifier's limit on quoted text is spent in this order: the named provisions first, and nothing that stands in one of them again
+    /// (Within: that passage and the named one it stands in, whose verdict it takes).
+    public static (IReadOnlyList<ProposedUnit> Sent, IReadOnlyDictionary<string, string> Within) NamedFirst(IReadOnlyList<ProposedUnit> named, IReadOnlyList<ProposedUnit> chosen)
+    {
+        var within = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var u in chosen)
+            if (u.Anchor is { } b && named.FirstOrDefault(n => n.Anchor is { } a && a.DocId == b.DocId && a.CopySha256 == b.CopySha256 && a.Page == b.Page && a.Start <= b.Start && b.End <= a.End) is { } n1)
+                within[u.Id] = n1.Id;
+        return ([.. named, .. chosen.Where(u => !within.ContainsKey(u.Id))], within);
+    }
+    public static IReadOnlyList<EvidenceItem> PutFirst(IReadOnlyList<EvidenceItem> named, IReadOnlyList<EvidenceItem> others) =>
+        [.. named, .. others.Where(x => !named.Any(n => n.DocId == x.DocId && Shows(n, x)))];
+    /// All of the item's words are in the named provision, or only a heading or a note follows them. When the named provision was cut short, what
+    /// the item has beyond the cut is the provision's own text, and so is what it shows overleaf: such an item stays.
+    static bool Shows(EvidenceItem n, EvidenceItem x)
+    {
+        if (n.Rest is { } r && r.Page == x.Page) return r.Start <= x.Start && x.End <= r.End;
+        if (n.Page != x.Page || x.Start < n.Start || x.Start >= n.End) return false;
+        bool cut = n.Continues && n.Rest is null;
+        if (x.Rest is { } o && n.Continues && !(n.Rest is { } m && m.Page == o.Page && m.Start <= o.Start && o.End <= m.End)) return false;
+        if (x.End <= n.End) return true;
+        if (x.Text.Length != x.End - x.Start) return false;
+        var beyond = x.Text[(n.End - x.Start)..];
+        return cut ? !beyond.Any(char.IsLetterOrDigit) : !NumberedLine().IsMatch(beyond);
+    }
+    static bool MidSentence(ReadOnlySpan<char> s) { s = s.TrimEnd(); return !s.IsEmpty && (char.IsLetterOrDigit(s[^1]) || s[^1] == ','); }
+    /// What stands on the next page of a provision known to end there at `end` (null: it goes on beyond that page). Its recorded end decides, not
+    /// the look of the next heading: rules and four-digit paragraphs are headed in several ways. A heading in capitals after its last sentence
+    /// belongs to what follows; an empty span means nothing else of it stands here. openSentence: the page before broke off in a sentence.
+    public static (int start, int end, bool more)? RestTo(string page, int? end, int maxChars, bool openSentence = false)
+    {
+        int stop = Math.Min(end ?? page.Length, page.Length), s = PageNumberLine().Match(page) is { Success: true } n ? n.Length : 0;
+        var (a, b) = s < stop ? Trim(page, (s, stop)) : (stop, stop);
+        if (end is not null && b > a)
+        {
+            int from = b;
+            while (from > a)
+            {
+                int line = page.LastIndexOf('\n', from - 1, from - a) + 1; if (line <= a) line = a;
+                if (page.AsSpan(line, from - line).ToString().Any(char.IsLower)) break;
+                from = line > a ? line - 1 : a;
+            }
+            var kept = page.AsSpan(a, from - a).TrimEnd();
+            if (from < b && !(kept.IsEmpty ? openSentence : MidSentence(kept))) b = a + kept.Length;
+        }
+        if (b <= a) return end is null ? null : (a, a, false);
+        if (b - a <= maxChars) return (a, b, end is null);
+        if (maxChars < 80) return null;
+        int cut = page.LastIndexOfAny(['.', ';', ':'], a + maxChars - 1, maxChars);
+        return cut > a ? (a, cut + 1, true) : null;
+    }
+    /// [from, end) of a page, cut at the last sentence that fits. More: it was cut, or goes on overleaf.
+    public static (int end, bool more) EndWithin(string page, int from, int end, bool goesOn, int maxChars)
+    {
+        if (end - from <= maxChars)
+        {   // a page that ends in a dash or a broken word ("before the courts:-"): the mark is left out, or the words could not be quoted exactly
+            int e = Trim(page, (from, end)).e;
+            while (e > from + 1 && page[e - 1] is '-' or '\u2010' or '\u2011' or '\'' or '\u2019' or '/') e = Trim(page, (from, e - 1)).e;
+            return (e, goesOn);
+        }
+        int stop = page.LastIndexOfAny(['.', ';', ':'], from + maxChars - 1, Math.Max(1, maxChars - 20));
+        int cut = stop > from ? stop + 1 : from + maxChars;
+        while (stop <= from && cut > from + maxChars / 2 && !char.IsWhiteSpace(page[cut - 1]) && !char.IsWhiteSpace(page[cut])) cut--;      // no sentence ends here: never inside a word, which could not be quoted
+        return (Trim(page, (from, cut)).e, true);
     }
 
     /// PREREG_AQ2: `added` items replace items after the first `keep` that may be given up, the last ones first, one for one.

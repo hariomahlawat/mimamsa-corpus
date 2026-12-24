@@ -62,6 +62,9 @@ public sealed record ProvisionReferenceOutcome(
     string? Connector, string? Detail)
 {
     public string Label => $"{Word} {Number}{Sub}";
+    /// Where the reference stands in the text resolved.
+    public int Start { get; init; } = -1;
+    public int End { get; init; } = -1;
 }
 
 public sealed record ProvisionLookup(List<ProvisionHit> Hits, IReadOnlyList<ProvisionReferenceOutcome> References, IReadOnlyList<string> TopicWords);
@@ -85,6 +88,19 @@ public static class ProvisionReferences
         public List<string> Own = new();
         public string State = "not_named";
     }
+
+    /// "sections 38, 39 and 40 of the X Act" -> each number with its own word, so that each is read as a reference. A single "section 38 and 39"
+    /// is read so only before "of" ("section 39 and 14 days" names one section). Years ("Rules 1954 and 2008") are not numbers of provisions.
+    public static string EachNumbered(string question) => NumberList.Replace(ServiceNumber.Replace(question, "$1 para $2"), m =>
+    {
+        var numbers = new[] { m.Groups["a"].Value }.Concat(m.Groups["b"].Captures.Select(c => c.Value)).ToList();
+        if (numbers.Any(n => Regex.IsMatch(n, @"^(?:18|19|20)\d\d$")) || !m.Groups["pl"].Success && !m.Groups["of"].Success) return m.Value;
+        var word = m.Groups["w"].Value;
+        return string.Join(" and ", numbers.Select(n => word + " " + n));
+    });
+    /// "DSR 364": officers cite the Regulations for the Army so, by paragraph. A year is not a paragraph.
+    static readonly Regex ServiceNumber = new(@"\b(DSR)\s*,?\s*(?!(?:18|19|20)\d\d\b)(\d{1,4}[A-Z]{0,2})(?![\w/])", RegexOptions.Compiled);
+    static readonly Regex NumberList = new(@"\b(?<w>section|rule|regulation|paragraph|para)(?<pl>s)?\s+(?<a>\d{1,4}[A-Z]{0,2}(?:\([0-9a-zA-Z]{1,4}\))*)(?:\s*(?:,\s*and|,|and|&|or)\s*(?<b>\d{1,4}[A-Z]{0,2}(?:\([0-9a-zA-Z]{1,4}\))*)(?![\w/]))+(?=(?<of>\s+(?:of|under|in)\b)?)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
     static string WantKind(string? word) => word switch { "Section" => "s", "Rule" => "r", _ => "reg" };
     static string KindWord(string kind) => kind switch { "s" => "section", "r" => "rule", ServiceRegulations.Kind => "paragraph", _ => "regulation" };
@@ -261,7 +277,7 @@ public static class ProvisionReferences
                 else numbers.Add(re);
             }
             foreach (var n in numbers)
-                outcomes.Add(One(r, n, range, resolver, cat, HiddenDoc, hidden));
+                outcomes.Add(One(r, n, range, resolver, cat, HiddenDoc, hidden) with { Start = id.Start, End = id.End });
         }
 
         // hits: resolved records first, then ambiguity candidates; never the kind-mismatch suggestions
