@@ -38,6 +38,20 @@ public static partial class Api
         return printed.Count > 0 ? printed : units.Count == 1 ? [units[0]] : [];
     }
 
+    /// Whether a provision goes on after the shown words. Compared by letters and digits only, because the shown text and the
+    /// provision's paragraphs break lines differently. Words not found in the provision say nothing either way: false.
+    internal static bool GoesOnAfter(IEnumerable<string> paragraphs, string shown)
+    {
+        static string Plain(string t) => new(t.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
+        string whole = Plain(string.Concat(paragraphs)), tail = Plain(shown);
+        if (tail.Length > 50) tail = tail[^50..];
+        int at = tail.Length < 20 ? -1 : whole.LastIndexOf(tail, StringComparison.Ordinal);
+        return at >= 0 && whole.Length - at - tail.Length > 25 && !FootnoteOpens().IsMatch(whole[(at + tail.Length)..]);
+    }
+    /// What is left opens with a numbered amendment footnote: the provision itself has ended.
+    [System.Text.RegularExpressions.GeneratedRegex(@"^\d{1,3}(?:subsby|insby|omittedby|addedby|repby|thewords?)")]
+    private static partial System.Text.RegularExpressions.Regex FootnoteOpens();
+
     static void MapProvision(WebApplication app)
     {
         app.MapGet("/api/provision", async (HttpContext ctx, AppServices s) =>

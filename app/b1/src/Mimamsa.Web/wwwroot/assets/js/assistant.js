@@ -274,6 +274,9 @@ function answerView(r) {
   return out;
 }
 
+// The shown words end inside their provision, perhaps before a condition or an exception
+const goesOn = (g) => [h("strong", `${g.label} goes on after these words. `), h("a", { href: g.link, onclick: (ev) => ev.stopPropagation() }, "Read all of it")];
+
 // The Commander pages, for the officer to choose from. The same line on every answer: a page predicted from the answer was the
 // right one on 57.5% of offers (PREREG_TA), so none is suggested.
 const TASK_PAGES = [["disciplinary", "Disciplinary matters"], ["court-of-inquiry", "Court of Inquiry"], ["summary-of-evidence", "Summary of Evidence"],
@@ -346,10 +349,11 @@ function item(e) {
     h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence && !e.rest ? " …" : "")),
     e.rest ? h("p.muted.small.ask-rest-page", `Continues on page ${e.rest.page}`) : null,
     e.rest ? h("blockquote.ask-text", reflow(e.rest.text) + (e.ends_mid_sentence ? " …" : "")) : null,
-    ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", "More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": ",
+    ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", ...(e.goes_on?.link === v.link ? goesOn(e.goes_on).concat(" · ") : ["More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": "]),
       [[v.judgments, "judgment citing it", "judgments citing it"], [v.changes, "recorded change", "recorded changes"], [v.related, "related provision", "related provisions"]]
         .filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`).join(" · "))),
-    e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
+    e.goes_on ? ((e.provisions || []).some((v) => v.link === e.goes_on.link) ? null : h("p.small.ask-continues", ...goesOn(e.goes_on)))
+      : e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
   return li;
 }
 

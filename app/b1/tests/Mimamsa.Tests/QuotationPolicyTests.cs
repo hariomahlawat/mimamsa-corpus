@@ -187,6 +187,17 @@ public class QuotationPolicyTests
         Assert.Equal([41, 42, 43], seg.PagesSpanned(3, 9));
         Assert.Equal([43], seg.PagesSpanned(8, 12));
     }
+    // 44 of 172 Rule excerpts in 104 development answers ended inside their Rule and did not say so
+    [Fact]
+    public void AnExcerptThatEndsInsideItsProvisionSaysSo()
+    {
+        string[] rule = ["27. Delay reports. (1) A report shall be made every eight days.", "(2) No report is needed where the accused is on active service."];
+        Assert.True(Mimamsa.Web.Api.GoesOnAfter(rule, "27.\nDelay reports. (1) A report shall be made\nevery eight days."));
+        Assert.False(Mimamsa.Web.Api.GoesOnAfter(rule, "(2) No report is needed where the accused is on active service."));
+        Assert.False(Mimamsa.Web.Api.GoesOnAfter(rule, "Words of some other provision that are not in this one."));
+        Assert.False(Mimamsa.Web.Api.GoesOnAfter(rule, "A report"));
+        Assert.False(Mimamsa.Web.Api.GoesOnAfter([rule[0], "1. Subs. by Act 37 of 1992, s. 14, for certain words (w.e.f. 6-9-1992)."], rule[0]));
+    }
     // Codex PR 181: a task item opens the provision page only when that page exists for it
     [Fact]
     public void ATaskItemKeepsItsStatutesLinkWithoutAProvisionPage()

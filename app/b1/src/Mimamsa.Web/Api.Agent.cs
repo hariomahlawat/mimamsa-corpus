@@ -552,12 +552,24 @@ public static partial class Api
             // what the provision's own page holds (Api.Provision.cs): judgments citing it, recorded changes, printed cross-references.
             // Counted with the same visibility rules as that page, never used to choose or order passages.
             var provPix = ProvisionViewOn && host.NoticesEnabled ? ProvisionsOf(s) : null;
+            List<int> UnitsShown(EvidenceItem e)
+            {
+                if (provPix is null || s.Generation.Documents.GetValueOrDefault(e.DocId) is null or { IsCaseLaw: true }) return [];
+                var held = Enumerable.Range(0, provPix.Units.Count).Where(i => provPix.Units[i].DocId == e.DocId && provPix.Units[i].Passages.Any(k => ix.Passages[k] is var p && p.Page == e.Page && p.CharStart <= e.Start && e.Start < p.CharEnd)).ToList();
+                return ProvisionsPrinted(held, i => provPix.Units[i].Number, e.Opening?.Text, e.Text);
+            }
+            // the shown words can end inside their provision, before a condition or an exception: name it and open the whole text
+            object? GoesOn(EvidenceItem e)
+            {
+                if (UnitsShown(e) is not { Count: > 0 } shown) return null;
+                var u = provPix!.Units[shown[^1]];
+                return GoesOnAfter(Mimamsa.Core.Statutes.ProvisionDossier.Paragraphs(s.Generation.Documents[u.DocId], u), e.Rest?.Text ?? e.Text)
+                    ? new { label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}" } : null;
+            }
             object? ProvisionsJson(EvidenceItem e)
             {
-                if (provPix is null || s.Generation.Documents.GetValueOrDefault(e.DocId) is null or { IsCaseLaw: true }) return null;
                 bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
-                var held = Enumerable.Range(0, provPix.Units.Count).Where(i => provPix.Units[i].DocId == e.DocId && provPix.Units[i].Passages.Any(k => ix.Passages[k] is var p && p.Page == e.Page && p.CharStart <= e.Start && e.Start < p.CharEnd)).ToList();
-                var links = ProvisionsPrinted(held, i => provPix.Units[i].Number, e.Opening?.Text, e.Text).Take(2).Select(i => ProvisionMore(s.Generation, provPix, i, Seen)).OfType<object>().ToList();
+                var links = UnitsShown(e).Take(2).Select(i => ProvisionMore(s.Generation, provPix!, i, Seen)).OfType<object>().ToList();
                 return links.Count == 0 ? null : links;
             }
             object EvidenceJson(EvidenceItem e) => new
@@ -576,7 +588,7 @@ public static partial class Api
                     covers = CoversOf(e) is not { } cv ? null : new { text = cv, others = OthersNamed(e.DocId, cv) },
                     opening = e.Opening is not { } eo ? null : new { page = eo.Page, start = eo.Start, end = eo.End, gap = e.OpeningGap, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } od ? od.QuoteText(eo.Page, eo.Text, eo.Start) : eo.Text },
                     rest = e.Rest is not { } er ? null : new { page = er.Page, start = er.Start, end = er.End, text = s.Generation.Documents.GetValueOrDefault(e.DocId) is { } rd ? rd.QuoteText(er.Page, er.Text, er.Start) : er.Text },
-                    provisions = ProvisionsJson(e),
+                    provisions = ProvisionsJson(e), goes_on = GoesOn(e),
                     law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 };
             return Json(new
