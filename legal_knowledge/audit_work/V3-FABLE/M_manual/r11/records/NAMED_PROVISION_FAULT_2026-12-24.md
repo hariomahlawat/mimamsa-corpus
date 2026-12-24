@@ -62,3 +62,20 @@ New draw of 100 held provisions from 15 instruments under other names than befor
 **Correction of my second result:** Army Rule 28 was not a miss. Its text from page 51 was shown as the continuation of the first passage; my script read only the first field. The figure for d154c30d is therefore 100 of 100.
 
 **Open, a fault of the held copy:** rule 1 of the Tribunal's Procedure Rules 2008 is quoted as unreadable scanner text, with the scanner warning. It goes to the text corrections. Print and saved work are not checked.
+
+## Fourth version 062d7527: ACCEPTED; my acceptance of 74ca6bd3 is withdrawn (24 December 2026)
+Codex found that 74ca6bd3 showed **following rules as part of the rule asked for** when it ran over the page (Army Rule 182: 1,389 characters shown overleaf, 162 its own). My checks had read only how a passage begins, not where it ends, so I missed it. The check now reads the end too.
+
+| Check on 062d7527 | Result |
+| --- | --- |
+| 413 named provisions, new draw, own reading of the page text | no text of a following provision overleaf, in 87 answers that continue overleaf; one ends with three blank regulation numbers |
+| Own words missing | none without a sign that the text goes on (19 say so) |
+| Right provision first | all 413 (6 needed reading by eye) |
+| 100 provisions, first wording, new draw | 100 of 100 |
+| 40 sentences with dates, 4 refusals | all right |
+| Two instruments in one question, 3 tried | both first, in order |
+| The 80 used questions | unchanged, a pack on each |
+
+Small: three continuations end with a chapter or group heading; "Compare Army Act 1950 …" adds a wrong line that "Compare Army Act 1950" is not held, though the section is shown.
+
+**Tribunal's Procedure Rules 2008:** pages 1 to 22 are the Hindi text, unreadable as scanned; the English starts on page 23. Asked for: a page notice saying so before the build, since most of these rules bring up unreadable words. The copy is next for correction.
