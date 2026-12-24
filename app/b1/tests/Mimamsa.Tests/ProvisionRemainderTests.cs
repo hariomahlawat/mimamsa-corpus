@@ -144,6 +144,8 @@ public class ProvisionRemainderTests
         Assert.False(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("to the board")));
         Assert.True(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("a register")));
         Assert.StartsWith("Number 19 (page 1) was not separated", ProvisionRemainder.MissedNotice(d, u));
+        var own = ProvisionRemainder.OnItsPage(d, u)!.Value;      // named by its number: quoted up to the heading passed over
+        Assert.StartsWith("18. Appeals.", text[own.Start..own.End]); Assert.EndsWith("to the board.", text[own.Start..own.End].TrimEnd()); Assert.False(own.GoesOn);
         Assert.Null(ProvisionRemainder.MissedNotice(d, Unit("17")));
         Assert.Equal(1, ProvisionRemainder.PageOfMissed(d, "19")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "18")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "99"));
         var twenty = Unit("20");

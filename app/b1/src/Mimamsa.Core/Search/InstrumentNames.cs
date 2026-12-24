@@ -78,6 +78,14 @@ public sealed class InstrumentNames
     }
     static int Number(string n) => int.TryParse(n, out var i) ? i : n.ToUpperInvariant() switch { "I" => 1, "II" => 2, "III" => 3, "IV" => 4, "V" => 5, "VI" => 6, "VII" => 7, "VIII" => 8, "IX" => 9, "X" => 10, _ => 0 };
 
+    /// Words that say whose instrument it is, never which one.
+    static readonly HashSet<string> Bodies = new(StringComparer.Ordinal) { "army", "navy", "naval", "air", "force", "armed", "defence", "service", "military", "indian", "india", "central", "government" };
+
+    /// Whether a shortened name holds a word that sets the instrument apart: one that no held title on another subject prints. "Entitlement Rules" does;
+    /// "Air Force Rules" is not short for the Army and Air Force (Disposal of Private Property) Rules, whatever else is held.
+    bool SetsApart(Name q, List<(DocumentRecord Doc, Name Name)> all) => q.Words.Any(w => !Bodies.Contains(w)
+        && _held.Where(h => h.Name.Words.Contains(w) && (q.Words.Contains("amendment") || !h.Name.Words.Contains("amendment"))).All(h => all.Any(a => a.Name.Words.SetEquals(h.Name.Words))));
+
     Reading Fits(string phrase)
     {
         var q = Read(phrase);
@@ -85,10 +93,12 @@ public sealed class InstrumentNames
         var all = _held.Where(h => h.Name.Kind == q.Kind && q.Words.IsSubsetOf(h.Name.Words) && (q.Words.Contains("amendment") || !h.Name.Words.Contains("amendment"))).ToList();
         if (all.Any(h => h.Name.Words.Count == q.Words.Count)) all = all.Where(h => h.Name.Words.Count == q.Words.Count).ToList();   // the full name, before any longer one
         if (all.Count == 0) return new(Fit.None, [], phrase);
+        bool named = all[0].Name.Words.Count == q.Words.Count || SetsApart(q, all);
         var fit = all.Where(h => (q.Years.Count == 0 || q.Years.Overlaps(h.Name.Years)) && (q.Part is null || q.Part == h.Name.Part) && (q.Volume is null || q.Volume == h.Name.Volume)).ToList();
-        if (fit.Count == 0) return new(Fit.Differs, all.Select(h => h.Doc).ToList(), phrase);
+        if (fit.Count == 0) return !named ? new(Fit.None, [], phrase) : new(Fit.Differs, all.Select(h => h.Doc).ToList(), phrase);
         bool one = fit.Select(h => string.Join(' ', h.Name.Words.Order(StringComparer.Ordinal))).Distinct().Count() == 1
                    && (fit.All(h => h.Name.Part is not null || h.Name.Volume is not null) || fit.Select(h => string.Join(',', h.Name.Years.Order())).Distinct().Count() == 1);
+        if (one && !named) return new(Fit.None, [], phrase);
         return new(one ? Fit.Held : Fit.Several, fit.Select(h => h.Doc).ToList(), phrase);
     }
 

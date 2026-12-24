@@ -100,6 +100,17 @@ public class InstrumentNamesTests
         Assert.Equal(["army-act", "army-act", "army-rules"], Names.Beside(q, refs).Select(m => m.Docs.Single().DocId));
     }
 
+    [Theory]      // the body's name alone does not say which of its instruments; the year does not help
+    [InlineData("rule 7 of the Air Force Rules")]
+    [InlineData("rule 7 of the Air Force Rules 1969")]
+    [InlineData("rule 7 of the Army and Air Force Rules 1953")]
+    [InlineData("rule 7 of the Pension Rules")]
+    public void AWordSharedWithOtherInstrumentsIsNotAShortName(string question)
+    {
+        var m = Read(question);
+        Assert.Equal(InstrumentNames.Fit.None, m.Fit); Assert.Empty(m.Docs); Assert.NotEqual("", m.Phrase);
+    }
+
     [Theory]
     [InlineData("Compare Army Act 1950 section 39 and Army Rules 1954 rule 22", "army-act army-rules")]
     [InlineData("Army Act 1950 section 39, Army Rules 1954 rule 22", "army-act army-rules")]

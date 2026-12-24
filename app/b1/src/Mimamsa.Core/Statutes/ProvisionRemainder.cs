@@ -208,7 +208,8 @@ public static partial class ProvisionRemainder
     /// Whether `c` is another English copy of the document `doc`: its consolidated text or another print.
     public static bool IsCopyOf(DocumentRecord c, string doc) => c.DocId.StartsWith(doc + "-", StringComparison.Ordinal) && Legal.LegalIdentifierResolver.PrimaryRank(c) == 2
         && (c.DocId.Length == doc.Length + "-consolidated".Length && c.DocId.EndsWith("-consolidated", StringComparison.Ordinal) || c.DocId.Length == doc.Length + "-alt-".Length + 6 && c.DocId[doc.Length..].StartsWith("-alt-", StringComparison.Ordinal));
-    /// Where a provision's own words stand on the page it begins on, and, when they end on the next page, where. Null when the split took other words for it.
+    /// Where a provision's own words stand on the page it begins on, and, when they end on the next page, where. They end
+    /// at the latest where the split passed over the next heading, or where another paper is bound in. Null when the split took other words for it.
     public static (int Start, int End, bool GoesOn, int? NextEnd)? OnItsPage(DocumentRecord d, ProvisionUnit u)
     {
         var seg = ProvisionDossier.Segmented(d); int i = seg.PageNumbers.ToList().IndexOf(u.StartPage);
@@ -216,7 +217,17 @@ public static partial class ProvisionRemainder
         int at = seg.PageOffsets[i], leaf = i + 1 < seg.PageOffsets.Count ? seg.PageOffsets[i + 1] : seg.Text.Length;
         int after = i + 2 < seg.PageOffsets.Count ? seg.PageOffsets[i + 2] : seg.Text.Length;
         bool next = i + 1 < seg.PageNumbers.Count && seg.PageNumbers[i + 1] == u.StartPage + 1;
-        return (sp.Start - at, Math.Min(sp.NotesStart, leaf) - at, sp.NotesStart > leaf, sp.NotesStart > leaf && sp.NotesStart < after && next ? sp.NotesStart - leaf : null);
+        int k = seg.Provisions.ToList().IndexOf(sp), end = sp.NotesStart;
+        if (k + 1 < seg.Provisions.Count)
+            foreach (var m in Missed(d, seg, k, int.MaxValue).Take(1)) end = Math.Min(end, seg.Global(m.Page, m.Start));
+        for (int j = i; j < seg.PageNumbers.Count && seg.PageOffsets[j] < end; j++)
+        {
+            int open = seg.PageOffsets[j], a = Math.Max(sp.Start, open) - open;
+            if (!d.Pages.TryGetValue(seg.PageNumbers[j], out var pt) || a >= pt.Text.Length) continue;
+            if (NewPaper().Match(pt.Text, a) is { Success: true } paper) { end = Math.Min(end, open + paper.Index); break; }
+        }
+        if (end <= sp.Start) return null;
+        return (sp.Start - at, Math.Min(end, leaf) - at, end > leaf, end > leaf && end < after && next ? end - leaf : null);
     }
     /// Whether the split took other words for the provision: a line of a table of contents (then also the rest of a document split mostly from
     /// one), or words on another page than the one that prints its heading.
