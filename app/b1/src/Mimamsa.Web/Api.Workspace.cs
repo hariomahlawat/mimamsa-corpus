@@ -75,12 +75,25 @@ public static partial class Api
                     completeness_not_verified = pq && vd.CompletenessNotVerified,
                     // Codex PR 150: a discovery excerpt shown because the page has a recorded defect (not for completeness)
                     page_restricted = pRestricted,
+                    page_notices = r.Page is int np ? vd.NoticesFor([np]) : [],   // the page's recorded notices go with its text here too
                     // PE-33: the same discovery excerpt Ask shows, under the same rule (AgentDiscoveryAllowed): exact text,
                     // labelled discovery only, never a quotation
                     discovery_excerpt = (pRestricted || !vd.QuotingPermitted && AgentDiscoveryAllowed(vd)) ? r.Excerpt : null,
                     link = (string?)(HasProvisionPage(s, r.DocId, pr.Number) ? $"/provision/{Uri.EscapeDataString(r.DocId)}/{Uri.EscapeDataString(pr.Number)}" : $"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}") }
             : new { kind = pr.Kind, number = pr.Number, found = false, doc_id = (string?)null, copy = (string?)null, instrument = (string?)null, heading = (string?)null, page = (int?)null,
-                    passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, discovery_only = false, completeness_not_verified = false, page_restricted = false, discovery_excerpt = (string?)null, link = (string?)null };
+                    passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, discovery_only = false, completeness_not_verified = false, page_restricted = false, page_notices = (IReadOnlyList<string>)[], discovery_excerpt = (string?)null, link = (string?)null };
+    }
+
+    /// The note's statements whose every source can be read here, each with links to the original pages.
+    static object? NoteDto(CommanderNote? n, AppServices s)
+    {
+        var points = (n?.Points ?? []).Where(p => p.Sources.All(x => s.VisibleDocument(x.DocId)?.Pages.ContainsKey(x.Page) == true)).ToList();
+        return points.Count == 0 ? null : new
+        {
+            title = n!.Title,
+            points = points.Select(p => new { text = p.Text, sources = p.Sources.Select(x => new { label = x.Label, page = x.Page, link = $"/d/{Uri.EscapeDataString(x.DocId)}?p={x.Page}",
+                                                                                                page_notices = s.VisibleDocument(x.DocId)!.NoticesFor([x.Page]) }) }),
+        };
     }
 
     static object FormHits(string query, AppServices s)
@@ -97,7 +110,7 @@ public static partial class Api
             hits.Add(new { doc_id = d.DocId, title = d.Title, page = p.Page, snippet = snip.Length > 240 ? snip[..240] + "…" : snip,
                            // V3A-03: a snippet of a copy incomplete at source is a discovery lead, labelled as such
                            // R2-B1 (B8): also when the copy's completeness is not established
-                           discovery_only = d.DiscoveryOnly, source_notice = SourceCompleteness.DiscoveryNotice(d),
+                           discovery_only = d.DiscoveryOnly, source_notice = SourceCompleteness.DiscoveryNotice(d), page_notices = d.NoticesFor([p.Page]),
                            link = $"/d/{d.DocId}?p={p.Page}&a={Uri.EscapeDataString(p.PassageId)}" });
             if (hits.Count == 5) break;
         }
@@ -134,6 +147,8 @@ public static partial class Api
         if (current && d.SourceIncomplete) b["source_incomplete"] = true;
         // R2-B1 (B8): a current copy of completeness not established is labelled discovery-only as well
         if (current && d.DiscoveryOnly) { b["discovery_only"] = true; b["completeness_notice"] = SourceCompleteness.DiscoveryNotice(d); }
+        // page notices belong to the current exact copy, as in the reader
+        if (current && d.NoticesFor([page]) is { Count: > 0 } pn) b["page_notices"] = new JsonArray(pn.Select(x => (JsonNode)x!).ToArray());
         b["permalink"] = $"/cite/{rel}/{doc}/{copy}/{page}" + (para is null ? "" : $"?para={Uri.EscapeDataString(para)}");
         b["internal_reference"] = $"[{doc} · copy {copy} · p.{page} · {rel}]";
         if (res.State == "CITED_COPY_ELIGIBLE_NOT_CURRENT") b["edition_note"] = "This copy is not the current edition in the library.";
@@ -188,6 +203,7 @@ public static partial class Api
                             foreach (var line in b["quote"]!.GetValue<string>().Split('\n')) sb.Append("> ").AppendLine(line);
                         else if (type == "quote" && b["quote_notice"]?.GetValue<string>() is { } qn) sb.AppendLine($"> [{qn}]  ");
                         if (b["completeness_notice"]?.GetValue<string>() is { } cn) sb.AppendLine($"> [{cn}]  ");
+                        foreach (var x in b["page_notices"] as JsonArray ?? []) sb.AppendLine($"> [{x!.GetValue<string>()}]  ");
                         sb.AppendLine($"> — {b["citation"]!.GetValue<string>()}  ").AppendLine($"> {b["internal_reference"]!.GetValue<string>()} {b["permalink"]!.GetValue<string>()}").AppendLine();
                         break;
                     default:
@@ -220,6 +236,7 @@ public static partial class Api
                     if (type == "quote" && b["quote_available"]?.GetValue<bool>() == true) h.Append("<blockquote>").Append(E(b["quote"]!.GetValue<string>()).Replace("\n", "<br>")).Append("</blockquote>");
                     else if (type == "quote" && b["quote_notice"]?.GetValue<string>() is { } qn) h.Append("<p class=\"na\">").Append(E(qn)).Append("</p>");
                     if (b["completeness_notice"]?.GetValue<string>() is { } cn) h.Append("<p class=\"na\">").Append(E(cn)).Append("</p>");
+                    foreach (var x in b["page_notices"] as JsonArray ?? []) h.Append("<p class=\"na\">").Append(E(x!.GetValue<string>())).Append("</p>");
                     h.Append("<p class=\"cite\">").Append(E(b["citation"]!.GetValue<string>())).Append("<br>").Append(E(b["internal_reference"]!.GetValue<string>())).Append(' ')
                      .Append(E(b["permalink"]!.GetValue<string>())).Append("</p>");
                     break;
@@ -255,7 +272,7 @@ public static partial class Api
             var src = s.Commander;
             return Json(new
             {
-                id = d.Id, title = d.Title, purpose = d.Purpose, label = CommanderDomains.Label, disclaimer = CommanderDomains.Disclaimer, source = src.Description,
+                id = d.Id, title = d.Title, purpose = d.Purpose, label = CommanderDomains.Label, disclaimer = CommanderDomains.Disclaimer, source = src.Description, note = NoteDto(d.Note, s),
                 groups = d.Groups.Select(g => new { label = g.Label, note = g.Note, items = g.Items.Select(i => ProvisionDto(ResolveTask(i, s), i, s)) }),
                 safeguards = d.Safeguards.Select(i => ProvisionDto(ResolveTask(i, s), i, s)),
                 forms = d.FormQueries.Select(q => FormHits(q, s)),
