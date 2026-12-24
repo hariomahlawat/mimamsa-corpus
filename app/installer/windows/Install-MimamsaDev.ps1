@@ -47,8 +47,14 @@ $appWeb = Join-Path $R.application 'web'; $appAct = Join-Path $R.application 'ac
 # installed services are stopped; any other process running from the application folder is waited for, never ended.
 function Stop-MimamsaService([string[]]$Names, [string]$Folder, [int]$TimeoutSeconds = 60) {
     foreach ($n in $Names) {
-        $s = Get-Service -Name $n -ErrorAction SilentlyContinue
-        if ($s -and $s.Status -ne 'Stopped') { Stop-Service -Name $n -Force; $s.WaitForStatus('Stopped', [TimeSpan]::FromSeconds($TimeoutSeconds)) }
+        # a service that is still starting refuses to stop ("Cannot stop"), so the request is repeated until the time limit
+        $until = (Get-Date).AddSeconds($TimeoutSeconds)
+        while (($s = Get-Service -Name $n -ErrorAction SilentlyContinue) -and $s.Status -ne 'Stopped') {
+            try { if ($s.Status -ne 'StopPending') { Stop-Service -Name $n -Force -ErrorAction Stop } }
+            catch { if ((Get-Date) -gt $until) { throw } }
+            if ((Get-Date) -gt $until) { throw "$n did not stop within $TimeoutSeconds s. Nothing was replaced or removed." }
+            Start-Sleep -Milliseconds 250
+        }
     }
     $prefix = [IO.Path]::GetFullPath($Folder).TrimEnd('\') + '\'; $until = (Get-Date).AddSeconds($TimeoutSeconds)
     while ($true) {
