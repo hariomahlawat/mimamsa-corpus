@@ -154,13 +154,18 @@ public class InstrumentNamesTests
     [InlineData("section 63 of the Indian Army Act 1911", InstrumentNames.Fit.Differs, false, "Indian Army Act 1911")]
     [InlineData("section 304 of the Indian Penal Code 1860", InstrumentNames.Fit.Held, false, "Indian Penal Code 1860")]
     [InlineData("section 5 of the Indian Forest Act 1927", InstrumentNames.Fit.None, false, "Indian Forest Act 1927")]
+    [InlineData("Indian Army Act section 63", InstrumentNames.Fit.Held, true, "Indian Army Act")]
+    [InlineData("What does the Indian Army Act 1950 section 63 say?", InstrumentNames.Fit.Held, true, "Indian Army Act 1950")]
+    [InlineData("Indian Army Act 1911 section 63", InstrumentNames.Fit.Differs, false, "Indian Army Act 1911")]
+    [InlineData("Indian Army Rules rule 22", InstrumentNames.Fit.Held, true, "Indian Army Rules")]
+    [InlineData("Indian Penal Code section 304", InstrumentNames.Fit.Held, false, "Indian Penal Code")]
+    [InlineData("The Indian officer was charged under Army Act section 63", InstrumentNames.Fit.Held, false, "Army Act")]
     public void IndianBeforeAHeldNameIsReadAndSaid(string question, InstrumentNames.Fit fit, bool said, string phrase)
     {
         var m = Read(question); Assert.Equal((fit, said, phrase), (m.Fit, m.Unexplained, m.Phrase));
     }
 
     [Theory]      // nothing to say
-    [InlineData("Indian Army Act section 39", "army-act")]
     [InlineData("Sir, Army Act section 39 please", "army-act")]
     [InlineData("Charge under Army Act section 39", "army-act")]
     [InlineData("section 39 of the Army Act of India", "army-act")]

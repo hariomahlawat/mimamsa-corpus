@@ -134,7 +134,7 @@ public sealed class InstrumentNames
         var best = Named(tail);
         // "the Indian X Act 1950" for a held "X Act 1950": read so, and said, since an older Act may have had that very name
         if (best is null or { Fit: Fit.None } && tail.Count > 1 && tail[0].Text.Equals("Indian", StringComparison.OrdinalIgnoreCase) && Named(tail.Skip(1).ToList()) is { Fit: not Fit.None } without)
-            best = without with { Unexplained = without.Fit == Fit.Held, Phrase = tail[0].Text + " " + without.Phrase };
+            best = Indian(tail[0].Text, without);
         // "X Act section 39, X Rules rule 22": the name after the comma leads to the next reference, when section 39 has one before it
         bool leads = tail.Count > 0 && nextStart < question.Length && !Regex.IsMatch(after.Value, @"\b(?:of|under|in)\b", RegexOptions.IgnoreCase) && string.IsNullOrWhiteSpace(question[tail[^1].End..nextStart]);
         if (!leads && best is { Fit: not Fit.None }) return best;
@@ -142,9 +142,14 @@ public sealed class InstrumentNames
         var lead = Tokens(question, previousEnd, start, true);
         bool shared = previousEnd > 0 && Regex.IsMatch(question[previousEnd..start], @"(?:\band|\bor|&|,)\s*$", RegexOptions.IgnoreCase);   // the words before belong to the reference before
         var before = Best(question, Enumerable.Range(0, lead.Count).Select(n => (lead[n].Start, lead[^1].End, n == 0 ? Extra.None : Before(question, lead[0].Start, lead[n].Start))), previousEnd, start);
+        // the same with the name first: "Indian X Act section 5"
+        if (before is { Fit: not Fit.None } && Enumerable.Range(1, Math.Max(0, lead.Count - 1)).FirstOrDefault(n => question.AsSpan(lead[n].Start).StartsWith(before.Phrase)) is > 0 and var at
+            && lead[at - 1].Text.Equals("Indian", StringComparison.OrdinalIgnoreCase)) before = Indian(lead[at - 1].Text, before);
         if (leads && shared && best is { Fit: not Fit.None }) return best;
         return before is { Fit: not Fit.None } ? before with { Neighbours = shared } : best ?? before ?? new(Fit.None, [], "");
     }
+
+    static Reading Indian(string word, Reading m) => m with { Unexplained = m.Fit == Fit.Held, Phrase = word + " " + m.Phrase };
 
     /// The longest form that fits an instrument; else the longest that nearly does; else, when a kind of instrument is named, the words themselves.
     Reading? Best(string question, IEnumerable<(int Start, int End, Extra Before)> forms, int from, int to)
