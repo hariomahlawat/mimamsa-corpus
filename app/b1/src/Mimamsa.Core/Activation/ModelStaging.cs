@@ -52,6 +52,17 @@ public sealed record ModelStagingReport(bool Ok, string? ModelId, string? ModelS
 public static class ModelStaging
 {
     public const string Purpose = "model";
+    /// The owner has authorised no key for purpose `model` in production (FG-MODEL-TRUST-PURPOSE open). Until then a production site uses no
+    /// model by any route: not a model release, not vectors that come with a knowledge release, not a model named in the service's settings.
+    public const string NotAuthorised = "MODEL_TRUST_PURPOSE_NOT_AUTHORISED";
+
+    /// At start-up, before any model is opened: `configured` are the settings that name one.
+    public static void RefuseUnsigned(SiteLayout site, IEnumerable<string> configured)
+    {
+        var named = configured.ToList();
+        if (named.Count > 0 && SiteKind.Read(site) == SiteKind.Production)
+            throw new ActivationRefused(NotAuthorised, "a production site uses no model until the owner authorises the `model` signing purpose; remove " + string.Join(", ", named));
+    }
     public const string EvidenceFile = "MODEL_EVIDENCE.json";
     public const string Sums = "SHA256SUMS", Sig = "SHA256SUMS.sig", Manifest = "KNOWLEDGE_RELEASE.json";
 
@@ -142,7 +153,7 @@ public static class ModelStaging
         // without them made every pack of a site with a local withdrawal "built for no generation" (lexical-only).
         loadGeneration ??= gen => GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, gen, includeLocallyExcluded: true);
         if (production)
-            return Refuse("MODEL_TRUST_PURPOSE_NOT_AUTHORISED",
+            return Refuse(NotAuthorised,
                 "intelligence releases are refused in production until the owner authorises the `model` signing purpose and its keys (FG-MODEL-TRUST-PURPOSE open) and the spot re-embed is calibrated (FG-CALIBRATED-SAMPLES open)");
         var ev = new JsonObject { ["mode"] = "development", ["purpose"] = Purpose };
         // 1. signature

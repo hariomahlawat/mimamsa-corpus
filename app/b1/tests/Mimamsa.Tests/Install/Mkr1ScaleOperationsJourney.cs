@@ -213,7 +213,7 @@ public partial class S3cRestoreJourneyTests
             var (pc, po) = Py("setup-site", "--site", siteA.Root);
             Check("mk_signed_exclusion_channel", pc == 0, po);
             Directory.CreateDirectory(Path.GetDirectoryName(siteA.ChannelKeyPath)!);
-            File.WriteAllBytes(siteA.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
+            File.WriteAllBytes(siteA.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(siteA))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(siteA), "development\n");   // as an installer leaves it
             foreach (var g in new[] { "B", "D" })
             {
                 (code, o) = Cli("release-check", "--dir", (string)rel[g]!["bundle"]!);
@@ -459,7 +459,7 @@ public partial class S3cRestoreJourneyTests
             Check("mk_applied_exclusions_latest_on_restored", siteB.ReadApplied()[idD] == (long)JsonNode.Parse(exclA)!["sequence"]!);
             var pipeB = "mimamsa-s3mk-b-" + r;
             Directory.CreateDirectory(Path.GetDirectoryName(siteB.ChannelKeyPath)!);
-            File.WriteAllBytes(siteB.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));   // per-install secret: never backed up
+            File.WriteAllBytes(siteB.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(siteB))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(siteB), "development\n");   // as an installer leaves it   // per-install secret: never backed up
             var wb = await Web(cfgB, dbB, pipeB, "web_start_restored");
             var rcB = await wb.LoginAsync("reader");
             var sess = await rcB.GetAsync("/api/session");

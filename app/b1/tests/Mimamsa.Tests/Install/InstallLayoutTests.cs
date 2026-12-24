@@ -13,14 +13,15 @@ public class InstallLayoutTests
     static InstallConfigException Bad(string json) => Assert.Throws<InstallConfigException>(() => InstallConfig.Parse(Encoding.UTF8.GetBytes(json)));
 
     [Fact]
-    public void Config_refuses_production_mode_unknown_or_missing_roots_and_bad_limits()
+    public void Config_refuses_an_unknown_mode_unknown_or_missing_roots_and_bad_limits()
     {
         var b = S3cDirs.New("cfg");
         try
         {
             var good = JsonNode.Parse(S3cDirs.Config(b).SourceBytes)!.AsObject();
             string With(Action<JsonObject> f) { var c = good.DeepClone().AsObject(); f(c); return c.ToJsonString(); }
-            Assert.Equal("CONFIG_MODE", Bad(With(c => c["mode"] = "production")).Code);
+            Assert.Equal("CONFIG_MODE", Bad(With(c => c["mode"] = "pilot")).Code);
+            Assert.Equal("CONFIG_DISPOSABLE", Bad(With(c => c["mode"] = "production")).Code);
             Assert.Equal("CONFIG_ROOT_MISSING", Bad(With(c => c["roots"]!.AsObject().Remove("backup"))).Code);
             Assert.Equal("CONFIG_ROOT_UNKNOWN", Bad(With(c => c["roots"]!["elsewhere"] = b)).Code);
             Assert.Equal("CONFIG_RETENTION", Bad(With(c => c["retention"]!["keep_previous"] = 0)).Code);
@@ -75,6 +76,54 @@ public class InstallLayoutTests
             Assert.Empty(rec2["created"]!.AsArray());
             foreach (var s in sentinels) Assert.Equal("keep " + s, File.ReadAllText(s));
             Assert.Equal(2, Directory.GetFiles(Path.Combine(cfg.Root("logs"), "install")).Length);   // append-only history
+        }
+        finally { S3cDirs.Delete(b); }
+    }
+
+    static InstallConfig As(InstallConfig c, string mode)
+    {
+        var o = JsonNode.Parse(c.SourceBytes)!.AsObject(); o["mode"] = mode; o["database"]!.AsObject().Remove("disposable_prefix");
+        return InstallConfig.Parse(Encoding.UTF8.GetBytes(o.ToJsonString()));
+    }
+
+    [Fact]
+    public void A_site_keeps_the_kind_it_was_installed_with()
+    {
+        var b = S3cDirs.New("kind");
+        try
+        {
+            var prod = As(S3cDirs.Config(Path.Combine(b, "p")), "production");
+            InstallLayout.Create(prod, null, "test"); InstallLayout.Create(prod, null, "test");
+            Assert.Equal("production", SiteKind.Read(prod.Site));
+            Assert.Equal("SITE_KIND_CHANGED", Assert.Throws<ActivationRefused>(() => InstallLayout.Create(As(prod, "development"), null, "test")).Code);
+            // development trust is refused for every program that opens the site, whatever its own settings say
+            Assert.Equal("SITE_KIND_PRODUCTION", Assert.Throws<ActivationRefused>(() => ActivationCli.Reader(prod.Site, production: false)).Code);
+            ActivationCli.Reader(prod.Site, production: true);
+            // no model by way of the settings either, while no key may sign one
+            // the guard covers every setting in the web project that names a model folder: a new one must be added to it
+            var web = Path.GetDirectoryName(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs"))!;
+            var named = Directory.GetFiles(web, "*.cs").SelectMany(f => System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "\"(Mimamsa:[A-Za-z:]*(?:ModelDir|ModelPath))\"").Select(m => m.Groups[1].Value)).Distinct();
+            Assert.Empty(named.Except(Mimamsa.Web.MeaningSettings.ModelSettings));
+            foreach (var k in Mimamsa.Web.MeaningSettings.ModelSettings)
+                Assert.Equal(ModelStaging.NotAuthorised, Assert.Throws<ActivationRefused>(() => ModelStaging.RefuseUnsigned(prod.Site, [k])).Code);
+            ModelStaging.RefuseUnsigned(prod.Site, []);
+
+            var dev = As(S3cDirs.Config(Path.Combine(b, "d")), "development");
+            InstallLayout.Create(dev, null, "test");
+            ActivationCli.Reader(dev.Site, production: false);
+            ModelStaging.RefuseUnsigned(dev.Site, Mimamsa.Web.MeaningSettings.ModelSettings);
+            Assert.Equal("SITE_KIND_CHANGED", Assert.Throws<ActivationRefused>(() => InstallLayout.Create(As(dev, "production"), null, "test")).Code);
+            // a lost file never means development: nothing opens the site, and no installation gives it another kind
+            var was = File.ReadAllBytes(SiteKind.PathOf(prod.Site)); File.Delete(SiteKind.PathOf(prod.Site)); File.WriteAllText(prod.Site.JournalPath, "{}\n");
+            foreach (bool p in new[] { true, false })
+                Assert.Equal("SITE_KIND_MISSING", Assert.Throws<ActivationRefused>(() => ActivationCli.Reader(prod.Site, production: p)).Code);
+            Assert.Equal("SITE_KIND_MISSING", Assert.Throws<ActivationRefused>(() => InstallLayout.Create(As(prod, "development"), null, "test")).Code);
+            Directory.Delete(Path.GetDirectoryName(prod.Site.ChannelKeyPath)!, true);      // even without the installer's folder a used site gets no kind
+            Assert.Equal("SITE_KIND_MISSING", Assert.Throws<ActivationRefused>(() => InstallLayout.Create(As(prod, "development"), null, "test")).Code);
+            File.WriteAllBytes(SiteKind.PathOf(prod.Site), was);
+            // a damaged file opens nothing: it never means development
+            File.WriteAllText(SiteKind.PathOf(prod.Site), "prod");
+            Assert.Equal("SITE_KIND_UNREADABLE", Assert.Throws<ActivationRefused>(() => ActivationCli.Reader(prod.Site, production: false)).Code);
         }
         finally { S3cDirs.Delete(b); }
     }
