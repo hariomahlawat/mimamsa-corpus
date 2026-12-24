@@ -278,7 +278,7 @@ function answerView(r) {
 // right one on 57.5% of offers (PREREG_TA), so none is suggested.
 const TASK_PAGES = [["investigation", "Arrest, hearing and inquiry"], ["disciplinary", "Summary disposal and trial"], ["administrative-action", "Administrative action"], ["service-pension", "Service and pension"]];
 function taskPages() {
-  return h("p.ask-tasks", h("strong", "Steps, safeguards and facts to settle, by kind of matter: "),
+  return h("p.ask-tasks", h("strong", "Provisions and safeguards, by kind of matter: "),
     ...TASK_PAGES.flatMap(([id, t], i) => [i ? " · " : "", h("a", { href: `/c/${id}` }, t)]));
 }
 
