@@ -1,6 +1,6 @@
 # MIMAMSA Research Edition: readiness register
 
-**As of** 24 December 2026, `release/r1.1`. Signing, production activation and operational release are on HOLD.
+**As of** 24 December 2026, night, `release/r1.1`. The one shared record of both sessions: changes go here, not into a second list. Signing, production activation and operational release are on HOLD.
 **States:** DONE (evidence exists), PARTIAL, OPEN, BLOCKED (waits on something named), HOLD (owner).
 **Needs:** what the item needs beyond ordinary development: **2nd machine**, **Owner**, **Reviewer**.
 
@@ -18,8 +18,8 @@
    **Update, 24 December:** contract 2.2 can bind them, but the evaluated vectors fail an installed site's own check, because they
    depend on how the texts were batched. The replacement that passes was tested and the owner granted no exception. Until this is
    settled, a signed site would search by words only.
-4. **Passages stop before the exception or time limit that follows.** First priority. A repair is built (PR 198) and is being
-   checked independently; it is not merged.
+4. **Passages stop before the exception or time limit that follows.** Repaired in the application (PR 198) and in evaluation build r3.
+   Provisions that the library itself divides wrongly are still to be repaired.
 5. **No production site can be installed.** Setup makes development sites only, a pilot included, and these accept media signed with
    test keys. Nothing outside the media vouches for the keys they carry. [Proposal](R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md) for review.
 
@@ -29,7 +29,7 @@
 | --- | --- | --- | --- |
 | Build from a clean checkout | PARTIAL | Shown for the internal candidate: one script builds and starts it from a fresh clone. Four inputs are not in Git and must be supplied by hash: the library, the vectors, the Manual store and two research tables. The full package build is not yet repeated | |
 | Installation, guided setup | OPEN | Never run end to end ([DQ-1 plan](DQ1_EXECUTION_PLAN.md)) | **2nd machine** |
-| Production installation mode | OPEN | Blocker 5. Design proposed, not built | Codex, Owner |
+| Production installation mode | OPEN | Blocker 5. Design reviewed, not built; checklist items 4 and 5 | Codex |
 | Reinstall and uninstall keep data | PARTIAL | Covered in CI journeys; the bundle's own steps are not run | **2nd machine** |
 | Offline operation | PARTIAL | No runtime service is used; not shown on a host without a network | **2nd machine** |
 | Dependencies and prerequisites | DONE for RC-3 | .NET, VC++, PostgreSQL and Python bundled with checked hashes; to repeat for R1.1 | |
@@ -43,8 +43,8 @@
 | Corrected texts in a governed library | OPEN | Blocker 2 | Owner, Codex |
 | Quotation register and research profile bound to a release | PARTIAL | Built and merged (PR 195); no package carries them yet | Codex |
 | Search by meaning on a signed site | OPEN | Blocker 3 | Owner |
-| Passages that stop before their limits | OPEN | Blocker 4 | |
-| Notice on scanner text | DONE for development | 5,395 scanner pages and 1,990 AI-transcribed pages labelled, seen on screen in the reader and in answers; 104 pages with very little text say so. Not yet in the owner's evaluation build | |
+| Passages that stop before their limits | PARTIAL | Blocker 4 | |
+| Notice on scanner text | DONE for development | 5,395 scanner pages and 1,990 AI-transcribed pages labelled, seen on screen in the reader and in answers; 104 pages with very little text say so. In evaluation build r3 | |
 | Quotations shown without their last check | FIXED in the code, not in any build | After 200 answers to one user in an hour, answers still appeared but skipped the re-check before display and lost their warning labels. Present since 15 December, so also in the owner's evaluation build of 24 December and in RC-3. Now the user's oldest record makes room, and quotations without a record are withheld. Tested through the real route | RC-3 is frozen: **Owner** to decide if it is ever used; Codex |
 | Copies the register could not release | OPEN | 621 of its 2,745 entries are refused by the application because the permissions recorded for the copy conflict; they stay readable, not quotable | Codex |
 | Third-party notices | DONE for RC-3 | Accepted by Codex for that exact package; to repeat for R1.1 | |
@@ -63,23 +63,54 @@ PowerShell. A virtual machine on a different computer is enough. It must not be 
 2. FG-REAL-RESTORE-TEST: uninstall, delete the data, reinstall, restore from the backup and key, then `/health` 200.
 3. The same questions asked on the development instance, to compare replies and times.
 
-## What only the owner can do
-1. Provide that machine. **Agreed on 24 December, for 12 January 2027.**
-2. Issue, or appoint the authority that issues, the initial exclusion media for a pilot site. For the installation test alone, a
-   test-only key is agreed.
-3. Binding the register, the profile and the vectors: **the engineering is authorised**; production signing stays on hold. Open:
-   confirming that quotation by default (17 December) replaces decision B8 (10 December) for copies with no
-   demonstrated defect (PD-QP-01).
-4. Appoint a Legal Reviewer, or confirm that the pilot is research use only without one.
-5. Say whether the pilot is a production site or a marked development site ([proposal](R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md)).
-6. Lift the signing hold when the rest is done.
+## Production checklist
+**Fixed by the owner on 24 December:** the January pilot is a **production site**. 26 January is a target; quality, safety and legal
+requirements come first. Signing, production activation and commissioning are on hold.
 
-## Critical path to pilot readiness
-1. Internal candidate from a clean checkout, with recorded evaluation (31 December).
-2. Contract revision binding the register, the profile and the vectors; review by Codex.
-3. Governed pilot library from approved corrections, and an R1.1 package.
-4. Exclusion media, then DQ-1 and the restore on the second machine.
-5. Owner gates: legal review position, signing, commissioning.
+Dates are the engineer's, for work the engineer controls, from how long the last ten changes took with review and automated checks
+(a few hours to a day each). They assume no serious finding in review. "No basis" means that nothing measured supports a date yet.
 
-Items 3 and 4 decide the date. The machine and the test media are agreed for about 12 January; the R1.1 package is the open part.
-If only RC-3 is tested then, the installation test must be repeated for R1.1, and 26 January is not realistic.
+### Completed
+| Item | Evidence |
+| --- | --- |
+| Evaluation build the owner can use offline (r3) | 240 answers equal to the accepted version; checksums unchanged |
+| Passages continue to their limits | PR 198, in r3; sections cut in the library itself are still to be repaired |
+| Unread scanner text and AI transcriptions are labelled | in r3, seen on screen in the reader and in answers |
+| Engineering to bind register, research profile and vectors to a release | PR 195; no package carries them yet |
+| Two-language and unreadable text: diagnostic over all 72,896 pages | two independent counts agree; four Tribunal instruments affected |
+| Page images and transcriptions of the 121 pension pages for Astra | private data set |
+| Offline comparison sheets for the 121 pages | built: 2008 Rules, 2023 Rules pages 1 to 19, 17 letters |
+
+### Outstanding, in order
+| # | Item | Waits on | Who | Date |
+| --- | --- | --- | --- | --- |
+| 1 | A provision named in a question comes first (PR 204); then evaluation build r4 and its independent check | Codex, checks, Fable | Opus, Fable | 25 December |
+| 2 | Two-language instruments: page notices in r4; English text divided and corrected in the next library | second reading of 30 transcribed pages | Opus, Fable | notices 25 December; text 28 December |
+| 3 | 2023 Rules quotable in evaluation builds, page by page | Astra's result for each page | Astra, Opus | within a day of each result |
+| 4 | Production installer, parts 1 and 2: bundle hash and key fingerprints on a signed sheet | Codex | Opus | 29 December |
+| 5 | Installer part 3: the kind of site is stated and never falls back | 4, Codex | Opus | 2 January |
+| 6 | Limits for the sampled checks. Production refuses the **whole** library until they are measured, search by words included | method agreed first; the second computer | Opus, Codex; owner accepts | here by 5 January; second computer after 12 January |
+| 7 | Production library: 196 unapproved corrections left out, the approved pages in, two-language instruments and Pension Regulations Part I corrected | Astra, the owner's nominee, Codex | Opus, Fable | a trial library by 6 January; the approved one: no basis |
+| 8 | Search by meaning that a site can reproduce | fresh independent questions; the model gate (owner) | Opus, Fable | candidate by 8 January; use in production: no basis |
+| 9 | What search by words alone loses, on used questions | 1 | Fable | 30 December |
+| 10 | R1.1 package, development key | 4, 5; a library from 7 | Opus, Codex | 8 January with the trial library |
+| 11 | Installation without a network, backup and restore on the second computer | 10; the computer (12 January) | Opus, owner | 12 to 15 January |
+| 12 | Repeat of 11 with the approved library | 6, 7 | Opus, owner | no basis |
+| 13 | Keys, exclusion media, signing, activation, commissioning | hold lifted | Owner | on hold |
+
+### Owner decisions
+| Decision | Needed for | State |
+| --- | --- | --- |
+| Person who checks the 121 pension pages | 7 | owner will nominate |
+| Is an independent AI check enough for the other corrected pages, or are they left out? Recommended: leave out the 196 judgments and orders, whose earlier text then serves; ask a person to check the 185 pages of Army Rules notifications | 7 | open |
+| Purpose and key for signing the search model. Recommended: decide after items 8 and 9 show what it is worth | 8 | open, not yet needed |
+| Does the second computer count as the target computer for item 6? Recommended: yes, if the pilot computer is of the same class | 6 | open |
+| Legal Reviewer, or research use only without one | 13 | open |
+| Holders of the register, release and trust-list keys; the exclusion list of the pilot site | 13 | open |
+| Quotation by default replaces decision B8 for copies without a demonstrated defect (PD-QP-01) | 7 | open |
+| Lifting the signing hold | 13 | on hold |
+
+### Is 26 January realistic?
+A complete rehearsal on the second computer by mid January is. A commissioned production site by 26 January is **not expected**: it
+needs items 6, 7, 12 and 13 finished, and the length of the page checking is unknown. A date can be given once Astra's first
+results and the owner's nominee show how long a page takes.
