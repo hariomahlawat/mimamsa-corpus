@@ -82,6 +82,17 @@ public class ProvisionRemainderTests
     }
 
     /// "20." with "(a)" on the next line is not taken for a heading, so regulation 20 stands under 19. Its words are not to be named by 19.
+    // Codex on PR 203: a footnote whose number falls in a gap
+    [Theory]
+    [InlineData("19. Subs. by Act 5 of 1960, s. 2, for the former rule.\n", false)]
+    [InlineData("19. \n(a) A register is kept by the clerk of the board.\n", true)]
+    public void AnAmendmentFootnoteIsNotAMissedProvision(string line, bool missed)
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n" + line + "\n20. Orders.\u2014An order is signed.\n");
+        var seg = ProvisionSegmenter.Segment(d); Assert.DoesNotContain(seg.Provisions, p => p.Number == "19");
+        Assert.Equal(missed ? 1 : null, ProvisionRemainder.PageOfMissed(d, "19"));
+    }
+
     [Fact] public void WordsAfterAMissedHeadingAreNotNamedByTheProvisionBefore()
     {
         var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board.\n\n19. \n(a) The office keeps a register.\n\n20. Orders.\u2014An order is signed. See\n3. below.\n");

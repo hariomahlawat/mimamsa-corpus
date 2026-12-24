@@ -124,8 +124,9 @@ public static partial class ProvisionRemainder
         {
             int open = seg.PageOffsets[i];
             if (!d.Pages.TryGetValue(seg.PageNumbers[i], out var pt)) continue;
-            int a = Math.Max(sp.Start, open) - open, b = Math.Min(Math.Min(before, sp.End) - open, pt.Text.Length);
+            int a = Math.Max(sp.Start, open) - open, b = Math.Min(Math.Min(before, sp.NotesStart) - open, pt.Text.Length);
             if (a >= b) continue;
+            if (NoteAt(pt.Text, a, b) is >= 0 and var f) b = f;      // "2. Subs. by Act ..." at the foot of a page is not rule 2
             foreach (Match m in Numbers(d, pt.Text))
                 if (m.Index >= a && m.Index < b && int.Parse(m.Groups["n"].Value) is var x && x == own + 1) { own = x; yield return (x, seg.PageNumbers[i], m.Index); }
         }
