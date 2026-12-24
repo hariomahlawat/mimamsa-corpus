@@ -245,7 +245,7 @@ function answerView(r) {
   const docs = new Set(r.evidence.map((e) => e.doc_id)).size;
   add(out, provenance(r),
     h("div.ask-summary", h("strong", `${r.evidence.length} passage${r.evidence.length === 1 ? "" : "s"} from ${docs} document${docs === 1 ? "" : "s"}`),
-      h("span.muted", " · select a passage to read it on its page")));
+      h("span.muted", " · select a passage to read it on its page")), taskPages());   // above the passages: at the end it stood about seven screens down
   if (r.synthesis_state === "PRODUCED" && r.synthesis?.length)
     add(out, h("section.ask-synthesis", h("h3", "AI reading (unverified)"),
       ...r.synthesis.map((s) => h("p", s.text, " ", ...s.cites.map((c) => h("a.cite-ref", { href: "#ask-" + c, onclick: (ev) => { ev.preventDefault(); openRef(r, c); } }, `[${c}]`))))));
@@ -266,7 +266,7 @@ function answerView(r) {
   if (placed.withheld.length)
     add(out, h("details.ask-further.ask-later", h("summary", `About later stages (${placed.withheld.length}) — set aside for the stage you chose; open to read them`),
       group("Research leads about later stages", placed.withheld, "further")));
-  add(out, remedyLinks(r), unquotedInstruments(r), alsoClose(r), taskPages());
+  add(out, remedyLinks(r), unquotedInstruments(r), alsoClose(r));
   if (r.selected_by !== "model" || !con.length) add(out, h("p.muted.small.ask-nocontrary", r.selected_by === "model"
     ? "The local model marked no passage as contrary. Contrary or limiting authority may still exist."
     : "No contrary-authority check was made. Contrary or limiting authority may exist."));
