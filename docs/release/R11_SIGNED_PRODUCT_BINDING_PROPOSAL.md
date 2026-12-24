@@ -1,6 +1,6 @@
 # Proposal: bind the evaluated product into the signed release (contract 2.2)
 
-**Status:** 24 December 2026. The owner authorised the engineering and its qualification (PD-BIND-01). Production signing stays on hold. Section 5 steps 1 to 4 are built; steps 5 to 7 are open.
+**Status:** 24 December 2026. The owner authorised the engineering and its qualification (PD-BIND-01). Production signing stays on hold. Section 5 steps 1 to 5 are built; steps 6 and 7 are open.
 **Why:** an installed site refuses three things the evaluated candidate depends on. Until they are bound to a signed release, a pilot would run an older product than the one evaluated ([readiness register](RESEARCH_EDITION_READINESS.md), blockers 1 and 3).
 **Extends:** [R11_SIGNED_MEANING_VECTORS_PROPOSAL.md](R11_SIGNED_MEANING_VECTORS_PROPOSAL.md), so that one contract revision covers everything.
 
@@ -69,7 +69,19 @@ A site imports a 2.2 release, receives its register and profile, and checks them
 - the register refuses to bind. **49 of its entries name judgments the library does not hold.** The application refuses 572 more for conflicting permissions. The figure of 621 given earlier was the two added together;
 - the vectors cover all 15,476 provision texts, but the file also holds 46 vectors of an earlier build.
 
-The checks stay strict. The register and vectors must be cut to the library before step 6: entries for documents that are not held, and vectors of texts that are not there, change no answer. Until step 5 gives staging the installed model, the vectors cannot pass their spot check and a site finds provisions by words only.
+The checks stay strict. The register and vectors must be cut to the library before step 6: entries for documents that are not held, and vectors of texts that are not there, change no answer.
+
+### Step 5 as built
+Under activation the web service reads these files from the release it is about to serve, at start-up and before each swap (`ReleaseProduct`):
+- a register, profile or table that is missing, changed or not covered by the staging marker is refused. The new release is then not served, and the one being served stays;
+- a research setting of the site's own beside a release's profile is refused, as before;
+- tables are kept per release. Until now they were read once per process, so a swapped-in release would have used the previous release's tables;
+- vectors are used only when staging recorded them as verified and the installed model is the one they were made with. Otherwise provisions are found by words, and the reason is logged. The site configures the model alone; the vectors come with the release;
+- the Admin overview shows the SHA-256 of the register, profile and vectors in use, and whether search by meaning is on.
+
+`stage --meaning-model DIR` gives staging the installed model for the sampled re-embedding. The activation tool therefore ships with the ONNX runtime (41 MB published). This option has not yet been run on a real release: step 6 does that.
+
+The activation journey swaps to a release with a register and a profile and back again, and checks that each is applied, shown and gone after rollback. It has no vectors and does not compare replies. Reply-for-reply equality is step 6.
 
 ## 6. Not solved by this
 - **Library with approved corrections.** 196 texts of the present library are marked `EXPERIMENT_UNVERIFIED`, and production loads never accept them. The register and tables must be rebuilt against the governed library, and step 6 repeated.

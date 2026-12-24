@@ -9,6 +9,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Mimamsa.Core\Mimamsa.Core.csproj" />
+    <!-- contract 2.2: `stage` re-embeds a sample of a release's provision texts with the installed model -->
+    <ProjectReference Include="..\Mimamsa.Hybrid\Mimamsa.Hybrid.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- C16 S3-C (B07): `service-job` runs as a Windows service under its virtual account (installer acceptance tests). -->

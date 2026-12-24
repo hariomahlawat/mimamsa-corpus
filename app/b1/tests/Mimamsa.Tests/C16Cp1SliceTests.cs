@@ -360,6 +360,8 @@ public class C16Cp1SliceTests
                 Check("web_old_process_swapped_in_process_to_g2", r1.StatusCode == HttpStatusCode.OK && r1.Headers.GetValues("X-Mimamsa-Generation").Single() == g2
                       && w1.Logged("target loaded and verified beside the serving generation"), $"{(int)r1.StatusCode}");
                 Check("web_old_process_released_g1_after_swap", w1.Logged("previous generation released"));
+                // contract 2.2: the swapped-in release brought its own quotation register and research profile
+                Check("g2_register_applied_by_the_swap", w1.Logged($"on generation {g2}") && !w1.Logged($"on generation {g1}"));
             }
             await w1.DisposeAsync();
 
@@ -394,6 +396,12 @@ public class C16Cp1SliceTests
             }
             var a2 = await w2.LoginAsync("admin");
             Check("served_behind_boundary /api/admin/overview", await St(a2, "/api/admin/overview") == HttpStatusCode.OK);
+            async Task<JsonNode?> Product() => JsonNode.Parse(await a2.GetStringAsync("/api/admin/overview"))!["product"];
+            var signed = Obj(Path.Combine(site, "generations", g2, "KNOWLEDGE_RELEASE.json"))["components"]!.AsArray();
+            string FileSha(string kind, string rel) => (string)signed.First(x => (string?)x!["kind"] == kind)!["files"]!.AsArray().First(f => (string?)f!["path"] == rel)!["sha256"]!;
+            var prod2 = await Product();
+            Check("admin_sees_the_signed_product_digests", (string?)prod2?["digests"]?["quotation_register"] == FileSha(ProductComponents.Register, ProductComponents.RegisterPath)
+                  && (string?)prod2?["digests"]?["research_profile"] == FileSha(ProductComponents.Profile, ProductComponents.ProfilePath), prod2?.ToJsonString());
             Check("route_inventory_startup_self_check", w2.Logged("route inventory complete"));
 
             // a statute with printed headings (sections surface) and its copy hash
@@ -503,6 +511,7 @@ public class C16Cp1SliceTests
                 var rr = await c2.GetAsync($"/api/documents/{legacy}");
                 Check("web_g2_process_swapped_back_in_process_to_g1", rr.StatusCode == HttpStatusCode.OK && rr.Headers.GetValues("X-Mimamsa-Generation").Single() == g1
                       && await St(c2, $"/api/documents/{docA}") == HttpStatusCode.NotFound, $"{(int)rr.StatusCode}");
+                Check("g1_brings_no_product_files_after_rollback", await Product() is null);
             }
             await w2.DisposeAsync();
             var w3 = await Web("3");

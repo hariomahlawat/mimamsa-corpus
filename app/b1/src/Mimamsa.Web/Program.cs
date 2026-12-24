@@ -83,7 +83,9 @@ var loadSw = System.Diagnostics.Stopwatch.StartNew();
 var generation = GenerationStore.Load(site, vault, textOptions, Console.WriteLine, includeLocallyExcluded: conf.GetValue("Mimamsa:Activation:Enabled", false));
 // R1.1 owner policy 2026-12-17 (quotation by default): a source-pinned register, development instances only for now
 var quotationPolicy = Mimamsa.Web.QuotationPolicySettings.Load(k => conf[k], activationConf);
-Mimamsa.Web.QuotationPolicySettings.ApplyTo(quotationPolicy, generation, Console.WriteLine);
+// 2.2: under activation the register, the research profile and the provision vectors are the served release's own (ReleaseProduct)
+var startProduct = activationConf ? Mimamsa.Web.ReleaseProduct.Load(site, generation.GenerationId, k => conf[k]) : Mimamsa.Web.ReleaseProduct.None;
+Mimamsa.Web.QuotationPolicySettings.ApplyTo(startProduct.Register ?? quotationPolicy, generation, Console.WriteLine);
 var generationLoadMs = loadSw.ElapsedMilliseconds;
 var state = new ServingState();
 var policy = new PolicyStore(dataSource);
@@ -286,16 +288,23 @@ var agentManual = agentImproved && Api.Manual is not null ? MimlNavigation.FromP
 // model is configured. A site uses a vector file prepared on a build machine (--build-meaning) and pinned by SHA-256, for the
 // start-up generation and every generation swapped in later; it never embeds provision text (with activation this is required).
 // CacheDir (development only, refused with activation) embeds what is missing, and start-up waits for it.
-var meaningConf = Mimamsa.Web.MeaningSettings.From(k => conf[k], agentImproved);
+var meaningConf = Mimamsa.Web.MeaningSettings.From(k => conf[k], agentImproved, activationConf);
 Mimamsa.Web.MeaningSettings.RefuseSiteEmbedding(activationConf, meaningConf);
 // R1.1 package fault tests: a missing or damaged model, or a tokenizer that does not match its pin, turns meaning search
 // off (as a missing or mismatched vector file does) instead of stopping the app; configuration errors still refuse above.
 var meaningEmbedder = meaningConf is null ? null : Mimamsa.Web.MeaningSettings.TryEmbedder(meaningConf, conf.GetValue("Mimamsa:Hybrid:Threads", 0), Console.WriteLine);
 var meaningNotes = meaningConf is not null && agentManual is not null ? MimlNavigation.NotesByProvision(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
 // the same choice for the start-up generation and for every generation swapped in (null: words only, with the reason logged)
-IProvisionMeaning? MeaningFor(ProvisionIndex? pi, string generationId)
+IProvisionMeaning? MeaningFor(ProvisionIndex? pi, string generationId, Mimamsa.Web.ReleaseProduct product)
 {
-    if (meaningConf is null || meaningEmbedder is null || pi is null) return null;
+    if (product.ShipsMeaning)
+    {   // 2.2: a release that ships vectors is searched with those or with none, never with a file of this site's configuration
+        var off = product.Meaning is null ? product.MeaningWhy : meaningEmbedder is null ? "no meaning model is installed" : pi is null ? "no provision index" : product.Meaning.Params.Mismatch(meaningEmbedder) is { } d ? $"the installed model is not the vectors' ({d})" : null;
+        var (rm, rwhy) = off is null ? Mimamsa.Hybrid.ProvisionMeaning.Load(pi!, meaningEmbedder!, meaningNotes, product.Meaning!.File, product.Meaning.Sha256, "bge-m3") : (null, off);
+        Console.WriteLine(rm is null ? $"provision meaning OFF for generation {generationId}: {rwhy}; the assistant searches by words" : $"provision meaning: generation {generationId}, {rm.Texts} texts from the release's vectors");
+        return rm;
+    }
+    if (meaningConf is null || meaningEmbedder is null || pi is null || meaningConf.CacheDir is null && meaningConf.VectorsFile is null) return null;
     if (meaningConf.CacheDir is { } dir) return Mimamsa.Hybrid.ProvisionMeaning.Build(pi, meaningEmbedder, meaningNotes, dir, "bge-m3", log: Console.WriteLine);
     var (m, why) = Mimamsa.Hybrid.ProvisionMeaning.Load(pi, meaningEmbedder, meaningNotes, meaningConf.VectorsFile!, meaningConf.VectorsSha256!, "bge-m3");
     Console.WriteLine(m is null ? $"provision meaning OFF for generation {generationId}: {why}; the assistant searches by words" : $"provision meaning: generation {generationId}, {m.Texts} texts from the pinned vector file");
@@ -314,7 +323,8 @@ if (provExp.UnitsDump is { } dumpPath && (provisionIndex ?? agentProvisionIndex)
     File.WriteAllLines(dumpPath, dumpPix.Units.Select(u => u.Id));
     Console.WriteLine($"provision units DIAGNOSTIC (development only): {dumpPix.Units.Count} unit ids written to {dumpPath}");
 }
-IProvisionMeaning? agentMeaning = MeaningFor(provisionIndex ?? agentProvisionIndex, generation.GenerationId);
+IProvisionMeaning? agentMeaning = MeaningFor(provisionIndex ?? agentProvisionIndex, generation.GenerationId, startProduct);
+var startExp = startProduct.Research ?? agentExp;
 var search = new SearchService(index, HiddenVia(appBox))
 {
     AgentMeaning = agentMeaning,
@@ -330,11 +340,11 @@ var search = new SearchService(index, HiddenVia(appBox))
     // R1 research agent statute lane: its own provision index when the UI provision list is off (agent only).
     AgentProvisions = agentProvisionIndex,
     AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
-    AgentGlossary = (agentExp.Vocab & 1) != 0 ? Mimamsa.Core.Search.LegalGlossary.LoadBuiltIn() : null,   // PREREG_VOC (dev only)
-    AgentAbbreviations = (agentExp.Vocab & 2) != 0 ? Mimamsa.Hybrid.ProvisionMeaning.AbbreviationsSpelt : null,
+    AgentGlossary = (startExp.Vocab & 1) != 0 ? Mimamsa.Core.Search.LegalGlossary.LoadBuiltIn() : null,   // PREREG_VOC (dev only)
+    AgentAbbreviations = (startExp.Vocab & 2) != 0 ? Mimamsa.Hybrid.ProvisionMeaning.AbbreviationsSpelt : null,
     AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
-    AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin, AgentMeaningAdmissible = agentExp.MeaningAdmissible == 1,
-    AgentTrace = candLog is null ? null : new Dictionary<int, string>(), AgentLaneTrace = candLog is null && agentExp.OwnProvision == 0 ? null : new List<string>(), AgentScoreTrace = candLog is null ? null : new Dictionary<int, double>(), AgentLaneOut = agentExp.Carry > 0 || agentExp.Rel >= 3 ? new List<(int, int, bool)>() : null, AgentAgreeOut = agentExp.Agree > 0 || agentExp.IlSplit > 0 || agentExp.RemSplit > 0 ? new List<(Mimamsa.Core.Search.ProvisionUnit, bool, int)>() : null, AgentLaneBelow = agentExp.Carry == 2 ? 2 : 0, AgentRelatedOut = agentExp.Rel is 1 or 2 ? new List<(int, double)>() : null, AgentRelatedOutgoing = agentExp.Rel == 2,   // D1 diagnostic: lane of each candidate (development only)
+    AgentLaneDivisor = startExp.LaneDivisor, AgentLaneMin = startExp.LaneMin, AgentMeaningAdmissible = startExp.MeaningAdmissible == 1,
+    AgentTrace = candLog is null ? null : new Dictionary<int, string>(), AgentLaneTrace = candLog is null && startExp.OwnProvision == 0 ? null : new List<string>(), AgentScoreTrace = candLog is null ? null : new Dictionary<int, double>(), AgentLaneOut = startExp.Carry > 0 || startExp.Rel >= 3 ? new List<(int, int, bool)>() : null, AgentAgreeOut = startExp.Agree > 0 || startExp.IlSplit > 0 || startExp.RemSplit > 0 ? new List<(Mimamsa.Core.Search.ProvisionUnit, bool, int)>() : null, AgentLaneBelow = startExp.Carry == 2 ? 2 : 0, AgentRelatedOut = startExp.Rel is 1 or 2 ? new List<(int, double)>() : null, AgentRelatedOutgoing = startExp.Rel == 2,   // D1 diagnostic: lane of each candidate (development only)
     // R1.1 provision view and Manual reader: the same records for display when no other index is built. Never read by
     // search or the agent, so switching a page on cannot change results or answers.
     BrowseProvisions = provisionIndex is null && !agentLane && browsePages
@@ -353,7 +363,7 @@ var app0 = new AppServices
     Generation = generation, Search = search, State = state, Policy = policy, Identity = identity, Ledger = ledger, Vault = vault,
     Eligible = eligibility, TestMode = testMode, SecureCookies = conf.GetValue("Mimamsa:SecureCookies", false),
     Studio = new Mimamsa.Core.Studio.StudioStore(dataSource), Commander = new Mimamsa.Core.Commander.TocCommanderSource(generation),
-    Research = research,
+    Research = research, Product = startProduct,
 };
 appBox.Value = app0;
 var active = new ActiveStreams();
@@ -611,7 +621,9 @@ if (activationConf)
         // as shipped, including copies marked `locally_excluded`; this slot's ActivationBoundary enforces the CURRENT
         // exclusion state on every surface (and the verified vector pack covers the release as shipped).
         var g = GenerationStore.Load(site, vault, textOptions, Console.WriteLine, generationId: genId, includeLocallyExcluded: true);
-        Mimamsa.Web.QuotationPolicySettings.ApplyTo(quotationPolicy, g, Console.WriteLine);
+        var product = Mimamsa.Web.ReleaseProduct.Load(site, genId, k => conf[k]);
+        var slotExp = product.Research ?? agentExp;
+        Mimamsa.Web.QuotationPolicySettings.ApplyTo(product.Register ?? quotationPolicy, g, Console.WriteLine);
         SearchIndex? ix = null;
         try
         {
@@ -627,7 +639,7 @@ if (activationConf)
             var ss = new SearchService(ix, HiddenVia(box))
             {
                 // R1.1: as at start-up, from the pinned vector file (never embedded here); words only when it does not cover this generation
-                AgentMeaning = MeaningFor(pix ?? agentPix, genId),
+                AgentMeaning = MeaningFor(pix ?? agentPix, genId, product),
                 Semantic = sem, Reranker = reranker,
                 Headings = conf.GetValue("Mimamsa:Search:ProvisionHeadings", true) ? ProvisionHeadings.Build(ix) : null,
                 // C16 integration (S3-D x S3-E): the same options as at start-up, including S3-E's Admission/AdmitK
@@ -640,11 +652,11 @@ if (activationConf)
                 // as at start-up: without these a swapped-in generation lost the agent's statute lane and the display records
                 AgentProvisions = agentPix,
                 AgentLaneFirst = agentImproved, AgentPlainWords = agentImproved, AgentHeadingNamed = agentImproved,
-    AgentGlossary = (agentExp.Vocab & 1) != 0 ? Mimamsa.Core.Search.LegalGlossary.LoadBuiltIn() : null,   // PREREG_VOC (dev only)
-    AgentAbbreviations = (agentExp.Vocab & 2) != 0 ? Mimamsa.Hybrid.ProvisionMeaning.AbbreviationsSpelt : null,
+    AgentGlossary = (slotExp.Vocab & 1) != 0 ? Mimamsa.Core.Search.LegalGlossary.LoadBuiltIn() : null,   // PREREG_VOC (dev only)
+    AgentAbbreviations = (slotExp.Vocab & 2) != 0 ? Mimamsa.Hybrid.ProvisionMeaning.AbbreviationsSpelt : null,
                 AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
-                AgentLaneDivisor = agentExp.LaneDivisor, AgentLaneMin = agentExp.LaneMin, AgentMeaningAdmissible = agentExp.MeaningAdmissible == 1,
-                AgentTrace = candLog is null ? null : new Dictionary<int, string>(), AgentLaneTrace = candLog is null && agentExp.OwnProvision == 0 ? null : new List<string>(), AgentScoreTrace = candLog is null ? null : new Dictionary<int, double>(), AgentLaneOut = agentExp.Carry > 0 || agentExp.Rel >= 3 ? new List<(int, int, bool)>() : null, AgentAgreeOut = agentExp.Agree > 0 || agentExp.IlSplit > 0 || agentExp.RemSplit > 0 ? new List<(Mimamsa.Core.Search.ProvisionUnit, bool, int)>() : null, AgentLaneBelow = agentExp.Carry == 2 ? 2 : 0, AgentRelatedOut = agentExp.Rel is 1 or 2 ? new List<(int, double)>() : null, AgentRelatedOutgoing = agentExp.Rel == 2,   // D1 diagnostic: lane of each candidate (development only)
+                AgentLaneDivisor = slotExp.LaneDivisor, AgentLaneMin = slotExp.LaneMin, AgentMeaningAdmissible = slotExp.MeaningAdmissible == 1,
+                AgentTrace = candLog is null ? null : new Dictionary<int, string>(), AgentLaneTrace = candLog is null && slotExp.OwnProvision == 0 ? null : new List<string>(), AgentScoreTrace = candLog is null ? null : new Dictionary<int, double>(), AgentLaneOut = slotExp.Carry > 0 || slotExp.Rel >= 3 ? new List<(int, int, bool)>() : null, AgentAgreeOut = slotExp.Agree > 0 || slotExp.IlSplit > 0 || slotExp.RemSplit > 0 ? new List<(Mimamsa.Core.Search.ProvisionUnit, bool, int)>() : null, AgentLaneBelow = slotExp.Carry == 2 ? 2 : 0, AgentRelatedOut = slotExp.Rel is 1 or 2 ? new List<(int, double)>() : null, AgentRelatedOutgoing = slotExp.Rel == 2,   // D1 diagnostic: lane of each candidate (development only)
                 BrowseProvisions = pix is null && !agentLane && browsePages ? ProvisionIndex.Build(ix, false) : null,
                 Glossary = GlossaryFor(pix),
                 RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),
@@ -653,7 +665,7 @@ if (activationConf)
             {
                 Generation = g, Search = ss, State = state, Policy = policy, Identity = identity, Ledger = ledger, Vault = vault,
                 Eligible = elig, TestMode = testMode, SecureCookies = secureCookies, Studio = studio, Commander = new Mimamsa.Core.Commander.TocCommanderSource(g),
-                Research = research,   // V3 item 7: process-wide, immutable; eligibility is this generation's
+                Product = product, Research = research,   // V3 item 7: process-wide, immutable; eligibility is this generation's
             };
             policy.SyncCopiesAsync(g.Documents.Values.Select(d => (d.DocId, d.CopySha, d.CopyBytes))
                 .Concat(g.HeldCopies.Values.Where(h => !g.Documents.ContainsKey(h.DocId) || g.Documents[h.DocId].CopySha != h.Sha).Select(h => (h.DocId, h.Sha, h.Bytes))))

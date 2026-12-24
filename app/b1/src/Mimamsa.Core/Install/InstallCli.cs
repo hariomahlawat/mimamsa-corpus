@@ -9,7 +9,7 @@
 //   db-probe          --config F --owner-env O --secrets DIR [--staging-schema S]
 //   migrate-clone     --config F --admin-env A --owner-env O --source DB --clone DB [--plan F] [--secrets DIR]
 //   stage             (--config F | --site D --text-dir D) --generation G --pg-env O --loader-env L [--loader-role R]
-//                     --contracts DIR [--contracts-2-2 DIR] [--manual-units DIR] [--development]
+//                     --contracts DIR [--contracts-2-2 DIR] [--manual-units DIR] [--meaning-model DIR] [--development]
 //                                                                              production B07 wiring of GenerationStaging
 //   release-check     --dir D                                              path/symlink negatives on a release tree
 //   new-key           --out F                                              a development/test backup key
@@ -58,6 +58,10 @@ public static class InstallCli
 
     static readonly JsonSerializerOptions Indented = new() { WriteIndented = true };
     static string Version => typeof(InstallCli).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "unrecorded";
+
+    /// Opens the installed provision-meaning model (folder, expected SHA-256) for `stage --meaning-model`, so that a release's vectors can
+    /// be re-embedded in a sample. Set by the entry point: this library carries no model runtime.
+    public static Func<string, string, ComponentVerification.IPassageEmbedder>? MeaningModel { get; set; }
 
     public static int Run(string[] argv, TextWriter stdout, Action<string>? log = null)
     {
@@ -267,7 +271,17 @@ public static class InstallCli
         var role = a["loader-role"] ?? (cfg is null ? KnowledgeAllowlist.LoaderRole : SiteRoles.For(cfg.RolePrefix).Loader);
         await using var owner = NpgsqlDataSource.Create(ownerDsn);
         var loader = new KnowledgeRowLoader(owner, loaderDsn) { LoaderRole = role };
-        var rep = await GenerationStaging.VerifyAndStageAsync(site, gen, loader, textDir, contracts, log, production: !a.Flag("development"),
+        // an accelerator: a model that cannot be opened leaves the vectors unverified (provisions found by words) and never stops the release
+        InstalledModel? model = null;
+        InstalledModel? ModelFor(string sha)
+        {
+            if (model is not null || a["meaning-model"] is not { } dir || MeaningModel is null) return model?.Embedder.ModelSha256 == sha ? model : null;
+            try { return model = new InstalledModel("provision-meaning", MeaningModel(dir, sha)); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or TypeInitializationException or DllNotFoundException)
+            { log?.Invoke($"stage: the meaning model is not usable ({e.GetType().Name}: {e.Message})"); return null; }
+        }
+        using var opened = new Closer(() => (model?.Embedder as IDisposable)?.Dispose());
+        var rep = await GenerationStaging.VerifyAndStageAsync(site, gen, loader, textDir, contracts, log, production: !a.Flag("development"), models: ModelFor,
             manualNotes: a["manual-units"] is { } mu ? Mimamsa.Core.Search.MimlNavigation.NotesByProvision(mu) : null);
         var o = new JsonObject
         {
@@ -283,4 +297,5 @@ public static class InstallCli
         stdout.WriteLine(Result(rep.Ok, rep.Ok ? "STAGED" : "STAGING_REFUSED", "stage", o));
         return rep.Ok ? 0 : 2;
     }
+    sealed class Closer(Action close) : IDisposable { public void Dispose() => close(); }
 }

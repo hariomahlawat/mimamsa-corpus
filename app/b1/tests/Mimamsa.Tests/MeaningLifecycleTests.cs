@@ -44,8 +44,11 @@ public class MeaningLifecycleTests
     [Fact] public void StartUpAndEverySwappedInGenerationMakeTheSameChoice()
     {
         var program = File.ReadAllText(TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs"));
-        Assert.Contains("IProvisionMeaning? agentMeaning = MeaningFor(provisionIndex ?? agentProvisionIndex, generation.GenerationId);", program);
-        Assert.Contains("AgentMeaning = MeaningFor(pix ?? agentPix, genId),", program);
+        Assert.Contains("IProvisionMeaning? agentMeaning = MeaningFor(provisionIndex ?? agentProvisionIndex, generation.GenerationId, startProduct);", program);
+        Assert.Contains("AgentMeaning = MeaningFor(pix ?? agentPix, genId, product),", program);
+        // contract 2.2: both apply the register and research profile of the release they load
+        foreach (var p in new[] { "startProduct", "product" }) Assert.Contains($"QuotationPolicySettings.ApplyTo({p}.Register ?? quotationPolicy", program);
+        Assert.Contains("var startExp = startProduct.Research ?? agentExp;", program); Assert.Contains("var slotExp = product.Research ?? agentExp;", program);
         Assert.Contains("MeaningSettings.RefuseSiteEmbedding(activationConf, meaningConf);", program);
         Assert.True(program.IndexOf("MeaningSettings.RefuseSiteEmbedding(", StringComparison.Ordinal) < program.IndexOf("MeaningSettings.TryEmbedder(meaningConf", StringComparison.Ordinal));
         Assert.Contains("ApplicationStopped.Register(meaningEmbedder.Dispose)", program);

@@ -12,7 +12,7 @@ public sealed record MeaningSettings(string ModelDir, string ModelSha256, string
     public const string Prefix = "Mimamsa:Research:Agent:Meaning:";
 
     /// Null when the assistant does not search by meaning (improved assistant off, or no model configured).
-    public static MeaningSettings? From(Func<string, string?> conf, bool improvedAssistant)
+    public static MeaningSettings? From(Func<string, string?> conf, bool improvedAssistant, bool activationEnabled = false)
     {
         if (!improvedAssistant || string.IsNullOrEmpty(conf(Prefix + "ModelDir"))) return null;
         string? Opt(string k) => conf(Prefix + k) is { Length: > 0 } v ? v : null;
@@ -22,6 +22,11 @@ public sealed record MeaningSettings(string ModelDir, string ModelSha256, string
         bool site = s.VectorsFile is not null || s.VectorsSha256 is not null;
         if (site && (s.VectorsFile is null || s.VectorsSha256 is null))
             throw new InvalidOperationException(Prefix + "VectorsFile and VectorsSha256 are set together");
+        if (activationEnabled && !site && s.CacheDir is null)
+        {   // 2.2: the model alone; the vectors come with each release (ReleaseProduct)
+            if (s.TokenizerSha256 is null) throw new InvalidOperationException(Prefix + "TokenizerSha256 is required with a release's vectors");
+            return s;
+        }
         if (site == (s.CacheDir is not null))
             throw new InvalidOperationException($"set either {Prefix}VectorsFile with VectorsSha256 (a site) or {Prefix}CacheDir (development), not both or neither");
         if (site && s.TokenizerSha256 is null)
