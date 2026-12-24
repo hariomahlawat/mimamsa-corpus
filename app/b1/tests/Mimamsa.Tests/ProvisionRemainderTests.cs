@@ -246,6 +246,15 @@ public class ProvisionRemainderTests
         Assert.DoesNotContain("thirty days", Text(AfterRule(last, "18", "An appeal lies to the board.")!));
     }
 
+    [Fact] public void ANoteThatExplainsAWordIsNotAnAmendmentFootnote()      // Codex on PR 203
+    {
+        string Notes(string first) => "18. Appeals.\u2014An appeal lies to the board. " + Later + $"Notes on appeals\n1. {first}\n2. No appeal is taken after thirty days.\n\n19. Orders.\u2014An order is signed.\n";
+        var e = AfterRule(Rules(17, Notes("The word \"day\" means a working day for the purpose of this rule.")), "18", "An appeal lies to the board.")!;
+        Assert.Contains("working day for", Text(e)); Assert.Contains("thirty days", Text(e)); Assert.False(e.More);
+        e = AfterRule(Rules(17, Notes("The word \"day\" omitted by Act 5 of 1960, s. 2.")), "18", "An appeal lies to the board.")!;
+        Assert.DoesNotContain("omitted by", Text(e));
+    }
+
     [Fact] public void ALetteredProvisionIsNotANote()      // Codex on PR 203: 1A, which the split passes over, is not note 1 of rule 1
     {
         var d = Doc("rules", "1. Appeals.\u2014An appeal lies to the board. " + Later + "\n1A. \n(a) No appeal is taken after thirty days.\n\n2. Orders.\u2014An order is signed.\n");
