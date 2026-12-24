@@ -434,6 +434,9 @@ public sealed partial class ResearchAgent
                     if (rest is null) continues.Remove((p.DocId, p.Page, from));   // the next page opens with another section: this one is complete
                 }
             }
+            // a heading alone tells the reader nothing: quote the words printed under it too
+            if (_discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } leaf && to <= leaf.Length && leaf.AsSpan(from, to - from).SequenceEqual(quote)
+                && UnderHeading(leaf, from, to, _o.MaxQuoteChars) is { } under) { to = under; quote = leaf[from..to]; }
             if (shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= from && to <= x.E)) continue;   // already inside a section shown above
             (int page, int start, int end, bool gap, string text)? opening = null;
             if (_o.Openings?.Invoke(p) is { Count: > 0 } prov && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } here && to <= here.Length && here.AsSpan(from, to - from).SequenceEqual(quote)
@@ -873,6 +876,21 @@ public sealed partial class ResearchAgent
         return Trim(text, (s, stop > s ? stop + 1 : cut));
     }
 
+    /// When [from, to) holds only a numbered heading ("64. Procedure on conviction."), where the text printed under it ends: the next
+    /// numbered heading or the last sentence that fits. Null when more than a heading is quoted, or nothing follows it on the page.
+    public static int? UnderHeading(string page, int from, int to, int maxChars)
+    {
+        if (!BareHeading().IsMatch(page[from..to])) return null;
+        var next = NumberedLine().Match(page, to); int end = next.Success ? next.Index : page.Length;
+        if (end - from > maxChars)
+        {
+            int stop = page.LastIndexOfAny(['.', ';', ':'], from + maxChars - 1, Math.Max(1, from + maxChars - to));
+            if (stop < to) return null;
+            end = stop + 1;
+        }
+        end = Trim(page, (from, end)).e;
+        return end > to ? end : null;
+    }
     /// Where the section whose heading starts at `from` ends on this page (the next section's number), or the last sentence that
     /// fits. More: the text was cut, or the page ends first and the section may go on. Null when no section starts there.
     public static (int end, bool more)? SectionEnd(string page, int from, int maxChars)
@@ -966,6 +984,8 @@ public sealed partial class ResearchAgent
         return cut > a ? (a, cut + 1, true) : (a, a, true);
     }
     [GeneratedRegex(@"\A\s*\d{1,4}[ \t]*\r?\n")] private static partial Regex PageNumberLine();
+    [GeneratedRegex(@"\A\s*\d{1,4}[A-Z]{0,2}\.\s*[A-Z][^.;:—]{2,220}\.?\s*\z")] private static partial Regex BareHeading();
+    [GeneratedRegex(@"(?m)^[ \t]*\d{1,4}[A-Z]{0,2}\.\s*[A-Z]")] private static partial Regex NumberedLine();
     [GeneratedRegex(@"(?m)^[ \t]*CHAPTER[ \t]+[IVXLC]+")] private static partial Regex ChapterHead();
     [GeneratedRegex(@"(?m)^[ \t]*(?:\d{1,2}\[)?(?<n>\d{1,3}[A-Z]{0,2}\.[ \t]*(?<h>[A-Z][^—]{2,200}?)\.?—)")] private static partial Regex SectionHead();
     static HashSet<string> Stemmed(string s) => Terms(s).Select(Mimamsa.Core.Search.Text.Stem).ToHashSet(StringComparer.Ordinal);
