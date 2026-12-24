@@ -3,7 +3,8 @@
 usage: make_installation_sheet.py --bundle <folder> --exclusion-media <folder> --site development|production --out <sheet.txt>
 
 It repeats what the media say. The owner compares every key with the owner's own record before the sheet is issued, prints it, and
-sends it by another route than the media. Revoked and expired keys are left out: they need no place on the sheet.
+sends it by another route than the media. Revoked keys are left out. An expired key is listed, since
+a computer with a wrong clock would still accept it, but it does not count as a key the site needs.
 """
 import argparse
 import datetime
@@ -24,13 +25,15 @@ def build(bundle: Path, media: Path, site: str) -> str:
     for f, need in ((media / "TRUST_LIST.json", ("register", "trust_list")), (bundle / "corpus" / "trust" / "trust_list.json", ("release",))):
         own = set()      # each list needs its own keys: a key in the library's list cannot replace one in the exclusion list
         for k in json.loads(f.read_bytes())["keys"]:
-            if k["revoked"] or (k.get("valid_until") or "9999") < datetime.date.today().isoformat():
+            if k["revoked"]:
                 continue
+            expired = (k.get("valid_until") or "9999") < datetime.date.today().isoformat()
             for p in k["purposes"]:
                 if p not in keys:
                     raise SystemExit(f"PURPOSE_UNKNOWN: {p}")
                 keys[p].add(sha(bytes.fromhex(k["public_key_hex"])))
-                own.add(p)
+                if not expired:
+                    own.add(p)
         none = [p for p in need if p not in own]
         if none:
             raise SystemExit(f"KEY_MISSING: {f.name} has no usable key for {', '.join(none)}. A site whose exclusion list has no trust_list key "
