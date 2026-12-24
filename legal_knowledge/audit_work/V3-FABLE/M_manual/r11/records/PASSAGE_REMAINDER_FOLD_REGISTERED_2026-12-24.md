@@ -11,3 +11,24 @@ All needed, on the 80 used questions, by script:
 Then by eye, on a wide and a phone screen: opens, closes, reads in order, scanner notice with its page.
 
 This is a convenience and a safeguard, not a cure. The owner's aim that limits be preserved wherever practicable is only partly met by it. It replaces the existing "goes on" line, which in an earlier reading went with fewer misleading passages (13 to 7); its wording must still say that the provision goes on.
+
+## First check (4fea37dd, current vectors), 24 December: mark 1 still open
+| Mark | Result |
+| --- | --- |
+| 1. Nothing else visible changes | **OPEN.** Same passages and order in 80 of 80, but the labels were missing for a reason outside this change (below). To be repeated on a fresh server |
+| 2. No words from another provision | met: five hits, all false alarms (amendment notes, a provision's own notes) |
+| 3. Exact text; nothing restricted; says where it stops early | met: 412 of 412 parts, none restricted; 52 folds in both lists carry the early-stop mark, and the page's code prints the sentence for it |
+| 4. At least half of the 44 critical word groups in the fold | met: 31 |
+
+On screen, 1366 and 390 pixels wide, two answers: closed at first, opens, closes, reads in order, scanner notice under its page, nothing wider than the screen. The early-stop sentence itself was not seen on screen.
+17 folds in the main list stand on passages that had no "goes on" line before; 27 passages keep the old line without a fold.
+
+# A safety gap found on the way: quotations shown without their last check
+Not caused by this change; in the code since 15 December.
+- A user may hold 200 issued evidence packs for an hour. The next answer gets no pack, and the reason is dropped.
+- The answer is still shown, as normal. The labels "Partial" and "Text quality", the "…" marks and the mid-sentence note are gone, and the check of each quotation just before display is skipped.
+- Seen: 201 questions had been asked on the server before my 80. All 80 came without a pack.
+- One officer will seldom ask 200 questions in an hour. A shared account may. The fault is that the check fails open and silently.
+- Asked for: never show quotations when no pack was issued. Until it is fixed, evaluations must confirm a pack on every answer.
+
+**Effect on earlier results.** Of the runs kept in my working folders, two others have missing packs: a dry run never scored, and **34 of the 40 answers in the blind reading of 2d74eeb8**. Those reading packs therefore lacked the "…" marks, in both versions alike. The passages were the same. Its mark 3 (15 of 132 added texts bear on the facts) does not depend on them and fails by a wide margin, so the decision not to adopt stands. The counts under its marks 1 and 2 are less certain than I stated.

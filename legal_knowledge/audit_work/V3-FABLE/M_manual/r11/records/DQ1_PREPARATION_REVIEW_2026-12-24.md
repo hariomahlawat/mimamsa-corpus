@@ -30,3 +30,6 @@ Read as a design; nothing is built. The direction is right: fingerprints by a se
 3. A restore on a new computer must ask for the fingerprints again, not take them from the backup.
 4. Key change relies on an owner-signed trust-list update, but the prepared exclusion request has no `trust_list` key. Without one, a lost register key cannot be replaced on an installed site.
 5. Compare whole fingerprints, each for its own purpose.
+
+## Revised proposal (c1c96d04), read the same day
+All five points are in, and both ways past it are closed on paper. One addition: the check before Setup must also refuse any file that is in the bundle but **not** in `SHA256SUMS`, since a planted extra file passes a check of listed files. Ready for Codex. Nothing is built.
