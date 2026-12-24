@@ -43,3 +43,10 @@ Of the 16 not in the main list, the five task pages hold 8. With them, 18 of 26 
 4. These 14 questions are now seen. Do not tune to them.
 
 Files: `tools_pkg/usability_score.py`, `tools_pkg/usability_tasks_2026-12-25.py`.
+
+## Task-page candidate at 926b69b4 (read against the held text, not run; 25 December 2026)
+Two new groups on the disciplinary page: "Civil police and criminal courts" (Army Act 69, 70, 104, 105, 125, 126) and "After a summary court-martial" (161, 162, Rule 133, 164, 165); section 121 joins the safeguards. **Every provision fits its heading.** Two are missing:
+- **BNSS 521**, delivery of an arrested person to the commanding officer. Army Act 104 and 105 cover only arrest at the commanding officer's request and arrest of deserters, so the common case, a soldier arrested by the police for a civil offence, is not covered.
+- **Armed Forces Tribunal Act 15**, the appeal against a court-martial. Without it the group shows the petition as the only remedy.
+
+The 14 usability questions showed these gaps, so they cannot measure the gain; that needs fresh questions. Whether the groups are added is for the owner (the existing task pages stay as decided).
