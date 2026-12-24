@@ -24,7 +24,7 @@ Asked for by the owner (direction 5). Script: `tools_pkg/lang_scan.py`, `lang_an
 Group A, Group C, Accounts, Salary, Financial Powers, UPSC and Inter-Services rules also hold two languages, but their English is divided correctly. No answer to the 80 used questions shows an unreadable page.
 
 ## Found on the way: an instrument filed as a judgment
-**Pension Regulations for the Army, Part I (2008) is in the library** (`ca01-cda-army-pension-part-i`, 145 pages, readable), typed "judgment" and untitled. It is not divided into regulations, and the application says it is not held. My earlier statement that it was not held is wrong. Among all judgments and orders it is the only misfiled instrument found; 60 others without court words at the start are letters correctly typed as orders, or judgments whose first lines are garbled.
+**Pension Regulations for the Army, Part I (2008) is in the library** (`ca01-cda-army-pension-part-i`, 145 pages, readable), typed "judgment" and untitled. It is not divided into regulations, and the application says it is not held. My earlier statement that it was not held is wrong. Among all judgments and orders it is the only misfiled instrument found; the 59 others without court words at the start are letters correctly typed as orders, or judgments whose first lines are garbled.
 
 ## To do
 1. Correct the four instruments from the English half; keep the Hindi pages and their original images; do not divide the unreadable half.
