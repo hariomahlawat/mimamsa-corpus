@@ -25,6 +25,7 @@ using Mimamsa.Core.Knowledge;
 using Mimamsa.Core.Search;
 using Mimamsa.Hybrid;
 
+if (args.Contains("--full")) return FullLibrary.Run(args);
 string? Opt(string n) { var i = Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
 int IntOpt(string n, int d) => Opt(n) is { } s ? int.Parse(s, CultureInfo.InvariantCulture) : d;
 void Log(string m) => Console.Error.WriteLine($"[{DateTime.Now:HH:mm:ss}] {m}");
