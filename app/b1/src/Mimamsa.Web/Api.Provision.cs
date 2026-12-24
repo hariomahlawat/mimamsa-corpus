@@ -56,7 +56,7 @@ public static partial class Api
         @"\b(?:sections?|rules?)\s[^.;:]{0,40}?\b" + System.Text.RegularExpressions.Regex.Escape(number) + @"\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
     [System.Text.RegularExpressions.GeneratedRegex(@"\b(?:limits?|limitations?|restrictions?|exceptions?|savings?)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
     internal static partial System.Text.RegularExpressions.Regex LimitHeading();
-    [System.Text.RegularExpressions.GeneratedRegex(@"\bsubject\s+to\s+the\s+(?:provisions|limits|limitations|conditions)\s+(?:of|in|specified\s+in|contained\s+in)\s+(?:section|rule)\s+(?<n>\d+[A-Z]{0,2})\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    [System.Text.RegularExpressions.GeneratedRegex(@"\bsubject\s+to\s+the\s+(?:provisions|limits|limitations|conditions)\s+(?:of|in|specified\s+in|contained\s+in)\s+(?:section|rule)\s+(?<n>\d+[A-Z]{0,2})\b(?!\s+of\s+the\b)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
     internal static partial System.Text.RegularExpressions.Regex SubjectTo();
 
     /// Whether a provision goes on after the shown words. Compared by letters and digits only, because the shown text and the
@@ -67,8 +67,11 @@ public static partial class Api
         string whole = Plain(string.Concat(paragraphs)), tail = Plain(shown);
         if (tail.Length > 50) tail = tail[^50..];
         int at = tail.Length < 20 ? -1 : whole.LastIndexOf(tail, StringComparison.Ordinal);
-        return at >= 0 && whole.Length - at - tail.Length > 25;
+        return at >= 0 && whole.Length - at - tail.Length > 25 && !FootnoteOpens().IsMatch(whole[(at + tail.Length)..]);
     }
+    /// What is left opens with a numbered amendment footnote: the provision itself has ended.
+    [System.Text.RegularExpressions.GeneratedRegex(@"^\d{1,3}(?:subsby|insby|omittedby|addedby|repby|thewords?)")]
+    private static partial System.Text.RegularExpressions.Regex FootnoteOpens();
 
     static void MapProvision(WebApplication app)
     {

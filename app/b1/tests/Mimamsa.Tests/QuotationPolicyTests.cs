@@ -196,6 +196,18 @@ public class QuotationPolicyTests
         Assert.False(Mimamsa.Web.Api.GoesOnAfter(rule, "(2) No report is needed where the accused is on active service."));
         Assert.False(Mimamsa.Web.Api.GoesOnAfter(rule, "Words of some other provision that are not in this one."));
         Assert.False(Mimamsa.Web.Api.GoesOnAfter(rule, "A report"));
+        Assert.False(Mimamsa.Web.Api.GoesOnAfter([rule[0], "1. Subs. by Act 37 of 1992, s. 14, for certain words (w.e.f. 6-9-1992)."], rule[0]));
+    }
+    // PREREG_LM: only what the print says makes one provision the limit of another
+    [Fact]
+    public void ALimitIsReadFromThePrint()
+    {
+        Assert.Matches(Mimamsa.Web.Api.LimitHeading(), "Limit of punishments under section 80");
+        Assert.DoesNotMatch(Mimamsa.Web.Api.LimitHeading(), "Prohibition of second trial");
+        Assert.True(Mimamsa.Web.Api.NamesProvision("Limit of punishments under section 80", "80"));
+        Assert.False(Mimamsa.Web.Api.NamesProvision("Limit of punishments under section 80", "8"));
+        Assert.Equal("94", Mimamsa.Web.Api.SubjectTo().Match("Subject to the provisions of section 94 the following deductions").Groups["n"].Value);
+        Assert.DoesNotMatch(Mimamsa.Web.Api.SubjectTo(), "subject to the provisions of section 9 of the Bharatiya Nyaya Sanhita, 2023");
     }
     // Codex PR 181: a task item opens the provision page only when that page exists for it
     [Fact]
