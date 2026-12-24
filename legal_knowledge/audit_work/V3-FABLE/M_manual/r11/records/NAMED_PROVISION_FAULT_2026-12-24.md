@@ -21,3 +21,17 @@ The present evaluation build has the same units for these instruments and, by Op
 4. A number without an instrument is not guessed.
 5. On the 80 used questions, those that name no provision are unchanged, and no critical provision is lost in the others.
 6. No restricted text shown; a quotation pack on every answer.
+
+## First repair e9c57b15: much better, NOT YET PASSED (24 December 2026)
+The present evaluation build has the fault: Opus measured the same code tree (named provision first in 29 to 52 of 100, by wording). My check is a fresh draw of 102 held provisions from 13 instruments, four wordings, one of them not disclosed.
+
+| Mark | Result |
+| --- | --- |
+| 1 named provision first | **96 of 102 (94.1%) in each wording; mark 95%. Not met.** All six misses are two instruments whose names are not recognised: "Entitlement Rules 2008" (3 of 3) and "Armed Forces Tribunal (Practice) Rules 2009" (3 of 3) |
+| 2 two or more named | met in the cases tried, up to four; a fifth is listed with a link |
+| 3 not held or not separated | **not met.** "Regulation 82 of the Pension Regulations … Part I" shows regulation 82 of **Part II** first, without a notice; Part I does not appear among the held instruments. For the Practice, Procedure and Entitlement Rules of 2023 no notice is given. "Defence Service Regulations" is reported as not held, and "DSR para 333" gives paragraph 733 or 305 without a notice, though the Regulations for the Army are held. Correct for: a number the Act does not have, a wrong kind of provision, sections not separated |
+| 4 number without an instrument | met |
+| 5 the 80 used questions | met: all 80 unchanged |
+| 6 restricted text and packs | met: packs on all but one of 408 answers; that one shows a restricted page as before, without quotation |
+
+The next version is measured on a new draw. The marks stay.
