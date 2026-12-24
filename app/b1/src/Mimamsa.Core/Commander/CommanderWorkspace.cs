@@ -52,7 +52,7 @@ public static class CommanderDomains
         "printed text from the held copy. The grouping is a navigation aid chosen for this workspace: it is not a prescribed sequence, does not " +
         "decide which provision applies to a case, and is not legal advice. Applicability, dates, amendments and savings need legal review.";
 
-    const string AA = "no:46 of 1950", AR = "doc:rules-army-rules-1954", AFT = "no:55 of 2007";
+    const string AA = "no:46 of 1950", AR = "doc:rules-army-rules-1954", AFT = "no:55 of 2007", BNSS = "doc:act-bnss-2023";
     const string ER08 = "doc:rules-entitlement-casualty-pensionary-awards-2008", ER23 = "doc:rules-entitlement-casualty-pension-disability-2023";
     static ProvisionRef S(string n) => new(AA, "Section", n);
     static ProvisionRef R(string n) => new(AR, "Rule", n);
@@ -83,8 +83,8 @@ public static class CommanderDomains
                 new CommanderGroup("Disposal by a commanding officer", "Summary disposal and its limits.", new[] { S("80"), S("81"), S("83"), S("84") }),
                 new CommanderGroup("Courts-martial", "Kinds of courts-martial and the summary court-martial.", new[] { S("108"), S("116"), S("120") }),
                 new CommanderGroup("Custody", "Custody of a person charged and the commanding officer's duties.", new[] { S("101"), S("102"), S("103") }),
-                new CommanderGroup("Civil police and criminal courts", "Civil offences, arrest and delivery by the civil authorities, and which court tries the case.", new[] { S("69"), S("70"), S("104"), S("105"), S("125"), S("126") }),
-                new CommanderGroup("After a summary court-martial", "Carrying out the sentence, forwarding and review of the proceedings, and the convicted person's petition.", new[] { S("161"), S("162"), R("133"), S("164"), S("165") }),
+                new CommanderGroup("Civil police and criminal courts", "Civil offences, arrest and delivery by the civil authorities, and which court tries the case.", new[] { S("69"), S("70"), S("104"), S("105"), S("125"), S("126"), new(BNSS, "Section", "521") }),
+                new CommanderGroup("After a summary court-martial", "Carrying out the sentence, forwarding and review of the proceedings, and the convicted person's petition and appeal.", new[] { S("161"), S("162"), R("133"), S("164"), S("165"), T("15") }),
             },
             new[] { S("121"), S("122"), R("180") },
             new[] { "charge-sheet" },
