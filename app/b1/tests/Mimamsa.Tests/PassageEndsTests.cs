@@ -80,4 +80,20 @@ public class PassageEndsTests
         var e = PassageEnds.OfProvision(d, seg, 1, d.Pages[1].Text.IndexOf(" and", StringComparison.Ordinal));
         Exact(d, e!); Assert.True(e!.Whole); Assert.Equal(["and", "the board hears it in the town hall."], e.Completes.Select(p => p.Text));
     }
+
+    [Fact] public void ATimeLimitWithheldFromQuotationIsNotNamed()
+    {
+        var d = Doc("act", "1. Appeals.\u2014An appeal lies to the board. " + string.Concat(Enumerable.Repeat(Filler, 8)) + "\n(2) Every appeal shall be made within thirty days and heard within sixty days.\n\n2. Payment of fees.\u2014A fee is payable.\n");
+        int s = d.Pages[1].Text.IndexOf("thirty", StringComparison.Ordinal);
+        d.RestrictedPassages[1] = [new PassageRestriction(s, s + 6, "TEXT_DIFFERS_FROM_PAGE_IMAGE", "e")];
+        Assert.Equal(["within sixty days"], After(d, "An appeal lies to the board.")!.TimeLimits);
+    }
+
+    [Fact] public void ALongListShownInPartSaysThatItIsCut()
+    {
+        string items = string.Concat(Enumerable.Range(0, 20).Select(i => $"({(char)('a' + i)}) keeps the register in a form other than the printed one;\n"));
+        var d = Doc("act", "1. Offences.\u2014Any officer who\n" + items + "shall be liable to a fine.\n\n2. Payment of fees.\u2014A fee is payable.\n");
+        var e = After(d, "Any officer who")!;
+        Exact(d, e); Assert.True(e.Cut); Assert.False(e.Whole); Assert.EndsWith(";", e.Completes[^1].Text);
+    }
 }

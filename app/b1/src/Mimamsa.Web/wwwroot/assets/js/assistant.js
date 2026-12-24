@@ -278,14 +278,15 @@ function answerView(r) {
 // Words of the held page that the passage leaves out (passage_end): the end of its sentence or provision is shown with it; later
 // conditions, exceptions and time limits are named in one line and open there.
 const goesOnOf = (e) => e.passage_end?.whole ? null : e.goes_on;
-const cut = (e) => e.ends_mid_sentence && !e.passage_end?.completes.length;
-function partsOf(parts, page) {
-  return parts.flatMap((p, i) => [p.page !== (i ? parts[i - 1].page : page) ? h("p.muted.small.ask-rest-page", `Continues on page ${p.page}`) : null, h("blockquote.ask-text", reflow(p.text))]).filter(Boolean);
+const finished = (e) => e.passage_end?.completes.length > 0;
+const cut = (e) => finished(e) ? e.passage_end.cut : e.ends_mid_sentence;
+function partsOf(parts, page, more = false) {
+  return parts.flatMap((p, i) => [p.page !== (i ? parts[i - 1].page : page) ? h("p.muted.small.ask-rest-page", `Continues on page ${p.page}`) : null, h("blockquote.ask-text", reflow(p.text) + (more && i === parts.length - 1 ? " …" : ""))]).filter(Boolean);
 }
 function passageEnd(e) {
   const x = e.passage_end; if (!x) return [];
   const n = x.conditions.length + x.not_shown, limits = x.time_limits.length ? `: ${x.time_limits.map((t) => `“${t}”`).join(", ")}` : "";
-  return [...partsOf(x.completes, e.rest ? e.rest.page : e.page),
+  return [...partsOf(x.completes, e.rest ? e.rest.page : e.page, x.cut),
     ...x.page_notices.map((t) => h("p.small.ask-page-notice", t)),
     n === 0 ? null : h("details.ask-conditions", { onclick: (ev) => ev.stopPropagation(), onkeydown: (ev) => ev.stopPropagation() },
       h("summary", h("strong", `Later in ${x.label}: ${n} ${n === 1 ? "sentence that sets" : "sentences that set"} conditions, exceptions or time limits`), limits),
@@ -365,9 +366,9 @@ function item(e) {
     e.applicability ? h("p.ask-applicability.small", { role: "note" }, h("strong", "Note. "), e.applicability) : null,
     e.opening ? h("blockquote.ask-text", reflow(e.opening.text) + (e.opening.gap ? " […]" : "")) : null,
     e.opening && e.opening.page !== e.page ? h("p.muted.small.ask-rest-page", `Opening words from page ${e.opening.page}. The passage found is on page ${e.page}.`) : null,
-    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (cut(e) && !e.rest ? " …" : "")),
+    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (cut(e) && !finished(e) && !e.rest ? " …" : "")),
     e.rest ? h("p.muted.small.ask-rest-page", `Continues on page ${e.rest.page}`) : null,
-    e.rest ? h("blockquote.ask-text", reflow(e.rest.text) + (cut(e) ? " …" : "")) : null,
+    e.rest ? h("blockquote.ask-text", reflow(e.rest.text) + (cut(e) && !finished(e) ? " …" : "")) : null,
     ...passageEnd(e),
     ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", ...(goesOnOf(e)?.link === v.link ? goesOn(goesOnOf(e)).concat(" · ") : ["More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": "]),
       [[v.judgments, "judgment citing it", "judgments citing it"], [v.changes, "recorded change", "recorded changes"], [v.related, "related provision", "related provisions"]]

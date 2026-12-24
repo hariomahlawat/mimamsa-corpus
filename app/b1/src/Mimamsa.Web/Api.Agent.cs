@@ -583,7 +583,7 @@ public static partial class Api
                 return new
                 {
                     label = UnitsShown(e) is { Count: > 0 } shown ? ProvisionView.Label(provPix!.Units[shown[^1]]) : null,
-                    completes = x.Completes.Select(Part), whole = x.Whole, conditions = x.Conditions.Select(c => c.Select(Part)), not_shown = x.NotShown, time_limits = x.TimeLimits,
+                    completes = x.Completes.Select(Part), whole = x.Whole, cut = x.Cut, conditions = x.Conditions.Select(c => c.Select(Part)), not_shown = x.NotShown, time_limits = x.TimeLimits,
                     page_notices = d.NoticesFor(x.Completes.Concat(x.Conditions.SelectMany(c => c)).Select(p => p.Page).Except(e.Pages)),
                 };
             }

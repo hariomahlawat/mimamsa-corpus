@@ -12,8 +12,8 @@ namespace Mimamsa.Core.Statutes;
 public sealed record PagePart(int Page, int Start, int End, string Text);
 /// Completes: words that follow the quotation directly. Whole: with them the provision is shown to its end. Conditions: later sentences
 /// that set a condition, an exception or a time limit, each in one or more parts. NotShown: how many more there are. TimeLimits: as printed,
-/// from all the words left out, shown or not.
-public sealed record PassageEnd(IReadOnlyList<PagePart> Completes, bool Whole, IReadOnlyList<IReadOnlyList<PagePart>> Conditions, int NotShown, IReadOnlyList<string> TimeLimits);
+/// from all the words left out, shown or not, but never from wording withheld from quotation. Cut: Completes stops inside a long sentence.
+public sealed record PassageEnd(IReadOnlyList<PagePart> Completes, bool Whole, IReadOnlyList<IReadOnlyList<PagePart>> Conditions, int NotShown, IReadOnlyList<string> TimeLimits, bool Cut = false);
 
 public static partial class PassageEnds
 {
@@ -67,11 +67,11 @@ public static partial class PassageEnds
         t = t[..stop];
         if (t.Count(char.IsLetterOrDigit) <= 25) return null;
         if (t.Length <= WholeChars) return left.Parts(d, 0, stop) is { Count: > 0 } all ? new(all, true, [], 0, []) : null;
-        int from = 0; IReadOnlyList<PagePart> completes = [];
+        int from = 0; IReadOnlyList<PagePart> completes = []; bool cut = false;
         if (Broken(before))
         {
             int s = SentenceEnd(t, 0);
-            if (s < 0 || s > SentenceChars) s = t.LastIndexOf(';', Math.Min(t.Length, SentenceChars) - 1) + 1;   // a long list: its items that fit
+            if (s < 0 || s > SentenceChars) (s, cut) = (t.LastIndexOf(';', Math.Min(t.Length, SentenceChars) - 1) + 1, true);   // a long list: its items that fit
             if (s > 0 && left.Parts(d, 0, s) is { Count: > 0 } p) { completes = p; from = s; }
         }
         var conditions = new List<IReadOnlyList<PagePart>>(); int used = 0, missed = 0; var limits = new List<string>();
@@ -80,11 +80,11 @@ public static partial class PassageEnds
             var words = t[a..b];
             if (!ConditionWords().IsMatch(words) && !TimeLimit().IsMatch(words)) continue;
             if (left.Parts(d, a, b) is not { Count: > 0 } p) { missed++; continue; }   // a page not for quotation: counted, never shown
-            foreach (Match m in TimeLimit().Matches(words)) if (Regex.Replace(m.Value, @"\s+", " ") is var w && !limits.Contains(w, StringComparer.OrdinalIgnoreCase)) limits.Add(w);
+            foreach (Match m in TimeLimit().Matches(string.Join(' ', p.Select(x => d.QuoteText(x.Page, x.Text, x.Start))))) if (Regex.Replace(m.Value, @"\s+", " ") is var w && !limits.Contains(w, StringComparer.OrdinalIgnoreCase)) limits.Add(w);
             if (used + (b - a) > ConditionChars) { missed++; continue; }
             used += b - a; conditions.Add(p);
         }
-        return completes.Count == 0 && conditions.Count == 0 && missed == 0 ? null : new(completes, false, conditions, missed, limits);
+        return completes.Count == 0 && conditions.Count == 0 && missed == 0 ? null : new(completes, false, conditions, missed, limits, cut && completes.Count > 0);
     }
 
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DocumentRecord, HashSet<string>> Heads = new();
