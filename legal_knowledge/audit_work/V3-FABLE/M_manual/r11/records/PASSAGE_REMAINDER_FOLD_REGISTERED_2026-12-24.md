@@ -32,3 +32,12 @@ Not caused by this change; in the code since 15 December.
 - Asked for: never show quotations when no pack was issued. Until it is fixed, evaluations must confirm a pack on every answer.
 
 **Effect on earlier results.** Of the runs kept in my working folders, two others have missing packs: a dry run never scored, and **34 of the 40 answers in the blind reading of 2d74eeb8**. Those reading packs therefore lacked the "…" marks, in both versions alike. The passages were the same. Its mark 3 (15 of 132 added texts bear on the facts) does not depend on them and fails by a wide margin, so the decision not to adopt stands. The counts under its marks 1 and 2 are less certain than I stated.
+
+## Mark 1 repeated on a fresh server (4fea37dd): MET. All four marks are met
+80 of 80 answers carry a pack. Against the evaluated candidate, only two things differ in the replies: the fold, and the scanner-text warning (73 passages, 59 answer notes). That warning was approved and checked earlier and came in with the release branch. The labels are back to the same counts: 255 "Partial", 12 "Text quality". The folds are identical to the first run in 80 of 80. By the page's code, the fold stands where the "goes on" line stood.
+
+**Outcome:** the fold-only version may go into the development branch after Codex and the usual tests. What it does not show: whether officers open it, or whether answers become less misleading. It is an aid, not a cure for cut passages.
+
+**The safety gap is confirmed by this restart:** same build, same questions; only the count of earlier questions differed.
+
+**Known gap in the fold:** Rule 9 of the 2008 Entitlement Rules gets none where two rules touch the stored passage (found by Opus). To be measured separately.
