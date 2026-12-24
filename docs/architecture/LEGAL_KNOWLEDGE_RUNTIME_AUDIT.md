@@ -56,8 +56,8 @@ Document status is unknown for 5,107 of 5,168 documents. The status a reader see
 
 | # | Finding | Effect on an officer | Action |
 | --- | --- | --- | --- |
-| 1 | An answer never leads to the provision's own page | The judgments, amendments and related provisions already held for a quoted section stay unseen. On 104 development problems, 102 replies show at least one provision with judgments citing it | One line under each quoted provision. **In progress** |
-| 2 | The procedure sets have no route in | Competent authority, steps, safeguards and time limits are held as statements but never offered | Base for the three subject frameworks |
+| 1 | An answer never leads to the provision's own page | The judgments, amendments and related provisions already held for a quoted section stay unseen. On 104 development problems, 102 replies show at least one provision with judgments citing it | One line under each quoted provision. **Done** (24 December 2026) |
+| 2 | The procedure sets have no route in | Competent authority, steps, safeguards and time limits are held as statements but never offered | Base for the three subject frameworks, now on the Commander page. Benefit not yet read |
 | 3 | Act sections do not bring their Rule | An officer sees the power but not the procedure, unless search finds both | Test inside the frameworks. An earlier version put every such rule in the main list and was not adopted, because placement cost too much reading |
 | 4 | Remedy links are the same whatever is shown | The table's triggers decide nothing on the page: the six links depend only on the service named | Say so in the note, or let the stage decide. Needs its own test |
 | 5 | Profile requirements were not enforced | The same profile could search differently on two machines | **Fixed** in the WP7 integration |
