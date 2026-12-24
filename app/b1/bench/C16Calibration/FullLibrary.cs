@@ -164,20 +164,21 @@ static class FullLibrary
         var ix = SearchIndex.OpenForVerification(g, Path.Combine(shipped, IndexStore.DbFile));
         var di = Enumerable.Range(0, ix.Docs.Count).ToDictionary(i => ix.Docs[i].DocId, i => i, StringComparer.Ordinal);
         var det = new JsonObject(); o["detected_when_drawn"] = det;
-        foreach (var (kind, n) in new[] { "DROP", "SHIFT", "LENGTH", "EXTRA" }.Select((k, i) => (k, i)))
+        int DS = Int("--detect-size", 64); o["detected_with_documents"] = DS;
+        foreach (var (kind, n) in new[] { "DROP", "SHIFT", "LENGTH", "EXTRA" }.Select((k, i) => (k, i)).Where(x => Opt("--kind") is not { } only || only == x.k))
         {
             var rnd = new Random(1000 + n); int made = 0, post = 0, query = 0, any = 0;
             for (int i = 0; made < Int("--instances", 20); i++)
             {
                 var rid = $"study-fault-{kind}-{i}";
-                var drawn = B04Sampling.Stratified(rid, LexicalIndexVerifier.Postings, strata, 64);
+                var drawn = B04Sampling.Stratified(rid, LexicalIndexVerifier.Postings, strata, DS);
                 var d = Path.Combine(Opt("--work")!, "lex-" + kind); SqliteConnection.ClearAllPools(); if (Directory.Exists(d)) Directory.Delete(d, true); Directory.CreateDirectory(d);
                 foreach (var f in Directory.GetFiles(shipped)) { var t = Path.Combine(d, Path.GetFileName(f)); File.Copy(f, t); File.SetAttributes(t, FileAttributes.Normal); }
                 var db = Path.Combine(d, IndexStore.DbFile);
                 if (!Corrupt(ix, db, kind, di[drawn[rnd.Next(drawn.Count)]], rnd)) continue;
                 SqliteConnection.ClearAllPools();
                 var mp = Path.Combine(d, "MANIFEST.json"); var m = JsonNode.Parse(File.ReadAllText(mp))!; m["file_sha256"] = Sha(db); m["file_bytes"] = new FileInfo(db).Length; File.WriteAllText(mp, m.ToJsonString());
-                var ev = V(d, rid, 64, 32); made++;
+                var ev = V(d, rid, DS, 32); made++;
                 if (ev.Checks.GetValueOrDefault(LexicalIndexVerifier.Postings) == "FAIL") post++;
                 if (ev.Checks.GetValueOrDefault(LexicalIndexVerifier.Queries) == "FAIL") query++;
                 if (!ev.Verified(LexicalIndexVerifier.Required)) any++;

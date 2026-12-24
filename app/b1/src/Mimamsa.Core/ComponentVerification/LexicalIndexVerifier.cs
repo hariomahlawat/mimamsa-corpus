@@ -218,6 +218,9 @@ public static class LexicalIndexVerifier
             if (inSample.Count != want.Count || !inSample.Zip(want).All(x => Same(x.First, x.Second)))
                 issues.Add($"postings of '{Clip(term)}' differ from the re-tokenisation of the sampled documents");
         }
+        // with every passage re-derived, a term that no document contains cannot be there: all of them are named, not only sampled ones
+        if (lens.Count == ix.N)
+            foreach (var term in ix.Postings.Keys.Where(k => rebuilt.Df(k) == 0).Take(20)) issues.Add($"term '{Clip(term)}' is in the index but in no document");
         // 3. a seeded sample of vocabulary terms decoded in full: structure, and nothing extra into sampled documents
         var vocab = ix.Postings.Keys.ToList();
         var terms = vocab.Count == 0 ? [] : B04Sampling.Seeded(releaseId, Postings + ":terms", vocab, termSample);
