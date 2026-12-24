@@ -63,7 +63,17 @@ public class NamedProvisionTests
         var (a, b, more) = ResearchAgent.RestTo(leaf, end, 700)!.Value;
         Assert.Equal("(2) The medals are sent by post.", leaf[a..b]); Assert.False(more);
         Assert.True(ResearchAgent.RestTo(leaf, null, 700)!.Value.more);          // it goes on beyond this page
-        Assert.Null(ResearchAgent.RestTo("12\n90.\nSwearing", 3, 700));         // nothing of it stands here
+        var none = ResearchAgent.RestTo("12\n90.\nSwearing", 3, 700)!.Value;       // nothing of it stands here
+        Assert.True(none.start == none.end && !none.more);
+    }
+
+    [Fact] public void TheNextHeadingIsNotPartOfIt()
+    {
+        static string? Rest(string leaf, bool open = false) => ResearchAgent.RestTo(leaf, leaf.Length, 700, open) is { } r ? leaf[r.start..r.end] : null;
+        Assert.Equal("and is liable to a fine.", Rest("and is liable to a fine.\n\nCHAPTER XII\n\nOF CLERKS\n"));
+        Assert.Equal("", Rest("CHAPTER V\n\nOF CLERKS\n"));
+        Assert.Equal("ARMY HQ.", Rest("ARMY HQ.\n", open: true));               // the end of a sentence begun on the page before
+        Assert.Equal("sent by the\nARMY HQ", Rest("sent by the\nARMY HQ\n"));
     }
 
     [Fact] public void ItsPlaceOnThePageComesFromTheSplit()
