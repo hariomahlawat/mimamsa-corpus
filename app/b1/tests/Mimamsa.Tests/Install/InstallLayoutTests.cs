@@ -100,6 +100,10 @@ public class InstallLayoutTests
             Assert.Equal("SITE_KIND_PRODUCTION", Assert.Throws<ActivationRefused>(() => ActivationCli.Reader(prod.Site, production: false)).Code);
             ActivationCli.Reader(prod.Site, production: true);
             // no model by way of the settings either, while no key may sign one
+            // the guard covers every setting in the web project that names a model folder: a new one must be added to it
+            var web = Path.GetDirectoryName(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs"))!;
+            var named = Directory.GetFiles(web, "*.cs").SelectMany(f => System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "\"(Mimamsa:[A-Za-z:]*(?:ModelDir|ModelPath))\"").Select(m => m.Groups[1].Value)).Distinct();
+            Assert.Empty(named.Except(Mimamsa.Web.MeaningSettings.ModelSettings));
             foreach (var k in Mimamsa.Web.MeaningSettings.ModelSettings)
                 Assert.Equal(ModelStaging.NotAuthorised, Assert.Throws<ActivationRefused>(() => ModelStaging.RefuseUnsigned(prod.Site, [k])).Code);
             ModelStaging.RefuseUnsigned(prod.Site, []);

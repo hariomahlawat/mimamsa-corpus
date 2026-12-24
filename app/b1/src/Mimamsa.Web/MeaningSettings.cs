@@ -10,8 +10,8 @@ namespace Mimamsa.Web;
 public sealed record MeaningSettings(string ModelDir, string ModelSha256, string OnnxFile, string? TokenizerSha256, string? CacheDir, string? VectorsFile, string? VectorsSha256)
 {
     public const string Prefix = "Mimamsa:Research:Agent:Meaning:";
-    /// Every setting that names a model folder.
-    public static readonly string[] ModelSettings = [Prefix + "ModelDir", "Mimamsa:Hybrid:ModelDir", "Mimamsa:Hybrid:Reranker:ModelDir", "Mimamsa:Search:ProvisionHybrid:ModelDir"];
+    /// Every setting that names a model folder: search by meaning, reranking, and the assistant's language model.
+    public static readonly string[] ModelSettings = [Prefix + "ModelDir", "Mimamsa:Hybrid:ModelDir", "Mimamsa:Hybrid:Reranker:ModelDir", "Mimamsa:Search:ProvisionHybrid:ModelDir", ResearchAgentHost.ModelPathKey];
 
     /// Null when the assistant does not search by meaning (improved assistant off, or no model configured).
     public static MeaningSettings? From(Func<string, string?> conf, bool improvedAssistant, bool activationEnabled = false)
