@@ -25,7 +25,9 @@ try {
 } finally { Remove-Item Env:PGPASSWORD -ErrorAction SilentlyContinue }
 
 foreach ($k in $b.settings.Keys) { Set-Item "env:$($k -replace ':','__')" ([string]$b.settings[$k]) }
-$env:Mimamsa__Db = "Host=127.0.0.1;Port=$($l.pgPort);Username=$($l.appRole);Password=$(Secret $l.appPasswordFile);Database=$($l.database);Maximum Pool Size=10"
+$dsn = [Data.Common.DbConnectionStringBuilder]::new()   # it quotes a password that holds ; or =
+$dsn['Host'] = '127.0.0.1'; $dsn['Port'] = $l.pgPort; $dsn['Username'] = $l.appRole; $dsn['Password'] = Secret $l.appPasswordFile; $dsn['Database'] = $l.database; $dsn['Maximum Pool Size'] = 10
+$env:Mimamsa__Db = $dsn.ConnectionString; Remove-Variable dsn
 $env:ASPNETCORE_URLS = $url
 $dll = Join-Path $PSScriptRoot 'app/Mimamsa.Web.dll'
 Push-Location (Join-Path $PSScriptRoot 'app')

@@ -13,6 +13,7 @@ The library, search index, Manual store and model stay where they are (they are 
 param([Parameter(Mandatory)][string]$Settings, [Parameter(Mandatory)][string]$PdfjsDist, [Parameter(Mandatory)][string]$Out, [Parameter(Mandatory)][string]$Launch)
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path "$PSScriptRoot/../..").Path
+$Out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Out)   # the start file runs from another folder
 if (Test-Path $Out) { throw "OUT_EXISTS: $Out" }
 if (git -C $repo status --porcelain --untracked-files=no) { throw 'DIRTY: an internal build is made from a commit' }
 $l = Get-Content -Raw -LiteralPath $Launch | ConvertFrom-Json -AsHashtable
