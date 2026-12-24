@@ -38,3 +38,30 @@ Passages quoted from the Army Act, Army Rules, Regulations (two volumes) and Tri
 **Step 3.** The repaired candidate is tested with the current vectors, and with the replacement vectors as a separate arm. That answers the owner's question whether the seven gains can be kept without the lost limit and the extra misleading results. A fresh sealed set is used once, for the complete candidate, not for each trial.
 
 The rule must be general. It may not be built from SV1 or set Y questions, or name particular provisions.
+
+## Result of step 1 on the first repair (39425194, PR 198), 24 December: NOT PASSED
+Asked the 80 SV1 questions, now a used set, with the current vectors. Opus built this before my pass marks reached it; the marks are unchanged. Script counts, not legal review. The repair shows a few more words after a passage, and folds later conditions under one line that the officer must open.
+
+| Pass mark | Found | |
+| --- | --- | --- |
+| 1. Same passages, same order | 80 of 80 answers | met |
+| 2. Added words belong to the same provision | five main prints: 0 of 564 parts from another provision. Other rules: 4 provisions show another rule's or another instrument's words | **NOT MET** |
+| 3. At least half of the 184 cut passages now show their limiting words | 33 show at least one without a click (29 show all); 145 counting folded words (108 show all) | **NOT MET** |
+| 4. Main list at most 10% longer | median list 5,640 to 6,488 characters, +15%, folded words not counted. Median answer +10.0% | **NOT MET** |
+| 5. No quotation from a restricted page | the code refuses such pages; not separately tested | not tested |
+
+**Critical words.** The question writers noted the exact critical words of 201 points before any repair existed. In 44, the provision was shown but those words were cut off.
+- 1 is now visible, 13 are under the fold, **30 are still missing**.
+- Of the 30: 17 were not picked by their wording (mostly lettered paragraphs that state a duty or a power, not an exception), 11 are in provisions where sentences were left out for length, and 2 are in the notes.
+- No critical words were lost.
+
+**Words of another provision under this provision's name**
+- AFT Procedure Rules: the scan reads "15" as "45", so the thirty-day limits of Rules 17 and 18 appear under "Rule 45".
+- AFT investigation rules: a definition from Rule 2 appears under Rule 10.
+- AFT Practice Rules: Rule 19 appears under Rule 18, because the scan has a comma after the number.
+- 2008 Entitlement Rules: conditions from a separate 1996 letter on cadets, bound in the same file, appear under Rule 14 (appeals).
+
+These matter most: a time limit shown under the wrong rule is worse than one left out.
+
+## Scanner-text warning, checked on screen (39425194)
+Shown in the reader above the page, and on the answer passage with a link to the page image. Absent on the digital page I opened. All 69 answer passages in the set that come from listed pages carry it. The wording for pages where most of the text is missing is not there yet.
