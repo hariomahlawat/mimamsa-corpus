@@ -676,7 +676,7 @@ function Step-AcceptTrustList {
     if ($r.Code -ne 0) { throw "trust list refused: $($r.Raw)" }
     if ($script:Sheet) {
         $script:Sheet.'exclusion.TRUST_LIST.json' = $r.Out.sha256
-        foreach ($p in 'register', 'trust_list') { $script:Sheet."key.$p" = @($r.Out.keys.$p) }
+        foreach ($p in 'register', 'release', 'trust_list') { $script:Sheet."key.$p" = @($r.Out.keys.$p) }
         Save-Sheet
     }
     Log 'AcceptTrustList' 'DONE' @{ sequence = $r.Out.sequence; sha256 = $r.Out.sha256 }

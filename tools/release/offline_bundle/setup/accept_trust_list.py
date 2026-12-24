@@ -51,7 +51,7 @@ def main():
         print(json.dumps({"ok": False, "code": "TRUST_LIST_REFUSED", "message": f"{type(e).__name__}: {e}. The site keeps its present list."}))
         return 2
     # as on the owner's sheet: the keys of both lists together
-    keys = {p: sorted({hashlib.sha256(k.raw).hexdigest() for t in (new, corpus) for k in t.keys if not k.revoked and p in k.purposes}) for p in ("register", "trust_list")}
+    keys = {p: sorted({hashlib.sha256(k.raw).hexdigest() for t in (new, corpus) for k in t.keys if not k.revoked and p in k.purposes}) for p in ("register", "release", "trust_list")}
     print(json.dumps({"ok": True, "already": already, "sequence": new.sequence, "sha256": hashlib.sha256(update).hexdigest(), "keys": keys}))
     return 0
 
