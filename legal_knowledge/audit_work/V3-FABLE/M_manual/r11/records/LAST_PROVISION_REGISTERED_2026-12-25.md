@@ -60,7 +60,7 @@ Written by an AI writer from the annexure texts alone: 1946 instructions 3, emer
 | Mark | Result |
 | --- | --- |
 | 3 cut matter opens, found by words, nowhere under the rule's number | met in what was tried: eight provision pages end rightly, eight pages of cut matter open with their own line; word search finds sheet 2, the cadet allowance and a Navy form on their pages; in 92 answers one item comes from the cut matter, with its annexure line and no rule number. Exports and print not tried |
-| 5 the 80 used questions | **not met: 50 of 51 anywhere, 47 of 48 in the main list.** One paragraph of the Regulations, volume 1, on discharge certificates is lost. 14 questions differ from round 3, 80 of 80 packs. Asked twice more: the same answer. So it is no chance of timing |
+| 5 the 80 used questions | **not met: 50 of 51 anywhere, 47 of 48 in the main list.** One paragraph of the Regulations, volume 1, on discharge certificates is lost. 11 questions differ from round 3, 80 of 80 packs. Asked twice more: the same answer. So it is no chance of timing |
 | 6 annexure questions | **1 of 12 reached** by the new version. The old version has not been asked yet. Whatever it gives, 1 of 12 is too little for matter an officer may need |
 
 **Likely cause of the loss, not proved:** the passage that carried the start of rule 14 (page 7 of the 2008 Rules) left the answers of three of the pension questions. The old rule 14 held 30,000 letters on disability and matched almost any such question; cut to its own 867 letters it no longer does. That is the repair working. The lost paragraph is another matter: nothing in it changed, so its place must have moved with the ranking of the others.
