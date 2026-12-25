@@ -69,6 +69,22 @@ public class ResearchAgentTests
     }
 
     [Fact]
+    public void A_judgment_named_in_the_question_comes_first_and_is_disclosed()
+    {
+        var b = new Passage("syn-b", "p1", 1, 0, PageB.Length, null, PageB);
+        AgentOptions O(IReadOnlyList<(Passage, IReadOnlySet<string>)> ps) => new() { MaxEvidence = 2, NamedJudgment = _ => ("NOTE", ps) };
+        // the test's judgments are of a case-law type only when the document says so
+        var plain = Agent(null, new AgentOptions { MaxEvidence = 2 }).Ask(Ctx, Q);
+        var none = Agent(null, O([])).Ask(Ctx, Q);
+        Assert.Equal(plain.Evidence.Select(e => (e.DocId, e.Text)), none.Evidence.Select(e => (e.DocId, e.Text)));
+        Assert.Contains("NOTE", none.Disclosures);
+        var named = Agent(null, O([(b, new HashSet<string> { "negligence" })])).Ask(Ctx, Q);
+        var x = named.Evidence.Last(e => e.DocId == "syn-b");
+        Assert.Contains("negligence", x.Text);
+        Assert.True(x.Text.Length > plain.Evidence.First(e => e.DocId == "syn-b").Text.Length || x.Text == PageB.Trim());
+    }
+
+    [Fact]
     public void Army_questions_put_other_service_passages_last_without_dropping_them()
     {
         // owner PD-A-SVC-01: Navy/Air Force not named -> Army takes precedence; demote, never drop

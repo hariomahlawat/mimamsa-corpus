@@ -462,6 +462,17 @@ public static partial class Api
             var verifier = new ClaimVerifier(served, host.Registry);
             var agent = new ResearchAgent((x, k) => Retrieve(x, k), Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, exp.ReserveJudgments, exp.Pool) with { ClauseCap = exp.ClauseCap, MaxQuestionChars = exp.QuestionMax, QuestionSplitAbove = exp.QuestionSplit,
                 ClauseStatutes = exp.ClauseCap == 0 && exp.ClauseFusion == 0 ? null : c => Retrieve(c, 8, c).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations").ToList(),
+                NamedJudgment = x =>
+                {
+                    if (s.Search.NamedCaseOf(x) is not { } nc) return null;
+                    // whole passages that may be quoted; a page with a recorded defect is not offered for a judgment asked for by name
+                    var found = s.Search.NamedCasePassages(nc, 2, p => s.VisibleDocument(p.DocId) is { QuotingPermitted: true, AccessMarking: null } d
+                        && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha) && Doc(p.DocId)?.RestrictedPages?.Contains(p.Page) != true);
+                    var note = found.Count == 0 ? $"The question names a judgment held here ({nc.Name}), but its text may not be quoted: open it from search to read the source."
+                        : $"The question names a judgment held here ({nc.Name}). Passages of it are shown first among the judgments. A judgment also describes other cases. Check on the page which case a passage is about.";
+                    note += (nc.Docs.Count > 1 ? $" {nc.Docs.Count} held judgments have these parties: check the case number and the date." : "");
+                    return (note + " It was found by the recorded names of the parties, which are not verified.", found);
+                },
                 AskStatutes = exp.AskFirst != 2 ? null : c => Retrieve(c, 8, c, ownLookup: true).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations").ToList(),
                 AskSupport = exp.OwnProvision == 1 && ProvisionsOf(s) is { } aspix ? p => aspix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, (laneFound.GetValueOrDefault(u.Id)?.Count ?? 0) + (askFound.GetValueOrDefault(u.Id)?.Count ?? 0))).ToList() : null,
                 RemedyPassages = RemedyOf(exp) is { } rl && ProvisionsOf(s) is { } rpix ? LaneOf(rl, rpix) : null,
