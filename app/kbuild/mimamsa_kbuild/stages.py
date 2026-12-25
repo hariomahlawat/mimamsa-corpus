@@ -1074,6 +1074,8 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
     for name, hashes in inp.v7_sets().items():   # 2.1 CS1-CS5: one file per declared V7_REFERENCE source
         c16[accounting.candidate_set_path(f"v7:{name}")] = accounting.candidate_set_bytes(hashes)
     c16.update(product_inputs.tree_files(inp))   # contract 2.2: listed in RELEASE.json and read by the disclosure pre-check
+    if product_inputs.REGISTER_PATH in c16:
+        product_inputs.require_true_labels(json.loads(c16[product_inputs.REGISTER_PATH]), recs["derived_text"])
     write_release_tree(work / "tree", release_manifest_template=inp.template, spec=ctx.spec, defaults=inp.defaults, register=inp.register,
                        key_id=inp.inv["dev_signing"]["key_id"], v1_source=inp.v1_source, records=recs, originals=originals,
                        texts=texts, research=inp.v1_group("research/"), c16_files=c16)
