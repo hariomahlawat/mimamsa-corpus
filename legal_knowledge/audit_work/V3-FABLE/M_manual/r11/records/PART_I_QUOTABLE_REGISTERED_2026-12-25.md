@@ -41,3 +41,27 @@
 **Split checked (25 December 2026, before the second run; file SHA-256 91fda34a2946f5729aa7f4293268493b506640ba2fc79584bb7e4c045a3581de): accepted.** All numbers 1 to 196, once each and in order. By script against the original file, every regulation begins on the named page; by reading, all 196 headings and closing words are plausible, and none runs into the next heading. No. 196 ends with its own text on page 108; the appendices hang on no regulation. Not checked: the full text between beginning and end of each regulation.
 
 **How the second run is compared (25 December 2026, before the run):** the program is release/r1.1 plus the change, so it also holds PRs 229 to 234. The marks are judged with Part I against the stored replies of the r6 program without it. The same new program on the library without Part I's quoting only explains differences; it does not excuse a failed mark. Reported without a mark: how many letters that may not be quoted drop out of the list of further documents. The engineering session found the cause: the search stops earlier when a quotable document fills a place. The repair is a separate change.
+
+## Result, second trial, 25 December 2026: not accepted, marks 1, 4 and 5 fail
+The run differed from the plan above to its advantage: with Part I ran r6 plus only this change (5df72458, exp18p, 569 new texts, the 18,247 old ones kept byte for byte by the engineering session's comparison); without it the stored r6 replies.
+
+| Mark | Result |
+| --- | --- |
+| 1. No needed provision of the 80 lost | **failed: one lost.** Paragraph 341 of the Army Regulations, in a question about a private job after retirement; Regulation 31 of Part I, on the same subject, took its place |
+| 2. Length | met: 668 passages as before, 461,215 letters (465,296) |
+| 3. Drawn regulation shown | met at the limit: 8 of 16, all 8 in the main list (first trial: 0) |
+| 4. At most two answers of other fields | **failed: 7** (a8, a9, a11, a13, d14, s2, s10). In six of them the regulation has nothing to do with the question |
+| 5. Entitlement Rules stay | **failed:** in three answers a passage of the 2008 Rules is pushed out of the main list, two of them pension questions of the 16. Appendix IV is never shown |
+| 6. Notice | in the data of every passage; not looked at on the screen |
+| 7. Word for word | 22 of 147 pieces differ from the page text in their order; not yet compared by eye, so not met |
+| 8. Nothing else quotable | as in the first trial, the register and library are the same |
+
+- **Gain:** the right regulation now comes up in half of the new pension questions, for example on an illness found after retirement, on a pensioner in prison and on a widow who married again. The key of the 80 holds no provision of Part I, so gains there are not counted.
+- **Harm:** the regulations of Part I compete for places with all other law on ordinary words such as "refused", "offence" or "leave". 30 of the 80 replies differ from r6.
+- **Letters:** in 5 of the 144 replies a letter or the 2023 Rules drop out of "official documents also matched".
+- Passages were assigned to regulations by script, from their place on the page; the fit in the seven answers was judged by one AI reader.
+
+## Third test (fixed before any new code); the last one for this change
+- **Allowed:** a rule about places, not about words of single questions: Parts I and II of the Pension Regulations count as one book and share the places Part II can take today, or a rule of the same kind. The Entitlement Rules do not give up a place to them. No list of phrases, no rule for a single regulation.
+- **Marks:** the same eight, unchanged. The engineering session first measures with questions of its own.
+- **If a mark fails again,** Part I stays as in r6 (found by the page search, read on the original page), and the owner is told what it would gain and cost.
