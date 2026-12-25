@@ -132,7 +132,7 @@ public sealed partial class StatuteRelations
         foreach (var t in Correspondence.KnownTables)
         {
             if (!g.Documents.TryGetValue(t.DocId, out var td) || !td.OriginalVerified || td.DerivativeId is null) { tableStatus[t.DocId] = "not held"; continue; }
-            var es = Correspondence.FromDocument(t, td);
+            if (Correspondence.FromDocument(t, td) is not { } es) { tableStatus[t.DocId] = "held copy differs from the one read"; continue; }
             edges.AddRange(es);
             tableStatus[t.DocId] = $"{es.Count} candidate rows read";
 

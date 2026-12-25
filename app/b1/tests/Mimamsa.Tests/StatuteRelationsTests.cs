@@ -4,205 +4,58 @@ using Mimamsa.Core.Statutes;
 namespace Mimamsa.Tests;
 
 /// C14 S3: correspondence derivation (F03), text reliability (F07) and the instrument catalogue (F11).
-/// The table rows below are synthetic text in the three layouts seen in the held comparison tables.
+/// The pairs are read from the record made from the ruled columns of the held comparison tables.
 public class StatuteRelationsTests
 {
-    static readonly CorrespondenceTable Ipc = new("t-ipc", "no:45 of 2023", "no:45 of 1860", "BNS", "IPC", 358);
-    static readonly CorrespondenceTable Iea = new("t-iea", "no:47 of 2023", "no:1 of 1872", "BSA", "IEA", 170);
-    static readonly CorrespondenceTable Crpc = new("t-crpc", "no:46 of 2023", "no:2 of 1974", "BNSS", "CrPC", 531);
+    static IReadOnlyList<CorrespondenceEdge> Table(string name) => Correspondence.Recorded.Single(r => r.Key.Doc == "ref-bprd-comparison-" + name).Value;
+    static string Olds(string table, string sec) => string.Join(",", Table(table).Where(e => e.NewSection == sec).SelectMany(e => e.OldBases));
 
-    static List<CorrespondenceEdge> Parse(CorrespondenceTable t, params string[] pages) =>
-        Correspondence.Parse(t, pages.Select((p, i) => (i + 1, p)));
-
-    const string IpcEarly = """
-        © header line
-        BNS
-        Sections
-        Subject
-        IPC
-        Sections
-        40
-        Commencement of the right of
-        private defence of the body.
-
-        102
-         No change.
-        41
-        When the right of defence of
-        property extends to causing death.
-
-        103
-         Words are replaced in this row.
-        42
-        When such right extends to causing
-        any harm other than death.
-
-        104
-         No change.
-        """;
+    /// Rows the earlier reader set against the wrong old section, or called new because their comment begins with "New".
+    [Theory]
+    [InlineData("bnss-crpc", "35", "41,41A")]      // arrest without warrant
+    [InlineData("bnss-crpc", "42", "45")]          // members of the Armed Forces
+    [InlineData("bnss-crpc", "24", "30")]          // "New proviso is added"
+    [InlineData("bnss-crpc", "20", "25A")]
+    [InlineData("bns-ipc", "103(1)", "302")]
+    [InlineData("bns-ipc", "181", "233,234,235,256,257,489D")]
+    [InlineData("bns-ipc", "178", "230,231,232,246,247,248,249,255,489A")]   // "230 to 232, 246 to 249, …" written out
+    [InlineData("bns-ipc", "177", "171I")]         // printed "171-I"
+    [InlineData("bsa-iea", "63", "65B")]
+    [InlineData("bsa-iea", "2(1)(a)", "3")]        // "3, para 1" is section 3
+    public void ASectionStandsAgainstTheOldOnePrintedInItsRow(string table, string sec, string olds) => Assert.Equal(olds, Olds(table, sec));
 
     [Fact]
-    public void OldSectionNumbersInTheOldColumnNeverBecomeRowHeads()
+    public void EverySectionOfTheNewCodesHasItsRowsInOrder()
     {
-        var e = Parse(Ipc, IpcEarly);
-        Assert.Equal(new[] { "40", "41", "42" }, e.Select(x => x.NewSection));
-        Assert.Equal(new[] { "102", "103", "104" }, e.Select(x => x.OldSection));
-    }
-
-    const string IpcStyle = """
-        102
-        Punishment for something else.
-        301
-         No change.
-        103
-        Punishment for murder.
-        302
-        Alternative punishment is added for one clause.
-        104
-        Punishment for murder by life-
-        convict.
-
-        303
-        An alternate punishment is given.
-        106
-        (1)
-
-        Causing death by negligence.
-        304A
-        IPC section is included as subsection in BNS.
-        106
-        (2)
-
-        Causing death by negligence.
-        -
-        This is a new addition kept on hold.
-        110
-        Attempt to commit culpable homicide. 308
-         No change.
-        111
-        Organized crime.
-        -
-        Newly added section.
-        """;
-
-    [Fact]
-    public void IpcLayoutRowsGiveTheOldSectionAndSkipNumbersInsideSummaries()
-    {
-        var e = Parse(Ipc, IpcStyle);
-        string Old(string s) => e.Single(x => x.NewSection == s).OldSection ?? "NEW";
-        Assert.Equal("301", Old("102"));
-        Assert.Equal("302", Old("103"));
-        Assert.Equal("303", Old("104"));
-        Assert.Equal("304A", Old("106(1)"));
-        Assert.True(e.Single(x => x.NewSection == "106(2)").NewProvision);
-        Assert.Equal("308", Old("110"));           // old section printed at the end of the subject line
-        Assert.True(e.Single(x => x.NewSection == "111").NewProvision);
-        Assert.All(e, x => Assert.Equal(1, x.Page));
-        Assert.Contains("Punishment for murder", e.Single(x => x.NewSection == "103").RowText);
-    }
-
-    /// Codex review of PR #70: sub-section numbers in the old column are not base sections (no link to "s.1"/"s.2").
-    [Fact]
-    public void SubsectionNumbersInTheOldColumnAreNotBaseSections()
-    {
-        var input = System.Text.RegularExpressions.Regex.Replace(IpcStyle, @"(?m)^(\s*)302(\r?)$", "${1}302(1), 303(2)${2}");
-        Assert.NotEqual(IpcStyle, input);
-        var e = Parse(Ipc, input);
-        var row = e.Single(x => x.NewSection == "103");
-        Assert.Equal(new[] { "302", "303" }, row.OldBases);
-        Assert.Equal("304A", e.Single(x => x.NewSection == "106(1)").OldBases.Single());
+        foreach (var t in Correspondence.KnownTables)
+        {
+            var bases = Correspondence.Recorded.Single(r => r.Key.Doc == t.DocId).Value.Select(e => int.Parse(e.NewBase)).ToList();
+            Assert.Equal(Enumerable.Range(1, t.NewMax), bases.Distinct());
+            Assert.Equal(bases.Order(), bases);
+        }
     }
 
     [Fact]
-    public void BsaLayoutWithTheOldSectionNextToTheNewOne()
+    public void NewIsSaidOnlyWhereTheOldColumnSaysSo()
     {
-        var e = Parse(Iea, """
-            BSA
-            Section
-            1
-            1 Short title, application and
-            commencement.
-
-            The extent clause is excluded.
-            2 IEA 3
-            Interpret
-            ation
-            clause
-
-            Definitions.
-            """);
-        var later = Parse(Iea, """
-            61  New
-            Electronic or digital record.
-            "Quoted text of the new provision."
-            62 65A
-            Special provisions as to evidence
-            relating to electronic record.
-
-             No change.
-            63 65B
-            Admissibility
-            of
-            electronic
-            records.
-            """);
-        string Old(string s) => e.Single(x => x.NewSection == s).OldSection ?? "NEW";
-        Assert.Equal("1", Old("1"));
-        Assert.Equal("3", Old("2"));
-        Assert.True(later.Single(x => x.NewSection == "61").NewProvision);
-        Assert.Equal("65A", later.Single(x => x.NewSection == "62").OldSection);
-        Assert.Equal("65B", later.Single(x => x.NewSection == "63").OldSection);
-        Assert.Equal(new[] { "65B" }, later.Single(x => x.NewSection == "63").OldBases);
+        foreach (var e in Correspondence.Recorded.Values.SelectMany(x => x))
+        {
+            var old = e.RowText.Split(" | ")[2];
+            Assert.Equal(old.StartsWith("new", StringComparison.OrdinalIgnoreCase), e.NewProvision);
+            Assert.Equal(e.OldSection is not null, e.OldBases.Count > 0);
+        }
+        Assert.True(Table("bsa-iea").Single(e => e.NewSection == "61").NewProvision);
+        var dash = Table("bns-ipc").Single(e => e.NewSection == "111");      // a dash: no old section is named, and no more than that is said
+        Assert.False(dash.NewProvision);
+        Assert.Null(dash.OldSection);
     }
 
     [Fact]
-    public void BnssLayoutWithBracketedOldSectionsAndOldSectionAtLineStart()
+    public void AnotherCopyOfTheTableIsNotReadByThisRecord()
     {
-        var e = Parse(Crpc, """
-            2(1)(c) "bailable offence".
-            2(a)]
-             No change.
-            2(1)(d) "bail bond".
-             -
-            Newly added.
-            """);
-        var tail = Parse(Crpc, """
-            530
-            Trial and proceedings to be
-            held in electronic mode.
-
-             -
-            Newly added under heading.
-            531
-            Repeal and savings.
-            484 Proviso to subsection (2) (a) is excluded.
-            """);
-        string Old(string s) => e.Single(x => x.NewSection == s).OldSection ?? "NEW";
-        Assert.Equal("2(a)", Old("2(1)(c)"));
-        Assert.True(e.Single(x => x.NewSection == "2(1)(d)").NewProvision);
-        Assert.True(tail.Single(x => x.NewSection == "530").NewProvision);
-        Assert.Equal("484", tail.Single(x => x.NewSection == "531").OldSection);
-    }
-
-    [Fact]
-    public void NegativeCasesAreSkippedNotGuessed()
-    {
-        var e = Parse(Ipc, """
-            5
-            Punishment for something.
-            10
-             No change.
-            3
-            Out-of-order row that must not become a head.
-            12
-            Row with no readable old section
-            and only prose that follows
-            on several lines without a number.
-            """);
-        Assert.Equal("10", e.Single(x => x.NewSection == "5").OldSection);  // "10" followed by summary prose is not a head
-        Assert.DoesNotContain(e, x => x.NewSection == "3");                 // lower than the previous head
-        Assert.DoesNotContain(e, x => x.NewSection == "12");                // no old section and no "New" mark: skipped
-        Assert.Empty(Parse(Ipc, "400\nSection number beyond the code.\n12\n"));   // above NewMax: never a head
+        var k = Correspondence.Recorded.Keys.First();
+        Assert.NotNull(Correspondence.Of(k.Doc, k.Copy));
+        Assert.Null(Correspondence.Of(k.Doc, new string('0', 64)));
     }
 
     [Fact]
