@@ -16,6 +16,7 @@ public static partial class Api
     public const string ProvisionViewKey = "Mimamsa:ProvisionView:Enabled";
     internal static bool ProvisionViewOn;
 
+    static ProvisionIndex? PagesOf(AppServices s) => s.Search.PageProvisions;
     static ProvisionIndex? ProvisionsOf(AppServices s) => s.Search.Provisions ?? s.Search.AgentProvisions ?? s.Search.BrowseProvisions;
 
     /// What the page of a provision offers beyond its text, for a one-line link beside a quoted passage; null when it offers nothing more.
@@ -63,7 +64,7 @@ public static partial class Api
             return ($"Number {number} is held here, on page {inside}, but it was not separated from the provision before it. Read it on that page.", $"/d/{Uri.EscapeDataString(doc)}?p={inside}", inside);
         // the page that prints the heading: in this copy first, then in another copy of the same instrument
         foreach (var c in s.Generation.Documents.Values.Where(x => ProvisionRemainder.IsCopyOf(x, doc)).OrderBy(x => x.DocId, StringComparer.Ordinal).Prepend(own))
-            if (seen(c.DocId) && (ProvisionRemainder.PageOfPrinted(c, number) ?? (c.DocId == doc || ProvisionsOf(s) is not { } pix ? null : PageInCopy(pix, c, number))) is { } printed)
+            if (seen(c.DocId) && (ProvisionRemainder.PageOfPrinted(c, number) ?? (c.DocId == doc || PagesOf(s) is not { } pix ? null : PageInCopy(pix, c, number))) is { } printed)
                 return (c.DocId == doc ? $"Number {number} was not separated when this document was read. Its heading is printed on page {printed}. Read it there."
                             : $"Number {number} could not be shown from this copy. Another copy held here, \u201c{c.Title}\u201d ({Mimamsa.Core.Legal.LegalIdentifierResolver.VariantLabel(c).ToLowerInvariant()}), prints its heading on page {printed}. The two copies may not show the law on the same date: check which one you need.",
                         $"/d/{Uri.EscapeDataString(c.DocId)}?p={printed}", printed);
@@ -80,7 +81,7 @@ public static partial class Api
             if (await User(ctx, s) is null) return Json(new { error = "auth" }, 401);
             string doc = ctx.Request.Query["doc"].ToString(), number = ctx.Request.Query["number"].ToString().Trim();
             bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
-            var pix = ProvisionsOf(s);
+            var pix = PagesOf(s);
             int at = pix is null || !Seen(doc) ? -1 : pix.Units.ToList().FindIndex(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
             if (at >= 0 && ProvisionRemainder.Misread(s.Generation.Documents[doc], pix!.Units[at])) at = -1;      // other words were read as this provision
             if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var vol) && ProvisionDossier.PrintedBlank(vol, number))

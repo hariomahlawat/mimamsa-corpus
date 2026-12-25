@@ -545,6 +545,8 @@ public sealed partial class SearchService
 
     /// Provision records for display: whichever index this installation built.
     public ProvisionIndex? DisplayProvisions => Provisions ?? AgentProvisions ?? BrowseProvisions;
+    /// Provision pages, the numbers printed at a passage, and links: the fuller division where it was built.
+    public ProvisionIndex? PageProvisions => BrowseProvisions ?? DisplayProvisions;
     Statutes.OmittedSubjects? _omitted;
     /// Omitted Army provisions a text mentions, from the held Act and Rules (built once; what the caller may see is checked each time).
     public IEnumerable<Statutes.OmittedMention> OmittedIn(string text, bool citations = true) =>

@@ -145,7 +145,8 @@ public sealed partial class ProvisionIndex
     /// V3A: provision records with the split state of every document the splitter ran on (reference resolution).
     public ProvisionCatalog Catalog { get; private set; } = new(Array.Empty<ProvisionUnit>(), new Dictionary<int, ProvisionStructure>());
 
-    public static ProvisionIndex Build(SearchIndex ix, bool includeNotes = false)
+    /// forPages: the provisions as provision pages, labels and links show them; such an index is never searched.
+    public static ProvisionIndex Build(SearchIndex ix, bool includeNotes = false, bool forPages = false)
     {
         var pi = new ProvisionIndex { IncludeNotes = includeNotes };
         var raw = new List<(int Unit, string Body, bool Notes)>();
@@ -156,8 +157,8 @@ public sealed partial class ProvisionIndex
         {
             var doc = ix.Docs[d];
             var kind = ProvisionSegmenter.KindOf(doc);
-            if (kind is null || instead.ContainsKey(doc.DocId) || Legal.LegalIdentifierResolver.PrimaryRank(doc) != 0 && !instead.Values.Contains(doc.DocId)) continue;   // English, one copy: the unsuffixed one unless its split is of its contents pages
-            var seg = ProvisionSegmenter.Segment(doc);
+            if (kind is null || !forPages && ProvisionSegmenter.OnPagesOnly(doc) || instead.ContainsKey(doc.DocId) || Legal.LegalIdentifierResolver.PrimaryRank(doc) != 0 && !instead.Values.Contains(doc.DocId)) continue;   // English, one copy: the unsuffixed one unless its split is of its contents pages
+            var seg = forPages ? ProvisionSegmenter.Segment(doc) : ProvisionSegmenter.SegmentForSearch(doc);
             int before = pi._units.Count;
             structure[d] = new ProvisionStructure(d, doc.DocId, "not_split", 0, seg.Diagnostics);
             if (seg.Provisions.Count == 0) continue;
@@ -185,7 +186,7 @@ public sealed partial class ProvisionIndex
                 pi._units.Add(unit); pi._tf.Add(tf); pi._len.Add(tf.Values.Sum());
                 foreach (var pp in passages[i]) { var ps2 = ix.Passages[pp]; var key = (doc.DocId, ps2.Page, ps2.CharStart); (pi._unitsAt.TryGetValue(key, out var ul) ? ul : pi._unitsAt[key] = new()).Add(u); }
                 pi._text.Add(Regex.Replace((sp.Heading.Length > 0 ? sp.Heading + ". " : "") + body, @"\s+", " ").Trim());
-                foreach (var t in tf.Keys) (pi._post.TryGetValue(t, out var l) ? l : pi._post[t] = new()).Add(u);
+                if (!forPages) foreach (var t in tf.Keys) (pi._post.TryGetValue(t, out var l) ? l : pi._post[t] = new()).Add(u);
                 raw.Add((u, body, false));
                 if (sp.NotesStart < sp.End) raw.Add((u, seg.NotesText(sp), true));
             }

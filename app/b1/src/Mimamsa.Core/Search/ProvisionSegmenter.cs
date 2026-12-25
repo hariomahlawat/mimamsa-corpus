@@ -228,6 +228,12 @@ public static partial class ProvisionSegmenter
     /// The split, with the wider reading of printed forms (two en dashes, a first clause, rules without a blank line) only where it
     /// gives the document nearly whole: a document it cannot complete keeps the narrower split it had.
     public static SegmentedDocument Segment(DocumentRecord d) => Segment(d, false);
+    /// The pieces the search and the assistant's choice work with. Rules and regulations keep the split that was evaluated there: the
+    /// fuller division of three books took the one place a regulation has in an answer from provisions that were needed. Provision
+    /// pages, labels and links use the fuller division (Segment).
+    public static SegmentedDocument SegmentForSearch(DocumentRecord d) => d.DocType != "act" ? Split(d, false) : Segment(d, false);
+    /// Books whose pieces are on provision pages only, until their effect on answers has been measured.
+    public static bool OnPagesOnly(DocumentRecord d) => d.DocId == "ca01-cda-army-pension-part-i";
     internal static SegmentedDocument Segment(DocumentRecord d, bool rulesToo)
     {
         if (d.DocType != "act" && !rulesToo)      // rules and regulations keep their split, unless much of it is missing and the wider reading has it nearly whole

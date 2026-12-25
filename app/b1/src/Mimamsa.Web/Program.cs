@@ -313,7 +313,7 @@ IProvisionMeaning? MeaningFor(ProvisionIndex? pi, string generationId, Mimamsa.W
 }
 if (args.Length >= 1 && args[0] == "--check-annexures")
 {   // build machine only: every annexure recorded for a held copy must have its page and the provision that refers to it
-    var wrong = Mimamsa.Core.Statutes.Annexures.Unresolved(generation.Documents.Values, (provisionIndex ?? ProvisionIndex.Build(index, false)).Units.Select(u => (u.DocId, u.Number)));
+    var wrong = Mimamsa.Core.Statutes.Annexures.Unresolved(generation.Documents.Values, ProvisionIndex.Build(index, false, forPages: true).Units.Select(u => (u.DocId, u.Number)));
     foreach (var w in wrong) Console.Error.WriteLine("ANNEXURE: " + w);
     Console.WriteLine($"annexures: {wrong.Count} of the recorded entries do not fit this library");
     return wrong.Count == 0 ? 0 : 1;
@@ -360,10 +360,9 @@ var search = new SearchService(index, HiddenVia(appBox))
     AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
     AgentLaneDivisor = startExp.LaneDivisor, AgentLaneMin = startExp.LaneMin, AgentMeaningAdmissible = startExp.MeaningAdmissible == 1,
     AgentTrace = candLog is null ? null : new Dictionary<int, string>(), AgentLaneTrace = candLog is null && startExp.OwnProvision == 0 ? null : new List<string>(), AgentScoreTrace = candLog is null ? null : new Dictionary<int, double>(), AgentLaneOut = startExp.Carry > 0 || startExp.Rel >= 3 ? new List<(int, int, bool)>() : null, AgentAgreeOut = startExp.Agree > 0 || startExp.IlSplit > 0 || startExp.RemSplit > 0 ? new List<(Mimamsa.Core.Search.ProvisionUnit, bool, int)>() : null, AgentLaneBelow = startExp.Carry == 2 ? 2 : 0, AgentRelatedOut = startExp.Rel is 1 or 2 ? new List<(int, double)>() : null, AgentRelatedOutgoing = startExp.Rel == 2,   // D1 diagnostic: lane of each candidate (development only)
-    // R1.1 provision view and Manual reader: the same records for display when no other index is built. Never read by
+    // R1.1 provision view and Manual reader: the provisions as pages and links show them. Never read by
     // search or the agent, so switching a page on cannot change results or answers.
-    BrowseProvisions = provisionIndex is null && !agentLane && browsePages
-        ? ProvisionIndex.Build(index, false) : null,
+    BrowseProvisions = browsePages ? ProvisionIndex.Build(index, false, forPages: true) : null,
     // V3 S7: glossary expansion of the provision-list query (off by default).
     Glossary = GlossaryFor(provisionIndex),
     // V3 Q14: "related provisions to check" from printed cross-references (off by default).
@@ -674,7 +673,7 @@ if (activationConf)
                 AgentMiml = agentManual, AgentMimlWeight = agentManual is null ? 0 : Mimamsa.Web.ResearchAgentHost.ImprovedManualWeight,
                 AgentLaneDivisor = slotExp.LaneDivisor, AgentLaneMin = slotExp.LaneMin, AgentMeaningAdmissible = slotExp.MeaningAdmissible == 1,
                 AgentTrace = candLog is null ? null : new Dictionary<int, string>(), AgentLaneTrace = candLog is null && slotExp.OwnProvision == 0 ? null : new List<string>(), AgentScoreTrace = candLog is null ? null : new Dictionary<int, double>(), AgentLaneOut = slotExp.Carry > 0 || slotExp.Rel >= 3 ? new List<(int, int, bool)>() : null, AgentAgreeOut = slotExp.Agree > 0 || slotExp.IlSplit > 0 || slotExp.RemSplit > 0 ? new List<(Mimamsa.Core.Search.ProvisionUnit, bool, int)>() : null, AgentLaneBelow = slotExp.Carry == 2 ? 2 : 0, AgentRelatedOut = slotExp.Rel is 1 or 2 ? new List<(int, double)>() : null, AgentRelatedOutgoing = slotExp.Rel == 2,   // D1 diagnostic: lane of each candidate (development only)
-                BrowseProvisions = pix is null && !agentLane && browsePages ? ProvisionIndex.Build(ix, false) : null,
+                BrowseProvisions = browsePages ? ProvisionIndex.Build(ix, false, forPages: true) : null,
                 Glossary = GlossaryFor(pix),
                 RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),
             };

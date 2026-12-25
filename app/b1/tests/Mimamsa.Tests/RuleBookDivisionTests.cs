@@ -59,4 +59,18 @@ public class RuleBookDivisionTests
         Assert.Equal(["WHEN ADMISSIBLE (CARE OF LAMPS)", "WHEN ADMISSIBLE (Oil Lamps)", "WHEN ADMISSIBLE (Oil Lamps, Lamps of the depot)", "WHEN ADMISSIBLE (CARE OF ROPES)"], new[] { 5, 9, 13, 17 }.Select(n => P(s, n).Heading));
         Assert.Equal("LIGHTING OF STORE K", P(s, 10).Heading);      // a title that speaks for itself stays as printed
     }
+
+    /// The search keeps the pieces that were evaluated; the fuller division is for pages, labels and links only.
+    [Fact]
+    public void The_fuller_division_is_not_used_by_the_search()
+    {
+        var d = Doc(Book()); var pages = ProvisionSegmenter.Segment(d); var search = ProvisionSegmenter.SegmentForSearch(d);
+        Assert.Equal(24, pages.Provisions.Count); Assert.True(search.Provisions.Count < 24);
+        Assert.False(ProvisionSegmenter.OnPagesOnly(d));
+        var ix = Mimamsa.Core.Search.SearchIndex.Build(Syn.Gen);
+        var forSearch = Mimamsa.Core.Search.ProvisionIndex.Build(ix); var forPages = Mimamsa.Core.Search.ProvisionIndex.Build(ix, forPages: true);
+        var svc = new Mimamsa.Core.Search.SearchService(ix, _ => false) { AgentProvisions = forSearch, BrowseProvisions = forPages };
+        Assert.Same(forPages, svc.PageProvisions); Assert.Same(forSearch, svc.DisplayProvisions);
+        Assert.Same(forSearch, new Mimamsa.Core.Search.SearchService(ix, _ => false) { AgentProvisions = forSearch }.PageProvisions);
+    }
 }
