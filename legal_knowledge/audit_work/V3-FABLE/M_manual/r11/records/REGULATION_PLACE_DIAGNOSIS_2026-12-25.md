@@ -52,3 +52,11 @@ The selection stays that of r5; a passage outside the part that came in by meani
 - **A2 met:** 50 anywhere, 47 in the main list. **A3 met:** sections open, the Act is found by words, and a question naming section 76 or 184 leads with it.
 - **A4 met:** main list 669 to 663 passages, 4,720 to 4,691 letters. **A5 met:** the six passages left out are all tax or customs sections.
 This was the second form tried on the same used questions; no fresh questions were asked. The source difference was read. Not in any build yet.
+
+## Words only decide the service (PD-SVC-01, commit 2565b155, PR 226): reading of the marks, saved before the run
+The engineer reports before the run that r5 guessed a second time, for each part of a long question, also where the question names the Army. So more answers than d10 and a13 will change. Reading:
+- **Mark 1** (needed provisions 50 and 47; main list not longer than 4,720 letters) stays by the letter.
+- **Mark 2:** a guess in a part is a guessed service. A changed answer counts against the mark if no guess explains it.
+- **Mark 3:** 18 questions that name a service or use its words, written now by the reviewer (7 Navy, 7 Air Force, 4 Army), asked of r5 and of the new version. A change counts against the mark unless all it takes away is law of a service the question does not name, or what takes its place.
+- **Mark 4:** the notice in every answer where the Army was assumed; checked on the 80, the 48 sentences and the 18.
+By the strict letter, marks 2 and 3 as first written would fail where a part was guessed; this is told to the owner with the result.
