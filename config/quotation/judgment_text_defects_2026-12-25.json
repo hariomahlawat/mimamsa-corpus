@@ -1,0 +1,1030 @@
+{
+ "format": "mimamsa-page-defects/1",
+ "note": "Judgment pages of library exp18h whose stored text is damaged, found by program and AI reading; no person has checked the list. The originals are sound. Record: JUDGMENT_TEXT_DEFECTS_2026-12-25.md",
+ "kinds": {
+  "TORN": {
+   "reason": "TEXT_DIFFERS_FROM_PAGE_IMAGE",
+   "evidence": "torn text: half lines out of order against the page image (JUDGMENT_TEXT_DEFECTS_2026-12-25)"
+  },
+  "UNREADABLE": {
+   "reason": "TEXT_DIFFERS_FROM_PAGE_IMAGE",
+   "evidence": "unreadable text: signs stand where the page image has letters (JUDGMENT_TEXT_DEFECTS_2026-12-25)"
+  }
+ },
+ "documents": [
+  {
+   "doc_id": "c13-g5-exc-0220",
+   "sha256": "236b7b66b489e84571e20c79896595e860180066e278c860216d9b8d975f11f3",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-10893-2024-phhc010617512024-1-2024-07-22",
+   "sha256": "61eca694b5fa88cdffff3face835e279e1c45f7da17dd2426d4ea5132596f445",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-10940-2024-phhc010617442024-1-2024-07-23",
+   "sha256": "eb1143fbaf25620de2df844a1911f133ed9d9db718a82765ee043aeed9e4f8c4",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-11013-2024-phhc010617462024-1-2024-07-22",
+   "sha256": "a940ee75bb743a3dc2f927d9f7e29e26ccd06e4cd3fd54dd582a91ca00c5243d",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-14940-2024-phhc010832402024-1-2024-07-29",
+   "sha256": "f8b968adf28d6d294938eff4a12efddc73e73f4109347c9eb463125c14400409",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-15311-2024-phhc010855002024-1-2024-07-08",
+   "sha256": "56e21870af96692ec4f2b0a0e6edb8a17cc7e4c14a3eeddf105b53e54a85aaaa",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-17035-2024-phhc010916862024-1-2024-08-28",
+   "sha256": "4d806c24e51b4e35cee25a044a7b89b56a5329aaebfaf06743174fb74c500637",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-17141-2024-phhc010930432024-1-2024-07-24",
+   "sha256": "ad539976efdca5941ebfe3115a0f171a1b4472c949a43da638fcec674323a957",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-18525-2024-phhc011007752024-1-2024-08-05",
+   "sha256": "3ae278780be1b006d5396f40b4cdcd8f763dd29ecf7be707dfe476bee4bb22ed",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-19121-2024-phhc010994252024-1-2024-08-20",
+   "sha256": "60ba6fe02fbb98ca846656ebb4e690972f06d22a997c94f35a6056619f851bb9",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-19497-2024-phhc011042212024-1-2024-08-22",
+   "sha256": "9c6d68650772b0d619e4a012faabeb385ceee1a738a99115a8b5dae951f3ceef",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-19504-2024-phhc011042632024-1-2024-08-22",
+   "sha256": "a9042534772c5c49e2391d51ca63234e67180f0a26cf1780f5cb2de8b1411633",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-19828-2024-phhc011069282024-1-2024-08-22",
+   "sha256": "2af1458bce6a7173912e29d6cfa30066e53a9c183b103b77c7c7cf782570c643",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-20231-2024-phhc011061512024-1-2024-08-21",
+   "sha256": "ea79c74c5021fe37914c7654b49810a7f1e88868e4535db667a2464a51dc58ab",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-20232-2024-phhc011079792024-1-2024-08-21",
+   "sha256": "52345bcacbdfb42a6bb57a604429931fdb8e1cd5f9ab139d3f61c4c136f8328e",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-20389-2024-phhc011058732024-1-2024-08-28",
+   "sha256": "dc279e9f44680bd87c14c2d39bb1f0886194eaa64177a61a7ec00f34a43136f7",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-20410-2024-phhc011078382024-1-2024-08-28",
+   "sha256": "539653ebea9ae115bba604985ad7bae2de5179f292f401d72f03cf1be7cd0023",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-20809-2024-phhc011117622024-1-2024-08-29",
+   "sha256": "c3dc7a646f8153f5705794afa70c0995472525dd993921ad7604a8eacf5a3500",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-21052-2024-phhc011130332024-1-2024-08-28",
+   "sha256": "6f2b607ddac74b07c805721fd8d32c79cee96b0eb38e73716d5e316adfd0235e",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-21056-2024-phhc011127702024-1-2024-08-28",
+   "sha256": "389af1a6f578c849432ad11cc7029a9aa3d80f16b9c724958265c605aa07ecc3",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-23501-2024-phhc011201572024-1-2024-09-16",
+   "sha256": "c15688ecc244a26030847d8e72475aedeab8194f711593551a5c825888afaf32",
+   "kind": "TORN",
+   "pages": [1, 2, 3, 4]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-31766-2024-phhc011635482024-1-2024-11-26",
+   "sha256": "a31ef8087b4335c88878a5a18480b6bf74035ab81f93fde95e18600b6ffba921",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-9603-2024-phhc010550282024-1-2024-07-22",
+   "sha256": "ce2b3f04029cd7f8dd612021d0a0c6233b589fbea000180fd0e74ae2347523ca",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-9608-2019-phhc010469042019-1-2024-09-26",
+   "sha256": "f08a6cf588bad858d63def4e2aad3e2886c417734d9c8be035ab8e8655032543",
+   "kind": "TORN",
+   "pages": [1, 2, 3]
+  },
+  {
+   "doc_id": "hc-ph-2025-cr-1359-2024-phhc010280332024-1-2025-02-05",
+   "sha256": "73cad750be6d530f7bff183f2e373adbf57aa9221c209e29c4306c1694e59dd0",
+   "kind": "TORN",
+   "pages": [1, 2, 3]
+  },
+  {
+   "doc_id": "hc-ph-2025-crwp-4562-2025-phhc010702442025-1-2025-05-06",
+   "sha256": "1780336a56593d791cd49b5dd89418863938ca219c2d2f73520342f882d6e690",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-crwp-8760-2024-phhc011175172024-1-2025-03-26",
+   "sha256": "283de9079ebb685f22bb0a1dac2c2fe13c3784756d4c14635a0fbad587217c4c",
+   "kind": "TORN",
+   "pages": [1, 2, 3]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-12650-2025-phhc010707562025-1-2025-08-28",
+   "sha256": "1838e2fb25bce07703ab6f503ff0017ba61e4ce09f709c143971abb995bb294d",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-12654-2025-phhc010707172025-1-2025-08-28",
+   "sha256": "ab514d6ce853dda1c0e10ba7fd15a69afedbfd062c7cdaeba17812c47c9b6c8c",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-13135-2025-phhc010725202025-1-2025-05-22",
+   "sha256": "f72b9ffd58f501b1637242904090d1d5f0d66a75865160cd9881d932a20972ec",
+   "kind": "TORN",
+   "pages": [1, 2, 3]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-13138-2025-phhc010725062025-1-2025-05-22",
+   "sha256": "36582710e9a90e115cec2957128cca36337a0a118b81db615392d0b53504e408",
+   "kind": "TORN",
+   "pages": [1, 2, 3]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-13142-2025-phhc010725052025-1-2025-05-22",
+   "sha256": "b8e4818f9501ef12a899deb4bf4a594763a6a47c7391adf64fca21396fdccca9",
+   "kind": "TORN",
+   "pages": [1, 2, 3]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-13183-2025-phhc010655982025-1-2025-05-26",
+   "sha256": "5f7db1520015d4d3f879d5adf986beb7c94d9fd4b7199f31c037b6f0045d522b",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-13736-2025-phhc010716352025-1-2025-07-18",
+   "sha256": "0e681985a861c7b3f48efba95b4874dfac0b5c299fd1531e3bea6842e0c0006f",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-13786-2025-phhc010766342025-1-2025-07-18",
+   "sha256": "8d3464f43bed51acda771587ef4e30e642bdeaacfb532cff57bda23f386522ee",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-15504-2025-phhc010795292025-1-2025-05-27",
+   "sha256": "7da7f406042b21f97c8bb721ed799b134ad0aaa43a59d62d3ee4bbe4e75d519a",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-15584-2025-phhc010454982025-1-2025-05-27",
+   "sha256": "1bdb12b9e95ea7156713e0466a8257ee74530c38566af826a6a428a5325cbb3b",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-15757-2025-phhc010768672025-1-2025-08-05",
+   "sha256": "969da48f397296a42e4e21fd3f867ad272bce221c2327d2ad329f88cdef43822",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-15885-2025-phhc010759812025-1-2025-08-05",
+   "sha256": "151d855343f791b7f5a809cd16ee56ceb8cd04dfb40bb934e587628a68b2b287",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-16935-2020-phhc010794682020-1-2025-08-06",
+   "sha256": "4a99ddfd6a859b69242cc5e78e07564e66cb49cc115e46c3342d0f7e25428fd1",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17189-2025-phhc010925022025-1-2025-07-02",
+   "sha256": "f624a9f4d95eaaa82be0005582a5b28e632435257b233722e219af79a5903b6a",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17215-2025-phhc010932842025-1-2025-07-02",
+   "sha256": "5dbf2a186fcb2cee33aed27f9d982bfa2d2e86c8fbf12054a5a9beacd84a976c",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17262-2025-phhc010937332025-1-2025-07-02",
+   "sha256": "1bee1f18bb314965f51546eaee9c07e1b365e60951a5b59e88e7fc4e932a986d",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17266-2025-phhc010938172025-1-2025-07-02",
+   "sha256": "a1c6ffc4ac1f5230022e1c8f453d6a33b0ac241ae413b9258a94ac9c41fb829e",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17268-2025-phhc010936752025-1-2025-07-02",
+   "sha256": "6b60debe76e816c2961c577bc1e23763f977ad646d4a8656daef90c5c464aec7",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17273-2025-phhc010938292025-1-2025-07-02",
+   "sha256": "33beac6a193bbacf54f4f98eb111e19114f0ba51780f99f50a7dff5b4c66efbb",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17378-2025-phhc010954472025-1-2025-07-01",
+   "sha256": "8a9e6f2bce1483e9abb3b7d7df31b25788b2ee216c1cdbd65aac73a125bc4be1",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17617-2025-phhc010916922025-1-2025-07-02",
+   "sha256": "22130be8c6b9c68bfe337b63719db696dc0e8968a5a03d2a1ae629eea5b7cbde",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17622-2025-phhc010976032025-1-2025-07-02",
+   "sha256": "3d3b9f0bedd83f9739ef73a23028962bc8688216f3bd3bd050687d9b47c489b7",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17654-2025-phhc010956302025-1-2025-07-01",
+   "sha256": "f777c523b59f99b3bc250cbc32f2d9a01102a86640070824a90426e08d5b6324",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17750-2025-phhc010964652025-1-2025-07-02",
+   "sha256": "185bc76aea1b4248343f7abed187374e289ff0214ab356b8d362d56a426956b4",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-17751-2025-phhc010964312025-1-2025-07-02",
+   "sha256": "12556f7323bcb579b9fa8581c0d397b22ec17bea996763c3c224c3e17442c48b",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-18371-2025-phhc010940962025-1-2025-07-07",
+   "sha256": "24be6cca72a87b4887feac6305c19bcba925476d9d0be5e9d03613fe8ac92115",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-18373-2025-phhc010940742025-1-2025-07-07",
+   "sha256": "27ea9ae20eddd362288df070f95e018326a7909a7989684076d3424339ffd846",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-18396-2025-phhc011000012025-1-2025-07-07",
+   "sha256": "58d87f5a740b33406fd7e30eb92bbee573fa9bacf60f31f6767d932adb1c52f7",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-18457-2025-phhc010937862025-1-2025-07-07",
+   "sha256": "a247e551a439c58f03d7e394097418e340f494cdc608003b0c25eea75c4eb6bb",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-18458-2025-phhc011008762025-1-2025-07-07",
+   "sha256": "521139164a41ee3b1646c8ad919ddef689f8515ba27de3e23c89875fb8e0d35a",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-18864-2025-phhc011026902025-1-2025-08-11",
+   "sha256": "b751129b23172e0c4533ab97b3f97d95af8946b903fec5071432128cc072b766",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-19801-2025-phhc011077712025-1-2025-07-18",
+   "sha256": "e553b9e3f796d06937b2354d6511a37aa5c520113f84ee7f1c45accd256db385",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-19834-2025-phhc011079752025-1-2025-07-18",
+   "sha256": "78192e4619f20ae3dc18e863eb7523a152c11d77f752db6b5190339414f2d202",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-19948-2025-phhc011094492025-1-2025-07-29",
+   "sha256": "e1fa9c9426004c01039689d5538aa4610d073a4ea6d0b2feaaf0f435359fe5ff",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-20276-2025-phhc011104882025-1-2025-07-28",
+   "sha256": "bb58e374cf33095fbf97cb271daf18202829edd3e515617f32899118585700dd",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-20277-2025-phhc011109482025-1-2025-07-29",
+   "sha256": "e0d4aaf578d445163bbd44be207d621c4487032e9ff25abfdba7061dbeaf45b0",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-20292-2025-phhc011107822025-1-2025-07-28",
+   "sha256": "0c20da33651e5bdc8f86398c97017c042d76d9c92a435c3ac79bbf6e67c7ce30",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-20353-2025-phhc011107042025-1-2025-07-28",
+   "sha256": "26d2eae183a725bd376343a1381008bbec58d9a9a89d815ed783894d28ec3150",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-20560-2025-phhc011120472025-1-2025-07-22",
+   "sha256": "b9cb31c10fa148265d97203b0dc5d6f51d026982ac82c6c404d709bfb3e5130f",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-20736-2025-phhc011128462025-1-2025-07-28",
+   "sha256": "3051263c2d36aa429632eed90a5b527288aee6cdf21641ffc4004872ebe12046",
+   "kind": "TORN",
+   "pages": [1, 2, 3, 4, 5]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-20761-2025-phhc011128512025-1-2025-07-28",
+   "sha256": "95c551798ff394c0cf07ffb2a2ab4f1dee9225a711a1d4b0c130094da148728d",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-22326-2025-phhc011176912025-1-2025-08-04",
+   "sha256": "a847d0225420492c02d6093e900460ff8efc0c355e6b23df905590003589c7da",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-22335-2025-phhc011220502025-1-2025-08-04",
+   "sha256": "999e5163045ade9c21ffbcb0512fd94d8740b375923216cdb86578c6d36962f6",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-23117-2025-phhc011253822025-1-2025-08-11",
+   "sha256": "260eab1ee10fa0a9e0aa53b8442032ab8dce5af74cf54f909402557470a736f7",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-23664-2025-phhc011028882025-1-2025-08-18",
+   "sha256": "32f80f1e466c2d5d5ad2e710404a9af334583671896d8e409e2de072df9c0cbc",
+   "kind": "TORN",
+   "pages": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-23670-2025-phhc011283522025-1-2025-08-18",
+   "sha256": "96df49348148dbddfacaacf72210565c0a396a0f1321b364e16a0ec4f2cbfd8b",
+   "kind": "TORN",
+   "pages": [1, 2, 3, 4]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-23691-2025-phhc011287052025-1-2025-08-18",
+   "sha256": "ba66fde0169f6294be44695e13757b681035012e7bc5c461f0cdce618a26578c",
+   "kind": "TORN",
+   "pages": [1, 2, 3, 4]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-25160-2025-phhc011354952025-1-2025-08-28",
+   "sha256": "9f480b5932330c8944e19fa64402194d901b125e76deec677754a29e0cc44700",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-25216-2025-phhc011367172025-1-2025-08-28",
+   "sha256": "87dd77a870c41ac67b708709ee2f4c22718d577c811903c24f8c6801bdacfafa",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-34015-2024-phhc011766092024-1-2025-01-16",
+   "sha256": "353c9d10adbb2a9c73f13ba57ff353277dbf100935770e7ba6d262772571bebc",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-35290-2024-phhc011819812024-1-2025-07-30",
+   "sha256": "2f36ec6cf5be96517cfdc98a337a81adc9fec2762f9c3fb75f8296043b1c15e5",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-35304-2024-phhc011818402024-1-2025-01-14",
+   "sha256": "f91513a72d715ca6ab0335f7e3b7d01363d10dd498015a766db8e63421b5efc3",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-36758-2019-phhc011527482019-1-2025-08-06",
+   "sha256": "0bcc85eb9a9c5d513c21267ca3d6c2ab041c4c98a2d48a19d87678af5735ec7c",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-5069-2025-phhc010232832025-1-2025-05-13",
+   "sha256": "6b442ac6cf5784a2bddb4cf847b19f4f1ead2dd3e0b4b785cd1ea1a819a7e78f",
+   "kind": "TORN",
+   "pages": [1, 2, 3, 4]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-5580-2025-phhc010320082025-1-2025-05-27",
+   "sha256": "5be7a309bf1e98c277382367a52b986cb8d8642f572222a2862265839a3d5d41",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-649-2025-phhc010033442025-1-2025-01-14",
+   "sha256": "98362a32bd9cf1f62c813e7f02586329bc5dbcccf9792c7e48f29df394e3ccab",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-6866-2025-phhc010381842025-1-2025-07-14",
+   "sha256": "836662495140adad1a5456efa0247991440723e727b92f80445be0738b26481e",
+   "kind": "TORN",
+   "pages": [1, 2, 3, 4]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-7485-2025-phhc011132362024-1-2025-04-24",
+   "sha256": "fefa4ebc7b1bf62aca6b421323ed692e24bd894a5faa53304cf17c3037cb6b8f",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-8850-2025-phhc010465552025-1-2025-07-07",
+   "sha256": "f99fd974b3624dc0d0070f49b6b885229ec498200d55ec0bedacb3271154f2b7",
+   "kind": "TORN",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-9955-2025-phhc011664152024-1-2025-05-22",
+   "sha256": "7eca2915f90dc37475d76897177bd036bdbf4b7c1d84a6260c9ab8d918adaa21",
+   "kind": "TORN",
+   "pages": [1, 2, 3]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-9960-2025-phhc010532852025-1-2025-08-28",
+   "sha256": "598c13a8511d1fc7a2042e368aed533b46f02c2439f8877baf5af680f14b403e",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-10145-2026-phhc010551332026-1-2026-04-06",
+   "sha256": "8856abbd97572cc9b2d5694fb0eb1875eb89bce7f8df746ac835f37c4326ae52",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-11021-2026-phhc010551682026-1-2026-04-10",
+   "sha256": "9da05d5ec12aa6fbd940f67d76208ecafc2424563fcba67ce2adb7bb0d91a7fc",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-11800-2026-phhc010628192026-1-2026-04-20",
+   "sha256": "8587abf6ea04e2c0a50ccee291ef207c02d4b0071dcf34c864d2ceaf6b1cd672",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-12552-2026-phhc010496692026-1-2026-04-24",
+   "sha256": "4a881d2055d156ea9a3f42361b29ca23689b5e5b6fce467c0c222c02a13b238a",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-12563-2026-phhc010644552026-1-2026-04-24",
+   "sha256": "7bd8dbe4e740589156b21c975863f53c9c77b301e03a81f1c32b60d74f110431",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-20443-2026-phhc010995312026-1-2026-07-09",
+   "sha256": "e0db2c085a26a2b5de52dff1a52d96d71b988a28927bd817202375864a527510",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-22021-2026-phhc011164552026-1-2026-07-20",
+   "sha256": "80f0bc3df696579bbc74afbf32d3c557d898b5302df2cfe6f8ba12a03d5bfcf8",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-22057-2026-phhc011179992026-1-2026-07-20",
+   "sha256": "17958f0c3830ec929205cffb50cf16d77196d4ee21e60280a486cf171ddf8968",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-24493-2026-phhc011270842026-1-2026-08-12",
+   "sha256": "4b71a13f7a370121a63bf0edf5a3ede2af2aa2f72bab18160fd0bdc72d92eaa8",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-28426-2026-phhc011400442026-1-2026-09-03",
+   "sha256": "c6b1c8faaf3b91dd91339c292e117c1f9ea4702c12c0853964bb7b568aa92e14",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-28471-2026-phhc011383882026-1-2026-09-03",
+   "sha256": "a3d8f02f6ccddbdfa3613cfcf56c0bb783a766888191b35800986eeaeb147a9e",
+   "kind": "TORN",
+   "pages": [1]
+  },
+  {
+   "doc_id": "c13-g5-exc-0215",
+   "sha256": "a5bf15855022ccea642d41cfd4d0ea7608bdd59f10629444fe55f98839642aef",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  },
+  {
+   "doc_id": "c13-g5-exc-0216",
+   "sha256": "152202c8193b927ac93338a04a226aeb41341d9045d1906b7904ca34cbe8894d",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  },
+  {
+   "doc_id": "c13-g5-exc-0217",
+   "sha256": "2b47d52e0087c214aa97a6489798866d4f2b1a40cda94d6fb34931679b027677",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  },
+  {
+   "doc_id": "c13-g5-exc-0219",
+   "sha256": "ab3091b8e61455d63dc5b5813a611f8f521b46450d6a88cc5c28fa7b71a7f2de",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  },
+  {
+   "doc_id": "c13-g5-exc-0225",
+   "sha256": "d3caba502c44dbd77884f47c8e118d1f749e957a06b7a10151afc68452805bcc",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4]
+  },
+  {
+   "doc_id": "c13-g5-exc-0227",
+   "sha256": "566e2296bf6be6ed8f260cd88460009ece2e426d4e5bb45f166916b678dc5c9e",
+   "kind": "UNREADABLE",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "c13-g5-exc-0228",
+   "sha256": "fc5513b5284169ed27809cc47efb8e41604cece0580415c7a37f8f0614059cd4",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5]
+  },
+  {
+   "doc_id": "c13-g5-exc-0229",
+   "sha256": "bafb3538d15ad52fe1da8dff167b77e164217bd9ef037ef1b54b349add4edb24",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3]
+  },
+  {
+   "doc_id": "c13-g5-exc-0231",
+   "sha256": "a7bc0c03d30bc8a6d248c74083f7a31fa13efd3cfb8e5f8476821ebc01239807",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4]
+  },
+  {
+   "doc_id": "c13-g5-exc-0233",
+   "sha256": "2f568cb5c7bbdb24520c89a61cf32963d8ccfb0e6b762523c6ad2382d514ae2f",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "c13-g5-exc-0234",
+   "sha256": "6877c5b7be0d490849ed93e2297497c6659415e1289078f1fb816cb330deed38",
+   "kind": "UNREADABLE",
+   "pages": [1, 2]
+  },
+  {
+   "doc_id": "c13-g5-exc-1303",
+   "sha256": "455d61f6d964eccfeb50eb337608f444e6fe131eda81e0d8fb8213a6267530c8",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "c13-g5-exc-1310",
+   "sha256": "8596e763d8cfc33e6339d9f69341798be3518275b4a50d5af6f940b44eb539fe",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "c13-g5-exc-1697",
+   "sha256": "f2f74f4af8a131377a77108103d98a13a881c8c295547cfac9a7449e1673f940",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4]
+  },
+  {
+   "doc_id": "hc-delhi-2008-w-p-c-936-2008-dlhc010198032008-1-2008-11-20",
+   "sha256": "90a7bf5a8a299629eefc02a930eddebfb033492f84317813e875c8b2e946fa84",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-delhi-2008-w-p-c-937-2008-dlhc010198602008-1-2008-11-20",
+   "sha256": "664ecaf6191a61046925e3619e88ea284cf4d2dae156d955b439eaaf87b0de28",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-delhi-2026-w-p-c-16100-2024-dlhc010818942024-1-2026-01-08",
+   "sha256": "8b73c343d520e99b3f234e0f5189a01bd612d15fd244864476c386a7c4941de9",
+   "kind": "UNREADABLE",
+   "pages": [14]
+  },
+  {
+   "doc_id": "hc-jkl-2012-lpasw-386-2001-jkhc020003592001-1-2012-07-25",
+   "sha256": "6ec95ad595f52d84b4ec826ddd287f8090b97f1915e829d4a4f08a9a2780f7fe",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2023-cwp-22306-2023-phhc011239402023-1-2023-10-05",
+   "sha256": "b80cf93698cdae7d83c659adf79dbc48d8ec362d431667757248d26c87a9d55f",
+   "kind": "UNREADABLE",
+   "pages": [2]
+  },
+  {
+   "doc_id": "hc-ph-2023-cwp-24604-2023-phhc011332262023-1-2023-11-30",
+   "sha256": "dc4c244168d7ca9dd3a943d26d8762661bb9f6ee52fc17ed6eb0d996b813337e",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4]
+  },
+  {
+   "doc_id": "hc-ph-2023-cwp-3118-2023-phhc010194042023-1-2023-10-03",
+   "sha256": "bdcc30e45cea292770eadf30ebe4034ab0bb6fbd5baf7b102b0a97ae73ab2122",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 5, 6, 7, 8, 9, 14, 16, 17, 19, 20, 22]
+  },
+  {
+   "doc_id": "hc-ph-2024-cwp-17048-2018-phhc010877112018-1-2024-03-13",
+   "sha256": "aed3032556122f4fee69a1f48812a3bede344c50644c3af1845e4b5db5af9122",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 14, 15, 16, 18, 19, 20, 21, 22, 23]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-15171-2024-phhc010846032024-1-2025-11-10",
+   "sha256": "62f9da3fe0868e344d0acd500d8e534fb7f65ea48aee4803fec0eacc507d80fc",
+   "kind": "UNREADABLE",
+   "pages": [5]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-15527-2024-phhc010862452024-1-2025-11-12",
+   "sha256": "6b5c8fcfb16ec9124d998f4f4c385f15ddfe3d19e8a246777eaaffeb3b35311f",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-15903-2024-phhc010882702024-1-2025-11-12",
+   "sha256": "18fccbd9afb2c579406f6f1be035fc054fc8ff3a052aa00e04e257a23c82f78a",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-16667-2024-phhc010920332024-1-2025-10-16",
+   "sha256": "eb2408e8c692040c37a8b01b82de3646c322abf33db59717b73cef2372c6b504",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 7]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-16896-2024-phhc010919592024-1-2025-11-13",
+   "sha256": "ac5198cb6ebb87adbd3e469525bc38b616ac74bae2fced168e67c33c2aa92620",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-16948-2024-phhc010922952024-1-2025-10-16",
+   "sha256": "235d7201fb6fa8ea28f62ef8bd2791558daf458188373c3641e0fec444019821",
+   "kind": "UNREADABLE",
+   "pages": [1, 3, 5]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-18786-2024-phhc011014382024-1-2025-11-13",
+   "sha256": "68bc2733c366e98c38fe4b8c5c760c4626194f411cef837b43eadc2793a81a81",
+   "kind": "UNREADABLE",
+   "pages": [2]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-23261-2024-phhc011206712024-1-2025-12-02",
+   "sha256": "88c750da65ca8f1ecb9529cee3be2c63661427832235ac234d6e35daf3a5021a",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-24658-2024-phhc011293932024-1-2025-10-16",
+   "sha256": "4021dc0fe8cc462defee52ff4b1315ea3ae40634de619797bfb9094efde9647b",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-24753-2024-phhc011258972024-1-2025-11-12",
+   "sha256": "ad22769fd672b8bc8459084d76ee12d70dd76fff7c9cad6fd5610b711eb37e67",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-24838-2024-phhc011288052024-1-2025-11-12",
+   "sha256": "39984d513ee161c2068c9f362a124ba8704dcf1e30564a7d084e5cb2be03fe4a",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-25511-2024-phhc011337872024-1-2025-11-18",
+   "sha256": "71544dbca547c2ebdaf33df26ca1392f348c96f3af8ce4ed341ba7a9c2a33ac5",
+   "kind": "UNREADABLE",
+   "pages": [1, 3, 4]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-25696-2024-phhc011290192024-1-2025-11-18",
+   "sha256": "94d6c1bd9147b1db3186e3a2e7f338f82263c0013bf282de9220ba4de708a758",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-26039-2024-phhc011355802024-1-2025-11-12",
+   "sha256": "7306495d4e03eea26875c5d4dedc81d34c99ff849757dd959f6eafdd7505e8a0",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-29471-2025-phhc011590192025-1-2025-11-10",
+   "sha256": "f5e8ff9f91ab570c6e2ecd68370af0e96347f92ff12d48c125b1bd137ce4c591",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-30306-2024-phhc011548852024-1-2025-11-12",
+   "sha256": "51e2d731dcd264e689d4cd0f8480fd0786581a62d324b567510d1a4ebce85b6c",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-30451-2024-phhc011549232024-1-2025-12-02",
+   "sha256": "10352f076bb51ee342321edba057579b873654fcd5384f9f9721e40e03b4d445",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-31879-2024-phhc011647202024-1-2025-01-18",
+   "sha256": "76fc09ccabba26af561cb8d53d88bb3b57fa30faefda014bd0d90dd50fb7cf0c",
+   "kind": "UNREADABLE",
+   "pages": [1, 3, 4, 8, 10, 11, 12, 13]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-32574-2024-phhc011673872024-1-2025-11-18",
+   "sha256": "62a9b1b3221e31df63e2d362bf3158f21d1f55720951c2fae92b6d898cbd526d",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-34903-2024-phhc011807992024-1-2025-01-07",
+   "sha256": "79052cafe8ae3498ec7f29c7f6e9e439a030751bc67bc88a80a032536300ca36",
+   "kind": "UNREADABLE",
+   "pages": [4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-34948-2024-phhc011808112024-1-2025-01-07",
+   "sha256": "17dcabbf10aac7c2aea3903d5cc781679b6ca7cf8517164859adf60db013e2ee",
+   "kind": "UNREADABLE",
+   "pages": [5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-36816-2025-phhc011973322025-1-2025-12-22",
+   "sha256": "8cde99be4eb0237640ed1f3161776db1acb05b4f78a25e3117f507b2c762a726",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-36844-2025-phhc011994022025-1-2025-12-22",
+   "sha256": "8e6794854e8cbbc3edfa4d93bdc39b131a36c3bc191c1a6c122363b51cea2c4b",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-37488-2025-phhc012005472025-1-2025-12-19",
+   "sha256": "b8d58c1ad94db0df6b540f3bcb238dcd5cfa22a4e6f0e11faf5fccf2b4b2fca8",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-37712-2025-phhc011987742025-1-2025-12-19",
+   "sha256": "92699de472ef5403880e1970935c1b88f41d4cd5349f05bbed2e309c36359f6f",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  },
+  {
+   "doc_id": "hc-ph-2025-cwp-4718-2020-phhc010231612020-1-2025-10-23",
+   "sha256": "d4effe7aca4db86a070a135ede3090c935031ead3289149a83f76dcb5cabb406",
+   "kind": "UNREADABLE",
+   "pages": [4, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-1856-2025-phhc010103622025-1-2026-02-05",
+   "sha256": "2555e4f17b25c799cd34a61f50d272ed2cbb632954d1035245460f6778a40b09",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-24333-2026-phhc011276512026-1-2026-08-06",
+   "sha256": "e57c41b45abd653b42a394e3f9d35b3ba9d164a034a5aea8d55b0bc178ed5208",
+   "kind": "UNREADABLE",
+   "pages": [7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-26486-2026-phhc011374862026-1-2026-08-20",
+   "sha256": "1ee59934ab62c337d8acae5a934840eafee11867a1ea0d988745733828a23aeb",
+   "kind": "UNREADABLE",
+   "pages": [6]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-26587-2026-phhc011379472026-1-2026-08-20",
+   "sha256": "463eadecd09b4f4625bd3a7aa7f711c4ebb6574b84a190ed583a081ce4ed126a",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-26757-2026-phhc011398802026-1-2026-08-21",
+   "sha256": "30089e9e42a17b67e6a5afd0540d52d36fc29b78175c98222132fe3162bba997",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 6, 8, 9]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-32991-2025-phhc011784462025-1-2026-05-19",
+   "sha256": "b9d71c4d8a4e2496b68c2585eaa418d9fb80f434b11d5f124bc5fc00549a3b08",
+   "kind": "UNREADABLE",
+   "pages": [5]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-38732-2025-phhc012094102025-1-2026-03-17",
+   "sha256": "a3df6d0d70879879415917cbc1e5298476f099199976de1d7023f930386e28ee",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-5412-2025-phhc010252232025-1-2026-05-19",
+   "sha256": "100c5637148e5aa0a8eba8f254b5a181ac369614ac34d3948d3ed190c339ddd0",
+   "kind": "UNREADABLE",
+   "pages": [1]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-6663-2026-phhc010363212026-1-2026-03-06",
+   "sha256": "1d21750063fb44d20cfb2499b766ff2c5955061abc8a9694a702d49725c1c2ad",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-6673-2026-phhc010359642026-1-2026-03-06",
+   "sha256": "065bcc86efd3ed7279e5ddbd5b0d83d45d825bf6011c3ae5ed6abd439e7d849e",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-7666-2026-phhc010400682026-1-2026-03-13",
+   "sha256": "12eb6684713fa523587528a7ad2687a2abe234952be7ccf29750a6c47736ed31",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-7667-2026-phhc010402362026-1-2026-03-13",
+   "sha256": "ad7d49517bb261f6b8e79bd8ebb1124cdebd890b3416dd5c7d94d98bbd62e4c3",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-7671-2026-phhc010363402026-1-2026-03-13",
+   "sha256": "5630f427bc2fe73d202782816b20d5cd1c7be2f7f6db75251d68b25c55b3af67",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-7682-2026-phhc010377162026-1-2026-03-13",
+   "sha256": "2a24687bef85a3c7b103c776dc6e658de5a6297bb7bb9015e8854794cc9d0cde",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-7683-2026-phhc010401632026-1-2026-03-13",
+   "sha256": "8a821a47f17b144dcd698e5a38cbc8376283a4ecfa3017102a52dfcd9d7c4190",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-7684-2026-phhc010402462026-1-2026-03-13",
+   "sha256": "d3a9f6b374f58cb9586ee47fe4fe6fdafc7e3420d057ad14829b3f44fc24da61",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-7685-2026-phhc010400932026-1-2026-03-13",
+   "sha256": "83828816c38b5aaa1b55cddf01e7bfe19440ed55099bfebaf6888ec30de2aef4",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-7697-2026-phhc010401002026-1-2026-03-13",
+   "sha256": "dc95ee2b61d9e9e0b5cc102270d83ed19414cc77a5235f3b55d859ad1039f443",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-7698-2026-phhc010401082026-1-2026-03-13",
+   "sha256": "4369fdf64c3a1d9847d93304eda7fbbf74040d8acc6eaa43f7f87fdeb131b4de",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6, 7]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-8752-2026-phhc010460142026-1-2026-03-23",
+   "sha256": "8f7c781ff91faf8bd0b790643a878a58fad313daf13c5fbaadc12891686047fe",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2026-cwp-9068-2026-phhc010413262026-1-2026-03-25",
+   "sha256": "533095efb39bba8afd83d3c8e5d5832d4812fdd4e8cf61fdfbf9bb1e8de70846",
+   "kind": "UNREADABLE",
+   "pages": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "doc_id": "hc-ph-2026-rsa-5152-2010-phhc011063922010-1-2026-05-15",
+   "sha256": "d6366e76979b916a5fc52c1020fb78be818d03e7b8de04ae8689dce89c0caa8f",
+   "kind": "UNREADABLE",
+   "pages": [1, 2]
+  }
+ ]
+}
