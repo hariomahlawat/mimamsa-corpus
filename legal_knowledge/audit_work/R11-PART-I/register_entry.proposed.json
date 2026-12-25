@@ -1,0 +1,22 @@
+{
+ "doc_id": "ca01-cda-army-pension-part-i",
+ "sha256": "82717d4e0f5137efdb6a3ff6ddea82a2afdbb14ca0fb61b9c3bd64f2a7a1cf76",
+ "bytes": 750383,
+ "page_count": 145,
+ "qualification_class": "B_BOOK_EXAMINED",
+ "f2_class_required": "COMPLETE_TAIL",
+ "evidence_row_sha256": "26320eedcfed27e5c09c55bc41c721466d879b34203d0e8bc3473348893b6587",
+ "examination": {
+  "record": "legal_knowledge/audit_work/R11-PART-I/PART_I_COMPLETENESS_FINAL.md",
+  "record_sha256": "5bceedf54a7119b5f378b763ba0931d5c5239cc65e478dd2e5a215f8df4b5037",
+  "examiner": "Fable (independent AI reviewer)",
+  "finding": "Complete by manual examination of this copy: title pages, contents, regulations 1 to 196, Appendices I to X, the explanatory memo and the closing correction register are present in order on printed pages 1 to 135. Not shown: whether further blank forms followed the last page.",
+  "limits": [
+   "Complete does not mean in force, unamended or applicable. The book states orders up to 30 June 2008.",
+   "Appendix IV prints no rules: it says that the Entitlement Rules of 1982 are under revision and not published. Not to be cited for the text of the Entitlement Rules.",
+   "The file's internal title says \"Final Draft\"; it is the file the department publishes.",
+   "Printed pages 116 to 135 (memo and register) are explanation and forms, not regulations."
+  ],
+  "human_review": null
+ }
+}

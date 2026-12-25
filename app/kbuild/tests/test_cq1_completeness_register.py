@@ -286,6 +286,66 @@ def test_tampered_register_refuses_at_s0_and_s1(tmp_path, mirror, monkeypatch):
     assert exc.value.code == "BUILD_PIN_MISMATCH" and exc.value.stage == "S1"
 
 
+# ------------------------------------------------------------------------------------------------ one examined copy
+
+def _examined(doc_id: str, sha: str, nbytes: int, pages: int) -> dict:
+    return {**_entry(doc_id, sha, nbytes, pages, cr.EXAMINED),
+            "examination": {"record": "docs/x.md", "record_sha256": "d" * 64, "examiner": "a reader", "finding": "all there",
+                            "limits": ["not in force"], "human_review": None}}
+
+
+def test_an_examined_copy_is_established_alone_and_keeps_its_examination(corpus):
+    did, sha, n, pages = corpus["m"]["ok"]
+    entry = _examined(did, sha, n, pages)
+    out, rep = _convert(corpus["files"], corpus["ids"], _est([entry]))
+    _unchanged_except(corpus["base"][0], out, {did})
+    assert _docs(out)[did]["source_copy"]["completeness"] == "COMPLETE"
+    assert [x["examination"] for x in rep["completeness_established"]] == [entry["examination"]]
+
+
+@pytest.mark.parametrize("field,delta,reason", [(1, "f" * 64, "SHA256_DIFFERS"), (2, 1, "BYTES_DIFFER"), (3, 1, "PAGE_COUNT_DIFFERS")])
+def test_an_examination_does_not_reach_another_copy(corpus, field, delta, reason):
+    m = list(corpus["m"]["ok"])
+    m[field] = delta if field == 1 else m[field] + delta
+    out, rep = _convert(corpus["files"], corpus["ids"], _est([_examined(*m)]))
+    _unchanged_except(corpus["base"][0], out, set())
+    assert [x["reason"] for x in rep["completeness_register_not_applied"]] == [reason]
+
+
+@pytest.mark.parametrize("mutate", [
+    lambda e: e.pop("examination"),
+    lambda e: e.update(qualification_class=CLASS),                 # an examination under another class
+    lambda e: e.update(examination=None),
+    lambda e: e["examination"].pop("limits"),
+    lambda e: e["examination"].pop("human_review"),
+    lambda e: e["examination"].update(limits=[]),
+    lambda e: e["examination"].update(limits="none"),
+    lambda e: e["examination"].update(examiner=" "),
+    lambda e: e["examination"].update(finding=""),
+    lambda e: e["examination"].update(record_sha256="x"),
+    lambda e: e["examination"].update(human_review=False),
+    lambda e: e["examination"].update(doc_type="regulations"),     # no room for a rule about a kind of document
+])
+def test_an_examined_entry_without_its_full_record_refuses(mutate):
+    entry = _examined("doc-a", "a" * 64, 10, 1)
+    assert cr.issues(_reg([entry])) == []
+    mutate(entry)
+    assert cr.issues(_reg([entry])) != []
+
+
+def test_the_proposed_part_i_entry_is_well_formed_and_not_in_force():
+    folder = REPO / "legal_knowledge" / "audit_work" / "R11-PART-I"
+    entry = json.loads((folder / "register_entry.proposed.json").read_text(encoding="utf-8"))
+    assert cr.issues(_reg([entry])) == []
+    record = (REPO / entry["examination"]["record"]).read_bytes()
+    assert hashlib.sha256(record).hexdigest() == entry["examination"]["record_sha256"]
+    assert entry["examination"]["finding"] in record.decode() and entry["sha256"] in record.decode()
+    assert entry["examination"]["human_review"] is None
+    row = (folder / "evidence_row.jsonl").read_bytes().rstrip(b"\n")
+    assert hashlib.sha256(row).hexdigest() == entry["evidence_row_sha256"]
+    assert entry["doc_id"] not in {e["doc_id"] for e in cr.parse(REGISTER.read_bytes()).entries}   # until Codex accepts it and a new library pins it
+
+
 # ------------------------------------------------------------------------------------------------ committed inputs
 
 def test_committed_register():
