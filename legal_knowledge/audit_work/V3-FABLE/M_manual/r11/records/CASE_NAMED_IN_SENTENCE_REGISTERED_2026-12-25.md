@@ -77,3 +77,10 @@ Fresh sets, written after the code was fixed: 20 questions (SHA-256 0c53430914ce
 Codex found a wrong match: a longer name at the start of a question, or in small letters, was taken for a held case whose name is a part of it. A wrong case shown as the named one is worse than none, so this repair is allowed. It can only take a match away. Replies changed for this reason are counted separately; mark 2 and marks a and d hold for them all the same.
 - **Mark e (new):** 10 fresh questions in small letters, with ordinary words before the name: the named judgment is shown in at least 7, and none that r6 shows is lost.
 - **Mark f (new):** 6 fresh names that are longer than a held name and contain it: in none does the reply say that the question names that held judgment.
+
+## Third version (PR 232, abec7a93), 25 December 2026: one condition open
+New sets, sealed before asking: 8 names with service numbers (SHA-256 4e3bf0b83c10b7235cd373b40a8d7f6881da3788b2247ecebdd9e3de0846d1a0), 10 questions in small letters (3a74c1639be17160aba06331d3df49a81e327cc40c98bc8d6f34f5c80efcebd2), 6 longer names (c246c180bf4e557c54a22ef7f155d1e59a0c3cc959cc56704c9d6226404ac808).
+- **First 24 questions:** named judgment first in 21; 20 of 21 with both parties; the lost judgment is back, so **mark 2 is met**; useful passage in 16.
+- **All replies compared with the second version:** 23 of 24, 20 of 20, 20 of 20 and 10 of 10 the same; the one that differs is the repaired one. The 80, 18 and 48: the same as in r6.
+- **Mark e, small letters:** shown in 8 of 10; comparison with r6 still to be made. **Mark f, longer names:** no wrong claim in 6.
+- **8 names with service numbers:** 7 shown. **One is neither shown nor counted, so this condition is not met.** Its record reads number, single letter "A", "EX HAV SH", name. The reply calls another judgment with the parties in the other order the named one, and does not say that a second exists.
