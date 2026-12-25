@@ -115,3 +115,17 @@ The owner decides before it enters an evaluation build, and on the AI-written se
 ### Mark 3 made exact (25 December 2026, after the engineer fixed the date rule in writing, before any code)
 The 40 sentences were sorted by their dates only; what must be shown for each was not written down. The engineer's rule raised a right point of law: an event before 1 July 2024 alone does not settle the procedure, because the case may have begun later. **The mirror case is as real:** a late step alone (summons, hearing, trial, appeal) on or after that day does not settle it either, because the matter may have been pending before.
 So each sentence now has its side (sealed, file sha256 8e7772b1f0f57a5a...): 18 must show both for mixed, missing or continuing dates and 2 because only the event or only a late step is dated; 5 must show the old side alone, 4 the new side alone; in 11 the words leave it open whether the step began the case, and there the side of the date or both is right, never the other side alone. A program that always shows both would reach 31 and fail. This is a change of the key, made before any output existed; the mark of 38 of 40 stays.
+
+## Third idea: result (25 December 2026, commit 1ab3f0d9, library exp18g, CL1 used once)
+| Mark | Needed | Found | |
+| --- | --- | --- | --- |
+| 1 reached when opened | 16 of 47; A 5, B 4, C 3 | 14; A 8, B 4, C 2 | not met by the search |
+| 2 questions with a right section | 12 of 30 | 13 | met |
+| 3 side by date | 38 of 40, never one side where both are due | 37; one such case | **not met** |
+| 4 pairs | none wrong | 2 wrong, 2 wrongly "new", 2 wrongly without counterpart, of 43 different places shown | **not met** |
+| 5 useless places, 6 answer unchanged, 8 opening | | not measured, since the idea has failed | open |
+| 7 words of the panel | | read in the code: all there | met by reading |
+
+On mark 1: four more of the 47 are the clauses on pending matters, which the panel always shows under a fixed heading. The marks did not say whether that counts; the scoring script, written before the run, kept it apart. Counted, it would be 18 and C would pass. **The result does not hang on it: marks 3 and 4 fail.**
+On mark 3: two of the three misses show both sides where one was enough (harmless); one shows the new side alone for a night that runs over the change of law (not harmless).
+**The third idea is closed as built. No variant is tried on CL1, which is now used.** A new try needs new questions and dated sentences.
