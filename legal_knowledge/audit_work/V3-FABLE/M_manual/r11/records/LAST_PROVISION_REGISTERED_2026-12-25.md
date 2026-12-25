@@ -55,3 +55,13 @@ Eight documents, 53 entries. Pages: complete, in order, none left over behind th
 
 ## The 12 fresh annexure questions for mark 6 (sealed 25 December 2026, before either version was asked)
 Written by an AI writer from the annexure texts alone: 1946 instructions 3, emergency 2, classification 4, cadets 3. File sha256 8342ca0a. Read by the reviewer: each fits its pages. Two of them rest on sheet 2 of the classification, which only the 2023 scan holds. **Count:** a needed page is shown when a passage holds a run of 60 letters printed on it, in either set of Rules; a question is reached with at least one. The new version must reach at least as many questions as the old, in the main list and in all. If it reaches fewer, the annexures need entries of their own in the search by meaning before a build.
+
+## Served on exp18h with PRs 216, 219, 220 (f307299d) and vectors 889d65fa (25 December 2026, asked by the reviewer)
+| Mark | Result |
+| --- | --- |
+| 3 cut matter opens, found by words, nowhere under the rule's number | met in what was tried: eight provision pages end rightly, eight pages of cut matter open with their own line; word search finds sheet 2, the cadet allowance and a Navy form on their pages; in 92 answers one item comes from the cut matter, with its annexure line and no rule number. Exports and print not tried |
+| 5 the 80 used questions | **not met: 50 of 51 anywhere, 47 of 48 in the main list.** One paragraph of the Regulations, volume 1, on discharge certificates is lost. 14 questions differ from round 3, 80 of 80 packs. Asked twice more: the same answer. So it is no chance of timing |
+| 6 annexure questions | **1 of 12 reached** by the new version. The old version has not been asked yet. Whatever it gives, 1 of 12 is too little for matter an officer may need |
+
+**Likely cause of the loss, not proved:** the passage that carried the start of rule 14 (page 7 of the 2008 Rules) left the answers of three of the pension questions. The old rule 14 held 30,000 letters on disability and matched almost any such question; cut to its own 867 letters it no longer does. That is the repair working. The lost paragraph is another matter: nothing in it changed, so its place must have moved with the ranking of the others.
+**The mark is not relaxed.** The cause is to be found first. If no honest repair exists, the owner decides, with both sides shown.
