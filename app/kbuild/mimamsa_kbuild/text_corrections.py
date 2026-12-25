@@ -119,6 +119,20 @@ class CorrectionRegister:
                 "not_applied": len(refused), "not_live": self.not_live}
 
 
+# the register names a copy, page or text this build does not have: the page would silently keep its old reading
+MISPINNED = ("SOURCE_COPY_DIFFERS", "NO_SUCH_PAGE", "ORIGINAL_TEXT_DIFFERS")
+
+
+def require_applied(report: dict, stage: str) -> None:
+    """Refuse a build in which a registered correction does not fit the page it names (66 pages of the held letters kept
+    their scanner text unnoticed). A copy that needs a new admission first is a different matter and stays reported only."""
+    bad = [x for x in report.get("text_corrections_not_applied", []) if x["reason"] in MISPINNED]
+    if bad:
+        docs = sorted({x["doc_id"] for x in bad})
+        raise BuildRefused("BUILD_CORRECTION_NOT_APPLIED", f"{len(bad)} registered page corrections of {len(docs)} documents do not fit the text "
+                f"of this build (first: {bad[0]['doc_id']} page {bad[0]['page']}, {bad[0]['reason']})", stage)
+
+
 def issues(reg) -> list[str]:
     if not isinstance(reg, dict) or reg.get("record_kind") != RECORD_KIND or reg.get("format") != FORMAT:
         return [f"not a {FORMAT} register"]

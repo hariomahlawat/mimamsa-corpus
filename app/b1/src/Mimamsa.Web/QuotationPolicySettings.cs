@@ -26,7 +26,7 @@ public static class QuotationPolicySettings
     public static void ApplyTo(QuotationPolicy? policy, GenerationStore g, Action<string> log)
     {
         if (policy is null) return;
-        var o = policy.Apply(g.Documents);
+        var o = policy.Apply(g.Documents, evaluation: true);   // Load refuses with activation enabled
         log($"quotation policy {policy.Sha256[..12]} on generation {g.GenerationId}: {o.Authorised} copies quoted with completeness not verified, " +
             $"{o.Restricted} pages restricted, {o.PassagesRestricted} passages withheld, {o.NotApplied.Count} entries not applied");
         foreach (var n in o.NotApplied.Take(20)) log("  not applied: " + n);

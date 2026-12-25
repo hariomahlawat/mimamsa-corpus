@@ -128,6 +128,16 @@ public class ProvisionRemainderTests
     [InlineData("19. \n(a) A register is kept by the clerk of the board.\n", true)]
     public void AnAmendmentFootnoteIsNotAMissedProvision(string line, bool missed) => Found(line, missed ? 1 : null, "19");
     [Fact] public void ALetteredNumberIsNotThePlainOne() { Found("19A. \n(a) A register is kept by the clerk of the board.\n", null, "19"); Found("19A. \n(a) A register is kept by the clerk of the board.\n", 1, "19a"); }
+    [Fact] public void ADashReadForTheFullStopOpensTheNextProvision() => Found("19- Records of the board. The clerk keeps them.\n", 1, "19");
+    [Fact] public void AHeadingAfterSeveralMissingNumbersEndsTheProvision()
+    {
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board.\n\n21. Records. \u2014The clerk keeps them.\n\n22. Orders.\u2014An order is signed.\n");
+        var seg = ProvisionSegmenter.Segment(d);
+        if (seg.Provisions.Any(x => x.Number == "21")) return;      // the split found it itself
+        var own = ProvisionRemainder.OnItsPage(d, Unit("18"))!.Value;
+        Assert.EndsWith("to the board.", d.Pages[1].Text[own.Start..own.End].TrimEnd());
+        Assert.Equal(1, ProvisionRemainder.PageOfMissed(d, "21"));
+    }
     static void Found(string line, int? page, string number)
     {
         var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board. " + Later + "\n" + line + "\n20. Orders.\u2014An order is signed.\n");
@@ -144,6 +154,8 @@ public class ProvisionRemainderTests
         Assert.False(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("to the board")));
         Assert.True(ProvisionRemainder.PastMissedHeading(d, u, 1, text.IndexOf("a register")));
         Assert.StartsWith("Number 19 (page 1) was not separated", ProvisionRemainder.MissedNotice(d, u));
+        var own = ProvisionRemainder.OnItsPage(d, u)!.Value;      // named by its number: quoted up to the heading passed over
+        Assert.StartsWith("18. Appeals.", text[own.Start..own.End]); Assert.EndsWith("to the board.", text[own.Start..own.End].TrimEnd()); Assert.False(own.GoesOn);
         Assert.Null(ProvisionRemainder.MissedNotice(d, Unit("17")));
         Assert.Equal(1, ProvisionRemainder.PageOfMissed(d, "19")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "18")); Assert.Null(ProvisionRemainder.PageOfMissed(d, "99"));
         var twenty = Unit("20");
