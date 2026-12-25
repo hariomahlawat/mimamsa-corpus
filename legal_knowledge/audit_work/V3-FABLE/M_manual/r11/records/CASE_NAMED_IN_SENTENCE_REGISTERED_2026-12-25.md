@@ -112,3 +112,12 @@ New sets, sealed before asking: 8 names with service numbers (SHA-256 4e3bf0b83c
 - **Test of the repaired version:** all sets again, no reply may change except for these two reasons; the 8 names above all shown or counted; 6 fresh names of common words, at least 5 shown or counted, none claimed for another man; and 4 fresh names of common words that are not held, no claim in any.
 
 **Comparison of the fresh sets with r6 (25 December 2026, r6 program with the 522 damaged pages closed):** names with numbers or titles: 6 of 8 shown against 2; "and" or "& Ors.": 5 of 6 against 1; none lost, no law passage lost, none longer by more than one. **Mark g is met.** Open: the one name of common words, and the wrong claim.
+
+## Fifth version (PR 232, e23a548c), 25 December 2026: all marks met
+New sets, sealed before asking: 6 names of common words (SHA-256 87d27afdaa1635fcde0d00cb6f339309ccbf185d5d3b0de53f52057956877466), 4 such names not held (0fd170ebb0ee84ddf512ea1a23d0ca45b95c6efbad58bd077b905ac6c7b77a08).
+- **Common names:** 6 of 6 shown, none claimed for another man; names not held: no claim in 4.
+- **The 8 fresh names with numbers or titles:** 6 shown, 2 counted (Mohan Singh 8, Madan Lal 5), none missing. Hardeep Singh: the right judgment is now named and stands first.
+- **First 24 questions:** 22 shown and first, **21 of the 21 with both parties** (mark 1 asks for 19; r6: 14 of the 24 shown); useful passage in 17. None lost, no law passage lost, none longer by more than one.
+- **All other sets:** the 80, 18 and 48 the same as in r6. Against the fourth version five replies differ, all for the two allowed reasons (R.P. Yadav, R.K. Sharma, Mohan Singh, Hardeep Singh, Pradhan). For R.K. Sharma the passage shown is now the Supreme Court's own view instead of the headnote reporting the High Court's.
+- **Weakness, no mark:** the number of judgments stated can be too small. For "Union of India v. Ram Kumar" it says 2; the reviewer finds three more recorded with the Government against a Ram Kumar (one with "HFL", one with "HONY CAPT", one with "THNROUGH"). And "Ram Devi" and "Devi Ram" count as the same parties, because the order of the words is not compared. Proposal for later: "at least 2".
+- **The reviewer accepts this head.** Merge only after a clean Codex review of the same head; if the head changes, the difference is looked at first. AI reading, not legal review.
