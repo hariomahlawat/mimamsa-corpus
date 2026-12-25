@@ -15,3 +15,25 @@
 
 **Needed before the run:** Codex's acceptance of the completeness finding.
 **Limits.** Sixteen questions are few and written by the examiner of the book; amounts and rates of 2008 are probably outdated by later orders, so a shown regulation is not yet a right answer. AI reading, not legal review. Evaluation builds only.
+
+## Result, first trial library (exp18p, r6 program), 25 December 2026: not accepted, mark 3 fails
+| Mark | Result |
+| --- | --- |
+| 1. No needed provision of the 80 lost | met: 49 in the main list, 52 anywhere, the same with and without Part I |
+| 2. Length | met: 668 passages and 465,296 letters, the same |
+| 3. Drawn regulation shown in at least 8 of 16 | **failed: 0 of 16.** In 7 answers another regulation of Part I is shown; two of those (Territorial Army; short service officers) do not fit the question at all |
+| 4. Questions of other fields | met: no passage of Part I |
+| 5. Entitlement Rules | met: Appendix IV never shown; the Rules stay wherever they stood |
+| 6. Notice | present in the data of every passage; not yet looked at on the screen |
+| 7. Word for word | 17 quoted pieces: 13 the same; in 4 with wrapped tables every letter is on the page, but in another order. For 3 of the 4 a second reading of the page that keeps its layout gives the same order; page 70 is open |
+| 8. Nothing else quotable | met: records and register differ only in Part I; 189 pages of other documents asked on both, no difference |
+
+- **Of the 48 sentences** two replies differ: one about a widow who married again now shows three passages of Part I in place of two judgment passages and one of the Navy's Regulations; in the other only the notes differ.
+- **Side effect:** in three of the 16 answers a pension letter that may not be quoted drops out of the list of further documents.
+- **Cause of the failure:** quoting is not the obstacle. The program keeps Part I out of the search by single regulation and by meaning (a fixed exception, `OnPagesOnly`). Only the word search over pages reaches it, and for everyday words that brings the wrong page.
+
+## Second test (fixed before any new code)
+- **Allowed:** the exception is lifted, so that the regulations of Part I are searched like those of Part II, by words and by meaning. The meaning data get the new texts added; those of all other provisions stay byte for byte. No rule for single regulations or questions.
+- **Marks:** the same eight, unchanged, on the same questions. The engineering session is told numbers and causes, not the 16 questions.
+- **Before the run:** the split of Part I into regulations is checked by the reviewer: all numbers present, none run together, tables and appendices not part of the last regulation.
+- For mark 7, a piece with a table counts as met if every word is on the page and the notice stands with it; this was agreed as the known limit before the library was built.

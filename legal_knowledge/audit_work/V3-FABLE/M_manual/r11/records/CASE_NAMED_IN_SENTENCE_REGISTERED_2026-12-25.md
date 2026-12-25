@@ -110,3 +110,5 @@ New sets, sealed before asking: 8 names with service numbers (SHA-256 4e3bf0b83c
 - **Allowed:** in a question that names both parties ("X v. Y"), a name of common words is looked up too, but it counts only if it is the whole recorded name of a party, ranks, titles, numbers and endings left out. Nothing changes for a name without "v.".
 - **Allowed:** between two equally inexact matches, the one with the parties in the typed order comes first.
 - **Test of the repaired version:** all sets again, no reply may change except for these two reasons; the 8 names above all shown or counted; 6 fresh names of common words, at least 5 shown or counted, none claimed for another man; and 4 fresh names of common words that are not held, no claim in any.
+
+**Comparison of the fresh sets with r6 (25 December 2026, r6 program with the 522 damaged pages closed):** names with numbers or titles: 6 of 8 shown against 2; "and" or "& Ors.": 5 of 6 against 1; none lost, no law passage lost, none longer by more than one. **Mark g is met.** Open: the one name of common words, and the wrong claim.
