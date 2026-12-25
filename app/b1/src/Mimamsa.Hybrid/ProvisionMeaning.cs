@@ -1,4 +1,4 @@
-// R1.1: finds the provision an everyday question is about by meaning, and the service the question concerns from its context.
+// R1.1: finds the provision an everyday question is about by meaning.
 // Chosen by a controlled experiment (docs/evaluation/R11_SEMANTIC_PROVISION_RETRIEVAL.md): each clause of a provision is
 // embedded with the provision's heading; the Manual's notes to an Army Act section or Army Rule, where the installation holds
 // them, are embedded under the same heading. A provision scores its best text. The Manual text is used to match only: it is
@@ -16,8 +16,6 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
     readonly float[] _vec;
     readonly int[] _owner;
     readonly int _units;
-    readonly float[][][] _service;
-    readonly bool _servicesKnown;
     readonly bool _ownsEmbedder;
     (string Text, float[] Vector) _last = ("", []);
     readonly Lock _gate = new();
@@ -25,8 +23,8 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
     public int Embedded { get; }
     public int Texts => _owner.Length;
 
-    ProvisionMeaning(E5Embedder emb, float[] vec, int[] owner, int units, float[][][] service, string label, int embedded, bool ownsEmbedder)
-    { _emb = emb; _ownsEmbedder = ownsEmbedder; _vec = vec; _owner = owner; _units = units; _service = service; Description = label; Embedded = embedded; _servicesKnown = emb.ModelSha256 == CentredFor; }
+    ProvisionMeaning(E5Embedder emb, float[] vec, int[] owner, int units, string label, int embedded, bool ownsEmbedder)
+    { _emb = emb; _ownsEmbedder = ownsEmbedder; _vec = vec; _owner = owner; _units = units; Description = label; Embedded = embedded; }
 
     /// The texts embedded (Mimamsa.Core.Search.ProvisionTexts, so that a site can recompute their keys without a model).
     public static List<string> Clauses(string heading, string unitText) => ProvisionTexts.Clauses(heading, unitText);
@@ -108,8 +106,7 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
     {
         var vec = new float[(long)keys.Length * emb.Dim];
         for (int i = 0; i < keys.Length; i++) { store.TryGet(keys[i], out var v); Array.Copy(v, 0, vec, (long)i * emb.Dim, emb.Dim); }
-        var service = ServiceScenes.Select(g => emb.Embed(g.Select(t => emb.QueryPrefix + t).ToList(), MaxTokens)).ToArray();
-        return new ProvisionMeaning(emb, vec, owner.ToArray(), units, service, $"{modelLabel} ({emb.Device})", embedded, ownsEmbedder);
+        return new ProvisionMeaning(emb, vec, owner.ToArray(), units, $"{modelLabel} ({emb.Device})", embedded, ownsEmbedder);
     }
 
     float[] Query(string text)
@@ -134,35 +131,8 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
             .OrderByDescending(u => best[u]).ThenBy(u => u).Take(k).Select(u => (u, (double)best[u])).ToList();
     }
 
-    // ---------------------------------------------------------------- service from context
-    /// Everyday scenes of each service. A question nearer to the scenes of one service than to all others, by a margin, concerns
-    /// that service: "our frigate" or "the glider pilot" names neither the Navy nor the Air Force.
-    static readonly (string? Service, string[] Scenes)[] Scenes =
-    [
-        ("navy", ["a sailor serving in a ship of the Navy", "a naval officer commanding a warship at sea", "life on board a naval vessel: crew, deck, captain of the ship", "a naval dockyard, shore establishment or submarine"]),
-        ("airforce", ["an airman serving in a squadron of the Air Force", "an Air Force officer, pilot of a military aircraft", "life at an air force station: hangar, airfield, flying", "an air force wing, flight crew or aircraft technician"]),
-        ("army", ["a soldier serving in a battalion of the Army", "an Army officer commanding an infantry company", "life in an army unit: barracks, regiment, commanding officer", "an army brigade, jawan or junior commissioned officer"]),
-        (null, ["a person serving in the armed forces", "a man under my command", "a service member charged with an offence", "a military trial or punishment"]),
-    ];
-    static IEnumerable<string[]> ServiceScenes => Scenes.Select(s => s.Scenes);
-    /// Mean nearness of ordinary service-neutral questions to each group, measured for one model; with another model no service is inferred.
-    const string CentredFor = "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6";
-    static readonly double[] Centre = [0.3924, 0.4015, 0.4308, 0.5168];
-    public const double ServiceMargin = 0.04;
-
-    /// "navy" or "airforce" (as the index names services) when the question's context shows it; null otherwise (including the Army, which is the default).
-    public string? ServiceOf(string question)
-    {
-        if (!_servicesKnown || string.IsNullOrWhiteSpace(question)) return null;
-        var q = Query(WithAbbreviationsSpelt(question));
-        var near = _service.Select((g, i) => g.Select(v => (double)System.Numerics.Tensors.TensorPrimitives.Dot<float>(q, v)).OrderDescending().Take(2).Average() - Centre[i]).ToArray();
-        int top = Array.IndexOf(near, near.Max());
-        return Scenes[top].Service is "navy" or "airforce" && near[top] - near.Where((_, i) => i != top).Max() >= ServiceMargin ? Scenes[top].Service : null;
-    }
-
     /// General service abbreviations, fixed before the abbreviated development questions were seen (experiment of 17 December 2026).
-    /// Used ONLY to decide the service from context: terse text such as "Hav", "Capt" or "Bde Cdr" otherwise read as another service
-    /// (11 of 90 abbreviated Army questions called Navy or Air Force; 4 with this; the original wording unchanged). Not used for ranking.
+    /// Not used for ranking by meaning, and not to decide a service.
     static readonly Dictionary<string, string> Abbreviations = new(StringComparer.Ordinal)
     {
         ["AWL"] = "absent without leave",
@@ -236,8 +206,6 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
     static readonly (string Key, Regex Pattern)[] AbbreviationPatterns = Abbreviations.Keys.OrderByDescending(k => k.Length)
         .Select(k => (k, new Regex(@"(?<![A-Za-z0-9])" + Regex.Escape(k) + @"(?![A-Za-z0-9])", RegexOptions.CultureInvariant))).ToArray();
 
-    /// The question with the expansions of the abbreviations it uses appended once each, longest abbreviation first (exactly as in
-    /// the experiment): "... (court of inquiry; absent without leave)".
     /// PREREG_VOC (dev only): the expansions of the abbreviations a text uses, longest abbreviation first, once each.
     public static IReadOnlyList<string> AbbreviationsSpelt(string text)
     {
@@ -245,13 +213,6 @@ public sealed partial class ProvisionMeaning : IProvisionMeaning, IDisposable
         foreach (var (k, re) in AbbreviationPatterns)
             if (re.IsMatch(text) && !found.Contains(Abbreviations[k])) found.Add(Abbreviations[k]);
         return found;
-    }
-    public static string WithAbbreviationsSpelt(string question)
-    {
-        var found = new List<string>();
-        foreach (var (k, re) in AbbreviationPatterns)
-            if (re.IsMatch(question) && !found.Contains(Abbreviations[k])) found.Add(Abbreviations[k]);
-        return found.Count == 0 ? question : question + " (" + string.Join("; ", found) + ")";
     }
 
     public void Dispose() { if (_ownsEmbedder) _emb.Dispose(); }

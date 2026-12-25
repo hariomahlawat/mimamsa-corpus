@@ -6,12 +6,11 @@ namespace Mimamsa.Tests;
 /// R1.1: provisions found by meaning (ordering and limits; the model itself is measured offline, see docs/evaluation).
 public class ProvisionMeaningTests
 {
-    sealed class Fake(Func<int, double> score, string? service = null) : IProvisionMeaning
+    sealed class Fake(Func<int, double> score) : IProvisionMeaning
     {
         public int Units; public string Description => "fake";
         public IReadOnlyList<(int Unit, double Score)> TopK(string question, int k, Func<int, bool>? include = null) =>
             Enumerable.Range(0, Units).Where(u => include?.Invoke(u) != false).Select(u => (u, score(u))).OrderByDescending(x => x.Item2).Take(k).ToList();
-        public string? ServiceOf(string question) => service;
     }
     static SearchService With(Fake? fake, Func<string, bool>? hidden = null)
     {
@@ -64,10 +63,20 @@ public class ProvisionMeaningTests
     }
 
     [Theory]
-    [InlineData("the crew of our frigate is angry", "navy")]
-    [InlineData("a sepoy is angry", null)]                          // a service word decides by itself
-    [InlineData("is theft on a ship an offence under the BNS?", null)]   // a criminal code is named
-    public void ContextDecidesTheServiceOnlyWhenNothingElseDoes(string q, string? expected) => Assert.Equal(expected, With(new Fake(_ => 0, "navy")).ContextService(q, false));
+    [InlineData("the crew of our frigate is angry", null)]                 // not guessed from the context: the Army is assumed
+    [InlineData("a captain has been under arrest for a week", null)]
+    [InlineData("a sepoy is angry", null)]                                 // the Army by its rank word; the synthetic library holds no Army Act to take it from
+    [InlineData("a naval officer is angry", "navy")]                      // the service's own name
+    [InlineData("an Air Force officer is angry", "airforce")]
+    [InlineData("an airforce officer is angry", "airforce")]
+    [InlineData("an Army officer is angry", "army")]
+    [InlineData("a naval officer struck an Army officer", null)]           // two are named
+    [InlineData("is theft by a naval officer an offence under the BNS?", null)]   // a criminal code is named
+    public void OnlyWhatTheQuestionStatesDecidesTheService(string q, string? expected)
+    {
+        var s = With(new Fake(_ => 0));
+        Assert.Equal(expected, s.ServiceOfQuestion(q)); Assert.Equal(expected ?? "army", s.QuestionService(q));
+    }
 
     [Fact] public void TheSharedWordsWarningIsNotGivenWhenProvisionsAreFoundByMeaning()
     {
@@ -76,14 +85,22 @@ public class ProvisionMeaningTests
     }
 
     [Theory]
-    [InlineData("What happens to a man who sleeps on guard?", null, true)]
-    [InlineData("What happens to a sepoy who sleeps on guard?", null, false)]
-    [InlineData("What happens to a man of the Navy who sleeps on guard?", null, false)]
-    [InlineData("What happens to a man who sleeps on guard on our frigate?", "navy", false)]
-    [InlineData("What happens to a coast guard man who sleeps on guard?", null, false)]
-    [InlineData("Is theft an offence under the BNS?", null, false)]
-    public void AMissingServiceIsPointedOut(string q, string? context, bool said) =>
-        Assert.Equal(said, With(new Fake(_ => 0, context)).ServiceNotStated(q, ["act-army-1950"]));
+    [InlineData("What happens to a man who sleeps on guard?", true)]
+    [InlineData("What happens to a man who sleeps on guard on our frigate?", true)]
+    [InlineData("What happens to a sepoy who sleeps on guard?", false)]
+    [InlineData("What happens to a man of the Navy who sleeps on guard?", false)]
+    [InlineData("What happens to a naval officer who sleeps on guard?", false)]
+    [InlineData("What happens to a coast guard man who sleeps on guard?", false)]
+    [InlineData("What happens to a man under section 39 of the Army Act?", false)]
+    public void AnAssumedServiceIsPointedOutWhateverIsShown(string q, bool said)
+    {
+        foreach (var s in new[] { With(new Fake(_ => 0)), With(null) }) foreach (var shown in new string[][] { ["act-army-1950"], ["regulations-x"], [] }) Assert.Equal(said, s.ServiceNotStated(q, shown));
+    }
+    [Fact] public void AQuestionAboutACodeIsToldSoOnlyBesideAProvisionOfOneService()
+    {
+        Assert.True(SearchService.SayAssumed(true, [null, "army"])); Assert.False(SearchService.SayAssumed(true, [null])); Assert.True(SearchService.SayAssumed(false, []));
+        Assert.False(With(null).ServiceNotStated("Is theft an offence under the BNS?", []));
+    }
 
     [Theory]
     [InlineData("A Coast Guard sailor refused an order.", "Coast Guard Act, 1978")]
@@ -101,16 +118,11 @@ public class ProvisionMeaningTests
         Assert.Equal(["act#1", "act#3", "rules#2"], SearchService.NotShown(l, new HashSet<(string, string)> { ("act", "2") }, u => u.DocId == "regs").Select(u => u.Id));
     }
 
-    [Fact] public void AbbreviationsAreSpeltOutForTheServiceDecisionOnly()
+    [Fact] public void AbbreviationsAreSpeltOutOnceLongestFirst()
     {
-        Assert.Equal("Hav AWL for 35 days; when is a C of I held? (court of inquiry; absent without leave; havildar)",
-            ProvisionMeaning.WithAbbreviationsSpelt("Hav AWL for 35 days; when is a C of I held?"));
-        Assert.Equal("The ship's captain ordered it.", ProvisionMeaning.WithAbbreviationsSpelt("The ship's captain ordered it."));
-        Assert.Equal("GOC-in-C and GOC (general officer commanding-in-chief; general officer commanding)", ProvisionMeaning.WithAbbreviationsSpelt("GOC-in-C and GOC"));
-        Assert.Equal("CO and CO (commanding officer)", ProvisionMeaning.WithAbbreviationsSpelt("CO and CO"));
-        Assert.Equal("Coy commander", ProvisionMeaning.WithAbbreviationsSpelt("Coy commander")[..13]);
-        // only the service decision uses it: ranking (TopK) embeds the question as written
-        var src = File.ReadAllText(Mimamsa.Tests.Activation.TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Hybrid", "ProvisionMeaning.cs"));
-        Assert.Equal(1, src.Split("WithAbbreviationsSpelt(question)").Length - 1);
+        Assert.Equal(["court of inquiry", "absent without leave", "havildar"], ProvisionMeaning.AbbreviationsSpelt("Hav AWL for 35 days; when is a C of I held?"));
+        Assert.Empty(ProvisionMeaning.AbbreviationsSpelt("The ship's captain ordered it."));
+        Assert.Equal(["general officer commanding-in-chief", "general officer commanding"], ProvisionMeaning.AbbreviationsSpelt("GOC-in-C and GOC"));
+        Assert.Equal(["commanding officer"], ProvisionMeaning.AbbreviationsSpelt("CO and CO"));
     }
 }
