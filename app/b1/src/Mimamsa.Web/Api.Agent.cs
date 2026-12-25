@@ -569,7 +569,7 @@ public static partial class Api
                 LaneNumber = exp.LaneStart > 0 ? p => laneNumbers.GetValueOrDefault(p) : null, RemedyFurther = exp.LaneStart == 2, RemedyLinks = exp.LaneStart == 3, NextPage = exp.NextPage == 1,
                 Support = exp.OwnProvision == 1 && ProvisionsOf(s) is { } spix
                     ? p => laneFound.Count == 0 ? [] : spix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, laneFound.GetValueOrDefault(u.Id)?.Count ?? 0)).ToList() : null,
-                Openings = exp.Opening == 1 && ProvisionsOf(s) is { } opix
+                Openings = exp.Opening == 1 && PagesOf(s) is { } opix
                     ? p => opix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, u.Heading, u.StartPage)).ToList() : null,
                 AskFirst = exp.AskFirst == 1, AskSwap = exp.AskFirst == 2, LaneAppend = exp.LaneAppend == 1, FurtherLanes = exp.Further == 1,
                 ServiceNote = exp.ServiceNote == 1,
