@@ -90,3 +90,11 @@ Test copy with 17,589 texts, vectors 889d65fa…, search by meaning on; 80 of 80
 - **Mark 4 not met:** all 335 numbers open their own regulation, and 16 references from Part II now open Part I. Three still open Part II wrongly: 33 to 86 and 40 to 87 ("Regulation 86 or Regulation 92 of Pension Regulations for the Army, Part-I": the book is printed only after the second number), and 91 to 66 ("Regulation 66 above", meaning Regulation 66 of Part I named just before). The engineer's note that all listed places open Part I is not right for the first two.
 - **Mark 5 met with a wider list:** the new reading corrects other books as well. I read all 63 removed and 73 new links with their printed words: no new wrong link. On the 1,513 pages of the Acts, Rules and Regulations compared before: ten relations added, each true, none lost. Section 193 of the BNSS still opens 64 to 70 of its own book for the Bharatiya Nyaya Sanhita (known to the engineer) and also 4, 6 and 8, which are printed for the Act of 2012 on the protection of children; both are older faults.
 - **Mark 6 open:** text of the pull request.
+
+## Third test, 775dc0cb: all six marks met (25 December 2026)
+- **1:** 80 of 80 the same passages, text and order, all with a pack. **2, 3:** unchanged, met.
+- **4:** all 335 numbers open their own regulation; 33 to 86, 40 to 87 and 91 to 66 open Part I. No reference inside the three books opens a wrong one.
+- **5:** the joined-number rule changes 436 links (187 removed, 249 new) in 49 provisions, nearly all in the criminal codes. Each checked by the reviewer's own script against the printed chain and the book named after it: 436 of 436 agree; the chains were also read. The 1,513 other pages compared before show no lost relation.
+- **6:** the release note stands in the pull request text.
+**Accepted by AI review; no legal review.** Older faults that remain, for a later change: section 397 BNSS (64 to 71) and section 501 BNSS (294, 295) still open their own book for the Bharatiya Nyaya Sanhita, because "or sub-section (1) of" stands inside the list.
+This is not in any evaluation build. The search still uses the old pieces.
