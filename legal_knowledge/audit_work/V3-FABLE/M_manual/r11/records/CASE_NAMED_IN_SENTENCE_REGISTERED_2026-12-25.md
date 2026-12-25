@@ -48,3 +48,8 @@ Asked by the engineering session. The marks above stay as they are.
 - **Also allowed:** one fixed sentence whenever a named judgment is shown: "A judgment also describes other cases. Check on the page which case a passage is about."
 - **Fresh questions:** at least 4 of the 20 name a judgment recorded with "UOI".
 - **Mark d (new):** 20 names typed alone, drawn by the reviewer, 5 of them recorded with "UOI": every judgment that r6 shows is still shown, and at least 4 of the 5 are shown.
+
+## Second addition (25 December 2026, before the final code and before any fresh question is drawn)
+- **Also allowed:** in comparing names, what follows "through", "thr.", "thru" or "th." as a whole word is left out, in recorded names and in questions, also for a name typed alone. Not after a number ("14 th Battalion"), and only if a name is left before it. By the engineering session's count, 472 recorded parties have this form after the Government's name.
+- **Draw:** the fresh questions and the 20 names typed alone name judgments whose first two pages may be quoted; otherwise the test would measure the open question of quotation permissions, not the search. At least 2 of the 20 questions and 2 of the 20 names are recorded with "through" or a short form of it.
+- After this, nothing more is added to this change. A further form of name waits for a later version.
