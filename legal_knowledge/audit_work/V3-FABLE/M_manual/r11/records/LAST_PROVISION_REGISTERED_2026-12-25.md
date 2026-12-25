@@ -87,3 +87,8 @@ All eight corrections are in, read one by one. The page of an annexure leads bac
 4. Steady: with the repair in both, the library before and after the endings gives the same provisions for the 80 questions, except where one of the eight cut texts itself stood in the answer; every other difference is explained one by one.
 5. A test that adds an unrelated provision at the edge of the 30 and shows that the first places do not change.
 The 80 questions are used ones: passing repairs a loss, it does not prove better search. If no repair meets all five, the owner decides on the single loss, with both sides shown.
+
+### Ruling on the repair (25 December 2026)
+The engineer's rule, fixed before the run, chose the factor 2 (126 development questions, 297 needed provisions: 1.1 loses one, 1.25, 1.5 and 2 none, none gains). With 2, section 58 still stands before paragraph 168 (42.7 against 27.86), so mark 2 cannot be met. The engineer stopped there and did not ask the 80. Right.
+**The repair counts as failed.** 1.25 would fit, but both sides know this only from the one answer; the development questions do not tell the factors apart. The reviewer knows the answer too, so a new rule from him today would be no better. No new rule is registered on these questions.
+**The single loss goes to the owner (PD-END-01), with both sides.** The jump at place 30 stays a known weakness; a later repair needs fresh questions.
