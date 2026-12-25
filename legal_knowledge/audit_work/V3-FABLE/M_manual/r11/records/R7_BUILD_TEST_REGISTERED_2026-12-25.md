@@ -1,0 +1,12 @@
+# Evaluation build r7: marks (registered 25 December 2026, before the build exists)
+**Expected content:** release/r1.1 with PR 230 (keyboard use), PR 232 (judgment named in a question, e23a548c, only after a clean Codex review) and the register with 522 damaged judgment pages withheld (8ccc3681); library exp18h, search data 889d65fa and all other settings of r6. Not in it: Part I of the Pension Regulations. The block for court passages only on the owner's yes; it then has its own marks (JUDGMENTS_IN_ANSWERS_REGISTERED), run again on the build.
+
+Tested on the reviewer's own copy with its own database. All marks needed:
+1. **Identity:** commit on release/r1.1; every file agrees with SHA256SUMS; library and search data as in r6, register 8ccc3681; settings differ only in the register and folder names; 17,589 texts loaded.
+2. **Answers:** the 80, the 18 and the 48 as in r6: same passages, text, order and notices. A difference is allowed only where a question names a judgment as "X v. Y" or a withheld page stood in the answer; each one is listed.
+3. **Named judgments:** the first 24 questions, both sets of 20 and the small sets give the replies of e23a548c as tested, except where a page is now withheld. No judgment of another person is presented as the named one without the stated number of judgments with these parties. A named judgment whose pages are withheld is said to be held.
+4. **Withheld pages:** none of the 522 pages can be quoted, by the page check and in any answer of these runs. Quoting on all other pages as in r6 (corrected pages one by one; of the rest a sample of 300).
+5. **Keyboard:** on the screen, an answer's links, buttons and closed blocks can be reached and opened with Tab, Enter and Space, with a visible focus, and nothing traps the focus.
+6. **Use:** start script, sign-in, answer, original page, print, saved work after a restart; written answers off; no call outside the computer. No page of the 17 letters quotable; code pairs 1,284 of 1,284.
+7. **Way back:** r6 starts on the same database, shows the saved work and gives its earlier answers.
+A build that fails a mark is not given to the owner. Not a release, not for production.
