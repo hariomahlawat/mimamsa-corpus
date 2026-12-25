@@ -17,4 +17,4 @@ WHAT IT IS NOT
   - It is not legal advice, and no legal reviewer has approved it.
 
 If it does not start, look at mimamsa.log and mimamsa-errors.log in this folder.
-"build.json" records the exact commit and settings; SHA256SUMS records every program and data file.
+"build.json" records the exact commit and settings; SHA256SUMS records every program, data, settings and start file.

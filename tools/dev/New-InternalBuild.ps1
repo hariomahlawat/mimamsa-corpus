@@ -45,6 +45,7 @@ $rm = Join-Path $repo 'config/restricted_material.json'; $s['Mimamsa:RestrictedR
 $commit = git -C $repo rev-parse HEAD
 @{ commit = $commit; made = (Get-Date -Format s); launch = $l; settings = $s } | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $Out 'build.json')
 Copy-Item (Join-Path $PSScriptRoot 'internal-build/*') $Out
-$lines = Get-ChildItem $app, $data -Recurse -File | Sort-Object FullName | ForEach-Object { "$(Sha $_.FullName)  $([IO.Path]::GetRelativePath($Out, $_.FullName).Replace('\', '/'))" }
+# the settings and the start scripts are listed too: a changed one must stop the start like a changed data file
+$lines = @(Get-ChildItem $Out -File) + @(Get-ChildItem $app, $data -Recurse -File) | Sort-Object FullName | ForEach-Object { "$(Sha $_.FullName)  $([IO.Path]::GetRelativePath($Out, $_.FullName).Replace('\', '/'))" }
 Set-Content (Join-Path $Out 'SHA256SUMS') $lines
 Write-Host "internal build of $($commit.Substring(0,12)): $($lines.Count) files in $Out"
