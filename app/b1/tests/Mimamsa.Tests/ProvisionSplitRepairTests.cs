@@ -118,4 +118,43 @@ public class ProvisionSplitRepairTests
         Assert.Empty(ProvisionRemainder.ReadableCopies([Scan("act-x"), Scan("act-x-consolidated")]));             // neither does
         Assert.Empty(ProvisionRemainder.ReadableCopies([Scan("act-x"), Doc("act-y-consolidated", "act", Act("\u2014"))]));   // another Act
     }
+
+    static string LastText(string type, params string[] pages) { var s = ProvisionSegmenter.Segment(Doc("x", type, pages), false); Assert.Equal(Twelve, s.Provisions.Select(p => p.Number)); return s.Text[s.Provisions[^1].Start..s.Provisions[^1].End]; }
+
+    [Theory]
+    [InlineData("14\n\nSTATEMENT OF OBJECTS AND REASONS\n\nThe law on stores is old.\n")]
+    [InlineData("Appendix I\nList of forms\n")]
+    [InlineData("[handwriting]\n\nNo.7(2)/80/Stores,\nOffice of Stores\n\nHill Town, dated May 3, 1980.\n\nTo\nThe Chief Keeper,\n\nSubject: Awards to keepers\n2. The award is ten rupees.\n")]
+    [InlineData("[handwriting]\n\nOLD STORES RULES\n\nNo. [?12?]/4\nHead Office\nHill Town, 3rd May, 1940\n\nTo\n\nAll depots\n\n1. New rules were made.\n")]
+    public void MatterThatBeginsOnAPageOfItsOwnBelowTheLastProvisionIsNoPartOfIt(string page)
+    {
+        foreach (var type in new[] { "act", "rules" })
+        {
+            var last = LastText(type, Long(12), page, "The other matter goes on.\n");
+            Assert.Contains("a register of matter 12 for the office.", last); Assert.DoesNotContain(page.Trim().Split('\n')[^1], last); Assert.DoesNotContain("goes on", last);
+        }
+    }
+
+    [Theory]
+    [InlineData("(2) The keeper shall send the register to the board every year.\n")]
+    [InlineData("No. of copies shall be three.\nThe copies go\nto the board.\n")]
+    [InlineData("Appendix I to these rules shows the form of the register.\n")]
+    [InlineData("The Bill's statement of objects and reasons is not a part of this.\n")]
+    public void AProvisionThatGoesOnOverThePageKeepsItsWords(string page) => Assert.Contains(page.Trim().Split('\n')[^1], LastText("rules", Long(12), page));
+
+    [Fact] public void OtherMatterInTheMiddleOfADocumentEndsNothing()
+    {
+        var s = ProvisionSegmenter.Segment(Doc("x", "rules", Long(6), "Appendix I\nList of forms\n", string.Concat(Enumerable.Range(7, 6).Select(n => $"{n}. Matter of kind {n}.\u2014The board shall keep a register of matter {n} for the office.\n\n"))), false);
+        Assert.Equal(Twelve, s.Provisions.Select(p => p.Number));
+    }
+
+    [Fact] public void TheLastParagraphOfServiceRegulationsEndsBeforeTheAppendixPage()
+    {
+        var body = string.Concat(Enumerable.Range(101, 8).Select(n => $"{n}. Duty {n}.\u2014The officer will report on matter {n} to the office of the unit.\n"));
+        var d = new DocumentRecord { DocId = "x", DocType = "regulations", Title = "Regulations for the Navy, Part IX", Language = "en", CopySha = new string('0', 64), Completeness = "COMPLETE",
+            QuotationAuthorisation = "test", Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        d.Pages[1] = new PageText(1, body, "pdf_text", false, null); d.Pages[2] = new PageText(2, "Appendix I\nList of forms\n", "pdf_text", false, null);
+        var s = ProvisionSegmenter.Segment(d); var last = s.Provisions[^1];
+        Assert.Equal("108", last.Number); Assert.EndsWith("to the office of the unit.", s.Text[last.Start..last.End].TrimEnd());
+    }
 }
