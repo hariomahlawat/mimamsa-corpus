@@ -394,14 +394,22 @@ public static partial class Api
     static object SessionDto(Principal p, AppServices s) => new
     {
         authenticated = true, user = p.Username, role = p.Role, csrf = p.Csrf, release = ReleaseDto(s),
-        degraded = new[]
-        {
-            new { code = "NOT_PRODUCTION", text = "Not a production installation. The library release is signed with a development key." },
-        },
+        degraded = SiteNotices(MeaningConfigured || s.Product.ShipsMeaning, s.Search.AgentMeaning is not null).Select(n => new { code = n.Code, text = n.Text }).ToArray(),
         // V3 item 7: the research-layer capability is present only when the switch is ON (OFF: the session is unchanged)
         capabilities = Capabilities(s),
         gate = GateText,
     };
+
+    /// Set at start: this site is meant to search by meaning.
+    internal static bool MeaningConfigured;
+
+    /// Shown at the top of every page. Search by meaning that is meant to be on and is not must be told: the answers look the same, and are poorer.
+    internal static IReadOnlyList<(string Code, string Text)> SiteNotices(bool meaningWanted, bool meaningOn)
+    {
+        var l = new List<(string, string)> { ("NOT_PRODUCTION", "Not a production installation. The library release is signed with a development key.") };
+        if (meaningWanted && !meaningOn) l.Add(("MEANING_OFF", "Search by meaning is not working on this installation. Answers rest on matching words alone and can miss relevant provisions."));
+        return l;
+    }
 
     /// Session capabilities. research_layer only when the V3 research switch is ON; research_agent only when the R1 AI
     /// research agent is mapped (Mimamsa:Research:Agent:Enabled). OFF switches leave the session unchanged.

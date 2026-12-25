@@ -294,6 +294,7 @@ Mimamsa.Web.MeaningSettings.RefuseSiteEmbedding(activationConf, meaningConf);
 // R1.1 package fault tests: a missing or damaged model, or a tokenizer that does not match its pin, turns meaning search
 // off (as a missing or mismatched vector file does) instead of stopping the app; configuration errors still refuse above.
 var meaningEmbedder = meaningConf is null ? null : Mimamsa.Web.MeaningSettings.TryEmbedder(meaningConf, conf.GetValue("Mimamsa:Hybrid:Threads", 0), Console.WriteLine);
+Api.MeaningConfigured = meaningConf is not null;
 var meaningNotes = meaningConf is not null && agentManual is not null ? MimlNavigation.NotesByProvision(conf[Mimamsa.Core.Manual.ManualReader.StoreKey]!) : null;
 // the same choice for the start-up generation and for every generation swapped in (null: words only, with the reason logged)
 IProvisionMeaning? MeaningFor(ProvisionIndex? pi, string generationId, Mimamsa.Web.ReleaseProduct product)
@@ -317,6 +318,11 @@ if (args.Length >= 1 && args[0] == "--check-annexures")
     foreach (var w in wrong) Console.Error.WriteLine("ANNEXURE: " + w);
     Console.WriteLine($"annexures: {wrong.Count} of the recorded entries do not fit this library");
     return wrong.Count == 0 ? 0 : 1;
+}
+if (args.Length >= 1 && args[0] == "--check-meaning")
+{   // build machine only: the vector file must hold every text of this library, or the assistant would search by words alone
+    if (activationConf || meaningConf?.VectorsFile is null) { Console.Error.WriteLine("--check-meaning needs a pinned vector file and activation off"); return 2; }
+    return MeaningFor(provisionIndex ?? ProvisionIndex.Build(index, false), generation.GenerationId, Mimamsa.Web.ReleaseProduct.None) is null ? 1 : 0;
 }
 if (args.Length >= 2 && args[0] == "--build-meaning")
 {   // build machine only: writes or extends the vector file a site pins, and prints its SHA-256
