@@ -96,3 +96,6 @@ The engineer's rule, fixed before the run, chose the factor 2 (126 development q
 ### Ruling withdrawn (25 December 2026)
 The engineer reports that the search by meaning was off in all five factor runs ("vector file lacks 477 of 18069 texts"). They measured the word search alone; the choice of 2 and the loss at 1.1 are void. **The ruling above is withdrawn, and PD-END-01 is withheld from the owner,** who has been told. The rule stays as fixed: the largest factor that loses nothing on the same development questions; repeated with the search by meaning on, reported whatever comes. The five marks stay.
 Not touched: the reviewer's own runs before and after the endings (the candidate logs hold lists by meaning for every query), and the trace. The 12 annexure questions have not been asked of the new copy.
+
+### Ruling on the repair, on valid runs (25 December 2026)
+Repeated with the search by meaning on (17,589 texts in each run, as the engineer reports): 1.1 and 1.25 lose one needed provision, 1.5 and 2 none, none gains. The unchanged rule chooses 2. Above 1.306 (27.86 / 21.33) section 58 stays before paragraph 168. No factor meets both the rule and mark 2. **Closed as failed on the arithmetic; the 80 were not asked.** PD-END-01 goes to the owner again.

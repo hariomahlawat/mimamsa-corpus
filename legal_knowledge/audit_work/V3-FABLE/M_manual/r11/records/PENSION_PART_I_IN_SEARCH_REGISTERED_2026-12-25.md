@@ -21,3 +21,12 @@ That is more than untidiness: the heading says what a regulation is about, and i
 - **6, now for the whole division, before any vector:** all 196 numbers once and in order; each regulation carries its own printed heading; none ends with the next heading, a chapter title or a running line; 30 drawn by lot and the ten longest checked by the reviewer against the page, no error in number, beginning, end or heading.
 - **7:** no other document changes unless it is on the list and passes 6 in the same way. Part II is measured apart, and its results are not mixed with Part I.
 - **8:** a provision page or link that opened a wrong piece before opens the right one, or says that the number is not found; none leads silently to another regulation.
+
+## Mark 6 checked (25 December 2026, division as of the engineer's branch claude/r11-pension-division)
+Three documents change: Pension Regulations Part I 114 to 196, Part II 37 to 105, Disposal of Private Property Rules 1953 0 to 34.
+- **Numbers:** complete, once each, in order, in all three.
+- **Left out between the pieces (own script, not the engineer's):** only titles, chapter and section lines, running lines and page numbers. No sentence of a regulation is lost; 99 (c) is whole.
+- **On the pages:** drawn by lot (30, 15, 15) and the ten longest of each: 38 of Part I, 22 of Part II, 19 of the Rules, cut from the page and read. Number, beginning and title right in all 79. For the ends, a few cuts showed an earlier place with the same words or were not found (among them Part I 1, 67, 79, 105 and Part II 30, 76, 95); there the script above shows that the next title follows without a gap.
+- Tables at the end of a piece (Part I 45, 94, 98, 121, 139, 181) stand in the order of the text layer, not of the columns.
+**Mark 6 met for all three, by AI reading.** Marks 1 to 5, 7 (measured apart) and 8 are open.
+Two points before the vectors: several regulations bear the same short title ("WHEN ADMISSIBLE"), which says nothing without the section line above it; and the appendices of both Parts (about 94,000 and 148,000 letters, among them Appendix IV of Part I, the Entitlement Rules of 1982) now stand under no regulation, rightly, and need entries in the annexure record, or they cannot be reached as provisions.
