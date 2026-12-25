@@ -51,4 +51,12 @@ public class RuleBookDivisionTests
         var s = ProvisionSegmenter.Segment(Doc(rules));
         Assert.Equal(24, s.Provisions.Count); Assert.EndsWith("The lamp is lit at dusk.", Text(s, 13));
     }
+    [Fact] public void ATitleThatSaysNothingByItselfIsShownUnderItsSection()
+    {
+        var s = ProvisionSegmenter.Segment(Doc(Book(
+            n => n switch { 5 => "\n\nCHAPTER-II\n\nCARE OF LAMPS\n", 9 => "\n\n     SECTION – 1: Oil Lamps\n\n     Sub-Section-I: General\n", 13 => "\n\n     Sub-Section-II: Lamps of the depot\n", 17 => "\n\nCHAPTER-III\n\nCARE OF ROPES\n", _ => "" },
+            title: n => n is 5 or 9 or 13 or 17 ? "WHEN ADMISSIBLE" : $"LIGHTING OF STORE {(char)('A' + n)}")));
+        Assert.Equal(["WHEN ADMISSIBLE (CARE OF LAMPS)", "WHEN ADMISSIBLE (Oil Lamps)", "WHEN ADMISSIBLE (Oil Lamps, Lamps of the depot)", "WHEN ADMISSIBLE (CARE OF ROPES)"], new[] { 5, 9, 13, 17 }.Select(n => P(s, n).Heading));
+        Assert.Equal("LIGHTING OF STORE K", P(s, 10).Heading);      // a title that speaks for itself stays as printed
+    }
 }

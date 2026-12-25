@@ -265,9 +265,9 @@ public static partial class ProvisionSegmenter
 
     /// What a rule book prints between two provisions: the next one's title in capitals ("GRANT OF LEAVE" above "7. (a) ..."), the titles of
     /// a chapter or section over it, and the page's running lines. Title is null when none stands there; the provision before ends at EndBefore.
-    static (string? Title, int EndBefore) Between(string text, int at, IReadOnlySet<string> running)
+    static (string? Title, int EndBefore, int TitleFrom) Between(string text, int at, IReadOnlySet<string> running)
     {
-        var title = new List<string>(); bool closed = false; int end = at, to = text.LastIndexOf('\n', Math.Max(0, at - 1));
+        var title = new List<string>(); bool closed = false; int end = at, titleFrom = at, to = text.LastIndexOf('\n', Math.Max(0, at - 1));
         (string Line, int From) Above(int stop) { int f = stop <= 0 ? 0 : text.LastIndexOf('\n', stop - 1) + 1; return (text[f..Math.Max(f, stop)].Trim(), f); }
         int? UnderDivision(int stop)      // at most two lines of a division's title, in small letters, below the line that names the division
         {
@@ -285,12 +285,42 @@ public static partial class ProvisionSegmenter
             var (line, from) = Above(to); int capitals = line.Count(char.IsUpper);
             if (line.Length == 0 || running.Contains(line) || line.All(char.IsDigit)) { closed |= title.Count > 0; if (line.Length > 0) end = from; }
             else if (Division(text, line, from)) { closed = true; end = from; }
-            else if (capitals >= (title.Count > 0 && !closed ? 1 : 3) && !line.Any(char.IsLower)) { if (!closed) title.Insert(0, line); end = from; }
+            else if (capitals >= (title.Count > 0 && !closed ? 1 : 3) && !line.Any(char.IsLower)) { if (!closed) { title.Insert(0, line); titleFrom = from; } end = from; }
             else if (UnderDivision(to) is { } top) { closed = true; end = from = top; }
             else break;
             to = from - 1;
         }
-        return (title.Count == 0 ? null : Regex.Replace(string.Join(" ", title), @"\s+", " "), end);
+        return (title.Count == 0 ? null : Regex.Replace(string.Join(" ", title), @"\s+", " "), end, titleFrom);
+    }
+
+    /// The chapter, section and sub-section the provisions stand under, read on from what is printed between two of them.
+    sealed class DivisionPath
+    {
+        readonly string[] _titles = ["", "", ""];
+        public void Read(string between, IReadOnlySet<string> running)
+        {
+            int level = -1;
+            foreach (var line in between.Split('\n').Select(l => Regex.Replace(l, @"\s+", " ").Trim()))
+            {
+                if (line.Length == 0 || running.Contains(line) || line.All(char.IsDigit)) continue;
+                if (DivisionLine().IsMatch(line))
+                {
+                    level = Regex.IsMatch(line, "^sub", RegexOptions.IgnoreCase) ? 2 : Regex.IsMatch(line, "^section", RegexOptions.IgnoreCase) ? 1 : 0;
+                    for (int k = level; k < 3; k++) _titles[k] = "";
+                    _titles[level] = Regex.Replace(line, @"^\D*?[ \-–—]*\b(?:[IVX]+\d?|\d{1,2})\b[ \-–—:]*", "", RegexOptions.IgnoreCase);
+                }
+                else if (level >= 0) _titles[level] = (_titles[level] + " " + line).Trim();
+            }
+        }
+        /// "Special Family Pension, Regular Officer"; the chapter only where it has no section; "General" says nothing.
+        public string Name
+        {
+            get
+            {
+                var l = _titles.Skip(1).Where(x => x.Length > 0 && !x.Equals("General", StringComparison.OrdinalIgnoreCase)).ToList();
+                return l.Count > 0 ? string.Join(", ", l) : _titles[0];
+            }
+        }
     }
     /// The lines a book prints at the head or foot of many pages. A sentence that recurs in the text is not one of them.
     static HashSet<string> RunningLines(DocumentRecord d) =>
@@ -417,12 +447,22 @@ public static partial class ProvisionSegmenter
             curNum = c.To ?? c.Num; curSfx = c.To is null ? c.Sfx : ""; any = true; lastAcceptedPos = c.Pos; inNotes = false;
         }
         // a rule book read the wider way: its titles stand above the numbers when nearly every provision has one there
-        var before = new Dictionary<int, (string? Title, int EndBefore)>(); bool titlesAbove = false; IReadOnlySet<string> running = new HashSet<string>();
+        var before = new Dictionary<int, (string? Title, int EndBefore, int TitleFrom)>(); bool titlesAbove = false; IReadOnlySet<string> running = new HashSet<string>();
         if (wide && d.DocType is ("rules" or "regulations"))
         {
             running = RunningLines(d);
             foreach (var c in accepted) before[c.Pos] = Between(text, c.Pos, running);
             titlesAbove = accepted.Count >= 10 && before.Values.Count(b => b.Title is not null) * 100 >= accepted.Count * 90;
+            if (titlesAbove)
+            {
+                // "WHEN ADMISSIBLE" says nothing by itself: a title that stands more than once in the book, or has at most three words, is shown under its section
+                var often = before.Values.GroupBy(b => b.Title).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet(); var path = new DivisionPath();
+                foreach (var c in accepted)
+                {
+                    var b = before[c.Pos]; path.Read(text[b.EndBefore..b.TitleFrom], running);
+                    if (b.Title is { } printedTitle && path.Name is { Length: > 0 } under && (often.Contains(printedTitle) || printedTitle.Split(' ').Length <= 3)) before[c.Pos] = b with { Title = $"{printedTitle} ({under})" };
+                }
+            }
         }
         var spans = new List<ProvisionSpan>();
         for (int i = 0; i < accepted.Count; i++)
