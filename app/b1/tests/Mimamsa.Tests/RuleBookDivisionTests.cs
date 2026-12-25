@@ -1,0 +1,48 @@
+using Mimamsa.Core.Generation; using Mimamsa.Core.Search;
+namespace Mimamsa.Tests;
+
+/// Rule books that print a title in capitals above the number and open with the first clause. All texts are made up.
+public class RuleBookDivisionTests
+{
+    static DocumentRecord Doc(params string[] pages)
+    {
+        var d = new DocumentRecord { DocId = "regulations-x", DocType = "regulations", Title = "X Regulations, 2020", Language = "en", CopySha = new string('0', 64), Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        for (int i = 0; i < pages.Length; i++) d.Pages[i + 1] = new PageText(i + 1, pages[i], "pdf_text", false, null);
+        return d;
+    }
+    const string Foot = "\n\nX Regulations, Part I (2020)\n                    ";
+    static string Reg(int n, string title, string end = "The clerk keeps the second copy.") => $"\n\n{title}\n\n{n}.     (a) The lamp of store {n} is lit at dusk.\n\n       (b) {end}\n";
+    static string[] Book(Func<int, string>? between = null, Func<int, string>? end = null, Func<int, string>? title = null) =>
+        Enumerable.Range(0, 6).Select(p => string.Concat(Enumerable.Range(p * 4 + 1, 4).Select(n => (between?.Invoke(n) ?? "") + Reg(n, title?.Invoke(n) ?? $"LIGHTING OF STORE {(char)('A' + n)}", end?.Invoke(n) ?? "The clerk keeps the second copy."))) + Foot + (p + 1) + "\n").ToArray();
+    static ProvisionSpan P(SegmentedDocument s, int n) => s.Provisions.Single(p => p.Number == n.ToString());
+    static string Text(SegmentedDocument s, int n) => s.Text[P(s, n).Start..P(s, n).End].TrimEnd();
+
+    [Fact] public void EveryRegulationIsFoundWithItsOwnTitleAndEndsBeforeTheNextOne()
+    {
+        var s = ProvisionSegmenter.Segment(Doc(Book()));
+        Assert.Equal(Enumerable.Range(1, 24).Select(n => n.ToString()), s.Provisions.Select(p => p.Number));
+        Assert.All(Enumerable.Range(1, 24), n => { Assert.Equal($"LIGHTING OF STORE {(char)('A' + n)}", P(s, n).Heading); Assert.EndsWith("The clerk keeps the second copy.", Text(s, n)); });
+    }
+    [Theory]
+    [InlineData("\n\nCHAPTER-II\n\nCARE OF LAMPS\n")] [InlineData("\n\n        SECTION – 2: Lamps of the depot held in respect of\n\n              the workshop\n\n     Sub-Section-I: General\n")]
+    [InlineData("\n\nPART II\n\nLamps of the depot\n")]
+    public void TheTitleOfAChapterOrSectionBelongsToNeitherNeighbour(string division)
+    {
+        var s = ProvisionSegmenter.Segment(Doc(Book(n => n == 11 ? division : "")));
+        Assert.EndsWith("The clerk keeps the second copy.", Text(s, 10)); Assert.Equal("LIGHTING OF STORE L", P(s, 11).Heading);
+    }
+    [Theory] [InlineData("The other lamps are kept as laid down in\nSection-I shall apply.")] [InlineData("The other lamps are kept as laid down in\nPart II of the list.")]
+    [InlineData("The other lamps are kept as laid down in\nSection-I")]
+    public void TheLastWordsOfASentenceAreNotTakenForATitle(string end) =>
+        Assert.EndsWith(end, Text(ProvisionSegmenter.Segment(Doc(Book(end: n => n == 10 ? end : "The clerk keeps the second copy."))), 10));
+    [Fact] public void ATitleOnSeveralShortLinesIsReadWhole()
+    {
+        var s = ProvisionSegmenter.Segment(Doc(Book(title: n => n == 7 ? "LIGHTING OF\nLAMPS \nUNDER THE LAMP\nACT 1950" : $"LIGHTING OF STORE {(char)('A' + n)}")));
+        Assert.Equal("LIGHTING OF LAMPS UNDER THE LAMP ACT 1950", P(s, 7).Heading); Assert.EndsWith("second copy.", Text(s, 6));
+    }
+    [Fact] public void ABookTheOrdinaryReadingFindsKeepsIt()
+    {
+        var pages = Enumerable.Range(0, 6).Select(p => string.Concat(Enumerable.Range(p * 4 + 1, 4).Select(n => $"\n\nTITLE OF RULE {(char)('A' + n)}\n\n{n}. The lamp of store {n} is lit at dusk.\n"))).ToArray();
+        var s = ProvisionSegmenter.Segment(Doc(pages)); Assert.Equal(24, s.Provisions.Count); Assert.StartsWith("The lamp of store 7", P(s, 7).Heading);
+    }
+}
