@@ -35,8 +35,8 @@ $profileFile = Join-Path $repo 'config/research/wp7.json'; $psha = Sha $profileF
 foreach ($t in (Get-Content -Raw $profileFile | ConvertFrom-Json -AsHashtable).tables.Values) { [void](Keep (Join-Path $s['Mimamsa:Research:Agent:ProfileData'] $t.file) $t.file $t.sha256) }
 $s['Mimamsa:Quotation:PolicyFile'] = Keep $s['Mimamsa:Quotation:PolicyFile'] 'register.json' $s['Mimamsa:Quotation:PolicySha256']
 # a register written for an earlier library would label pages wrongly: scanner text for a transcription, or the other way round
-$gen = @(Get-ChildItem (Join-Path $s['Mimamsa:Site'] 'generations') -Directory); if ($gen.Count -ne 1) { throw 'SITE: exactly one generation is expected' }
-python -X utf8 (Join-Path $repo 'tools/quotation/check_register.py') --register (Join-Path $data 'register.json') --generation $gen[0].FullName --uncut
+$gen = Join-Path $s['Mimamsa:Site'] 'generations' (Get-Content -Raw -LiteralPath (Join-Path $s['Mimamsa:Site'] 'ACTIVE')).Trim()   # the one served; older ones may be kept for rollback
+python -X utf8 (Join-Path $repo 'tools/quotation/check_register.py') --register (Join-Path $data 'register.json') --generation $gen --uncut
 if ($LASTEXITCODE) { throw 'REGISTER: it was not made for this library' }
 $s['Mimamsa:Research:Agent:Meaning:VectorsFile'] = Keep $s['Mimamsa:Research:Agent:Meaning:VectorsFile'] 'meaning.mvs' $s['Mimamsa:Research:Agent:Meaning:VectorsSha256']
 $model = Join-Path $data 'model'; Copy-Item -LiteralPath $s['Mimamsa:Research:Agent:Meaning:ModelDir'] $model -Recurse
