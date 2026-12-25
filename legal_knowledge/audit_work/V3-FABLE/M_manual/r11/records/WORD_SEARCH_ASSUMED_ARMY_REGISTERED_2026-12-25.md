@@ -22,3 +22,18 @@ Needed provisions in the 80: 52 anywhere, 49 in the main list.
 In the 80 only two answers can gain by this, so the gain there is small at best. If mark 1 or mark 5 fails, the change is dropped, not repaired on the same questions.
 **Reported without a mark:** the Navy and Air Force sentences that lose a passage of their own service's law, because there the assumption is wrong.
 **Limits.** Used questions and the reviewer's own sentences; AI reading, not legal review.
+
+## Result (25 December 2026, commit 1a18e18a): mark 5 failed, the change is dropped
+| Mark | Result |
+| --- | --- |
+| 1 Needed provisions | met: 52 anywhere, 49 in the main list, none lost, none gained |
+| 2 Length of the main list | **failed narrowly:** 668 passages as before, 4,758 to 4,777 letters |
+| 3 Only answers with the notice | met: 22 of 80 changed, all with the notice; the 18 named questions are the same |
+| 4 Navy and Air Force law in the 48 sentences | met: 25 to 0 |
+| 5 What comes in fits as often as what leaves | **failed:** 9 of 111 that enter fit, 11 of 85 that leave |
+| 6 Plain search page | not run; the code of that page is unchanged, and the result could not alter the outcome |
+
+**Mark 5:** 196 passages from 59 answers, mixed, read by the reviewer from their first 330 letters; the judgement was saved (SHA-256 begins d91a24e79bd38151) before the key was opened. In the 80 it is 4 of 41 against 3 of 32, in the 48 sentences 5 of 70 against 8 of 53.
+**How sure this is.** The difference is two passages, and another reader could decide some of them differently. Navy passages can be recognised as such, so the reading was not fully blind. The rule was fixed beforehand and is applied as written: dropped, not repaired on the same questions.
+**Why.** The change moves few Navy passages and many court judgments: one judgment that shares only words gives way to another of the same kind. Four of the eleven fitting passages that leave are Navy regulations close to the question (ship missed, beard, mess bill, grounding).
+**What the reading shows besides.** Only 20 of the 196 passages fit their question at all. These are the places filled by the word search, not whole answers, so this says nothing about the rest of an answer. It suggests that the gain lies in showing fewer such passages, not in exchanging them. That needs its own marks.
