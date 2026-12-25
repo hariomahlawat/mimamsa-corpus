@@ -43,7 +43,7 @@ Agreed in substance: production opens nothing, unnamed pages and pages without a
 ## Memory test V3A-16: correction of my own count
 I had written "15 passes, then 3 failures", reading only the last attempt of each run. Counting every attempt of the last 100 runs of the design checks: **10 failures in 54 completed runs of that job (19%)**, always this one test. The first ones are older than PR 211 and on other branches, PR 204 and PR 209 among them. So:
 - PR 211 is not needed to produce the failure; it does not explain it.
-- Several green checks, that of **PR 204** (now merged) among them, are a second attempt after this failure.
+- Several green checks are a second attempt after this failure. **PR 204** (now merged) had two runs: one passed at once, one only on repeat.
 - The cause is still unknown. The limit of 24 MB stays. A failure must be recorded, not repeated until green.
 
 **Same morning, later:**
