@@ -20,7 +20,16 @@ public class NamedCaseTests
     [InlineData("does vale versus lark decide on notice")]
     [InlineData("What does Ex Sep Vale v Lark & Ors say on notice?")]
     [InlineData("Notice Vale v. Lark")] [InlineData("What do Vale v. Lark and Kumar v. State say on notice?")] [InlineData("What do Vale v. Lark and Rule 14 say on notice?")]
-    [InlineData("What do the Army Act and Vale v. Lark say on notice?")] [InlineData("What does Vale v. Lark and others say on notice?")] [InlineData("notice vale v. lark notice")] [InlineData("Vale v. Lark: was notice given?")] [InlineData("what was decided in vale v. lark about notice?")]
+    [InlineData("What do the Army Act and Vale v. Lark say on notice?")]
+    [InlineData("What was decided in Vale v. Lark and what was held?")]
+    [InlineData("what was decided in vale v. lark and what was held?")]
+    [InlineData("What was decided in Vale v. Lark & Ors.?")]
+    [InlineData("what was decided in vale v. lark & ors")]
+    [InlineData("What was decided in vale v. lark and another?")]
+    [InlineData("What was decided in Vale v. Lark and was he taken back?")]
+    [InlineData("what was decided in vale v. lark and was he taken back")]
+    [InlineData("what was decided in vale v. lark and why")]
+    [InlineData("Tell me about notice and Vale v. Lark")] [InlineData("What does Vale v. Lark and others say on notice?")] [InlineData("notice vale v. lark notice")] [InlineData("Vale v. Lark: was notice given?")] [InlineData("what was decided in vale v. lark about notice?")]
     [InlineData("What does Hav 14523B Vale v. Lark say on notice?")]
     public void TheJudgmentIsFoundInsideASentence(string q) => Assert.Equal(["syn-j-allow", "syn-j-lookalike"], Found(q));
 
