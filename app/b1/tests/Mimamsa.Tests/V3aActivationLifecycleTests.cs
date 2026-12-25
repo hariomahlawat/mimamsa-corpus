@@ -104,7 +104,7 @@ public class V3aActivationLifecycleTests
             layout.Initialise(G1, null, store.Append([]));
             new FileActivationDatabase(layout.FileDbPath).Initialise(G1);
             Directory.CreateDirectory(Path.GetDirectoryName(layout.ChannelKeyPath)!);
-            File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
+            File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(layout))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(layout), "development\n");   // as an installer leaves it
             i.Pipe = "mimamsa-v3a-life-" + i.R;
             i.WebEnv = new Dictionary<string, string>
             {

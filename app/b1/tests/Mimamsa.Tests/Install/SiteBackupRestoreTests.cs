@@ -106,6 +106,25 @@ public class SiteBackupRestoreTests : IClassFixture<BackupFixture>
             : new();
 
     [Fact]
+    public void A_backup_is_restored_only_onto_a_site_of_its_own_kind()
+    {
+        var o = System.Text.Json.Nodes.JsonNode.Parse(S3cDirs.Config(Path.Combine(F.Base, "kind")).SourceBytes)!.AsObject();
+        o["mode"] = "production"; o["database"]!.AsObject().Remove("disposable_prefix");
+        var t = InstallConfig.Parse(Encoding.UTF8.GetBytes(o.ToJsonString()));
+        InstallLayout.Create(t, null, "test");
+        var before = Snapshot(t.Root("site"));
+        Assert.Equal("BACKUP_SITE_KIND", Code(() => F.Restore(t, F.B2)));
+        Assert.Equal(before, Snapshot(t.Root("site")));
+        // the same folders with a configuration that says otherwise: what the site was installed as decides
+        o["mode"] = "test"; o["database"]!.AsObject()["disposable_prefix"] = JsonNodeOf(S3cDirs.Config(Path.Combine(F.Base, "kind")).SourceBytes)["database"]!["disposable_prefix"]!.DeepClone();
+        var other = InstallConfig.Parse(Encoding.UTF8.GetBytes(o.ToJsonString()));
+        Assert.Equal("CONFIG_SITE_KIND", Code(() => F.Restore(other, F.B2)));
+        Assert.Equal("CONFIG_SITE_KIND", Code(() => SiteBackup.Create(new SiteBackup.Options { Config = other, Key = F.Key })));      // nor does a backup say otherwise
+        Assert.Equal(before, Snapshot(t.Root("site")));
+    }
+    static System.Text.Json.Nodes.JsonNode JsonNodeOf(byte[] b) => System.Text.Json.Nodes.JsonNode.Parse(b)!;
+
+    [Fact]
     public void Backup_is_encrypted_checksummed_and_excludes_knowledge_and_secrets()
     {
         var entries = BackupRepack.Read(Path.Combine(F.B2, "site.mbk"), F.Key, "site").Select(e => e.Name).ToList();

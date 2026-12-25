@@ -250,6 +250,7 @@ public static class InstallCli
     {
         InstallConfig? cfg = a["config"] is { } cf ? InstallConfig.Load(cf) : null;
         var site = new SiteLayout(cfg?.Root("site") ?? a.Req("site"));
+        SiteKind.Check(site, production: !a.Flag("development"));
         var textDir = a["text-dir"] ?? cfg?.Root("text_store") ?? throw new ArgumentException("--text-dir is required");
         var gen = SiteLayout.CheckId(a.Req("generation"));
         var gdir = Path.Combine(site.GenerationsDir, gen);

@@ -728,7 +728,7 @@ public partial class S3cRestoreJourneyTests
             var (pc, po) = Py("setup-site", "--site", site.Root);
             Check("real_signed_exclusion_channel", pc == 0, po);
             Directory.CreateDirectory(Path.GetDirectoryName(site.ChannelKeyPath)!);
-            File.WriteAllBytes(site.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
+            File.WriteAllBytes(site.ChannelKeyPath, RandomNumberGenerator.GetBytes(32)); if (!File.Exists(Mimamsa.Core.Activation.SiteKind.PathOf(site))) File.WriteAllText(Mimamsa.Core.Activation.SiteKind.PathOf(site), "development\n");   // as an installer leaves it
             (code, o) = Cli("release-check", "--dir", (string)rel["bundle"]!);
             Check("real_release_media_path_safe", code == 0, o.ToJsonString());
             sw.Restart();

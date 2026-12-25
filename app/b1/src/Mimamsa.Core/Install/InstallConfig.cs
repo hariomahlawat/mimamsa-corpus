@@ -1,6 +1,6 @@
 // C16 Tranche B Stage 3 S3-C (B07): the development installer's configuration and the four-release directory layout
-// (architecture section 2 and 7; plan B07, WD-4/5/6/13). DEVELOPMENT and TEST installations only: the target hardware,
-// Windows edition, production keys and operational migration remain owner gates (OG-1, OG-2, OG-3).
+// (architecture section 2 and 7; plan B07, WD-4/5/6/13). The kind of site is written once (SiteKind). Setup itself still refuses to
+// install a production site: target hardware, production keys and operational migration remain owner gates (OG-1, OG-2, OG-3).
 //
 // Four separately versioned things, each with its own roots:
 //   application   binaries, web assets, application DDL, bundled trust list and default config (installer channel)
@@ -32,7 +32,7 @@ public sealed class InstallConfig
     /// Directories the existing site code derives from the site root (SiteLayout / importer); not separately relocatable.
     public static readonly string[] SiteDerived = ["vault", "generations", "journal", "activation-log", "exclusions", "activation-state", "models", "trust", "control"];
 
-    public required string Mode { get; init; }                       // "development" | "test" (production is refused here)
+    public required string Mode { get; init; }                       // "development" | "test" | "production"
     public required IReadOnlyDictionary<string, string> Roots { get; init; }
     public double HeadroomFraction { get; init; } = 0.1;
     public long MinFreeBytes { get; init; }
@@ -62,8 +62,8 @@ public sealed class InstallConfig
         catch (Exception e) when (e is System.Text.Json.JsonException or InvalidOperationException) { throw new InstallConfigException("CONFIG_MALFORMED", e.Message); }
         if ((string?)o["format"] != Format) throw new InstallConfigException("CONFIG_FORMAT", "format must be " + Format);
         var mode = (string?)o["mode"] ?? "";
-        if (mode is not ("development" or "test"))
-            throw new InstallConfigException("CONFIG_MODE", "only development and test installations are supported (production is owner gate OG-1/OG-2/OG-3)");
+        if (mode is not ("development" or "test" or Activation.SiteKind.Production))
+            throw new InstallConfigException("CONFIG_MODE", "mode must be development, test or production");
         var roots = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var (k, v) in o["roots"]?.AsObject() ?? throw new InstallConfigException("CONFIG_ROOTS", "roots missing"))
         {
@@ -90,6 +90,8 @@ public sealed class InstallConfig
             BackupExcludeTables = Strs(o["backup"]?["exclude_tables"]),
             SourceBytes = bytes,
         };
+        if (mode == Activation.SiteKind.Production && cfg.DisposablePrefix is not null)
+            throw new InstallConfigException("CONFIG_DISPOSABLE", "a production site has no disposable database");
         foreach (var id in new[] { cfg.WebIdentity, cfg.ActivationIdentity })
             if (!System.Text.RegularExpressions.Regex.IsMatch(id, "^[A-Za-z][A-Za-z0-9_]{1,63}$")) throw new InstallConfigException("CONFIG_IDENTITY", "service identity names are [A-Za-z][A-Za-z0-9_]*");
         if (!System.Text.RegularExpressions.Regex.IsMatch(cfg.RolePrefix, "^[a-z_][a-z0-9_]{0,30}$")) throw new InstallConfigException("CONFIG_ROLE_PREFIX", "role_prefix");
@@ -143,6 +145,7 @@ public static class InstallLayout
             created.Add(d);
         }
         foreach (var k in InstallConfig.RootNames) Ensure(cfg.Root(k));
+        SiteKind.Write(cfg.Site, cfg.Mode);
         foreach (var d in InstallConfig.SiteDerived) Ensure(Path.Combine(cfg.Root("site"), d));
         foreach (var d in new[] { "preflight", "install" }) Ensure(Path.Combine(cfg.Root("logs"), d));
         // after creation: the tree must contain no reparse points (a pre-existing junction would redirect a store)

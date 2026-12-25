@@ -190,10 +190,20 @@ public static class SiteBackup
         return new JsonObject { ["part"] = part, ["entries"] = entries.Count, ["plaintext_bytes"] = total };
     }
 
+    /// What the site was installed as decides, not the configuration given for this run: the backup records its kind, and a restore goes by it.
+    /// Returns whether it is a production site.
+    internal static bool CheckKind(InstallConfig cfg)
+    {
+        bool production = SiteKind.Read(cfg.Site) == SiteKind.Production;
+        return production == (cfg.Mode == SiteKind.Production) ? production
+            : throw new BackupException("CONFIG_SITE_KIND", $"the configuration says '{cfg.Mode}', but this site was {(production ? "" : "not ")}installed as a production site");
+    }
+
     public static JsonObject Create(Options o)
     {
         var cfg = o.Config;
         var site = cfg.Site;
+        CheckKind(cfg);
         var sw = Stopwatch.StartNew();
         var id = o.BackupId ?? NewId();
         SiteLayout.CheckId(id);
