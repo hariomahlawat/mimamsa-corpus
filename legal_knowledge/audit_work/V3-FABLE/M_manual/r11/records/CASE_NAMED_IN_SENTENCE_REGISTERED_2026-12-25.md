@@ -41,3 +41,10 @@
 - b. a shown passage bears on the question in at least 13 of 20;
 - c. the answer is not longer than in r6 by more than one passage, and no law passage is lost.
 Reported without a mark: passages telling of another case.
+
+## Addition to the second test (25 December 2026, before the second version is fixed or seen)
+Asked by the engineering session. The marks above stay as they are.
+- **Also allowed:** "UOI" and "U.O.I." as whole words in a recorded name or a question are read as "Union of India", also when only the name is typed. By the engineering session's count, 489 of 5,048 held judgments with recorded parties write it only so. No other abbreviation without a new entry here.
+- **Also allowed:** one fixed sentence whenever a named judgment is shown: "A judgment also describes other cases. Check on the page which case a passage is about."
+- **Fresh questions:** at least 4 of the 20 name a judgment recorded with "UOI".
+- **Mark d (new):** 20 names typed alone, drawn by the reviewer, 5 of them recorded with "UOI": every judgment that r6 shows is still shown, and at least 4 of the 5 are shown.
