@@ -48,3 +48,7 @@ Eight documents, 53 entries. Pages: complete, in order, none left over behind th
 6. Form 27: tell the reader that the form itself prints regulation 223 and the list 233.
 7. Forms 5, 6 and 23 to 25: the list also names sections 150 and 134(2). Add them, as is done for Forms 28 to 34.
 8. The names still say "Filed with Annexure II (III)"; the agreed words are "marked Annexure II (III) on the page". For 2008 add that the 2023 scan holds a sheet 2 on page 30.
+
+## Vectors for the eight endings (889d65fa, against round 3 72d6f5f3; reviewer's own program)
+18,240 of 18,240 entries byte for byte the same, 7 new, all of unit length. **The eighth traced:** section 17 of the Disposal of Private Property Act is printed as repealed, and repealed or omitted provisions get no entry in the search by meaning. So 7 is right. Mark 4 met on the file.
+**Reminder of mark 6:** the annexures now have no entry in the search by meaning at all. The 12 fresh questions must be asked with and without the change before an evaluation build is made.

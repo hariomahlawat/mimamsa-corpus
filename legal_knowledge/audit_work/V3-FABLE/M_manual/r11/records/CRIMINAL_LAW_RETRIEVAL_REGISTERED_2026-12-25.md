@@ -95,3 +95,19 @@ A passage of a criminal Act stands in the main list of 3 of the 30 questions tha
 Nearness of sentences is given up as the sign that a question needs criminal law, as fixed beforehand. CL1 has been put to the reference only.
 
 **What it showed beside the question.** The sentences bring the right service law nearer: Army Act 5 to 11 of 24 in the first ten, Army Rules 8 to 12 of 45, Regulations volume 1 27 to 32 of 54, others 15 to 17 of 27. This is a rank in one calculation on used questions, not an answer of the application, and the sentences and questions come from AI of the same kind. It earns a proposal of its own, with fresh questions, for service law only; it is no way round the closed idea.
+
+## Third idea: the reader opens it, the dates sort it (marks registered 25 December 2026, before anything is built)
+The program no longer decides whether criminal law is needed. One closed line stands under every answer; opened, it gives at most three places from the CrPC, Evidence Act, BNSS and BSA, old or new by date, side by side with the counterpart where the dates are mixed or missing. **No objection. It is another claim than the first two:** marks 1 to 8 above, for the main list, stay unmet and are not replaced. Results behind the line are reported apart and never added to the main count.
+
+CL1 is used for it once, with the final code: nobody outside the review has seen it, and it was written for this need. If the idea fails, no variant is tried on CL1.
+
+All needed:
+1. **Reached when opened:** at least 16 of the 47 critical criminal provisions, and at least 5 of 19, 4 of 16 and 3 of 12 in the groups A, B and C. A counterpart shown beside its provision counts only where the dates are mixed or missing.
+2. **A right section for most who need one:** at least 12 of the 30 questions that need criminal law get at least one critical provision of it.
+3. **Side by date:** of the 40 dated sentences at least 38 right, and none shows one side only where the dates are mixed, missing or the matter was pending.
+4. **Pairs:** 50 pairs of old and new provisions drawn from those shown: none wrong. A provision without a counterpart in the tables says so.
+5. **Useless places:** of the provisions shown for the 30 questions, two blind AI readers both call at most half useless.
+6. **The answer above the line:** text, order, passages and pack byte for byte the same with and without it, on CL1 and on the 80 used questions.
+7. **Words of the panel:** it says by which dates it sorted and that they can be changed; it always shows the clause on pending matters; it says that it does not decide which Act governs, and that a new step in an older case needs its own check. It names the penal codes as not covered. Nothing in it calls an Act applicable.
+8. **Opening:** blind AI readers, given question and answer page only, would open the line in at least 20 of the 30 and in at most 4 of the 10 controls. This is a weak substitute for officers and is reported as such; officers must be watched before a claim is made.
+The owner decides before it enters an evaluation build, and on the AI-written sentences for production.
