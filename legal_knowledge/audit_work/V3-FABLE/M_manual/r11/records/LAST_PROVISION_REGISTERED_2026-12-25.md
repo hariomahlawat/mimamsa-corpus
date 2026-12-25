@@ -73,3 +73,17 @@ Written by an AI writer from the annexure texts alone: 1946 instructions 3, emer
 
 ## Annexure record at PR 220, 4b1d883f
 All eight corrections are in, read one by one. The page of an annexure leads back to its provision, and an evaluation build refuses a record that names a page or provision the library does not have. **Agreed to merge on green CI.** Mark 5 stays open; no evaluation build before.
+
+## Mark 5: why the paragraph was lost (traced 25 December 2026, both versions, same question)
+- Paragraph 168 stands first by words and 40th by meaning in both versions; its score hardly moves (27.98, then 27.86). The search did not lose it.
+- In the statute lane of the main query it falls from the fourth place to the fifth; the answer takes four. Section 58 of the Army Act now stands before it with a lower score (21.33).
+- Reason, read in the code (SearchService.AgentCandidates): the lookup keeps its best 30. If the question holds a rank word and names no Act, every provision of the Army Act and Rules among these 30 goes before all others, whatever its score. Section 58 is not in the old lane although it would have led there; so it stood outside the 30 before, and inside after the eight texts were cut. (Its exact old place was not logged: this step is a conclusion, not a reading.)
+- **So the difference between place 31 and place 30 is the difference between nothing and first.** Any change of the library can turn answers this way. The endings only made it visible; the weakness is older.
+
+### Marks for a repair, registered before any code
+1. General: no question, provision or list of words named; it concerns only the order where a service is guessed from a rank word and no Act is named.
+2. The 80 used questions: 51 of 51 anywhere and 48 of 48 in the main list, as before the endings; main list on average not longer than in round 3.
+3. The 30 development questions: no needed provision lost against the present version, anywhere or in the main list.
+4. Steady: with the repair in both, the library before and after the endings gives the same provisions for the 80 questions, except where one of the eight cut texts itself stood in the answer; every other difference is explained one by one.
+5. A test that adds an unrelated provision at the edge of the 30 and shows that the first places do not change.
+The 80 questions are used ones: passing repairs a loss, it does not prove better search. If no repair meets all five, the owner decides on the single loss, with both sides shown.
