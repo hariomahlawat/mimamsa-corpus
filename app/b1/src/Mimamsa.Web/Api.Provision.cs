@@ -26,7 +26,7 @@ public static partial class Api
         var (from, to) = pix.ReferencesOf(at);
         int judgments = ProvisionDossier.CitedBy(g, u).Count(c => seen(c.DocId)), changes = ProvisionDossier.History(g, u, seen).Count(h => ProvisionDossier.IsChange(h.Kind)),
             related = from.Where(r => r.Relation == "refers_to").Select(r => r.To).Concat(to.Where(r => r.Relation == "refers_to").Select(r => r.From)).Distinct().Count(i => seen(pix.Units[i].DocId));
-        return judgments + changes + related == 0 ? null
+        return judgments + changes + related == 0 && !pix.DividedOtherwiseThanSearch.Contains(u.DocId) ? null
             : new { label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}", judgments, changes, related };
     }
 
@@ -129,7 +129,9 @@ public static partial class Api
                     // Codex PR 150: the page-defect notice is shown with the text (provision.js renders source_notices)
                     .Append(d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null).OfType<string>()
                     .Concat(d.NoticesFor(spanned)),   // owner PD-QUAL-ER2008: page notices go with the text
-                annexures = Annexures.Of(d).Where(a => a.Parents.Contains(u.Number, StringComparer.OrdinalIgnoreCase)).Select(a => new { name = a.Name, notice = a.Notice, beside = a.Beside, page = a.Pages.Count == 0 ? (int?)null : a.Pages[0], link = a.Pages.Count == 0 ? null : $"/d/{Uri.EscapeDataString(doc)}?p={a.Pages[0]}" }),
+                annexures = Annexures.Of(d).Where(a => a.Parents.Contains(u.Number, StringComparer.OrdinalIgnoreCase)).Select(a => (book: d, a, name: a.Name))
+                    .Concat(Annexures.InOtherBooks(g.Documents, doc, u.Number).Where(x => Seen(x.Book.DocId)).Select(x => (book: x.Book, a: x.Entry, name: $"{x.Entry.Name} ({x.Book.Title})")))
+                    .Select(x => new { x.name, notice = x.a.Notice, beside = x.a.Beside, page = x.a.Pages.Count == 0 ? (int?)null : x.a.Pages[0], link = x.a.Pages.Count == 0 ? null : $"/d/{Uri.EscapeDataString(x.book.DocId)}?p={x.a.Pages[0]}" }),
                 prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
                 history = history.Select(h => new
                 {

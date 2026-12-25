@@ -711,7 +711,7 @@ public static partial class Api
             {
                 bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
                 // words that stand after a heading the split passed over are another provision's: they are not named by this one
-                var links = UnitsShown(e).Where(i => !ProvisionRemainder.PastMissedHeading(s.Generation.Documents[provPix!.Units[i].DocId], provPix.Units[i], e.Page, e.Start)).Take(2).Select(i => ProvisionMore(s.Generation, provPix!, i, Seen)).OfType<object>().ToList();
+                var links = UnitsShown(e).Where(i => !ProvisionRemainder.PastMissedHeading(s.Generation.Documents[provPix!.Units[i].DocId], provPix.Units[i], e.Page, e.Start)).Take(provPix?.DividedOtherwiseThanSearch.Contains(e.DocId) == true ? 9 : 2).Select(i => ProvisionMore(s.Generation, provPix!, i, Seen)).OfType<object>().ToList();
                 return links.Count == 0 ? null : links;
             }
             object EvidenceJson(EvidenceItem e) => new

@@ -73,4 +73,18 @@ public class RuleBookDivisionTests
         Assert.Same(forPages, svc.PageProvisions); Assert.Same(forSearch, svc.DisplayProvisions);
         Assert.Same(forSearch, new Mimamsa.Core.Search.SearchService(ix, _ => false) { AgentProvisions = forSearch }.PageProvisions);
     }
+
+    /// A reference goes to the book printed after its number, whether or not "the" stands before the name.
+    [Theory]
+    [InlineData("under Regulation 7 of Lamp Regulations for the Army, Part-I (2008), the clerk", "Lamp Regulations for the Army, Part-I", true, false)]
+    [InlineData("see regulation 7 of the Lamp Regulations for the Army , Part- I (2008).", "Lamp Regulations for the Army , Part- I", true, false)]
+    [InlineData("under section 84 of Lamp Act, 1950 will", "Lamp Act", false, false)]
+    [InlineData("under Regulation 8 of Part-1 of these Regulations can be made", "Part-1", true, true)]
+    [InlineData("under regulation 7 of these Regulations the clerk", null, false, false)]
+    [InlineData("under regulation 7 above, the Lamp Act notwithstanding", null, false, false)]
+    public void AReferenceNamesItsBook(string text, string? book, bool part, bool same)
+    {
+        var r = Assert.Single(Mimamsa.Core.Search.ProvisionIndex.ParseReferences(text));
+        Assert.Equal((book, part, same), (r.Book, r.Part, r.SameWork));
+    }
 }

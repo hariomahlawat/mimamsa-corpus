@@ -61,6 +61,9 @@ public class AnnexureTests
         var xix = Annexures.Of(Book(two, "regulations")).Single(a => a.Name.StartsWith("Appendix XIX:"));
         Assert.Contains("36", xix.Parents); Assert.Contains("stands in Appendix XXI", xix.Beside!); Assert.Contains("stands in Appendix XXI", xix.Notice);
         // regulations 34 and 45 of Part II mean Appendix VII of Part I
+        var held = new Dictionary<string, DocumentRecord> { [one] = Book(one, "regulations"), [two] = Book(two, "regulations") };
+        foreach (var n in new[] { "34", "45" }) { var (book, entry) = Assert.Single(Annexures.InOtherBooks(held, two, n)); Assert.Equal(one, book.DocId); Assert.StartsWith("Appendix VII:", entry.Name); }
+        Assert.Empty(Annexures.InOtherBooks(held, two, "32")); Assert.Empty(Annexures.InOtherBooks(new Dictionary<string, DocumentRecord> { [two] = held[two] }, two, "34"));
         Assert.Equal(["32", "39"], Annexures.Of(Book(two, "regulations")).Single(a => a.Name.StartsWith("Appendix VII:")).Parents);
         Assert.Equal(Enumerable.Range(91, 93), Annexures.Of(Book(two, "regulations")).SelectMany(a => a.Pages).Order());             // every page after the last regulation
         Assert.Equal(Enumerable.Range(109, 37), Annexures.Of(Book(one, "regulations")).SelectMany(a => a.Pages).Order());
