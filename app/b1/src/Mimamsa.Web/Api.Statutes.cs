@@ -11,6 +11,11 @@ public static partial class Api
     const string CandidateText = "Candidate (automated, not verified)";
 
     static object TextReliabilityDto(DocumentRecord d) => d.TextAssessment is not { } a ? new { state = "not_assessed", label = (string?)null, basis = (string?)null, excluded_from_search = false }
+        // Hindi that a scanner read as Latin letters holds no Devanagari sign, so the script check calls it reliable
+        : a.Reliability == TextQuality.Reliable && Mimamsa.Core.Search.ProvisionSegmenter.EnglishAfterMisreadHindi(d) is { } english
+          ? new { state = TextQuality.PartlyUnreliable, label = (string?)"Pages before the English text unreliable",
+                  basis = (string?)$"The pages before page {english} hold almost no English words. They look like Hindi read by a scanner as Latin letters. The English text begins on page {english}.",
+                  excluded_from_search = d.TextExcludedFromSearch }
         : new
         {
             state = a.Reliability,
