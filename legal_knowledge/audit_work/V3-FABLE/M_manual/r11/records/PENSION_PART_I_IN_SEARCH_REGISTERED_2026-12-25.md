@@ -64,3 +64,7 @@ This changes no answer for the better; it corrects what an officer opens from it
 
 ### Trace of the lost 341 (engineer, on questions of the engineer's own)
 Confirmed by the code: for each search one place is kept for the nearest regulation by meaning, three for Acts and Rules. 81 scored 0.547, 341 scored 0.543. A repair needs marks and fresh questions first; none is built.
+
+### The reviewer's own trace of both losses (25 December 2026, 17,589 and 17,895 texts, meaning on)
+- **341:** first by meaning before (0.602) in both searches; regulation 81 of Part II scores 0.611 and takes the one place. 341 is in neither list afterwards, not even by words. Pattern confirmed on the question itself.
+- **Rule 7:** never had a place by meaning, before or after; it stood under Further provisions only. With the new pieces the places there go to paragraphs that fell out of the main list. A second path: a repair of the one place alone need not bring it back. In this question the new regulations that lead by meaning (47, 100) do not fit it.
