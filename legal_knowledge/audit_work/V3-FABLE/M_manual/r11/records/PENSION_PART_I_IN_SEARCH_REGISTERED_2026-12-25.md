@@ -68,3 +68,17 @@ Confirmed by the code: for each search one place is kept for the nearest regulat
 ### The reviewer's own trace of both losses (25 December 2026, 17,589 and 17,895 texts, meaning on)
 - **341:** first by meaning before (0.602) in both searches; regulation 81 of Part II scores 0.611 and takes the one place. 341 is in neither list afterwards, not even by words. Pattern confirmed on the question itself.
 - **Rule 7:** never had a place by meaning, before or after; it stood under Further provisions only. With the new pieces the places there go to paragraphs that fell out of the main list. A second path: a repair of the one place alone need not bring it back. In this question the new regulations that lead by meaning (47, 100) do not fit it.
+
+## Two clarifications of the marks (25 December 2026, after the engineer's report on b8d6f300)
+**On the time:** both were written in the same command that started the reviewer's run, but the command stood in the wrong folder and they were not saved. They are entered here after the run, unchanged in substance. By the strict wording both points would fail.
+- **Mark 1, opening words** may differ for the three documents, if each is the true beginning of the regulation in which the passage begins, and the needed provisions stay 50 and 47.
+- **Mark 5, related provisions** may rise at other documents only if every added relation comes from one of the three, its printed words name that section, and none is lost.
+
+## Result for b8d6f300: NOT ACCEPTED YET, marks 2 and 4 open (25 December 2026)
+Test copy with 17,589 texts, vectors 889d65fa…, search by meaning on; 80 of 80 answered with a pack.
+1. **Met.** All 80 the same in passages, text and order; needed provisions 50 and 47. All openings of the 15 passages of Part II are true; regulations 12 and 80 now stand where 11 and 78 stood wrongly.
+2. **Not met.** No label is wrong. But three passages cover two regulations (36 and 37, 67 and 68, 80 and 81) and do not name both as labels, and others name none. The program names a provision only where something is linked to it, in every document and before this change too. The numbers can be read in the opening, the passage or the remainder.
+3. **Met.** Each remainder ends where its regulation ends.
+4. **Not met.** All 335 numbers open their own regulation. But 12 of the 25 references printed in Part II name a regulation "of Pension Regulations for the Army, Part I (2008)" and open the regulation of that number in Part II: in regulations 3, 30, 33 (two), 39, 40 (two), 72, 81, 91 and 104 (two). An officer who follows "Regulation 82" from regulation 72 comes to the wrong text without notice.
+5. **Met.** 1,513 pages of the Army Act, the Act of 1950, Army Rules, the Tribunal Act and both volumes of the Regulations compared with the version before: 31 relations added, all 31 with the printed words, none lost, nothing else changed. Two come from Part I (Army Act sections 38 and 43), 29 from the Rules of 1953.
+6. **Open:** the release note is not written.
