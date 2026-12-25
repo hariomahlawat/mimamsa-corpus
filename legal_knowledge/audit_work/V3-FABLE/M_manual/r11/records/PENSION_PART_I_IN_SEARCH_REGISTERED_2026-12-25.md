@@ -51,3 +51,16 @@ Trial copy on exp18h with Part I read as a judgment, vectors a9089236…, search
 - Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence; preface with date of effect 1 July 2008; regulations 1 to 196 and Appendices I to X complete; the correction register closes the book.
 - The file's own properties call it "Final Draft"; those of Part II do too. Nothing printed on the pages says draft.
 **Finding: identified as Part I (2008), as published by the department.** Not a finding on legal validity or on later amendments. "Search only" rests on completeness not being shown by the automatic check, not on a defect; the owner's quotation policy of 17 December covers it, and the register names that policy for this very copy. The correction is to be made as a new version of the identity record with this evidence, not by an override in the program, and for evaluation builds only.
+
+## New division for the pages, old pieces for the search: marks (registered 25 December 2026, before the engineer's version is seen)
+Proposal of the engineer: search, vectors and the choice of passages keep the pieces measured with the corrected endings (17,589 texts, vectors 889d65fa…); provision pages, previous and next, links, appendices and the numbers printed at a passage use the new division. All marks needed:
+1. **Answers the same:** on the 80, the same passages, text and order in the main list and in Further provisions as in the stored answers of the endings version; search by meaning on, number of texts and file hash confirmed. Only labels, links, notices and folded remainders of the three documents may differ.
+2. **Labels true:** every label of the three documents shown on the 80 is checked by script against the division and by the reviewer on the page. A passage that covers two regulations names both; none names one that does not stand in it.
+3. **Folded remainder:** it ends where the regulation named above it ends on the page, and nothing of it is lost.
+4. **Links (mark 8 of the division):** each number 1 to 196, 1 to 105 and 1 to 34 opens its own regulation. If Part I stays a judgment in the app, its links say plainly that it is not divided there; none opens a wrong piece.
+5. **No other document changes** in label, link or page.
+6. **Said openly:** the release note states that regulations known only from the new division are reached by number and link and by the word search over pages, but do not lead an answer by meaning.
+This changes no answer for the better; it corrects what an officer opens from it.
+
+### Trace of the lost 341 (engineer, on questions of the engineer's own)
+Confirmed by the code: for each search one place is kept for the nearest regulation by meaning, three for Acts and Rules. 81 scored 0.547, 341 scored 0.543. A repair needs marks and fresh questions first; none is built.
