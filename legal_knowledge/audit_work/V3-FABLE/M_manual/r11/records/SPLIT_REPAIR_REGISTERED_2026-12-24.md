@@ -103,3 +103,19 @@ The Tribunal's rules are back as they were; the merged release is in it. Same 80
 - Shown: a passage of the answer (main list or further provisions) contains words of that provision, 60 letters or more in a row, or carries its label. Any held copy of the Act counts, in both versions.
 - Both versions: present build r4 and candidate A, the same questions, once each.
 - Marks as registered: A more than now; B not fewer; in B an old Act in the main list of at most 1 answer in 10; RB1 v1.1 (irrelevant passages at most 2 points more; passages only in the candidate at least as often useful as those only in the present build); no more questions misleading to both readers. Two blind readers.
+
+### Step 2, critical provisions (25 December 2026; scripts and AI judgement, not legal review)
+30 fresh questions by two writers from the printed law; second markers without the writers' keys. Named by both: 63 provisions, 33 in part A and 30 in part B (writers 67, markers 77). Both versions answered all 30, a pack on each. Scoring program written before any comparison was seen.
+
+| | Present build r4 | Candidate A |
+| --- | --- | --- |
+| A: facts before 1 July 2024 (33) | 3 | 4 |
+| B: other questions (30) | 12 | 13 |
+| Lost | | none |
+| Old Act in the main list, part B | 0 of 15 | 0 of 15 |
+
+The gains are section 105 of the Evidence Act and paragraph 520 of the Regulations. Marks on critical provisions are met, by one provision each.
+
+**What the figures mean.** 18 of the 33 in part A stand in the two repealed Acts; the candidate shows 1 of the 18, as passage or as link. Dividing the Acts makes them open by number; it does not make the search choose them. The other 15 of part A stand in the Army Act, the Army Rules and the Regulations: 3 shown by both versions. So the division is necessary for old cases and nowhere near sufficient.
+
+Limits: one run each; 12 of 30 answers changed; the four pension questions flagged by a marker rest on Rules of 2008 where later Rules may govern (same key for both versions).
