@@ -49,3 +49,25 @@ Proposal: S, search aids written beforehand by AI readers from each section's te
 **For the owner later:** AI-written search aids in a production library, never shown and never evidence, but able to lead the search wrongly.
 
 **Instruction and packets checked before the first reader starts:** 15 packets, 1,420 sections of the four Acts, hashes right, all 24 needed sections in them. Two changes asked for: a repeal section that also says what happens to pending matters gets sentences; the nine sections cut at 6,000 characters are given in full. After that one version only. Nothing else in the instruction points to a question or a missed section. The starting figures for CL1 are taken at af962fbc as registered, before PR 216.
+
+## Result of the first test (25 December 2026; offline, used questions; scripts and AI judgement)
+**Failed at condition 4(c). S with P and D as fixed is closed; no program code was written.**
+
+| Condition | Result |
+| --- | --- |
+| Control: heading as an extra vector | first three of the own Act: text 6, heading 5, situations 11 of 24; 6 above the control (3 needed). Recomputed by the reviewer with a separate script |
+| (a) at least 10 of 24 | met: 11. Median place 15 → 4 in the reviewer's calculation (engineer: 17 → 4) |
+| (b) at least 7 of 24 reached with P and D | met by the engineer's figure: 9. Not recomputed |
+| (c) places in at most 8 of the 80 used questions | **not met: 77 of 80;** none of the 80 has a criminal provision in its key |
+| (d) at most 2 of 50 situations misstate the section | met: 0 of 50 (seed 20270102, reviewer's own reading against the section as printed in the packet, first 800 to 900 characters) |
+
+**Reading.** Everyday sentences find the right section inside an Act. They cannot say whether the Act is engaged, because only these four Acts have them and an officer's words lie nearer to any everyday sentence than to statute text.
+
+## Second idea (registered before any sentence for service law is written): the same aids for all law that competes
+Sentences of the same kind, by the same instruction, for the Army Act, the Army Rules, both volumes of the Regulations, the Tribunal Act and its rules, and the pension and entitlement rules; about 1,700 provisions. All compete on equal terms. The rule for a place is fixed and hashed before any score is seen; the answer does not become longer.
+Offline marks, all needed:
+1. Criminal procedure and evidence: at least 7 of the 24 reached.
+2. The 80 used questions: a place for a criminal Act in at most 8.
+3. Service law, the 150 critical provisions of the 80 questions: within the first ten of all law at least as many as by text alone, and none of the 51 now shown falls out of the candidates.
+4. Sample of 50 of the new sentences: at most 2 misstate the provision. Sentences on the Regulations stay out of the repository.
+A pass leads to a development build and then to the sealed set CL1. A failure of 2 ends the attempt to decide engagement by nearness; the next one would use the service-law provisions that themselves point to the criminal Acts.
