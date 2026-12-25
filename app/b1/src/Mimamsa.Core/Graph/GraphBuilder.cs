@@ -15,7 +15,7 @@ namespace Mimamsa.Core.Graph;
 
 public static partial class GraphBuilder
 {
-    public const string Version = "c15-graph-1";
+    public const string Version = "c15-graph-2";
     public const string ReviewUnreviewed = "UNREVIEWED";
 
     [GeneratedRegex(@"^(?:(?<p>s|ss|r|rr|reg|rule|regulation|section)\.?\s*)(?<n>\d{1,3}[A-Z]{0,2})", RegexOptions.IgnoreCase)] private static partial Regex ProvRef();

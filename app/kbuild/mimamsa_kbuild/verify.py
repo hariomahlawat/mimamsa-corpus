@@ -167,7 +167,7 @@ def build_model_release(*, release_id: str, release_sequence: int, model_dir: Pa
         "corpus_generations": [],
         "compatibility": {"knowledge_format": "1.0", "min_app_version": "0.16.0", "max_app_version": None,
                           "contracts": {"v1": "1.0.0", "corpus": "mimamsa-corpus-contract/2.0"}, "knowledge_schema_version": 1,
-                          "graph_builder_version": "c15-graph-1", "index_format": "mimamsa-index-sqlite-1",
+                          "graph_builder_version": "c15-graph-2", "index_format": "mimamsa-index-sqlite-1",
                           "text_store_format": "mimamsa-text-store/1", "vector_store_format": "MIMVEC01",
                           "required_models": [{"model_id": model_id, "role": "EMBEDDER", "sha256": msha}]},
         "components": [

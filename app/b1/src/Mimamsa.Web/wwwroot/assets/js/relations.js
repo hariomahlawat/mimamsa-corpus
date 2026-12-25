@@ -89,8 +89,9 @@ export function renderRelations(box, r, { onOpen, nav, showNotices = true, notic
       h("div.absence", r.caution));
     for (const c of r.correspondence) {
       const head = c.direction === "replaces"
-        ? (c.new_provision
-          ? h("span", `s.${c.new_section}: a new provision; the comparison table names no counterpart in the repealed code.`)
+        ? (!(c.other || []).length
+          ? h("span", c.new_provision ? `s.${c.new_section}: a new provision; the comparison table names no counterpart in the repealed code.`
+            : `s.${c.new_section}: the comparison table names no old section here.`)
           : h("span", `s.${c.new_section} corresponds to `, ...(c.other || []).flatMap((t, i) => [i ? ", " : null, sectionLink(t, nav)]), " in the repealed code."))
         : h("span", `This section (s.${c.this_section}) corresponds to `, sectionLink((c.other || [])[0], nav), c.new_section !== (c.other || [])[0]?.section ? ` (row ${c.new_section})` : "", " in the new code.");
       add(s, h("div.cand.rel-row", { "data-direction": c.direction }, h("div.cand-head", candidateChip(c.label), head),
