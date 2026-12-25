@@ -112,6 +112,10 @@ public class StatuteRelationsTests
         }
         foreach (var fam in new[] { "no:45 of 1860", "no:2 of 1974", "no:1 of 1872" })
             Assert.Contains(r.Notices[fam], n => n.Kind == "repealed_by" && n.Evidence is not null);
+        // Codex review of PR #221: another copy of the tables gives no pairs, and takes none of the notices with it
+        var other = StatuteRelations.Build(g, (_, _) => null);
+        Assert.Empty(other.Edges);
+        Assert.Equal(r.Notices.SelectMany(n => n.Value.Select(x => (n.Key, x.Kind, x.Text))), other.Notices.SelectMany(n => n.Value.Select(x => (n.Key, x.Kind, x.Text))));
         Assert.Equal(TextQuality.Unreliable, g.Documents["act-army-1950-hi"].TextAssessment!.Reliability);
         Assert.Equal(TextQuality.Reliable, g.Documents["act-bns-2023-alt-d163e7"].TextAssessment!.Reliability);
         Assert.Equal(TextQuality.Reliable, g.Documents["act-army-1950"].TextAssessment!.Reliability);
