@@ -571,7 +571,10 @@ app.Use(async (ctx, next) =>
     else h.CacheControl = "no-cache";
     // C14 F05: every API response names the serving-policy epoch at the moment it is sent, so the client notices a
     // withdrawal on its next request and re-checks the documents it has open.
-    if (path.StartsWith("/api/")) ctx.Response.OnStarting(() => { ctx.Response.Headers["X-Mimamsa-Policy-Epoch"] = state.Epoch.ToString(System.Globalization.CultureInfo.InvariantCulture); return Task.CompletedTask; });
+    if (path.StartsWith("/api/")) ctx.Response.OnStarting(() => { ctx.Response.Headers["X-Mimamsa-Policy-Epoch"] = state.Epoch.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        // and the notices of the library this very request was answered from: the banner of an open page follows a change of library
+        if ((ctx.Items[GenerationHost.SlotKey] is GenerationSlot gs ? gs.Services : activationConf ? null : app0) is { } sv) ctx.Response.Headers[Api.SiteNoticesHeader] = Api.SiteNoticeCodes(sv);
+        return Task.CompletedTask; });
     // ChatGPT review of PR #80 (P1): a document whose stored text fails an integrity check is withheld with a controlled,
     // content-free response; nothing partial or cached of it is sent, and the log names only the route.
     try { await next(); }

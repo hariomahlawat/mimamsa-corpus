@@ -1,10 +1,11 @@
 // Same-origin JSON API client. Session is an HttpOnly cookie; state-changing calls send the CSRF token.
 // Responses are never cached (server sends no-store; fetch uses cache: "no-store").
-export const state = { session: null, online: true, listeners: new Set(), epoch: null };
+export const state = { session: null, online: true, listeners: new Set(), epoch: null, notices: null };
 
 /** C14 F05: every API response names the serving-policy epoch; a change means a withdrawal or reinstatement happened,
  *  and open documents must be re-checked (event "mimamsa:policy-changed"). */
 export function noteEpoch(r) {
+  noteNotices(r);
   const v = r?.headers?.get?.("X-Mimamsa-Policy-Epoch");
   if (v == null || v === "") return;
   const e = Number(v);
@@ -12,6 +13,15 @@ export function noteEpoch(r) {
   const before = state.epoch;
   state.epoch = e;
   if (before !== null && before !== e) window.dispatchEvent(new CustomEvent("mimamsa:policy-changed", { detail: { from: before, to: e } }));
+}
+
+/** Every API response also names what the site cannot do at present; a change means another library was put in service. */
+function noteNotices(r) {
+  const n = r?.headers?.get?.("X-Mimamsa-Site-Notices");
+  if (n == null) return;
+  const before = state.notices;
+  state.notices = n;
+  if (before !== null && before !== n) window.dispatchEvent(new CustomEvent("mimamsa:notices-changed"));
 }
 
 export class ApiError extends Error {

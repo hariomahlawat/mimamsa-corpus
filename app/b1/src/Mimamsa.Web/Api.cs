@@ -394,7 +394,7 @@ public static partial class Api
     static object SessionDto(Principal p, AppServices s) => new
     {
         authenticated = true, user = p.Username, role = p.Role, csrf = p.Csrf, release = ReleaseDto(s),
-        degraded = SiteNotices(MeaningConfigured || s.Product.ShipsMeaning, s.Search.AgentMeaning is not null).Select(n => new { code = n.Code, text = n.Text }).ToArray(),
+        degraded = SiteNoticesOf(s).Select(n => new { code = n.Code, text = n.Text }).ToArray(),
         // V3 item 7: the research-layer capability is present only when the switch is ON (OFF: the session is unchanged)
         capabilities = Capabilities(s),
         gate = GateText,
@@ -402,6 +402,10 @@ public static partial class Api
 
     /// Set at start: this site is meant to search by meaning.
     internal static bool MeaningConfigured;
+
+    internal const string SiteNoticesHeader = "X-Mimamsa-Site-Notices";
+    static IReadOnlyList<(string Code, string Text)> SiteNoticesOf(AppServices s) => SiteNotices(MeaningConfigured || s.Product.ShipsMeaning, s.Search.AgentMeaning is not null);
+    internal static string SiteNoticeCodes(AppServices s) => string.Join(",", SiteNoticesOf(s).Select(n => n.Code));
 
     /// Shown at the top of every page. Search by meaning that is meant to be on and is not must be told: the answers look the same, and are poorer.
     internal static IReadOnlyList<(string Code, string Text)> SiteNotices(bool meaningWanted, bool meaningOn)

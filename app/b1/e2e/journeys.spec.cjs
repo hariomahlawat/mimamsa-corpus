@@ -584,3 +584,24 @@ test("C14-INT-02 an older relationship refresh finishing late keeps a newer pass
   expect(result.afterNewerFailed).toBe(true);
   expect(result.afterOlderFinished).toBe(true);
 });
+
+test("the banner of an open page follows the site's notices when another library is put in service", async ({ page }) => {
+  await login(page);
+  const off = "Search by meaning is not working on this installation.";
+  await expect(page.locator("#banner-dev")).not.toContainText(off);
+  let on = true;
+  await page.route("**/api/**", async (route) => {
+    const r = await route.fetch(), headers = { ...r.headers(), "x-mimamsa-site-notices": on ? "NOT_PRODUCTION,MEANING_OFF" : "NOT_PRODUCTION" };
+    if (new URL(route.request().url()).pathname !== "/api/session") return route.fulfill({ response: r, headers });
+    const s = await r.json();
+    if (on) s.degraded.push({ code: "MEANING_OFF", text: off });
+    return route.fulfill({ response: r, headers, json: s });
+  });
+  await search(page, "lanterns");                                      // no page load and no new sign-in
+  await expect(page.locator("#banner-dev")).toContainText(off);
+  await expect(page.locator(".hit").first()).toBeVisible();            // what was on screen stays
+  on = false;
+  await search(page, "notice");
+  await expect(page.locator("#banner-dev")).not.toContainText(off);
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+});

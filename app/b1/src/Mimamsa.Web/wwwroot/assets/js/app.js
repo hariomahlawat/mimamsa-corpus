@@ -59,6 +59,14 @@ window.addEventListener("mimamsa:unauthenticated", () => {
 // home is displayed (Codex review of PR #70).
 // C15: the Commander workspace and Studio pages re-render too (library-derived content follows withdrawals), and so does
 // an open graph view, with the poll running while it is shown (Codex review of PR #75).
+window.addEventListener("mimamsa:notices-changed", () => { if (S) refreshSiteNotices(); });
+// The banner states what this site cannot do at present (search by meaning off). Another library may have been put in service.
+async function refreshSiteNotices() {
+  const before = S;
+  let s; try { s = await api("/api/session"); } catch { return; }      // the next change or page load reads it again
+  if (S !== before || s?.user !== before?.user) return;           // signed out or another user in the meantime
+  S.degraded = s.degraded; S.release = s.release; renderBanner();
+}
 window.addEventListener("mimamsa:policy-changed", () => { if (S) { research.revalidateOpenDocuments(); refreshRelations(); invalidateLibrary(); research.refreshHome(); refreshWorkspace(); refreshGraph(); refreshResearchLayer(); refreshReading(); } });
 const POLICY_POLL_MS = 10_000;
 setInterval(async () => {
@@ -86,12 +94,16 @@ function applyView() {
 $("#view-practitioner").addEventListener("click", () => { session.set("view_mode", "practitioner"); applyView(); if (research.R.el) { research.R.el.classList.remove("no-ctx"); } route(); });
 $("#view-commander").addEventListener("click", () => { session.set("view_mode", "commander"); applyView(); if (research.R.el) research.R.el.classList.add("no-ctx"); route(); });
 
-function renderShell() {
+function renderBanner() {
   const rel = S?.release;
   $("#banner-text").textContent = rel?.banner || "Research and candidate data. Not legally verified.";
   $("#banner-meta").textContent = rel ? `AUTH-LEDGER v${rel.auth_ledger_version} · Release ${rel.release_id}` : "";
   const dev = (S?.degraded || []).map((d) => d.text).join(" ");
   $("#banner-dev").textContent = dev; $("#banner-dev").hidden = !dev; $("#banner").title = [$("#banner-text").textContent, dev].filter(Boolean).join(" ");
+}
+function renderShell() {
+  const rel = S?.release;
+  renderBanner();
   const deg = $("#degraded");
   clear(deg);
   const items = [];   // C14 S3: one banner line; the development-key statement moved onto it (#banner-dev)
