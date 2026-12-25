@@ -68,3 +68,5 @@ By the strict letter, marks 2 and 3 as first written would fail where a part was
 - **Mark 4 met:** notice in 25 of 80 and 38 of 48 sentences; elsewhere a known word decides.
 - **Mark 3:** in the new version all 18 questions that name a service lead with that service's law. The comparison with r5 is still to be made.
 - Of the 48 sentences: Army or open 24 of 24 led by Army law; Navy and Air Force without a name now mostly led by Army law, as the owner accepted.
+- **Mark 3, completed:** 18 questions that name a service, r5 against 2565b155: 10 the same, 8 changed (4 Navy, 4 Air Force, none for the Army). In seven, every passage that leaves is Army law; it was there because a part of the question had been read for itself. In one only the order changes. **Met as read before the run**; by the first wording ("answered as before") it would not be met. Not everything that comes in fits: a page on the uniform for a break-in, unlawful detention of pay for an arrest.
+So for 2565b155: marks 2, 3 and 4 met as read, mark 1 failed on length.
