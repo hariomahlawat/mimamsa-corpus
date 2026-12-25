@@ -16,7 +16,7 @@ from pathlib import Path
 import pytest
 from conftest import KBUILD, copy_build, load_spec
 
-from mimamsa_kbuild import engine, miml_integration as miml, stages
+from mimamsa_kbuild import engine, miml_integration as miml, product_inputs, stages
 from mimamsa_kbuild.cli import make_context, run_build
 from mimamsa_kbuild.errors import BuildRefused
 
@@ -449,6 +449,22 @@ def test_g_clean_build_binds_prechecks_and_proves_coverage(built):
 def test_stub_is_not_the_committed_tool():
     assert (KBUILD / "tests" / "miml_reconcile_stub.py").is_file()
     assert "tests" not in Path(miml.RECONCILE_TOOL_REL).parts
+
+
+# ------------------------------------------------------------------ program and corrected pages belong together: S4 asks
+
+def test_s4_refuses_a_library_whose_pages_are_not_the_ones_this_program_needs(built, tmp_path, mirror, dev_key, accel_tool, monkeypatch):
+    """Fails when S4 no longer calls require_library_fit. The fixture has no quotation register: the check must not depend on one."""
+    out = copy_build(built["out"], tmp_path / "out")
+    doc = json.loads(next((built["root"] / "S4" / "tree").rglob("derived_text.jsonl")).read_text(encoding="utf-8").splitlines()[0])["doc_id"]
+    monkeypatch.setattr(product_inputs.library_fit, "load", lambda b: [
+        {"id": "x", "code": product_inputs.library_fit.RULES, "marker": '"format"', "documents": {doc: {"1": ["0" * 64]}}}])
+    later = []
+    for sid in ("S5", "S6", "S7", "S8", "S9"):
+        monkeypatch.setitem(stages.STAGES, sid, lambda ctx, work, _s=sid: later.append(_s))
+    with pytest.raises(BuildRefused, match="PAGE_NOT_CORRECTED") as e:
+        run_build(load_spec(), out, mirror=mirror, dev_key=dev_key, accel=accel_tool, apply_budget=False, from_stage="S4")
+    assert e.value.stage == "S4" and later == []
 
 
 # ------------------------------------------------------------------ G5: test overrides only on a CP-1 fixture-mirror build

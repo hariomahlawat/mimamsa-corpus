@@ -1,3 +1,8 @@
+import hashlib
+import json
+import shutil
+import subprocess
+
 import pytest
 
 from mimamsa_kbuild import REPO, library_fit as fit, product_inputs
@@ -64,3 +69,36 @@ def test_an_unreadable_or_absent_list_refuses(tmp_path):
     for bad in (b"{}", b'{"format": "mimamsa-library-fit/1", "repairs": []}', b'{"format": "mimamsa-library-fit/1", "repairs": [{"id": "a", "documents": {"d": {}}}]}'):
         with pytest.raises(ValueError, match="LIBRARY_FIT"):
             fit.load(bad)
+
+
+@pytest.mark.parametrize("held, says", [(True, "REACHED_THE_VECTORS"), (False, "LIBRARY: this program and this library do not belong together")])
+def test_the_evaluation_build_script_asks(tmp_path, held, says):
+    """The real script and the real check in a small repository; what the script starts before them is a stand-in. Fails when the call is removed."""
+    repo, site = tmp_path / "repo", tmp_path / "site"
+    code = {r["code"] for r in REPAIRS}
+    for rel in {"tools/dev/New-InternalBuild.ps1", "tools/release/check_library_fit.py", "app/kbuild/mimamsa_kbuild/library_fit.py", fit.RULES, *code}:
+        (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / rel, repo / rel)
+    for rel, text in {"tools/dev/Start-ResearchCandidate.ps1": "param($Settings, $PdfjsDist, $Out, [switch]$BuildOnly)\nNew-Item -ItemType Directory $Out | Out-Null\n",
+                      "tools/quotation/check_register.py": "", "config/research/wp7.json": '{"tables": {}}'}.items():
+        (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+        (repo / rel).write_text(text, encoding="utf-8")
+    git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.autocrlf=false", "-c", "commit.gpgsign=false"]
+    for a in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
+        subprocess.run([*git, *a], check=True, capture_output=True)
+    records = site / "generations" / "g1" / "records"
+    records.mkdir(parents=True)
+    (site / "ACTIVE").write_text("g1", encoding="utf-8")
+    lib = library() if held else library(change=("rules-aft-procedure-rules-2008", "23"))
+    (records / "derived_text.jsonl").write_text("".join(json.dumps(r) + "\n" for r in lib), encoding="utf-8")
+    (tmp_path / "register.json").write_text("{}", encoding="utf-8")
+    settings = {"Mimamsa:Site": str(site), "Mimamsa:Research:Agent:ProfileData": str(tmp_path),
+                "Mimamsa:Quotation:PolicyFile": str(tmp_path / "register.json"), "Mimamsa:Quotation:PolicySha256": hashlib.sha256(b"{}").hexdigest(),
+                "Mimamsa:Research:Agent:Meaning:VectorsFile": str(tmp_path / "REACHED_THE_VECTORS"), "Mimamsa:Research:Agent:Meaning:VectorsSha256": "0"}
+    (tmp_path / "settings.json").write_text(json.dumps(settings), encoding="utf-8")
+    launch = {"port": 1, "pgPort": 1, "database": "abc", **{k: "x" for k in ("pgBin", "pgData", "adminRole", "adminPasswordFile", "appRole", "appPasswordFile")}}
+    (tmp_path / "launch.json").write_text(json.dumps(launch), encoding="utf-8")
+    r = subprocess.run(["pwsh", "-NoProfile", "-NonInteractive", "-File", str(repo / "tools/dev/New-InternalBuild.ps1"), "-Settings", str(tmp_path / "settings.json"),
+                        "-PdfjsDist", str(tmp_path), "-Out", str(tmp_path / "out"), "-Launch", str(tmp_path / "launch.json")],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+    assert r.returncode != 0 and says in r.stdout + r.stderr, (r.stdout + r.stderr)[-1500:]   # with fitting pages it goes on, to the vectors that are not there
