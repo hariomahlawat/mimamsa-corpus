@@ -45,3 +45,10 @@ Engineer's figures on 200 own sentences, hash fixed before any score: at the lea
 
 ## Repair A, second form (commit 10492616): reading of A1, saved before the run
 The selection stays that of r5; a passage outside the part that came in by meaning only is left out when the quotations are made, and nothing moves up. "Has a place by meaning" is read as a place in the finished answer (main list, further provisions, headings beside it), not in the program's inner list. The wording of A1 did not settle this; the reviewer's own proposal of the empty place implies it. A passage also found by its words may stay and is counted.
+
+## Repair A, second test (10492616): all five marks met, accepted by AI review
+80 used questions, each with a pack: 74 answers the same, 6 the same less one Finance Act passage (i6, i12, i13, a6, a8, p15); no other change.
+- **A1 met** as read before the run. Three passages stay: a1 from the part kept; a13 (section 32) and i13 (section 38), found by words.
+- **A2 met:** 50 anywhere, 47 in the main list. **A3 met:** sections open, the Act is found by words, and a question naming section 76 or 184 leads with it.
+- **A4 met:** main list 669 to 663 passages, 4,720 to 4,691 letters. **A5 met:** the six passages left out are all tax or customs sections.
+This was the second form tried on the same used questions; no fresh questions were asked. The source difference was read. Not in any build yet.
