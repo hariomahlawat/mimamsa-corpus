@@ -92,3 +92,7 @@ The 80 questions are used ones: passing repairs a loss, it does not prove better
 The engineer's rule, fixed before the run, chose the factor 2 (126 development questions, 297 needed provisions: 1.1 loses one, 1.25, 1.5 and 2 none, none gains). With 2, section 58 still stands before paragraph 168 (42.7 against 27.86), so mark 2 cannot be met. The engineer stopped there and did not ask the 80. Right.
 **The repair counts as failed.** 1.25 would fit, but both sides know this only from the one answer; the development questions do not tell the factors apart. The reviewer knows the answer too, so a new rule from him today would be no better. No new rule is registered on these questions.
 **The single loss goes to the owner (PD-END-01), with both sides.** The jump at place 30 stays a known weakness; a later repair needs fresh questions.
+
+### Ruling withdrawn (25 December 2026)
+The engineer reports that the search by meaning was off in all five factor runs ("vector file lacks 477 of 18069 texts"). They measured the word search alone; the choice of 2 and the loss at 1.1 are void. **The ruling above is withdrawn, and PD-END-01 is withheld from the owner,** who has been told. The rule stays as fixed: the largest factor that loses nothing on the same development questions; repeated with the search by meaning on, reported whatever comes. The five marks stay.
+Not touched: the reviewer's own runs before and after the endings (the candidate logs hold lists by meaning for every query), and the trace. The 12 annexure questions have not been asked of the new copy.
