@@ -36,3 +36,17 @@
 2. **Standing marks stay:** no needed provision lost, main list not longer, Army first, Entitlement Rules keep their places. If a proposal gains clearly but loses some, it is not passed by the reviewer; each loss is read and the owner decides with both numbers.
 3. **Fresh questions:** written by the reviewer only when the code is fixed, at least a third on the Army Rules; the sealed sets W and Z are not used for this.
 4. No word lists, no rule for a single provision or question; settings chosen on the engineering session's own questions, not on the 80.
+
+## At which step the 43 are dropped (same day, from the same trace)
+| Step | Place 1 to 3 | Place 4 to 10 | Together |
+| --- | --- | --- | --- |
+| never enters the short list of provisions of any query | 3 | 18 | 21 |
+| in the short list and on the page list, not in the answer | 7 | 7 | 14 |
+| in the short list only | 2 | 1 | 3 |
+| on the page list only | 0 | 1 | 1 |
+| its passage is in the answer, but not enough of the provision's own text is | 2 | 2 | 4 |
+
+- Of the 14 at places 1 to 3, ten stood there by meaning and six by words (two by both). So the single place left for words is not the larger cause here.
+- The three that stood at place 2 by meaning and never entered are all paragraphs of the Army Regulations Vol. I. This fits the engineering session's reading that only one regulation is let in by meaning; it does not prove it.
+- Nine provisions were dropped at the last step although they stood at places 1 to 3 and had entered the short list.
+- **Entitlement Rules:** the eight needed rules are in the Rules of 2008, not of 2023. A passage of the 2008 Rules stands in nine places of the 80 answers, but the needed rule only once. The trace does not cover them, so the cause is open.
