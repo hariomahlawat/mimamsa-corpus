@@ -84,6 +84,15 @@ public class ProvisionMeaningTests
         Assert.False(With(new Fake(_ => 0)).WeakArmyMatch("a man smashed up a lorry", []));
     }
 
+    [Fact] public void APartOfAQuestionGoesByTheServiceOfTheWhole()
+    {
+        var s = With(null);
+        Assert.Equal("navy", s.ServiceOfPart("Was the captain entitled to punish him?", "A naval officer was drunk. Was the captain entitled to punish him?"));
+        Assert.Equal("navy", s.ServiceOfPart("What of the naval officer?", "An Army officer struck a naval officer. What of the naval officer?"));   // the whole names two
+        foreach (var who in new[] { "A man", "An Army officer" })
+            Assert.Null(s.ServiceOfPart("Was the captain entitled to punish him?", who + " was drunk. Was the captain entitled to punish him?"));
+    }
+
     [Theory]
     [InlineData("What happens to a man who sleeps on guard?", true)]
     [InlineData("What happens to a man who sleeps on guard on our frigate?", true)]

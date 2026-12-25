@@ -163,7 +163,7 @@ public sealed partial class SearchService
     /// opening passages of the best-matching, not omitted provisions of Acts and Rules, via the provision index), then
     /// plain passage ranking. `admit` applies the caller's eligibility rules to every candidate (both lanes); the order
     /// is statute lane first. Without a provision index this is exactly the plain passage ranking.
-    public List<int> AgentCandidates(string query, int k, Func<int, bool> admit, string? question = null, Func<int, bool>? quietAdmit = null)
+    public List<int> AgentCandidates(string query, int k, Func<int, bool> admit, string? question = null, Func<int, bool>? quietAdmit = null, string? whole = null)
     {
         var outp = new List<int>(k);
         List<ProvisionHit>? laneLead = null;
@@ -179,7 +179,7 @@ public sealed partial class SearchService
         // the one service the cue's instrument(s) belong to (Army Act or Army Rules -> army); none for a general instrument
         // the service comes from a named instrument, or else from service and rank words only: a procedure cue ("summary of
         // evidence" -> Army Rules) orders the statute lane but does not say which service the question concerns (Codex, #124)
-        string? agentService = !AgentServicePreference ? null : ServiceOfQuestion(cueText);
+        string? agentService = !AgentServicePreference ? null : ServiceOfPart(cueText, whole);
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -430,6 +430,10 @@ public sealed partial class SearchService
     internal string? ServiceOfQuestion(string question) =>
         AgentServiceOf(question, PhraseServices) ?? (CodeMention.IsMatch(question) || NamesInstrument(question) || ServiceWordCues(question).Any() ? null
             : SingleService(ServiceWord.Matches(question).Select(m => char.ToLowerInvariant(m.Value[0]) == 'n' ? "navy" : m.Value.Length == 4 ? ArmyService : "airforce")));
+    /// A long question is also searched part by part: when the whole states the Navy or the Air Force, so does every part.
+    /// The Army needs no passing on: it is what a part that states nothing goes by.
+    internal string? ServiceOfPart(string part, string? whole) =>
+        whole is not null && ServiceOfQuestion(whole) is { } other && other != ArmyService ? other : ServiceOfQuestion(part);
     bool NamesInstrument(string question) => NamedInstrument(question, out var named).Count > 0 && named;
 
     /// The Manual's key of a provision it annotates ("s.39", "r.22"); null for other instruments.

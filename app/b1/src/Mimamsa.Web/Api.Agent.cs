@@ -372,7 +372,7 @@ public static partial class Api
                 s.Search.AgentTrace?.Clear();
                 s.Search.AgentLaneTrace?.Clear();
                 s.Search.AgentLaneOut?.Clear(); s.Search.AgentRelatedOut?.Clear(); s.Search.AgentAgreeOut?.Clear();
-                var pis = s.Search.AgentCandidates(query, k, ownLookup ? AdmitQuiet : Admit, asked ?? q, AdmitQuiet);
+                var pis = s.Search.AgentCandidates(query, k, ownLookup ? AdmitQuiet : Admit, asked ?? q, AdmitQuiet, q);
                 if (ownLookup)
                 {   // PREREG_AQ2: a question's own lookup is not one of the searches that agreement, section choice and the lanes count
                     foreach (var line in s.Search.AgentLaneTrace ?? [])
@@ -408,7 +408,7 @@ public static partial class Api
                 {
                     var laneKeep = s.Search.AgentLaneTrace?.ToList(); var tierKeep = s.Search.AgentTrace is { } tk ? new Dictionary<int, string>(tk) : null;
                     s.Search.AgentTrace?.Clear(); s.Search.AgentLaneTrace?.Clear(); sc.Clear();
-                    var p20 = s.Search.AgentCandidates(query, 20, AdmitQuiet, asked ?? q, AdmitQuiet);
+                    var p20 = s.Search.AgentCandidates(query, 20, AdmitQuiet, asked ?? q, AdmitQuiet, q);
                     top20 = p20.Select((pi, i) => new { rank = i + 1, doc = ix.Passages[pi].DocId, page = ix.Passages[pi].Page, pid = ix.Passages[pi].PassageId,
                         units = UnitsOf(ix.Passages[pi].DocId, ix.Passages[pi].Page, ix.Passages[pi].CharStart),
                         score = sc.TryGetValue(pi, out var v) ? v : (double?)null, tier = s.Search.AgentTrace?.GetValueOrDefault(pi) }).ToList();
