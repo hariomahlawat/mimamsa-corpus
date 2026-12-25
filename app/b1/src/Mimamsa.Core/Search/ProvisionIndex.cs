@@ -125,6 +125,9 @@ public sealed partial class ProvisionIndex
     }
 
     public IReadOnlyList<ProvisionUnit> Units => _units;
+    readonly HashSet<string> _fuller = new(StringComparer.Ordinal);
+    /// Books this list for pages divides otherwise than the search does: a passage found there is labelled with every provision printed in it.
+    public IReadOnlySet<string> DividedOtherwiseThanSearch => _fuller;
     /// Held documents that are not divided because another held copy of the same Act is (document → copy).
     public IReadOnlyDictionary<string, string> ReadInstead { get; private set; } = new Dictionary<string, string>();
     public int Count => _units.Count;
@@ -145,7 +148,8 @@ public sealed partial class ProvisionIndex
     /// V3A: provision records with the split state of every document the splitter ran on (reference resolution).
     public ProvisionCatalog Catalog { get; private set; } = new(Array.Empty<ProvisionUnit>(), new Dictionary<int, ProvisionStructure>());
 
-    public static ProvisionIndex Build(SearchIndex ix, bool includeNotes = false)
+    /// forPages: the provisions as provision pages, labels and links show them; such an index is never searched.
+    public static ProvisionIndex Build(SearchIndex ix, bool includeNotes = false, bool forPages = false)
     {
         var pi = new ProvisionIndex { IncludeNotes = includeNotes };
         var raw = new List<(int Unit, string Body, bool Notes)>();
@@ -156,8 +160,9 @@ public sealed partial class ProvisionIndex
         {
             var doc = ix.Docs[d];
             var kind = ProvisionSegmenter.KindOf(doc);
-            if (kind is null || instead.ContainsKey(doc.DocId) || Legal.LegalIdentifierResolver.PrimaryRank(doc) != 0 && !instead.Values.Contains(doc.DocId)) continue;   // English, one copy: the unsuffixed one unless its split is of its contents pages
-            var seg = ProvisionSegmenter.Segment(doc);
+            if (kind is null || !forPages && ProvisionSegmenter.OnPagesOnly(doc) || instead.ContainsKey(doc.DocId) || Legal.LegalIdentifierResolver.PrimaryRank(doc) != 0 && !instead.Values.Contains(doc.DocId)) continue;   // English, one copy: the unsuffixed one unless its split is of its contents pages
+            var seg = forPages ? ProvisionSegmenter.Segment(doc) : ProvisionSegmenter.SegmentForSearch(doc);
+            if (forPages && !seg.Provisions.Select(p => p.Number).SequenceEqual(ProvisionSegmenter.OnPagesOnly(doc) ? [] : ProvisionSegmenter.SegmentForSearch(doc).Provisions.Select(p => p.Number))) pi._fuller.Add(doc.DocId);
             int before = pi._units.Count;
             structure[d] = new ProvisionStructure(d, doc.DocId, "not_split", 0, seg.Diagnostics);
             if (seg.Provisions.Count == 0) continue;
@@ -185,14 +190,14 @@ public sealed partial class ProvisionIndex
                 pi._units.Add(unit); pi._tf.Add(tf); pi._len.Add(tf.Values.Sum());
                 foreach (var pp in passages[i]) { var ps2 = ix.Passages[pp]; var key = (doc.DocId, ps2.Page, ps2.CharStart); (pi._unitsAt.TryGetValue(key, out var ul) ? ul : pi._unitsAt[key] = new()).Add(u); }
                 pi._text.Add(Regex.Replace((sp.Heading.Length > 0 ? sp.Heading + ". " : "") + body, @"\s+", " ").Trim());
-                foreach (var t in tf.Keys) (pi._post.TryGetValue(t, out var l) ? l : pi._post[t] = new()).Add(u);
+                if (!forPages) foreach (var t in tf.Keys) (pi._post.TryGetValue(t, out var l) ? l : pi._post[t] = new()).Add(u);
                 raw.Add((u, body, false));
                 if (sp.NotesStart < sp.End) raw.Add((u, seg.NotesText(sp), true));
             }
             if (pi._units.Count > before) structure[d] = structure[d] with { State = "split", Units = pi._units.Count - before };
         }
         pi.Catalog = new ProvisionCatalog(pi._units, structure);
-        pi.LinkReferences(ix, raw);
+        pi.LinkReferences(ix, raw, forPages);
         return pi;
     }
 
@@ -294,13 +299,31 @@ public sealed partial class ProvisionIndex
     private static partial Regex RefAbbr();
     [GeneratedRegex(@"^\s*,?\s*(?:of|under)\s+(?<name>this\s+Act|these\s+[Rr]ules|these\s+[Rr]egulations|the\s+[A-Z][A-Za-z()'\- ]{1,80}?(?:Act|Code|Rules|Regulations|Adhiniyam|Sanhita)\b)")]
     private static partial Regex RefTail();
+    // the book named after the number, also without "the", and with its part: "of Pension Regulations for the Army, Part-I (2008)"
+    [GeneratedRegex(@"^\s*,?\s*(?:of|under|in)\s+(?:the\s+)?(?<name>(?!This|These|Any|Such|Every)[A-Z][A-Za-z()'\u2019,\-\s]{0,100}?(?:Act|Code|Rules|Regulations|Adhiniyam|Sanhita)\b(?:\s+for\s+the\s+(?:Army|Navy|Air\s+Force)\b)?(?<part>\s*,?\s*\(?Part[\s\-\u2013]*(?:[IVX]+|\d)\b)?)")]
+    private static partial Regex RefBook();
+    // "Regulation 8 of Part-1 of these Regulations": another part of the same work
+    [GeneratedRegex(@"^\s*,?\s*(?:of|under|in)\s+(?<part>Part[\s\-\u2013]*(?:[IVX]+|\d)\b)\s*,?\s*of\s+these\s+(?:Rules|Regulations)\b")]
+    private static partial Regex RefOtherPart();
+    // "Regulation 86 or Regulation 92 of ...": nothing but the joining word between two references
+    [GeneratedRegex(@"^\s*(?:,|,?\s*(?:or|and)\b)\s*$")] private static partial Regex RefJoined();
+    [GeneratedRegex(@"^\s*above\b")] private static partial Regex RefAbove();
+    [GeneratedRegex(@"\bPart[\s\-\u2013]*(?<n>[IVX]+|\d)\b", RegexOptions.IgnoreCase)] private static partial Regex PartNumber();
+    static string RomanPart(string s) => PartNumber().Replace(s, m => "Part " + (m.Groups["n"].Value switch { "1" => "I", "2" => "II", "3" => "III", "4" => "IV", var n => n }));
     [GeneratedRegex(@"(?<a>\d{1,3})-?(?<s>[A-Z]{0,2})(?:\s*\(\w{1,5}\))*(?:\s*to\s*(?<b>\d{1,3})(?![\dA-Z]))?")]
     private static partial Regex RefNumber();
 
     /// One printed reference: Word "section" | "rule" | "regulation" | "AA" | "AR"; Numbers as printed (ranges such as
     /// "22 to 25" expanded, at most 16 numbers); Instrument the following "of the ... Act/Code/Rules" or "of this Act",
     /// when printed. Resolution to units happens in LinkReferences.
-    public sealed record PrintedReference(string Word, IReadOnlyList<string> Numbers, string? Instrument, string Printed);
+    public sealed record PrintedReference(string Word, IReadOnlyList<string> Numbers, string? Instrument, string Printed)
+    {
+        /// The book named after the number as printed, with its part; Part: whether a part is named.
+        public string? Book { get; init; }
+        public bool Part { get; init; }
+        /// Book is only a part ("Part-1") of the work the reference stands in.
+        public bool SameWork { get; init; }
+    }
 
     public static List<PrintedReference> ParseReferences(string body)
     {
@@ -312,9 +335,13 @@ public sealed partial class ProvisionIndex
             found.Add((m.Index, m.Index + m.Length, w, m.Groups["list"].Value, m.Value));
         }
         foreach (Match m in RefAbbr().Matches(body)) found.Add((m.Index, m.Index + m.Length, m.Groups["abbr"].Value, m.Groups["list"].Value, m.Value));
+        var spans = new List<(int Pos, int End)>();
         foreach (var (pos, end, word, list, printed) in found.OrderBy(f => f.pos))
         {
+            spans.Add((pos, end));
             var tail = RefTail().Match(body[end..Math.Min(body.Length, end + 120)]);
+            var book = RefBook().Match(body[end..Math.Min(body.Length, end + 160)]);
+            var part = RefOtherPart().Match(body[end..Math.Min(body.Length, end + 160)]);
             var nums = new List<string>();
             foreach (Match n in RefNumber().Matches(list))
             {
@@ -327,12 +354,25 @@ public sealed partial class ProvisionIndex
                 else nums.Add(n.Groups["a"].Value + n.Groups["s"].Value);
             }
             res.Add(new PrintedReference(word, nums.Distinct().ToList(), tail.Success ? Regex.Replace(tail.Groups["name"].Value, @"\s+", " ") : null,
-                Regex.Replace(printed, @"\s+", " ").Trim()));
+                Regex.Replace(printed, @"\s+", " ").Trim()) { Book = part.Success ? part.Groups["part"].Value : book.Success ? Regex.Replace(book.Groups["name"].Value, @"\s+", " ") : null, Part = part.Success || book.Groups["part"].Success, SameWork = part.Success });
         }
+        // numbers joined with the word repeated share the book printed after the last of them
+        for (int i = res.Count - 2; i >= 0; i--)
+            if (res[i].Book is null && res[i].Instrument is null && res[i + 1].Book is not null && res[i].Word == res[i + 1].Word
+                && spans[i + 1].Pos >= spans[i].End && RefJoined().IsMatch(body[spans[i].End..spans[i + 1].Pos]))
+                res[i] = res[i] with { Book = res[i + 1].Book, Part = res[i + 1].Part, SameWork = res[i + 1].SameWork };
+        // "Regulation 66 above": the book that number was given earlier in the same provision
+        for (int i = 1; i < res.Count; i++)
+            if (res[i].Book is null && res[i].Instrument is null && res[i].Numbers.Count == 1 && RefAbove().IsMatch(body[spans[i].End..Math.Min(body.Length, spans[i].End + 20)])
+                && res.Take(i).LastOrDefault(e => e.Word == res[i].Word && e.Numbers.Contains(res[i].Numbers[0])) is { Book: not null } named)
+                res[i] = res[i] with { Book = named.Book, Part = named.Part, SameWork = named.SameWork };
         return res;
     }
 
-    void LinkReferences(SearchIndex ix, List<(int Unit, string Body, bool Notes)> raw)
+    internal static string Letters(string s) => Regex.Replace(Regex.Replace(RomanPart(s), @"\b[Tt]he\b|\d{4}", ""), @"[^A-Za-z0-9]", "").ToLowerInvariant();
+    /// forPages: a reference follows the book printed after its number, and has no link when that book is not held as such. The search
+    /// list keeps the earlier reading, which it was evaluated with.
+    void LinkReferences(SearchIndex ix, List<(int Unit, string Body, bool Notes)> raw, bool forPages)
     {
         var byDoc = _units.Select((u, i) => (u, i)).GroupBy(x => x.u.Doc)
             .ToDictionary(g => g.Key, g => g.GroupBy(x => x.u.Number, StringComparer.OrdinalIgnoreCase).ToDictionary(n => n.Key, n => n.First().i, StringComparer.OrdinalIgnoreCase));
@@ -345,6 +385,8 @@ public sealed partial class ProvisionIndex
             var hit = scope.Kind == Legal.ScopeKind.Scoped ? scope.Docs.Where(held.Contains).Cast<int?>().FirstOrDefault() : null;
             return nameCache[name] = hit;
         }
+        var titled = !forPages ? null : held.OrderBy(d => d).GroupBy(d => Letters(ix.Docs[d].Title ?? "")).ToDictionary(g => g.Key, g => g.First());
+        int? Book(PrintedReference r, int own) => titled!.TryGetValue(Letters(r.SameWork ? PartNumber().Replace(ix.Docs[own].Title ?? "", r.Book!) : r.Book!), out var d) ? d : r.Part ? null : Named(r.Book!);
         int? Parent(int doc)
         {
             var t = Regex.Replace(ix.Docs[doc].Title ?? "", @"\b(Rules|Regulations)\b", "Act", RegexOptions.IgnoreCase);
@@ -360,6 +402,7 @@ public sealed partial class ProvisionIndex
                 int? target;
                 if (r.Word is "AA") target = Named("Army Act");
                 else if (r.Word is "AR") target = Named("Army Rules");
+                else if (titled is not null && r.Book is not null && (r.Part || r.Instrument is null)) target = Book(r, unit.Doc);
                 else if (r.Instrument is { } name)
                     target = name.StartsWith("this", StringComparison.OrdinalIgnoreCase) || name.StartsWith("these", StringComparison.OrdinalIgnoreCase)
                         ? unit.Doc : Named(Regex.Replace(name, @"^the\s+", "", RegexOptions.IgnoreCase));

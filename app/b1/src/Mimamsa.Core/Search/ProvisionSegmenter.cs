@@ -228,20 +228,110 @@ public static partial class ProvisionSegmenter
     /// The split, with the wider reading of printed forms (two en dashes, a first clause, rules without a blank line) only where it
     /// gives the document nearly whole: a document it cannot complete keeps the narrower split it had.
     public static SegmentedDocument Segment(DocumentRecord d) => Segment(d, false);
+    /// The pieces the search and the assistant's choice work with. Rules and regulations keep the split that was evaluated there: the
+    /// fuller division of three books took the one place a regulation has in an answer from provisions that were needed. Provision
+    /// pages, labels and links use the fuller division (Segment).
+    public static SegmentedDocument SegmentForSearch(DocumentRecord d) => d.DocType != "act" ? Split(d, false) : Segment(d, false);
+    /// Books whose pieces are on provision pages only, until their effect on answers has been measured.
+    public static bool OnPagesOnly(DocumentRecord d) => d.DocId == "ca01-cda-army-pension-part-i";
     internal static SegmentedDocument Segment(DocumentRecord d, bool rulesToo)
     {
-        if (d.DocType != "act" && !rulesToo) return Split(d, false);      // this candidate repairs the Acts alone; rules and regulations keep their split
+        if (d.DocType != "act" && !rulesToo)      // rules and regulations keep their split, unless much of it is missing and the wider reading has it nearly whole
+        {
+            var narrow = Split(d, false); if (ServiceRegulations.Is(d)) return narrow;
+            var whole = Split(d, true);
+            return Complete(whole) && Share(narrow, Last(whole)) < 0.6 ? whole : narrow;
+        }
         var wide = Split(d, true);
         if (ServiceRegulations.Is(d)) return wide;
         var plain = Split(d, false);
         return wide.Provisions.SequenceEqual(plain.Provisions) || !Complete(wide) ? plain : wide;
     }
     /// At least 95 in 100 of the numbers from 1 to the last are there.
-    static bool Complete(SegmentedDocument s)
+    static bool Complete(SegmentedDocument s) => Share(s) >= 0.95;
+    /// How many of the numbers from 1 to the last one are there; the last one another reading found, where that is given.
+    internal static double Share(SegmentedDocument s, int last = 0)
     {
-        var n = s.Provisions.Select(p => int.Parse(Regex.Match(p.Number, @"^\d+").Value)).ToHashSet();
-        return n.Count > 0 && n.Count(x => x > 0) * 100 >= n.Max() * 95;
+        var n = Numbers(s); last = Math.Max(last, Last(s)); return last == 0 ? 0 : n.Count(x => x > 0) / (double)last;
     }
+    static HashSet<int> Numbers(SegmentedDocument s) => s.Provisions.Select(p => int.Parse(Regex.Match(p.Number, @"^\d+").Value)).ToHashSet();
+    static int Last(SegmentedDocument s) => Numbers(s).DefaultIfEmpty(0).Max();
+
+    /// "CHAPTER-V", "PART II", "SECTION - 2: Personnel of the depot", "Sub-Section-I: General": the title of a division of the book.
+    [GeneratedRegex(@"^(?:CHAPTER|PART|(?:SUB[ \t]*[-–][ \t]*)?SECTION)[ \t]*[-–—]?[ \t]*(?:[IVX]+\d?|\d{1,2})(?=[ \t]*$|[ \t]*[-–—:]|[ \t]+(?-i:[A-Z])).{0,120}$", RegexOptions.IgnoreCase)]
+    private static partial Regex DivisionLine();
+    /// Such a line, and not the end of a sentence ("... as laid down in / Section-I shall apply."): no line of ordinary text stands right above it.
+    static bool Division(string text, string line, int from)
+    {
+        if (!DivisionLine().IsMatch(line)) return false;
+        if (from < 2) return true;
+        var above = text[(text.LastIndexOf('\n', from - 2) + 1)..(from - 1)].Trim();
+        return above.Length == 0 || DivisionLine().IsMatch(above) || !above.Any(char.IsLower);
+    }
+
+    /// What a rule book prints between two provisions: the next one's title in capitals ("GRANT OF LEAVE" above "7. (a) ..."), the titles of
+    /// a chapter or section over it, and the page's running lines. Title is null when none stands there; the provision before ends at EndBefore.
+    static (string? Title, int EndBefore, int TitleFrom) Between(string text, int at, IReadOnlySet<string> running)
+    {
+        var title = new List<string>(); bool closed = false; int end = at, titleFrom = at, to = text.LastIndexOf('\n', Math.Max(0, at - 1));
+        (string Line, int From) Above(int stop) { int f = stop <= 0 ? 0 : text.LastIndexOf('\n', stop - 1) + 1; return (text[f..Math.Max(f, stop)].Trim(), f); }
+        int? UnderDivision(int stop)      // at most two lines of a division's title, in small letters, below the line that names the division
+        {
+            for (int k = 0, words = 0; k < 6 && stop > 0; k++)
+            {
+                var (l, f) = Above(stop);
+                if (Division(text, l, f)) return f;
+                if (l.Length > 0 && (++words > 2 || l.Length > 100 || l[^1] is '.' or ';' or ':' or ',')) return null;
+                stop = f - 1;
+            }
+            return null;
+        }
+        while (to > 0)
+        {
+            var (line, from) = Above(to); int capitals = line.Count(char.IsUpper);
+            if (line.Length == 0 || running.Contains(line) || line.All(char.IsDigit)) { closed |= title.Count > 0; if (line.Length > 0) end = from; }
+            else if (Division(text, line, from)) { closed = true; end = from; }
+            else if (capitals >= (title.Count > 0 && !closed ? 1 : 3) && !line.Any(char.IsLower)) { if (!closed) { title.Insert(0, line); titleFrom = from; } end = from; }
+            else if (UnderDivision(to) is { } top) { closed = true; end = from = top; }
+            else break;
+            to = from - 1;
+        }
+        return (title.Count == 0 ? null : Regex.Replace(string.Join(" ", title), @"\s+", " "), end, titleFrom);
+    }
+
+    /// The chapter, section and sub-section the provisions stand under, read on from what is printed between two of them.
+    sealed class DivisionPath
+    {
+        readonly string[] _titles = ["", "", ""];
+        public void Read(string between, IReadOnlySet<string> running)
+        {
+            int level = -1;
+            foreach (var line in between.Split('\n').Select(l => Regex.Replace(l, @"\s+", " ").Trim()))
+            {
+                if (line.Length == 0 || running.Contains(line) || line.All(char.IsDigit)) continue;
+                if (DivisionLine().IsMatch(line))
+                {
+                    level = Regex.IsMatch(line, "^sub", RegexOptions.IgnoreCase) ? 2 : Regex.IsMatch(line, "^section", RegexOptions.IgnoreCase) ? 1 : 0;
+                    for (int k = level; k < 3; k++) _titles[k] = "";
+                    _titles[level] = Regex.Replace(line, @"^\D*?[ \-–—]*\b(?:[IVX]+\d?|\d{1,2})\b[ \-–—:]*", "", RegexOptions.IgnoreCase);
+                }
+                else if (level >= 0) _titles[level] = (_titles[level] + " " + line).Trim();
+            }
+        }
+        /// "Special Family Pension, Regular Officer"; the chapter only where it has no section; "General" says nothing.
+        public string Name
+        {
+            get
+            {
+                var l = _titles.Skip(1).Where(x => x.Length > 0 && !x.Equals("General", StringComparison.OrdinalIgnoreCase)).ToList();
+                return l.Count > 0 ? string.Join(", ", l) : _titles[0];
+            }
+        }
+    }
+    /// The lines a book prints at the head or foot of many pages. A sentence that recurs in the text is not one of them.
+    static HashSet<string> RunningLines(DocumentRecord d) =>
+        d.Pages.Values.SelectMany(p => { var l = p.Text.Split('\n').Select(x => x.Trim()).Where(x => x.Length > 0).ToList(); return l.Take(2).Concat(l.TakeLast(2)).Where(x => x.Length > 8).Distinct(); })
+            .GroupBy(l => l).Where(g => g.Count() >= Math.Max(5, d.Pages.Count / 4)).Select(g => g.Key).ToHashSet(StringComparer.Ordinal);
 
     /// The first English page of a document that opens in another language (a Gazette prints the Hindi text first), or null. A scanner turns Hindi
     /// into Latin letters and numbers that look like rules, and the rules printed in English were then passed over. The pages stay in the document.
@@ -337,7 +427,8 @@ public static partial class ProvisionSegmenter
             kept = kept.OrderBy(c => c.Pos).ToList();
             cands = kept.Where(c => !c.NoDot).ToList();
         }
-        else cands = cands.Where(c => c.Paragraph || wide && HeadingDash().IsMatch(c.Head)).ToList();   // Rules style: a provision begins a paragraph
+        else cands = cands.Where(c => c.Paragraph || wide && (HeadingDash().IsMatch(c.Head)
+                || HeadingDash().IsMatch(Regex.Replace(text[c.HeadPos..Math.Min(text.Length, c.HeadPos + 240)], @"[ \t]*\r?\n[ \t]*", " ")))).ToList();   // Rules style: a provision begins a paragraph
         var notesLines = NotesLine().Matches(text).Select(m => m.Index).ToList();
         var accepted = new List<Cand>();
         int curNum = 0; string curSfx = ""; bool any = false;
@@ -361,11 +452,29 @@ public static partial class ProvisionSegmenter
             accepted.Add(c);
             curNum = c.To ?? c.Num; curSfx = c.To is null ? c.Sfx : ""; any = true; lastAcceptedPos = c.Pos; inNotes = false;
         }
+        // a rule book read the wider way: its titles stand above the numbers when nearly every provision has one there
+        var before = new Dictionary<int, (string? Title, int EndBefore, int TitleFrom)>(); bool titlesAbove = false; IReadOnlySet<string> running = new HashSet<string>();
+        if (wide && d.DocType is ("rules" or "regulations"))
+        {
+            running = RunningLines(d);
+            foreach (var c in accepted) before[c.Pos] = Between(text, c.Pos, running);
+            titlesAbove = accepted.Count >= 10 && before.Values.Count(b => b.Title is not null) * 100 >= accepted.Count * 90;
+            if (titlesAbove)
+            {
+                // "WHEN ADMISSIBLE" says nothing by itself: a title that stands more than once in the book, or has at most three words, is shown under its section
+                var often = before.Values.GroupBy(b => b.Title).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet(); var path = new DivisionPath();
+                foreach (var c in accepted)
+                {
+                    var b = before[c.Pos]; path.Read(text[b.EndBefore..b.TitleFrom], running);
+                    if (b.Title is { } printedTitle && path.Name is { Length: > 0 } under && (often.Contains(printedTitle) || printedTitle.Split(' ').Length <= 3)) before[c.Pos] = b with { Title = $"{printedTitle} ({under})" };
+                }
+            }
+        }
         var spans = new List<ProvisionSpan>();
         for (int i = 0; i < accepted.Count; i++)
         {
             var c = accepted[i];
-            int end = i + 1 < accepted.Count ? accepted[i + 1].Pos : text.Length;
+            int end = i + 1 < accepted.Count ? before.TryGetValue(accepted[i + 1].Pos, out var next) && next.EndBefore > c.Pos ? next.EndBefore : accepted[i + 1].Pos : text.Length;
             if (i + 1 == accepted.Count && Annex().Match(text, c.Pos + 1) is { Success: true } ax) end = ax.Index;   // last unit stops at the appendices/schedule
             if (i + 1 == accepted.Count && d.DocType == "act" && GazetteSchedule().Match(text, c.Pos + 1) is { Success: true } gs) end = Math.Min(end, gs.Index);   // "THE FIRST SCHEDULE"
             // below the signature a Gazette may print the forms, the Hindi text or the next notification: none of it is part of the last rule.
@@ -373,6 +482,7 @@ public static partial class ProvisionSegmenter
             if (i + 1 == accepted.Count && FileLine().Match(text, c.Pos + 1) is { Success: true } fl && (wide || text.Length - fl.Index > 1000)) end = Math.Min(end, fl.Index);
             if (i + 1 == accepted.Count) end = BeforeOtherMatter(text, offsets, c.Pos, end);
             if (letter is { } l2) end = Math.Min(end, l2.To);
+            if (i + 1 == accepted.Count && running.Count > 0 && Between(text, end, running) is { Title: null } foot && foot.EndBefore > c.Pos) end = foot.EndBefore;
             int notes = end;
             foreach (var nl in notesLines) if (nl > c.Pos && nl < end) { notes = nl; break; }
             if (d.DocType == "act") notes = end;   // India Code Acts print no NOTES blocks; nothing is moved
@@ -388,6 +498,7 @@ public static partial class ProvisionSegmenter
             if (heading.StartsWith('[') && heading.IndexOf(']') is var rb && rb > 0) heading = heading[..(rb + 1)];
             heading = heading.Trim().TrimEnd('.', ' ', ':', '-');
             if (heading.Length > 160) heading = heading[..160] + "…";
+            if (titlesAbove && before[c.Pos].Title is { } printed) heading = printed;
             bool omitted = Omission(c);
             int page = numbers[Math.Max(0, offsets.FindLastIndex(o => o <= c.Pos))];
             if (c.To is { } to)

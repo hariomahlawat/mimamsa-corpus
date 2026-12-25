@@ -382,7 +382,8 @@ function item(e) {
     e.rest ? h("p.muted.small.ask-rest-page", `Continues on page ${e.rest.page}`) : null,
     e.rest ? h("blockquote.ask-text", reflow(e.rest.text) + (e.ends_mid_sentence ? " …" : "")) : null,
     e.provision_rest ? restOfProvision(e) : null,
-    ...(e.provisions || []).map((v) => h("p.small.ask-provision-more", ...(!e.provision_rest && e.goes_on?.link === v.link ? goesOn(e.goes_on).concat(" · ") : ["More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": "]),
+    ...(e.provisions || []).map((v) => !(v.judgments + v.changes + v.related) ? (e.goes_on?.link === v.link ? h("p.small.ask-continues", ...goesOn(e.goes_on)) : e.provision_rest?.link === v.link ? null : h("p.small.ask-provision-more", "Open ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label)))
+      : h("p.small.ask-provision-more", ...(!e.provision_rest && e.goes_on?.link === v.link ? goesOn(e.goes_on).concat(" · ") : ["More on ", h("a", { href: v.link, onclick: (ev) => ev.stopPropagation() }, v.label), ": "]),
       [[v.judgments, "judgment citing it", "judgments citing it"], [v.changes, "recorded change", "recorded changes"], [v.related, "related provision", "related provisions"]]
         .filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`).join(" · "))),
     e.provision_rest ? null : e.goes_on ? ((e.provisions || []).some((v) => v.link === e.goes_on.link) ? null : h("p.small.ask-continues", ...goesOn(e.goes_on)))

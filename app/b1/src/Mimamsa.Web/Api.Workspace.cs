@@ -42,7 +42,7 @@ public static partial class Api
     static ResolvedProvision? ResolveTask(ProvisionRef r, AppServices s)
     {
         var t = s.Commander.Resolve(r);
-        if (t is null || ProvisionsOf(s) is not { } pix || !s.Generation.Documents.TryGetValue(t.DocId, out var d)) return t;
+        if (t is null || PagesOf(s) is not { } pix || !s.Generation.Documents.TryGetValue(t.DocId, out var d)) return t;
         var u = pix.Units.FirstOrDefault(x => x.DocId == t.DocId && x.Number.Equals(r.Number, StringComparison.OrdinalIgnoreCase) && r.Fits(x.Heading));
         if (u is null || t.Found && t.Page == u.StartPage) return t;
         var passage = d.Passages.FirstOrDefault(p => p.Page == u.StartPage && System.Text.RegularExpressions.Regex.IsMatch(p.Text, $@"(?m)^\W*{System.Text.RegularExpressions.Regex.Escape(u.Number)}\s*\."))?.PassageId;
@@ -51,7 +51,7 @@ public static partial class Api
 
     /// The provision page answers only for a provision in the index; one known from the table of contents alone keeps its Statutes link.
     static bool HasProvisionPage(AppServices s, string doc, string number) =>
-        ProvisionViewOn && ProvisionsOf(s) is { } pix && pix.Units.Any(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
+        ProvisionViewOn && PagesOf(s) is { } pix && pix.Units.Any(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
 
     static object ProvisionDto(ResolvedProvision? r, ProvisionRef pr, AppServices s)
     {

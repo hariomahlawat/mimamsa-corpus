@@ -16,6 +16,7 @@ public static partial class Api
     public const string ProvisionViewKey = "Mimamsa:ProvisionView:Enabled";
     internal static bool ProvisionViewOn;
 
+    static ProvisionIndex? PagesOf(AppServices s) => s.Search.PageProvisions;
     static ProvisionIndex? ProvisionsOf(AppServices s) => s.Search.Provisions ?? s.Search.AgentProvisions ?? s.Search.BrowseProvisions;
 
     /// What the page of a provision offers beyond its text, for a one-line link beside a quoted passage; null when it offers nothing more.
@@ -25,7 +26,7 @@ public static partial class Api
         var (from, to) = pix.ReferencesOf(at);
         int judgments = ProvisionDossier.CitedBy(g, u).Count(c => seen(c.DocId)), changes = ProvisionDossier.History(g, u, seen).Count(h => ProvisionDossier.IsChange(h.Kind)),
             related = from.Where(r => r.Relation == "refers_to").Select(r => r.To).Concat(to.Where(r => r.Relation == "refers_to").Select(r => r.From)).Distinct().Count(i => seen(pix.Units[i].DocId));
-        return judgments + changes + related == 0 ? null
+        return judgments + changes + related == 0 && !pix.DividedOtherwiseThanSearch.Contains(u.DocId) ? null
             : new { label = ProvisionView.Label(u), link = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}", judgments, changes, related };
     }
 
@@ -63,7 +64,7 @@ public static partial class Api
             return ($"Number {number} is held here, on page {inside}, but it was not separated from the provision before it. Read it on that page.", $"/d/{Uri.EscapeDataString(doc)}?p={inside}", inside);
         // the page that prints the heading: in this copy first, then in another copy of the same instrument
         foreach (var c in s.Generation.Documents.Values.Where(x => ProvisionRemainder.IsCopyOf(x, doc)).OrderBy(x => x.DocId, StringComparer.Ordinal).Prepend(own))
-            if (seen(c.DocId) && (ProvisionRemainder.PageOfPrinted(c, number) ?? (c.DocId == doc || ProvisionsOf(s) is not { } pix ? null : PageInCopy(pix, c, number))) is { } printed)
+            if (seen(c.DocId) && (ProvisionRemainder.PageOfPrinted(c, number) ?? (c.DocId == doc || PagesOf(s) is not { } pix ? null : PageInCopy(pix, c, number))) is { } printed)
                 return (c.DocId == doc ? $"Number {number} was not separated when this document was read. Its heading is printed on page {printed}. Read it there."
                             : $"Number {number} could not be shown from this copy. Another copy held here, \u201c{c.Title}\u201d ({Mimamsa.Core.Legal.LegalIdentifierResolver.VariantLabel(c).ToLowerInvariant()}), prints its heading on page {printed}. The two copies may not show the law on the same date: check which one you need.",
                         $"/d/{Uri.EscapeDataString(c.DocId)}?p={printed}", printed);
@@ -80,7 +81,7 @@ public static partial class Api
             if (await User(ctx, s) is null) return Json(new { error = "auth" }, 401);
             string doc = ctx.Request.Query["doc"].ToString(), number = ctx.Request.Query["number"].ToString().Trim();
             bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
-            var pix = ProvisionsOf(s);
+            var pix = PagesOf(s);
             int at = pix is null || !Seen(doc) ? -1 : pix.Units.ToList().FindIndex(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
             if (at >= 0 && ProvisionRemainder.Misread(s.Generation.Documents[doc], pix!.Units[at])) at = -1;      // other words were read as this provision
             if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var vol) && ProvisionDossier.PrintedBlank(vol, number))
@@ -128,7 +129,9 @@ public static partial class Api
                     // Codex PR 150: the page-defect notice is shown with the text (provision.js renders source_notices)
                     .Append(d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null).OfType<string>()
                     .Concat(d.NoticesFor(spanned)),   // owner PD-QUAL-ER2008: page notices go with the text
-                annexures = Annexures.Of(d).Where(a => a.Parents.Contains(u.Number, StringComparer.OrdinalIgnoreCase)).Select(a => new { name = a.Name, notice = a.Notice, page = a.Pages.Count == 0 ? (int?)null : a.Pages[0], link = a.Pages.Count == 0 ? null : $"/d/{Uri.EscapeDataString(doc)}?p={a.Pages[0]}" }),
+                annexures = Annexures.Of(d).Where(a => a.Parents.Contains(u.Number, StringComparer.OrdinalIgnoreCase)).Select(a => (book: d, a, name: a.Name))
+                    .Concat(Annexures.InOtherBooks(g.Documents, doc, u.Number).Where(x => Seen(x.Book.DocId)).Select(x => (book: x.Book, a: x.Entry, name: $"{x.Entry.Name} ({x.Book.Title})")))
+                    .Select(x => new { x.name, notice = x.a.Notice, beside = x.a.Beside, page = x.a.Pages.Count == 0 ? (int?)null : x.a.Pages[0], link = x.a.Pages.Count == 0 ? null : $"/d/{Uri.EscapeDataString(x.book.DocId)}?p={x.a.Pages[0]}" }),
                 prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
                 history = history.Select(h => new
                 {
