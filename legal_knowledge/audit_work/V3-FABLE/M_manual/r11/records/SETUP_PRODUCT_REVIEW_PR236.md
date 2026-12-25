@@ -15,3 +15,11 @@ Read in the code and compared with the settings of evaluation build r6. Nothing 
 **3. To state in the guide:** removing the program leaves the Manual in the data folder; the operator must know that and how it is removed.
 
 **4. Known, not a fault of this change:** a production site refuses any model until the owner authorises a key for the purpose `model` (readiness register, blocker 3). With this Setup a production site would therefore not start; Setup refuses production sites anyway while the hold stands.
+
+## New head 2dbec1b1 (26 December 2026): the four points are repaired, accepted as code
+- **1.** Setup no longer names the language model with the evaluated product. The program itself uses none, and loads none, when the served release or the settings bring a research profile; the only place that hands a model to the assistant now asks this. The test compares the names of all settings in both directions; its list agrees with the 23 `Mimamsa` settings the reviewer read from r6's `build.json`.
+- **2.** The folder for the Manual is closed while empty and then filled; left-overs are removed at the next run.
+- **3, 4.** Guide and readiness register say it.
+
+**Limits.** Read, not run by the reviewer. Services, registry and access rights are stand-ins in the tests. The merge still needs the finished checks and a clean Codex review.
+**Proposed for the test on the second computer:** ask the installed product a fixed set of open questions (none from a sealed or reserved set) and compare the passages with those of the evaluation build of the same content. Equal settings are a good sign; equal answers are the proof.
