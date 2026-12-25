@@ -31,3 +31,25 @@
 - **a5.** Of the eight needed rules more than one is shown.
 - **a6.** No answer of these sets shows a passage that holds nothing but a heading, from whichever search. Such a passage gives its place to the next one, with the heading above it; when that one may not be quoted, or stands in the answer already, the place goes to the next result. A page can still be found by its heading in the search.
 - **a7.** What may not be quoted before may not be quoted after. If the next passage is withheld, nothing of it is shown and the answer does not present the passage before as the rule.
+
+## Result on 123d9fb6 (25 December 2026): all marks a1 to a7 met
+Tested on a program the reviewer built from the commit, with library exp18h, the search data of r6 and the register with 522 withheld pages.
+
+| Mark | Result |
+| --- | --- |
+| a1 | met: rules 3 to 8 and 11 to 14 now open at their own text with the heading above; rules 1, 2, 9 and 10 did so already (by the engineer's list) |
+| a2 | met as far as checked: only program code changes; same library and the same search data file (hash checked at start). The word index is built from that library by unchanged code; it was not hashed |
+| a3 | met: 42 of 6,005 provisions change, none of an Act. The reviewer read the opening of all 42 instead of a sample: each begins with the provision's own text |
+| a4 | met: no needed provision lost. The 80: 12 answers change, 0.2 % shorter; the 18: none; the 48: two |
+| a5 | met: three of the eight needed Entitlement Rules shown instead of one (4 and 12 are new) |
+| a6 | met: a heading alone in one answer before, in none after |
+| a7 | met: no page newly shown from a withheld one. 40 excerpts from withheld pages of the Army Rules stood in the answers before and stand there unchanged, as pointers to the page and not as quotations |
+
+**Gain:** needed provisions 49 to 52 in the main list, 52 to 55 anywhere (Army Rule 95, Entitlement Rules 4 and 12). The questions are used ones.
+**To know:**
+- The rough 622 passages of the first count were nearly all something else; 42 provisions are concerned.
+- When the page with the heading is withheld, the rule opens without its printed heading (Army Rule 30). The label with the rule's number stays.
+- In questions that name a judgment, Army Rule 9 (oath) now often stands where Rules 7 or 8 stood. None of these fits; that is the old weakness of the word search.
+
+**Looked at in passing, no substitute for the test of r7:** this version also holds the named case and the closed block. 84 questions naming a judgment: 81 replies say that a held judgment is named, none of them has a block; three name none and have one. On the 80 the block stands under 74 answers, 16.5 % less above it. No page of the 522 is shown.
+**Decision:** accepted for the release branch after r7, as a change of its own with full checks and a clean Codex review. Not part of r7.
