@@ -97,6 +97,35 @@ def test_receipts_and_admissions_hold_together(small):
     assert seen
 
 
+def test_the_schema_receipt_seals_the_anchors_and_relationships_too(small):
+    succ = successor(small)
+    a, r = (bs.rows(succ, f"{n}.jsonl") for n in ("anchors", "relationships"))
+    idents = {(x["doc_id"], x["source_copy"]["sha256"]): x for x in bs.rows(succ, "identities.jsonl")}
+    arts = [x for x in (json.loads(p.read_bytes()) for p in (succ / "registers/receipts").iterdir()) if x["gate_id"] == bs.RESEALED[1]]
+    more = 0
+    for x in arts:
+        i = idents[(x["subject"]["doc_id"], x["subject"]["source_copy_sha256"])]
+        want = bs.receipts.copy_records_digest(i, a, r)
+        assert x["payload"]["copy_records_sha256"] == want
+        more += want != bs.receipts.copy_records_digest(i, [], [])
+    assert more                                                    # the fixture has a copy for which it matters
+
+
+@pytest.mark.parametrize("gate,field", [(0, "identity_record_sha256"), (1, "copy_records_sha256")])
+def test_the_proof_finds_a_receipt_that_seals_other_records(small, gate, field):
+    succ = successor(small)
+    p = next(p for p in (succ / "registers/receipts").iterdir() if json.loads(p.read_bytes())["gate_id"] == bs.RESEALED[gate])
+    a = json.loads(p.read_bytes())
+    a["payload"][field] = "0" * 64
+    p.write_bytes(json.dumps(a).encode())
+    assert any("seals other records" in x for x in bs.prove(small[0], succ, small[1])["problems"])
+
+
+def test_the_report_counts_the_text_files(small):
+    succ = successor(small)
+    assert bs.prove(small[0], succ, small[1])["text_files"] == sum(p.is_file() for f in bs.FOLDERS for p in (succ / f).rglob("*"))
+
+
 def rewrite(stage, name, change):
     p = stage / "exchange" / name
     r = [json.loads(x) for x in p.read_bytes().decode().split("\n") if x]

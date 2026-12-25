@@ -139,6 +139,7 @@ def build(pred: Path, entry: dict, revision: str, commit: str) -> dict[str, byte
             raise SystemExit(f"{x['doc_id']}: {bad[0]}")
     by_key = {(x["doc_id"], x["source_copy"]["sha256"]): x for x in idents}
 
+    anchors, relationships = rows(pred, "anchors.jsonl"), rows(pred, "relationships.jsonl")      # carried over; G10 seals them too
     # receipts, oldest revision first: a later one names the hash of the one it supersedes
     arts = {Path(p).stem: json.loads(b) for p, b in old.items() if p.startswith("registers/receipts/")}
     new_sha, out = {}, {}
@@ -149,7 +150,7 @@ def build(pred: Path, entry: dict, revision: str, commit: str) -> dict[str, byte
         ident = by_key[(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"])]
         if a["gate_id"] in RESEALED:
             a["payload"] = {**a["payload"], **({"identity_record_sha256": canonical.record_sha256(ident)} if a["gate_id"] == RESEALED[0]
-                                               else {"copy_records_sha256": receipts.copy_records_digest(ident, [], [])})}
+                                               else {"copy_records_sha256": receipts.copy_records_digest(ident, anchors, relationships)})}
             a["config_sha256"], a["producer"] = cfg_sha, {**TOOL, "commit": commit[:8], "config_sha256": cfg_sha}
         new_sha[h] = receipts.artefact_sha256(a)
         out[receipts.artefact_path(a)] = receipts.artefact_bytes(a)
@@ -246,6 +247,15 @@ def prove(pred: Path, succ: Path, entry: dict, quotation_register: dict | None =
     x, y = ({p.relative_to(s).as_posix(): sha(p.read_bytes()) for f in FOLDERS for p in (s / f).rglob("*") if p.is_file()} for s in (pred, succ))
     if x != y:
         problems.append("text files differ")
+    n["text_files"] = len(y)
+    # each resealed receipt must seal the successor's own records
+    anchors, relationships = rows(succ, "anchors.jsonl"), rows(succ, "relationships.jsonl")
+    for p in sorted((succ / "registers/receipts").iterdir()):
+        r = json.loads(p.read_bytes())
+        i = b.get((r["subject"]["doc_id"], r["subject"]["source_copy_sha256"]))
+        if r["gate_id"] in RESEALED and (i is None or r["payload"].get("identity_record_sha256", r["payload"].get("copy_records_sha256")) != (
+                canonical.record_sha256(i) if r["gate_id"] == RESEALED[0] else receipts.copy_records_digest(i, anchors, relationships))):
+            problems.append(f"{r['subject']['doc_id']}: receipt {r['gate_id'][:3]} seals other records")
     # the other exchange records do not name the generation: they must be the same bytes. Of the manifest only the name, the file
     # hashes and what is added to the pinned inputs may differ. The predecessor's producer configurations stay, one is added.
     x, y = ({p.name: p.read_bytes() for p in (s / "exchange").iterdir()} for s in (pred, succ))
@@ -270,7 +280,7 @@ def prove(pred: Path, succ: Path, entry: dict, quotation_register: dict | None =
     if only(a) - only(b) != {named} or only(b) - only(a) or may(b) - may(a) != {named} or may(a) - may(b):
         problems.append("more than the named copy changes its eligibility")
     report = {"predecessor": old_id, "successor": new_id, "identities": len(b), "changed_records": sorted(k[0] for k in changed),
-              "changed_fields": sorted(changed.get(named, [])), **n, "text_files": len(y),
+              "changed_fields": sorted(changed.get(named, [])), **n,
               "refused_only_for_completeness": [len(only(a)), len(only(b))], "quotable_by_identity": [len(may(a)), len(may(b))]}
     if quotation_register is not None:
         reg = {(e["doc_id"], e["sha256"]) for e in quotation_register["document_authorisations"]}
