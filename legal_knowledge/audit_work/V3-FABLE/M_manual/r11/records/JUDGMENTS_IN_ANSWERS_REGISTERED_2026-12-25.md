@@ -48,3 +48,5 @@ Presentation only. Judgment passages leave the main list and stand below it in a
 **Place:** the block stands below the main list and above the closed block of further provisions.
 
 **Found besides, not part of this trial:** a case named inside a sentence does not bring that case. In four of the ten questions (Prithi Pal Singh Bedi, Ranjit Thakur, Som Datt Datta, S.N. Mukherjee) the judgment is held, but two others are shown. For an officer this weighs more than the place of the block; it gets its own marks.
+
+**Mark 5, completed (25 December 2026): met.** The ten questions naming a case or a citation get the same reply from r6 and from b56f81bd, 10 of 10, and are drawn as one list. **All six marks are met.** The change goes to the owner (PD-JB-01) before any build, as fixed beforehand.
