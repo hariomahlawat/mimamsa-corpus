@@ -25,7 +25,7 @@
 | 4. Questions of other fields | met: no passage of Part I |
 | 5. Entitlement Rules | met: Appendix IV never shown; the Rules stay wherever they stood |
 | 6. Notice | present in the data of every passage; not yet looked at on the screen |
-| 7. Word for word | 17 quoted pieces: 13 the same; in 4 with wrapped tables every letter is on the page, but in another order. For 3 of the 4 a second reading of the page that keeps its layout gives the same order; page 70 is open |
+| 7. Word for word | 17 quoted pieces: 13 the same; in 4 with wrapped tables every letter is on the page, but in another order. For 3 of the 4 a second reading of the page that keeps its layout gives the same order; page 70 is open. Not counted as met |
 | 8. Nothing else quotable | met: records and register differ only in Part I; 189 pages of other documents asked on both, no difference |
 
 - **Of the 48 sentences** two replies differ: one about a widow who married again now shows three passages of Part I in place of two judgment passages and one of the Navy's Regulations; in the other only the notes differ.
@@ -36,4 +36,4 @@
 - **Allowed:** the exception is lifted, so that the regulations of Part I are searched like those of Part II, by words and by meaning. The meaning data get the new texts added; those of all other provisions stay byte for byte. No rule for single regulations or questions.
 - **Marks:** the same eight, unchanged, on the same questions. The engineering session is told numbers and causes, not the 16 questions.
 - **Before the run:** the split of Part I into regulations is checked by the reviewer: all numbers present, none run together, tables and appendices not part of the last regulation.
-- For mark 7, a piece with a table counts as met if every word is on the page and the notice stands with it; this was agreed as the known limit before the library was built.
+- **Mark 7 stays as it is.** A first draft of this entry counted tables as met if every word is on the page; that would have loosened a mark after its result was known, and it is withdrawn. Pieces with wrapped tables are compared by eye with the page image; a piece whose words stand in a misleading order does not meet the mark. If only such pieces fail, the owner decides.
