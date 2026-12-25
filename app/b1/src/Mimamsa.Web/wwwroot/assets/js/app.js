@@ -61,9 +61,12 @@ window.addEventListener("mimamsa:unauthenticated", () => {
 // an open graph view, with the poll running while it is shown (Codex review of PR #75).
 window.addEventListener("mimamsa:notices-changed", () => { if (S) refreshSiteNotices(); });
 // The banner states what this site cannot do at present (search by meaning off). Another library may have been put in service.
+let noticesRefreshing = false;
 async function refreshSiteNotices() {
-  const before = S;
-  let s; try { s = await api("/api/session"); } catch { return; }      // the next change or page load reads it again
+  if (noticesRefreshing) return;
+  const before = S; noticesRefreshing = true;
+  let s; try { s = await api("/api/session"); } catch { return; }      // the next response asks again
+  finally { noticesRefreshing = false; }
   if (S !== before || s?.user !== before?.user) return;           // signed out or another user in the meantime
   S.degraded = s.degraded; S.release = s.release; renderBanner();
 }
