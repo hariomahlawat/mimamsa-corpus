@@ -72,3 +72,8 @@ Fresh sets, written after the code was fixed: 20 questions (SHA-256 0c53430914ce
 **After the repair:** all sets above are asked again. No reply may change except where a recorded name has a service number; mark 2 must be met; and 8 fresh names with service numbers of several forms, drawn by the reviewer, must each be shown or counted in the reply.
 
 **Comparison of the fresh sets with r6 (25 December 2026):** questions: shown in 19 against 13 in r6, none lost, no law passage lost, none longer by more than one passage: a and c met. Names typed alone: 20 against 17, none lost: d met. Only mark 2 of the first set is open.
+
+## Third addition (25 December 2026, before the repaired code is seen)
+Codex found a wrong match: a longer name at the start of a question, or in small letters, was taken for a held case whose name is a part of it. A wrong case shown as the named one is worse than none, so this repair is allowed. It can only take a match away. Replies changed for this reason are counted separately; mark 2 and marks a and d hold for them all the same.
+- **Mark e (new):** 10 fresh questions in small letters, with ordinary words before the name: the named judgment is shown in at least 7, and none that r6 shows is lost.
+- **Mark f (new):** 6 fresh names that are longer than a held name and contain it: in none does the reply say that the question names that held judgment.
