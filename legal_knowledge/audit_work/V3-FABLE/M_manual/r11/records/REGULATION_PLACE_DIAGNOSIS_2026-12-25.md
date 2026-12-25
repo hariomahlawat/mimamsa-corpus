@@ -42,3 +42,6 @@ Engineer's figures on 200 own sentences, hash fixed before any score: at the lea
 **Alternative for the owner (PD-SVC-01):** no guess; only words decide, else the Army, with a notice. Of the reviewer's 24 Navy and Air Force sentences, 5 are recognised by words alone, 18 with the guess. Marks if the owner says yes, fixed now: on the 80 used questions no needed provision lost, main list not longer, only questions with a guessed service change; every question naming a service or using its known words is answered as before; the notice stands wherever the default was used.
 
 **Owner, 25 December 2026, on PD-SVC-01:** "Yes, assume Army". The marks above apply as fixed before the answer.
+
+## Repair A, second form (commit 10492616): reading of A1, saved before the run
+The selection stays that of r5; a passage outside the part that came in by meaning only is left out when the quotations are made, and nothing moves up. "Has a place by meaning" is read as a place in the finished answer (main list, further provisions, headings beside it), not in the program's inner list. The wording of A1 did not settle this; the reviewer's own proposal of the empty place implies it. A passage also found by its words may stay and is counted.
