@@ -21,3 +21,7 @@ A and B are built and tested apart. A failure of a mark means that the repair is
 
 ## Starting value of the sentences with r5 (run once, after the marks were pushed)
 48 asked, 48 with a pack. Army or open: 22 of 24 read as Army, 2 as Navy. Navy: 11 of 12 recognised. Air Force: 7 of 12 recognised, 4 read as Army, 1 as Navy. So B1 needs at least 23 of 24 (now 22) and B2 at least 16 of 24 (now 18). The engineer gets these numbers, not the sentences.
+
+## Proposals agreed before any code (marks unchanged)
+**A:** an Act held under another Act, divided into Parts or Chapters, whose title shares no subject word with its parent's, has a place by meaning only through the smallest division naming the parent. Today this is only the Finance Act 2017, sections 156 to 189. Pointed out by the reviewer: section 181 misprints the parent's name, and the heading of the Part does not stand at the start of a line in the text. Sections 185 and 187 keep their places.
+**B:** only the lead another service needs is changed (0.040 today). The engineer writes 200 other sentences first and fixes the rule for the value before any score; the 48 sentences here run once on the final code.
