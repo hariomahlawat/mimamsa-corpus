@@ -62,6 +62,9 @@ public sealed partial class LegalIdentifierResolver
         "the", "of", "petitioner", "respondent", "appellant", "applicant", "no", "lpa", "wp", "writ", "petition", "civil",
     };
 
+    /// A word that parties of many cases share ("Union", "Sepoy") and that alone names none.
+    public static bool IsGenericPartyWord(string term) => GenericPartyWords.Contains(term);
+
     readonly IReadOnlyList<DocumentRecord> _docs;
     readonly IReadOnlyList<HashSet<string>> _titleTerms;
     readonly Dictionary<int, HashSet<string>> _petitioner = new(), _respondent = new();
@@ -234,7 +237,7 @@ public sealed partial class LegalIdentifierResolver
     /// words ("court martial", "union of india") never pin; more than 5 matching judgments are reported, not pinned.
     /// "X v Y" constrains X to one side and Y to the other.
     /// C16 S3-D: `hidden` judgments never match (nor count), so the chip neither names nor counts them.
-    public CaseNameMatch? ResolveCaseName(IReadOnlyList<string> words, Func<int, bool>? hidden = null)
+    public CaseNameMatch? ResolveCaseName(IReadOnlyList<string> words, Func<int, bool>? hidden = null, int pins = MaxCaseNamePins)
     {
         var toks = words.SelectMany(w => Text.Tokenize(w)).Select(t => t.Term).ToList();
         if (toks.Count == 0 || toks.Count > 10 || toks.Any(t => t.Any(char.IsDigit))) return null;
@@ -258,7 +261,7 @@ public sealed partial class LegalIdentifierResolver
         }
         if (hits.Count == 0) return null;
         hits.Sort((a, b) => string.CompareOrdinal(_docs[b].IssueDate ?? "", _docs[a].IssueDate ?? "") is var c && c != 0 ? c : string.CompareOrdinal(_docs[a].DocId, _docs[b].DocId));
-        return new CaseNameMatch(hits.Count > MaxCaseNamePins ? Array.Empty<int>() : hits, hits.Count, hits.Count > MaxCaseNamePins, all);
+        return new CaseNameMatch(hits.Count > pins ? Array.Empty<int>() : hits, hits.Count, hits.Count > pins, all);
     }
 
     /// V3 S2: how exactly a judgment's recorded parties equal the query's party words. Name-like words only (generic

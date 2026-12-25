@@ -147,6 +147,9 @@ public sealed record AgentOptions
     public Func<string, IReadOnlyList<Passage>>? ClauseStatutes { get; init; }
     /// R1.1 experiment: at least this many judgments among the shown passages when the candidates hold them (0 = off).
     public int ReserveJudgments { get; init; }
+    /// The held judgment the question names by its parties: what to tell the reader, and the passages to show with the words to look
+    /// for in each. They come first among the judgments shown; provisions keep their places. Null = the question names none.
+    public Func<string, (string Note, IReadOnlyList<(Passage Passage, IReadOnlySet<string> Terms)> Passages)?>? NamedJudgment { get; init; }
     /// R1.1: the best-ranked candidate, when it is a provision of an Act, Rules or Regulations, is always shown: a small
     /// model's "not relevant" may move it to second place but not remove it. Off by default.
     public bool KeepLeadProvision { get; init; }
@@ -409,6 +412,15 @@ public sealed partial class ResearchAgent
             if (_o.ApplicabilityDemote && notes.Count > 0)
                 selected = Mimamsa.Core.Search.Applicability.Demote(selected.Take(shownCap).ToList(), _o.MaxEvidence, x => notes.ContainsKey(x.Item1)).Concat(selected.Skip(shownCap)).ToList();
         }
+        var caseTerms = new Dictionary<Passage, IReadOnlySet<string>>();
+        if (_o.NamedJudgment?.Invoke(question) is { } nj)
+        {
+            foreach (var (p, words) in nj.Passages) caseTerms[p] = words;
+            var with = NamedJudgmentFirst(selected.Take(shownCap).ToList(), nj.Passages.Select(x => x.Passage).ToList(), p => _doc(p.DocId)?.IsCaseLaw == true);
+            selected = with.Concat(selected.Skip(shownCap)).ToList();
+            shownCap = with.Count;
+            disclosures.Add(nj.Note);
+        }
         Progress?.Invoke("match", Math.Min(selected.Count, shownCap));
 
         // 5. propose verbatim quotations (deterministic sentence choice) and verify them (v0, unchanged)
@@ -423,7 +435,13 @@ public sealed partial class ResearchAgent
         {
             if (_o.LeaveOut?.Invoke(p) == true) continue;
             // a remedy-lane item shares the words naming its proceeding, not necessarily the question's (PREREG_RL)
-            var (s, e, hits) = BestSpanScored(p.Text, laneTerms?.GetValueOrDefault(p) is { } lw ? terms.Union(Terms(lw)).ToHashSet(StringComparer.Ordinal) : terms, _o.MaxQuoteChars);
+            var (s, e, hits) = BestSpanScored(p.Text, caseTerms.GetValueOrDefault(p) ?? (laneTerms?.GetValueOrDefault(p) is { } lw ? terms.Union(Terms(lw)).ToHashSet(StringComparer.Ordinal) : terms), _o.MaxQuoteChars);
+            if (caseTerms.ContainsKey(p))
+            {   // a passage can begin or end inside a word of its page, where a quotation may not
+                (s, e) = Widened(p.Text, s, e, _o.MaxQuoteChars); hits = Math.Max(hits, 1);   // chosen for its words already; a very short line is not counted above
+                if (_discovery?.Page(p.DocId, _doc(p.DocId)?.CopySha ?? "", p.Page)?.Text is { } sheet && p.CharStart + e <= sheet.Length)
+                    (s, e) = ClaimVerifier.OnWordBoundary(sheet, p.CharStart + s, p.CharStart + e) is var b ? (b.Start - p.CharStart, b.End - p.CharStart) : (s, e);
+            }
             if (HeadingSpan(p.Text, printed, _o.MaxQuoteChars) is { } named && s != named.start) (s, e, hits) = (named.start, named.end, 1);
             bool ownStart = false; (int start, int end, bool more)? rest = null; string? nextText = null;
             if (laneTerms?.ContainsKey(p) == true && _o.LaneNumber?.Invoke(p) is { } num && NumberedSpan(p.Text, num, _o.MaxQuoteChars) is { } own)
@@ -877,6 +895,37 @@ public sealed partial class ResearchAgent
         int n = 0;
         foreach (var i in places) result[i] = pool[queue[n++]];
         return result.Concat(selected.Skip(shown.Count)).ToList();
+    }
+
+    /// The span with the whole sentences around it that fit: first what follows, then what comes before. A judgment asked for by name
+    /// is read for its reasons, not for one sentence.
+    public static (int start, int end) Widened(string text, int s, int e, int maxChars)
+    {
+        static bool End(string t, int i) => t[i] is '.' or '?' or '!' && (i + 1 == t.Length || char.IsWhiteSpace(t[i + 1])) && !(i > 0 && char.IsDigit(t[i - 1]));
+        for (int i = e; i < text.Length && i + 1 - s <= maxChars; i++) if (End(text, i) || i + 1 == text.Length) e = i + 1;
+        int from = s;
+        for (int i = s - 1; i >= 0 && e - i <= maxChars; i--) if (i == 0) from = 0; else if (End(text, i - 1)) from = i;
+        while (from < s && char.IsWhiteSpace(text[from])) from++;
+        return (from, e);
+    }
+
+    /// The named judgment's passages take the places of the judgments shown, in order; judgments they do not displace follow. The list
+    /// grows by at most one, and every other passage keeps its order.
+    public static List<(Passage, EvidenceRole)> NamedJudgmentFirst(List<(Passage P, EvidenceRole Role)> shown, IReadOnlyList<Passage> named, Func<Passage, bool> isJudgment)
+    {
+        static string Key(Passage p) => p.DocId + "#" + p.PassageId;
+        if (named.Count == 0) return shown;
+        int places = shown.Count(x => isJudgment(x.P));
+        var first = named.Take(places + 1).ToList();
+        var keys = first.Select(Key).ToHashSet(StringComparer.Ordinal);
+        var queue = new Queue<(Passage, EvidenceRole)>(first.Select(p => (p, EvidenceRole.RELEVANT))
+            .Concat(shown.Where(x => isJudgment(x.P) && !keys.Contains(Key(x.P)))).Take(Math.Max(places, first.Count)));
+        var result = new List<(Passage, EvidenceRole)>();
+        foreach (var x in shown)
+            if (!isJudgment(x.P)) result.Add(x);
+            else if (queue.Count > 0) result.Add(queue.Dequeue());
+        result.AddRange(queue);
+        return result;
     }
 
     public static List<(Passage, EvidenceRole)> WithJudgments(List<(Passage P, EvidenceRole Role)> selected, List<Passage> cand, int max, int n, Func<Passage, bool> isJudgment)

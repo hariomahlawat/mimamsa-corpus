@@ -258,6 +258,16 @@ public sealed class ClaimVerifier
     }
     static int Words(string s) { int n = 0; bool inW = false; foreach (var c in s) { bool w = WordChar(c); if (w && !inW) n++; inW = w; } return n; }
 
+    /// The part of [start, end) that begins and ends where a quotation may: words cut by the edges are left out. End == start when
+    /// nothing is left.
+    public static (int Start, int End) OnWordBoundary(string text, int start, int end)
+    {
+        while (start < end && (char.IsWhiteSpace(text[start]) || Joiner(text[start]) || InsideToken(text, start)
+                               || !WordChar(text[start]) && !char.IsPunctuation(text[start]) && !char.IsSymbol(text[start]))) start++;
+        while (end > start && (char.IsWhiteSpace(text[end - 1]) || Joiner(text[end - 1]) || InsideToken(text, end))) end--;
+        return (start, end);
+    }
+
     (bool Ok, string Why, SourcePage? Src) CheckQuote(ProposedUnit u)
     {
         if (u.Anchor is not { } a) return (false, "NO_ANCHOR", null);

@@ -868,8 +868,7 @@ public sealed partial class SearchService
                         "Matched against the parties recorded in the judgment metadata (crawler, not verified). Judgments that only cite the case follow as ranked results."));
                     var cnDocs = cn.Docs.ToList();
                     if (CaseNameExactOrder && cnDocs.Count > 1)
-                        cnDocs = cnDocs.Select((d, i) => (d, i, ex: _ix.Resolver.PartyExactness(d, rest), cited: CitedBy(d), court: Legal.LegalIdentifierResolver.CourtLevel(_ix.Docs[d])))
-                                       .OrderByDescending(x => x.ex).ThenByDescending(x => x.cited).ThenBy(x => x.court).ThenBy(x => x.i).Select(x => x.d).ToList();
+                        cnDocs = OrderedByParties(cnDocs, rest);
                     foreach (var d in cnDocs)
                         if (seen.Add(_ix.DocPassages[d][0]))
                         {
