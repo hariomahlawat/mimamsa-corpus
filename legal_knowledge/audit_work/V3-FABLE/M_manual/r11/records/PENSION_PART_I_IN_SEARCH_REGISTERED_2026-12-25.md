@@ -13,3 +13,11 @@ Known before: the divider finds 114 of about 196 regulations of Part I; a provis
 6. Right piece: each Part I provision shown is checked on its page: number, beginning and end. None may run on into another regulation; one that does is kept out of the search or repaired first.
 The word search changes as well, because Part I enters its counts; the comparison covers both. The 80 are used questions: this shows no harm, not a gain. The owner decides before an evaluation build uses the new vectors.
 Order: factor runs, then this, then the annexure entries. Each is measured alone, not together.
+
+## Division first (25 December 2026, before the rule is built)
+Finding of the engineer: 114 of 196 regulations are found now, regulation 6 from the preface. The wider reading gives 1 to 196. Checked by script on its 196 pieces: numbers complete, once each, in order, pages rising from 11 to 108. **195 of 196 end with the printed heading of the next regulation** (the last one ends with the running line), nine of them also hold a chapter title or name an appendix.
+That is more than untidiness: the heading says what a regulation is about, and it now stands with the wrong one. So the marks above stand, with these changes:
+- **1:** existing vectors byte for byte the same for every text that has not changed. A document whose division changes is listed, with its old and new number of pieces.
+- **6, now for the whole division, before any vector:** all 196 numbers once and in order; each regulation carries its own printed heading; none ends with the next heading, a chapter title or a running line; 30 drawn by lot and the ten longest checked by the reviewer against the page, no error in number, beginning, end or heading.
+- **7:** no other document changes unless it is on the list and passes 6 in the same way. Part II is measured apart, and its results are not mixed with Part I.
+- **8:** a provision page or link that opened a wrong piece before opens the right one, or says that the number is not found; none leads silently to another regulation.
