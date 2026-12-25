@@ -67,6 +67,35 @@ public class NamedCaseTests
         Assert.Equal(want, r.PartyExactness(0, ["Mohan", "Deep", "v.", "Union", "of", "India"], SearchService.NoName));
     }
 
+    static Mimamsa.Core.Legal.LegalIdentifierResolver Held(params (string Pet, string Res)[] cases) => new(cases.Select((c, i) => new DocumentRecord
+    {
+        DocId = "j" + i, DocType = "judgment", Title = "t", Judicial = new(null, null, [], null, [], c.Pet, c.Res, []), CopySha = new string('0', 64),
+        Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new(),
+    }).ToList(), cases.Select(_ => new HashSet<string>()).ToList());
+
+    [Theory]
+    [InlineData("UOI AND ORS.", "Mohan Deep v. Union of India", true)]
+    [InlineData("U.O.I. & ANR", "Mohan Deep v Union of India", true)]
+    [InlineData("U O I", "Mohan Deep v Union of India", true)]
+    [InlineData("UNION OF INDIA", "Mohan Deep vs UOI", true)]
+    [InlineData("UNION OF INDIA", "Mohan Deep vs U.O.I.", true)]
+    [InlineData("UOI", "Mohan Deep vs UOI", true)]
+    [InlineData("STATE OF PUNJAB", "Mohan Deep v UOI", false)]
+    [InlineData("LUOI KAR", "Mohan Deep v Union of India", false)]           // whole words only
+    public void UoiIsReadAsUnionOfIndia(string recorded, string typed, bool found)
+    {
+        var r = Held(("MOHAN DEEP", recorded)); var w = typed.Split(' ');
+        Assert.Equal(found, r.ResolveCaseName(w) is { Count: 1 });
+        if (found) Assert.Equal(3, r.PartyExactness(0, w));
+    }
+
+    [Fact] public void ReadingUoiNeverTakesAwayWhatWasPinnedBefore()
+    {   // two judgments print the words typed; with the four that print UOI there would be too many to pin
+        var r = Held(("MOHAN DEEP", "UNION OF INDIA"), ("MOHAN DEEP", "UNION OF INDIA AND ORS"), ("MOHAN DEEP", "UOI"), ("MOHAN DEEP", "UOI"), ("MOHAN DEEP", "UOI"), ("MOHAN DEEP", "UOI"));
+        Assert.Equal([0, 1], r.ResolveCaseName("Mohan Deep v Union of India".Split(' '))!.Docs.Order());
+        Assert.Equal([2, 3, 4, 5], r.ResolveCaseName("Mohan Deep v UOI".Split(' '))!.Docs.Order());
+    }
+
     [Fact] public void OfSeveralJudgmentsWithTheseParties_TheFirstTwoAreEachShown()
     {
         var s = S(); var named = s.NamedCaseOf("What was decided in Vale v. Lark about notice?")!;

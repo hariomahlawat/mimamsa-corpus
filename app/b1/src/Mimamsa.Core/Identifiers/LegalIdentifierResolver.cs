@@ -80,14 +80,23 @@ public sealed partial class LegalIdentifierResolver
             if (docs[d].Judicial is not { } j) continue;
             var pet = Terms(j.Petitioner); var res = Terms(j.Respondent);
             if (pet.Count == 0 && res.Count == 0) continue;
+            _printed[d] = (pet, res);
+            pet = Terms(FullUnion(j.Petitioner)); res = Terms(FullUnion(j.Respondent));
             _petitioner[d] = pet; _respondent[d] = res;
-            foreach (var t in pet.Union(res))
+            foreach (var t in pet.Union(res).Union(_printed[d].Pet).Union(_printed[d].Res))
             {
                 _partyDf[t] = _partyDf.GetValueOrDefault(t) + 1;
                 (_partyDocs.TryGetValue(t, out var l) ? l : _partyDocs[t] = new()).Add(d);
             }
         }
     }
+
+    /// The parties' words as printed, before "UOI" is read as "Union of India".
+    readonly Dictionary<int, (HashSet<string> Pet, HashSet<string> Res)> _printed = new();
+
+    [GeneratedRegex(@"(?<![\p{L}\p{N}.])U\.?\s?O\.?\s?I(?![\p{L}\p{N}])\.?", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex UoiRx();
+    /// "UOI" and "U.O.I." as a whole word are "Union of India", in recorded parties and in questions. The only abbreviation read so.
+    static string FullUnion(string? s) => UoiRx().Replace(s ?? "", " Union of India ");
 
     static HashSet<string> Terms(string? s) => Text.Tokenize(s ?? "").Select(t => t.Term).ToHashSet(StringComparer.Ordinal);
 
@@ -237,7 +246,15 @@ public sealed partial class LegalIdentifierResolver
     /// words ("court martial", "union of india") never pin; more than 5 matching judgments are reported, not pinned.
     /// "X v Y" constrains X to one side and Y to the other.
     /// C16 S3-D: `hidden` judgments never match (nor count), so the chip neither names nor counts them.
+    /// "UOI" is read as "Union of India" on both sides. When that alone makes the judgments too many to pin, those that match as printed
+    /// are pinned as before.
     public CaseNameMatch? ResolveCaseName(IReadOnlyList<string> words, Func<int, bool>? hidden = null, int pins = MaxCaseNamePins)
+    {
+        var full = Resolve([.. words.Select(FullUnion)], hidden, pins, printed: false);
+        return full is { TooMany: true } && Resolve(words, hidden, pins, printed: true) is { TooMany: false } asPrinted ? asPrinted : full;
+    }
+
+    CaseNameMatch? Resolve(IReadOnlyList<string> words, Func<int, bool>? hidden, int pins, bool printed)
     {
         var toks = words.SelectMany(w => Text.Tokenize(w)).Select(t => t.Term).ToList();
         if (toks.Count == 0 || toks.Count > 10 || toks.Any(t => t.Any(char.IsDigit))) return null;
@@ -251,9 +268,9 @@ public sealed partial class LegalIdentifierResolver
         var left = vs >= 0 ? Name(toks.Take(vs)) : null;
         var right = vs >= 0 ? Name(toks.Skip(vs + 1)) : null;
         var hits = new List<int>();
-        foreach (var (d, pet) in _petitioner)
+        foreach (var d in _petitioner.Keys)
         {
-            var res = _respondent[d];
+            var (pet, res) = printed ? _printed[d] : (_petitioner[d], _respondent[d]);
             bool ok = vs >= 0
                 ? (left!.All(pet.Contains) && right!.All(res.Contains)) || (left!.All(res.Contains) && right!.All(pet.Contains))
                 : all.All(t => pet.Contains(t) || res.Contains(t)) && (all.All(pet.Contains) || all.All(res.Contains) || all.Count > 2);
@@ -273,7 +290,7 @@ public sealed partial class LegalIdentifierResolver
     {
         if (!_petitioner.TryGetValue(d, out var pet)) return 0;
         var res = _respondent[d];
-        var toks = words.SelectMany(w => Text.Tokenize(w)).Select(t => t.Term).ToList();
+        var toks = words.SelectMany(w => Text.Tokenize(FullUnion(w))).Select(t => t.Term).ToList();
         int vs = toks.FindIndex(t => t is "v" or "vs" or "versus");
         HashSet<string> N(IEnumerable<string> ts) => ts.Where(t => !Text.Stopwords.Contains(t) && !GenericPartyWords.Contains(t) && alsoIgnored?.Invoke(t) != true).ToHashSet(StringComparer.Ordinal);
         var p = N(pet); var r = N(res);

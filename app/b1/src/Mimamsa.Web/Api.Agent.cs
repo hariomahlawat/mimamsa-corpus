@@ -469,7 +469,7 @@ public static partial class Api
                     var found = s.Search.NamedCasePassages(nc, 2, p => s.VisibleDocument(p.DocId) is { QuotingPermitted: true, AccessMarking: null } d
                         && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha) && Doc(p.DocId)?.RestrictedPages?.Contains(p.Page) != true);
                     var note = found.Count == 0 ? $"The question names a judgment held here ({nc.Name}), but its text may not be quoted: open it from search to read the source."
-                        : $"The question names a judgment held here ({nc.Name}). Passages of it are shown first among the judgments.";
+                        : $"The question names a judgment held here ({nc.Name}). Passages of it are shown first among the judgments. A judgment also describes other cases. Check on the page which case a passage is about.";
                     note += (nc.Docs.Count > 1 ? $" {nc.Docs.Count} held judgments have these parties: check the case number and the date." : "");
                     return (note + " It was found by the recorded names of the parties, which are not verified.", found);
                 },
