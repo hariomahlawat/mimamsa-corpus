@@ -118,7 +118,7 @@ Measured on this computer only. No limit was set.
 
 ## 9. Your decisions, in order of urgency
 **This week**
-1. **Merge PR 216** (bilingual repair)? We recommend yes, and into a build only together with the corrected Tribunal pages.
+1. **(Decided on 25 December: approved and merged; a build check must keep it together with the corrected Tribunal pages.)** Merge PR 216 (bilingual repair)? We recommend yes, and into a build only together with the corrected Tribunal pages.
 2. **Two new groups on the disciplinary task page:** civil police and criminal courts; after a summary court-martial. We recommend yes. Our everyday questions showed that these matters are missing.
 3. **Two test keys instead of one** for the installation trial, both destroyed afterwards. We recommend yes; you have approved one.
 4. **One longer, bounded memory test.** We recommend yes: it shows whether memory use levels off or keeps growing.

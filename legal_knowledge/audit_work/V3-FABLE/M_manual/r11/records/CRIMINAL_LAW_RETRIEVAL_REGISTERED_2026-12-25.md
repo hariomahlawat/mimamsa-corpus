@@ -84,3 +84,14 @@ A passage of a criminal Act stands in the main list of 3 of the 30 questions tha
 **Departure, disclosed:** the call to each reader adds that a soldier may speak where the provision concerns soldiers. The readers of the four Acts were told not to make the speakers soldiers. So the terms are not quite equal: a question told by a soldier may lie nearer to service law because of the speaker, not the subject. This works against mark 1 and in favour of mark 2. A pass of mark 2 with a failure of mark 1 must be read with this in mind; the rule is not changed for it afterwards.
 
 **Mark 4 of the second idea, met:** 0 of 50 sentence pairs misstate the provision (seed 20270103, the reviewer's own reading against the text in the packet; 1,680 lines in the right order, 64 without sentences, 13 of them as unclear). Limit found by the readers: Pension Regulations Part II stand as 37 pieces for 104 regulations, so 67 regulations have no sentences of their own.
+
+## Result of the second idea (25 December 2026): failed and closed
+| Mark | Result |
+| --- | --- |
+| 1 at least 7 of 24 reached | **not met: 5** (engineer's figure). The Acts were engaged in 6 of the 15 questions that need them and in 4 of the 15 that do not |
+| 2 a place in at most 8 of the 80 | **not met: 12** (counted by the reviewer) |
+| 3 service law, 150 critical provisions of the 80, first ten of all law | met: 55 by text alone, **72 with the sentences** (25 in, 8 out). First three 35 to 48, first fifty 88 to 109. Whether one of the 51 now shown falls out was not counted |
+| 4 at most 2 of 50 misstate | met: 0 |
+Nearness of sentences is given up as the sign that a question needs criminal law, as fixed beforehand. CL1 has been put to the reference only.
+
+**What it showed beside the question.** The sentences bring the right service law nearer: Army Act 5 to 11 of 24 in the first ten, Army Rules 8 to 12 of 45, Regulations volume 1 27 to 32 of 54, others 15 to 17 of 27. This is a rank in one calculation on used questions, not an answer of the application, and the sentences and questions come from AI of the same kind. It earns a proposal of its own, with fresh questions, for service law only; it is no way round the closed idea.

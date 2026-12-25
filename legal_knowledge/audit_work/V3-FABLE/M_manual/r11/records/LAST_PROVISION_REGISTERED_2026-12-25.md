@@ -21,3 +21,15 @@
 ## Correction by the reviewer to the fault and to mark 6 (before step 2 is built)
 **I had called the matter behind the Entitlement Rules foreign. That is wrong.** The Rules themselves annex it: the 2023 Rules name Annexure I (casualties of 1939 to 1948), Annexure II (emergency after 1948) and Annexure III (letter of 16 April 1996 on cadets); the 2008 Rules name the letter as Annexure I and the other two as II and III (both on page 2 of the scan). Most annexures carry the word on the first page, partly by hand. What stays wrong is only the number: they are not rule 21 or rule 14.
 **Mark 6 now reads:** every annexure has a heading from its own print, with its date, and is named as an annexure to these Rules under the number the Rules give it, together with the class of cases for which the Rules refer to it. Where print or hand on the annexure gives another number than the Rules, the reader is told. Nothing is said about whether it is in force. The 12 fresh questions stay. The statements of objects and reasons are named as such and never as part of the Act.
+
+## Owner's direction (25 December 2026, in the reviewer's session)
+Repair the wrong endings in both Entitlement Rules and the six other documents first. Preserve legitimate annexures and their relation to the parent provisions; they must not appear as part of the last numbered rule. This settles the direction. Entry into the evaluated search data still follows the marks above.
+
+## The annexures, read by both on the page images; mark 6 completed (before step 2 is built)
+- **A record per document, read on the page, instead of a rule that finds annexures:** agreed. Each entry: pages in reading order, title, date, number by the Rules with the rule that refers to it, number on the page, class of cases, note. The reviewer checks every entry against the image.
+- **The rule that refers to an annexure links to it, and the annexure links back.**
+- **Classification of diseases:** both sets of Rules leave it unnamed; it is marked II on the 2023 page and III on the 2008 page. Shown as "marked Annexure II (III) on the page; not named by the Rules". "Filed with" would be an inference.
+- **2008 scan:** sheet 2 of the classification is missing between pages 22 and 23. The reader is told, and told that the 2023 scan holds such a sheet on page 30; nothing is filled in.
+- **2023 scan:** page 29 (emergency rules) lies between sheets 1 and 2. The reading order is given, the page numbers stay.
+- **2008 pages 13 and 21:** the typed numbers are overtyped; the number by the Rules is shown with that remark. **2023 page 32:** a second, older hand says Annexure I.
+- **2023 from page 36:** the Guide to Medical Officers, Appendix II to the Ministry's letter, not an annexure to the Rules.
