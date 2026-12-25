@@ -82,3 +82,11 @@ Test copy with 17,589 texts, vectors 889d65fa…, search by meaning on; 80 of 80
 4. **Not met.** All 335 numbers open their own regulation. But 12 of the 25 references printed in Part II name a regulation "of Pension Regulations for the Army, Part I (2008)" and open the regulation of that number in Part II: in regulations 3, 30, 33 (two), 39, 40 (two), 72, 81, 91 and 104 (two). An officer who follows "Regulation 82" from regulation 72 comes to the wrong text without notice.
 5. **Met.** 1,513 pages of the Army Act, the Act of 1950, Army Rules, the Tribunal Act and both volumes of the Regulations compared with the version before: 31 relations added, all 31 with the printed words, none lost, nothing else changed. Two come from Part I (Army Act sections 38 and 43), 29 from the Rules of 1953.
 6. **Open:** the release note is not written.
+
+## Second test, 128549fe: NOT ACCEPTED YET, three references left in mark 4 (25 December 2026)
+- **Mark 1 met:** 80 of 80 the same passages, text and order; all with a pack.
+- **Mark 2 met:** in the 15 passages of Part II on the 80, every regulation whose number is printed is named: 36 and 37, 67 and 68, 80 and 81 too. The preface names none, rightly.
+- **Mark 3** unchanged, met.
+- **Mark 4 not met:** all 335 numbers open their own regulation, and 16 references from Part II now open Part I. Three still open Part II wrongly: 33 to 86 and 40 to 87 ("Regulation 86 or Regulation 92 of Pension Regulations for the Army, Part-I": the book is printed only after the second number), and 91 to 66 ("Regulation 66 above", meaning Regulation 66 of Part I named just before). The engineer's note that all listed places open Part I is not right for the first two.
+- **Mark 5 met with a wider list:** the new reading corrects other books as well. I read all 63 removed and 73 new links with their printed words: no new wrong link. On the 1,513 pages of the Acts, Rules and Regulations compared before: ten relations added, each true, none lost. Section 193 of the BNSS still opens 64 to 70 of its own book for the Bharatiya Nyaya Sanhita (known to the engineer) and also 4, 6 and 8, which are printed for the Act of 2012 on the protection of children; both are older faults.
+- **Mark 6 open:** text of the pull request.
