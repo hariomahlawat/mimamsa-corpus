@@ -150,6 +150,17 @@ public class NamedCaseTests
     public void TheVersusAndShortNumbersStay(string s, string left) =>
         Assert.Equal(left.Split(' ', StringSplitOptions.RemoveEmptyEntries), Mimamsa.Core.Legal.LegalIdentifierResolver.WithoutServiceNumber(s).Split(' ', StringSplitOptions.RemoveEmptyEntries));
 
+    [Theory]
+    [InlineData("Mohan Deep v Union of India & Ors.")] [InlineData("Mohan Deep v. Union of India and others")] [InlineData("Mohan Deep & Anr v Union of India and another")]
+    [InlineData("Ex Sepoy Mohan Deep 123456 v Union of India & Ors")] [InlineData("Mohan Deep v Union of India")]
+    public void OrsDoesNotChooseAnotherMansCase(string typed)
+    {   // the case meant is recorded with "AND OTHERS"; only the other man's prints "ORS"
+        var r = Held(("EX SEPOY MOHAN DEEP", "UNION OF INDIA AND OTHERS"), ("MOHAN DEEP KIRAN", "UNION OF INDIA & ORS."));
+        var name = SearchService.TypedName(typed.Split(' '));
+        Assert.Contains(0, r.ResolveCaseName(name)!.Docs);
+        Assert.True(r.PartyExactness(0, name, SearchService.NoName) == 3 && r.PartyExactness(1, name, SearchService.NoName) < 2);
+    }
+
     [Fact] public void ThAfterANumberIsKeptWhole()
     {
         var r = Held(("MOHAN DEEP OF 14 TH BATTALION", "UNION OF INDIA"));

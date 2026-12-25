@@ -40,6 +40,12 @@ public sealed partial class SearchService
     /// A word that is no part of a name: a rank, a form, a service number, or one that parties of many cases share.
     public static bool NoName(string t) => Text.Stopwords.Contains(t) || Legal.LegalIdentifierResolver.IsGenericPartyWord(t) || Legal.LegalIdentifierResolver.IsRankWord(t) || t.Any(char.IsDigit);
 
+    /// The words of a case name as typed that say which case it is: no service number, and no "& Ors.", "and another". Judgments with the same
+    /// parties are recorded with "ORS", "OTHERS" or neither; asked for "Ors", another man's case that prints "ORS" would be found instead.
+    public static string[] TypedName(IEnumerable<string> typed) => Legal.LegalIdentifierResolver.WithoutServiceNumber(string.Join(" ", typed))
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Where(x => Words(x).Any(t => t is not ("and" or "ors" or "others" or "anr" or "another")) && !x.Any(char.IsDigit)).ToArray();
+
     /// The judgment a question names as "X v Y" inside a sentence, found by the parties recorded for held judgments, as in the search
     /// (ResolveCaseName), tried on the words on both sides of the "v". The longest run of words that names a held judgment counts, and
     /// only when it does not cut a name short: "Mohan Lal v State of Punjab" is not "Lal v State". A party named alone is not taken
@@ -61,9 +67,7 @@ public sealed partial class SearchService
                     if (Array.FindIndex(w, v + 1, r, x => x.TrimEnd('.').ToLowerInvariant() is "through" or "thru" or "thr" or "th") is >= 0 and var th
                         && w[(th + 1)..(v + r + 1)].Any(x => !Words(x).All(NoName))) continue;
                     if (IsStop(w[v - l]) || IsStop(w[v + r])) continue;   // the run starts and ends with a word of a name
-                    // a service number is not part of the name everywhere
-                    var name = Legal.LegalIdentifierResolver.WithoutServiceNumber(string.Join(" ", w[(v - l)..(v + r + 1)]))
-                                   .Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(x => Words(x).Any() && !x.Any(char.IsDigit)).ToArray();
+                    var name = TypedName(w[(v - l)..(v + r + 1)]);
                     if (Array.FindIndex(name, IsVersus) is var at && (at < 1 || at == name.Length - 1)) continue;
                     if (_ix.Resolver.ResolveCaseName(name, Hidden, 50) is not { TooMany: false } m || CutShort(w, v - l, v + r)) continue;
                     var docs = OrderedByParties(m.Docs, name, NoName);
