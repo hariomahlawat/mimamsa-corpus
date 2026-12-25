@@ -108,7 +108,8 @@ public sealed partial class StatuteRelations
         return (e.Page, text.Length > max ? text[..max] : text);
     }
 
-    public static StatuteRelations Build(GenerationStore g)
+    /// pairsOf: only for tests; otherwise the record of the held tables.
+    public static StatuteRelations Build(GenerationStore g, Func<CorrespondenceTable, DocumentRecord, IReadOnlyList<CorrespondenceEdge>?>? pairsOf = null)
     {
         var statutes = g.Documents.Values.Where(d => d.IsStatute).ToList();
         var instruments = InstrumentCatalog.Build(statutes, g.Documents);
@@ -132,9 +133,9 @@ public sealed partial class StatuteRelations
         foreach (var t in Correspondence.KnownTables)
         {
             if (!g.Documents.TryGetValue(t.DocId, out var td) || !td.OriginalVerified || td.DerivativeId is null) { tableStatus[t.DocId] = "not held"; continue; }
-            var es = Correspondence.FromDocument(t, td);
-            edges.AddRange(es);
-            tableStatus[t.DocId] = $"{es.Count} candidate rows read";
+            var es = (pairsOf ?? Correspondence.FromDocument)(t, td);      // null: another copy of the table; the notices below do not depend on it
+            edges.AddRange(es ?? []);
+            tableStatus[t.DocId] = es is null ? "held copy differs from the one read" : $"{es.Count} candidate rows read";
 
             var newDoc = Primary(t.NewFamily);
             if (newDoc is null) continue;
