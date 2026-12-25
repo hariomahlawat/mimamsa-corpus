@@ -116,6 +116,8 @@ public sealed record AgentOptions
     /// PREREG_OP (dev only): the provisions a passage overlaps, with number, heading and start page. A quotation that begins part-way through
     /// one is shown with that provision's opening.
     public Func<Passage, IReadOnlyList<(string Number, string Heading, int StartPage)>>? Openings { get; init; }
+    /// The heading of the provision whose text begins with this passage, where the heading itself closes the passage before; else null.
+    public Func<Passage, string?>? HeadingBefore { get; init; }
     /// PREREG_WP (dev only): a section quoted to the end of its page goes on to its end on the next one, as a second quotation.
     public bool NextPage { get; init; }
     /// PREREG_FP (dev only): items of the added-search (Vocab) and relationship (Related) lanes go to ResearchAnswer.Further, not Evidence,
@@ -431,8 +433,10 @@ public sealed partial class ResearchAgent
         var rests = new Dictionary<(string, int, int), (string Id, EvidenceRest Part, bool More)>();   // PREREG_WP
         var opens = new Dictionary<(string, int, int), (string Id, EvidenceRest Part, bool Gap)>();   // PREREG_OP
         var continues = new HashSet<(string, int, int)>(); var shown = new List<(string DocId, int Page, int S, int E)>(); bool restrictedShown = false;
-        foreach (var (p, role) in selected.Take(shownCap))
+        int places = shownCap;   // a heading without its rule is not shown: its place goes to the next passage
+        for (int at0 = 0; at0 < Math.Min(places, selected.Count); at0++)
         {
+            var (p, role) = selected[at0];
             if (_o.LeaveOut?.Invoke(p) == true) continue;
             // a remedy-lane item shares the words naming its proceeding, not necessarily the question's (PREREG_RL)
             var (s, e, hits) = BestSpanScored(p.Text, caseTerms.GetValueOrDefault(p) ?? (laneTerms?.GetValueOrDefault(p) is { } lw ? terms.Union(Terms(lw)).ToHashSet(StringComparer.Ordinal) : terms), _o.MaxQuoteChars);
@@ -448,6 +452,8 @@ public sealed partial class ResearchAgent
                 (s, e, hits, ownStart) = (own.start, own.end, 1, true);   // PREREG_RQ
             if (!ownStart && laneTerms?.ContainsKey(p) != true && (askNew.Contains(p) ? _o.AskSupport : _o.Support)?.Invoke(p) is { Count: > 1 } sup && BetterSupported(p.Text, s, e, sup, _o.MaxQuoteChars) is { } bs)
                 (s, e, hits, ownStart) = (bs.start, bs.end, 1, true);     // PREREG_OS
+            if ((e - s < 20 || hits < 1) && _o.HeadingBefore?.Invoke(p) is { } above && BestSpanScored(above, terms, _o.MaxQuoteChars).hits > 0)
+                (s, e, hits) = (OpeningSpan(p.Text, _o.MaxQuoteChars) is var os ? os.start : 0, os.end, 1);   // the shared words stand in its heading, printed above it
             if (e - s < 20 || hits < 1) continue;   // review M4: a quotation must share at least one term with the question
             var d = _doc(p.DocId); if (d is null) continue;
             int from = p.CharStart + s, to = p.CharStart + e; var quote = p.Text[s..e];
@@ -465,7 +471,8 @@ public sealed partial class ResearchAgent
                 }
             }
             // a heading alone tells the reader nothing: quote the words printed under it too, on this page or the next
-            if (rest is null && d.DocType is ("act" or "rules" or "regulations") && BareHeading().IsMatch(quote)
+            bool bare = d.DocType is "act" or "rules" or "regulations" && BareHeading().IsMatch(quote); int headEnd = to;
+            if (rest is null && bare
                 && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } leaf && to <= leaf.Length && leaf.AsSpan(from, to - from).SequenceEqual(quote))
             {
                 if ((UnderHeading(leaf, from, to, _o.MaxQuoteChars) ?? UnderHeading(leaf, from, to, _o.MaxSectionChars)) is { } under)
@@ -476,6 +483,8 @@ public sealed partial class ResearchAgent
                 else if (_o.NextPage && leaf.AsSpan(to).IsWhiteSpace() && (nextText = _discovery?.Page(p.DocId, d.CopySha, p.Page + 1)?.Text) is not null)
                     rest = RestUnderHeading(nextText, _o.MaxSectionChars - (to - from));
             }
+            if (bare && to == headEnd && (rest is null || d.RestrictedPages?.Contains(p.Page + 1) == true)
+                || bare && to > headEnd && shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= headEnd + 4 && headEnd + 4 < x.E)) { places++; continue; }
             if (shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= from && to <= x.E)) continue;   // already inside a section shown above
             (int page, int start, int end, bool gap, string text)? opening = null;
             if (_o.Openings?.Invoke(p) is { Count: > 0 } prov && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } here && to <= here.Length && here.AsSpan(from, to - from).SequenceEqual(quote)
@@ -1062,6 +1071,14 @@ public sealed partial class ResearchAgent
         return Trim(text, (s, stop > s ? stop + 1 : cut));
     }
 
+    /// The opening words of a passage, up to the last sentence that fits.
+    public static (int start, int end) OpeningSpan(string text, int maxChars)
+    {
+        if (text.Length <= maxChars) return Trim(text, (0, text.Length));
+        int stop = text.LastIndexOfAny(['.', ';', '?'], maxChars - 1, maxChars);
+        return Trim(text, (0, stop > 20 ? stop + 1 : maxChars));
+    }
+
     /// The page up to its first numbered heading: what still belongs to the provision that began on the page before.
     public static string BeforeNumberedLine(string page) => NumberedLine().Match(page) is { Success: true } m ? page[..m.Index] : page;
     /// The words on the next page of a provision whose heading stands at the foot of this one. Offsets are into `next`. Not "more" when
@@ -1179,7 +1196,7 @@ public sealed partial class ResearchAgent
         return cut > a ? (a, cut + 1, true) : (a, a, true);
     }
     [GeneratedRegex(@"\A\s*\d{1,4}[ \t]*\r?\n")] private static partial Regex PageNumberLine();
-    [GeneratedRegex(@"\A\s*\d{1,4}[A-Z]{0,2}\.\s*[A-Z][^.;:—]{2,220}\.?\s*\z")] private static partial Regex BareHeading();
+    [GeneratedRegex(@"\A\s*\d{1,4}[A-Z]{0,2}\.\s*[A-Z][^.;:—]{2,220}[.:]?\s*\z")] private static partial Regex BareHeading();
     [GeneratedRegex(@"(?m)^[ \t]*\d{1,4}[A-Z]{0,2}\.\s*[A-Z]")] private static partial Regex NumberedLine();
     [GeneratedRegex(@"(?m)^[ \t]*CHAPTER[ \t]+[IVXLC]+")] private static partial Regex ChapterHead();
     [GeneratedRegex(@"(?m)^[ \t]*(?:\d{1,2}\[)?(?<n>\d{1,3}[A-Z]{0,2}\.[ \t]*(?<h>[A-Z][^—]{2,200}?)\.?—)")] private static partial Regex SectionHead();

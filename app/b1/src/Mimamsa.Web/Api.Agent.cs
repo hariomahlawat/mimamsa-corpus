@@ -585,6 +585,8 @@ public static partial class Api
                     ? p => laneFound.Count == 0 ? [] : spix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, laneFound.GetValueOrDefault(u.Id)?.Count ?? 0)).ToList() : null,
                 Openings = exp.Opening == 1 && PagesOf(s) is { } opix
                     ? p => opix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, u.Heading, u.StartPage)).ToList() : null,
+                HeadingBefore = PagesOf(s) is { } hbix
+                    ? p => hbix.UnitsAt(p.DocId, p.Page, p.CharStart).FirstOrDefault(u => u.HeadingCutOff && ix.Passages[u.FirstPassage] is var f && f.Page == p.Page && f.CharStart == p.CharStart)?.Heading : null,
                 AskFirst = exp.AskFirst == 1, AskSwap = exp.AskFirst == 2, LaneAppend = exp.LaneAppend == 1, FurtherLanes = exp.Further == 1,
                 ServiceNote = exp.ServiceNote == 1,
                 LeaveOut = p => (p.DocId + "#" + p.PassageId) is var key && outsidePart.Contains(key) && !foundOtherwise.Contains(key),
