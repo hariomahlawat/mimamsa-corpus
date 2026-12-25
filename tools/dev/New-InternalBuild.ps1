@@ -38,6 +38,8 @@ $s['Mimamsa:Quotation:PolicyFile'] = Keep $s['Mimamsa:Quotation:PolicyFile'] 're
 $gen = Join-Path $s['Mimamsa:Site'] 'generations' (Get-Content -Raw -LiteralPath (Join-Path $s['Mimamsa:Site'] 'ACTIVE')).Trim()   # the one served; older ones may be kept for rollback
 python -X utf8 (Join-Path $repo 'tools/quotation/check_register.py') --register (Join-Path $data 'register.json') --generation $gen --uncut
 if ($LASTEXITCODE) { throw 'REGISTER: it was not made for this library' }
+python -X utf8 (Join-Path $repo 'tools/release/check_library_fit.py') --generation $gen
+if ($LASTEXITCODE) { throw 'LIBRARY: this program and this library do not belong together' }
 $s['Mimamsa:Research:Agent:Meaning:VectorsFile'] = Keep $s['Mimamsa:Research:Agent:Meaning:VectorsFile'] 'meaning.mvs' $s['Mimamsa:Research:Agent:Meaning:VectorsSha256']
 $model = Join-Path $data 'model'; Copy-Item -LiteralPath $s['Mimamsa:Research:Agent:Meaning:ModelDir'] $model -Recurse
 if ((Sha (Join-Path $model 'onnx/model_int8.onnx')) -ne $s['Mimamsa:Research:Agent:Meaning:ModelSha256']) { throw 'HASH: the search model is not the pinned file' }

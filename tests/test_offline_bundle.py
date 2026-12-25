@@ -323,3 +323,41 @@ def test_web_pool_fits_the_web_role_connection_limit():
     limit = int(re.search(r"CONNECTION LIMIT (\d+)", roles).group(1))
     assert "Dsn $WebRole (Role-Pw $WebRole) $DbName $WebMaxPool" in setup
     assert 0 < pool < limit
+
+
+FIT = {"format": "mimamsa-library-fit/1", "repairs": [{"id": "r", "code": "x.cs", "marker": "m", "documents": {"rules-t": {"2": [sha(b"right")]}}}]}
+
+
+def text_record(page_two):
+    return (json.dumps({"doc_id": "rules-t", "source_copy_sha256": "c", "pages": [{"page": 1, "text_sha256": "t"}, {"page": 2, "text_sha256": sha(page_two)}]}) + "\n").encode()
+
+
+@pytest.mark.parametrize("rules,records,why", [(FIT, text_record(b"right"), None), (FIT, text_record(b"scan"), "PAGE_NOT_CORRECTED"), (FIT, b"", "DOCUMENT_NOT_HELD"),
+                                               (FIT, None, "names no library"), (None, text_record(b"right"), None)],
+                         ids=["together", "page-not-corrected", "document-missing", "no-library", "a-program-of-before-with-other-documents"])
+def test_a_program_travels_only_with_the_corrected_pages_it_needs(inputs, rules, records, why):
+    tmp, _, _ = inputs
+    app_id = tree(tmp / "pkg", {"bin/web/app.dll": b"web-1", "model/m.onnx": b"model", **({"bin/web/library_fit.json": json.dumps(rules).encode()} if rules else {})})
+    corp_id = tree(tmp / "rel", {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", **({"records/derived_text.jsonl": records} if records is not None else {})})
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    assert (code == 0) if why is None else (code == 2 and why in o["refused"]), o
+    assert (tmp / "b").exists() == (why is None)
+
+
+def test_corrected_pages_do_not_travel_with_a_program_that_lacks_the_repair(inputs):
+    tmp, _, _ = inputs
+    real = json.loads((TOOL.parents[2] / "app/b1/src/Mimamsa.Web/library_fit.json").read_text(encoding="utf-8"))["repairs"][0]["documents"]
+    records = "".join(json.dumps({"doc_id": d, "source_copy_sha256": "c", "pages": [{"page": int(p), "text_sha256": t[0]} for p, t in pages.items()]}) + "\n" for d, pages in real.items())
+    corp_id = tree(tmp / "rel", {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", "records/derived_text.jsonl": records.encode()})
+    code, o = run("assemble", "--spec", spec(tmp, sha((tmp / "pkg" / "SHA256SUMS").read_bytes()), corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    assert code == 2 and "PROGRAM_LACKS_REPAIR" in o["refused"], o
+
+
+def test_an_update_of_the_program_alone_is_judged_by_the_library_the_site_holds(inputs):
+    tmp, app_id, _ = inputs
+    corp_id = tree(tmp / "rel", {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", "records/derived_text.jsonl": text_record(b"scan")})
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    assert code == 0, o
+    new = tree(tmp / "pkg", {"bin/web/app.dll": b"web-2", "model/m.onnx": b"model", "bin/web/library_fit.json": json.dumps(FIT).encode()})
+    code, o = run("assemble", "--spec", spec(tmp, new, corp_id, "update", tmp / "b" / "BUNDLE.json"), "--out", tmp / "u", "--root", f"T={tmp}")
+    assert code == 2 and "PAGE_NOT_CORRECTED" in o["refused"], o
