@@ -247,6 +247,7 @@ static class FullLibrary
     static double Diff(float[] a, float[] b) => VectorPackVerifier.MaxAbsDifference(a, b);
     static JsonObject Spread(List<double> d)
     {
+        if (d.Count == 0) return new JsonObject { ["texts"] = 0, ["note"] = "nothing to compare: no text of this kind has a stored vector" };
         var s = d.Order().ToArray(); double At(double q) => s[(int)Math.Floor(q * (s.Length - 1))];
         return new JsonObject { ["texts"] = s.Length, ["identical"] = s.Count(x => x == 0), ["median"] = At(.5), ["p99"] = At(.99), ["p99_9"] = At(.999), ["max"] = s[^1],
             ["above_1e-5"] = s.Count(x => x > 1e-5), ["above_1e-4"] = s.Count(x => x > 1e-4), ["above_1e-3"] = s.Count(x => x > 1e-3), ["above_1e-2"] = s.Count(x => x > 1e-2) };
@@ -267,7 +268,7 @@ static class FullLibrary
         {
             var t = Stopwatch.StartNew(); fresh[i] = emb.EmbedOne(texts[i], ProvisionMeaning.MaxTokens); ms.Add(t.Elapsed.TotalMilliseconds);
             if (stored.TryGet(keys[i], out var v)) diffs.Add(Diff(v, fresh[i]));
-            if (diffs.Count % 2000 == 0) Log($"{diffs.Count} of {order.Length}, largest difference {diffs.Max():0.0e0}");
+            if (ms.Count % 2000 == 0) Log($"{ms.Count} of {order.Length}, {diffs.Count} compared, largest difference {diffs.DefaultIfEmpty().Max():0.0e0}");
         }
         o["difference"] = Spread(diffs); ms.Sort(); o["ms_per_text_median"] = Math.Round(ms[ms.Count / 2], 1);
         using var h = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
@@ -303,7 +304,7 @@ static class FullLibrary
                 if (i == 0 && alone.Count < 200) alone.Add(Diff(v, emb.EmbedOne(batches[b][i], M)));
             }
             if (all) exact++;
-            if (ms.Count % 50 == 0) Log($"{ms.Count} of {order.Length} batches, {exact} exact, largest difference {whole.Max():0.0e0}");
+            if (ms.Count % 50 == 0) Log($"{ms.Count} of {order.Length} batches, {exact} exact, largest difference {whole.DefaultIfEmpty().Max():0.0e0}");
         }
         ms.Sort();
         var o = new JsonObject { ["section"] = "recipe", ["model"] = emb.ModelSha256, ["threads"] = Int("--threads", 6), ["vectors_sha256"] = Sha(Opt("--vectors")!), ["cpu"] = Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER"),
