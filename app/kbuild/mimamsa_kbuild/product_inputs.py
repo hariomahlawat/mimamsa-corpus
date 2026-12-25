@@ -24,6 +24,7 @@ from pathlib import Path
 
 from mimamsa_contract.c16 import digests, verification
 
+from . import register_fit
 from .errors import BuildRefused
 from .fsutil import json_pretty
 
@@ -173,6 +174,13 @@ def tree_files(inp) -> dict[str, bytes]:
     """What the S4 tree carries, and so what the disclosure pre-check reads: everything but the vectors."""
     return {n[len(PREFIX):]: inp.local(n) for n in inp._loc
             if n.startswith(PREFIX) and n != PREFIX + "plan" and not n.startswith(PREFIX + MEANING_DIR)}
+
+
+def require_true_labels(reg: dict, derived_text: list[dict]) -> None:
+    """Every page that serves a correction must say so, and no other page may: a register made for an earlier library says otherwise."""
+    wrong = [f for f in register_fit.check(reg, register_fit.pages_of(derived_text)) if f[0] in register_fit.LABELS]
+    if wrong:
+        _bad(f"REGISTER_LABELS: {len(wrong)} pages carry the wrong label of their text's origin, first {wrong[0]}", "S4")
 
 
 def accelerator_files(inp) -> dict[str, bytes]:
