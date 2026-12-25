@@ -20,14 +20,8 @@ public sealed partial class SearchService
     static readonly HashSet<string> OutcomeWords = new(StringComparer.Ordinal)
     { "allowed", "dismissed", "quashed", "upheld", "aside", "disposed", "remanded", "restored", "rejected", "entitled", "directed" };
 
-    /// Ranks, forms before and after a name, besides the words parties of many cases share: "Hav Mohan Lal" is Mohan Lal.
-    static readonly HashSet<string> RankWords = new(StringComparer.Ordinal)
-    {
-        "hav", "nk", "lnk", "sep", "spr", "gnr", "sub", "nb", "wo", "jwo", "mwo", "sgt", "cpl", "lac", "sigmn", "cfn", "rfn", "gdsm", "dvr", "swr", "dfr",
-        "brig", "gen", "lt", "col", "wg", "gp", "cdr", "sqn", "ldr", "flt", "fg", "offr", "subedar", "lance", "sergeant", "corporal", "brigadier", "sowar", "late", "jc",
-        "etc", "retired", "vsm", "avsm", "pvsm", "uysm", "ysm",   // what a cause title prints after a name
-    };
-    public static bool NoName(string t) => Text.Stopwords.Contains(t) || Legal.LegalIdentifierResolver.IsGenericPartyWord(t) || RankWords.Contains(t) || t.Any(char.IsDigit);
+    /// A word that is no part of a name: a rank, a form, a service number, or one that parties of many cases share.
+    public static bool NoName(string t) => Text.Stopwords.Contains(t) || Legal.LegalIdentifierResolver.IsGenericPartyWord(t) || Legal.LegalIdentifierResolver.IsRankWord(t) || t.Any(char.IsDigit);
 
     /// The judgment a question names as "X v Y" inside a sentence, found by the parties recorded for held judgments, as in the search
     /// (ResolveCaseName), tried on the words on both sides of the "v". The longest run of words that names a held judgment counts, and
@@ -45,6 +39,10 @@ public sealed partial class SearchService
                 {
                     int r = size - l;
                     if (r > 8 || v - l < 0 || v + r >= w.Length || !HasName(w[(v - l)..v]) || !HasName(w[(v + 1)..(v + r + 1)])) continue;
+                    // "Union of India through the Secretary, Ministry of Defence": the words after "through" belong to the name only while
+                    // they are of that kind; what follows is the question
+                    if (Array.FindIndex(w, v + 1, r, x => x.TrimEnd('.').ToLowerInvariant() is "through" or "thru" or "thr" or "th") is >= 0 and var th
+                        && w[(th + 1)..(v + r + 1)].Any(x => !Words(x).All(NoName))) continue;
                     if (IsStop(w[v - l]) || IsStop(w[v + r])) continue;   // the run starts and ends with a word of a name
                     // a service number is not part of the name everywhere
                     var name = w[(v - l)..(v + r + 1)].Where(x => !x.Any(char.IsDigit)).ToArray();

@@ -89,6 +89,28 @@ public class NamedCaseTests
         if (found) Assert.Equal(3, r.PartyExactness(0, w));
     }
 
+    [Theory]
+    [InlineData("MOHAN DEEP", "U.O.I.TH.MIN.OF DEFENCE AND ORS", "Mohan Deep v. Union of India", true)]
+    [InlineData("MOHAN DEEP", "UNION OF INDIA THRU. ITS SECY.", "Mohan Deep v UOI", true)]
+    [InlineData("MOHAN DEEP", "UNION OF INDIA", "Mohan Deep v Union of India through Secretary, Ministry of Defence", true)]
+    [InlineData("MOHAN DEEP THROUGH HIS WIFE ANITA DEEP", "UNION OF INDIA", "Mohan Deep v Union of India", true)]
+    [InlineData("Ex-Sep Th Mohan Deep", "UNION OF INDIA", "Ex-Sep Th Mohan Deep v Union of India", true)]     // here Th is part of a name
+    [InlineData("Ex-Sep Th Mohan Deep", "UNION OF INDIA", "Mohan Deep v Union of India", false)]
+    [InlineData("MOHAN DEEP OF 14 TH BATTALION", "UNION OF INDIA", "Mohan Deep of 14 TH Battalion v Union of India", false)]
+    public void WhatFollowsThroughIsNotPartOfTheName(string pet, string res, string typed, bool same)
+    {
+        var r = Held((pet, res)); var w = typed.Split(' ');
+        Assert.Equal(same, r.PartyExactness(0, w, SearchService.NoName) == 3 && r.ResolveCaseName(w) is { Count: 1 });
+    }
+
+    [Fact] public void ThAfterANumberIsKeptWhole()
+    {
+        var r = Held(("MOHAN DEEP OF 14 TH BATTALION", "UNION OF INDIA"));
+        Assert.Equal(1, r.PartyTerms["battalion"]);
+        Assert.Equal(1, r.ResolveCaseName("Deep Battalion v Union of India".Split(' '))!.Count);                   // the word still belongs to the party
+        Assert.Null(Held(("MOHAN DEEP THROUGH BATTALION", "UNION OF INDIA")).ResolveCaseName("Mohan Kiran v Union of India".Split(' ')));
+    }
+
     [Fact] public void ReadingUoiNeverTakesAwayWhatWasPinnedBefore()
     {   // two judgments print the words typed; with the four that print UOI there would be too many to pin
         var r = Held(("MOHAN DEEP", "UNION OF INDIA"), ("MOHAN DEEP", "UNION OF INDIA AND ORS"), ("MOHAN DEEP", "UOI"), ("MOHAN DEEP", "UOI"), ("MOHAN DEEP", "UOI"), ("MOHAN DEEP", "UOI"));

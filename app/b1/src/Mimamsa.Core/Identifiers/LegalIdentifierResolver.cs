@@ -81,7 +81,7 @@ public sealed partial class LegalIdentifierResolver
             var pet = Terms(j.Petitioner); var res = Terms(j.Respondent);
             if (pet.Count == 0 && res.Count == 0) continue;
             _printed[d] = (pet, res);
-            pet = Terms(FullUnion(j.Petitioner)); res = Terms(FullUnion(j.Respondent));
+            pet = [.. PartyWords(j.Petitioner)]; res = [.. PartyWords(j.Respondent)];
             _petitioner[d] = pet; _respondent[d] = res;
             foreach (var t in pet.Union(res).Union(_printed[d].Pet).Union(_printed[d].Res))
             {
@@ -97,6 +97,40 @@ public sealed partial class LegalIdentifierResolver
     [GeneratedRegex(@"(?<![\p{L}\p{N}.])U\.?\s?O\.?\s?I(?![\p{L}\p{N}])\.?", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex UoiRx();
     /// "UOI" and "U.O.I." as a whole word are "Union of India", in recorded parties and in questions. The only abbreviation read so.
     static string FullUnion(string? s) => UoiRx().Replace(s ?? "", " Union of India ");
+
+    /// Ranks, forms before and after a name, besides the words parties of many cases share: "Hav Mohan Lal" is Mohan Lal.
+    static readonly HashSet<string> RankWords = new(StringComparer.Ordinal)
+    {
+        "hav", "nk", "lnk", "sep", "spr", "gnr", "sub", "nb", "wo", "jwo", "mwo", "sgt", "cpl", "lac", "sigmn", "cfn", "rfn", "gdsm", "dvr", "swr", "dfr",
+        "brig", "gen", "lt", "col", "wg", "gp", "cdr", "sqn", "ldr", "flt", "fg", "offr", "subedar", "lance", "sergeant", "corporal", "brigadier", "sowar", "late", "jc",
+        "etc", "retired", "vsm", "avsm", "pvsm", "uysm", "ysm",   // what a cause title prints after a name
+    };
+    public static bool IsRankWord(string term) => RankWords.Contains(term);
+    /// Words before a personal name that are generic among parties too: after them "Th" begins a name ("Ex Sep Th Deben Singh").
+    static readonly HashSet<string> Forms = new(StringComparer.Ordinal)
+    { "ex", "no", "sepoy", "havildar", "naik", "maj", "capt", "major", "colonel", "captain", "officer", "general", "dr", "smt", "shri", "sri", "mr", "mrs", "ms", "hony", "ts" };
+
+    /// The words of one party: "UOI" in full, and without what follows "through" (TH., THR., THRU), which names only who represents
+    /// the party. A name must be left before that word, and "14 th Battalion" is no representative.
+    static List<string> PartyWords(string? s)
+    {
+        var t = Text.Tokenize(FullUnion(s)).Select(x => x.Term).ToList();
+        for (int i = 1; i < t.Count; i++)
+            if (t[i] is "through" or "thru" or "thr" or "th" && !char.IsDigit(t[i - 1][^1])
+                && t.Take(i).Any(x => x.Length > 1 && !x.Any(char.IsDigit) && !Text.Stopwords.Contains(x) && !RankWords.Contains(x) && !Forms.Contains(x)))
+                return t[..i];
+        return t;
+    }
+
+    /// The words of a typed name: the two sides of the "v" as parties. Without a "v" the words may be no name, and all of them count.
+    static List<string> NameWords(IReadOnlyList<string> words)
+    {
+        int v = -1;
+        for (int i = 0; i < words.Count && v < 0; i++) if (IsVersus(words[i])) v = i;
+        return v < 0 ? Text.Tokenize(FullUnion(string.Join(" ", words))).Select(t => t.Term).ToList()
+            : [.. PartyWords(string.Join(" ", words.Take(v))), "v", .. PartyWords(string.Join(" ", words.Skip(v + 1)))];
+    }
+    static bool IsVersus(string word) => word.TrimEnd('.').ToLowerInvariant() is "v" or "vs" or "versus";
 
     static HashSet<string> Terms(string? s) => Text.Tokenize(s ?? "").Select(t => t.Term).ToHashSet(StringComparer.Ordinal);
 
@@ -247,11 +281,11 @@ public sealed partial class LegalIdentifierResolver
     /// "X v Y" constrains X to one side and Y to the other.
     /// C16 S3-D: `hidden` judgments never match (nor count), so the chip neither names nor counts them.
     /// "UOI" is read as "Union of India" on both sides. When that alone makes the judgments too many to pin, those that match as printed
-    /// are pinned as before.
+    /// are pinned as before; the same when a name matches only with the words that follow "through".
     public CaseNameMatch? ResolveCaseName(IReadOnlyList<string> words, Func<int, bool>? hidden = null, int pins = MaxCaseNamePins)
     {
-        var full = Resolve([.. words.Select(FullUnion)], hidden, pins, printed: false);
-        return full is { TooMany: true } && Resolve(words, hidden, pins, printed: true) is { TooMany: false } asPrinted ? asPrinted : full;
+        var full = Resolve(NameWords(words), hidden, pins, printed: false);
+        return full is not { TooMany: false } && Resolve(words, hidden, pins, printed: true) is { TooMany: false } asPrinted ? asPrinted : full;
     }
 
     CaseNameMatch? Resolve(IReadOnlyList<string> words, Func<int, bool>? hidden, int pins, bool printed)
@@ -290,7 +324,7 @@ public sealed partial class LegalIdentifierResolver
     {
         if (!_petitioner.TryGetValue(d, out var pet)) return 0;
         var res = _respondent[d];
-        var toks = words.SelectMany(w => Text.Tokenize(FullUnion(w))).Select(t => t.Term).ToList();
+        var toks = NameWords(words);
         int vs = toks.FindIndex(t => t is "v" or "vs" or "versus");
         HashSet<string> N(IEnumerable<string> ts) => ts.Where(t => !Text.Stopwords.Contains(t) && !GenericPartyWords.Contains(t) && alsoIgnored?.Invoke(t) != true).ToHashSet(StringComparer.Ordinal);
         var p = N(pet); var r = N(res);
