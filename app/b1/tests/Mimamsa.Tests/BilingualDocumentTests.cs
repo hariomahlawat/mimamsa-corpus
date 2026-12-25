@@ -51,6 +51,17 @@ public class BilingualDocumentTests
         Assert.Equal(["1", "2", "3", "4", "5"], ProvisionSegmenter.Segment(d).Provisions.Select(p => p.Number));
     }
 
+    [Fact] public void TheLastRuleEndsAtTheSignatureWhenAnotherNotificationFollows()
+    {
+        const string signed = "[F. No. 1(2)/2020-X (Cell)]\nA. N. OTHER, Under Secy.\n";
+        var next = "S.R.O. 9.\u2014The following rules are made.\n\n1. Short title.\u2014These rules may be called the Y Rules.\n" + string.Concat(Enumerable.Repeat("The words of the second notification go on. ", 30));
+        var s = ProvisionSegmenter.Segment(Doc(English + signed + next));
+        Assert.Equal(["1", "2", "3"], s.Provisions.Select(p => p.Number));
+        Assert.EndsWith("paid in cash.", s.Text[s.Provisions[^1].Start..s.Provisions[^1].End].TrimEnd());
+        var printer = ProvisionSegmenter.Segment(Doc(English + signed + "Printed by the Manager.\n"));   // a line or two is left as it was
+        Assert.EndsWith("Printed by the Manager.", printer.Text[printer.Provisions[^1].Start..printer.Provisions[^1].End].TrimEnd());
+    }
+
     [Fact] public void OtherDocumentsAreReadFromTheirFirstPage()
     {
         Assert.Null(ProvisionSegmenter.EnglishFrom(Doc(English, English)));

@@ -357,7 +357,9 @@ public static partial class ProvisionSegmenter
             int end = i + 1 < accepted.Count ? accepted[i + 1].Pos : text.Length;
             if (i + 1 == accepted.Count && Annex().Match(text, c.Pos + 1) is { Success: true } ax) end = ax.Index;   // last unit stops at the appendices/schedule
             if (i + 1 == accepted.Count && d.DocType == "act" && GazetteSchedule().Match(text, c.Pos + 1) is { Success: true } gs) end = Math.Min(end, gs.Index);   // "THE FIRST SCHEDULE"
-            if (i + 1 == accepted.Count && wide && FileLine().Match(text, c.Pos + 1) is { Success: true } fl) end = Math.Min(end, fl.Index);
+            // below the signature a Gazette may print the forms, the Hindi text or the next notification: none of it is part of the last rule.
+            // A printer's line or two stays with it, because the approved search data was made so
+            if (i + 1 == accepted.Count && FileLine().Match(text, c.Pos + 1) is { Success: true } fl && (wide || text.Length - fl.Index > 1000)) end = Math.Min(end, fl.Index);
             if (letter is { } l2) end = Math.Min(end, l2.To);
             int notes = end;
             foreach (var nl in notesLines) if (nl > c.Pos && nl < end) { notes = nl; break; }
