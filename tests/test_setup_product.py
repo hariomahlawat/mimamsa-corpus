@@ -68,9 +68,42 @@ def test_the_site_is_given_every_setting_the_evaluated_profile_requires(root):
     assert argv[argv.index("--manual-units") + 1] == env["Mimamsa:Manual:Reader:StorePath"]
 
 
+# Every setting of the evaluation build (r6, commit b460ace9) that decides what a question finds, with its value where that is not a path or hash.
+EVALUATED = {
+    "Research:Agent:Enabled": "true", "Research:Agent:Improved": "true", "Research:Agent:Notices": "true", "Research:Agent:Profile": None,
+    "Research:Agent:ProfileSha256": None, "Research:Agent:ProfileData": None, "Research:Agent:Meaning:ModelDir": None,
+    "Research:Agent:Meaning:ModelSha256": None, "Research:Agent:Meaning:TokenizerSha256": None, "Research:Agent:Meaning:VectorsFile": None,
+    "Research:Agent:Meaning:VectorsSha256": None, "Quotation:PolicyFile": None, "Quotation:PolicySha256": None, "ProvisionView:Enabled": "true",
+    "Manual:Reader:Enabled": "true", "Manual:Reader:StorePath": None, "Manual:Reader:ManifestPath": None,
+    "Search:Engine": "disk", "Search:IndexDir": None, "Text:Store": "disk", "Text:Dir": None, "Site": None, "RestrictedRegister": None,
+}
+FROM_THE_RELEASE = {"Research:Agent:Profile", "Research:Agent:ProfileSha256", "Research:Agent:ProfileData", "Research:Agent:Meaning:VectorsFile",
+                    "Research:Agent:Meaning:VectorsSha256", "Quotation:PolicyFile", "Quotation:PolicySha256"}
+# what an installed site has besides, none of which changes what is found
+OF_A_SITE = {"DbSchema", "Research:Agent:Synthesis", "Feedback:Path", "Activation:Enabled", "Activation:Pipe", "Activation:KeyFile",
+             "Activation:AllowedSids", "Activation:DevelopmentTrust"}
+
+
+def test_an_installed_site_searches_with_the_settings_of_the_evaluation_build_and_no_others(root):
+    r = setup(root, "model", manual=True)
+    env = {k.removeprefix("Mimamsa__").replace("__", ":"): v for k, v in r["env"].items() if k.startswith("Mimamsa__")}
+    assert set(env) == (set(EVALUATED) - FROM_THE_RELEASE) | OF_A_SITE
+    assert {k: env[k] for k, v in EVALUATED.items() if v and k in env} == {k: v for k, v in EVALUATED.items() if v}
+    assert env["Research:Agent:Synthesis"] == "false"
+
+
+def test_private_text_of_an_interrupted_run_is_removed_by_the_next_one(root):
+    d = root / "data" / "manual.incoming"
+    d.mkdir()
+    (d / FILES[0]).write_text("{}")
+    r = setup(root, "model")
+    assert r["error"] == "" and not r["left"] and r["manual"] == []
+
+
 def test_only_the_named_files_of_the_manual_are_copied_and_its_folder_is_closed(root):
     r = setup(root, "model", manual=True)
     assert sorted(r["manual"]) == sorted(FILES + ["manual_reader.json"])
+    assert r["readable"] == 0      # the folder is closed before the first private file is in it
     assert "/inheritance:r" in r["rights"][0] and "MimamsaWeb:(OI)(CI)RX" in r["rights"][0]
 
 
@@ -84,6 +117,7 @@ def test_a_release_whose_needs_are_not_met_is_not_staged(root, case, manual, cod
 def test_a_site_without_model_and_manual_is_as_before(root):
     r = setup(root, "stage")
     assert r["error"] == "" and not [k for k in r["env"] if "Meaning" in k or "Manual" in k or "Improved" in k or "ProvisionView" in k]
+    assert "Mimamsa__Research__Agent__ModelPath" in r["env"]      # R1 as it was
     assert "--meaning-model" not in r["argv"] and "--manual-units" not in r["argv"]
 
 

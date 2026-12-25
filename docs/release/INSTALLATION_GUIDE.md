@@ -175,5 +175,6 @@ register 5.5.)
 ## 8. Removing an installation
 
 Run `app\installer\Uninstall-MimamsaDev.ps1 -Config <DataRoot>\config\install.json` from the bundle, as Administrator. It removes the services, the firewall rule and the web and activation binaries. It does
-not delete data folders or the database: delete them yourself, after a final backup, if they are no longer needed.
+not delete data folders or the database, **nor the private Manual in `<DataRoot>\manual`**. To remove the Manual, delete that folder as
+Administrator (and `<DataRoot>\manual.incoming`, if an interrupted run left one). For the rest: delete them yourself, after a final backup, if they are no longer needed.
 Delete `%ProgramData%\Mimamsa\setup-settings.json` as well before installing to another folder or port.

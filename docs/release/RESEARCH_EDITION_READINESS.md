@@ -35,7 +35,9 @@
 6. **Setup could not install the evaluated product** (found 25 December). It copied neither the search model nor the Manual, and set none of
    the settings that the evaluated search profile requires, so a site would have refused a release that carries the profile.
    Built and covered by tests with stand-in files; no real installation has been run. The Manual is private and stays out of the bundle:
-   it is handed over as a separate folder. How it reaches a pilot site is for the owner (table below).
+   it is handed over as a separate folder. The language model of R1 is not configured with it, because the evaluated product plans its
+   searches without one. On a **production** site the search model that Setup now configures still stops the start (`RefuseUnsigned`)
+   until the owner authorises a key that may sign a model (blocker 4). How the Manual reaches a pilot site is for the owner (table below).
 
 ## Register
 

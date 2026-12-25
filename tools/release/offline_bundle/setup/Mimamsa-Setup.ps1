@@ -189,22 +189,20 @@ function Assert-ManualStore([string]$dir) {
     }
 }
 function Save-ManualStore {
+    $new = "$ManualDir.incoming"
+    if (Test-Path $new) { Remove-Item -Recurse -Force $new }      # private text of an interrupted run, whether or not a folder is given now
     if (-not $ManualStore) { return }
     Assert-ManualStore $ManualStore
-    $new = "$ManualDir.incoming"
-    if (Test-Path $new) { Remove-Item -Recurse -Force $new }
     New-Item -ItemType Directory -Force $new | Out-Null
+    Protect-Manual $new      # closed while still empty: the files take the folder's rights as they are written
     foreach ($n in @('manual_reader.json') + $ManualFiles) { Copy-Item -LiteralPath (Join-Path $ManualStore $n) (Join-Path $new $n) }   # these four and nothing else lying there
     Assert-ManualStore $new
-    Protect-Manual $new
     if (Test-Path $ManualDir) { Remove-Item -Recurse -Force $ManualDir }
     Rename-Item $new (Split-Path -Leaf $ManualDir)
 }
 function Protect-Manual([string]$dir) {
     & icacls $dir /inheritance:r /grant '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' "NT SERVICE\${WebSvc}:(OI)(CI)RX" | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "icacls failed on $dir" }
-    & icacls (Join-Path $dir '*') /reset | Out-Null      # copied files take the folder's rights, none of their own
-    if ($LASTEXITCODE -ne 0) { throw "icacls failed on the files in $dir" }
 }
 # What the evaluated search of a release needs from the site. Said here, before the release is staged: the web would refuse to start on it.
 function Assert-ReleaseNeeds([string]$gen) {
@@ -645,7 +643,9 @@ function Set-WebServiceEnvironment {
     }
     # R1.1: the evaluated assistant. Its search settings, register and vectors come with the signed release (contract 2.2); the site has the
     # model and the Manual. Every setting the release's profile requires is here, or the web refuses to start.
+    # It was evaluated without R1's language model, which would write search queries of its own: that model is not configured here.
     if ($pins = Meaning-Pins) {
+        $kv.Remove('Mimamsa__Research__Agent__ModelPath')
         $kv['Mimamsa__Research__Agent__Improved'] = 'true'; $kv['Mimamsa__Research__Agent__Notices'] = 'true'; $kv['Mimamsa__ProvisionView__Enabled'] = 'true'
         $kv['Mimamsa__Research__Agent__Meaning__ModelDir'] = Join-Path $MeaningDir $pins.folder
         $kv['Mimamsa__Research__Agent__Meaning__ModelSha256'] = $pins.model_sha256; $kv['Mimamsa__Research__Agent__Meaning__TokenizerSha256'] = $pins.tokenizer_sha256
@@ -714,7 +714,7 @@ function Step-LoadCorpus {
     Step-Verify; Assert-Bound 'LoadCorpus'
     if (-not $PSCmdlet.ShouldProcess($Site, "import and activate corpus release $(($Meta.components | Where-Object name -eq 'corpus').release_id)")) { return }
     if ((Get-Service $WebSvc).Status -ne 'Stopped') { Stop-Service $WebSvc }
-    if ($ManualStore) { Save-ManualStore; Set-WebServiceEnvironment }
+    Save-ManualStore; if ($ManualStore) { Set-WebServiceEnvironment }
     try {
         $rid = ($Meta.components | Where-Object name -eq 'corpus').release_id
         # resumable: a generation already imported by an earlier, interrupted run is not imported again (the importer
@@ -918,10 +918,8 @@ function Step-ApplyUpdate {
 
     # system runtimes first: the updated application may need them (installers run only for what is missing)
     if ($changed -contains 'prerequisites' -and -not (IsDone 'prerequisites')) { Step-InstallPrerequisites -Upgrade; Expand-Python; Done 'prerequisites' }
-    if ($ManualStore) {      # before the web starts on, or is asked to serve, a release that needs it
-        Save-ManualStore
-        if ($changed -notcontains 'application' -or (IsDone 'application')) { Set-WebServiceEnvironment; Restart-Web }
-    }
+    Save-ManualStore      # before the web starts on, or is asked to serve, a release that needs it
+    if ($ManualStore -and ($changed -notcontains 'application' -or (IsDone 'application'))) { Set-WebServiceEnvironment; Restart-Web }
     if ($changed -contains 'application' -and -not (IsDone 'application')) {
         # keep the running binaries; on any failure they are put back and the service restarted on them
         $prev = Join-Path $AppDir "previous-$($inst.bundle_id.Substring(0,12))"
