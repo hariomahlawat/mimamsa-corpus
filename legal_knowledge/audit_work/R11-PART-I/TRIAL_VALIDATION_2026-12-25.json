@@ -1,0 +1,37 @@
+{
+ "admissions": 3748,
+ "consumer": {
+  "derivatives_found_by_name": 2808,
+  "derivatives_missing": 0,
+  "derivatives_needed": 2808
+ },
+ "corpus_generation_id": "CG-20261225-streama-c14-5c2b5fe2",
+ "derivative_files_named_by_own_sha256": 4840,
+ "derivative_files_not_named_by_own_sha256": {},
+ "eligible": 1069,
+ "generation_manifest_sha256": "792ecbc4dbbce85847ee50989c645842a0c4850626b2702106b8dae9003d195d",
+ "identities": 2383,
+ "population": {
+  "copies": 113,
+  "outcome": {
+   "G06_SITE_VERIFIED": 113,
+   "SITE_VERIFIABLE": 113
+  }
+ },
+ "receipt_artefacts": 10141,
+ "record_kind": "v3_streamA_wp2_generation_validation",
+ "strict": {
+  "exchange_issues": [],
+  "identity_record_issues": 0,
+  "originals_missing": 0,
+  "receipt_issue_codes": {},
+  "receipt_issue_examples": [],
+  "receipt_issues": 0,
+  "receipt_verification": {
+   "ASSERTED_BOUND": 3207,
+   "SITE_VERIFIED": 6821
+  },
+  "strict_valid": true
+ },
+ "validator": "mimamsa_contract.c16 rules.exchange_issues(mode=strict), rules.record_issues, receipts.recompute_site_facts, receipts.resolve_receipts (unchanged); site: mimamsa_importer.c16 byte_issues, site_facts (unchanged); build S1: mimamsa_kbuild.release.c16_derivative_needs"
+}

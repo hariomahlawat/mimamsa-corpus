@@ -259,3 +259,24 @@ def test_withdrawn_d3_batch_upload_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(hbw, "MANIFEST", man)
     with pytest.raises(SystemExit, match="withdrawn"):
         hbw.cmd_upload(argparse.Namespace(work=str(tmp_path)))
+
+
+def test_part1_batch_needs_a_tree_comparison_that_shows_nothing_lost(tmp_path, monkeypatch):
+    name = "part1_2026-12-25"
+    cfg = dict(hbw.BATCHES[name])
+    good = json.loads((HERE.parent / cfg["carried_record"]).read_text(encoding="utf-8"))
+    hbw.select_batch(name)
+    assert hbw.MAIN_REV == good["main"] != hbw.FIRST_MAIN and hbw.PARENT == good["to"]
+    p = tmp_path / "carried.json"
+    monkeypatch.setitem(hbw.BATCHES, name, {**cfg, "carried_record": str(p)})
+    with pytest.raises(SystemExit, match="carried"):                 # no record at all
+        hbw.select_batch(name)
+    for change in ({"changed_or_missing": ["data/raw/x.pdf"]}, {"from": "0" * 40}, {"to": "1" * 40}, {"paths_from": 0},
+                   {"attributes_append_only": False}, {"main": None}, {"branch": "main"}, {"record_kind": "other"}):
+        p.write_text(json.dumps({**good, **change}), encoding="utf-8")
+        with pytest.raises(SystemExit, match="carried"):
+            hbw.select_batch(name)
+    p.write_text(json.dumps(good), encoding="utf-8")
+    hbw.select_batch(name)
+    hbw.select_batch(BATCH)                                          # an earlier batch keeps the head of main it was written for
+    assert hbw.MAIN_REV == hbw.FIRST_MAIN

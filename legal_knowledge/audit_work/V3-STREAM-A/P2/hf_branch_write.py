@@ -49,6 +49,11 @@ the live parent tree, every copy-link record to validate against schema/copy_lin
 record string to match the restricted register. No existing file (README.md included) is changed: the shared README is
 not edited in place by this tool, so the new kind is described by the batch note. `upload` and `verify` are the
 standard commands. Its git-held files live in RECOVERY/.
+
+Batch part1_2026-12-25 (one-record successor, R11-PART-I) is GENERATION-ONLY. Since its parent batch the branch had several
+verified writes by other tools and `main` moved. `carried --batch part1_2026-12-25` (read-only) compares the live trees and
+writes CARRIED_TREE.json: every path of the parent batch's final revision must still be on the branch with the same bytes. The
+batch is refused without that record, on another head than the recorded one, or when `main` moves after it was written.
 """
 from __future__ import annotations
 
@@ -114,7 +119,20 @@ BATCHES = {
                             "retained unchanged. Page OCR stays SEARCH_ONLY, quoting_permitted false, text_reliability "
                             "not_assessed; technical review only, legal review later; publication is not legal "
                             "validation.")},
+    "part1_2026-12-25": {"parent": "b45b614fee521b63ffbdd84ac659109e835bd710", "suffix": "_part1_2026-12-25",
+                         "carried_record": "R11_PART_I/CARRIED_TREE.json",
+                         "create_branch": False, "update_from": [], "parent_batch": "d3r2_2026-12-09",
+                         "generation_only": True, "receipts_via_transport": True, "dir": "R11_PART_I",
+                         "report": "R11_PART_I/SUCCESSOR_REPORT.json", "sums": "R11_PART_I/SUCCESSOR_SHA256SUMS",
+                         "commit_description": (
+                             "Successor producer generation in which one identity record changes: the copy of the Pension "
+                             "Regulations for the Army, Part I becomes complete and quotable, on an AI reader's comparison "
+                             "of the book accepted by a second AI reviewer; no person has checked the copy. Predecessor "
+                             "ae63b116 retained unchanged. For evaluation libraries only; publication is not legal "
+                             "validation.")},
 }
+FIRST_MAIN = MAIN_REV
+ATTRIBUTES = "." + "gitattributes"
 PARENT = BATCH_ID = MANIFEST = PLAN = RECORD = UPDATES = PHYSICAL = None    # set by select_batch()
 AUDIT = HERE.parent                                                         # legal_knowledge/audit_work/V3-STREAM-A
 
@@ -125,8 +143,25 @@ def batch_dir(batch_id: str) -> Path:
     return AUDIT / d if d else HERE
 
 
-def select_batch(batch_id: str) -> dict:
-    global PARENT, BATCH_ID, MANIFEST, PLAN, RECORD, UPDATES, PHYSICAL
+def carried_problems(rec: dict, start: str, parent: str) -> list[str]:
+    """Why the record does not show that everything at `start` is still on the branch at `parent`, byte for byte."""
+    bad = []
+    if rec.get("record_kind") != "hf_carried_tree" or rec.get("branch") != BRANCH:
+        bad.append("not a carried-tree record of this branch")
+    if (rec.get("from"), rec.get("to")) != (start, parent):
+        bad.append("it compares other revisions")
+    if rec.get("changed_or_missing") != [] or not rec.get("paths_from"):
+        bad.append("paths of the start revision are changed or missing, or none were compared")
+    if rec.get("attributes_append_only") is not True:
+        bad.append("the storage rules were changed other than by adding lines")
+    if not isinstance(rec.get("main"), str) or len(rec["main"]) != 40:
+        bad.append("it names no head of main")
+    return bad
+
+
+def select_batch(batch_id: str, need_carried: bool = True) -> dict:
+    global PARENT, BATCH_ID, MANIFEST, PLAN, RECORD, UPDATES, PHYSICAL, MAIN_REV
+    MAIN_REV = FIRST_MAIN
     cfg = BATCHES[batch_id]
     BATCH_ID, PARENT, s = batch_id, cfg["parent"], cfg["suffix"]
     d = batch_dir(batch_id)
@@ -140,6 +175,15 @@ def select_batch(batch_id: str) -> dict:
         if not (pr.get("verification") or {}).get("all_ok"):
             raise SystemExit(f"batch {batch_id}: batch {prev} is not verified")
         if pr.get("final_revision") == PARENT:
+            continue
+        if cfg.get("carried_record"):
+            if need_carried:
+                f = AUDIT / cfg["carried_record"]
+                cr = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+                bad = carried_problems(cr, pr["final_revision"], PARENT)
+                if bad:
+                    raise SystemExit(f"batch {batch_id}: {cfg['carried_record']}: {'; '.join(bad)}")
+                MAIN_REV = cr["main"]                      # the head `main` had when the trees were compared
             continue
         iv = cfg.get("intervening_record")
         if not iv:
@@ -870,11 +914,46 @@ def main(argv=None) -> int:
     v.add_argument("--resume", action="store_true")
     t = sub.add_parser("tree", help="write the live tree listing of the batch's parent revision (plan --parent-tree)")
     t.add_argument("--out", required=True)
-    for s in (p, u, v, t):
+    c = sub.add_parser("carried", help="compare the live trees of the parent batch's final revision and the batch parent")
+    for s in (p, u, v, t, c):
         s.add_argument("--batch", default="v3a_2026-12-06", choices=sorted(BATCHES))
     a = ap.parse_args(argv)
-    select_batch(a.batch)
-    return {"plan": cmd_plan, "upload": cmd_upload, "verify": cmd_verify, "tree": cmd_tree}[a.cmd](a)
+    select_batch(a.batch, need_carried=a.cmd != "carried")
+    return {"plan": cmd_plan, "upload": cmd_upload, "verify": cmd_verify, "tree": cmd_tree, "carried": cmd_carried}[a.cmd](a)
+
+
+def cmd_carried(a) -> int:
+    """Read-only on Hugging Face: writes the batch's git-held carried-tree record."""
+    cfg = BATCHES[BATCH_ID]
+    if not cfg.get("carried_record"):
+        raise SystemExit(f"batch {BATCH_ID} needs no carried-tree record")
+    prev = cfg["parent_batch"]
+    start = json.loads((batch_dir(prev) / f"HF_WRITE_RECORD{BATCHES[prev]['suffix']}.json").read_text(encoding="utf-8"))["final_revision"]
+    ipv4_only()
+    import tempfile
+
+    from huggingface_hub import HfApi, hf_hub_download
+    api = HfApi()
+    heads = {b.name: b.target_commit for b in api.list_repo_refs(REPO_ID, repo_type="dataset").branches}
+    if heads.get(BRANCH) != PARENT:
+        raise SystemExit(f"branch head is {heads.get(BRANCH)}, not the batch's parent {PARENT}")
+
+    def live(rev):
+        return {i.path: i.blob_id for i in api.list_repo_tree(REPO_ID, repo_type="dataset", revision=rev, recursive=True)
+                if getattr(i, "blob_id", None) is not None}
+    old, new = live(start), live(PARENT)
+    with tempfile.TemporaryDirectory() as td:
+        o, n = (Path(hf_hub_download(REPO_ID, ATTRIBUTES, repo_type="dataset", revision=r, local_dir=f"{td}/{k}")).read_bytes()
+                for k, r in (("o", start), ("n", PARENT)))
+    rec = {"record_kind": "hf_carried_tree", "repo": REPO_ID, "branch": BRANCH, "from": start, "to": PARENT,
+           "paths_from": len(old), "paths_to": len(new), "paths_added": len(set(new) - set(old)),
+           "changed_or_missing": sorted(p for p, b in old.items() if new.get(p) != b and p != ATTRIBUTES),
+           "attributes_append_only": n.startswith(o), "main": heads["main"], "at": now()}
+    f = AUDIT / cfg["carried_record"]
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(rec, indent=1))
+    return 1 if carried_problems(rec, start, PARENT) else 0
 
 
 def cmd_tree(a) -> int:

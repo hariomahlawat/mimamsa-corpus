@@ -17,6 +17,9 @@ it in the inventory (local input `completeness_register`) and re-checks the pin,
 - a different sha256 under the same doc_id is NOT established (a replaced copy must be qualified again); it is
   reported under `completeness_register_not_applied` with reason SHA256_DIFFERS;
 - a copy that is not listed keeps NOT_CHECKED.
+- B_BOOK_EXAMINED is for one named copy that was examined page by page. Its entry also carries the examination: the committed
+  record and its sha256, who examined it, the finding in words, its limits, and whether a person has checked it. It is no
+  rule for a kind of document: nothing is established by being like an examined copy.
 
 A spec without the tool pin establishes nothing (earlier builds are unchanged, byte for byte). A register that does
 not hash to the pin, or is not well formed, refuses the build (fail closed). Withdrawing a qualification is removing
@@ -37,9 +40,12 @@ RECORD_KIND = "kbuild_completeness_register"
 FORMAT = "mimamsa-kbuild-completeness-register/1"
 CLASSES = frozenset({"S_COMPILED_ACT_WITH_ARRANGEMENT", "J_JUDGMENT_PAGE_I_OF_N",
                      "J_JUDGMENT_PAGE_I_OF_N_UNLABELLED_COVER",     # Fable SC-1b: every page but an unlabelled cover
-                     "W_SIGNED_WHOLE_FILE"})                        # Fable SC-4: issuing-body signature over the whole file
+                     "W_SIGNED_WHOLE_FILE",                         # Fable SC-4: issuing-body signature over the whole file
+                     "B_BOOK_EXAMINED"})                            # one named copy, examined page by page (see _examination_issues)
+EXAMINED = "B_BOOK_EXAMINED"
 _SHA = re.compile(r"[0-9a-f]{64}")
 _ENTRY_KEYS = {"doc_id", "sha256", "bytes", "page_count", "qualification_class", "f2_class_required", "evidence_row_sha256"}
+_EXAMINATION_KEYS = {"record", "record_sha256", "examiner", "finding", "limits", "human_review"}
 _TOP_KEYS = {"record_kind", "format", "method", "method_version", "owner_decision", "source_generation", "evidence_file",
              "evidence_file_sha256", "effect", "entries"}
 
@@ -79,7 +85,21 @@ class CompletenessRegister:
 def record(e: dict) -> dict:
     """The conversion-report entry for an established copy."""
     return {"doc_id": e["doc_id"], "sha256": e["sha256"], "qualification_class": e["qualification_class"],
-            "evidence_row_sha256": e["evidence_row_sha256"]}
+            "evidence_row_sha256": e["evidence_row_sha256"], **({"examination": e["examination"]} if "examination" in e else {})}
+
+
+def _examination_issues(x) -> list[str]:
+    if not isinstance(x, dict) or set(x) != _EXAMINATION_KEYS:
+        return [f"examination keys must be exactly {sorted(_EXAMINATION_KEYS)}"]
+    out = [f"examination.{k} must be a non-empty string" for k in ("record", "examiner", "finding")
+           if not (isinstance(x[k], str) and x[k].strip())]
+    if not (isinstance(x["record_sha256"], str) and _SHA.fullmatch(x["record_sha256"])):
+        out.append("examination.record_sha256 must be lower-case 64-hex")
+    if not (isinstance(x["limits"], list) and x["limits"] and all(isinstance(v, str) and v.strip() for v in x["limits"])):
+        out.append("examination.limits must be a non-empty list of strings")
+    if not (x["human_review"] is None or (isinstance(x["human_review"], str) and x["human_review"].strip())):
+        out.append("examination.human_review must be null or name the person's review")
+    return out
 
 
 def issues(reg) -> list[str]:
@@ -99,9 +119,13 @@ def issues(reg) -> list[str]:
     ids = []
     for i, e in enumerate(ents):
         w = f"entries[{i}]"
-        if not isinstance(e, dict) or set(e) != _ENTRY_KEYS:
-            out.append(f"{w}: keys must be exactly {sorted(_ENTRY_KEYS)}")
+        examined = isinstance(e, dict) and e.get("qualification_class") == EXAMINED
+        keys = _ENTRY_KEYS | {"examination"} if examined else _ENTRY_KEYS
+        if not isinstance(e, dict) or set(e) != keys:
+            out.append(f"{w}: keys must be exactly {sorted(keys)}")
             continue
+        if examined:
+            out += [f"{w}: {m}" for m in _examination_issues(e["examination"])]
         if not (isinstance(e["doc_id"], str) and e["doc_id"]):
             out.append(f"{w}: doc_id must be a non-empty string")
         for k in ("sha256", "evidence_row_sha256"):
