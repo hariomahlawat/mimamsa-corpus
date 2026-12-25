@@ -134,7 +134,12 @@ jobs:
       - name: Install pinned importer dependencies
         run: python -m pip install --disable-pip-version-check -r app/importer/requirements.txt
       - name: Setup, installation sheet and second-computer test script
-        run: python -m pytest -q -p no:cacheprovider tests/test_setup_product.py tests/test_setup_paths.py tests/test_installation_sheet.py tests/test_dq1_driver.py
+        # cmd without PSModulePath, as on an operator's computer: the runner's PowerShell 7 hands its own module path down, and
+        # Windows PowerShell then finds no Get-FileHash
+        shell: cmd
+        run: |
+          set "PSModulePath="
+          python -m pytest -q -p no:cacheprovider tests/test_setup_product.py tests/test_setup_paths.py tests/test_installation_sheet.py tests/test_dq1_driver.py
 
   # C16 Tranche B CP-1: the integrated, explicitly DEGRADED vertical slice (B02 build -> B01 import -> B03 cloned-DB
   # migration and restricted loader -> B04 text-store adoption -> B06 journal activation with the flag ON in a real
