@@ -71,3 +71,11 @@ Offline marks, all needed:
 3. Service law, the 150 critical provisions of the 80 questions: within the first ten of all law at least as many as by text alone, and none of the 51 now shown falls out of the candidates.
 4. Sample of 50 of the new sentences: at most 2 misstate the provision. Sentences on the Regulations stay out of the repository.
 A pass leads to a development build and then to the sealed set CL1. A failure of 2 ends the attempt to decide engagement by nearness; the next one would use the service-law provisions that themselves point to the criminal Acts.
+
+## Starting figures on the sealed set CL1 (25 December 2026; af962fbc, present library, vectors 446ed125; 40 answers, 40 packs)
+| Critical provisions shown | anywhere | main list |
+| --- | --- | --- |
+| Criminal Acts, A 19, B 16, C 12 | **0 of 47** | 0 |
+| Service law | 12 of 25 | 11 |
+
+A passage of a criminal Act stands in the main list of 3 of the 30 questions that need one, never the right section, and in none of the 10 controls. 413 passages in total. So mark 1 means at least 5 of 47 (twice nothing is nothing), mark 2 at least 12 of 25. The answers of the reference are kept with a checksum (f45974bfc66b25b3). The set stays sealed: the engineer gets these totals only.
