@@ -119,6 +119,16 @@ public static partial class ProvisionSegmenter
         if (LetterAppendix().Match(text, copy.Index) is not { Success: true } one || one.Index > copy.Index + 3000) return null;
         return (one.Index, LetterAppendix().Match(text, one.Index + one.Length) is { Success: true } two ? two.Index : text.Length);
     }
+    /// Other matter that begins on a page of its own below the last provision, and never belongs to it: the Bill's statement of objects and
+    /// reasons, an appendix, or another letter or instruction, known by its own number and its addressee ("To") near the head of the page.
+    /// A printed page number or the mark of a handwritten note may stand above it.
+    [GeneratedRegex(@"\G\s*(?:(?:\d{1,4}|\[handwriting\])[ \t]*\r?\n\s*)*(?:STATEMENT OF OBJECTS AND REASONS\b|(?:Appendix|Annexure|ANNEXURE)[ \t]+(?:\[\?)?[IVXA-Z0-9]{1,4}(?:\?\])?[ \t]*\r?\n|(?:[A-Z][A-Z ]{3,60}[ \t]*\r?\n\s*)?No\.[ \t]*\S[^\n]*\n(?:[^\n]*\n){1,12}?[ \t]*To[ \t]*\r?\n)")]
+    private static partial Regex OtherMatter();
+    static int BeforeOtherMatter(string text, List<int> pageOffsets, int start, int end)
+    {
+        foreach (var page in pageOffsets) if (page > start && page < end && OtherMatter().IsMatch(text, page)) return page;
+        return end;
+    }
     [GeneratedRegex(@"\[\[page \d+\]\]")]
     private static partial Regex PageMarker();
 
@@ -272,6 +282,7 @@ public static partial class ProvisionSegmenter
         if (ServiceRegulations.Is(d))
         {
             var (paras, empty) = ServiceRegulations.Split(text, at => numbers[Math.Max(0, offsets.FindLastIndex(o => o <= at))]);
+            if (paras.Count > 0 && BeforeOtherMatter(text, offsets, paras[^1].Start, paras[^1].End) is var to && to < paras[^1].End) paras[^1] = paras[^1] with { End = to, NotesStart = Math.Min(paras[^1].NotesStart, to) };
             return new SegmentedDocument(text, offsets, numbers, paras)
             {
                 Blank = empty,
@@ -360,6 +371,7 @@ public static partial class ProvisionSegmenter
             // below the signature a Gazette may print the forms, the Hindi text or the next notification: none of it is part of the last rule.
             // A printer's line or two stays with it, because the approved search data was made so
             if (i + 1 == accepted.Count && FileLine().Match(text, c.Pos + 1) is { Success: true } fl && (wide || text.Length - fl.Index > 1000)) end = Math.Min(end, fl.Index);
+            if (i + 1 == accepted.Count) end = BeforeOtherMatter(text, offsets, c.Pos, end);
             if (letter is { } l2) end = Math.Min(end, l2.To);
             int notes = end;
             foreach (var nl in notesLines) if (nl > c.Pos && nl < end) { notes = nl; break; }
