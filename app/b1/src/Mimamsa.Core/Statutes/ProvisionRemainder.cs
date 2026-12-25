@@ -216,6 +216,18 @@ public static partial class ProvisionRemainder
     /// Whether `c` is another English copy of the document `doc`: its consolidated text or another print.
     public static bool IsCopyOf(DocumentRecord c, string doc) => c.DocId.StartsWith(doc + "-", StringComparison.Ordinal) && Legal.LegalIdentifierResolver.PrimaryRank(c) == 2
         && (c.DocId.Length == doc.Length + "-consolidated".Length && c.DocId.EndsWith("-consolidated", StringComparison.Ordinal) || c.DocId.Length == doc.Length + "-alt-".Length + 6 && c.DocId[doc.Length..].StartsWith("-alt-", StringComparison.Ordinal));
+    /// Documents whose split lies mostly on their own contents pages, each with the held copy of the same instrument that divides properly.
+    public static IReadOnlyDictionary<string, string> ReadableCopies(IReadOnlyList<DocumentRecord> docs)
+    {
+        var r = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var c in docs.Where(c => Legal.LegalIdentifierResolver.PrimaryRank(c) == 2 && ProvisionSegmenter.KindOf(c) is not null).OrderBy(c => c.DocId, StringComparer.Ordinal))
+            if (docs.FirstOrDefault(d => IsCopyOf(c, d.DocId)) is { } d && !r.ContainsKey(d.DocId) && SplitFromContents(d) && ProvisionDossier.Segmented(c).Provisions.Count >= 10 && !SplitFromContents(c))
+                r[d.DocId] = c.DocId;
+        return r;
+    }
+    static bool SplitFromContents(DocumentRecord d) =>
+        ListPages(d) is { Count: > 0 } lists && ProvisionDossier.Segmented(d).Provisions is var all && all.Count(x => lists.Contains(x.StartPage)) * 2 > all.Count;
+
     /// Where a provision's own words stand on the page it begins on, and, when they end on the next page, where. They end
     /// at the latest where the split passed over the next heading, or where another paper is bound in. Null when the split took other words for it.
     public static (int Start, int End, bool GoesOn, int? NextEnd)? OnItsPage(DocumentRecord d, ProvisionUnit u)
@@ -243,7 +255,7 @@ public static partial class ProvisionRemainder
     {
         var lists = ListPages(d);
         return lists.Contains(u.StartPage) || PageOfPrinted(d, u.Number) is { } p && p != u.StartPage
-            || lists.Count > 0 && ProvisionDossier.Segmented(d).Provisions is var all && all.Count(x => lists.Contains(x.StartPage)) * 2 > all.Count;
+            || SplitFromContents(d);
     }
     /// Lines that may open a provision: "16." with words after it, or 16 alone on its line with words on the next. A bare number at the head
     /// of a page is the page's own.

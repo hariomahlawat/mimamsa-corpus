@@ -52,6 +52,9 @@ public static partial class Api
     [System.Text.RegularExpressions.GeneratedRegex(@"^\d{1,3}(?:subsby|insby|omittedby|addedby|repby|thewords?)")]
     private static partial System.Text.RegularExpressions.Regex FootnoteOpens();
 
+    /// The page a copy's own split opens the provision on.
+    static int? PageInCopy(ProvisionIndex pix, DocumentRecord copy, string number) =>
+        pix.Units.FirstOrDefault(x => x.DocId == copy.DocId && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase)) is { } u && !ProvisionRemainder.Misread(copy, u) ? u.StartPage : null;
     /// Where a number that has no provision of its own is printed or listed, and what to say about it. Null when it is nowhere in the copy.
     internal static (string Notice, string Link, int Page)? NotSeparated(AppServices s, Func<string, bool> seen, string doc, string number)
     {
@@ -60,7 +63,7 @@ public static partial class Api
             return ($"Number {number} is held here, on page {inside}, but it was not separated from the provision before it. Read it on that page.", $"/d/{Uri.EscapeDataString(doc)}?p={inside}", inside);
         // the page that prints the heading: in this copy first, then in another copy of the same instrument
         foreach (var c in s.Generation.Documents.Values.Where(x => ProvisionRemainder.IsCopyOf(x, doc)).OrderBy(x => x.DocId, StringComparer.Ordinal).Prepend(own))
-            if (seen(c.DocId) && ProvisionRemainder.PageOfPrinted(c, number) is { } printed)
+            if (seen(c.DocId) && (ProvisionRemainder.PageOfPrinted(c, number) ?? (c.DocId == doc || ProvisionsOf(s) is not { } pix ? null : PageInCopy(pix, c, number))) is { } printed)
                 return (c.DocId == doc ? $"Number {number} was not separated when this document was read. Its heading is printed on page {printed}. Read it there."
                             : $"Number {number} could not be shown from this copy. Another copy held here, \u201c{c.Title}\u201d ({Mimamsa.Core.Legal.LegalIdentifierResolver.VariantLabel(c).ToLowerInvariant()}), prints its heading on page {printed}. The two copies may not show the law on the same date: check which one you need.",
                         $"/d/{Uri.EscapeDataString(c.DocId)}?p={printed}", printed);
@@ -84,6 +87,9 @@ public static partial class Api
                 return Json(new { state = "blank", notice = $"Paragraph {number} is printed blank in the copy held here." }, 404);
             if (at < 0 && pix is not null && NotSeparated(s, Seen, doc, number) is { } where)
                 return Json(new { state = "not_separated", notice = where.Notice, link = where.Link, page = where.Page }, 404);
+            if (at < 0 && pix is not null && Seen(doc) && s.Generation.Documents.TryGetValue(doc, out var whole) && ProvisionSegmenter.KindOf(whole) is not null)
+                return Json(new { state = "no_such_number", notice = $"No provision numbered {(number.Length <= 12 ? number : number[..12] + "\u2026")} was found in this document. Either it has no such number, or the number could not be read. The document itself can be opened and read." ,
+                                  link = $"/d/{Uri.EscapeDataString(doc)}", page = 1 }, 404);
             if (at < 0) return Json(new { state = "unavailable", notice = NotAvailable }, 404);
             var g = s.Generation; var u = pix!.Units[at]; var d = g.Documents[doc];
             var history = ProvisionDossier.History(g, u, Seen);

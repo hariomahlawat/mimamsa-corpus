@@ -8,9 +8,13 @@ them sixteen at a time. So the groups follow from the text listings of the libra
          [--allow "<doc id>=<why its earlier text left the library>"]
 
 --listing   one library's texts in index order, one {"t": text, "doc": document} per line; repeat in the order the file was extended
+--alone     one library's texts, same form: those in no group yet were added to the file later, each embedded alone (--build-meaning
+            with --single). Each is recorded as a group of one, which a site repeats like any other
 --site      the texts of the library the vectors will travel with
 --allow     a document whose earlier texts may travel for the check. Any other text the site lacks stops the tool, and so does a
             document the site does not hold: withdrawn or excluded text must not be delivered again this way
+--held      a document the site holds but does not divide, because it reads another copy of the same Act instead (ProvisionIndex.ReadInstead);
+            its earlier texts may travel if --allow names it
 --pack-out  the vector file reduced to the site's own texts (a site refuses vectors of texts it does not hold)
 The outputs hold provision texts and may hold private notes: never commit or publish them. Only counts are printed.
 """
@@ -28,10 +32,10 @@ def utf16(text):
     return len(text.encode("utf-16-le", "surrogatepass")) // 2
 
 
-def groups(listings, model, max_tokens, batch=BATCH):
-    """The groups in build order, as lists of (key, text)."""
+def groups(listings, model, max_tokens, batch=BATCH, alone=()):
+    """The groups in build order, as lists of (key, text); then the texts of the listings `alone` that are in none, one by one."""
     have, out = set(), []
-    for texts in listings:
+    for texts, size in [(x, batch) for x in listings] + [(x, 1) for x in alone]:
         new = []
         for t in texts:
             k = key(model, max_tokens, t)
@@ -39,7 +43,7 @@ def groups(listings, model, max_tokens, batch=BATCH):
                 have.add(k)
                 new.append((k, t))
         new.sort(key=lambda x: utf16(x[1]))
-        out += [new[i:i + batch] for i in range(0, len(new), batch)]
+        out += [new[i:i + size] for i in range(0, len(new), size)]
     return out
 
 
@@ -93,6 +97,7 @@ def lines_of(path):
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     a.add_argument("--listing", action="append", required=True)
+    a.add_argument("--alone", action="append", default=[])
     a.add_argument("--site", required=True)
     a.add_argument("--vectors", required=True)
     a.add_argument("--model-sha256", required=True)
@@ -100,16 +105,17 @@ def main(argv=None):
     a.add_argument("--out", required=True)
     a.add_argument("--pack-out")
     a.add_argument("--allow", action="append", default=[])
+    a.add_argument("--held", action="append", default=[])
     o = a.parse_args(argv)
     allow = dict(x.split("=", 1) for x in o.allow if "=" in x)
     if len(allow) != len(o.allow) or not all(w.strip() for w in allow.values()):
         raise SystemExit("--allow needs <doc id>=<why>")
-    site, listings = lines_of(o.site), [lines_of(p) for p in o.listing]
+    site, listings, alone = lines_of(o.site), [lines_of(p) for p in o.listing], [lines_of(p) for p in o.alone]
     docs_of = {}
-    for t, d in (x for one in listings for x in one):
+    for t, d in (x for one in listings + alone for x in one):
         docs_of.setdefault(t, set()).add(d)
-    r = record(groups([[t for t, _ in one] for one in listings], o.model_sha256, o.max_tokens), [t for t, _ in site], o.model_sha256,
-               o.max_tokens, docs_of, {d for _, d in site}, allow)
+    r = record(groups([[t for t, _ in one] for one in listings], o.model_sha256, o.max_tokens, alone=[[t for t, _ in one] for one in alone]), [t for t, _ in site], o.model_sha256,
+               o.max_tokens, docs_of, {d for _, d in site} | set(o.held), allow)
     header, _, rows = read_vectors(o.vectors)
     named = {bytes.fromhex(k) for g in r["batches"] for k in g}
     if named - rows.keys():
@@ -122,7 +128,7 @@ def main(argv=None):
         json.dump(r, f, ensure_ascii=False)
     if o.pack_out:
         write_vectors(o.pack_out, header, {k: rows[k] for k in own})
-    print(f"{len(r['batches'])} groups, {len(own)} texts of the site, {len(r['others'])} other texts of {len({x['doc'] for x in r['others'].values()})} documents, {len(rows) - len(named)} vectors of the file in no group")
+    print(f"{len(r['batches'])} groups, {len(own)} texts of the site, {len(r['others'])} other texts of {len({x['doc'] for x in r['others'].values()})} documents, {len(rows) - len(named)} vectors of the file in no group; {sum(len(g) == 1 for g in r['batches'])} groups of one text")
     return 0
 
 

@@ -24,6 +24,11 @@ def test_groups_follow_the_builds_order():
     assert [[t for _, t in x] for x in g] == [["a", "bb"], ["dd", "ccc"], ["y", "zz"]]
 
 
+def test_texts_added_alone_are_groups_of_one():
+    g = eb.groups([["a", "bb"]], M, 256, batch=2, alone=[["bb", "zzz", "y", "zzz"]])
+    assert [[t for _, t in x] for x in g] == [["a", "bb"], ["y"], ["zzz"]]
+
+
 def test_length_is_counted_as_dotnet_counts_it():
     assert eb.utf16("a\U0001F600") == 3
 

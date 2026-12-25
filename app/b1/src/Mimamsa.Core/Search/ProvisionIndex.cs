@@ -125,6 +125,8 @@ public sealed partial class ProvisionIndex
     }
 
     public IReadOnlyList<ProvisionUnit> Units => _units;
+    /// Held documents that are not divided because another held copy of the same Act is (document → copy).
+    public IReadOnlyDictionary<string, string> ReadInstead { get; private set; } = new Dictionary<string, string>();
     public int Count => _units.Count;
     /// Whether the printed NOTES field is searchable and its cross-references used (off by default pending the owner's
     /// decision on serving the India Code notes, roadmap M3).
@@ -148,11 +150,13 @@ public sealed partial class ProvisionIndex
         var pi = new ProvisionIndex { IncludeNotes = includeNotes };
         var raw = new List<(int Unit, string Body, bool Notes)>();
         var structure = new Dictionary<int, ProvisionStructure>();
+        var instead = Statutes.ProvisionRemainder.ReadableCopies(ix.Docs);
+        pi.ReadInstead = instead;
         for (int d = 0; d < ix.Docs.Count; d++)
         {
             var doc = ix.Docs[d];
             var kind = ProvisionSegmenter.KindOf(doc);
-            if (kind is null || Legal.LegalIdentifierResolver.PrimaryRank(doc) != 0) continue;   // English, unsuffixed copy only
+            if (kind is null || instead.ContainsKey(doc.DocId) || Legal.LegalIdentifierResolver.PrimaryRank(doc) != 0 && !instead.Values.Contains(doc.DocId)) continue;   // English, one copy: the unsuffixed one unless its split is of its contents pages
             var seg = ProvisionSegmenter.Segment(doc);
             int before = pi._units.Count;
             structure[d] = new ProvisionStructure(d, doc.DocId, "not_split", 0, seg.Diagnostics);

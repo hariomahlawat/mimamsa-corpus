@@ -206,6 +206,13 @@ public sealed class ProductComponentsTests : IDisposable
         // one sampled text brings its whole group with it
         Assert.Equal(1, (int)Meaning(new GroupEmbedder(), groups: Threes, sample: 1).Samples[VectorPackVerifier.Spot]!["groups_repeated"]!);
 
+        // a file extended later: most texts in groups, the added ones each made alone. One changed slightly is refused all the same
+        List<string[]> Mixed(List<string> t) => Threes(t[..^2]).Append([t[^2]]).Append([t[^1]]).ToList();
+        var mixed = Meaning(new GroupEmbedder(), groups: Mixed);
+        Assert.True(mixed.Verified(VectorPackVerifier.Required), string.Join("; ", mixed.Issues));
+        Assert.Equal(n, (int)mixed.Samples[VectorPackVerifier.Spot]!["vectors_compared"]!);
+        Assert.Contains("fresh embedding", Bad(Meaning(new GroupEmbedder(), l => { l[^1].Item2[1] += 1e-3f; return l; }, groups: Mixed)));
+
         // the same vectors without the recorded groups are refused, as before
         Assert.Contains("fresh embedding", Bad(Meaning(new GroupEmbedder(), groups: Threes, comp: c => c["files"]!.AsArray().RemoveAt(2))));
         // two vectors exchanged, inside one group or between groups; one changed slightly; the groups recorded wrongly

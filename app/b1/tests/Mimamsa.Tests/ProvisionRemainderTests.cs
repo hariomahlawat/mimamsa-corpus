@@ -125,7 +125,7 @@ public class ProvisionRemainderTests
     // Codex on PR 203: a footnote whose number falls in a gap
     [Theory]
     [InlineData("19. Subs. by Act 5 of 1960, s. 2, for the former rule.\n", false)]
-    [InlineData("19. \n(a) A register is kept by the clerk of the board.\n", true)]
+    [InlineData("19. \n(b) A register is kept by the clerk of the board.\n", true)]
     public void AnAmendmentFootnoteIsNotAMissedProvision(string line, bool missed) => Found(line, missed ? 1 : null, "19");
     [Fact] public void ALetteredNumberIsNotThePlainOne() { Found("19A. \n(a) A register is kept by the clerk of the board.\n", null, "19"); Found("19A. \n(a) A register is kept by the clerk of the board.\n", 1, "19a"); }
     [Fact] public void ADashReadForTheFullStopOpensTheNextProvision() => Found("19- Records of the board. The clerk keeps them.\n", 1, "19");
@@ -147,7 +147,7 @@ public class ProvisionRemainderTests
 
     [Fact] public void WordsAfterAMissedHeadingAreNotNamedByTheProvisionBefore()
     {
-        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board.\n\n19. \n(a) The office keeps a register.\n\n20. Orders.\u2014An order is signed. See\n3. below.\n");
+        var d = Rules(17, "18. Appeals.\u2014An appeal lies to the board.\n\n19. \n(b) The office keeps a register.\n\n20. Orders.\u2014An order is signed. See\n3. below.\n");
         var pix = ProvisionSegmenter.Segment(d); var text = d.Pages[1].Text;
         Assert.DoesNotContain(pix.Provisions, p => p.Number == "19");
         var u = Unit("18");

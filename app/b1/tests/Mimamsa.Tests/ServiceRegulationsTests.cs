@@ -59,6 +59,12 @@ public class ServiceRegulationsTests
         Assert.Empty(SearchService.HeldParagraphs(units, ["v1"], number));
     }
 
+    [Fact] public void TheLastParagraphEndsWhereTheAppendicesBegin()
+    {
+        string more = Text + "\nHe keeps the list in the form of Appendix A.\n\n APPENDIX A\n(Referred to in para 551)\nName of the store\n";
+        var last = ServiceRegulations.Split(more, _ => 1).Spans[^1]; Assert.Equal("562A", last.Number); Assert.EndsWith("Appendix A.", more[last.Start..last.End]);
+    }
+
     [Fact] public void DraftWordingAndUnverifiedAmendmentsAreSaid()
     {
         var (s, _) = Split();

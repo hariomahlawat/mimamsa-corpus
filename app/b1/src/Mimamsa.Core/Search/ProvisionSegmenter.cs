@@ -175,12 +175,79 @@ public static partial class ProvisionSegmenter
         return j < 0 || text[j] == (char)10;
     }
 
-    sealed record Cand(int Pos, int Num, string Sfx, int? To, string Head, int HeadPos, bool Paragraph, bool NoDot);
+    /// The dash that parts a heading from its provision; some prints set it as two en dashes ("heading.––words").
+    static int DashAt(string t, int from, int count, bool wide)
+    {
+        int em = t.IndexOf('—', from, count), en = !wide ? -1 : t.IndexOf("––", from, count, StringComparison.Ordinal);
+        return em < 0 ? en : en < 0 ? em : Math.Min(em, en);
+    }
+    /// "7. Storing of goods. —The keeper ..." or "6. Sale of goods. (1) The keeper ...": a heading printed so opens a provision without a blank line above it.
+    [GeneratedRegex(@"^[A-Z][^.\n]{2,150}\.[ \t]*(?:—|––|\(1\))")] private static partial Regex HeadingDash();
+
+    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,3})(?:\.|(?=[ \t]{2,}\(\s*a\s*\)))[ \t]*(?:\r?\n[ \t]*){0,3}(?<h>(?:\(\s*(?:a|1|I|i)\s*\)\.?(?=\s*(?:\(\s*[i1]\s*\)\s*)?[A-Z])|[A-Z])[^\n]{0,200})")] private static partial Regex FirstClause();
+    /// "[F. No. 1(1)/2007-D (Cell)]": the file line under which a Gazette prints the signature. Nothing of the last rule follows it.
+    [GeneratedRegex(@"(?m)^[ \t]*\[[ \t]*F\.?[ \t]*No\b[^\]\n]{2,60}\]")] private static partial Regex FileLine();
+    /// The line above is a heading in capitals.
+    static bool UnderCapitals(string text, int at)
+    {
+        int from = at < 2 ? 0 : text.LastIndexOf('\n', at - 2) + 1; var line = text[from..Math.Max(from, at - 1)];
+        return line.Count(char.IsUpper) >= 8 && !line.Any(char.IsLower);
+    }
+    /// Where the provisions start again at 1 after a numbered preface: 1 to 5, the next five numbers printed. -1 when they do not.
+    static int Restart(List<Cand> cands)
+    {
+        if (cands.Count(c => c.Lettered) < 10) return -1;
+        for (int i = 1; i + 4 < cands.Count; i++)
+            if (Enumerable.Range(0, 5).All(k => cands[i + k].Num == k + 1 && cands[i + k].Sfx.Length == 0)) return cands[i].Pos;
+        return -1;
+    }
+
+    /// "1145. Heading.—": the mark of a footnote set hard against the number of section 145.
+    [GeneratedRegex(@"(?m)^[ \t]*[1-9](?<n>\d{3})\.[ \t]*(?<h>[A-Z][^\n]{0,200})")] private static partial Regex MarkedNumber();
+    /// "86. Heading.  The board may ...": the dash left out.
+    [GeneratedRegex(@"^[A-Z][^.\n]{4,150}\.[ \t]{2,}[A-Z]")] private static partial Regex HeadingNoDash();
+    /// "[Heading, on more than one line.] Rep. by ..."
+    [GeneratedRegex(@"\G\[[^\]]{3,300}\]\s*(?:Rep\.|Omitted)")] private static partial Regex Repealed();
+
+    /// NextOnly: a form that is a provision only where its number is the very next one.
+    sealed record Cand(int Pos, int Num, string Sfx, int? To, string Head, int HeadPos, bool Paragraph, bool NoDot, bool Lettered = false, bool NextOnly = false);
 
     /// Kind letter for a statute document: s (Act), r (Rules), reg (Regulations); null when not split.
     public static string? KindOf(DocumentRecord d) => ServiceRegulations.Is(d) ? ServiceRegulations.Kind : d.DocType switch { "act" => "s", "rules" => "r", "regulations" => "reg", _ => null };
 
-    public static SegmentedDocument Segment(DocumentRecord d)
+    /// The split, with the wider reading of printed forms (two en dashes, a first clause, rules without a blank line) only where it
+    /// gives the document nearly whole: a document it cannot complete keeps the narrower split it had.
+    public static SegmentedDocument Segment(DocumentRecord d) => Segment(d, false);
+    internal static SegmentedDocument Segment(DocumentRecord d, bool rulesToo)
+    {
+        if (d.DocType != "act" && !rulesToo) return Split(d, false);      // this candidate repairs the Acts alone; rules and regulations keep their split
+        var wide = Split(d, true);
+        if (ServiceRegulations.Is(d)) return wide;
+        var plain = Split(d, false);
+        return wide.Provisions.SequenceEqual(plain.Provisions) || !Complete(wide) ? plain : wide;
+    }
+    /// At least 95 in 100 of the numbers from 1 to the last are there.
+    static bool Complete(SegmentedDocument s)
+    {
+        var n = s.Provisions.Select(p => int.Parse(Regex.Match(p.Number, @"^\d+").Value)).ToHashSet();
+        return n.Count > 0 && n.Count(x => x > 0) * 100 >= n.Max() * 95;
+    }
+
+    /// The first English page of a document that opens in another language (a Gazette prints the Hindi text first), or null. A scanner turns Hindi
+    /// into Latin letters and numbers that look like rules, and the rules printed in English were then passed over. The pages stay in the document.
+    public static int? EnglishFrom(DocumentRecord d)
+    {
+        var pages = d.Pages.Values.OrderBy(p => p.Page).ToList(); int i = 0;
+        while (i < pages.Count && Small(pages[i].Text) is { Words: >= 20, Share: < 0.10 }) i++;
+        return i > 0 && i < pages.Count && Small(pages[i].Text) is { Words: >= 20, Share: >= 0.15 } ? pages[i].Page : null;
+    }
+    static (int Words, double Share) Small(string text)
+    {
+        var w = Regex.Matches(text, @"\p{L}+"); return (w.Count, w.Count == 0 ? 0 : w.Count(m => SmallWords.Contains(m.Value)) / (double)w.Count);
+    }
+    static readonly HashSet<string> SmallWords = new("the of and to in or by for a be shall is on any such an as with at from may under which this that not who his has have been it are was".Split(' '), StringComparer.OrdinalIgnoreCase);
+
+    static SegmentedDocument Split(DocumentRecord d, bool wide)
     {
         var sb = new StringBuilder();
         var offsets = new List<int>(); var numbers = new List<int>();
@@ -205,7 +272,7 @@ public static partial class ProvisionSegmenter
         foreach (Match m in Candidate().Matches(text))
         {
             var h = m.Groups["h"].Value.Trim();
-            if (PageMarker().IsMatch(h) || Footnote().IsMatch(h)) continue;
+            if (PageMarker().IsMatch(h) || Footnote().IsMatch(h) || wide && (GazettePageHead().IsMatch(h) || h.StartsWith("Cf.", StringComparison.Ordinal))) continue;
             var hs = h.TrimStart('[', '‘', '“', '\'', '"');
             if (hs.Length == 0) continue;
             char c0 = hs[0];
@@ -214,11 +281,20 @@ public static partial class ProvisionSegmenter
                 m.Groups["m"].Success ? int.Parse(m.Groups["m"].Value) : null, h, m.Groups["h"].Index,
                 ParagraphStart(text, m.Index, offsets), !m.Groups["dot"].Success));
         }
+        if (wide && d.DocType is ("rules" or "regulations"))   // "22.\n(a) If the list is lost ...": a provision that opens with its first clause
+        {
+            bool habit = FirstClause().Matches(text).Count(m => m.Groups["h"].Value[0] == '(') >= 10;   // most of its provisions open so
+            foreach (Match m in FirstClause().Matches(text))
+                if ((m.Groups["h"].Value[0] == '(' || habit) && (ParagraphStart(text, m.Index, offsets) || habit && UnderCapitals(text, m.Index)) && cands.FindIndex(c => c.Pos == m.Groups["n"].Index && c.Paragraph) < 0)
+                    cands.Add(new Cand(m.Groups["n"].Index, int.Parse(m.Groups["n"].Value), "", null, m.Groups["h"].Value.Trim(), m.Groups["h"].Index, true, false, true));
+        }
+        cands = cands.OrderBy(c => c.Pos).ToList();
         var letter = LetterRules(text, d.DocType);
         if (letter is { } lr) cands = cands.Where(c => c.Pos >= lr.From && c.Pos < lr.To).ToList();
-        bool Omission(Cand c) => c.Head.StartsWith('[') && Regex.IsMatch(c.Head, @"\]\s*(Omitted|Rep\.)") || c.Head.Contains("Omitted by", StringComparison.Ordinal)
+        if ((wide || d.DocType == "act") && EnglishFrom(d) is { } english) cands = cands.Where(c => c.Pos >= offsets[numbers.IndexOf(english)]).ToList();
+        bool Omission(Cand c) => c.NextOnly && c.Head.StartsWith('[') || c.Head.StartsWith('[') && Regex.IsMatch(c.Head, @"\]\s*(Omitted|Rep\.)") || c.Head.Contains("Omitted by", StringComparison.Ordinal)
                                  || Regex.IsMatch(c.Head, @"^\[?(Omitted|Cancelled|Deleted)\b", RegexOptions.IgnoreCase);
-        bool dash = cands.Count(c => text.IndexOf('—', c.Pos, Math.Min(400, text.Length - c.Pos)) >= 0) >= 10 && d.DocType == "act";
+        bool dash = cands.Count(c => DashAt(text, c.Pos, Math.Min(400, text.Length - c.Pos), wide) >= 0) >= 10 && d.DocType == "act";
         if (dash)
         {
             var kept = new List<Cand>();
@@ -226,19 +302,29 @@ public static partial class ProvisionSegmenter
             {
                 int next = i + 1 < cands.Count ? cands[i + 1].Pos : text.Length;
                 int lim = Math.Min(next, cands[i].Pos + 400);
-                bool body = text.IndexOf('—', cands[i].Pos, lim - cands[i].Pos) >= 0 || Omission(cands[i]);
+                bool body = DashAt(text, cands[i].Pos, lim - cands[i].Pos, wide) >= 0 || Omission(cands[i]);
                 if (body) kept.Add(cands[i]);
+                else if (wide && cands[i].Sfx.Length == 0 && cands[i].To is null && (Repealed().IsMatch(text, cands[i].HeadPos) || cands[i].Paragraph && HeadingNoDash().IsMatch(cands[i].Head)))
+                    kept.Add(cands[i] with { NextOnly = true });
             }
+            if (wide)
+                foreach (Match m in MarkedNumber().Matches(text))
+                    if (DashAt(text, m.Index, Math.Min(400, text.Length - m.Index), true) >= 0)
+                        kept.Add(new Cand(m.Groups["n"].Index, int.Parse(m.Groups["n"].Value), "", null, m.Groups["h"].Value.Trim(), m.Groups["h"].Index, true, false, NextOnly: true));
+            kept = kept.OrderBy(c => c.Pos).ToList();
             cands = kept.Where(c => !c.NoDot).ToList();
         }
-        else cands = cands.Where(c => c.Paragraph).ToList();   // Rules style: a provision begins a paragraph
+        else cands = cands.Where(c => c.Paragraph || wide && HeadingDash().IsMatch(c.Head)).ToList();   // Rules style: a provision begins a paragraph
         var notesLines = NotesLine().Matches(text).Select(m => m.Index).ToList();
         var accepted = new List<Cand>();
         int curNum = 0; string curSfx = ""; bool any = false;
         int noteCounter = 0, notesIdx = 0, lastAcceptedPos = -1, skippedForGap = 0;
         bool inNotes = false;
+        int restart = Restart(cands);
         foreach (var c in cands)
         {
+            if (c.Pos == restart && accepted.Count is > 0 and < 10) { accepted.Clear(); curNum = 0; curSfx = ""; any = false; inNotes = false; }   // the preface numbered its own paragraphs
+            if ((c.Lettered || c.NextOnly) && c.Num != curNum + 1) continue;
             while (notesIdx < notesLines.Count && notesLines[notesIdx] < c.Pos)
             {
                 if (notesLines[notesIdx] > lastAcceptedPos && any) { inNotes = true; noteCounter = 0; }
@@ -259,15 +345,17 @@ public static partial class ProvisionSegmenter
             int end = i + 1 < accepted.Count ? accepted[i + 1].Pos : text.Length;
             if (i + 1 == accepted.Count && Annex().Match(text, c.Pos + 1) is { Success: true } ax) end = ax.Index;   // last unit stops at the appendices/schedule
             if (i + 1 == accepted.Count && d.DocType == "act" && GazetteSchedule().Match(text, c.Pos + 1) is { Success: true } gs) end = Math.Min(end, gs.Index);   // "THE FIRST SCHEDULE"
+            if (i + 1 == accepted.Count && wide && FileLine().Match(text, c.Pos + 1) is { Success: true } fl) end = Math.Min(end, fl.Index);
             if (letter is { } l2) end = Math.Min(end, l2.To);
             int notes = end;
             foreach (var nl in notesLines) if (nl > c.Pos && nl < end) { notes = nl; break; }
             if (d.DocType == "act") notes = end;   // India Code Acts print no NOTES blocks; nothing is moved
             var h = c.Head;
-            int dashAt = h.IndexOf('—');
+            int dashAt = DashAt(h, 0, h.Length, wide);
             var heading = (dashAt > 0 ? h[..dashAt] : h);
-            if (!dash)
+            if (!dash || c.NextOnly && dashAt < 0)
             {
+                if (!c.Paragraph && dashAt < 0 && heading.IndexOf(".") is > 0 and var stop) heading = heading[..stop];   // "Sale of goods. (1) ..."
                 int two = heading.IndexOf(".  ", StringComparison.Ordinal);   // "Short title.  These rules ..." (Rules style)
                 if (two > 0) heading = heading[..(two + 1)];
             }
