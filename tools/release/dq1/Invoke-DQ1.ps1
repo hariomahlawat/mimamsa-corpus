@@ -7,18 +7,24 @@ the host has no default gateway, runs elevated, and -ConfirmIsolatedHost is give
 
   powershell -ExecutionPolicy Bypass -File Invoke-DQ1.ps1 -Bundle <bundle folder> -ExclusionMedia <media folder>
       -Evidence <empty folder on removable media> -ConfirmIsolatedHost [-IncludeRestore] [-AcceptDevelopmentBuild]
+      [-InstallSheet <the sheet, typed from paper, outside the media>]
 
-Phases (each recorded PASS / FAIL / BLOCKED / EXPECTED_REFUSAL in DQ1_RESULT.json; a FAIL stops dependent phases):
+Phases (each recorded PASS / FAIL / BLOCKED / EXPECTED_REFUSAL / NOT_RUN in DQ1_RESULT.json; a FAIL stops dependent phases):
   H  host facts and guard            OS build, CPU, RAM, disks, .NET/ASP.NET Core runtimes, VC++ v14 x64 runtime
   V  bundle verification             Setup -Step Verify (every file hash, bundle id)
   P  prerequisites                   Setup -Step Prerequisites (report) then InstallPrerequisites
-  I  install                         Setup -Step Install
+  K  installation sheet              with -InstallSheet: Setup must refuse a sheet that names another bundle and one that names another
+                                     exclusion trust list, and must leave no installation behind. NOT_RUN without a sheet: RC-3 has none; a
+                                    package whose Setup reads sheets (R1.1) is then NOT QUALIFIED
+  I  install                         Setup -Step Install, with the sheet when there is one
   A  service identities and ACLs     the bundle's Test-MimamsaDevInstall.ps1 (virtual accounts, ACL probe matrix, firewall,
                                      reinstall and uninstall keeping data), then Install again to restore the services
   F  filled-volume preflight         the bundle's Test-FilledVolumePreflight.ps1 (128 MB test VHDX, refused then accepted)
   L  corpus load                     Setup -Step LoadCorpus -ExclusionMedia (BLOCKED without the register authority's media)
   C  first Admin                     Setup -Step CreateAdmin (interactive: name and hidden password)
   S  service start and health        Setup -Step StartService; /health; restart; health again; Status
+  N  no network use                  while the script signs in, searches, opens a page and asks a question for a minute, the Mimamsa services
+                                     and PostgreSQL hold no connection beyond this computer. Name lookups are not seen: a Windows service makes them
   B  backup                          Setup -Step Backup then VerifyBackup; the backup key is copied to C:\MimamsaDQ1Key
                                      (never into the evidence folder); destroy both after DQ-1
   R  rollback                        Setup -Step Rollback: R1-RC3 refuses it on a service installation
@@ -31,6 +37,7 @@ param(
     [Parameter(Mandatory)] [string] $Bundle,
     [Parameter(Mandatory)] [string] $Evidence,
     [string] $ExclusionMedia = '',
+    [string] $InstallSheet = '',
     [string] $InstallRoot = (Join-Path $env:ProgramFiles 'Mimamsa'),
     [string] $DataRoot = (Join-Path $env:SystemDrive 'MimamsaData'),
     [int] $Port = 8080,
@@ -53,6 +60,7 @@ if (-not $admin) { throw "refused: run from an elevated PowerShell" }
 if ($gw.Count -gt 0) { throw "refused: this host has a default route ($($gw.Count)); DQ-1 runs on an isolated host only" }
 if (-not (Test-Path $setup)) { throw "not a bundle folder: $Bundle" }
 if ((Test-Path $Evidence) -and @(Get-ChildItem -Force $Evidence).Count -gt 0) { throw "the evidence folder must be empty: $Evidence" }
+if ($InstallSheet) { $InstallSheet = (Resolve-Path -LiteralPath $InstallSheet).ProviderPath }
 New-Item -ItemType Directory -Force $Evidence | Out-Null
 $Evidence = (Resolve-Path -LiteralPath $Evidence).ProviderPath.TrimEnd('\')   # absolute: SHA256SUMS names are relative to it
 Start-Transcript -Path (Join-Path $Evidence 'transcript.txt') | Out-Null
@@ -60,11 +68,11 @@ Start-Transcript -Path (Join-Path $Evidence 'transcript.txt') | Out-Null
 function Record([string]$id, [string]$name, [string]$state, [string]$detail = '') {
     $results[$id] = [ordered]@{ phase = $name; state = $state; detail = $detail; at = (Get-Date).ToUniversalTime().ToString('o') }
     $script:order += $id
-    $c = @{ PASS = 'Green'; EXPECTED_REFUSAL = 'Cyan'; BLOCKED = 'Yellow'; FAIL = 'Red' }[$state]
+    $c = @{ PASS = 'Green'; EXPECTED_REFUSAL = 'Cyan'; BLOCKED = 'Yellow'; FAIL = 'Red'; NOT_RUN = 'Yellow' }[$state]
     Write-Host ("[{0}] {1,-34} {2} {3}" -f $id, $name, $state, $detail) -ForegroundColor $c
     ($results | ConvertTo-Json -Depth 5) | Set-Content -Encoding UTF8 (Join-Path $Evidence 'DQ1_RESULT.json')
 }
-function Ok([string]$id) { $results.Contains($id) -and $results[$id].state -in 'PASS', 'EXPECTED_REFUSAL' }
+function Ok([string]$id) { $results.Contains($id) -and $results[$id].state -in 'PASS', 'EXPECTED_REFUSAL', 'NOT_RUN' }
 $common = @('-InstallRoot', $InstallRoot, '-DataRoot', $DataRoot, '-Port', "$Port") + $(if ($AcceptDevelopmentBuild) { @('-AcceptDevelopmentBuild') } else { @() })
 $script:run = 0
 function Setup([string]$step, [string[]]$more = @()) {
@@ -118,8 +126,39 @@ Phase 'P' 'prerequisites' @('V') {
     $r = Setup 'InstallPrerequisites'
     Record 'P' 'prerequisites' $(if ($r.Code -eq 0) { 'PASS' } else { 'FAIL' }) "exit $($r.Code)"
 }
-Phase 'I' 'install' @('P') {
-    $r = Setup 'Install'
+# RC-3's Setup has no sheet. A Setup that reads one must show that it enforces it: the package decides, not the person who starts the trial
+function Reads-Sheets([string]$setup) { [bool](Select-String -LiteralPath $setup -Pattern '\$InstallSheet\b' -Quiet) }
+function Overall($results, $order, [bool]$sheets) {
+    if (@($order | Where-Object { $results[$_].state -in 'FAIL', 'BLOCKED' }).Count -or ($sheets -and $results['K'].state -ne 'PASS')) { 'NOT QUALIFIED' } else { 'QUALIFIED' }
+}
+$sheets = Reads-Sheets (Join-Path $Bundle 'setup\Mimamsa-Setup.ps1')
+# the exact reason, not the code alone: SHEET_EXCLUSION also stands for a file missing from the media. A console may break the line anywhere
+function Says([string]$text, [string]$words) { ($text -replace '[\s|]', '').Contains(($words -replace '\s', '')) }
+# a copy of the sheet with one entry replaced by another valid-looking value; written outside the media, as an installer would type it
+function Changed-Sheet([string]$sheet, [string]$entry, [string]$to) {
+    $n = 0
+    $lines = Get-Content -LiteralPath $sheet | ForEach-Object { if ($_ -match ('^\s*' + [regex]::Escape($entry) + '\s*=')) { $n++; "$entry = $to" } else { $_ } }
+    if ($n -ne 1) { throw "the sheet has no single line '$entry'" }
+    $f = Join-Path ([IO.Path]::GetTempPath()) "dq1-sheet-$([guid]::NewGuid().ToString('n')).txt"
+    [IO.File]::WriteAllLines($f, [string[]]$lines); $f
+}
+Phase 'K' 'installation sheet' @('P') {
+    if (-not $InstallSheet) { Record 'K' 'installation sheet' 'NOT_RUN' $(if ($sheets) { 'no -InstallSheet: this package uses installation sheets and cannot qualify without one' } else { 'this package has no installation sheets' }); return }
+    if (-not $ExclusionMedia) { Record 'K' 'installation sheet' 'BLOCKED' 'the sheet names the exclusion media: -ExclusionMedia is needed'; return }
+    $said = @()
+    $wrong = @(@{ code = 'SHEET_BUNDLE'; says = 'SHEET_BUNDLE: this bundle is not the one on the sheet'; file = (Changed-Sheet $InstallSheet 'bundle' ('0' * 64)) },
+               @{ code = 'SHEET_EXCLUSION'; says = 'SHEET_EXCLUSION: TRUST_LIST.json is not the file on the sheet'; file = (Changed-Sheet $InstallSheet 'exclusion.TRUST_LIST.json' ('0' * 64)) })
+    foreach ($w in $wrong) {
+        $r = Setup 'Install' @('-InstallSheet', $w.file, '-ExclusionMedia', $ExclusionMedia)
+        Remove-Item -LiteralPath $w.file
+        $said += "$($w.code): $(if ($r.Code -ne 0 -and (Says $r.Text $w.says)) { 'refused' } else { "NOT refused (exit $($r.Code))" })"
+    }
+    $left = [bool](Get-Service MimamsaWeb -ErrorAction SilentlyContinue) -or (Test-Path (Join-Path $DataRoot 'config\install.json'))
+    Record 'K' 'installation sheet' $(if ($left -or "$said" -match 'NOT refused') { 'FAIL' } else { 'PASS' }) (($said -join '; ') + $(if ($left) { '; something was installed' } else { '; nothing was installed' }))
+}
+$sheetArgs = if ($InstallSheet) { @('-InstallSheet', $InstallSheet, '-ExclusionMedia', $ExclusionMedia) } else { @() }
+Phase 'I' 'install' @('K') {
+    $r = Setup 'Install' $sheetArgs
     Record 'I' 'install' $(if ($r.Code -eq 0 -and (Get-Service MimamsaWeb -ErrorAction SilentlyContinue)) { 'PASS' } else { 'FAIL' }) "exit $($r.Code)"
 }
 Phase 'A' 'service identities, ACLs, firewall' @('I') {
@@ -130,7 +169,7 @@ Phase 'A' 'service identities, ACLs, firewall' @('I') {
         -WebPublish (Join-Path $Bundle 'app\bin\web') -ActivationPublish (Join-Path $Bundle 'app\bin\activation') -Out $out 2>&1 |
         Tee-Object -FilePath (Join-Path $Evidence 'acl-matrix.txt') | Out-Host
     $code = $LASTEXITCODE
-    $r = Setup 'Install'    # the matrix ends with an uninstall that keeps data: put the services back
+    $r = Setup 'Install' $sheetArgs    # the matrix ends with an uninstall that keeps data: put the services back
     Record 'A' 'service identities, ACLs, firewall' $(if ($code -eq 0 -and $r.Code -eq 0) { 'PASS' } else { 'FAIL' }) "matrix exit $code; reinstall exit $($r.Code)"
 }
 Phase 'F' 'filled-volume preflight' @('I') {
@@ -159,6 +198,46 @@ Phase 'S' 'service start, health, restart' @('L') {
     [void](Setup 'Status')
     Record 'S' 'service start, health, restart' $(if ($r.Code -eq 0 -and $h1 -and $h2) { 'PASS' } else { 'FAIL' }) ("health {0}/{1}; web working set {2:N0} MB" -f $h1, $h2, ($p.WorkingSet64 / 1MB))
 }
+# signs in and works as an officer would until the time is up: a search, the page it finds, a question. Returns what it did; throws if a part fails
+function Use-Product([string]$base, [string]$user, [securestring]$secret, [int]$seconds) {
+    $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+    $until = (Get-Date).AddSeconds($seconds); $plain = (New-Object Net.NetworkCredential('', $secret)).Password
+    $post = { param($path, $body, $head) Invoke-RestMethod -Method Post -TimeoutSec 180 -Uri "$base$path" -WebSession $web -Headers $head -ContentType 'application/json' -Body ($body | ConvertTo-Json) }
+    $web = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+    $me = & $post '/api/login' @{ username = $user; password = $plain } @{}
+    $n = @{ pages = 0; questions = 0 }
+    do {
+        $found = (Invoke-WebRequest -UseBasicParsing -TimeoutSec 180 -Uri "$base/api/search?q=court%20martial" -WebSession $web).Content
+        if ($found -notmatch '"/d/([^"?]+)\?p=(\d+)') { throw 'the search found nothing to open' }
+        $text = Invoke-RestMethod -TimeoutSec 180 -Uri "$base/api/documents/$($Matches[1])/text?from=$($Matches[2])&to=$($Matches[2])" -WebSession $web
+        if (-not @($text.pages).Count) { throw 'the document did not open' }
+        $n.pages++
+        if ($me.capabilities.research_agent) {
+            [void](& $post '/api/research/ask' @{ question = 'Who may convene a court martial?' } @{ 'X-CSRF-Token' = $me.csrf }); $n.questions++
+        }
+        Start-Sleep 4
+    } while ((Get-Date) -lt $until)
+    "$($n.pages) pages opened, $(if ($me.capabilities.research_agent) { "$($n.questions) questions answered" } else { 'this package answers no questions' })"
+}
+Phase 'N' 'no network use' @('C', 'S') {
+    # the host has no route, so an attempt shows as a connection that never completes; loopback and listening sockets are the product's own
+    Write-Host 'Phase N signs in and uses the product for a minute. Enter the account that phase C made.'
+    $user = Read-Host 'User name'; $secret = Read-Host -AsSecureString 'Password'
+    $job = Start-Job -ScriptBlock ${function:Use-Product} -ArgumentList "http://127.0.0.1:$Port", $user, $secret, 60
+    $seen = @{}; $web = 0; $db = 0; $stop = (Get-Date).AddMinutes(8)
+    do {
+        $all = @(Get-Process -Name 'Mimamsa*', 'postgres' -ErrorAction SilentlyContinue); $ids = @($all | ForEach-Object Id)
+        $web = [math]::Max($web, @($all | Where-Object Name -like 'Mimamsa*').Count); $db = [math]::Max($db, @($all | Where-Object Name -eq 'postgres').Count)
+        Get-NetTCPConnection -ErrorAction SilentlyContinue | Where-Object { $ids -contains $_.OwningProcess -and $_.State -ne 'Listen' -and $_.RemoteAddress -notin '127.0.0.1', '::1', '0.0.0.0', '::', '::ffff:127.0.0.1' } |
+            ForEach-Object { $seen["$($_.RemoteAddress):$($_.RemotePort) $($_.State)"] = 1 }
+        Start-Sleep -Milliseconds 300
+    } while ($job.State -in 'NotStarted', 'Running' -and (Get-Date) -lt $stop)
+    $why = ''; try { $did = "$(Receive-Job $job -ErrorAction Stop)" } catch { $did = ''; $why = $_.Exception.Message }
+    if ($job.State -ne 'Completed' -and -not $why) { $why = 'the work did not end' }
+    Remove-Job $job -Force
+    $bad = @($(if (-not $web) { 'no Mimamsa process was found' }), $(if (-not $db) { 'no PostgreSQL process was found' }), $(if ($why) { "using the product failed: $why" }), $(if ($seen.Count) { "connections: $($seen.Keys -join ', ')" })) | Where-Object { $_ }
+    Record 'N' 'no network use' $(if (@($bad).Count) { 'FAIL' } else { 'PASS' }) $(if (@($bad).Count) { $bad -join '; ' } else { "$did; $web Mimamsa and $db PostgreSQL processes, no connection beyond this computer" })
+}
 $backupPath = Join-Path $env:SystemDrive 'MimamsaDQ1Backup'
 $keyCopy = Join-Path $env:SystemDrive 'MimamsaDQ1Key\backup.key'     # outside the data root and the evidence folder
 Phase 'B' 'backup and verify' @('S') {
@@ -186,7 +265,7 @@ if ($IncludeRestore) {
         $env:PGPASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
         try { & $dropdb.FullName -h 127.0.0.1 -U postgres --if-exists --force mimamsa; if ($LASTEXITCODE -ne 0) { throw "dropping the mimamsa database failed" } }
         finally { Remove-Item Env:PGPASSWORD -ErrorAction SilentlyContinue }
-        $i = Setup 'Install'
+        $i = Setup 'Install' $sheetArgs      # the kept sheet went with the data: a new installation needs it again
         $r = Setup 'Restore' @('-BackupPath', $backupPath, '-BackupKey', $keyCopy)   # the exclusion store returns with the site
         $st = if ($r.Code -eq 0) { Setup 'StartService' } else { $null }            # Restore leaves the service stopped
         $deadline = (Get-Date).AddSeconds(240); while (-not (Health) -and (Get-Date) -lt $deadline) { Start-Sleep 3 }
@@ -199,8 +278,8 @@ if ($IncludeRestore) {
 Save-SiteLogs 'final'
 Stop-Transcript | Out-Null
 $summary = [ordered]@{ format = 'mimamsa-dq1/1'; bundle = $Bundle; finished_at = (Get-Date).ToUniversalTime().ToString('o')
-                       passed = @($order | Where-Object { Ok $_ }).Count; phases = $order.Count
-                       overall = if (@($order | Where-Object { $results[$_].state -in 'FAIL', 'BLOCKED' }).Count -eq 0) { 'QUALIFIED' } else { 'NOT QUALIFIED' } }
+                       passed = @($order | Where-Object { $results[$_].state -in 'PASS', 'EXPECTED_REFUSAL' }).Count; not_run = @($order | Where-Object { $results[$_].state -eq 'NOT_RUN' }); phases = $order.Count
+                       overall = Overall $results $order $sheets }
 $results['summary'] = $summary
 ($results | ConvertTo-Json -Depth 5) | Set-Content -Encoding UTF8 (Join-Path $Evidence 'DQ1_RESULT.json')
 Get-ChildItem -Recurse -File $Evidence | Where-Object Name -ne 'SHA256SUMS' | ForEach-Object {
