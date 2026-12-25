@@ -1,6 +1,6 @@
 """R1.1 offline distribution of search by meaning (app/b1/build/r1_package.py): the bge-m3 model is copied only when every
 pinned file matches app/b1/hybrid/manifests/bge-m3.json, the provision vector file only when it matches the SHA-256 given,
-and the four meaning inputs come together or not at all."""
+and never vectors without the model."""
 from __future__ import annotations
 
 import hashlib
@@ -44,6 +44,17 @@ def test_no_meaning_inputs_is_allowed():
 def test_meaning_inputs_come_together(tmp_path):
     with pytest.raises(SystemExit, match="given together"):
         r1_package.meaning_inputs(_args(meaning_model=str(tmp_path)))
+
+
+def test_the_model_may_come_without_vectors_but_never_the_other_way_round(tmp_path, monkeypatch):
+    """Contract 2.2: each knowledge release carries its own vectors, so the package has the model alone."""
+    model = _fake_model(tmp_path, monkeypatch)
+    lic = tmp_path / "LICENSE"; lic.write_text("MIT")
+    ok = r1_package.meaning_inputs(_args(meaning_model=str(model), meaning_license=str(lic)))
+    assert ok is not None and ok[0] == model.resolve() and ok[2] is None
+    for kw in ({"meaning_vectors": "x"}, {"meaning_vectors": "x", "meaning_vectors_sha256": "0" * 64}, {"meaning_model": str(model), "meaning_license": str(lic), "meaning_vectors": "x"}):
+        with pytest.raises(SystemExit, match="given together"):
+            r1_package.meaning_inputs(_args(**kw))
 
 
 def test_model_vectors_and_license_are_checked(tmp_path, monkeypatch):

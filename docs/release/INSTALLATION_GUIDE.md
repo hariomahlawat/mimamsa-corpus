@@ -76,6 +76,12 @@ The guided run:
    LoadCorpus therefore needs `-ExclusionMedia <folder>`: the register authority's initial exclusion media. These are a
    `TRUST_LIST.json` holding the authority's public `register` key, and the signed initial update `u.json` with `u.sig`.
    **This bundle does not carry them.** They come from the register authority (operator runbook §4).
+   **If the release was evaluated with the Manual of Military Law**, Setup stops here with `MANUAL_STORE_NEEDED` unless the
+   Manual was handed over. The Manual is private text and is never in a bundle. You receive it as a separate folder with
+   `manual_reader.json` and the three files it names. Give the folder with `-ManualStore <folder>` in the guided run, or with
+   `-Step Install` or `-Step LoadCorpus`. Setup checks the files against `manual_reader.json`, copies those four files only to
+   `<DataRoot>\manual`, and lets only Administrators and the web service read them. Keep the folder you were given: **a backup
+   does not contain the Manual**.
 6. Runs **CreateAdmin**: asks for the first Admin user name and password. The password is entered at a hidden prompt
    and is never stored by setup or written to a log.
 7. Runs **StartService** and **Status**.
@@ -107,7 +113,7 @@ The backup is encrypted with `<DataRoot>\config\secrets\backup.key`:
 Restore rebuilds a damaged or lost installation. It needs a **clean** installation and refuses any other
 (`TARGET_NOT_CLEAN`):
 1. Remove the old installation (section 8), and delete its data folders and the `mimamsa` database.
-2. Run `Setup.cmd -Step Install -AcceptDevelopmentBuild` from the same bundle. Do not run LoadCorpus.
+2. Run `Setup.cmd -Step Install -AcceptDevelopmentBuild` from the same bundle, with `-ManualStore <folder>` if the site had the Manual. Do not run LoadCorpus.
 3. Run `Setup.cmd -Step Restore -BackupPath <dir> -BackupKey <saved backup.key> -AcceptDevelopmentBuild [-CorpusMedia <release folder>,...]`.
 
 Restore verifies the backup and restores the site data and database. It then re-imports and stages the corpus
@@ -158,8 +164,9 @@ register 5.5.)
 
 | Path | Contents |
 | --- | --- |
-| `C:\Program Files\Mimamsa\application` | Web and activation binaries, the local AI model, the private Python runtime, the importer source and the setup tools |
+| `C:\Program Files\Mimamsa\application` | Web and activation binaries, the local AI model, the search model (`meaning`), the private Python runtime, the importer source and the setup tools |
 | `<DataRoot>\site`, `text_store`, `search_index`, `vectors` | Corpus generations and their indexes. They are written by the activation identity, except `text_store\web` and `search_index\web`, which the web service builds on the first start of a generation |
+| `<DataRoot>\manual` | The Manual of Military Law, if it was handed over. Private: readable by Administrators and the web service only |
 | `<DataRoot>\config` | `install.json`, `INSTALLED_BUNDLE.json`, the restricted-material register, the corpus trust list and `secrets\` |
 | Service registry key `MimamsaWeb` | The web service's settings, including its database connection. Readable by SYSTEM and Administrators only |
 | `<DataRoot>\setup-log\setup-runs.jsonl` | One line per setup step. It contains no passwords and no document text |

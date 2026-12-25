@@ -27,6 +27,7 @@ param(
     [string] $ExclusionMedia = '',
     [string] $InstallSheet = '',
     [string] $TrustUpdate = '',
+    [string] $ManualStore = '',
     [int] $Port = 8080,
     [switch] $AcceptDevelopmentBuild
 )
@@ -54,6 +55,7 @@ $AppDir = Join-Path $InstallRoot 'application'
 $Act = Join-Path $AppDir 'activation\Mimamsa.Activation.exe'
 $WebExe = Join-Path $AppDir 'web\Mimamsa.Web.exe'
 $Py = Join-Path $AppDir 'python\python.exe'
+$MeaningDir = Join-Path $AppDir 'meaning'; $ManualDir = Join-Path $DataRoot 'manual'
 $DbName = 'mimamsa'; $Owner = 'mimamsa_owner'; $WebSvc = 'MimamsaWeb'
 # UTF-8 WITHOUT a byte-order mark: Windows PowerShell 5.1 writes one with -Encoding UTF8, and the .NET and Python JSON
 # readers of these files reject it
@@ -164,6 +166,57 @@ function Replace-Dir([string]$src, [string]$dst) {
     if (Test-Path $dst) { Rename-Item $dst (Split-Path -Leaf $old) }
     Rename-Item $new (Split-Path -Leaf $dst)
     if (Test-Path $old) { Remove-Item -Recurse -Force $old }
+}
+# The search-by-meaning model travels in the package (app\meaning, with its pins in MODEL.json); the vectors come with each release.
+function Install-Meaning([string]$pkg) {
+    $src = Join-Path $pkg 'meaning'
+    if (Test-Path $src) { Replace-Dir $src $MeaningDir } elseif (Test-Path $MeaningDir) { Remove-Item -Recurse -Force $MeaningDir }
+}
+function Meaning-Pins { $f = Join-Path $MeaningDir 'MODEL.json'; if (Test-Path $f) { Get-Content -Raw $f | ConvertFrom-Json } }
+# The Manual of Military Law is private text: it is never in the bundle. The operator hands over its folder (manual_reader.json and the
+# three files it names). Checked against its own hashes before anything is copied, and readable afterwards by administrators and the web alone.
+$ManualFiles = 'part1_paras.private.json', 'part1_refs_v2.private.json', 'provision_units.private.json'
+function Assert-ManualStore([string]$dir) {
+    $f = Join-Path $dir 'manual_reader.json'
+    if (-not (Test-Path -LiteralPath $f)) { throw "MANUAL_STORE_REFUSED: $dir has no manual_reader.json. Nothing was changed." }
+    $m = Get-Content -Raw -Encoding UTF8 -LiteralPath $f | ConvertFrom-Json
+    if ($m.schema -cne 'manual-reader-1') { throw 'MANUAL_STORE_REFUSED: manual_reader.json has another format. Nothing was changed.' }
+    foreach ($n in $ManualFiles) {
+        $p = Join-Path $dir $n; $want = "$($m.files.$n)"
+        if (-not (Test-Path -LiteralPath $p) -or $want -notmatch '^[0-9a-fA-F]{64}$' -or (Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash -ne $want) {
+            throw "MANUAL_STORE_REFUSED: $n is missing or differs from manual_reader.json. Nothing was changed."
+        }
+    }
+}
+function Save-ManualStore {
+    if (-not $ManualStore) { return }
+    Assert-ManualStore $ManualStore
+    $new = "$ManualDir.incoming"
+    if (Test-Path $new) { Remove-Item -Recurse -Force $new }
+    New-Item -ItemType Directory -Force $new | Out-Null
+    foreach ($n in @('manual_reader.json') + $ManualFiles) { Copy-Item -LiteralPath (Join-Path $ManualStore $n) (Join-Path $new $n) }   # these four and nothing else lying there
+    Assert-ManualStore $new
+    Protect-Manual $new
+    if (Test-Path $ManualDir) { Remove-Item -Recurse -Force $ManualDir }
+    Rename-Item $new (Split-Path -Leaf $ManualDir)
+}
+function Protect-Manual([string]$dir) {
+    & icacls $dir /inheritance:r /grant '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' "NT SERVICE\${WebSvc}:(OI)(CI)RX" | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "icacls failed on $dir" }
+    & icacls (Join-Path $dir '*') /reset | Out-Null      # copied files take the folder's rights, none of their own
+    if ($LASTEXITCODE -ne 0) { throw "icacls failed on the files in $dir" }
+}
+# What the evaluated search of a release needs from the site. Said here, before the release is staged: the web would refuse to start on it.
+function Assert-ReleaseNeeds([string]$gen) {
+    $f = Join-Path $Site "generations\$gen\research-profile\profile.json"
+    if (-not (Test-Path $f)) { return }
+    $p = Get-Content -Raw -Encoding UTF8 $f | ConvertFrom-Json
+    if ("$($p.requires.'Mimamsa:Manual:Reader:Enabled')" -eq 'true' -and -not (Test-Path (Join-Path $ManualDir 'manual_reader.json'))) {
+        throw "MANUAL_STORE_NEEDED: the search settings of release $gen need the Manual of Military Law, which is not in the bundle. Run this step again with -ManualStore <its folder>. The release was not activated."
+    }
+    if (@($p.requires.PSObject.Properties.Name) -contains 'Mimamsa:Research:Agent:Improved' -and -not (Meaning-Pins)) {
+        throw "SEARCH_MODEL_NEEDED: the search settings of release $gen need the search model, which this installation does not have. Use the bundle that carries it. The release was not activated."
+    }
 }
 function Wait-Web([int]$seconds = 240) {
     # the web service must be listening before a journaled change (it is the activation participant)
@@ -467,7 +520,7 @@ function Assert-PayloadSpace {
     $unpack = [int64]0
     foreach ($z in @(Get-ChildItem (Join-Path $Bundle 'prerequisites') -Filter 'python-*-embed-amd64.zip') + @(Get-ChildItem (Join-Path $Bundle 'prerequisites\wheels') -Filter '*.whl' -ErrorAction SilentlyContinue)) { $unpack += ZipBytes $z.FullName }
     # the installer's web and activation publish folders are included so the volume holds everything together
-    $app = (DirBytes (Join-Path $Bundle 'app\bin\web')) + (DirBytes (Join-Path $Bundle 'app\bin\activation')) + (DirBytes (Join-Path $Bundle 'app\model')) + (DirBytes (Join-Path $Bundle 'importer')) + (DirBytes (Join-Path $Bundle 'setup')) + $unpack
+    $app = (DirBytes (Join-Path $Bundle 'app\bin\web')) + (DirBytes (Join-Path $Bundle 'app\bin\activation')) + (DirBytes (Join-Path $Bundle 'app\model')) + $(if (Test-Path (Join-Path $Bundle 'app\meaning')) { DirBytes (Join-Path $Bundle 'app\meaning') } else { [int64]0 }) + (DirBytes (Join-Path $Bundle 'importer')) + (DirBytes (Join-Path $Bundle 'setup')) + $unpack
     $need = @{}
     foreach ($e in @(@($AppDir, $app), @($DataRoot, $unpack))) {
         $v = [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($e[0])); $need[$v] = [int64]$need[$v] + $e[1]
@@ -501,6 +554,7 @@ function Step-Install {
         throw "an installation from bundle $($prev.release) $($prev.bundle_id) exists under $DataRoot. Apply an update bundle built on it, or uninstall it first. Nothing was changed."
     }
     Assert-PayloadSpace
+    if ($ManualStore) { Assert-ManualStore $ManualStore }
     $script:AppFromBundle = $true
     if (-not $PSCmdlet.ShouldProcess("$InstallRoot and $DataRoot", 'install Mimamsa (services, ACLs, firewall rule, database)')) { return }
     Save-Sheet
@@ -521,6 +575,8 @@ function Step-Install {
     Invoke-Installer $pkg (Join-Path $DataRoot 'logs\install-evidence')
     # application payloads the services read: model, importer source, Python runtime, register, setup tools
     Replace-Dir (Join-Path $pkg 'model') (Join-Path $AppDir 'model')
+    Install-Meaning $pkg
+    Save-ManualStore
     Replace-Dir (Join-Path $Bundle 'importer') (Join-Path $AppDir 'importer-src')
     Replace-Dir (Join-Path $Bundle 'setup') (Join-Path $AppDir 'setup')
     Copy-Item -Force (Join-Path $Bundle 'BUNDLE.json') (Join-Path $AppDir 'BUNDLE.json')
@@ -587,6 +643,17 @@ function Set-WebServiceEnvironment {
         'Mimamsa__Activation__AllowedSids' = 'S-1-5-32-544'
         'Urls' = "http://127.0.0.1:$Port"
     }
+    # R1.1: the evaluated assistant. Its search settings, register and vectors come with the signed release (contract 2.2); the site has the
+    # model and the Manual. Every setting the release's profile requires is here, or the web refuses to start.
+    if ($pins = Meaning-Pins) {
+        $kv['Mimamsa__Research__Agent__Improved'] = 'true'; $kv['Mimamsa__Research__Agent__Notices'] = 'true'; $kv['Mimamsa__ProvisionView__Enabled'] = 'true'
+        $kv['Mimamsa__Research__Agent__Meaning__ModelDir'] = Join-Path $MeaningDir $pins.folder
+        $kv['Mimamsa__Research__Agent__Meaning__ModelSha256'] = $pins.model_sha256; $kv['Mimamsa__Research__Agent__Meaning__TokenizerSha256'] = $pins.tokenizer_sha256
+    }
+    if (Test-Path (Join-Path $ManualDir 'manual_reader.json')) {
+        $kv['Mimamsa__Manual__Reader__Enabled'] = 'true'; $kv['Mimamsa__Manual__Reader__StorePath'] = $ManualDir
+        $kv['Mimamsa__Manual__Reader__ManifestPath'] = Join-Path $ManualDir 'manual_reader.json'
+    }
     if ($IsDev) { $kv['Mimamsa__Activation__DevelopmentTrust'] = 'true' }   # development-signed corpus only (runbook section 7)
     $lines = foreach ($k in $kv.Keys) { "$k=$($kv[$k])" }
     Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\$WebSvc" -Name Environment -Type MultiString -Value $lines
@@ -630,10 +697,14 @@ function Import-Corpus([switch]$StageOnly, [string]$Release = (Corpus-Dir), [has
     $r.Out
 }
 function Stage-Generation([string]$gen) {
+    Assert-ReleaseNeeds $gen
     $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner); $env:MIMAMSA_PG_LOADER = Dsn 'mimamsa_kr_loader' (Role-Pw 'mimamsa_kr_loader')
     $argv = @('stage', '--config', $InstallJson, '--generation', $gen, '--pg-env', 'MIMAMSA_PG_OWNER', '--loader-env', 'MIMAMSA_PG_LOADER',
               '--contracts', (Join-Path $AppDir 'importer-src\app\contract\fixtures\c16\v2_1\component_contracts'),
               '--contracts-2-2', (Join-Path $AppDir 'importer-src\app\contract\fixtures\c16\v2_2\component_contracts'))
+    # the release's vectors are checked by embedding a sample again: with the installed model, from the same words (the Manual's notes included)
+    if ($pins = Meaning-Pins) { $argv += @('--meaning-model', (Join-Path $MeaningDir $pins.folder)) }
+    if (Test-Path (Join-Path $ManualDir 'manual_reader.json')) { $argv += @('--manual-units', $ManualDir) }
     if ($IsDev) { $argv += '--development' }
     $r = Invoke-Json $Act $argv
     if ($r.Code -ne 0) { throw "stage refused: $($r.Out.code) $($r.Out.message)" }
@@ -643,6 +714,7 @@ function Step-LoadCorpus {
     Step-Verify; Assert-Bound 'LoadCorpus'
     if (-not $PSCmdlet.ShouldProcess($Site, "import and activate corpus release $(($Meta.components | Where-Object name -eq 'corpus').release_id)")) { return }
     if ((Get-Service $WebSvc).Status -ne 'Stopped') { Stop-Service $WebSvc }
+    if ($ManualStore) { Save-ManualStore; Set-WebServiceEnvironment }
     try {
         $rid = ($Meta.components | Where-Object name -eq 'corpus').release_id
         # resumable: a generation already imported by an earlier, interrupted run is not imported again (the importer
@@ -836,6 +908,7 @@ function Step-ApplyUpdate {
     # a corpus change activates a generation: refused before any component is touched if this application cannot
     if ($changed -contains 'application') { $script:AppFromBundle = $true }   # applied before the corpus below
     if ($changed -contains 'corpus') { Assert-GenerationChange 'a corpus update' }
+    if ($ManualStore) { Assert-ManualStore $ManualStore }
     if (-not $PSCmdlet.ShouldProcess(($changed -join ', '), 'apply update')) { return }
     Save-Sheet      # whatever this update changes: from here on the site belongs to this bundle's sheet, a resumed run too
     Say "Back up first (-Step Backup) and keep the backup key: an application failure is reverted automatically, a corpus change can be rolled back (-Step Rollback), and a damaged installation is rebuilt by a clean reinstall plus -Step Restore." Yellow
@@ -845,12 +918,16 @@ function Step-ApplyUpdate {
 
     # system runtimes first: the updated application may need them (installers run only for what is missing)
     if ($changed -contains 'prerequisites' -and -not (IsDone 'prerequisites')) { Step-InstallPrerequisites -Upgrade; Expand-Python; Done 'prerequisites' }
+    if ($ManualStore) {      # before the web starts on, or is asked to serve, a release that needs it
+        Save-ManualStore
+        if ($changed -notcontains 'application' -or (IsDone 'application')) { Set-WebServiceEnvironment; Restart-Web }
+    }
     if ($changed -contains 'application' -and -not (IsDone 'application')) {
         # keep the running binaries; on any failure they are put back and the service restarted on them
         $prev = Join-Path $AppDir "previous-$($inst.bundle_id.Substring(0,12))"
         if (Test-Path $prev) { Remove-Item -Recurse -Force $prev }
         New-Item -ItemType Directory -Force $prev | Out-Null
-        foreach ($d in 'web', 'activation', 'model') { if (Test-Path (Join-Path $AppDir $d)) { Copy-Item -Recurse (Join-Path $AppDir $d) (Join-Path $prev $d) } }
+        foreach ($d in 'web', 'activation', 'model', 'meaning') { if (Test-Path (Join-Path $AppDir $d)) { Copy-Item -Recurse (Join-Path $AppDir $d) (Join-Path $prev $d) } }
         Stop-Service $WebSvc -ErrorAction SilentlyContinue
         # the previous application's service environment (its database role and settings), put back with its binaries
         $svcKey = "HKLM:\SYSTEM\CurrentControlSet\Services\$WebSvc"
@@ -858,13 +935,14 @@ function Step-ApplyUpdate {
         try {
             Invoke-Installer (Join-Path $Bundle 'app')
             Replace-Dir (Join-Path $Bundle 'app\model') (Join-Path $AppDir 'model')
+            Install-Meaning (Join-Path $Bundle 'app')
             Ensure-WebSchema; Grant-BackupSequences   # the new web's tables, as the owner (5.5)
             Set-WebServiceEnvironment                  # the web role (5.5) and settings a newer application reads (5.6 AllowedSids)
             Start-Service $WebSvc; Wait-Web
         } catch {
             Say "Application update failed ($($_.Exception.Message)): restoring the previous binaries" Red
             Stop-Service $WebSvc -ErrorAction SilentlyContinue
-            foreach ($d in 'web', 'activation', 'model') { if (Test-Path (Join-Path $prev $d)) { Replace-Dir (Join-Path $prev $d) (Join-Path $AppDir $d) } }
+            foreach ($d in 'web', 'activation', 'model', 'meaning') { if (Test-Path (Join-Path $prev $d)) { Replace-Dir (Join-Path $prev $d) (Join-Path $AppDir $d) } }
             if ($prevEnv) { Set-ItemProperty $svcKey -Name Environment -Type MultiString -Value $prevEnv }
             Start-Service $WebSvc
             throw "application update failed and was reverted; the installation is unchanged apart from the pending-update record ($($_.Exception.Message))"

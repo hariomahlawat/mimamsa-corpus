@@ -61,6 +61,7 @@ powershell -ExecutionPolicy Bypass -File Invoke-DQ1.ps1 -Bundle D:\Mimamsa-R1-RC
     -ExclusionMedia D:\exclusion-media -Evidence E:\dq1-evidence -ConfirmIsolatedHost -AcceptDevelopmentBuild -IncludeRestore
 ```
 For an R1.1 package add `-InstallSheet C:\sheet.txt`, typed from the owner's paper copy ([page](INSTALLATION_SHEET.md)). Do the page's own checks first.
+If the release was evaluated with the Manual, add `-ManualStore <folder>`: it is handed over apart from the bundle, and without it phase L ends with `MANUAL_STORE_NEEDED`. Do not copy it into the evidence.
 
 CreateAdmin asks for a user name and a hidden password. Use throwaway values.
 
