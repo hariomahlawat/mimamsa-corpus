@@ -317,8 +317,10 @@ def library_fit():
 def check_library_fit(stage):
     """The carried program and the carried library belong together (a repair and the corrected pages it needs). Runs before an
     unchanged component is taken out of an update, so an update is judged by what the site will hold."""
-    at = {n: [os.path.join(stage, r) for r in walk(stage) if ("/" + r).endswith("/" + n)] for n in ("library_fit.json", "records/derived_text.jsonl")}
-    texts, own = at["records/derived_text.jsonl"], at["library_fit.json"]
+    def held(*names):
+        return [os.path.join(stage, r) for r in walk(stage) if ("/" + r).endswith(tuple("/" + n for n in names))]
+    own = held("library_fit.json")
+    texts = held("data/derived_text.jsonl", "records/derived_text.jsonl")   # the signed release media; an imported library
     if len(own) > 1 or len(texts) > 1:
         raise Refused("library fit: more than one library or list of repairs in the bundle")
     fit = library_fit()
