@@ -65,6 +65,18 @@ public class AnnexureTests
         Assert.Empty(Annexures.Of(other)); Assert.Empty(other.NoticesFor([20, 28]));
     }
 
+    [Fact] public void WordsThatRunOverIntoAnAnnexureAreNotCalledPartOfItAltogether()
+    {
+        var d = Held("act-navy-1957");
+        foreach (var p in new[] { 61, 62, 63, 64 }) d.Pages[p] = new PageText(p, "Text.", "pdf_text", false, null);
+        Assert.Empty(d.NoticesFor([61]));
+        Assert.StartsWith("Page 62 only. Statement of Objects and Reasons. ", Assert.Single(d.NoticesFor([61, 62])));
+        Assert.StartsWith("Pages 62, 63 only. ", Assert.Single(d.NoticesFor([61, 62, 63])));
+        Assert.StartsWith("Statement of Objects and Reasons. ", Assert.Single(d.NoticesFor([62, 63])));
+        var r = Held(Rules2023).NoticesFor([28, 29]);
+        Assert.Equal(["Page 29 only", "Page 28 only"], r.Select(x => x.Split(". ")[0]));
+    }
+
     [Fact] public void ThePagesOwnNoticesStandFirst()
     {
         var d = Held(Rules2023); d.PageNotices[20] = ["Unverified AI transcription. Check it."];

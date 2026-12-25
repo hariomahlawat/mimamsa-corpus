@@ -155,8 +155,11 @@ public sealed class DocumentRecord
     /// Owner PD-QUAL-ER2008 (19 Dec 2026): fixed notices shown with every display of these pages (QuotationPolicy page notices).
     public Dictionary<int, List<string>> PageNotices { get; } = new();
     /// The notices for the given pages, each once, in page order (empty when none).
-    public IReadOnlyList<string> NoticesFor(IEnumerable<int> pages) =>
-        pages.Distinct().OrderBy(p => p).SelectMany(p => (PageNotices.TryGetValue(p, out var l) ? l : []).Concat(Statutes.Annexures.Of(this).Where(a => a.Pages.Contains(p)).Select(a => a.Notice))).Distinct().ToList();
+    public IReadOnlyList<string> NoticesFor(IEnumerable<int> pages)
+    {
+        var on = pages.Distinct().Order().ToList();
+        return on.SelectMany(p => PageNotices.TryGetValue(p, out var l) ? l : []).Concat(Statutes.Annexures.NoticesFor(this, on)).Distinct().ToList();
+    }
     /// The served text of this page was read from the page image by an AI model: it is not the text printed in the file, whatever
     /// method the file's own text has.
     public bool AiTranscribed(int page) => PageNotices.TryGetValue(page, out var l) && l.Any(SourceCompleteness.SaysAiTranscribed);

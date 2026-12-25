@@ -16,6 +16,12 @@ public static class Annexures
 
     public static IReadOnlyList<Annexure> Of(DocumentRecord d) => All.GetValueOrDefault((d.DocId, d.CopySha)) ?? [];
 
+    /// The lines for `pages`. Words that run over into an annexure, or out of it, are only partly of it: the line then says for which page
+    /// it holds, so that the Act's own words on the page before are not called "not part of the Act".
+    public static IEnumerable<string> NoticesFor(DocumentRecord d, IReadOnlyList<int> pages) =>
+        from a in Of(d) let its = pages.Where(a.Pages.Contains).ToList() where its.Count > 0
+        select its.Count == pages.Count ? a.Notice : $"{(its.Count == 1 ? "Page" : "Pages")} {string.Join(", ", its)} only. {a.Notice}";
+
     internal static IReadOnlyDictionary<(string Doc, string Copy), IReadOnlyList<Annexure>> Recorded => All;
 
     static Dictionary<(string, string), IReadOnlyList<Annexure>> Load()
