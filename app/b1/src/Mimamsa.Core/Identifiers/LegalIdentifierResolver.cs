@@ -83,6 +83,7 @@ public sealed partial class LegalIdentifierResolver
             _printed[d] = (pet, res);
             pet = [.. PartyWords(j.Petitioner)]; res = [.. PartyWords(j.Respondent)];
             _petitioner[d] = pet; _respondent[d] = res;
+            _names[d] = ([.. PartyWords(WithoutServiceNumber(j.Petitioner))], [.. PartyWords(WithoutServiceNumber(j.Respondent))]);
             foreach (var t in pet.Union(res).Union(_printed[d].Pet).Union(_printed[d].Res))
             {
                 _partyDf[t] = _partyDf.GetValueOrDefault(t) + 1;
@@ -93,6 +94,8 @@ public sealed partial class LegalIdentifierResolver
 
     /// The parties' words as printed, before "UOI" is read as "Union of India".
     readonly Dictionary<int, (HashSet<string> Pet, HashSet<string> Res)> _printed = new();
+    /// The parties without service numbers, for a case named in a sentence.
+    readonly Dictionary<int, (HashSet<string> Pet, HashSet<string> Res)> _names = new();
 
     [GeneratedRegex(@"(?<![\p{L}\p{N}.])U\.?\s?O\.?\s?I(?![\p{L}\p{N}])\.?", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex UoiRx();
     /// "UOI" and "U.O.I." as a whole word are "Union of India", in recorded parties and in questions. The only abbreviation read so.
@@ -109,6 +112,23 @@ public sealed partial class LegalIdentifierResolver
     /// Words before a personal name that are generic among parties too: after them "Th" begins a name ("Ex Sep Th Deben Singh").
     static readonly HashSet<string> Forms = new(StringComparer.Ordinal)
     { "ex", "no", "sepoy", "havildar", "naik", "maj", "capt", "major", "colonel", "captain", "officer", "general", "dr", "smt", "shri", "sri", "mr", "mrs", "ms", "hony", "ts" };
+
+    static readonly System.Text.RegularExpressions.Regex ServiceNumberRx = new(
+        @"(?<![A-Za-z0-9])(?:(?:service|sevice|ser|no|number|ic|jc|ss|sl|ws|mr|ns|sc)\W{0,3})*\d{4,}(?:[A-Z]|\s?-\s?[A-Z]|(?<apart>\s+[A-Z](?!\.)))?(?![A-Za-z0-9])",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// A party without the service number and the letters that belong to it: "IC-12345X", "No. 1234567K", "123456 N", "JC 123456Y". A letter
+    /// written apart belongs to the number only where no name follows it ("123456 N Ex Sgt"): in "123456 R Mohan" it is an initial. The "v"
+    /// between two parties is never taken.
+    public static string WithoutServiceNumber(string? s) => s is null ? "" : ServiceNumberRx.Replace(s, m =>
+    {
+        var g = m.Groups["apart"];
+        if (!g.Success) return " ";
+        var next = Text.Tokenize(s[(m.Index + m.Length)..]).Select(t => t.Term).FirstOrDefault();
+        var letter = g.Value.Trim().ToLowerInvariant();
+        return letter != "v" && (next is null || IsVersus(next) || Text.Stopwords.Contains(next) || GenericPartyWords.Contains(next) || RankWords.Contains(next) || Forms.Contains(next))
+            ? " " : " " + g.Value;
+    });
 
     /// The words of one party: "UOI" in full, and without what follows "through" (TH., THR., THRU), which names only who represents
     /// the party. A name must be left before that word, and "14 th Battalion" is no representative.
@@ -324,6 +344,7 @@ public sealed partial class LegalIdentifierResolver
     {
         if (!_petitioner.TryGetValue(d, out var pet)) return 0;
         var res = _respondent[d];
+        if (alsoIgnored is not null) (pet, res) = _names[d];
         var toks = NameWords(words);
         int vs = toks.FindIndex(t => t is "v" or "vs" or "versus");
         HashSet<string> N(IEnumerable<string> ts) => ts.Where(t => !Text.Stopwords.Contains(t) && !GenericPartyWords.Contains(t) && alsoIgnored?.Invoke(t) != true).ToHashSet(StringComparer.Ordinal);

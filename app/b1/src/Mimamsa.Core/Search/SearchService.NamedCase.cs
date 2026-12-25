@@ -45,7 +45,9 @@ public sealed partial class SearchService
                         && w[(th + 1)..(v + r + 1)].Any(x => !Words(x).All(NoName))) continue;
                     if (IsStop(w[v - l]) || IsStop(w[v + r])) continue;   // the run starts and ends with a word of a name
                     // a service number is not part of the name everywhere
-                    var name = w[(v - l)..(v + r + 1)].Where(x => !x.Any(char.IsDigit)).ToArray();
+                    var name = Legal.LegalIdentifierResolver.WithoutServiceNumber(string.Join(" ", w[(v - l)..(v + r + 1)]))
+                                   .Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(x => Words(x).Any() && !x.Any(char.IsDigit)).ToArray();
+                    if (Array.FindIndex(name, IsVersus) is var at && (at < 1 || at == name.Length - 1)) continue;
                     if (_ix.Resolver.ResolveCaseName(name, Hidden, 50) is not { TooMany: false } m || CutShort(w, v - l, v + r)) continue;
                     var docs = OrderedByParties(m.Docs, name, NoName);
                     int Exact(int d) => _ix.Resolver.PartyExactness(d, name, NoName);

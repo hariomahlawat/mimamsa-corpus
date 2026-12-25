@@ -103,6 +103,37 @@ public class NamedCaseTests
         Assert.Equal(same, r.PartyExactness(0, w, SearchService.NoName) == 3 && r.ResolveCaseName(w) is { Count: 1 });
     }
 
+    [Theory]
+    [InlineData("IC-12345X COL MOHAN DEEP")]
+    [InlineData("MOHAN DEEP IC 12345 X")]
+    [InlineData("No. 1234567K Ex Sep Mohan Deep")]
+    [InlineData("NO1234567-K SEP MOHAN DEEP")]
+    [InlineData("123456 N EX SGT MOHAN DEEP")]
+    [InlineData("SERVICE NO. SS-12345W CAPT. MOHAN DEEP (RETD)")]
+    [InlineData("NO. JC-123456M SUB MAJ MOHAN DEEP")]
+    [InlineData("MOHAN DEEP (123456-H)")]
+    public void AServiceNumberIsNotPartOfTheName(string recorded)
+    {
+        var r = Held((recorded, "UNION OF INDIA"));
+        Assert.Equal(3, r.PartyExactness(0, "Mohan Deep v Union of India".Split(' '), SearchService.NoName));
+        Assert.NotEqual(3, r.PartyExactness(0, "Mohan Kiran v Union of India".Split(' '), SearchService.NoName));
+    }
+
+    [Theory]
+    [InlineData("123456 R MOHAN", "R Mohan v Union of India", true)]                 // an initial, not a letter of the number
+    [InlineData("123456 R MOHAN", "K Mohan v Union of India", false)]
+    [InlineData("K MOHAN 123456-K", "K Mohan v Union of India", true)]
+    [InlineData("OA-1234567 MOHAN DEEP", "Mohan Deep v Union of India", false)]       // a case number is none
+    public void OnlyTheLettersOfTheNumberGo(string recorded, string typed, bool same) =>
+        Assert.Equal(same, Held((recorded, "UNION OF INDIA")).PartyExactness(0, typed.Split(' '), SearchService.NoName) == 3);
+
+    [Theory]
+    [InlineData("Ex Sgt Mohan Deep 123456 v Union of India", "Ex Sgt Mohan Deep   v Union of India")]
+    [InlineData("In 2019 a man of 34 years", "In   a man of 34 years")]
+    [InlineData("14 TH BATTALION", "14 TH BATTALION")]
+    public void TheVersusAndShortNumbersStay(string s, string left) =>
+        Assert.Equal(left.Split(' ', StringSplitOptions.RemoveEmptyEntries), Mimamsa.Core.Legal.LegalIdentifierResolver.WithoutServiceNumber(s).Split(' ', StringSplitOptions.RemoveEmptyEntries));
+
     [Fact] public void ThAfterANumberIsKeptWhole()
     {
         var r = Held(("MOHAN DEEP OF 14 TH BATTALION", "UNION OF INDIA"));
