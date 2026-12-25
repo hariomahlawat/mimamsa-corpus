@@ -70,3 +70,5 @@ Tested from my own copy with its own database, both removed afterwards. The owne
 **What this does not say.** Not a production build, not a legal review. Search quality is that of r3: 51 of 150 critical provisions on the used questions. The memory test V3A-16 is unsolved; the build changes no library while it runs.
 
 **PR 214 at 6be8da3b: agreed.** All four points are done; its 15 tests pass here. The trial itself has not been run on any computer.
+- **PR 214 at fe877b9c and PR 213 at 381c3b24: agreed by reading.** 214: only the version 14 release runtime counts as covered. 213: the measuring program reports an empty comparison instead of stopping; no measured result changes. The sample-size figures for the weakest type were recalculated and agree.
+- **PR 211 merged** at 7cca4e7a, the head agreed here, after the owner's approval as reported by the engineer. Not in r4.

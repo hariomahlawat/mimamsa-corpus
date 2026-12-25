@@ -43,7 +43,7 @@ Measurements are scripts and AI judgement, not legal review.
 4. Who holds the register, release and trust-list keys and the production exclusion list.
 5. Acceptance of the calibration limits, once measured.
 6. Two new groups on the disciplinary task page: civil police and criminal courts; after a summary court-martial. The provisions were read and fit; BNSS 521 and Tribunal Act 15 are asked for in addition. Recommendation: add them.
-7. PR 211: the check of the search data in groups, and whether production checks every group (recommended) or a sample.
+7. How many groups of the search data a production site must repeat: all (recommended) or a sample. (PR 211 itself is decided: approved by the owner on 25 December in the engineer's session, merged at 7cca4e7a.)
 8. Memory test V3A-16: whether a longer test may run. It fails in about one run in five, before tonight's work too, and the cause is unknown. A run with many more library changes would show whether memory levels off or keeps rising. The owner has suspended such runs. Until it is settled: one library change per start.
 9. Lifting the signing hold: last, after the above.
 
