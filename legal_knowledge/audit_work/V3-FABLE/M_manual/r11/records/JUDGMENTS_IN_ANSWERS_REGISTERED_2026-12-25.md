@@ -30,3 +30,21 @@ Presentation only. Judgment passages leave the main list and stand below it in a
 - Mark 4 counts the letters above the block.
 - Mark 6 also: the first line counts law and judgments apart; the passage numbers that are now missing above can be found in the block; in print the block is printed in full under its heading; an answer saved in r6 opens with all its passages.
 **Not part of this trial:** giving the two places back to law. It may help more than the closed block, but it changes answers and needs its own marks.
+
+## Result on b56f81bd (25 December 2026), mark 5 not finished
+**How tested:** the 80 used questions asked of the trial version; then every stored reply, of r6 and of the trial, drawn by the trial's page in a browser and compared passage by passage (text and links).
+**Deviation accepted:** the reply has one new field, `judgments_apart`, which names the passages for the block. Everything else in the reply is as in r6 in 80 of 80.
+
+| Mark | Result |
+| --- | --- |
+| 1 Needed provisions | met: the main list keeps all its law passages, 52 anywhere and 49 in the main list as in r6 |
+| 2 Law passages | met: same text, links and order in 80 of 80 |
+| 3 No judgment lost | met: 142 passages set apart in 74 answers, each drawn once, in the block of its own answer; a government order that is no judgment stays above |
+| 4 Length above the block | met: 4,758 to 3,972 letters, 16.5 % less; no answer longer |
+| 5 Questions naming a case | open: ten questions of the reviewer keep one list without a block; whether they equal r6 is still to be compared |
+| 6 Screen, keyboard, print | met: heading in sight, opens by click, Enter and Space; printed in full and closed again; replies saved in r6 are drawn whole; with judgments only the block is open (tried with a cut reply, no real answer of this kind is known) |
+
+**To be told to the owner:** the block also hides judgments that fit. In the sample of 60 these were 5, in 2 of the answers. The engineer found one more in a question on firing on a crowd (Naga People's Movement, page 44). A question that asks what the courts have held, without a case, gets a closed block.
+**Place:** the block stands below the main list and above the closed block of further provisions.
+
+**Found besides, not part of this trial:** a case named inside a sentence does not bring that case. In four of the ten questions (Prithi Pal Singh Bedi, Ranjit Thakur, Som Datt Datta, S.N. Mukherjee) the judgment is held, but two others are shown. For an officer this weighs more than the place of the block; it gets its own marks.
