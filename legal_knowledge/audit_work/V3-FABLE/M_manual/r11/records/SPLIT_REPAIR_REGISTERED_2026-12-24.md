@@ -84,3 +84,22 @@ By script and by reading; AI judgement, not legal review. Reference: the same li
 **Reading the 28 changed answers.** 25 changed although no passage of a repaired Act came in; the changes are mostly filler for filler. The Procedure Rules came in 8 times, nearly always off the subject (office hours, registration of a clerk, commissions for local inquiry), and one of these pushed Army Rule 22 out of the main list. In question i16 a useless section of the old Code (s.196) came in, and Army Rule 184, on copies of statements, dropped out of the further provisions; it is not in the key.
 
 **Decision.** The rule of the second amendment applies: a document that cannot meet mark 1 stays out and keeps its present units. The Procedure Rules and their Amendment Rules are taken out of A; they return with the transcribed English pages in the next library. A is then served again, and marks 3, 4, 5, 7 and 8 are measured again. Step 2 follows only if they hold, in the composition of the first amendment (15 and 15), because the pension repair is not in A.
+
+## Candidate A again, c21c1d85 (25 December 2026, about 06:15): step 1 PASSED
+The Tribunal's rules are back as they were; the merged release is in it. Same 80 used questions, reference as before.
+
+| Mark | Result |
+| --- | --- |
+| 1 and 2 | met: Code of 1973 534 of 534, Evidence Act 185 of 186, BNS 357 of 358, BSA 170 of 170, Penal Code 510 of 511, right page and words; no second heading. The sample of 100 was read on the first version, whose texts these are |
+| 3 | met: every other provision opens as before. The last regulation of six volumes no longer carries the appendices; that text is still found by search (24 of 24 trials in four volumes) |
+| 4 and 7 | met: critical provisions 51 and 51 anywhere, 48 and 48 in the main list; none lost, none gained |
+| 5 and 8 | met: an old Act in the main list of 3 of 80 answers, marked as repealed; the matching new sections stayed |
+| 6 | met: 15,522 vectors kept byte for byte, 2,552 added |
+| 9 and 10 | as on the first version |
+
+### Step 2: details fixed before any question is written
+- 15 questions (A) on facts before 1 July 2024 that turn on criminal procedure or evidence; 15 (B) on facts after it or on other Army matters, pensions included. Eight officer problems and seven plain questions each. Writers see the printed law only and are not told what is tested.
+- Critical: named by the writer **and** by a second marker who does not see the writer's key.
+- Shown: a passage of the answer (main list or further provisions) contains words of that provision, 60 letters or more in a row, or carries its label. Any held copy of the Act counts, in both versions.
+- Both versions: present build r4 and candidate A, the same questions, once each.
+- Marks as registered: A more than now; B not fewer; in B an old Act in the main list of at most 1 answer in 10; RB1 v1.1 (irrelevant passages at most 2 points more; passages only in the candidate at least as often useful as those only in the present build); no more questions misleading to both readers. Two blind readers.
