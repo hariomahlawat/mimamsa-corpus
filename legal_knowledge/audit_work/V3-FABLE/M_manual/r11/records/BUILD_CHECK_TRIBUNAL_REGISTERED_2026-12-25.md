@@ -20,3 +20,6 @@ Owner, 25 December: "Ensure that every build incorporating this repair also incl
 
 Own run: 16 of 16 of the comparison and the register check; the bundle's file 31 of 35 (the other four need a git checkout, which the copy was not). Pages 23 and 24 of the Procedure Rules have the same text because the scan holds that page twice: seen on the image, right.
 **Agreed to merge once mark 6 is met.** Codex: nothing found at this commit. CI was still running.
+
+## PR 218 at d9808ac8 (25 December 2026)
+Mark 6 met by reading: the bundle's tests run in CI; a test starts the real New-InternalBuild.ps1 and another the real S4, and both need the call. S4 now asks for every library, not only for one with a register. Codex found that the bundle check looked for a path that release media do not have, so that it would have found nothing: repaired, with a test on the path. The reviewer had missed this, because the tests repeated here used the same invented path. **All six marks met. Agreed to merge on green CI.**

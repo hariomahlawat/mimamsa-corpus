@@ -70,3 +70,6 @@ Written by an AI writer from the annexure texts alone: 1946 instructions 3, emer
 - **Annexure questions: 1 of 12, the same one, in both versions.** So the repair took nothing away, and mark 6 is met as a comparison. The officer is served badly by both: the annexures were as good as unreachable before.
 - **The 80 used questions:** this copy answers all 80 exactly as in round 3. So the 11 changed answers and the lost paragraph come from PRs 219 and 220 and the new vectors, not from the serving.
 - **PR 219 was merged as f888bdba** on the reviewer's earlier word ("agreed to merge on green CI"); the later "not yet", after mark 5 failed, crossed it. The merge stays. **Mark 5 stays open: no evaluation build is made from the release branch until the loss is explained and either repaired in general or put before the owner.**
+
+## Annexure record at PR 220, 4b1d883f
+All eight corrections are in, read one by one. The page of an annexure leads back to its provision, and an evaluation build refuses a record that names a page or provision the library does not have. **Agreed to merge on green CI.** Mark 5 stays open; no evaluation build before.
