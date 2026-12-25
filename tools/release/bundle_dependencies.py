@@ -6,7 +6,7 @@ Every .exe, .dll and .pyd below the folder is opened as a file and its import ta
 .zip and .whl files, which Setup unpacks (Python and the importer's packages). What an installer (.exe, .msi) holds is not seen. A name is
   carried    it lies somewhere in the package, not necessarily where the asking program looks; 32 and 64 bit are not told apart;
   windows    it belongs to Windows itself (an API set, or one of the system libraries listed below, present on Windows 10 build 19041);
-  runtime    the Visual C++ runtime, which Setup's prerequisites install; counted as missing unless its installer lies in the package;
+  runtime    the release runtime of Visual C++ 14, which Setup's prerequisites install; counted as missing unless its installer lies in the package;
   MISSING    anything else.
 Exit 1 when a name is missing. Libraries that a program loads by name while it runs are not in these tables: only the trial on the second
 computer shows those.
@@ -24,7 +24,8 @@ dbgeng dbghelp dnsapi dsparse dwmapi dxcore dxgi dwrite esent fwpuclnt gdi32 gdi
 mscms msi msimg32 msvcp_win msvcrt mswsock ncrypt netapi32 netutils normaliz ntdll ntdsapi odbc32 ole32 oleacc oleaut32 pdh powrprof propsys psapi rpcrt4 rstrtmgr samcli
 sechost secur32 setupapi shcore shell32 shlwapi srvcli sspicli synchronization tdh ucrtbase urlmon user32 userenv usp10 uxtheme version vssapi wer wevtapi windowscodecs
 winhttp wininet winmm winspool.drv wintrust wkscli wldap32 wldp ws2_32 wsock32 wtsapi32 xmllite directml""".split())
-RUNTIME = re.compile(r"^(vcruntime|msvcp|concrt|vcomp|vcamp|vccorlib)\d+[a-z0-9_]*$")
+# what the version 14 redistributable installs (as in r1_media_inventory.VC_RUNTIME): no older runtime, no debug one
+RUNTIME = re.compile(r"^(vcruntime140(_1)?|msvcp140(_1|_2|_atomic_wait|_codecvt_ids)?|concrt140|vcomp140)$")
 
 
 PROGRAMS, ARCHIVES = (".exe", ".dll", ".pyd"), (".zip", ".whl")
@@ -88,7 +89,7 @@ def check(root):
                 out["carried"] += 1
             elif RUNTIME.match(stem) and vc:
                 out["runtime"] += 1
-            elif not RUNTIME.match(stem) and (n.startswith(("api-ms-", "ext-ms-")) or stem in WINDOWS):
+            elif n.startswith(("api-ms-", "ext-ms-")) or stem in WINDOWS:
                 out["windows"] += 1
             else:
                 out["missing"].setdefault(n, []).append(shown)

@@ -41,3 +41,13 @@ def test_programs_inside_archives_are_read_too(tmp_path):
     (tmp_path / "damaged.whl").write_bytes(b"PK")
     with pytest.raises(zipfile.BadZipFile):
         m.check(tmp_path)
+
+
+@pytest.mark.parametrize("name, state", [("vcruntime140.dll", "runtime"), ("vcruntime140_1.dll", "runtime"), ("msvcp140_atomic_wait.dll", "runtime"),
+                                         ("msvcp120.dll", "missing"), ("vcruntime140d.dll", "missing"), ("msvcp140d.dll", "missing"), ("msvcrt.dll", "windows")])
+def test_the_installer_covers_only_the_runtime_it_brings(tmp_path, monkeypatch, name, state):
+    (tmp_path / "vc_redist.x64.exe").write_bytes(b"")
+    (tmp_path / "a.dll").write_bytes(b"")
+    monkeypatch.setattr(m, "imports", lambda b: {name})
+    r = m.check(tmp_path)
+    assert bool(r["missing"]) == (state == "missing") and (state == "missing" or r[state])
