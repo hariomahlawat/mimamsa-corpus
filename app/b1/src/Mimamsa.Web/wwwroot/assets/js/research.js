@@ -371,6 +371,7 @@ export function openSelected(mode) {
   if (row) openFromHit(row._hit, mode === "new", mode === "preview");
 }
 function resultsKeys(e) {
+  if (R.mode === "ask") return;   // an answer has links, buttons and closed blocks: Enter and Space belong to them
   if (e.target.closest("input,select,textarea") || e.altKey || e.ctrlKey || e.metaKey) return;
   const k = e.key;
   if (k === "ArrowDown" || (k === "j" && !window.__mimamsaNoSingleKeys)) { e.preventDefault(); moveSelection(1); }
