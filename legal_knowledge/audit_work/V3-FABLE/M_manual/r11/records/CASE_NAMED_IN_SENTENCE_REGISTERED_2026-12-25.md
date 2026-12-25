@@ -18,3 +18,26 @@
 6. The answer to a question naming a held case is not longer than today by more than one passage, and no law passage is lost from its main list.
 **Reported without a mark:** the three questions with one name only; what the program says about a case that is not held.
 **Limits.** 24 questions, one AI reader, not legal review.
+
+## Result, first version (PR 232, a9807c7b), 25 December 2026: not accepted, mark 2 fails
+| Mark | Result |
+| --- | --- |
+| 1. Both parties named: judgment first, at least 19 of 21 | 19 of 21, met at the limit |
+| 2. None of the 14 found by r6 lost | **one lost, failed** |
+| 3. A shown passage bears on the question, at least 15 of 24 | 15 of 24, met at the limit (r6: 7) |
+| 4. Namesakes and the ordinary "v." | the eight answers are the same as in r6, met |
+| 5. The 80, 18 and 48 used questions | same replies, 80, 18 and 48, met |
+| 6. Length and law passages | no law passage lost, none longer by more than one, met |
+
+- **The two misses under mark 1** are cases where another held judgment has the same parties and was taken instead. In the lost one, the recorded name of the judgment begins with a service number; in the other it ends with "ETC.". For the lost one the reply does not say that another judgment has these parties. r6 showed only name lines of the lost judgment, which helped nobody; the mark counts it all the same.
+- **Named by one party only:** 1 of 3 shown, as in r6.
+- **Seen in reading:** in two answers the passage tells of another case discussed in the judgment (a punishment there called too severe; red ink entries of another man). An officer could take it for the outcome of the named case. In five of the 20 found, no passage bears on the question.
+- The reviewer read the passages, knowing which version each came from. AI reading, not legal review.
+
+## Second test (fixed before any new code)
+**Change allowed:** recorded names are compared without service numbers, ranks and endings such as "ETC."; where several held judgments have the parties named, the reply says how many, and at least one passage of each of the first two is shown.
+**Marks:** all six above on the same 24 questions and controls, and on 20 fresh ones, drawn and written by the reviewer after the code is fixed, both parties named, at least 5 of them with parties shared by several held judgments:
+- a. the named judgment is among the judgments shown in at least 18 of 20, and none that r6 shows is lost;
+- b. a shown passage bears on the question in at least 13 of 20;
+- c. the answer is not longer than in r6 by more than one passage, and no law passage is lost.
+Reported without a mark: passages telling of another case.
