@@ -19,6 +19,7 @@ public class NamedCaseTests
     [InlineData("In Vale vs Lark, was notice given?")]
     [InlineData("does vale versus lark help a soldier")]
     [InlineData("What does Ex Sep Vale v Lark & Ors say on notice?")]
+    [InlineData("Discuss Vale v. Lark on notice")] [InlineData("Vale v. Lark: was notice given?")] [InlineData("what was decided in vale v. lark about notice?")]
     [InlineData("What does Hav 14523B Vale v. Lark say on notice?")]
     public void TheJudgmentIsFoundInsideASentence(string q) => Assert.Equal(["syn-j-allow", "syn-j-lookalike"], Found(q));
 
@@ -29,6 +30,8 @@ public class NamedCaseTests
     [InlineData("What is better, discharge v. release on medical grounds?")]        // ordinary words
     [InlineData("What was decided in Vale v. Larkspur about notice?")]              // not held
     [InlineData("What was decided in Mohan Vale v. Lark about notice?")]            // another party with the same surname
+    [InlineData("Mohan Vale v. Lark")] [InlineData("Mohan Vale v. Lark: was notice given?")]   // the same at the start of the question
+    [InlineData("What was decided in mohan vale v. lark?")]                          // and in small letters
     [InlineData("What was decided in Vale v. Lark Kumar about notice?")]
     [InlineData("What was decided in Vale v. Lark of Punjab about notice?")]
     [InlineData("v. Lark")] [InlineData("Vale v.")] [InlineData("What is a warrant?")]
