@@ -47,3 +47,5 @@ Proposal: S, search aids written beforehand by AI readers from each section's te
 **Correction to D.** For procedure and evidence the date of the step does not decide. By the printed savings clauses (section 531(2)(a) and section 170(2) of the new Acts) a matter pending immediately before 1 July 2024 goes on under the old Act, so a step in 2025 in a trial begun in 2023 is under the old Act. The dates can therefore settle it only where everything lies on one side; otherwise both Acts and the clause are named.
 
 **For the owner later:** AI-written search aids in a production library, never shown and never evidence, but able to lead the search wrongly.
+
+**Instruction and packets checked before the first reader starts:** 15 packets, 1,420 sections of the four Acts, hashes right, all 24 needed sections in them. Two changes asked for: a repeal section that also says what happens to pending matters gets sentences; the nine sections cut at 6,000 characters are given in full. After that one version only. Nothing else in the instruction points to a question or a missed section. The starting figures for CL1 are taken at af962fbc as registered, before PR 216.
