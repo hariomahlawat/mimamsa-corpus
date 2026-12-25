@@ -106,6 +106,7 @@ public sealed partial class LegalIdentifierResolver
     {
         "hav", "nk", "lnk", "sep", "spr", "gnr", "sub", "nb", "wo", "jwo", "mwo", "sgt", "cpl", "lac", "sigmn", "cfn", "rfn", "gdsm", "dvr", "swr", "dfr",
         "brig", "gen", "lt", "col", "wg", "gp", "cdr", "sqn", "ldr", "flt", "fg", "offr", "subedar", "lance", "sergeant", "corporal", "brigadier", "sowar", "late", "jc",
+        "sh", "smti", "srimati", "shrimati", "mst", "prof",   // titles, besides the generic ones
         "etc", "retired", "vsm", "avsm", "pvsm", "uysm", "ysm",   // what a cause title prints after a name
     };
     public static bool IsRankWord(string term) => RankWords.Contains(term);

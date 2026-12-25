@@ -115,6 +115,8 @@ public class NamedCaseTests
     [InlineData("SERVICE NO. SS-12345W CAPT. MOHAN DEEP (RETD)")]
     [InlineData("NO. JC-123456M SUB MAJ MOHAN DEEP")]
     [InlineData("MOHAN DEEP (123456-H)")]
+    [InlineData("NO 01234567 A EX HAV SH MOHAN DEEP AND ANOTHER")]
+    [InlineData("SH. MOHAN DEEP")] [InlineData("Smti Mohan Deep")]
     public void AServiceNumberIsNotPartOfTheName(string recorded)
     {
         var r = Held((recorded, "UNION OF INDIA"));
