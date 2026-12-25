@@ -4,7 +4,7 @@
 ## Finding
 - 66 needed provisions are Army Regulations; 25 are shown, 41 are not.
 - Best rank by meaning of the 41 among the regulations, over all searches of a question: first 5, second 5, third 1, **lower 30**.
-- Over 306 searches the first regulation is a needed one 44 times, the second 12, the third 9. A second place would bring a passage nobody named as needed in 294 of 306 searches. That is the flooding the owner has ruled out. **No second place is proposed, and no fresh question set is spent on it.**
+- Over 306 searches the first regulation is a needed one 44 times, the second 12, the third 9. A second place would bring a passage outside the key in 294 of 306 searches (the key names only what both markers called needed). That is the flooding the owner has ruled out. **No second place is proposed, and no fresh question set is spent on it.**
 - The candidate list written by the test program holds only part of the books (Part II of the Pension Regulations and the Finance Act are missing), so the true ranks are somewhat lower.
 
 ## Two faults found on the way
@@ -18,3 +18,6 @@ A1. On the 80: no section outside that part has a place by meaning. A2. No neede
 A and B are built and tested apart. A failure of a mark means that the repair is not adopted; a narrow one goes to the owner.
 **Sentences:** SHA-256 c570fb342b1b3af0 (first 16). Written by the reviewer by hand, who knows the two faults; one person's idea of how officers speak, and AI. They count as used after one run with r5 and one with the final code.
 **Limits:** the finding comes from used questions and says nothing about how often this happens to officers. The 30 regulations ranked lower are the larger problem; neither repair touches it.
+
+## Starting value of the sentences with r5 (run once, after the marks were pushed)
+48 asked, 48 with a pack. Army or open: 22 of 24 read as Army, 2 as Navy. Navy: 11 of 12 recognised. Air Force: 7 of 12 recognised, 4 read as Army, 1 as Navy. So B1 needs at least 23 of 24 (now 22) and B2 at least 16 of 24 (now 18). The engineer gets these numbers, not the sentences.
