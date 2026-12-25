@@ -235,22 +235,21 @@ public static partial class ProvisionSegmenter
 
     /// The first English page of a document that opens in another language (a Gazette prints the Hindi text first), or null. A scanner turns Hindi
     /// into Latin letters and numbers that look like rules, and the rules printed in English were then passed over. The pages stay in the document.
-    public static int? EnglishFrom(DocumentRecord d)
+    public static int? EnglishFrom(DocumentRecord d) => Opening(d)?.English;
+    /// The same page when what stands before it is Hindi read as Latin letters: a statute's pages, hardly a Devanagari sign on them.
+    public static int? EnglishAfterMisreadHindi(DocumentRecord d) => d.IsStatute && Opening(d) is { Script: false } o ? o.English : null;
+    /// Few small words alone do not make a page Hindi: a contents list or tersely worded rules have few too. The opening pages must hold Hindi in its
+    /// own script, or long words of which fewer than one in four are found again in the English text (a contents list returns in the headings).
+    static (int English, bool Script)? Opening(DocumentRecord d)
     {
         var pages = d.Pages.Values.OrderBy(p => p.Page).ToList(); int i = 0;
         while (i < pages.Count && Small(pages[i].Text) is { Words: >= 20, Share: < 0.10 }) i++;
-        return i > 0 && i < pages.Count && Small(pages[i].Text) is { Words: >= 20, Share: >= 0.15 } ? pages[i].Page : null;
-    }
-    /// The same page when what stands before it is Hindi read as Latin letters: a statute's pages, hardly a Devanagari sign on them, and few of
-    /// their words found again in the English text. A contents list in English has few small words too, but its words come back in the headings.
-    public static int? EnglishAfterMisreadHindi(DocumentRecord d)
-    {
-        if (!d.IsStatute || EnglishFrom(d) is not { } first) return null;
-        var before = string.Join('\n', d.Pages.Values.Where(x => x.Page < first).Select(x => x.Text));
-        if (before.Count(c => c is >= '\u0900' and <= '\u097F') * 10 >= before.Count(char.IsLetter)) return null;
-        var english = d.Pages.Values.Where(x => x.Page >= first).SelectMany(x => LongWords(x.Text)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        if (i == 0 || i == pages.Count || Small(pages[i].Text) is not { Words: >= 20, Share: >= 0.15 }) return null;
+        var before = string.Join('\n', pages.Take(i).Select(p => p.Text));
+        if (before.Count(c => c is >= '\u0900' and <= '\u097F') * 10 >= before.Count(char.IsLetter)) return (pages[i].Page, true);
+        var english = pages.Skip(i).SelectMany(p => LongWords(p.Text)).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var words = LongWords(before).ToList();
-        return words.Count(english.Contains) * 4 < words.Count ? first : null;
+        return words.Count(english.Contains) * 4 < words.Count ? (pages[i].Page, false) : null;
     }
     static IEnumerable<string> LongWords(string text) => Regex.Matches(text, @"\p{L}{4,}").Select(m => m.Value);
     static (int Words, double Share) Small(string text)
@@ -303,7 +302,8 @@ public static partial class ProvisionSegmenter
         cands = cands.OrderBy(c => c.Pos).ToList();
         var letter = LetterRules(text, d.DocType);
         if (letter is { } lr) cands = cands.Where(c => c.Pos >= lr.From && c.Pos < lr.To).ToList();
-        if (EnglishFrom(d) is { } english) cands = cands.Where(c => c.Pos >= offsets[numbers.IndexOf(english)]).ToList();
+        if (EnglishFrom(d) is { } english && cands.Where(c => c.Pos >= offsets[numbers.IndexOf(english)]).ToList() is var own && own.Any(c => c.Num == 1))
+            cands = own;   // both languages carry the same numbers: an English part that does not begin at 1 continues the pages before it
         bool Omission(Cand c) => c.NextOnly && c.Head.StartsWith('[') || c.Head.StartsWith('[') && Regex.IsMatch(c.Head, @"\]\s*(Omitted|Rep\.)") || c.Head.Contains("Omitted by", StringComparison.Ordinal)
                                  || Regex.IsMatch(c.Head, @"^\[?(Omitted|Cancelled|Deleted)\b", RegexOptions.IgnoreCase);
         bool dash = cands.Count(c => DashAt(text, c.Pos, Math.Min(400, text.Length - c.Pos), wide) >= 0) >= 10 && d.DocType == "act";

@@ -38,9 +38,17 @@ public class BilingualDocumentTests
             + "3. Filing procedure.\u2014A petition shall be filed in the registry.\n\n4. Inspection charges.\u2014Records may be inspected on payment.\n";
         const string contents = "Sample Rules\n1. Short title\n2. Office hours\n3. Filing procedure\n4. Inspection charges\nSample Rules\nShort title\nOffice hours\nFiling procedure\nInspection charges\nRegistry petition records\n";
         var d = Doc(contents, body);
-        Assert.Equal(2, ProvisionSegmenter.EnglishFrom(d));
+        Assert.Null(ProvisionSegmenter.EnglishFrom(d));
         Assert.Null(ProvisionSegmenter.EnglishAfterMisreadHindi(d));
         Assert.Equal(["1", "2", "3", "4"], ProvisionSegmenter.Segment(d).Provisions.Select(p => p.Number));
+    }
+
+    [Fact] public void TerselyWordedRulesBeforeOrdinaryEnglishAreKept()
+    {
+        var d = Doc("1. Short title.\u2014Sample Recruitment Rules, 2020.\n\n2. Application.\u2014Permanent employees, temporary employees, probationers, apprentices.\n\n"
+            + "3. Definitions.\u2014Employee means permanent employee; department means personnel department; director means personnel director.\n",
+            "4. Leave.\u2014Leave is given by the head of the office on a request that is made in writing to him.\n\n5. Pay.\u2014Pay is given at the end of the month in which it is earned.\n");
+        Assert.Equal(["1", "2", "3", "4", "5"], ProvisionSegmenter.Segment(d).Provisions.Select(p => p.Number));
     }
 
     [Fact] public void OtherDocumentsAreReadFromTheirFirstPage()
