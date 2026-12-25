@@ -32,8 +32,9 @@ nobody, from the offline media only. **Never run it on a development machine.**
 | An empty removable drive for the media, another for the evidence | To be provided with the computer | 12 January |
 
 **Checked here, before the day.** `tools/release/bundle_dependencies.py <package>` reads every program in the package, installs nothing and
-names any native library that neither the package nor Windows has. RC-3, 25 December: 41 programs and libraries, none missing. Repeat it for the
-R1.1 package. It does not look inside the PostgreSQL installer, nor at libraries loaded by name at run time.
+names any native library that neither the package nor Windows has. RC-3, 25 December: 75 programs and libraries, 34 of them inside Python's archive and the packages, none missing. Repeat it for the
+R1.1 package. It does not look inside the PostgreSQL installer, nor at libraries loaded by name at run time. A name counts as carried wherever it lies in the package, even
+where the asking program would not look, and 32 and 64 bit are not told apart. Only the trial shows those.
 
 **Which package.** R1.1 if it is ready by 8 January, because that is what a pilot would run. Otherwise RC-3: it tests the installer,
 backup and restore, but the installation test must then be repeated for R1.1 before a pilot.
@@ -71,14 +72,14 @@ The run takes about 1–2 hours, mostly the corpus load and the restore.
 | H | Host facts | Build 19041 or later. The VC++ v14 x64 runtime, .NET and ASP.NET Core runtimes and the bundle id are recorded in `host.json`. |
 | V | Bundle verification | `Bundle verified`, with the expected bundle id. |
 | P | Prerequisites | `InstallPrerequisites` exits 0. Its report shows the runtimes and PostgreSQL 18. |
-| K | Installation sheet | With `-InstallSheet`: Setup refuses a sheet that names another bundle and one that names another exclusion trust list, and installs nothing. Without a sheet: NOT_RUN (RC-3 has none; an R1.1 package needs it). |
+| K | Installation sheet | With `-InstallSheet`: Setup refuses a sheet that names another bundle and one that names another exclusion trust list, each for exactly that reason, and installs nothing. Without a sheet: NOT_RUN (RC-3 has none; an R1.1 package needs it). |
 | I | Install | Exits 0. The services `MimamsaWeb` and `MimamsaActivation` exist. |
 | A | Service identities, ACLs, firewall | The bundle's `Test-MimamsaDevInstall.ps1` passes: virtual accounts, the ACL probe matrix, the single inbound rule, and reinstall and uninstall both keeping data. Services are then restored. |
 | F | Filled-volume preflight | The bundle's `Test-FilledVolumePreflight.ps1` refuses on a filled 128 MB VHDX and accepts once space is freed. |
 | L | Corpus load | `LoadCorpus -ExclusionMedia` exits 0: signature, hashes and register pin checked, exclusion channel latched. |
 | C | First Admin | Account created. |
 | S | Service, health, restart | `/health` returns 200 before and after a service restart. The web working set is recorded. |
-| N | No network use | Watched for a minute, the Mimamsa processes hold no connection beyond this computer. |
+| N | No network use | The script asks for the account of phase C, signs in, and for a minute searches, opens a page and puts a question. All that time the Mimamsa processes and PostgreSQL hold no connection beyond this computer. **Not seen:** a name lookup, which a Windows service makes for the program; and a connection shorter than about a third of a second. |
 | B | Backup | `Backup` and `VerifyBackup` exit 0. The key is copied to `C:\MimamsaDQ1Key`, never to the evidence. |
 | R | Rollback | RC-3: **EXPECTED_REFUSAL** (`GENERATION_CHANGE_UNAVAILABLE`, register 5.6). A bundle carrying 5.6 must PASS. |
 | X | Restore (`-IncludeRestore`) | Uninstall, data root deleted, Install, `Restore -BackupKey` exits 0, `/health` 200. |

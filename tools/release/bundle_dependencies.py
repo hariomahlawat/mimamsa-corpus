@@ -4,7 +4,7 @@
 
 Every .exe, .dll and .pyd below the folder is opened as a file and its import tables are read, delay-loaded ones too. So are those inside
 .zip and .whl files, which Setup unpacks (Python and the importer's packages). What an installer (.exe, .msi) holds is not seen. A name is
-  carried    it lies in the package;
+  carried    it lies somewhere in the package, not necessarily where the asking program looks; 32 and 64 bit are not told apart;
   windows    it belongs to Windows itself (an API set, or one of the system libraries listed below, present on Windows 10 build 19041);
   runtime    the Visual C++ runtime, which Setup's prerequisites install; counted as missing unless its installer lies in the package;
   MISSING    anything else.
