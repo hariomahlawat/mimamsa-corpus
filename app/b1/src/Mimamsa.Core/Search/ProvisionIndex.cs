@@ -305,6 +305,9 @@ public sealed partial class ProvisionIndex
     // "Regulation 8 of Part-1 of these Regulations": another part of the same work
     [GeneratedRegex(@"^\s*,?\s*(?:of|under|in)\s+(?<part>Part[\s\-\u2013]*(?:[IVX]+|\d)\b)\s*,?\s*of\s+these\s+(?:Rules|Regulations)\b")]
     private static partial Regex RefOtherPart();
+    // "Regulation 86 or Regulation 92 of ...": nothing but the joining word between two references
+    [GeneratedRegex(@"^\s*(?:,|,?\s*(?:or|and)\b)\s*$")] private static partial Regex RefJoined();
+    [GeneratedRegex(@"^\s*above\b")] private static partial Regex RefAbove();
     [GeneratedRegex(@"\bPart[\s\-\u2013]*(?<n>[IVX]+|\d)\b", RegexOptions.IgnoreCase)] private static partial Regex PartNumber();
     static string RomanPart(string s) => PartNumber().Replace(s, m => "Part " + m.Groups["n"].Value switch { "1" => "I", "2" => "II", "3" => "III", "4" => "IV", var n => n });
     [GeneratedRegex(@"(?<a>\d{1,3})-?(?<s>[A-Z]{0,2})(?:\s*\(\w{1,5}\))*(?:\s*to\s*(?<b>\d{1,3})(?![\dA-Z]))?")]
@@ -332,8 +335,10 @@ public sealed partial class ProvisionIndex
             found.Add((m.Index, m.Index + m.Length, w, m.Groups["list"].Value, m.Value));
         }
         foreach (Match m in RefAbbr().Matches(body)) found.Add((m.Index, m.Index + m.Length, m.Groups["abbr"].Value, m.Groups["list"].Value, m.Value));
+        var spans = new List<(int Pos, int End)>();
         foreach (var (pos, end, word, list, printed) in found.OrderBy(f => f.pos))
         {
+            spans.Add((pos, end));
             var tail = RefTail().Match(body[end..Math.Min(body.Length, end + 120)]);
             var book = RefBook().Match(body[end..Math.Min(body.Length, end + 160)]);
             var part = RefOtherPart().Match(body[end..Math.Min(body.Length, end + 160)]);
@@ -351,6 +356,16 @@ public sealed partial class ProvisionIndex
             res.Add(new PrintedReference(word, nums.Distinct().ToList(), tail.Success ? Regex.Replace(tail.Groups["name"].Value, @"\s+", " ") : null,
                 Regex.Replace(printed, @"\s+", " ").Trim()) { Book = part.Success ? part.Groups["part"].Value : book.Success ? Regex.Replace(book.Groups["name"].Value, @"\s+", " ") : null, Part = part.Success || book.Groups["part"].Success, SameWork = part.Success });
         }
+        // numbers joined with the word repeated share the book printed after the last of them
+        for (int i = res.Count - 2; i >= 0; i--)
+            if (res[i].Book is null && res[i].Instrument is null && res[i + 1].Book is not null && res[i].Word == res[i + 1].Word
+                && spans[i + 1].Pos >= spans[i].End && RefJoined().IsMatch(body[spans[i].End..spans[i + 1].Pos]))
+                res[i] = res[i] with { Book = res[i + 1].Book, Part = res[i + 1].Part, SameWork = res[i + 1].SameWork };
+        // "Regulation 66 above": the book that number was given earlier in the same provision
+        for (int i = 1; i < res.Count; i++)
+            if (res[i].Book is null && res[i].Instrument is null && res[i].Numbers.Count == 1 && RefAbove().IsMatch(body[spans[i].End..Math.Min(body.Length, spans[i].End + 20)])
+                && res.Take(i).LastOrDefault(e => e.Word == res[i].Word && e.Numbers.Contains(res[i].Numbers[0])) is { Book: not null } named)
+                res[i] = res[i] with { Book = named.Book, Part = named.Part, SameWork = named.SameWork };
         return res;
     }
 

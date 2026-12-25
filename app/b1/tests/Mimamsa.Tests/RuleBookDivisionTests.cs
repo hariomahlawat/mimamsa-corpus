@@ -74,6 +74,18 @@ public class RuleBookDivisionTests
         Assert.Same(forSearch, new Mimamsa.Core.Search.SearchService(ix, _ => false) { AgentProvisions = forSearch }.PageProvisions);
     }
 
+    [Theory]
+    [InlineData("under Regulation 6 or Regulation 9 of Lamp Regulations for the Army, Part-I (2008)", "Lamp Regulations for the Army, Part-I,Lamp Regulations for the Army, Part-I")]
+    [InlineData("under sections 4, 6 or section 7 of the Lamp Act, 1950", "Lamp Act,Lamp Act")]
+    [InlineData("under section 4 or under section 7 of the Lamp Act, 1950", "-,Lamp Act")]           // may mean its own section 4
+    [InlineData("under section 4 of the Oil Act or section 7 of the Lamp Act", "Oil Act,Lamp Act")]
+    [InlineData("under regulation 4 or section 7 of the Lamp Act", "-,Lamp Act")]
+    [InlineData("Regulation 6 of the Lamp Regulations; as defined in Regulation 6 above", "Lamp Regulations,Lamp Regulations")]
+    [InlineData("Regulation 6 of the Lamp Regulations; as defined in Regulation 7 above", "Lamp Regulations,-")]
+    [InlineData("Regulation 6 of the Lamp Regulations; as defined in Regulation 6", "Lamp Regulations,-")]
+    public void JoinedAndRepeatedReferencesShareTheirBook(string text, string books) =>
+        Assert.Equal(books, string.Join(",", Mimamsa.Core.Search.ProvisionIndex.ParseReferences(text).Select(r => r.Book ?? "-")));
+
     /// A reference goes to the book printed after its number, whether or not "the" stands before the name.
     [Theory]
     [InlineData("under Regulation 7 of Lamp Regulations for the Army, Part-I (2008), the clerk", "Lamp Regulations for the Army, Part-I", true, false)]
