@@ -119,3 +119,24 @@ The gains are section 105 of the Evidence Act and paragraph 520 of the Regulatio
 **What the figures mean.** 18 of the 33 in part A stand in the two repealed Acts; the candidate shows 1 of the 18, as passage or as link. Dividing the Acts makes them open by number; it does not make the search choose them. The other 15 of part A stand in the Army Act, the Army Rules and the Regulations: 3 shown by both versions. So the division is necessary for old cases and nowhere near sufficient.
 
 Limits: one run each; 12 of 30 answers changed; the four pension questions flagged by a marker rest on Rules of 2008 where later Rules may govern (same key for both versions).
+
+### Step 2, blind reading: all marks met; candidate A PASSED
+Four AI readers, two per answer, none seeing a question twice; the 12 changed answers, 118 passages per version. The readers agree on 98% of the passages.
+
+| Mark | r4 | Candidate A | |
+| --- | --- | --- | --- |
+| Irrelevant passages (at most 2 points more) | 84.7% | 81.4% | met |
+| Passages in one version only that bear on the question | 0 of 15 | 4 of 15, 2 of them direct | met |
+| Questions misleading to both readers | 2 | 1 | met |
+
+- The misleading count does **not** show an improvement: the passage in question (o4) stands in both answers, and one reader judged it differently the second time.
+- The two direct passages are the two gained provisions. Section 123 of the old Code, shown for o15, is of no use there; the section that matters (167) is missing.
+- **More than four in five passages in these 12 answers were judged of no use, in both versions.** The share holds for changed answers only, not for all 30, and strict reading was asked for. It is still the larger problem.
+
+**Status:** accepted as a development candidate. Not adopted. Before adoption: a pull request with fresh Codex review and green checks; a rule for checking its 2,552 added vectors on a site (they were made one at a time, the evaluated ones in groups of 16; the check of PR 211 covers the groups); and the owner's word, since the search data would grow.
+
+### What should follow, as a separate change with its own marks
+The search should consider the Act in force on the date of the facts. General requirement, no phrase lists and no mapping built from these questions:
+1. When the question gives dates that all lie before 1 July 2024 and criminal procedure or evidence is in issue, the old Act takes part on equal terms with the new one; when they lie after it, as today; when there is no date or both, both with the note on savings.
+2. The passage says which date led to the choice. The date rule is a search aid, not a ruling on which law applies.
+3. The 30 questions are used from now on: development only. The judgement needs a fresh set.
