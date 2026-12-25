@@ -29,3 +29,28 @@ The engineer reports that 17 pension letters of the Ministry also change: their 
 - 5,168 documents on both sides. The text differs in 20: three Tribunal instruments and 17 letters. A further 220 differ only in the note on how the text was made.
 - **Mark 7 is met in the records:** 28 of 28 fields hold the approved value. Two consequences also changed: the note on who set each field ("read by AI"), and the empty judgment fields of Pension Regulations Part I, which are gone.
 - The letters carry the transcription that Astra is checking (all 79 pages), so a result can be used at once. Their quoting permission is unchanged: not quotable.
+
+## Result of step 1 (25 December 2026; scripts and AI judgement, not legal review)
+Library 18h-20261225-e026afa8 with r4's code and a register that differs from r4's only in 23 page notices. Same 80 used questions; a pack on every answer. **NOT PASSED: mark 1 fails for two of the three Tribunal instruments.** All other marks are met.
+
+| Mark | Result |
+| --- | --- |
+| 1 open by number | **not met.** Procedure Rules 2008: 4 of 34 open in English (31 to 34); 14 open as unreadable Hindi, 16 do not open. Amendment Rules 2011: rule 1 opens as unreadable Hindi, rules 2 and 3 in English. Investigation Rules 2008: all 10 open in English, heading as printed |
+| 2 clean units | **not met.** Rule 30 of the Procedure Rules holds 40,362 characters, nearly all the English rules among them; the last rules run on into forms and into the Hindi text |
+| 3 others unchanged | met: every other baseline provision as on candidate A. The old Acts' sections are refused with a pointer to the right page, as r4's code does |
+| 4 and 5 critical | met: 51 and 51 anywhere, none lost, none gained. Main list 48 → 47: rule 22 of the Army Rules moves to the further provisions (i11) |
+| 6 vectors | met: 15,522 kept byte for byte, 56 added (own program) |
+| 7 the 28 corrections | met, in the records |
+| 8 both languages | met: all 56 pages of the three instruments open; the 30 transcribed pages are served word for word with the notice |
+
+**Transcription, own sample:** 6 of the 30 pages drawn by lot and read against the image: no wrong, missing or added word; printing errors kept. Self-audit by AI, not a human check.
+
+**Why it fails.** The English text is now there and can be searched and read. The divider still starts with the first rule 1 it meets, which stands in the unreadable Hindi half, and does not start again at the English rule 1. By the registered rule the instruments keep their present units, so the correction does not yet reach an officer who asks for a rule by number. Needed, for every bilingual instrument and not for this one alone: divide the language parts separately and prefer the readable one.
+
+**Counted:** 16 of 80 answers change, 15 of them listed by passage, all through the Tribunal pages or a shift caused by them; none through a letter or a catalogue correction as a shown passage. Rule 10 of the Investigation Rules (reports on charges against *Members of the Tribunal*) stands in the main list of 9 answers, 6 before, once in first place. It has no use for these questions. The better the text, the more often a rule about other persons is chosen.
+
+**Also seen:** the reader states "reliable, no Devanagari text" for the Amendment Rules although page 1 is Hindi read into Latin letters. The label looks at the script, not at whether the words can be read.
+
+**Quoting the 30 pages:** right in the trial library, with the notice. For production they belong to the question whether an independent AI check is enough.
+
+**Consequence:** not proposed for the next library as it stands. The 28 corrections and the letters are not at fault and can be taken forward with the repaired division.
