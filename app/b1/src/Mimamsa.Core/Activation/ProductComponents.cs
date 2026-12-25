@@ -210,7 +210,7 @@ public static class ProductComponents
         if (spot is null) { ev.NotRun(VectorPackVerifier.Spot, GraphVerifier.NotRunInProduction); return ev; }
         EmbeddingBatches? batches = null;
         if (comp["files"]!.AsArray().Any(f => (string?)f!["path"] == MeaningBatchesPath))
-            try { batches = EmbeddingBatches.Parse(File.ReadAllBytes(Local(gdir, MeaningBatchesPath)), prm.ModelSha256, prm.MaxTokens, texts, units.Units.Select(u => u.DocId).ToHashSet(StringComparer.Ordinal)); }
+            try { batches = EmbeddingBatches.Parse(File.ReadAllBytes(Local(gdir, MeaningBatchesPath)), prm.ModelSha256, prm.MaxTokens, texts, units.Units.Select(u => u.DocId).Concat(units.ReadInstead.Keys).ToHashSet(StringComparer.Ordinal)); }
             catch (FormatException e) { ev.Fail(VectorPackVerifier.Spot, e.Message); return ev; }
         VectorPackVerifier.SpotCheck(ev, file, texts, prm.MaxTokens, embedder, spot, releaseId,
                                      batches is null ? "provision text (one query-sized embed each)" : "provision text (its whole recorded group embedded again)", batches);

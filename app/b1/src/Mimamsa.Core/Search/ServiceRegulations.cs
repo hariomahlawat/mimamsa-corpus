@@ -21,6 +21,8 @@ public static partial class ServiceRegulations
     [GeneratedRegex(@"^[\s\d.,\-–]+$")] private static partial Regex OnlyNumbers();
     [GeneratedRegex(@"^\s*\[?\s*(?<n>\d{1,4})\s*(?<s>[A-Z](?![A-Za-z]))?\s*(?<dot>\.?)\s*(?=\S)(?<r>.*)$")] private static partial Regex StartLine();
     [GeneratedRegex(@"^\s*(?:CHAPTER|SECTION|APPENDIX|PART)\b|^[^a-z]{6,}$")] private static partial Regex TitleLine();
+    /// The line that opens the matter printed after the last paragraph.
+    [GeneratedRegex(@"^\W{0,3}(?:APPENDI(?:X|CES)|SCHEDULE\s+[IVX\d]+)\b[^a-z(]*(?:\(.*)?$")] private static partial Regex AfterMatter();
     [GeneratedRegex(@"^(?<lead>\s*(?:\d{1,4}\s*\.\s*)+)\d{1,4}\s*\..*$")] private static partial Regex RunTogether();
     [GeneratedRegex(@"\(?The following Para", RegexOptions.IgnoreCase)] private static partial Regex Above();
     [GeneratedRegex(@"\b(?:draft|proposed)\s+amendments?\b", RegexOptions.IgnoreCase)] private static partial Regex Draft();
@@ -114,7 +116,8 @@ public static partial class ServiceRegulations
         {
             int i = run[o].Line, end = o + 1 < run.Count ? run[o + 1].Line : lines.Count;
             // a note printed just above a paragraph belongs to that paragraph, not the one before it
-            if (o + 1 < run.Count) for (int k = Math.Max(i + 1, end - 8); k < end; k++) if (Above().IsMatch(lines[k].Text)) { end = k; break; }
+            if (o + 1 < run.Count) { for (int k = Math.Max(i + 1, end - 8); k < end; k++) if (Above().IsMatch(lines[k].Text)) { end = k; break; } }
+            else if (Enumerable.Range(i + 1, end - i - 1).FirstOrDefault(q => AfterMatter().IsMatch(lines[q].Text)) is > 0 and var after) end = after;      // the last paragraph is not the appendices
             int above = Math.Max(prevEnd, i - 8);
             prevEnd = end;
             while (end > i + 1 && (lines[end - 1].Text.Trim().Length == 0 || OnlyNumbers().IsMatch(lines[end - 1].Text) || Viewer().IsMatch(lines[end - 1].Text))) end--;

@@ -1,0 +1,37 @@
+using Mimamsa.Core.Generation;
+using Mimamsa.Core.Search;
+using Xunit;
+
+namespace Mimamsa.Tests;
+
+/// A Gazette that prints the Hindi text first, read by a scanner as Latin letters. All texts are made up.
+public class BilingualDocumentTests
+{
+    static DocumentRecord Doc(params string[] pages)
+    {
+        var d = new DocumentRecord { DocId = "rules-x", DocType = "rules", Title = "X Rules, 2020", Language = "en", CopySha = new string('0', 64), Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        for (int i = 0; i < pages.Length; i++) d.Pages[i + 1] = new PageText(i + 1, pages[i], "pdf_text", false, null);
+        return d;
+    }
+    const string Mangled = "1.\nT mEmfE afm Surems sftrew Rgr wAn kErt fEr sTn bRw gnT hYh pLm vRd sKj dFg.\n\n2.\nIV Gfee Rifte sl YA hTr mNb vCx zLk jHg fDs aPo iUy tRe wQa sDf gHj kLz xCv.\n\n3.\nMW FERR IR nTr.\n";
+    const string English = "1. Short title.\u2014These rules may be called the X Rules and shall come into force on the date of publication.\n\n2. Office hours.\u2014The office is open on any working day from ten to four.\n\n3. Fees.\u2014A fee is paid in cash.\n";
+
+    [Fact] public void TheEnglishTextIsSeparatedAndNotTheMangledOne()
+    {
+        var d = Doc(Mangled, Mangled, English); var s = ProvisionSegmenter.Segment(d, true); Assert.NotEqual(3, ProvisionSegmenter.Segment(d).Provisions[0].StartPage);
+        Assert.Equal(3, ProvisionSegmenter.EnglishFrom(d));
+        Assert.Equal(["1", "2", "3"], s.Provisions.Select(p => p.Number)); Assert.All(s.Provisions, p => Assert.Equal(3, p.StartPage));
+        Assert.Equal([1, 2, 3], s.PageNumbers); Assert.StartsWith(Mangled, s.Text);      // the first pages stay in the document
+    }
+    [Fact] public void RealHindiPagesBeforeTheEnglishTextArePassedOver() =>
+        Assert.Equal(2, ProvisionSegmenter.EnglishFrom(Doc(string.Concat(Enumerable.Repeat("\u0928\u093f\u092f\u092e \u0915\u093e \u0928\u093e\u092e ", 30)), English)));
+
+    [Fact] public void OtherDocumentsAreReadFromTheirFirstPage()
+    {
+        Assert.Null(ProvisionSegmenter.EnglishFrom(Doc(English, English)));
+        Assert.Null(ProvisionSegmenter.EnglishFrom(Doc(English, Mangled)));      // an English text with a Hindi annexure
+        Assert.Null(ProvisionSegmenter.EnglishFrom(Doc(Mangled, Mangled)));      // nothing to prefer
+        Assert.Null(ProvisionSegmenter.EnglishFrom(Doc("X RULES\n2020\n", English)));      // a title page
+        Assert.Null(ProvisionSegmenter.EnglishFrom(Doc(string.Join('\n', Enumerable.Range(1, 40).Select(i => i + ". Lathe Operator")), Mangled)));
+    }
+}

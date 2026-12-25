@@ -14,6 +14,10 @@ public static class LawStatus
 {
     /// `seen`: whether the caller may see a document (null: every document). A document the caller may not see is never named,
     /// quoted or dated: the warning stays, in general words, so a repealed code never looks current because of a withdrawal.
+    /// A consolidated copy shows the law as amended up to some date; none of the held ones is checked for which.
+    static string DateOfCopy(string docId) => docId.EndsWith("-consolidated", StringComparison.Ordinal)
+        ? "This is a consolidated copy: the date up to which it shows the amendments is not verified. " : "";
+
     public static LawStatusLabel? For(string docId, StatuteRelations rel, IReadOnlyDictionary<string, DocumentRecord> docs, Func<string, bool>? seen = null)
     {
         bool Ok(RelationEvidence? e) => e is null || seen is null || seen(e.DocId);
@@ -23,7 +27,7 @@ public static class LawStatus
             if (!Ok(rep.Evidence))
                 return new LawStatusLabel("repealed", "Repealed code", "This code is recorded here as repealed. It can still matter for events before the repeal took effect: check the date of the act and the current law.", null, null);
             var sav = ns.FirstOrDefault(n => n.Kind == "savings_transitional" && Ok(n.Evidence));
-            return new LawStatusLabel("repealed", "Repealed code", rep.Title + ". " + (sav is null
+            return new LawStatusLabel("repealed", "Repealed code", rep.Title + ". " + DateOfCopy(docId) + (sav is null
                 ? "It can still matter for events before the repeal took effect: check the date of the act."
                 : "It can still apply to earlier acts and pending proceedings under the savings provisions: check the date of the act."),
                 rep.Evidence, sav?.Evidence);
