@@ -70,3 +70,14 @@ By the strict letter, marks 2 and 3 as first written would fail where a part was
 - Of the 48 sentences: Army or open 24 of 24 led by Army law; Navy and Air Force without a name now mostly led by Army law, as the owner accepted.
 - **Mark 3, completed:** 18 questions that name a service, r5 against 2565b155: 10 the same, 8 changed (4 Navy, 4 Air Force, none for the Army). In seven, every passage that leaves is Army law; it was there because a part of the question had been read for itself. In one only the order changes. **Met as read before the run**; by the first wording ("answered as before") it would not be met. Not everything that comes in fits: a page on the uniform for a break-in, unlawful detention of pay for an arrest.
 So for 2565b155: marks 2, 3 and 4 met as read, mark 1 failed on length.
+
+## Both repairs together (bf3812da, PR 226 with repair A merged in)
+| On the 80 used questions | r5 | A alone | words only alone | both |
+| --- | --- | --- | --- | --- |
+| Needed provisions, anywhere / main list | 50 / 47 | 50 / 47 | 52 / 49 | 52 / 49 |
+| Main list, letters on average | 4,720 | 4,691 | 4,786 | 4,758 |
+| Main list, passages | 669 | 663 | 674 | 668 |
+| Passages of the Finance Act | 9 | 3 | 8 | 2 |
+| Passages of Navy law or the Air Force Act | 20 | 20 | 2 | 2 |
+
+None lost in any version. 20 answers differ from r5, and in all 80 the result is exactly the sum of the two changes. The 18 questions naming a service and the 48 sentences are answered as by 2565b155. **Length is still above the mark; it stays failed and goes to the owner (PD-SVC-02).**
