@@ -69,9 +69,12 @@ public class HeldPartTests
         else Assert.True(h.Division is null && h.Provisions.Count == 0);
     }
 
-    [Fact] public void AProvisionOutsideThePartTakesNoPlaceByMeaning()
+    [Fact] public void OnlyWhatLeadsByMeaningAloneIsLeftOut()
     {
-        ProvisionUnit u = new("d#s1", 0, "d", "D", "section", "1", "H", false, 1, 0, [0], false);
-        Assert.True(SearchService.MayLead(u, _ => false)); Assert.False(SearchService.MayLead(u with { OutsideHeldPart = true }, _ => false));
+        static ProvisionUnit U(string n, bool outside = false) => new("d#s" + n, 0, "d", "D", "section", n, "H", false, 1, 0, [0], false) { OutsideHeldPart = outside };
+        ProvisionUnit[] meant = [U("1"), U("2", true), U("3", true)];
+        Assert.Equal(["2", "3"], SearchService.OutsidePart(meant, [], 4).Select(u => u.Number));
+        Assert.Equal(["2"], SearchService.OutsidePart(meant, [U("9"), U("3", true)], 2).Select(u => u.Number));       // the words of the search found it too
+        Assert.Equal(["2", "3"], SearchService.OutsidePart(meant, [U("9"), U("3", true)], 1).Select(u => u.Number));  // but not among its first results
     }
 }

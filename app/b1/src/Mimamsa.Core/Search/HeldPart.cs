@@ -5,7 +5,7 @@ namespace Mimamsa.Core.Search;
 
 /// An Act that is held for one part only: the library records it under another Act, and its title has another subject (a Finance Act
 /// held because one of its Parts amends the Act on the Tribunal). Only the provisions of the printed Part or Chapter that names the
-/// other Act may take a place in an answer by nearness in meaning. The Act stays open to words, to numbers and to reading as a whole.
+/// other Act are shown in an answer for their nearness in meaning. The Act stays open to words, to numbers and to reading as a whole.
 /// Division: the heading as printed, or null when the printed divisions could not be read or none of them names the other Act; then
 /// nothing is left out, and the build reports it. Provisions: indexes into the segmented document.
 public sealed partial record HeldPart(string DocId, string ParentId, string? Division, IReadOnlySet<int> Provisions)

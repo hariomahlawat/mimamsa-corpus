@@ -135,6 +135,8 @@ public sealed record AgentOptions
     /// DocService) carries a note built from its title: "It is from <title>, whose title names the <Navy|Air Force>."
     /// Note only; nothing moves. Needs QuestionService and DocService.
     public bool ServiceNote { get; init; }
+    /// Selected passages that are not shown (SearchService.AgentOutsidePart). They are passed over after the selection is finished, so nothing moves up.
+    public Func<Passage, bool>? LeaveOut { get; init; }
     /// PREREG_R (dev only): bit 1 = R1 clause fusion of statute places, bit 2 = R2 clause-diversity cap, bit 4 = R3 gate (apply only
     /// when the question has at least 3 clauses). 1, 2, 3 = R1, R2, R1+R2; 5 = R3 (R1 gated).
     /// Needs ClauseStatutes. The number and positions of statute places in the shown list are unchanged (R-b).
@@ -419,6 +421,7 @@ public sealed partial class ResearchAgent
         var continues = new HashSet<(string, int, int)>(); var shown = new List<(string DocId, int Page, int S, int E)>(); bool restrictedShown = false;
         foreach (var (p, role) in selected.Take(shownCap))
         {
+            if (_o.LeaveOut?.Invoke(p) == true) continue;
             // a remedy-lane item shares the words naming its proceeding, not necessarily the question's (PREREG_RL)
             var (s, e, hits) = BestSpanScored(p.Text, laneTerms?.GetValueOrDefault(p) is { } lw ? terms.Union(Terms(lw)).ToHashSet(StringComparer.Ordinal) : terms, _o.MaxQuoteChars);
             if (HeadingSpan(p.Text, printed, _o.MaxQuoteChars) is { } named && s != named.start) (s, e, hits) = (named.start, named.end, 1);

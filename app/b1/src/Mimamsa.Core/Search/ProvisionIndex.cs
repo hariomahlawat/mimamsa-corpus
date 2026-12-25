@@ -25,7 +25,7 @@ public sealed record ProvisionUnit(string Id, int Doc, string DocId, string DocT
                                    bool Omitted, int StartPage, int FirstPassage, IReadOnlyList<int> Passages, bool HasNotes)
 {
     public string? Caution { get; init; }
-    /// A provision of an Act held for one part only, outside that part (HeldPart): it takes no place by nearness in meaning.
+    /// A provision of an Act held for one part only, outside that part (HeldPart): it is not shown for its nearness in meaning alone.
     public bool OutsideHeldPart { get; init; }
 }
 
