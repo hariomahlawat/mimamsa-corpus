@@ -56,7 +56,7 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
       h("p", to(`/d/${encodeURIComponent(r.doc_id)}?p=${r.page}`, `Open the original, page ${r.page}`), r.prints_notes ? h("span.muted", " The held copy also prints notes below this provision.") : null)),
 
     r.annexures?.length ? card("prov-annexures", "Annexures, appendices and forms",
-      more(r.annexures, (x) => h("li", to(x.link, x.name, `, page ${x.page}`)), "entries")) : null,
+      more(r.annexures, (x) => h("li", x.link ? to(x.link, x.name, `, page ${x.page}`) : [x.name, h("div.muted", x.notice)]), "entries")) : null,
 
     card("prov-history", "Amendments and earlier versions",
       r.history.length ? h("ol.prov-history", ...r.history.map((v) => h("li",

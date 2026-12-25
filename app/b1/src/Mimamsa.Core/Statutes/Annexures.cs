@@ -22,6 +22,20 @@ public static class Annexures
         from a in Of(d) let its = pages.Where(a.Pages.Contains).ToList() where its.Count > 0
         select its.Count == pages.Count ? a.Notice : $"{(its.Count == 1 ? "Page" : "Pages")} {string.Join(", ", its)} only. {a.Notice}";
 
+    /// The provisions that refer to what stands on this page, to go back to them from it.
+    public static IEnumerable<(string Label, string Number)> ParentsAt(DocumentRecord d, int page) =>
+        Of(d).Where(a => a.Pages.Contains(page)).SelectMany(a => a.Parents).Distinct().Select(n => ((d.DocType == "rules" ? "Rule " : "Regulation ") + n, n));
+
+    /// What the record says that this library does not bear out: a parent that is not a provision of the held copy (its link would be
+    /// missing without a word), or a page the copy does not have. Asked when an evaluation build is made.
+    public static IReadOnlyList<string> Unresolved(IEnumerable<DocumentRecord> docs, IEnumerable<(string Doc, string Number)> provisions)
+    {
+        var units = provisions.ToHashSet();
+        return (from d in docs from a in Of(d)
+                from w in a.Parents.Where(p => !units.Contains((d.DocId, p))).Select(p => $"no provision {p}").Concat(a.Pages.Where(p => p < 1 || p > d.PageCount).Select(p => $"no page {p}"))
+                select $"{d.DocId}: {a.Name}: {w}").ToList();
+    }
+
     internal static IReadOnlyDictionary<(string Doc, string Copy), IReadOnlyList<Annexure>> Recorded => All;
 
     static Dictionary<(string, string), IReadOnlyList<Annexure>> Load()

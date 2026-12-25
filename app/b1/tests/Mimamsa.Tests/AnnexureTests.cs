@@ -10,7 +10,7 @@ public class AnnexureTests
 {
     static DocumentRecord Doc(string id, string copy, int pages)
     {
-        var d = new DocumentRecord { DocId = id, DocType = "rules", Title = "Synthetic", Language = "en", CopySha = copy, Completeness = "COMPLETE",
+        var d = new DocumentRecord { DocId = id, DocType = "rules", Title = "Synthetic", Language = "en", CopySha = copy, PageCount = pages, Completeness = "COMPLETE",
             QuotationAuthorisation = "test", Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
         for (int p = 1; p <= pages; p++) d.Pages[p] = new PageText(p, "Text.", "pdf_text", false, null);
         return d;
@@ -26,7 +26,8 @@ public class AnnexureTests
             Assert.Matches("^[0-9a-f]{64}$", key.Copy);
             foreach (var a in list)
             {
-                Assert.NotEmpty(a.Pages); Assert.Equal(a.Pages.Distinct().Order(), a.Pages);
+                if (a.Pages.Count == 0) { Assert.EndsWith("This copy does not hold that appendix.", a.Notice); Assert.NotEmpty(a.Parents); continue; }
+                Assert.Equal(a.Pages.Distinct().Order(), a.Pages);
                 Assert.Matches(@"(not part of a numbered (rule|regulation)|not part of the Act)\.$", a.Notice);
                 Assert.True(a.Notice.Split(". ")[0].Length <= 40, a.Notice);      // the short label the screens show
                 Assert.DoesNotContain("in force", a.Notice);                       // nothing is said about that
@@ -51,15 +52,39 @@ public class AnnexureTests
     [Fact] public void TheRuleThatRefersToThemNamesThem()
     {
         string[] Of(string id, string rule) => Annexures.Of(Held(id)).Where(a => a.Parents.Contains(rule)).Select(a => a.Name.Split(':')[0]).ToArray();
-        Assert.Equal(["Annexure I", "Annexure II", "Filed with Annexure II", "Annexure III"], Of(Rules2023, "3"));
+        Assert.Equal(["Annexure I", "Annexure II", "Classification of Diseases (marked Annexure II on the page)", "Annexure III"], Of(Rules2023, "3"));
         Assert.Equal(["Annexure I"], Of(Rules2008, "2"));
-        Assert.Equal(["Annexure II", "Annexure III", "Filed with Annexure III"], Of(Rules2008, "3"));
+        Assert.Equal(["Annexure II", "Annexure III", "Classification of Diseases (marked Annexure III on the page; sheet 2 is missing from this copy)"], Of(Rules2008, "3"));
         Assert.Empty(Of(Rules2023, "21")); Assert.Empty(Of(Rules2008, "14"));      // the last rules own none of them
         Assert.Equal(["Form 9", "Form 10"], Of("regs-regulations-for-the-navy-part-ii", "159"));
         // printed "114-A", divided and opened as 114A
         Assert.Contains("regulation 114-A", Assert.Single(Annexures.Of(Held("regs-regulations-for-the-navy-part-ii")), a => a.Parents.Contains("114A")).Notice);
         Assert.All(Annexures.Recorded.Values.SelectMany(l => l).SelectMany(a => a.Parents), p => Assert.Matches("^[0-9]+[A-Z]?$", p));
         Assert.Equal(Enumerable.Range(1, 34), Annexures.Of(Held("regs-regulations-for-the-navy-part-ii")).Select(a => Regex.Match(a.Name, @"^Form (\d+):")).Where(m => m.Success).Select(m => int.Parse(m.Groups[1].Value)));
+    }
+
+    [Fact] public void TheRulesThatExcludeTheseCasesAreQuotedSo()
+    {
+        foreach (var (id, page) in new[] { (Rules2023, 20), (Rules2023, 29), (Rules2008, 13), (Rules2008, 21) })
+            Assert.Contains("says that these Rules do not apply", Assert.Single(Held(id).NoticesFor([page])));
+        foreach (var (id, page) in new[] { (Rules2023, 32), (Rules2008, 9) }) Assert.Contains("later amendments are not shown here", Assert.Single(Held(id).NoticesFor([page])));
+        Assert.Equal(["Appendix V"], Annexures.Of(Held("regs-regulations-for-the-navy-part-ii")).Where(a => a.Parents.Contains("147G")).Select(a => a.Name.Split(':')[0]));
+    }
+
+    [Fact] public void ThePageLeadsBackToTheProvision()
+    {
+        Assert.Equal([("Rule 3", "3")], Annexures.ParentsAt(Held(Rules2023), 30));
+        Assert.Empty(Annexures.ParentsAt(Held(Rules2023), 19));
+    }
+
+    [Fact] public void AParentTheCopyDoesNotHaveIsReported()
+    {
+        var d = Held(Rules2008); (string, string)[] has = [(Rules2008, "2")];
+        var w = Annexures.Unresolved([d], has);
+        Assert.DoesNotContain(w, x => x.EndsWith("no provision 2")); Assert.Contains(w, x => x.EndsWith("no provision 3"));
+        Assert.DoesNotContain(w, x => x.Contains("no page"));
+        Assert.Contains(Annexures.Unresolved([Doc(Rules2008, d.CopySha, 20)], has), x => x.EndsWith("no page 23"));
+        Assert.Empty(Annexures.Unresolved([Doc("another", d.CopySha, 20)], has));
     }
 
     [Fact] public void AnotherCopyIsNotLabelled()
