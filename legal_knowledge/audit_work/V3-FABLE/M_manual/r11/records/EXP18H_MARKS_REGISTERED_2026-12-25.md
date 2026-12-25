@@ -70,7 +70,7 @@ The application now starts the division at the first readable English page of a 
 
 | Mark | Result |
 | --- | --- |
-| 1 | met: Procedure Rules 34 of 34, Investigation Rules 10 of 10, Amendment Rules 3 of 3 (the page prints three), each in English with number and printed heading on the right page. 32 of these 47 heading lines run on past the printed heading or are a rule without heading: fault of display |
+| 1 | met: Procedure Rules 34 of 34, Investigation Rules 10 of 10, Amendment Rules 3 of 3 (the page prints three), each in English with number and printed heading on the right page. In 29 of the 34 Procedure Rules the heading line runs on past the printed heading, and two Amendment Rules print no heading: fault of display |
 | 2 | **not met:** rule 10 of the Investigation Rules runs on into the unreadable Hindi text and then into S.R.O. 65, the separate Rules of 2008 on appointing Vice-Chairpersons and Members, with their own rule 1. The same in r4. The last Procedure Rule carries the forms, the last Amendment Rule the printer's lines: no second heading, but not part of the rule |
 | 3 | met: opened on the served library, every provision outside the three instruments gives the same as candidate A; the unit lists differ in these three documents only |
 | 4 and 5 | met: 51 and 51 anywhere, none lost against r4 or candidate A. Main list 48 → 47 (i11, as in the first round) |
