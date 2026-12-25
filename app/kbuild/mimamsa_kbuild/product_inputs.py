@@ -178,7 +178,11 @@ def tree_files(inp) -> dict[str, bytes]:
 
 def require_true_labels(reg: dict, derived_text: list[dict]) -> None:
     """Every page that serves a correction must say so, and no other page may: a register made for an earlier library says otherwise."""
-    wrong = [f for f in register_fit.check(reg, register_fit.pages_of(derived_text)) if f[0] in register_fit.LABELS]
+    try:
+        held = register_fit.pages_of(derived_text)
+    except ValueError as e:
+        _bad(str(e), "S4")
+    wrong = [f for f in register_fit.check(reg, held) if f[0] in register_fit.LABELS]
     if wrong:
         _bad(f"REGISTER_LABELS: {len(wrong)} pages carry the wrong label of their text's origin, first {wrong[0]}", "S4")
 

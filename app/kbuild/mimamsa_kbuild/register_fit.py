@@ -24,8 +24,13 @@ CORRECTED = "tc1-corrected"
 
 def pages_of(records) -> dict:
     """{(doc_id, copy sha256): {page: (is a correction, sha256 of the text)}} from the records of derived_text.jsonl"""
-    return {(d["doc_id"], d["source_copy_sha256"]): {p["page"]: (p.get("ocr_engine") == CORRECTED, p["text_sha256"]) for p in d["pages"]}
-            for d in records}
+    out: dict = {}
+    for d in records:
+        k = (d["doc_id"], d["source_copy_sha256"])
+        if k in out:   # the application would serve one of them by its own rules; the label must not depend on a guess which
+            raise ValueError(f"SEVERAL_TEXTS: {k[0]} has more than one derived text for one copy")
+        out[k] = {p["page"]: (p.get("ocr_engine") == CORRECTED, p.get("text_sha256")) for p in d["pages"]}
+    return out
 
 
 def check(reg: dict, held: dict, checked=(), uncut: bool = False) -> list[tuple[str, str, int | None]]:
@@ -51,7 +56,7 @@ def check(reg: dict, held: dict, checked=(), uncut: bool = False) -> list[tuple[
                 found.append(("CORRECTION_CALLED_SCAN", doc, p))
             elif not corrected and said & TRANSCRIPTION:
                 found.append(("SCAN_CALLED_CORRECTION", doc, p))
-            elif corrected and not said & TRANSCRIPTION and (doc, p, text) not in done:
+            elif corrected and not said & TRANSCRIPTION and (text is None or (doc, p, text) not in done):
                 found.append(("CORRECTION_NOT_LABELLED", doc, p))
     return sorted(set(found), key=lambda f: (f[0], f[1], f[2] or 0))
 

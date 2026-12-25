@@ -52,3 +52,16 @@ def test_the_build_refuses_a_register_of_an_earlier_library():
     for r in (reg((SCAN, [1])), reg((AI, [1, 2])), reg()):
         with pytest.raises(BuildRefused, match="REGISTER_LABELS"):
             product_inputs.require_true_labels(r, RECORDS)
+
+
+def test_two_texts_of_one_copy_are_refused_and_not_guessed():
+    with pytest.raises(ValueError, match="SEVERAL_TEXTS"):
+        tool.pages_of(RECORDS * 2)
+    with pytest.raises(BuildRefused, match="SEVERAL_TEXTS"):
+        product_inputs.require_true_labels(reg((AI, [1])), RECORDS * 2)
+
+
+def test_a_page_record_without_its_own_hash_is_read_and_never_excused():
+    held = tool.pages_of([{"doc_id": "a", "source_copy_sha256": "1", "pages": [{"page": 1, "ocr_engine": "tc1-corrected"}, {"page": 2}]}])
+    assert tool.check(reg((AI, [1])), held) == []
+    assert tool.check(reg(), held, [{"doc_id": "a", "page": 1, "text_sha256": None}]) == [("CORRECTION_NOT_LABELLED", "a", 1)]
