@@ -1,0 +1,59 @@
+{
+  "section": "lexical",
+  "generation": "R16-mkr3d-exp-18g-20261224-277ce6f4",
+  "documents": 5168,
+  "logical_cpus": 12,
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "commit": "95238c56",
+  "note": "Proposal only; no contract value changed.",
+  "clean": [
+    {
+      "documents": 64,
+      "queries": 32,
+      "runs": 30,
+      "false_alarms": 0,
+      "median_seconds": 9.1,
+      "postings_seconds": 5,
+      "queries_seconds": 1
+    },
+    {
+      "documents": 64,
+      "queries": 64,
+      "runs": 3,
+      "false_alarms": 0,
+      "median_seconds": 11.7,
+      "postings_seconds": 6,
+      "queries_seconds": 1
+    },
+    {
+      "documents": 64,
+      "queries": 256,
+      "runs": 3,
+      "false_alarms": 0,
+      "median_seconds": 9.7,
+      "postings_seconds": 3,
+      "queries_seconds": 2
+    },
+    {
+      "documents": 64,
+      "queries": 459,
+      "runs": 3,
+      "false_alarms": 0,
+      "median_seconds": 14,
+      "postings_seconds": 3,
+      "queries_seconds": 5
+    },
+    {
+      "documents": 989,
+      "queries": 32,
+      "runs": 3,
+      "false_alarms": 0,
+      "median_seconds": 11.4,
+      "postings_seconds": 6,
+      "queries_seconds": 2
+    }
+  ],
+  "seconds": 454,
+  "peak_memory_mb": 2141
+}

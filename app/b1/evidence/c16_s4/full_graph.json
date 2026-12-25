@@ -1,0 +1,66 @@
+{
+  "section": "graph",
+  "generation": "R16-mkr3d-exp-18g-20261224-277ce6f4",
+  "documents": 5168,
+  "logical_cpus": 12,
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "commit": "95238c56",
+  "note": "Proposal only; no contract value changed.",
+  "clean": [
+    {
+      "documents": 64,
+      "runs": 100,
+      "false_alarms": 0,
+      "median_seconds": 2.34
+    },
+    {
+      "documents": 994,
+      "runs": 5,
+      "false_alarms": 0,
+      "median_seconds": 3.6
+    },
+    {
+      "documents": 5168,
+      "runs": 2,
+      "false_alarms": 0,
+      "median_seconds": 6.46
+    }
+  ],
+  "full_rebuild_issues": 0,
+  "full_rebuild_seconds": 4.23,
+  "detected_when_drawn": {
+    "FIELD": {
+      "faults": 20,
+      "found_by_structure": 0,
+      "found_by_rebuild": 20,
+      "found": 20
+    },
+    "DATE": {
+      "faults": 20,
+      "found_by_structure": 0,
+      "found_by_rebuild": 20,
+      "found": 20
+    },
+    "DROP": {
+      "faults": 20,
+      "found_by_structure": 0,
+      "found_by_rebuild": 20,
+      "found": 20
+    },
+    "REVIEWED": {
+      "faults": 20,
+      "found_by_structure": 20,
+      "found_by_rebuild": 20,
+      "found": 20
+    },
+    "NODE_LABEL": {
+      "faults": 20,
+      "found_by_structure": 0,
+      "found_by_rebuild": 20,
+      "found": 20
+    }
+  },
+  "seconds": 634,
+  "peak_memory_mb": 2820
+}

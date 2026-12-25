@@ -340,6 +340,25 @@ public class C16S3bVerificationTests
         finally { S3b.Delete(root); }
     }
 
+    /// Calibration study, December 2026: a stray word was seen only when the seeded sample of words drew it.
+    [Fact]
+    public void AWordThatNoDocumentContainsIsFoundWhenEverythingIsChecked()
+    {
+        var root = S3b.NewDir("lex");
+        try
+        {
+            var dir = S3b.BuildIndex(G, root); var db = Path.Combine(dir, "search.sqlite");
+            S3b.Exec(db, "INSERT INTO terms SELECT MAX(ord) + 1, 'zzstray', 1, $p FROM terms", ("$p", SqlitePostingTable.Encode([new SearchIndex.Posting(0, [0])])));
+            S3b.Rehash(dir);
+            var mp = Path.Combine(dir, "MANIFEST.json"); var m = JsonNode.Parse(File.ReadAllText(mp))!; m["terms"] = (int)m["terms"]! + 1; File.WriteAllText(mp, m.ToJsonString());
+            Assert.Null(IndexStore.Verify(dir, G.GenerationId, LexicalIndexVerifier.SiteSourceDigest(G), full: true));
+            ComponentEvidence Check(int size) => LexicalIndexVerifier.Verify(G, dir, "R-s3b-test", null, B04Sampling.Override(LexicalIndexVerifier.Postings, size), B04Sampling.Override(LexicalIndexVerifier.Queries, 32), termSample: 1);
+            Assert.Equal("PASS", Check(1).Checks["SAMPLED_POSTINGS_REDERIVE"]);      // unless the one drawn word is it
+            Assert.Contains("'zzstray' is in the index but in no document", string.Join("; ", Check(AllDocs).Issues));
+        }
+        finally { S3b.Delete(root); }
+    }
+
     [Fact]
     public void ProductionRunsNoUncalibratedSampleOnTheIndex()
     {

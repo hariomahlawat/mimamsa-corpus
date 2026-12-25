@@ -1,0 +1,37 @@
+{
+  "section": "recipe",
+  "model": "a206e10e995aa2a833924bcd725ba5dd6c3425cd34bac3cf2b5677cd2a1c51d6",
+  "threads": 4,
+  "vectors_sha256": "73cc82890fc922d0b6dafb7ffe11c2b2e7bc35178d5f7c311f065aedf5a57d9d",
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "batches_recorded": 971,
+  "batches_computed": 971,
+  "batches_exact": 971,
+  "texts_without_a_vector": 0,
+  "whole_batch": {
+    "texts": 15521,
+    "identical": 15521,
+    "median": 0,
+    "p99": 0,
+    "p99_9": 0,
+    "max": 0,
+    "above_1e-5": 0,
+    "above_1e-4": 0,
+    "above_1e-3": 0,
+    "above_1e-2": 0
+  },
+  "control_first_text_alone": {
+    "texts": 200,
+    "identical": 0,
+    "median": 0.01920466683804989,
+    "p99": 0.02536141872406006,
+    "p99_9": 0.027107227593660355,
+    "max": 0.03294280171394348,
+    "above_1e-5": 200,
+    "above_1e-4": 200,
+    "above_1e-3": 200,
+    "above_1e-2": 200
+  },
+  "ms_per_batch_median": 3401.5,
+  "note": "Proposal only; no contract value changed."
+}

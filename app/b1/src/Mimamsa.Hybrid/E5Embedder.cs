@@ -112,6 +112,7 @@ public sealed class E5Embedder : IDisposable, Mimamsa.Core.ComponentVerification
 
     /// C16 S3-B (B04 VECTOR_SPOT_REEMBED, B10 self-test): exactly ONE input (prefix included) per call; the verifier never
     /// embeds the corpus.
+    public int TokenCount(string text, int maxTokens) => Encode(text, maxTokens).Length;
     public float[] EmbedOne(string input, int maxTokens) => Embed(new[] { input }, maxTokens)[0];
 
     float[][]? Core.ComponentVerification.IPassageEmbedder.EmbedTogether(IReadOnlyList<string> inputs, int maxTokens) => Embed(inputs, maxTokens);

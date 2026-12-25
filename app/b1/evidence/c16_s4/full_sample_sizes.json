@@ -1,0 +1,176 @@
+{
+  "section": "strata",
+  "generation": "R16-mkr3d-exp-18g-20261224-277ce6f4",
+  "documents": 5168,
+  "logical_cpus": 12,
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "commit": "95238c56",
+  "note": "Proposal only; no contract value changed.",
+  "word_index": {
+    "population": 5163,
+    "S": 989,
+    "types": [
+      {
+        "type": "act",
+        "documents": 27,
+        "faulty": 1,
+        "needed": 27,
+        "drawn_at_S": 27,
+        "found_at_S": 1,
+        "drawn_at_460": 27,
+        "found_at_460": 1
+      },
+      {
+        "type": "judgment",
+        "documents": 4422,
+        "faulty": 44,
+        "needed": 438,
+        "drawn_at_S": 438,
+        "found_at_S": 0.9901,
+        "drawn_at_460": 173,
+        "found_at_460": 0.8288
+      },
+      {
+        "type": "notification",
+        "documents": 58,
+        "faulty": 1,
+        "needed": 58,
+        "drawn_at_S": 58,
+        "found_at_S": 1,
+        "drawn_at_460": 58,
+        "found_at_460": 1
+      },
+      {
+        "type": "order",
+        "documents": 627,
+        "faulty": 6,
+        "needed": 335,
+        "drawn_at_S": 437,
+        "found_at_S": 0.9993,
+        "drawn_at_460": 173,
+        "found_at_460": 0.8572
+      },
+      {
+        "type": "other",
+        "documents": 3,
+        "faulty": 1,
+        "needed": 3,
+        "drawn_at_S": 3,
+        "found_at_S": 1,
+        "drawn_at_460": 3,
+        "found_at_460": 1
+      },
+      {
+        "type": "regulations",
+        "documents": 8,
+        "faulty": 1,
+        "needed": 8,
+        "drawn_at_S": 8,
+        "found_at_S": 1,
+        "drawn_at_460": 8,
+        "found_at_460": 1
+      },
+      {
+        "type": "rules",
+        "documents": 18,
+        "faulty": 1,
+        "needed": 18,
+        "drawn_at_S": 18,
+        "found_at_S": 1,
+        "drawn_at_460": 18,
+        "found_at_460": 1
+      }
+    ],
+    "weakest_type": "judgment",
+    "measured_with_the_sampler_in_the_weakest_type": {
+      "S=460": 0.87,
+      "S=989": 0.995
+    },
+    "runs": 200
+  },
+  "graph": {
+    "population": 5168,
+    "S": 994,
+    "types": [
+      {
+        "type": "act",
+        "documents": 32,
+        "faulty": 1,
+        "needed": 32,
+        "drawn_at_S": 32,
+        "found_at_S": 1,
+        "drawn_at_460": 32,
+        "found_at_460": 1
+      },
+      {
+        "type": "judgment",
+        "documents": 4422,
+        "faulty": 44,
+        "needed": 438,
+        "drawn_at_S": 438,
+        "found_at_S": 0.9901,
+        "drawn_at_460": 171,
+        "found_at_460": 0.8252
+      },
+      {
+        "type": "notification",
+        "documents": 58,
+        "faulty": 1,
+        "needed": 58,
+        "drawn_at_S": 58,
+        "found_at_S": 1,
+        "drawn_at_460": 58,
+        "found_at_460": 1
+      },
+      {
+        "type": "order",
+        "documents": 627,
+        "faulty": 6,
+        "needed": 335,
+        "drawn_at_S": 437,
+        "found_at_S": 0.9993,
+        "drawn_at_460": 170,
+        "found_at_460": 0.8514
+      },
+      {
+        "type": "other",
+        "documents": 3,
+        "faulty": 1,
+        "needed": 3,
+        "drawn_at_S": 3,
+        "found_at_S": 1,
+        "drawn_at_460": 3,
+        "found_at_460": 1
+      },
+      {
+        "type": "regulations",
+        "documents": 8,
+        "faulty": 1,
+        "needed": 8,
+        "drawn_at_S": 8,
+        "found_at_S": 1,
+        "drawn_at_460": 8,
+        "found_at_460": 1
+      },
+      {
+        "type": "rules",
+        "documents": 18,
+        "faulty": 1,
+        "needed": 18,
+        "drawn_at_S": 18,
+        "found_at_S": 1,
+        "drawn_at_460": 18,
+        "found_at_460": 1
+      }
+    ],
+    "weakest_type": "judgment",
+    "measured_with_the_sampler_in_the_weakest_type": {
+      "S=460": 0.745,
+      "S=994": 0.99
+    },
+    "runs": 200
+  },
+  "seconds": 35,
+  "peak_memory_mb": 1255
+}

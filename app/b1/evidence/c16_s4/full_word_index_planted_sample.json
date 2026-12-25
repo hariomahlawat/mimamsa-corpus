@@ -1,0 +1,39 @@
+{
+  "section": "lexical",
+  "generation": "R16-mkr3d-exp-18g-20261224-277ce6f4",
+  "documents": 5168,
+  "logical_cpus": 12,
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "commit": "95238c56",
+  "note": "Proposal only; no contract value changed.",
+  "clean": [],
+  "detected_when_drawn": {
+    "DROP": {
+      "faults": 20,
+      "found_by_postings": 20,
+      "found_by_queries": 0,
+      "found": 20
+    },
+    "SHIFT": {
+      "faults": 20,
+      "found_by_postings": 20,
+      "found_by_queries": 0,
+      "found": 20
+    },
+    "LENGTH": {
+      "faults": 20,
+      "found_by_postings": 20,
+      "found_by_queries": 8,
+      "found": 20
+    },
+    "EXTRA": {
+      "faults": 20,
+      "found_by_postings": 8,
+      "found_by_queries": 0,
+      "found": 8
+    }
+  },
+  "seconds": 1212,
+  "peak_memory_mb": 2207
+}
