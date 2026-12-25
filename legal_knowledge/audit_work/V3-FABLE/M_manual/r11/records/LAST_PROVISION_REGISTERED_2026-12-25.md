@@ -65,3 +65,8 @@ Written by an AI writer from the annexure texts alone: 1946 instructions 3, emer
 
 **Likely cause of the loss, not proved:** the passage that carried the start of rule 14 (page 7 of the 2008 Rules) left the answers of three of the pension questions. The old rule 14 held 30,000 letters on disability and matched almost any such question; cut to its own 867 letters it no longer does. That is the repair working. The lost paragraph is another matter: nothing in it changed, so its place must have moved with the ranking of the others.
 **The mark is not relaxed.** The cause is to be found first. If no honest repair exists, the owner decides, with both sides shown.
+
+## The version before PR 219 asked too (d978d4a8, exp18h, vectors 72d6f5f3)
+- **Annexure questions: 1 of 12, the same one, in both versions.** So the repair took nothing away, and mark 6 is met as a comparison. The officer is served badly by both: the annexures were as good as unreachable before.
+- **The 80 used questions:** this copy answers all 80 exactly as in round 3. So the 11 changed answers and the lost paragraph come from PRs 219 and 220 and the new vectors, not from the serving.
+- **PR 219 was merged as f888bdba** on the reviewer's earlier word ("agreed to merge on green CI"); the later "not yet", after mark 5 failed, crossed it. The merge stays. **Mark 5 stays open: no evaluation build is made from the release branch until the loss is explained and either repaired in general or put before the owner.**
