@@ -70,3 +70,5 @@ Fresh sets, written after the code was fixed: 20 questions (SHA-256 0c53430914ce
 
 **Cause of the loss:** the recorded name begins with an officer's number of the form "IC-" with digits and a letter. The reply counts two judgments with these parties and leaves this third one out, so the number is not taken off. Taking service numbers off was allowed; this is a repair of the allowed change.
 **After the repair:** all sets above are asked again. No reply may change except where a recorded name has a service number; mark 2 must be met; and 8 fresh names with service numbers of several forms, drawn by the reviewer, must each be shown or counted in the reply.
+
+**Comparison of the fresh sets with r6 (25 December 2026):** questions: shown in 19 against 13 in r6, none lost, no law passage lost, none longer by more than one passage: a and c met. Names typed alone: 20 against 17, none lost: d met. Only mark 2 of the first set is open.
