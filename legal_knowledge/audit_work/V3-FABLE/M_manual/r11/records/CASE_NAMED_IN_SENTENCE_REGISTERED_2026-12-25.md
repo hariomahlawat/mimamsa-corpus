@@ -93,3 +93,20 @@ New sets, sealed before asking: 8 names with service numbers (SHA-256 4e3bf0b83c
 - **Mark g (new):** 6 fresh questions in which "and", "& Ors.", "and another" or the like follows or stands beside the name of a held case without naming a further party: the named judgment is shown in at least 5, and none that r6 shows is lost. 3 questions with a further party: in none does the reply say that the question names the held case.
 - The 8 fresh names with numbers or titles stay as fixed before: all shown or counted.
 - **No acceptance without a clean Codex review of the final head.** Its usage limit is reached; the review waits until it is available again.
+
+## Fifth addition (25 December 2026, before the head 187e6d6c is judged)
+- **Repair by the engineering session, allowed as an ending like "ETC.":** "and", "ors", "others", "anr" and "another" are left out of the typed name. Without it a question ending in "& Ors." could be answered with another man's case.
+- Replies changed for this reason are counted separately. In every set, a judgment presented as the named one that is not the named one is counted as a wrong claim.
+- **Fresh sets, sealed before asking:** 8 names with numbers or titles (SHA-256 f1b3d46138aa466a87212d41ff4b6b414c4f666ecf49f70f32a10c695a811c2f), 6 questions with "and" or "& Ors." (0e5c83f4be580cf3b4f0efcbb959d191209b8dd81883ddbba374cbf56bf800c5), 3 with a further party (6a8362af3f9fad827793e7bb4d46cfae4bdc14d5a2fe379b2095faefb7676385). The comparison with r6 follows when its program runs.
+
+## Fourth version (PR 232, 187e6d6c), 25 December 2026: one condition not met
+- **All earlier sets asked again:** the 80, 18 and 48 the same as in r6; the 24, 20, 20 and 10 the same as in the third version. The first 8 names with service numbers: 8 of 8 shown, the open one included. Small letters 8 of 10, longer names no wrong claim in 6, both as before.
+- **Mark g:** 5 of 6 shown, met at the limit; the sixth is one of 7 judgments with these parties, and the reply says so. Further party: no claim in 3. The comparison with r6 is still to be made.
+- **Fresh names with numbers or titles:** 6 of 8 shown, 1 counted ("5 held judgments have these parties"). **One is neither shown nor counted, so the condition is not met.**
+- **Cause:** a name is looked up only if one of its words stands in at most 50 party names. "Mohan" and "Singh" both stand in more. This rule is older than the change and has nothing to do with service numbers. By the reviewer's count it affects 83 of 4,988 held judgments with recorded parties (1.7 %).
+- **Wrong claim, counted as registered above:** one. For a man whose judgment is held, the reply first names the judgment of another man with a longer name and the parties in the other order; it says that 2 judgments have these parties and shows both. Cause: the right record carries a trade the program does not know as a rank, so both count as equally inexact.
+
+## Sixth addition (25 December 2026, before any new code)
+- **Allowed:** in a question that names both parties ("X v. Y"), a name of common words is looked up too, but it counts only if it is the whole recorded name of a party, ranks, titles, numbers and endings left out. Nothing changes for a name without "v.".
+- **Allowed:** between two equally inexact matches, the one with the parties in the typed order comes first.
+- **Test of the repaired version:** all sets again, no reply may change except for these two reasons; the 8 names above all shown or counted; 6 fresh names of common words, at least 5 shown or counted, none claimed for another man; and 4 fresh names of common words that are not held, no claim in any.
