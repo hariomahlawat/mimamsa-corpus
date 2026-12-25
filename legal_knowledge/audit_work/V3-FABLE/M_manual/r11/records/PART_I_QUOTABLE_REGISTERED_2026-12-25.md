@@ -81,3 +81,18 @@ Reported without a mark: under how many answers the list stands without the righ
 
 **Fresh questions:** 20 further regulations drawn with seed 20270127; three only list or define (5, 26, 129) and one repeats another (120); for the other sixteen one everyday question each, written before the new form was seen. SHA-256 e1f849507fc0eba35da3f7b3ff1e0608b25d894627dc3dfb7deeb868f7e9ca3a. Sealed from the engineering session.
 **If a mark fails,** Part I stays as in r6 and the owner is told gain and cost.
+
+## Result, links only (r6 plus 4cafe80d), 25 December 2026: not accepted, mark B fails
+| Mark | Result |
+| --- | --- |
+| A. Nothing else changes | met: 160 of 160 replies the same as in r6 apart from the list |
+| B. Right regulation among the links | **failed: 11 of 32** (16 needed); 5 of the 16 used questions, 6 of the 16 fresh ones (7 needed) |
+| C. Answers of areas d, s and a | met at the limit: 2 |
+| D. Form | at most three links; every page the start page of the accepted split; the ten on the screen not done, as B had failed |
+| E. Wording | met: "Whether they apply has not been checked. Read the page itself." |
+
+- The list stands under 29 of the 32 questions and is without the drawn regulation in 18 of these.
+- **A fault of the reviewer's:** one of the first sixteen questions is about a sepoy's widow, but the drawn regulation (114) is the one for officers' families; the parallel one for other ranks (121) is the right answer. It is among the links here. Counted so, the result is 12 of 32, and mark B still fails.
+- The engineering session had 23 of 38 on its own questions, on which it had also chosen the settings. On questions it had not seen the figure is about half of that.
+- **Decision under the standing terms:** Part I stays as in r6. No further version of this change. What is missing is not permission to quote but finding the right one of many similar regulations; that is the same problem as with the Army Regulations that rank too low, and belongs in one piece of work on that.
+- **Kept for later:** the checked text comparison, the accepted split into 196 regulations, and the vectors. The 32 questions are used for measuring only and stay with the reviewer.
