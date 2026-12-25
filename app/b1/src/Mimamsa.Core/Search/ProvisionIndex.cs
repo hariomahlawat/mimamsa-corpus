@@ -25,6 +25,8 @@ public sealed record ProvisionUnit(string Id, int Doc, string DocId, string DocT
                                    bool Omitted, int StartPage, int FirstPassage, IReadOnlyList<int> Passages, bool HasNotes)
 {
     public string? Caution { get; init; }
+    /// A provision of an Act held for one part only, outside that part (HeldPart): it takes no place by nearness in meaning.
+    public bool OutsideHeldPart { get; init; }
 }
 
 public sealed record ProvisionHit(ProvisionUnit Unit, string Tier, double Score, IReadOnlyList<string> Reasons);
@@ -149,6 +151,9 @@ public sealed partial class ProvisionIndex
     public ProvisionCatalog Catalog { get; private set; } = new(Array.Empty<ProvisionUnit>(), new Dictionary<int, ProvisionStructure>());
 
     /// forPages: the provisions as provision pages, labels and links show them; such an index is never searched.
+    /// The Acts held for one part only, with the part found (search list only).
+    public List<HeldPart> HeldParts { get; } = [];
+
     public static ProvisionIndex Build(SearchIndex ix, bool includeNotes = false, bool forPages = false)
     {
         var pi = new ProvisionIndex { IncludeNotes = includeNotes };
@@ -166,6 +171,8 @@ public sealed partial class ProvisionIndex
             int before = pi._units.Count;
             structure[d] = new ProvisionStructure(d, doc.DocId, "not_split", 0, seg.Diagnostics);
             if (seg.Provisions.Count == 0) continue;
+            var part = forPages || doc.ParentDocId is null ? null : HeldPart.Of(doc, ix.Docs.FirstOrDefault(x => x.DocId == doc.ParentDocId), seg);
+            if (part is not null) pi.HeldParts.Add(part);
             var passages = seg.Provisions.Select(_ => new List<int>()).ToArray();
             foreach (var p in ix.DocPassages[d])
             {
@@ -179,7 +186,7 @@ public sealed partial class ProvisionIndex
                 var sp = seg.Provisions[i];
                 if (passages[i].Count == 0) continue;   // nothing servable to open the unit at
                 var unit = new ProvisionUnit($"{doc.DocId}#{kind}{sp.Number}", d, doc.DocId, doc.Title ?? doc.DocId, kind, sp.Number, sp.Heading,
-                    sp.Omitted, sp.StartPage, passages[i][0], passages[i], sp.NotesStart < sp.End) { Caution = sp.Caution };
+                    sp.Omitted, sp.StartPage, passages[i][0], passages[i], sp.NotesStart < sp.End) { Caution = sp.Caution, OutsideHeldPart = part?.Division is not null && !part.Provisions.Contains(i) };
                 var tf = new Dictionary<string, int>(StringComparer.Ordinal);
                 void Add(string s, int w) { foreach (var t in Terms(s)) tf[t] = tf.GetValueOrDefault(t) + w; }
                 var body = seg.ProvisionText(sp);

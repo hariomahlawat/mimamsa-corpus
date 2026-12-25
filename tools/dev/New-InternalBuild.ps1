@@ -52,6 +52,7 @@ $rm = Join-Path $repo 'config/restricted_material.json'; $s['Mimamsa:RestrictedR
 $env:Mimamsa__Db = 'Host=127.0.0.1;Port=1;Database=none;Username=none'
 Push-Location $app; try {
     dotnet (Join-Path $app 'Mimamsa.Web.dll') --check-annexures; if ($LASTEXITCODE) { throw 'ANNEXURES: the record names a page or a provision that this library does not have' }
+    dotnet (Join-Path $app 'Mimamsa.Web.dll') --check-held-parts; if ($LASTEXITCODE) { throw 'HELD PART: an Act is held for one part only, and that part was not found' }
     # a right hash is not enough: a file made for another library leaves texts out, and the program then searches by words alone
     dotnet (Join-Path $app 'Mimamsa.Web.dll') --check-meaning; if ($LASTEXITCODE) { throw 'MEANING: the search data does not cover this library' }
 } finally { Pop-Location; Remove-Item env:Mimamsa__Db }

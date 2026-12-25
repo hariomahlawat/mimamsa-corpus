@@ -415,7 +415,7 @@ public sealed partial class SearchService
     internal static List<ProvisionUnit> NotShown(IEnumerable<ProvisionUnit> byCloseness, IReadOnlySet<(string, string)> shown, Func<ProvisionUnit, bool> regulation) =>
         byCloseness.Where(u => !regulation(u) && !shown.Contains((u.DocId, u.Number))).Take(AlsoCloseShown).ToList();
 
-    internal static bool MayLead(ProvisionUnit u, Func<string, bool> hidden) => !u.Omitted && !hidden(u.DocId);
+    internal static bool MayLead(ProvisionUnit u, Func<string, bool> hidden) => !u.Omitted && !u.OutsideHeldPart && !hidden(u.DocId);
     internal static List<T> LawAndRegulation<T>(IEnumerable<T> items, Func<T, bool> regulation)
     {
         int law = 0, reg = 0;
