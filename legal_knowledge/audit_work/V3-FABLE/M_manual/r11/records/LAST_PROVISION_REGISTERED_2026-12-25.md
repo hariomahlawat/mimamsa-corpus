@@ -33,3 +33,18 @@ Repair the wrong endings in both Entitlement Rules and the six other documents f
 - **2023 scan:** page 29 (emergency rules) lies between sheets 1 and 2. The reading order is given, the page numbers stay.
 - **2008 pages 13 and 21:** the typed numbers are overtyped; the number by the Rules is shown with that remark. **2023 page 32:** a second, older hand says Annexure I.
 - **2023 from page 36:** the Guide to Medical Officers, Appendix II to the Ministry's letter, not an annexure to the Rules.
+
+## PR 219 at 995eed37 (25 December 2026)
+Both lists compared again by the reviewer: present library 5,993 provisions in both, trial library 6,005 in both; number, page, heading and order equal; exactly the same eight texts differ, each the beginning of the old one. The new list of the trial library holds 114 entries more, which the engineer explains by a local test switch (Pension Regulations Part I); not checked here. Codex: nothing found. **Marks 1 and 2 hold; agreed to merge on green CI.** No evaluation build holds it without the annexure record.
+
+## The annexure record (draft of the engineer, not yet a PR), every entry read against the page images by the reviewer
+Eight documents, 53 entries. Pages: complete, in order, none left over behind the last provision (2023: up to the Guide on page 36); only page 144 of the Navy Regulations serves two entries, rightly (Forms 19 and 20). All 34 forms, their pages and regulations agree with the printed list and the forms. No parent number stands twice in its document.
+**To correct before it is used:**
+1. Appendix IV names its parent "114-A"; the regulation is divided as "114A". The link from the regulation would be missing, without any message. A test must show that every parent of the record exists.
+2. Annexures of the war years and the emergency: the line says rule 3 "refers to it". The rule says more: **the Rules do not apply to those cases**, which are dealt with by the annexure. The reader must be told that.
+3. The 1996 letter: both Rules apply it "as amended from time to time". Say that the copy is the letter of 1996 and later amendments are not shown here.
+4. Regulation 147G names a prescribed form at "Appendix V". This copy holds none. Tell the reader at 147G and in the list of forms.
+5. Appendix I has a parent: regulation 4 (prescribed forms).
+6. Form 27: tell the reader that the form itself prints regulation 223 and the list 233.
+7. Forms 5, 6 and 23 to 25: the list also names sections 150 and 134(2). Add them, as is done for Forms 28 to 34.
+8. The names still say "Filed with Annexure II (III)"; the agreed words are "marked Annexure II (III) on the page". For 2008 add that the 2023 scan holds a sheet 2 on page 30.
