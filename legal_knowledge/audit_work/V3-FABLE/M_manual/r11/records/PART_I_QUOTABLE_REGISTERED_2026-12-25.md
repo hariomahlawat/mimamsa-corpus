@@ -65,3 +65,19 @@ The run differed from the plan above to its advantage: with Part I ran r6 plus o
 - **Allowed:** a rule about places, not about words of single questions: Parts I and II of the Pension Regulations count as one book and share the places Part II can take today, or a rule of the same kind. The Entitlement Rules do not give up a place to them. No list of phrases, no rule for a single regulation.
 - **Marks:** the same eight, unchanged. The engineering session first measures with questions of its own.
 - **If a mark fails again,** Part I stays as in r6 (found by the page search, read on the original page), and the owner is told what it would gain and cost.
+
+## Third test withdrawn; another form instead (25 December 2026, before any new code is seen)
+The engineering session built the sharing rule and measured it with 48 questions of its own: Part I entered none of 20 answers outside pension, but the drawn regulation came up in only 4 of 18, so mark 3 would very probably fail. It proposes to give Part I no place in the answer at all. The third test is therefore not run, and quoting Part I in answers is not accepted.
+
+**New form, allowed:** under an answer, a short list "Pension Regulations, Part I: nearest regulations" with at most three links (number, heading, page) and the notice of 30 June 2008. Nothing is quoted. The library stays that of r6: Part I does not become quotable, so it cannot take a place by the page search either. This is a new change with marks of its own; the eight marks above are not carried over or eased.
+
+**Marks, all needed**
+- A. **Nothing else changes:** all passages, further provisions, notices and the list of further documents are the same as in r6 in the 80, the 48 and the 32 questions below.
+- B. **Hit:** the drawn regulation is among the links in at least 16 of 32 questions: the 16 used in the trials above and 16 fresh ones; and in at least 7 of the fresh ones.
+- C. **Place:** the list appears under at most 2 of the questions of the 80 on discipline, arrest and trial, service and complaints (areas d, s and a).
+- D. **Form:** never more than three links and one notice; every link opens the page on which the regulation begins (all checked by script, ten on the screen).
+- E. **Reading:** the list says that the links are the nearest by search, not that they apply.
+Reported without a mark: under how many answers the list stands without the right regulation.
+
+**Fresh questions:** 20 further regulations drawn with seed 20270127; three only list or define (5, 26, 129) and one repeats another (120); for the other sixteen one everyday question each, written before the new form was seen. SHA-256 e1f849507fc0eba35da3f7b3ff1e0608b25d894627dc3dfb7deeb868f7e9ca3a. Sealed from the engineering session.
+**If a mark fails,** Part I stays as in r6 and the owner is told gain and cost.
