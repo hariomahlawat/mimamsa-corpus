@@ -60,6 +60,15 @@ public class ResearchAgentTests
     const string Q = "When is a disability pension payable for a service-aggravated disability?";
 
     [Fact]
+    public void A_passage_left_out_leaves_its_place_empty()
+    {   // room for two of three: the third does not move up into the place of the first
+        var two = Agent(null, new AgentOptions { MaxEvidence = 2 }).Ask(Ctx, Q).Evidence;
+        Assert.Equal(2, two.Count);
+        var left = Agent(null, new AgentOptions { MaxEvidence = 2, LeaveOut = p => p.DocId == two[0].DocId }).Ask(Ctx, Q).Evidence;
+        Assert.Equal((two[1].DocId, "E1"), (Assert.Single(left).DocId, left[0].Ref));
+    }
+
+    [Fact]
     public void Army_questions_put_other_service_passages_last_without_dropping_them()
     {
         // owner PD-A-SVC-01: Navy/Air Force not named -> Army takes precedence; demote, never drop

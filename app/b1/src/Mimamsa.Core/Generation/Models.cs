@@ -79,6 +79,8 @@ public sealed class DocumentRecord
     public required string DocId { get; init; }
     public required string DocType { get; init; }
     public string? Title { get; init; }
+    /// The document this one is held under, as the library records it (rules under their Act).
+    public string? ParentDocId { get; init; }
     public string? Number { get; init; }
     public string? IssuingAuthority { get; init; }
     public string? IssueDate { get; init; }
