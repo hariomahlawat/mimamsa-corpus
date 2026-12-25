@@ -46,12 +46,14 @@ Measurements are scripts and AI judgement, not legal review.
 6. Two new groups on the disciplinary task page: civil police and criminal courts; after a summary court-martial. The provisions were read and fit; BNSS 521 and Tribunal Act 15 are asked for in addition. Recommendation: add them.
 7. How many groups of the search data a production site must repeat: all (recommended) or a sample. (PR 211 itself is decided: approved by the owner on 25 December in the engineer's session, merged at 7cca4e7a.)
 8. Memory test V3A-16: whether a longer test may run. It fails in about one run in five, before tonight's work too, and the cause is unknown. A run with many more library changes would show whether memory levels off or keeps rising. The owner has suspended such runs. Until it is settled: one library change per start.
-9. Lifting the signing hold: last, after the above.
+9. Later, only if a test succeeds: AI-written search aids in a production library, never shown and never evidence.
+10. Merging PR 216 (bilingual repair), asked by the engineer.
+11. Lifting the signing hold: last, after the above.
 
 **Decided on 25 December in the engineer's session:** PR 211 and PR 215.
 
 ## 10. For remaining work
-- Owner's priority after the bilingual repair: finding criminal law for a situation, old and new, by dates and circumstances. Marks are registered (records/CRIMINAL_LAW_RETRIEVAL_REGISTERED_2026-12-25.md). Starting point: 2 of 24 critical provisions shown. No code yet.
+- Owner's priority after the bilingual repair: finding criminal law for a situation, old and new, by dates and circumstances. Marks are registered (records/CRIMINAL_LAW_RETRIEVAL_REGISTERED_2026-12-25.md). Starting point: 2 of 24 critical provisions shown. First idea tested offline and closed: everyday sentences for each section put the right section among the first three of its Act for 11 of 24 (6 before), but would have brought criminal law into 77 of 80 service questions that do not need it. Next: the same aids for service law, so that all compete on equal terms. No program code.
 
 ## For parts 4 and 5 (reviewer's corrections)
 - V3A-16: 10 failures in 54 completed jobs, counted over every attempt of the last 100 runs up to 04:00, growth 25 to 40 MB against 24. Later: PR 209's dfde8e95 failed once in two runs. The reviewer's earlier "15 passes, then 3 failures" was wrong: it had read only last attempts.
