@@ -81,12 +81,13 @@ export class ProtectedViewer {
 
   // C14 S3: `anchor` is the text of the cited passage; after the text layer renders, the page scrolls so the passage is in
   // view and a bar marks where it starts (F12). Without an anchor the first search highlight is scrolled into view.
-  async render(pageNo, { terms, ocr, anchor, notices } = {}) {
+  async render(pageNo, { terms, ocr, anchor, notices, parents } = {}) {
     if (!this.doc || this.destroyed) return;
     if (terms) this.terms = terms;
     if (ocr !== undefined) this.ocr = ocr;
     if (anchor !== undefined) this.anchor = anchor;
     if (notices !== undefined) this.notices = notices;
+    if (parents !== undefined) this.parents = parents;
     this.page = Math.max(1, Math.min(this.doc.numPages, pageNo));
     const seq = ++this.renderSeq;
     const host = this.host;
@@ -108,6 +109,11 @@ export class ProtectedViewer {
       const note = document.createElement("div"); note.className = "notice page-notice"; note.setAttribute("role", "note");
       const c = document.createElement("span"); c.className = "chip chip-warning"; c.textContent = noticeLabel(n);
       note.append(c, " ", noticeRest(n)); host.append(note);
+    }
+    if (this.parents?.length) {   // an annexure or a form: back to the provision that refers to it
+      const back = document.createElement("p"); back.className = "small";
+      back.append("Referred to by ", ...this.parents.flatMap((x, i) => { const a = document.createElement("a"); a.href = x.link; a.textContent = x.label; return i ? [", ", a] : [a]; }));
+      host.append(back);
     }
     const wrap = document.createElement("div");
     wrap.className = "pagewrap";

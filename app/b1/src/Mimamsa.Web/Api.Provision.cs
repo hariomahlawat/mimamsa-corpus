@@ -128,6 +128,7 @@ public static partial class Api
                     // Codex PR 150: the page-defect notice is shown with the text (provision.js renders source_notices)
                     .Append(d.PageRestrictedOnly(spanned) ? SourceCompleteness.RestrictedPageNotice : null).OfType<string>()
                     .Concat(d.NoticesFor(spanned)),   // owner PD-QUAL-ER2008: page notices go with the text
+                annexures = Annexures.Of(d).Where(a => a.Parents.Contains(u.Number, StringComparer.OrdinalIgnoreCase)).Select(a => new { name = a.Name, notice = a.Notice, page = a.Pages.Count == 0 ? (int?)null : a.Pages[0], link = a.Pages.Count == 0 ? null : $"/d/{Uri.EscapeDataString(doc)}?p={a.Pages[0]}" }),
                 prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
                 history = history.Select(h => new
                 {

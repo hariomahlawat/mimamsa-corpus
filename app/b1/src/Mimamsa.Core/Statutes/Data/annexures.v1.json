@@ -1,0 +1,378 @@
+{
+ "format": "mimamsa-annexures/1",
+ "source": "Read on the page images of the held copies by AI agents, 25 December 2026; not checked by a person. A copy with another sha256 gets none of these entries.",
+ "documents": [
+  {
+   "doc_id": "rules-entitlement-casualty-pension-disability-2023",
+   "copy_sha256": "68bd4f3b1b8a648ffa91c68e770a290598795ab1cae1b145070451a7fd3a13e6",
+   "annexures": [
+    {
+     "name": "Annexure I: Wartime Rules, instructions for medical officers, 25 November 1946",
+     "pages": [20, 21, 22, 23, 24, 25, 26, 27],
+     "parents": ["3"],
+     "notice": "Annexure I to these Rules. Wartime Rules: instructions for medical officers, 25 November 1946. Rule 3(b)(i) says that these Rules do not apply to disablement or death between 3 September 1939 and 31 March 1948, and that such cases are dealt with under this annexure. It is not part of a numbered rule."
+    },
+    {
+     "name": "Annexure II: entitlement rules during emergency",
+     "pages": [29],
+     "parents": ["3"],
+     "notice": "Annexure II to these Rules. Entitlement rules for disability and special family pensionary awards during emergency. Rule 3(b)(ii) says that these Rules do not apply to disablement or death in a period of emergency after 1948, and that such cases are dealt with under this annexure. It is not part of a numbered rule."
+    },
+    {
+     "name": "Classification of Diseases (marked Annexure II on the page)",
+     "pages": [28, 30, 31],
+     "parents": ["3"],
+     "notice": "Classification of Diseases. It is marked by hand as Annexure II on the page; the Rules do not name it. It is not part of a numbered rule."
+    },
+    {
+     "name": "Annexure III: letter of 16 April 1996 on ex-gratia awards for cadets",
+     "pages": [32, 33, 34, 35],
+     "parents": ["3"],
+     "notice": "Annexure III to these Rules. Ministry of Defence letter No. 1(5)/93/D(Pen-C) of 16 April 1996 on ex-gratia awards for cadets. Rule 3(c) applies it as amended from time to time: this is the letter of 1996, and later amendments are not shown here. An older mark on its first page says Annexure I. It is not part of a numbered rule."
+    }
+   ]
+  },
+  {
+   "doc_id": "rules-entitlement-casualty-pensionary-awards-2008",
+   "copy_sha256": "e268b638ffcace899ba896dc9898a75b2068192a5efaa25c08778145df824d21",
+   "annexures": [
+    {
+     "name": "Annexure I: letter of 16 April 1996 on ex-gratia awards for cadets",
+     "pages": [9, 10, 11, 12],
+     "parents": ["2"],
+     "notice": "Annexure I to these Rules. Ministry of Defence letter No. 1(5)/93/D(Pen-C) of 16 April 1996 on ex-gratia awards for cadets. Rule 2 applies it as amended from time to time: this is the letter of 1996, and later amendments are not shown here. It is not part of a numbered rule."
+    },
+    {
+     "name": "Annexure II: Wartime Rules, instructions for medical officers, 25 November 1946",
+     "pages": [13, 14, 15, 16, 17, 18, 19, 20],
+     "parents": ["3"],
+     "notice": "Annexure II to these Rules. Wartime Rules: instructions for medical officers, 25 November 1946. Rule 3(a) says that these Rules do not apply to disablement or death between 3 September 1939 and 31 March 1948, and that such cases are dealt with under this annexure. The number typed on the page has been altered and cannot be read with certainty; this is the number the Rules give. It is not part of a numbered rule."
+    },
+    {
+     "name": "Annexure III: entitlement rules during emergency",
+     "pages": [21],
+     "parents": ["3"],
+     "notice": "Annexure III to these Rules. Entitlement rules for disability and special family pensionary awards during emergency. Rule 3(b) says that these Rules do not apply to disablement or death in a period of emergency after 1948, and that such cases are dealt with under this annexure. The number typed on the page has been altered and cannot be read with certainty; this is the number the Rules give. It is not part of a numbered rule."
+    },
+    {
+     "name": "Classification of Diseases (marked Annexure III on the page; sheet 2 is missing from this copy)",
+     "pages": [22, 23],
+     "parents": ["3"],
+     "notice": "Classification of Diseases. It is typed as Annexure III on the page; the Rules do not name it. Sheet 2 of its three sheets is missing from this copy; the copy of the 2023 Rules held here has a sheet 2 on its page 30. It is not part of a numbered rule."
+    }
+   ]
+  },
+  {
+   "doc_id": "regs-regulations-for-the-navy-part-ii",
+   "copy_sha256": "884a893c725d4025dc95009dcd5aedf158d6726bf499e5a0690d0cdbc7b4064d",
+   "annexures": [
+    {
+     "name": "Appendix I: list of prescribed forms",
+     "pages": [105, 106],
+     "parents": ["4"],
+     "notice": "Appendix I to these Regulations. List of prescribed forms; regulation 4 governs their use. Regulation 147G names a further form at Appendix V, which this copy does not hold. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 1: Punishment Warrant",
+     "pages": [107, 108, 109, 110],
+     "parents": ["16"],
+     "notice": "Form 1 (Appendix I). Punishment Warrant. The list of forms names regulation 16. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 2: Record of Offences Sheet",
+     "pages": [111],
+     "parents": ["72"],
+     "notice": "Form 2 (Appendix I). Record of Offences Sheet. The list of forms names regulation 72. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 3: Daily Record of Offences and Punishments",
+     "pages": [112],
+     "parents": ["72", "85"],
+     "notice": "Form 3 (Appendix I). Daily Record of Offences and Punishments. The list of forms names regulations 72 and 85. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 4: Quarterly Punishment Return",
+     "pages": [113, 114],
+     "parents": ["73"],
+     "notice": "Form 4 (Appendix I). Quarterly Punishment Return. The list of forms names regulation 73. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 5: Committal Order for Detention",
+     "pages": [115, 116],
+     "parents": ["109"],
+     "notice": "Form 5 (Appendix I). Committal Order for Detention. The list of forms names regulation 109 and section 150 of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 6: Committal Order for Imprisonment",
+     "pages": [117, 118],
+     "parents": ["109"],
+     "notice": "Form 6 (Appendix I). Committal Order for Imprisonment. The list of forms names regulation 109 and section 150 of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 7: Report of Arrest and Trial by Civil Power",
+     "pages": [119, 120],
+     "parents": ["119"],
+     "notice": "Form 7 (Appendix I). Report of Arrest and Trial by Civil Power. The list of forms names regulation 119. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 8: Specimen Charge Sheet",
+     "pages": [121],
+     "parents": ["155"],
+     "notice": "Form 8 (Appendix I). Specimen Charge Sheet. The list of forms names regulation 155. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 9: Warrant ordering a Court-Martial (convening authority)",
+     "pages": [122],
+     "parents": ["159"],
+     "notice": "Form 9 (Appendix I). Warrant ordering a Court-Martial (convening authority). The list of forms names regulation 159. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 10: Warrant ordering a Court-Martial (President or Chief of the Naval Staff)",
+     "pages": [123],
+     "parents": ["159"],
+     "notice": "Form 10 (Appendix I). Warrant ordering a Court-Martial (President or Chief of the Naval Staff). The list of forms names regulation 159. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 11: Warrant appointing Trial Judge Advocate",
+     "pages": [124],
+     "parents": ["161"],
+     "notice": "Form 11 (Appendix I). Warrant appointing Trial Judge Advocate. The list of forms names regulation 161. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 12: Warrant appointing Prosecutor",
+     "pages": [125],
+     "parents": ["163"],
+     "notice": "Form 12 (Appendix I). Warrant appointing Prosecutor. The list of forms names regulation 163. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 13: Warrant appointing Provost Marshal",
+     "pages": [126],
+     "parents": ["164"],
+     "notice": "Form 13 (Appendix I). Warrant appointing Provost Marshal. The list of forms names regulation 164. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 14: Warrant appointing Officer of the Court",
+     "pages": [127, 128],
+     "parents": ["165"],
+     "notice": "Form 14 (Appendix I). Warrant appointing Officer of the Court. The list of forms names regulation 165. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 15: Notice of Trial to the Accused",
+     "pages": [129, 130],
+     "parents": ["169"],
+     "notice": "Form 15 (Appendix I). Notice of Trial to the Accused. The list of forms names regulation 169. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 16: Notice to the Prosecutor",
+     "pages": [131],
+     "parents": ["170"],
+     "notice": "Form 16 (Appendix I). Notice to the Prosecutor. The list of forms names regulation 170. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 17: Form for intimating defence witnesses",
+     "pages": [132],
+     "parents": ["178"],
+     "notice": "Form 17 (Appendix I). Form for intimating defence witnesses. The list of forms names regulation 178. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 18: Order of the Court and Report of Navigation Direction",
+     "pages": [133, 134, 135, 136],
+     "parents": ["183"],
+     "notice": "Form 18 (Appendix I). Order of the Court and Report of Navigation Direction. The list of forms names regulation 183. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 19: Minutes of Proceedings",
+     "pages": [137, 138, 139, 140, 141, 142, 143, 144],
+     "parents": ["190"],
+     "notice": "Form 19 (Appendix I). Minutes of Proceedings. The list of forms names regulation 190. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 20: Abstract of Certificates",
+     "pages": [144],
+     "parents": ["192"],
+     "notice": "Form 20 (Appendix I). Abstract of Certificates. The list of forms names regulation 192. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 21: Order for Board of Inquiry",
+     "pages": [145, 146],
+     "parents": ["200"],
+     "notice": "Form 21 (Appendix I). Order for Board of Inquiry. The list of forms names regulation 200. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 22: Form for forwarding minutes of a Board of Inquiry or Disciplinary Court",
+     "pages": [147, 148],
+     "parents": ["208"],
+     "notice": "Form 22 (Appendix I). Form for forwarding minutes of a Board of Inquiry or Disciplinary Court. The list of forms names regulation 208. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 23: Form for summoning witnesses before a Board of Inquiry",
+     "pages": [149],
+     "parents": ["204", "233"],
+     "notice": "Form 23 (Appendix I). Form for summoning witnesses before a Board of Inquiry. The list of forms names regulations 204 and 233 and section 134(2) of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 24: Summons for witnesses: summary of evidence",
+     "pages": [150],
+     "parents": ["233"],
+     "notice": "Form 24 (Appendix I). Summons for witnesses: summary of evidence. The list of forms names regulation 233 and section 134(2) of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 25: Summons for witnesses before a Commanding Officer",
+     "pages": [151],
+     "parents": ["233"],
+     "notice": "Form 25 (Appendix I). Summons for witnesses before a Commanding Officer. The list of forms names regulation 233 and section 134(2) of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 26: Summons for witnesses before a court-martial (subject to naval law)",
+     "pages": [152],
+     "parents": ["233"],
+     "notice": "Form 26 (Appendix I). Summons for witnesses before a court-martial (subject to naval law). The list of forms names regulation 233. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 27: Summons for witnesses before a court-martial (not subject to naval law)",
+     "pages": [153],
+     "parents": ["233"],
+     "notice": "Form 27 (Appendix I). Summons for witnesses before a court-martial (not subject to naval law). The list of forms names regulation 233. The form itself prints regulation 223. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 28: Warrant for Arrest",
+     "pages": [154, 155],
+     "parents": [],
+     "notice": "Form 28 (Appendix I). Warrant for Arrest. The list of forms names section 83 of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 29: Warrant of interim commitment until execution of the sentence of death",
+     "pages": [156],
+     "parents": [],
+     "notice": "Form 29 (Appendix I). Warrant of interim commitment until execution of the sentence of death. The list of forms names section 148 of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 30: Warrant for execution of a sentence of death",
+     "pages": [157],
+     "parents": [],
+     "notice": "Form 30 (Appendix I). Warrant for execution of a sentence of death. The list of forms names section 149 of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 31: Order for transfer of prisoner or person under detention",
+     "pages": [158],
+     "parents": [],
+     "notice": "Form 31 (Appendix I). Order for transfer of prisoner or person under detention. The list of forms names section 154 of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 32: Order for retransfer of prisoner or person under detention",
+     "pages": [159],
+     "parents": [],
+     "notice": "Form 32 (Appendix I). Order for retransfer of prisoner or person under detention. The list of forms names section 155 of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 33: Warrant for removal of insane persons",
+     "pages": [160],
+     "parents": [],
+     "notice": "Form 33 (Appendix I). Warrant for removal of insane persons. The list of forms names section 156 of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Form 34: Form for retransfer of the prisoner to the jail or detention quarters",
+     "pages": [161],
+     "parents": [],
+     "notice": "Form 34 (Appendix I). Form for retransfer of the prisoner to the jail or detention quarters. The list of forms names section 156 of the Navy Act, 1957. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix II: Criminal prosecution of an offender in a civil court, and defence of sailors charged with criminal offences",
+     "pages": [162, 163, 164],
+     "parents": ["126"],
+     "notice": "Appendix II to these Regulations. Criminal prosecution of an offender in a civil court, and defence of sailors charged with criminal offences. It refers to regulation 126. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix III: A note on ceremonial in connection with a court-martial",
+     "pages": [165, 166, 167, 168, 169, 170],
+     "parents": ["175"],
+     "notice": "Appendix III to these Regulations. A note on ceremonial in connection with a court-martial. It refers to regulation 175. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix IV: Person subject to the Navy Act charged before a Magistrate with offences triable by court-martial: notification S.O. 488 of 9 February 1978",
+     "pages": [171, 172, 173, 174],
+     "parents": ["114A"],
+     "notice": "Appendix IV to these Regulations. Person subject to the Navy Act charged before a Magistrate with offences triable by court-martial: notification S.O. 488 of 9 February 1978. It refers to regulation 114-A. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Concordance, old to new regulations",
+     "pages": [175, 176, 177, 178, 179, 180, 181, 182, 183, 184],
+     "parents": [],
+     "notice": "Concordance, old to new. A table of the earlier and the present regulations. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Concordance, new to old regulations",
+     "pages": [185, 186, 187, 188],
+     "parents": [],
+     "notice": "Concordance, new to old. A table of the present and the earlier regulations. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix V: not held in this copy",
+     "pages": [],
+     "parents": ["147G"],
+     "notice": "Regulation 147G names a prescribed form at Appendix V. This copy does not hold that appendix."
+    }
+   ]
+  },
+  {
+   "doc_id": "act-air-force-1950",
+   "copy_sha256": "ef50375ea0550ddc1e6414c45bd9403d3842aa395a297e71e2e627403632ebd0",
+   "annexures": [
+    {
+     "name": "Statement of Objects and Reasons of the Bill",
+     "pages": [55],
+     "parents": [],
+     "notice": "Statement of Objects and Reasons. It gives the reasons for the Bill and is not part of the Act."
+    }
+   ]
+  },
+  {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "copy_sha256": "665863d1abb802f7488eb75f776946e30e72ccec16962da8e2b3ee8f2e023e3b",
+   "annexures": [
+    {
+     "name": "Statement of Objects and Reasons of the Bill",
+     "pages": [16],
+     "parents": [],
+     "notice": "Statement of Objects and Reasons. It gives the reasons for the Bill and is not part of the Act."
+    }
+   ]
+  },
+  {
+   "doc_id": "act-army-af-disposal-private-property-1950",
+   "copy_sha256": "0884f3b50114c71f98f9aa0dfea43aaa0d1b0eee3da276591f6d6e2051ecdfca",
+   "annexures": [
+    {
+     "name": "Statement of Objects and Reasons of the Bill",
+     "pages": [10],
+     "parents": [],
+     "notice": "Statement of Objects and Reasons. It gives the reasons for the Bill and is not part of the Act."
+    }
+   ]
+  },
+  {
+   "doc_id": "act-bns-2023",
+   "copy_sha256": "d4449e9995b21fd52627811d08f9d21feda6a3678b7e5355b651242d152167f5",
+   "annexures": [
+    {
+     "name": "Statement of Objects and Reasons of the Bill",
+     "pages": [112],
+     "parents": [],
+     "notice": "Statement of Objects and Reasons. It gives the reasons for the Bill and is not part of the Act."
+    }
+   ]
+  },
+  {
+   "doc_id": "act-navy-1957",
+   "copy_sha256": "db6d2b3ef1e60d95f4d8127730430a01a3aab39637d88a39901aa20142399083",
+   "annexures": [
+    {
+     "name": "Statement of Objects and Reasons of the Bill",
+     "pages": [62, 63],
+     "parents": [],
+     "notice": "Statement of Objects and Reasons. It gives the reasons for the Bill and is not part of the Act."
+    }
+   ]
+  }
+ ]
+}

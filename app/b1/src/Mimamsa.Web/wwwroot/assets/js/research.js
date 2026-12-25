@@ -709,7 +709,7 @@ async function showView(tab) {
   if (tab.view !== "original") return;
   const anchor = await anchorText(tab);
   if (R.tabs[R.active] !== tab || tab.view !== "original") return;
-  await tab.viewer.render(tab.page, { terms: terms(), ocr: pageOcr, anchor, notices });
+  await tab.viewer.render(tab.page, { terms: terms(), ocr: pageOcr, anchor, notices, parents: tab.copy ? [] : pageRec?.referred_to_by || [] });
 }
 
 // C14 S3 (F12): the text of the cited passage on the current page, used by the viewer to scroll it into view. Read from

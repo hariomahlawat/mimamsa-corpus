@@ -311,6 +311,13 @@ IProvisionMeaning? MeaningFor(ProvisionIndex? pi, string generationId, Mimamsa.W
     Console.WriteLine(m is null ? $"provision meaning OFF for generation {generationId}: {why}; the assistant searches by words" : $"provision meaning: generation {generationId}, {m.Texts} texts from the pinned vector file");
     return m;
 }
+if (args.Length >= 1 && args[0] == "--check-annexures")
+{   // build machine only: every annexure recorded for a held copy must have its page and the provision that refers to it
+    var wrong = Mimamsa.Core.Statutes.Annexures.Unresolved(generation.Documents.Values, (provisionIndex ?? ProvisionIndex.Build(index, false)).Units.Select(u => (u.DocId, u.Number)));
+    foreach (var w in wrong) Console.Error.WriteLine("ANNEXURE: " + w);
+    Console.WriteLine($"annexures: {wrong.Count} of the recorded entries do not fit this library");
+    return wrong.Count == 0 ? 0 : 1;
+}
 if (args.Length >= 2 && args[0] == "--build-meaning")
 {   // build machine only: writes or extends the vector file a site pins, and prints its SHA-256
     if (activationConf || meaningConf is null || meaningEmbedder is null) { Console.Error.WriteLine("--build-meaning needs the meaning model configured and activation off"); return 2; }

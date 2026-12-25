@@ -48,6 +48,9 @@ $s['Mimamsa:Research:Agent:Profile'] = Keep $profileFile 'profile.json' $psha
 $s['Mimamsa:Research:Agent:ProfileSha256'] = $psha
 $s['Mimamsa:Research:Agent:ProfileData'] = $data
 $rm = Join-Path $repo 'config/restricted_material.json'; $s['Mimamsa:RestrictedRegister'] = Keep $rm 'restricted_material.json' (Sha $rm)
+# the recorded annexures and the provisions that refer to them, against this library (nothing is written; no database is used)
+$env:Mimamsa__Db = 'Host=127.0.0.1;Port=1;Database=none;Username=none'
+Push-Location $app; try { dotnet (Join-Path $app 'Mimamsa.Web.dll') --check-annexures; if ($LASTEXITCODE) { throw 'ANNEXURES: the record names a page or a provision that this library does not have' } } finally { Pop-Location; Remove-Item env:Mimamsa__Db }
 $commit = git -C $repo rev-parse HEAD
 @{ commit = $commit; made = (Get-Date -Format s); launch = $l; settings = $s } | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $Out 'build.json')
 Copy-Item (Join-Path $PSScriptRoot 'internal-build/*') $Out

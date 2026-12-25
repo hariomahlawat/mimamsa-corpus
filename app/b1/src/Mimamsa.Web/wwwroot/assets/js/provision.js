@@ -55,6 +55,9 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
       r.ocr ? h("p.muted", r.quotable === true ? "Read from a scan. Check it against the original page before relying on it." : "Read from a scan, so it may contain errors. Quote from the original page.") : null,
       h("p", to(`/d/${encodeURIComponent(r.doc_id)}?p=${r.page}`, `Open the original, page ${r.page}`), r.prints_notes ? h("span.muted", " The held copy also prints notes below this provision.") : null)),
 
+    r.annexures?.length ? card("prov-annexures", "Annexures, appendices and forms",
+      more(r.annexures, (x) => h("li", x.link ? to(x.link, x.name, `, page ${x.page}`) : [x.name, h("div.muted", x.notice)]), "entries")) : null,
+
     card("prov-history", "Amendments and earlier versions",
       r.history.length ? h("ol.prov-history", ...r.history.map((v) => h("li",
         h("strong", v.change), h("div", v.instrument, v.instrument_date ? h("span.muted", ` · ${v.instrument_date}`) : null),

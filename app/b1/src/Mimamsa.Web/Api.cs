@@ -639,7 +639,8 @@ public static partial class Api
             },
             pages = d.Pages.Values.OrderBy(x => x.Page).Select(x => new { page = x.Page, method = d.MethodShown(x), ocr = x.Method == "ocr", low_confidence = x.LowConfidence, chars = x.Length,
                 // owner PD-QUAL-ER2008: page notices reach the Original view too (exact copy only)
-                page_notices = d.NoticesFor([x.Page]) }),
+                page_notices = d.NoticesFor([x.Page]),
+                referred_to_by = Mimamsa.Core.Statutes.Annexures.ParentsAt(d, x.Page).Select(r => new { label = r.Label, link = $"/provision/{Uri.EscapeDataString(d.DocId)}/{Uri.EscapeDataString(r.Number)}" }) }),
             // V3A-03: a disposition is a whole-work inference; it is withheld for a copy incomplete at source
             outcomes = d.WholeWorkInferencePermitted ? d.Candidates.Where(c => c.Type == "outcome").Select(c => CandidateDto(c, s)) : Enumerable.Empty<object>(),
             outcomes_withheld = d.WholeWorkInferencePermitted ? 0 : d.Candidates.Count(c => c.Type == "outcome"),

@@ -20,5 +20,6 @@
   <ItemGroup>
     <!-- V3 S7: versioned search glossary (per-entry provenance); see Search/LegalGlossary.cs -->
     <EmbeddedResource Include="Search\Data\military_glossary.v1.json" LogicalName="Mimamsa.Core.Search.Data.military_glossary.v1.json" />
+    <EmbeddedResource Include="Statutes\Data\annexures.v1.json" LogicalName="Mimamsa.Core.Statutes.Data.annexures.v1.json" />
   </ItemGroup>
 </Project>
