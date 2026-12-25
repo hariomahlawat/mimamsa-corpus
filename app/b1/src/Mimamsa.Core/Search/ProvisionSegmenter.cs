@@ -241,6 +241,9 @@ public static partial class ProvisionSegmenter
         while (i < pages.Count && Small(pages[i].Text) is { Words: >= 20, Share: < 0.10 }) i++;
         return i > 0 && i < pages.Count && Small(pages[i].Text) is { Words: >= 20, Share: >= 0.15 } ? pages[i].Page : null;
     }
+    /// The same page when what stands before it is Hindi read as Latin letters: a statute's pages, and hardly a Devanagari sign on them.
+    public static int? EnglishAfterMisreadHindi(DocumentRecord d) => d.IsStatute && EnglishFrom(d) is { } p
+        && string.Concat(d.Pages.Values.Where(x => x.Page < p).Select(x => x.Text)) is var t && t.Count(c => c is >= '\u0900' and <= '\u097F') * 10 < t.Count(char.IsLetter) ? p : null;
     static (int Words, double Share) Small(string text)
     {
         var w = Regex.Matches(text, @"\p{L}+"); return (w.Count, w.Count == 0 ? 0 : w.Count(m => SmallWords.Contains(m.Value)) / (double)w.Count);
@@ -291,7 +294,7 @@ public static partial class ProvisionSegmenter
         cands = cands.OrderBy(c => c.Pos).ToList();
         var letter = LetterRules(text, d.DocType);
         if (letter is { } lr) cands = cands.Where(c => c.Pos >= lr.From && c.Pos < lr.To).ToList();
-        if ((wide || d.DocType == "act") && EnglishFrom(d) is { } english) cands = cands.Where(c => c.Pos >= offsets[numbers.IndexOf(english)]).ToList();
+        if (EnglishFrom(d) is { } english) cands = cands.Where(c => c.Pos >= offsets[numbers.IndexOf(english)]).ToList();
         bool Omission(Cand c) => c.NextOnly && c.Head.StartsWith('[') || c.Head.StartsWith('[') && Regex.IsMatch(c.Head, @"\]\s*(Omitted|Rep\.)") || c.Head.Contains("Omitted by", StringComparison.Ordinal)
                                  || Regex.IsMatch(c.Head, @"^\[?(Omitted|Cancelled|Deleted)\b", RegexOptions.IgnoreCase);
         bool dash = cands.Count(c => DashAt(text, c.Pos, Math.Min(400, text.Length - c.Pos), wide) >= 0) >= 10 && d.DocType == "act";

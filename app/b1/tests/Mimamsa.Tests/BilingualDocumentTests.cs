@@ -18,7 +18,7 @@ public class BilingualDocumentTests
 
     [Fact] public void TheEnglishTextIsSeparatedAndNotTheMangledOne()
     {
-        var d = Doc(Mangled, Mangled, English); var s = ProvisionSegmenter.Segment(d, true); Assert.NotEqual(3, ProvisionSegmenter.Segment(d).Provisions[0].StartPage);
+        var d = Doc(Mangled, Mangled, English); var s = ProvisionSegmenter.Segment(d);
         Assert.Equal(3, ProvisionSegmenter.EnglishFrom(d));
         Assert.Equal(["1", "2", "3"], s.Provisions.Select(p => p.Number)); Assert.All(s.Provisions, p => Assert.Equal(3, p.StartPage));
         Assert.Equal([1, 2, 3], s.PageNumbers); Assert.StartsWith(Mangled, s.Text);      // the first pages stay in the document
@@ -26,6 +26,12 @@ public class BilingualDocumentTests
     [Fact] public void RealHindiPagesBeforeTheEnglishTextArePassedOver() =>
         Assert.Equal(2, ProvisionSegmenter.EnglishFrom(Doc(string.Concat(Enumerable.Repeat("\u0928\u093f\u092f\u092e \u0915\u093e \u0928\u093e\u092e ", 30)), English)));
 
+    [Fact] public void OnlyHindiReadAsLatinLettersIsCalledUnreliable()
+    {
+        Assert.Equal(3, ProvisionSegmenter.EnglishAfterMisreadHindi(Doc(Mangled, Mangled, English)));
+        Assert.Null(ProvisionSegmenter.EnglishAfterMisreadHindi(Doc(string.Concat(Enumerable.Repeat("\u0928\u093f\u092f\u092e \u0915\u093e \u0928\u093e\u092e ", 30)), English)));
+        Assert.Null(ProvisionSegmenter.EnglishAfterMisreadHindi(Doc(English, English)));
+    }
     [Fact] public void OtherDocumentsAreReadFromTheirFirstPage()
     {
         Assert.Null(ProvisionSegmenter.EnglishFrom(Doc(English, English)));
