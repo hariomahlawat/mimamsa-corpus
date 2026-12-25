@@ -20,13 +20,22 @@ public sealed partial class SearchService
     static readonly HashSet<string> OutcomeWords = new(StringComparer.Ordinal)
     { "allowed", "dismissed", "quashed", "upheld", "aside", "disposed", "remanded", "restored", "rejected", "entitled", "directed" };
 
-    /// Words that can stand right before a case name, besides AskWords, stopwords and words that are no part of a name.
-    static readonly HashSet<string> BeforeCase = new(StringComparer.Ordinal)
+    readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> _ordinary = new(StringComparer.Ordinal);
+
+    /// Whether the library writes this word in small letters, as ordinary words are written and names are not. Measured in the first library:
+    /// surnames on at most 5 of 100 pages that have them, ordinary words on 50 and more. A word the library does not have may be a name.
+    bool Ordinary(string term) => AskWords.Contains(term) || Text.Stopwords.Contains(term) || _ordinary.GetOrAdd(term, t =>
     {
-        "discuss", "describe", "show", "compare", "summarize", "analyse", "analyze", "cite", "citing", "cited", "read", "see", "per", "regarding", "concerning",
-        "after", "before", "since", "like", "unlike", "following", "considering", "apply", "applying", "applies", "relying", "relied", "distinguish", "against",
-        "reported", "titled", "called", "named", "facts", "ratio", "and", "matter", "until", "find", "open", "did", "using", "through",
-    };
+        const int Read = 60;
+        if (!_ix.Postings.TryGetValue(t, out var list) || list.Count == 0) return false;
+        int step = Math.Max(1, list.Count / Read), read = 0, small = 0;
+        for (int k = 0; k < list.Count && read < Read; k += step, read++)
+        {
+            var text = _ix.Passages[list[k].P].Text;
+            if (Text.Tokenize(text).Any(x => x.Term == t && !text[x.Start..x.End].Any(char.IsUpper))) small++;
+        }
+        return small * 4 >= read;
+    });
 
     /// A word that is no part of a name: a rank, a form, a service number, or one that parties of many cases share.
     public static bool NoName(string t) => Text.Stopwords.Contains(t) || Legal.LegalIdentifierResolver.IsGenericPartyWord(t) || Legal.LegalIdentifierResolver.IsRankWord(t) || t.Any(char.IsDigit);
@@ -86,17 +95,18 @@ public sealed partial class SearchService
         {
             var t = Words(w[i]).ToList();
             if (t.Count == 0 || t.All(NoName)) return false;
-            return w[i].FirstOrDefault(char.IsLetter) is var c && char.IsUpper(c) && i > 0 || t.Any(x => _ix.Resolver.PartyTerms.GetValueOrDefault(x) >= 5);
+            return w[i].FirstOrDefault(char.IsLetter) is var c && char.IsUpper(c) && i > 0 || t.Any(x => _ix.Resolver.PartyTerms.GetValueOrDefault(x) >= 5 && !Ordinary(x));
         }
+        // Capitals tell nothing at the start of a question, nor beside a name typed in small letters: "mohan vale v. lark" is not
+        // "Vale v. Lark", nor is "vale v. lark mohan". There the way the library writes the word decides.
+        bool MayBeName(int i) => Words(w[i]).Any(t => !NoName(t) && !Ordinary(t));
+        static bool Small(string s) => !s.Any(char.IsUpper);
         if (from > 0 && !Ends(w[from - 1]) && NameLike(from - 1)) return true;
-        // the first word of a question is always written with a capital, and in a name typed in small letters nothing is: there the word
-        // before counts as part of the name unless it is known to stand before one ("Mohan Vale v. Lark" is not "Vale v. Lark")
-        if (from > 0 && !Ends(w[from - 1]) && (from == 1 || w[from..(to + 1)].All(x => !x.Any(char.IsUpper)))
-            && Words(w[from - 1]).Any(t => !NoName(t) && !AskWords.Contains(t) && !BeforeCase.Contains(t))) return true;
+        if (from > 0 && !Ends(w[from - 1]) && (from == 1 || Small(w[from - 1]) && Small(w[from])) && MayBeName(from - 1)) return true;
         if (to + 1 >= w.Length || Ends(w[to])) return false;
         // "v State | of Punjab": what follows "of" belongs to the name; after a complete "Union of India" the next word does not
         if (w[to + 1].Equals("of", StringComparison.OrdinalIgnoreCase)) return to + 2 < w.Length && Words(w[to + 2]).Any(x => !Text.Stopwords.Contains(x));
-        return !Words(w[to]).All(NoName) && NameLike(to + 1);
+        return !Words(w[to]).All(NoName) && (NameLike(to + 1) || Small(w[to]) && Small(w[to + 1]) && MayBeName(to + 1));
     }
 
     /// Judgments with the same party words: exact parties first, then how often held judgments cite them, court level, date.
