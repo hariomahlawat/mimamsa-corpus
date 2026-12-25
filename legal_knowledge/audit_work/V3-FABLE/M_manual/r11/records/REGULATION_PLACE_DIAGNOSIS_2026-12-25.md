@@ -60,3 +60,11 @@ The engineer reports before the run that r5 guessed a second time, for each part
 - **Mark 3:** 18 questions that name a service or use its words, written now by the reviewer (7 Navy, 7 Air Force, 4 Army), asked of r5 and of the new version. A change counts against the mark unless all it takes away is law of a service the question does not name, or what takes its place.
 - **Mark 4:** the notice in every answer where the Army was assumed; checked on the 80, the 48 sentences and the 18.
 By the strict letter, marks 2 and 3 as first written would fail where a part was guessed; this is told to the owner with the result.
+
+## Words only (2565b155), interim: mark 1 failed on length, marks 2 and 4 met, mark 3 open
+80 used questions, each with a pack; 15 changed.
+- **Mark 1:** needed provisions 50 to 52 anywhere, 47 to 49 in the main list, none lost (gained: Regulations nos. 394 and 519). **Length failed:** 4,720 to 4,786 letters, 669 to 674 passages.
+- **Mark 2 met as read before the run:** a guess explains all 15; in 14 other-service law led in some part, in i12 a part was searched without any Army regulation.
+- **Mark 4 met:** notice in 25 of 80 and 38 of 48 sentences; elsewhere a known word decides.
+- **Mark 3:** in the new version all 18 questions that name a service lead with that service's law. The comparison with r5 is still to be made.
+- Of the 48 sentences: Army or open 24 of 24 led by Army law; Navy and Air Force without a name now mostly led by Army law, as the owner accepted.
