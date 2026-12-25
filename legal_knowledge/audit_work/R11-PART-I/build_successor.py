@@ -29,7 +29,7 @@ from mimamsa_contract.restricted import register_from_bytes        # noqa: E402
 
 TOOL = {"name": "r11-one-record-successor", "version": "1"}
 DATE = "20261225"
-KINDS = {"identities.jsonl": "document_identity", "admissions.jsonl": "corpus_admission"}
+KINDS = ("identities.jsonl", "admissions.jsonl")                  # compared record by record, the rest byte by byte
 RESEALED = ("G05_IDENTITY_RECORD_VALID", "G10_SCHEMA_VALID")       # the receipts that seal the identity record
 ALLOWED = {"representation.completeness": ("NOT_CHECKED", "COMPLETE"),
            "representation.content_scope": ("UNDETERMINED", "WHOLE_WORK"),       # the contract asks for it with COMPLETE
@@ -246,6 +246,25 @@ def prove(pred: Path, succ: Path, entry: dict, quotation_register: dict | None =
     x, y = ({p.relative_to(s).as_posix(): sha(p.read_bytes()) for f in FOLDERS for p in (s / f).rglob("*") if p.is_file()} for s in (pred, succ))
     if x != y:
         problems.append("text files differ")
+    # the other exchange records do not name the generation: they must be the same bytes. Of the manifest only the name, the file
+    # hashes and what is added to the pinned inputs may differ. The predecessor's producer configurations stay, one is added.
+    x, y = ({p.name: p.read_bytes() for p in (s / "exchange").iterdir()} for s in (pred, succ))
+    if x.keys() != y.keys():
+        problems.append("the exchange files are not the same")
+    problems += [f"{k} differs" for k in sorted(x.keys() & y.keys() - {*KINDS, "GENERATION.json"}) if x[k] != y[k]]
+    m, w = (json.loads(v["GENERATION.json"]) for v in (x, y))
+    if [{**f, "sha256": 0} for f in m["files"]] != [{**f, "sha256": 0} for f in w["files"]]:
+        problems.append("the manifest lists other files or counts")
+    problems += [f"{f['path']}: the manifest gives another hash" for f in w["files"] if f["path"] not in y or sha(y[f["path"]]) != f["sha256"]]
+    pm, pw = m.pop("pinned_inputs"), w.pop("pinned_inputs")
+    if {**m, "corpus_generation_id": 0, "files": 0} != {**w, "corpus_generation_id": 0, "files": 0}:
+        problems.append("the manifest differs in more than name, hashes and pinned inputs")
+    if pm.keys() != pw.keys() or any((pw[k][:len(v)] != v or len(pw[k]) != len(v) + 1) if k in ("git", "hf", "tools") else pw[k] != v
+                                     for k, v in pm.items() if k in pw):
+        problems.append("the pinned inputs are not the predecessor's with one entry added to each list")
+    x, y = ({p.name: p.read_bytes() for p in (s / "producer_config").glob("*")} for s in (pred, succ))
+    if any(y.get(k) != v for k, v in x.items()) or len(y) != len(x) + 1:
+        problems.append("the producer configurations are not the predecessor's and one more")
     only = lambda m: {k for k, r in m.items() if r["research_eligibility"]["basis"] == ["COMPLETENESS_NOT_CHECKED"]}     # noqa: E731
     may = lambda m: {k for k, r in m.items() if r["research_eligibility"]["quoting_permitted"]}                          # noqa: E731
     if only(a) - only(b) != {named} or only(b) - only(a) or may(b) - may(a) != {named} or may(a) - may(b):

@@ -117,11 +117,34 @@ def other(r):
     ("admissions.jsonl", lambda r: r[0].update(decision="CHANGED")),
     ("admissions.jsonl", lambda r: r[0].update(application_eligible=not r[0]["application_eligible"])),
     ("admissions.jsonl", lambda r: r.pop()),
+    *((n, lambda r: r.pop()) for n in ("taxonomy.jsonl", "anchors.jsonl", "relationships.jsonl", "reviewed_records.jsonl")),
 ])
 def test_the_proof_finds_any_other_change(small, name, change):
     succ = successor(small)
     rewrite(succ, name, change)
     assert bs.prove(small[0], succ, small[1])["problems"]
+
+
+@pytest.mark.parametrize("change", [
+    lambda m: m["files"][0].update(records=99), lambda m: m["files"][0].update(sha256="0" * 64), lambda m: m.update(added=1),
+    lambda m: m["pinned_inputs"].update(restricted_register_sha256="0" * 64), lambda m: m["pinned_inputs"]["git"].pop(0)])
+def test_the_proof_finds_a_changed_manifest(small, change):
+    succ = successor(small)
+    p = succ / "exchange/GENERATION.json"
+    m = json.loads(p.read_bytes())
+    change(m)
+    p.write_bytes(json.dumps(m).encode())
+    assert bs.prove(small[0], succ, small[1])["problems"]
+
+
+def test_the_proof_finds_a_missing_or_added_exchange_file_and_a_lost_configuration(small):
+    succ = successor(small)
+    extra = succ / "exchange/more.jsonl"
+    extra.write_bytes(b"")
+    assert "the exchange files are not the same" in bs.prove(small[0], succ, small[1])["problems"]
+    extra.unlink()
+    next((succ / "producer_config").iterdir()).unlink()
+    assert any("producer configurations" in x for x in bs.prove(small[0], succ, small[1])["problems"])
 
 
 def test_the_proof_finds_a_changed_receipt_or_text(small):
