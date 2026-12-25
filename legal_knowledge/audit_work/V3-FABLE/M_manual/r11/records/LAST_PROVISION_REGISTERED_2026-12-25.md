@@ -12,3 +12,12 @@
 5. The 80 used questions: at least 51 critical provisions anywhere and 48 in the main list, none lost.
 6. Step 2: every annex has a heading taken from its own print, with its date; none is presented as part of the Rules, and none is said to be in force. 12 fresh questions on entitlement and diseases, written from the printed documents: the pages needed are shown at least as often as before.
 7. The owner decides before it enters the evaluated search data.
+
+## Step 1, marks 1 and 2 (25 December 2026, commit ba0f996f; list units_18g_last against units_candA_v3)
+- **Eight documents, not six:** the same fault stands in the Air Force Act (section 194) and the Disposal of Private Property Act (section 17). Both are accepted into this repair before any answer is asked for; the marks apply to all eight.
+- **Mark 1 met:** the end of all eight read on the page image by the reviewer; each ends with its own last sentence, some followed by a printed footnote or, in rule 14 of 2008, by the printed page number. Accepted.
+- **Mark 2 met on the list:** 5,987 provisions in both, numbers, pages and headings equal, exactly eight texts differ, each the beginning of the old one. Still to be repeated on the served library.
+
+## Correction by the reviewer to the fault and to mark 6 (before step 2 is built)
+**I had called the matter behind the Entitlement Rules foreign. That is wrong.** The Rules themselves annex it: the 2023 Rules name Annexure I (casualties of 1939 to 1948), Annexure II (emergency after 1948) and Annexure III (letter of 16 April 1996 on cadets); the 2008 Rules name the letter as Annexure I and the other two as II and III (both on page 2 of the scan). Most annexures carry the word on the first page, partly by hand. What stays wrong is only the number: they are not rule 21 or rule 14.
+**Mark 6 now reads:** every annexure has a heading from its own print, with its date, and is named as an annexure to these Rules under the number the Rules give it, together with the class of cases for which the Rules refer to it. Where print or hand on the annexure gives another number than the Rules, the reader is told. Nothing is said about whether it is in force. The 12 fresh questions stay. The statements of objects and reasons are named as such and never as part of the Act.

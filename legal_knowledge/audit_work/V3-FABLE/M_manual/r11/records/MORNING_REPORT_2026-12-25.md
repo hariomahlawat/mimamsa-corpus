@@ -61,7 +61,7 @@ The night's work made the search safer and the documents more complete. It did n
 - **Bilingual documents:** in the trial library the Tribunal's rules open in English, 34 of 34, 10 of 10 and 3 of 3. This passed in the third round; the first two failed.
 - **Everyday use, 14 questions:** 10 of 26 critical provisions were in the main list. By the strict marks, 1 of the 14 answers was enough on its own.
 - **Unneeded text:** readers found about three passages in four of no use.
-- **Wrong citation found this morning, also in r4:** rule 21 of the 2023 Entitlement Rules and rule 14 of the 2008 Rules include a letter of 1996 and instructions of 1946 that are printed after them. Do not cite those parts as the rule. Four other documents have a similar fault at their last provision (Navy Regulations part II, Navy Act, Bharatiya Nyaya Sanhita, Tribunal Act); there it is forms or the Bill's statement of reasons.
+- **Wrong citation found this morning, also in r4:** rule 21 of the 2023 Entitlement Rules and rule 14 of the 2008 Rules include a letter of 1996 and instructions of 1946 that are printed after them. Do not cite those parts as rule 21 or rule 14. (Corrected after sending: they do belong to the Rules, as their Annexures I to III, to which the opening rules refer for certain cases.) Six other documents have a similar fault at their last provision (Navy Regulations part II, Navy Act, Air Force Act, Bharatiya Nyaya Sanhita, Tribunal Act, Disposal of Private Property Act); there it is forms or the Bill's statement of reasons.
 
 **Criminal law, your new priority**
 - **Starting point:** 40 fresh, sealed questions; none of the 47 needed criminal provisions was shown, and 12 of 25 in service law.
@@ -155,5 +155,5 @@ Measured on this computer only. No limit was set.
 **Next in search, in your order**
 1. Bilingual repair, after your decision on PR 216.
 2. Finding criminal law by dates and circumstances: second idea, marks already fixed.
-3. The wrong ending of the last rule in both Entitlement Rules and four other documents: marks fixed, nothing built.
+3. The wrong ending of the last rule in both Entitlement Rules and six other documents: marks fixed, nothing built.
 4. Pension Regulations Part I.
