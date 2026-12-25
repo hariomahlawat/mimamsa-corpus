@@ -10,3 +10,10 @@ Tested on the reviewer's own copy with its own database. All marks needed:
 6. **Use:** start script, sign-in, answer, original page, print, saved work after a restart; written answers off; no call outside the computer. No page of the 17 letters quotable; code pairs 1,284 of 1,284.
 7. **Way back:** r6 starts on the same database, shows the saved work and gives its earlier answers.
 A build that fails a mark is not given to the owner. Not a release, not for production.
+
+## Addition (25 December 2026, before the build exists): the block for court passages goes in
+The owner decided PD-JB-01: "Yes, closed block". So r7 also holds claude/r11-judgments-block (b56f81bd, tested by the reviewer; a trial merge with e23a548c shows no conflict).
+- **Mark 2** then allows one more difference in the reply: the new field `judgments_apart`.
+- **Mark 8 (new):** the six marks of JUDGMENTS_IN_ANSWERS_REGISTERED are met again on the build: on the 80, all law passages above as in r6, every court passage in the closed block of its own answer, at least 10 % fewer letters above the block; heading in sight, opened by click, Enter and Space; printed in full.
+- **Mark 9 (new), both changes together:** where the program says that the question names a held judgment, that judgment stands in the open list, not in a closed block. Tested on the first 24 questions and the two sets of 20. A question that names no case gets the block.
+- **Way back (mark 7):** an answer saved in r7 opens in r6 with all its passages, and one saved in r6 opens in r7.
