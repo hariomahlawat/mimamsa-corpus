@@ -1120,6 +1120,22 @@ public sealed partial class SearchService
     public const int LeadPassages = 20, PassagesPerGroup = 3;
 
     // ------------------------------------------------------------------ identifier tiers
+    /// Whether the question names a decision: a citation or case number, or parties recorded for a held judgment. The parties
+    /// are found by the same matching as in the search; inside a sentence it is tried on the words on both sides of "v".
+    public bool NamesCase(string question)
+    {
+        if (Identifiers.Recognise(question).Any(i => i.Kind != IdKind.Section)) return true;
+        bool Hidden(int d) => _docHidden(_ix.Docs[d].DocId);
+        var w = question.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        if (_ix.Resolver.ResolveCaseName(w, Hidden) is not null) return true;
+        for (int i = 1; i < w.Length - 1; i++)
+            if (w[i].TrimEnd('.').ToLowerInvariant() is "v" or "vs" or "versus")
+                for (int l = 1; l <= 4 && i - l >= 0; l++)
+                    for (int r = 1; r <= 4 && i + r < w.Length; r++)
+                        if (_ix.Resolver.ResolveCaseName(w[(i - l)..(i + r + 1)], Hidden) is not null) return true;
+        return false;
+    }
+
     (List<Hit> pinned, List<Hit> mentions, List<string> rest) IdentifierTiers(string raw, Ctx ctx)
     {
         var ids = Identifiers.Recognise(raw);

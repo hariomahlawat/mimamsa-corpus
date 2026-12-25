@@ -743,6 +743,9 @@ public static partial class Api
                 abstained, model = ans.ModelId, synthesis_state = synthState, selected_by = ans.SelectedBy,
                 synthesis = synthesis.Select(x => new { text = x.Text, cites = x.Cites }), synthesis_dropped = ans.SynthesisDropped,
                 evidence = evidence.Select(EvidenceJson),
+                // the page shows these in a block of their own below the law; absent when the question names a decision
+                judgments_apart = s.Search.NamesCase(ans.Question) ? null : evidence.Where(e => e.Role != EvidenceRole.CONTRARY
+                    && s.Generation.Documents.GetValueOrDefault(e.DocId)?.IsCaseLaw == true).Select(e => e.Ref).ToList() is { Count: > 0 } apart ? apart : null,
                 clarification = ClarificationOf(exp) is not { } clar || further is not { Count: > 0 } || abstained ? null
                     : clar.For(evidence.SelectMany(e => UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase), further.Select(e => (e.Ref, (IReadOnlyList<string>)(UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []))).ToList()) is not { } offer ? null
                     : new { id = offer.Id, question = offer.Question, choices = offer.Choices.Select(c => new { value = c.Value, label = c.Label }), placements = offer.Placements.ToDictionary(x => x.Key, x => new { promote = x.Value.Promote, withhold = x.Value.Withhold }) },

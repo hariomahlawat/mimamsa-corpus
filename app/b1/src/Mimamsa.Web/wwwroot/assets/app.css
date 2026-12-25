@@ -590,6 +590,10 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
 .ask-clarify select { max-width: 100%; }
 .ask-presupposes { margin: var(--space-1) 0; }
 .ask-group > h3 { font-size: var(--size-xs); text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); margin: 0 0 var(--space-2); font-weight: 600; }
+.ask-judgments { margin: 0 0 var(--space-5); border: 1px solid var(--border-subtle); }
+.ask-judgments > summary { cursor: pointer; padding: var(--space-3); }
+.ask-judgments > summary > span { display: block; color: var(--fg-muted); font-size: var(--size-sm); }
+.ask-judgments > .ask-group { margin: 0; padding: 0 var(--space-3) var(--space-3); }
 .ask-group.contrary > h3 { color: var(--prov-contrary-fg); }
 .ask-items { list-style: none; margin: 0; padding: 0; }
 .ask-item { position: relative; padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + var(--rule-w)); border-bottom: 1px solid var(--border-subtle); cursor: pointer; }

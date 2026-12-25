@@ -141,6 +141,22 @@ public class C14SearchSiteTests
     static SearchService Svc() => new(Ix, _ => false);
     static string Doc(Hit h) => Ix.Passages[h.PassageIndex].DocId;
 
+    // An answer keeps its judgments in the main list only when the question names a decision.
+    [Theory]
+    [InlineData("Vale v Lark", true)]
+    [InlineData("What did the court decide in Vale v. Lark on leave?", true)]
+    [InlineData("What does 2025 INSC 549 say about pensions?", true)]
+    [InlineData("What have the courts held about leave?", false)]
+    [InlineData("Can a soldier appeal under section 26?", false)]
+    [InlineData("army v navy: which rules apply?", false)]
+    [InlineData("v", false)]
+    [InlineData("", false)]
+    public void A_question_names_a_case_only_by_citation_or_recorded_parties(string question, bool named)
+        => Assert.Equal(named, Svc().NamesCase(question));
+
+    [Fact] public void A_hidden_judgment_is_never_named()
+        => Assert.False(new SearchService(Ix, _ => true).NamesCase("Vale v Lark"));
+
     [Fact] public void CaseNameTierPinsBothJudgmentsNamedVsAboveCitingDocuments()
     {
         var r = Svc().Search("Vale v Lark", new SearchFilters());
