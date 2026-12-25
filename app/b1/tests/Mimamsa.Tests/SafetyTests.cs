@@ -123,6 +123,7 @@ public class SafetyHttpTests(ServiceFixture f)
         var (c, _) = await f.Login("reader");
         var r = await c.GetAsync("/api/documents/syn-s-act");
         Assert.True(long.TryParse(r.Headers.GetValues("X-Mimamsa-Policy-Epoch").Single(), out var e1));
+        Assert.Equal("NOT_PRODUCTION", r.Headers.GetValues("X-Mimamsa-Site-Notices").Single());   // codes only; an open page follows a change (journeys: the banner)
         var p = JsonNode.Parse(await c.GetStringAsync("/api/policy"))!;
         Assert.True(p["epoch"]!.GetValue<long>() >= e1);
         Assert.Equal(HttpStatusCode.Unauthorized, (await Anon().GetAsync("/api/policy")).StatusCode);

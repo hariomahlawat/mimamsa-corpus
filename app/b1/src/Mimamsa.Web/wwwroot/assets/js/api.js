@@ -5,6 +5,7 @@ export const state = { session: null, online: true, listeners: new Set(), epoch:
 /** C14 F05: every API response names the serving-policy epoch; a change means a withdrawal or reinstatement happened,
  *  and open documents must be re-checked (event "mimamsa:policy-changed"). */
 export function noteEpoch(r) {
+  noteNotices(r);
   const v = r?.headers?.get?.("X-Mimamsa-Policy-Epoch");
   if (v == null || v === "") return;
   const e = Number(v);
@@ -12,6 +13,14 @@ export function noteEpoch(r) {
   const before = state.epoch;
   state.epoch = e;
   if (before !== null && before !== e) window.dispatchEvent(new CustomEvent("mimamsa:policy-changed", { detail: { from: before, to: e } }));
+}
+
+/** Every API response also names what the site cannot do at present. While that differs from what the session on screen says (another
+ *  library was put in service), every response asks for a refresh, so one that failed is tried again. */
+function noteNotices(r) {
+  const n = r?.headers?.get?.("X-Mimamsa-Site-Notices");
+  if (n == null || !state.session?.degraded) return;
+  if (state.session.degraded.map((d) => d.code).join(",") !== n) window.dispatchEvent(new CustomEvent("mimamsa:notices-changed"));
 }
 
 export class ApiError extends Error {
