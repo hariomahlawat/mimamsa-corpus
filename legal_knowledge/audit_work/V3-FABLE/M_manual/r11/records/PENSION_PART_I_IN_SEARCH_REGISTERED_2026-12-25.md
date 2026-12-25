@@ -35,3 +35,19 @@ Two points before the vectors: several regulations bear the same short title ("W
 - **Correction by the reviewer:** Appendix IV of Part I does not hold the Entitlement Rules of 1982. The page prints only the title and that they were "under revision, hence not published". The statement above went by the heading alone and has been taken out. The engineer found it on the page image.
 - **67 titles** now carry their section or chapter: each compared by script and reading with the section lines printed above it, all right.
 - **Appendices:** 12 entries for Part I (pages 109 to 145) and 23 for Part II (91 to 183), no page missing or double; names compared with the first page of each, all right.
+
+## Part II and the Private Property Rules in the search, measured alone: FAILED on mark 2 (25 December 2026)
+Trial copy on exp18h with Part I read as a judgment, vectors a9089236…, search by meaning on (17,895 texts loaded). The 80 used questions asked once; all 80 with a pack, no error. Compared with the stored answers of the version before the division (17,589 texts).
+- **Needed provisions:** 50 to 49 anywhere, 47 to 46 in the main list. Lost: Regulations vol. 1 no. 341 (employment after retirement), first in its answer before, now displaced by regulation 81 of Part II (the declaration a pensioner makes on the same matter), and not shown at all. None gained.
+- **Main list:** 4,720 to 4,749 letters on average, so longer. The mark allows neither.
+- 27 of 80 answers changed; 53 are the same.
+- **Seen by the reviewer in reading the changes, outside the marks:** one more real loss, where the key names no provision: the rule on who has to prove a late claim (Entitlement Rules 2008, rule 7) is gone from a question that asks exactly this. Some gains as well (property of missing persons for a question on a missing man). Several new passages have nothing to do with the question (funeral expenses, medical examination for commutation).
+- **Limit:** the version before ran on earlier code. The loss of 341 is explained by the new piece in its place; small changes under Further provisions may have other causes.
+**Ruling:** the division itself is right (mark 6), but these pieces do not go into the search of an evaluation build. The 30 development questions were not asked; the mark has already failed. Marks unchanged.
+**Same pattern as paragraph 168:** a text comes in, takes the one place, and a needed provision disappears completely. Part I would add more texts of the same kind and is not measured before this is understood.
+
+## Part I: identity of the held copy
+- Hash 82717d4e…, 145 pages. The reviewer fetched the same file from the site of the Department of Ex-Servicemen Welfare on 16 December (CORPUS_GAP_AND_QUALIFICATION_R11.md): byte for byte the same.
+- Cover: Pension Regulations for the Army, Part-I (2008), Government of India, Ministry of Defence; preface with date of effect 1 July 2008; regulations 1 to 196 and Appendices I to X complete; the correction register closes the book.
+- The file's own properties call it "Final Draft"; those of Part II do too. Nothing printed on the pages says draft.
+**Finding: identified as Part I (2008), as published by the department.** Not a finding on legal validity or on later amendments. "Search only" rests on completeness not being shown by the automatic check, not on a defect; the owner's quotation policy of 17 December covers it, and the register names that policy for this very copy. The correction is to be made as a new version of the identity record with this evidence, not by an override in the program, and for evaluation builds only.
