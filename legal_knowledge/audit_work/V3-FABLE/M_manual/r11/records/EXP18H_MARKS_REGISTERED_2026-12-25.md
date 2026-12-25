@@ -80,3 +80,13 @@ The application now starts the division at the first readable English page of a 
 **Counted:** 21 answers change against candidate A. Rule 10 of the Investigation Rules stands in the main list of 8 answers and once in the further provisions. New and of no use there: rule 34 (dress of the parties) second in s10, rule 27 (registration of clerks) third in p6. Clean text of a tribunal's housekeeping rules competes with the law an officer needs. Not a mark of this round; belongs to the work on choosing within each body of law.
 
 **To pass:** the last provision of an instrument ends at its signature line or where a new notification begins, and rules of a second instrument in the same file are not presented as part of the first. Then: the last provisions of all divided documents read, marks 2 to 6 again.
+
+## Result of the third round (25 December 2026; code d978d4a8, PR 216; vectors 72d6f5f3; scripts and AI judgement)
+**All eight marks are met. The trial library exp18h with the bilingual repair is accepted as development state;** not in r4, nothing signed.
+- **Mark 2:** rule 10 of the Investigation Rules ends with its own last sentence (287 characters), the last Procedure Rule before the forms. S.R.O. 65 and the forms are found by search and open as pages. The last Amendment Rule keeps the printer's lines, as four other instruments do: disclosed, no second heading.
+- **Marks 1, 3, 7, 8:** only these two of 6,005 provisions differ from round 2 (engineer's unit lists); opening every provision gives the same counts as in round 2.
+- **Marks 4 and 5:** critical provisions 51 and 51 anywhere, 48 and 48 in the main list, none lost against r4. 29 of 80 answers changed against r4; passages 771 and 771.
+- **Mark 6:** 15,522 of 15,522 evaluated vectors kept, own program.
+- Rule 10 of the Investigation Rules no longer crowds the answers: with its foreign text gone, 9 of its passages left the 80 answers.
+
+**New finding, not part of this repair:** in both Entitlement Rules the last rule takes in what is printed after it: rule 21 of 2023 (31,247 characters) and rule 14 of 2008 (29,682). Also regulation 549 (10,035) and the last regulations of Navy parts I and II. This is evaluated search data, so a change needs its own proposal, list of effects and marks.
