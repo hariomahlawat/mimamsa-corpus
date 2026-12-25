@@ -25,3 +25,14 @@ A and B are built and tested apart. A failure of a mark means that the repair is
 ## Proposals agreed before any code (marks unchanged)
 **A:** an Act held under another Act, divided into Parts or Chapters, whose title shares no subject word with its parent's, has a place by meaning only through the smallest division naming the parent. Today this is only the Finance Act 2017, sections 156 to 189. Pointed out by the reviewer: section 181 misprints the parent's name, and the heading of the Part does not stand at the start of a line in the text. Sections 185 and 187 keep their places.
 **B:** only the lead another service needs is changed (0.040 today). The engineer writes 200 other sentences first and fixes the rule for the value before any score; the 48 sentences here run once on the final code.
+
+## Repair A, first test (commit 74b742ee, PR 225): mark A4 failed, not adopted in this form
+80 used questions, each with a pack; 9 answers changed.
+- **A1 met.** Sections 32 and 38, still shown (a13, i13), come in by words; no section outside sections 156 to 189 has a place by meaning. Read from the code and from the lanes of r5; the lanes of this commit were not traced.
+- **A2 met.** 50 anywhere, 47 in the main list, none lost, none gained.
+- **A3 met.** Sections 29, 60, 76, 156, 181, 184 and 189 open; the Act is found by its words and by a named section.
+- **A4 FAILED.** Main list 4,720 to 4,786 letters on average, 669 to 675 passages.
+- **A5 met.** No fitting passage was replaced. The reviewer read all changes.
+- Finance Act passages 9 to 3 (in a13, i13 and a1; the last belongs to the part kept).
+**What takes the freed places:** the next provision by meaning, and it mostly does not fit either: a Navy regulation on charcoal (i6), the eligibility of Tribunal members (i12), sending ammunition by goods train (a8), one section each of the Evidence Act and the Penal Code for a house plot (a15). One clear gain: Regulations no. 903 on lost stores (d2), which is not in the key.
+**Next form, agreed as one more try on the same questions, marks unchanged:** the freed place stays empty. This is a second look at used questions; it has no value to be set, which limits the danger of tuning. If a mark fails again, A is closed or goes to the owner.
