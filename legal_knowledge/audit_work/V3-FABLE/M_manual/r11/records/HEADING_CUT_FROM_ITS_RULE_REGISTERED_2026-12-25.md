@@ -16,3 +16,18 @@
 4. On the used sets (80, 18, 48) no needed provision is lost; every changed answer is listed.
 5. Of the eight needed rules more than one is shown. No number is promised.
 6. If the change alters the search data, it goes through the owner's rule on search data (24 December) first.
+
+## Correction and addition (25 December 2026, still before any code)
+**The reviewer's likely way was wrong.** The engineering session read the code: the search by provision finds the right rule. The rule is then tied to every passage it touches, and the answer opens the first of these, which is the passage before, because the heading stands at its end. The words of the heading mislead nothing there.
+**The extent is larger than written above.** A rough count by the engineering session over the whole library, by form, gives 622 passages in 37 of 117 law books that end with a numbered heading (CrPC 1973 124, IPC 102, Navy Act 46, Evidence Act 43, Entitlement Rules 2023 39, Army Act 26). Tables of contents are counted too, so the real number is smaller. The count above concerned stored answers only.
+
+**Two possible forms.** (a) In the app: when the first passage of a provision holds no more of it than its heading, the next one is opened. (b) New cuts in the library. Form (a) is tried first: it leaves library, word index and search data as they are, so the owner's rule on search data is not touched.
+
+**Marks for form (a), all needed.** Marks 1, 2, 3 and 6 above were written for form (b); they stay for that form. For form (a) they read:
+- **a1.** For each of the 14 rules, the passage opened for it holds the first text of that rule. The heading is seen with it, marked as coming from the passage before; page and place of both are right.
+- **a2.** Library, word index and search data are byte for byte those of the build it is compared with.
+- **a3.** For every provision of every law book: the passage opened before and after. Only provisions whose first passage holds nothing but the heading may change. All changes are listed by book; the reviewer reads a random sample of 40, and none may be worse.
+- **a4.** On the 80, the 18 and the 48 no needed provision is lost; every changed answer is listed; the main list of the 80 is at most 2 % longer in letters.
+- **a5.** Of the eight needed rules more than one is shown.
+- **a6.** No answer of these sets shows a passage that holds nothing but a heading, from whichever search. Such a passage gives its place to the next one, with the heading above it; when that one may not be quoted, or stands in the answer already, the place goes to the next result. A page can still be found by its heading in the search.
+- **a7.** What may not be quoted before may not be quoted after. If the next passage is withheld, nothing of it is shown and the answer does not present the passage before as the rule.
