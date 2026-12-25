@@ -84,3 +84,5 @@ New sets, sealed before asking: 8 names with service numbers (SHA-256 4e3bf0b83c
 - **All replies compared with the second version:** 23 of 24, 20 of 20, 20 of 20 and 10 of 10 the same; the one that differs is the repaired one. The 80, 18 and 48: the same as in r6.
 - **Mark e, small letters:** shown in 8 of 10; comparison with r6 still to be made. **Mark f, longer names:** no wrong claim in 6.
 - **8 names with service numbers:** 7 shown. **One is neither shown nor counted, so this condition is not met.** Its record reads number, single letter "A", "EX HAV SH", name. The reply calls another judgment with the parties in the other order the named one, and does not say that a second exists.
+- **Comparison with r6:** small letters: 8 of 10 shown against 7, none lost, so **mark e is met**. Names with service numbers: 7 of 8 against 2, none lost. Longer names: the same passages as in r6. No law passage lost, no answer longer by more than one passage.
+- **Open:** only the one name with a service number and a title.
