@@ -29,4 +29,9 @@ Three documents change: Pension Regulations Part I 114 to 196, Part II 37 to 105
 - **On the pages:** drawn by lot (30, 15, 15) and the ten longest of each: 38 of Part I, 22 of Part II, 19 of the Rules, cut from the page and read. Number, beginning and title right in all 79. For the ends, a few cuts showed an earlier place with the same words or were not found (among them Part I 1, 67, 79, 105 and Part II 30, 76, 95); there the script above shows that the next title follows without a gap.
 - Tables at the end of a piece (Part I 45, 94, 98, 121, 139, 181) stand in the order of the text layer, not of the columns.
 **Mark 6 met for all three, by AI reading.** Marks 1 to 5, 7 (measured apart) and 8 are open.
-Two points before the vectors: several regulations bear the same short title ("WHEN ADMISSIBLE"), which says nothing without the section line above it; and the appendices of both Parts (about 94,000 and 148,000 letters, among them Appendix IV of Part I, the Entitlement Rules of 1982) now stand under no regulation, rightly, and need entries in the annexure record, or they cannot be reached as provisions.
+Two points before the vectors: several regulations bear the same short title ("WHEN ADMISSIBLE"), which says nothing without the section line above it; and the appendices of both Parts (about 94,000 and 148,000 letters, among them Appendix IV of Part I) now stand under no regulation, rightly, and need entries in the annexure record, or they cannot be reached as provisions.
+
+### Titles and appendices (e209e265)
+- **Correction by the reviewer:** Appendix IV of Part I does not hold the Entitlement Rules of 1982. The page prints only the title and that they were "under revision, hence not published". The statement above went by the heading alone and has been taken out. The engineer found it on the page image.
+- **67 titles** now carry their section or chapter: each compared by script and reading with the section lines printed above it, all right.
+- **Appendices:** 12 entries for Part I (pages 109 to 145) and 23 for Part II (91 to 183), no page missing or double; names compared with the first page of each, all right.
