@@ -24,7 +24,7 @@ from pathlib import Path
 
 from mimamsa_contract.c16 import digests, verification
 
-from . import register_fit
+from . import REPO, library_fit, register_fit
 from .errors import BuildRefused
 from .fsutil import json_pretty
 
@@ -185,6 +185,19 @@ def require_true_labels(reg: dict, derived_text: list[dict]) -> None:
     wrong = [f for f in register_fit.check(reg, held) if f[0] in register_fit.LABELS]
     if wrong:
         _bad(f"REGISTER_LABELS: {len(wrong)} pages carry the wrong label of their text's origin, first {wrong[0]}", "S4")
+
+
+def require_library_fit(derived_text: list[dict], repo: Path = REPO, fixture: bool = False) -> None:
+    """The library is built with the program of this commit: a repair and the corrected pages it needs come together or not at all.
+    `fixture`: a made-up library of the offline mirror may lack the documents, never hold them wrongly."""
+    try:
+        repairs = library_fit.load((repo / library_fit.RULES).read_bytes())
+    except (OSError, ValueError) as e:
+        _bad(f"LIBRARY_FIT: {e}", "S4")
+    wrong = library_fit.check(repairs, library_fit.in_source(repairs, repo), derived_text)
+    wrong = [f for f in wrong if not (fixture and f[0] == "DOCUMENT_NOT_HELD")]
+    if wrong:
+        _bad(f"LIBRARY_FIT: {len(wrong)} findings, first {wrong[0]}", "S4")
 
 
 def accelerator_files(inp) -> dict[str, bytes]:

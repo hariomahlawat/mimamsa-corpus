@@ -1076,6 +1076,7 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
     c16.update(product_inputs.tree_files(inp))   # contract 2.2: listed in RELEASE.json and read by the disclosure pre-check
     if product_inputs.REGISTER_PATH in c16:
         product_inputs.require_true_labels(json.loads(c16[product_inputs.REGISTER_PATH]), recs["derived_text"])
+    product_inputs.require_library_fit(recs["derived_text"], fixture=_fixture_build(ctx))   # with or without a register: every library
     write_release_tree(work / "tree", release_manifest_template=inp.template, spec=ctx.spec, defaults=inp.defaults, register=inp.register,
                        key_id=inp.inv["dev_signing"]["key_id"], v1_source=inp.v1_source, records=recs, originals=originals,
                        texts=texts, research=inp.v1_group("research/"), c16_files=c16)
