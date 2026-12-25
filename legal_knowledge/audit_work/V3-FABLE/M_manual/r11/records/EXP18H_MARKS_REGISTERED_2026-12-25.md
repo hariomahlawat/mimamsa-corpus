@@ -64,3 +64,19 @@ The application now starts the division at the first readable English page of a 
 - Counted, without a mark: every document whose headings change because of the dash rule, named by the engineer beforehand; answers with rule 10 of the Investigation Rules in the main list.
 
 **Before it is served:** the engineer withdrew the dash rule for headings, since it would have changed the headings of 202 provisions in 7 documents and with them evaluated search data. Many headings of the Procedure Rules therefore run on into the text. Mark 1 is read as in the first round and for candidate A: the opened provision begins with its own number and its printed heading, on the right page. A heading line that carries more than the printed heading does not fail mark 1; it is counted and named as a fault of display. The code served is 20867b45 (PR 215 and the bilingual division).
+
+## Result of the second round (25 December 2026; code 20867b45, vectors 828c9632; scripts and AI judgement)
+**Mark 2 fails at one provision; the other seven are met.** So the round is not passed yet.
+
+| Mark | Result |
+| --- | --- |
+| 1 | met: Procedure Rules 34 of 34, Investigation Rules 10 of 10, Amendment Rules 3 of 3 (the page prints three), each in English with number and printed heading on the right page. 32 of these 47 heading lines run on past the printed heading or are a rule without heading: fault of display |
+| 2 | **not met:** rule 10 of the Investigation Rules runs on into the unreadable Hindi text and then into S.R.O. 65, the separate Rules of 2008 on appointing Vice-Chairpersons and Members, with their own rule 1. The same in r4. The last Procedure Rule carries the forms, the last Amendment Rule the printer's lines: no second heading, but not part of the rule |
+| 3 | met: opened on the served library, every provision outside the three instruments gives the same as candidate A; the unit lists differ in these three documents only |
+| 4 and 5 | met: 51 and 51 anywhere, none lost against r4 or candidate A. Main list 48 → 47 (i11, as in the first round) |
+| 6 | met: 15,522 of 15,522 kept, own program |
+| 7 and 8 | met: records and pages are those of the first round |
+
+**Counted:** 21 answers change against candidate A. Rule 10 of the Investigation Rules stands in the main list of 8 answers and once in the further provisions. New and of no use there: rule 34 (dress of the parties) second in s10, rule 27 (registration of clerks) third in p6. Clean text of a tribunal's housekeeping rules competes with the law an officer needs. Not a mark of this round; belongs to the work on choosing within each body of law.
+
+**To pass:** the last provision of an instrument ends at its signature line or where a new notification begins, and rules of a second instrument in the same file are not presented as part of the first. Then: the last provisions of all divided documents read, marks 2 to 6 again.
