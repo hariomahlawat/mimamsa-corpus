@@ -86,3 +86,10 @@ New sets, sealed before asking: 8 names with service numbers (SHA-256 4e3bf0b83c
 - **8 names with service numbers:** 7 shown. **One is neither shown nor counted, so this condition is not met.** Its record reads number, single letter "A", "EX HAV SH", name. The reply calls another judgment with the parties in the other order the named one, and does not say that a second exists.
 - **Comparison with r6:** small letters: 8 of 10 shown against 7, none lost, so **mark e is met**. Names with service numbers: 7 of 8 against 2, none lost. Longer names: the same passages as in r6. No law passage lost, no answer longer by more than one passage.
 - **Open:** only the one name with a service number and a title.
+
+## Fourth addition (25 December 2026, before the head 91ca4bdf is asked anything)
+- **Titles** (SH, Smti, Srimati, Shrimati, Mst, Prof) are left out like ranks.
+- **Also allowed,** found by Codex: a further party after or before "and" or "&" blocks the match, because the question then names another case. It can only take a match away.
+- **Mark g (new):** 6 fresh questions in which "and", "& Ors.", "and another" or the like follows or stands beside the name of a held case without naming a further party: the named judgment is shown in at least 5, and none that r6 shows is lost. 3 questions with a further party: in none does the reply say that the question names the held case.
+- The 8 fresh names with numbers or titles stay as fixed before: all shown or counted.
+- **No acceptance without a clean Codex review of the final head.** Its usage limit is reached; the review waits until it is available again.
