@@ -99,3 +99,5 @@ Not touched: the reviewer's own runs before and after the endings (the candidate
 
 ### Ruling on the repair, on valid runs (25 December 2026)
 Repeated with the search by meaning on (17,589 texts in each run, as the engineer reports): 1.1 and 1.25 lose one needed provision, 1.5 and 2 none, none gains. The unchanged rule chooses 2. Above 1.306 (27.86 / 21.33) section 58 stays before paragraph 168. No factor meets both the rule and mark 2. **Closed as failed on the arithmetic; the 80 were not asked.** PD-END-01 goes to the owner again.
+
+**Owner, 25 December 2026, on PD-END-01: "Yes, allow it".** Evaluation builds may use the corrected endings with this one loss on record. Mark 5 stays failed and unchanged; the permission covers evaluation builds and nothing else.
