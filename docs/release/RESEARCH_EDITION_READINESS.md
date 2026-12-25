@@ -1,6 +1,6 @@
 # MIMAMSA Research Edition: readiness register
 
-**As of** 25 December 2026, early morning, `release/r1.1`. The one shared record of both sessions: changes go here, not into a second list. Signing, production activation and operational release are on HOLD.
+**As of** 25 December 2026, afternoon, `release/r1.1`. The one shared record of both sessions: changes go here, not into a second list. Signing, production activation and operational release are on HOLD.
 **States:** DONE (evidence exists), PARTIAL, OPEN, BLOCKED (waits on something named), HOLD (owner).
 **Needs:** what the item needs beyond ordinary development: **2nd machine**, **Owner**, **Reviewer**.
 
@@ -20,16 +20,17 @@
    settled, a signed site would search by words only,
    which the review found not acceptable as the only search (item 9).
    **Update, 25 December:** the evaluated vectors can be checked exactly after all, by repeating the groups of texts they were made
-   in. On the real library the site's own check then passes with no difference and the tolerance unchanged (PR 211, waits for
-   review). Not yet shown on another processor, and a signed site still needs a key that may sign the model.
+   in. On the real library the site's own check then passes with no difference and the tolerance unchanged (merged, PR 211).
+   Not yet shown on another processor, and a signed site still needs a key that may sign the model.
 4. **Passages stop before the exception or time limit that follows.** Repaired in the application (PR 198) and in evaluation build r3.
-   Provisions that the library itself divides wrongly are still to be repaired.
+   Provisions that the library itself divides wrongly: the older Acts (PR 215), the two-language rules (PR 216) and the endings of
+   eight documents (PR 219) are repaired; others are listed and open.
    A production site has one more gate: no key may yet sign a search model, so it refuses the model, and the evaluated research
-   profile does not start without it (PR 208).
+   profile does not start without it (PR 208, merged).
 5. **No production site can be installed.** Setup makes development sites only, a pilot included, and these accept media signed with
    test keys. Nothing outside the media vouches for the keys they carry. [Proposal](R11_PRODUCTION_INSTALL_MODE_PROPOSAL.md).
    **Update, 25 December:** the signed installation sheet is merged (PR 207); the stated kind of site is built and accepted by the
-   independent reviewer, and waits for Codex (PR 208). Setup still refuses until the owner releases the step.
+   independent reviewer, and merged (PR 208). Setup still refuses until the owner releases the step.
 
 ## Register
 
@@ -37,7 +38,7 @@
 | --- | --- | --- | --- |
 | Build from a clean checkout | PARTIAL | Shown for the internal candidate: one script builds and starts it from a fresh clone. Four inputs are not in Git and must be supplied by hash: the library, the vectors, the Manual store and two research tables. The full package build is not yet repeated | |
 | Installation, guided setup | OPEN | Never run end to end ([DQ-1 plan](DQ1_EXECUTION_PLAN.md)) | **2nd machine** |
-| Production installation mode | PARTIAL | Blocker 5. PR 207 merged, PR 208 waits for Codex; the step stays closed in Setup | Codex, Owner |
+| Production installation mode | PARTIAL | Blocker 5. PR 207 and PR 208 merged; the step stays closed in Setup | Owner |
 | Reinstall and uninstall keep data | PARTIAL | Covered in CI journeys; the bundle's own steps are not run | **2nd machine** |
 | Offline operation | PARTIAL | No runtime service is used; not shown on a host without a network | **2nd machine** |
 | Dependencies and prerequisites | DONE for RC-3 | .NET, VC++, PostgreSQL and Python bundled with checked hashes; to repeat for R1.1 | |
@@ -49,16 +50,19 @@
 | Update and rollback of the library | PARTIAL | Works in CI; RC-3 refuses it by design (register 5.6) | **2nd machine** |
 | Corpus integrity | DONE for RC-3 | Signed inventory, 5,138 documents verified on import; to repeat for the pilot library | |
 | Corrected texts in a governed library | OPEN | Blocker 2 | Owner, Codex |
-| Corrected document details | OPEN | The 28 corrections to titles, dates and types that the owner approved on 17 December were never switched on in any build; Pension Regulations Part I is still filed as a judgment. Switched on for the first time in the next trial library | |
+| Corrected document details | OPEN | The 28 corrections to titles, dates and types that the owner approved on 17 December were never switched on in any build; Pension Regulations Part I was still filed as a judgment. Switched on in the library of r5. Part I is now filed as regulations; its older admission record still refuses quotation, and needs a new version in the next library | |
 | Quotation register and research profile bound to a release | PARTIAL | Built and merged (PR 195); no package carries them yet | Codex |
-| Search by meaning on a signed site | PARTIAL | Blocker 3: the exact check is built (PR 211) | Codex, **2nd machine**, Owner (model key) |
+| Search by meaning on a signed site | PARTIAL | Blocker 3: the exact check is merged (PR 211). A build is refused when its search data does not cover its library, and the reader is told when search by meaning is off (PR 222) | **2nd machine**, Owner (model key) |
 | Passages that stop before their limits | PARTIAL | Blocker 4 | |
+| A regulation opens on its own page | DONE for development | Both parts of the Pension Regulations (196 and 105) and the Private Property Rules 1953 (34), with their appendices (PR 220, PR 223). The new pieces are not used in search by meaning: tried once, a needed provision was lost | |
+| Links between provisions | PARTIAL | A link follows the Act or book printed after the number (PR 223); 436 changed links checked twice. Three sections still have links into the wrong Act: BNSS 397, BNSS 501, CrPC 164 | |
+| Old and new criminal codes | PARTIAL | Wrong section pairs corrected against the ruled tables (PR 221). Finding the right old or new section from the facts and dates: three attempts failed their marks and are closed | **Owner**: next step (PD-CL-03) |
 | Notice on scanner text | DONE for development | 5,395 scanner pages and 1,990 AI-transcribed pages labelled, seen on screen in the reader and in answers; 104 pages with very little text say so. In evaluation build r3 | |
 | Quotations shown without their last check | FIXED in the code, not in any build | After 200 answers to one user in an hour, answers still appeared but skipped the re-check before display and lost their warning labels. Present since 15 December, so also in the owner's evaluation build of 24 December and in RC-3. Now the user's oldest record makes room, and quotations without a record are withheld. Tested through the real route | RC-3 is frozen: **Owner** to decide if it is ever used; Codex |
 | Copies the register could not release | OPEN | of its 2,745 entries, 49 name judgments the library does not hold and 572 are refused because an older record says completeness was not checked; those stay readable, not quotable (PD-QP-02, owner) | Codex |
 | Third-party notices | DONE for RC-3 | Accepted by Codex for that exact package; to repeat for R1.1 | |
 | Everyday use by an officer | OPEN | Fourteen everyday tasks on the r4 candidate, marked by the independent reviewer (AI): 26 critical provisions, 10 in the main list, 2 under further provisions, 5 only as a link, 9 absent. By the marks fixed beforehand 1 task of 14 is fully served; counting only missing provisions, 5 are complete, 4 lack one, 5 lack two or more | |
-| Printing an answer | PARTIAL | An answer printed as a blank sheet; repaired in PR 209, waits for Codex. An answer or passage cannot yet be saved | Codex |
+| Printing an answer | PARTIAL | An answer printed as a blank sheet; repaired (PR 209, merged). An answer or passage cannot yet be saved | |
 | On-screen notices | DONE | Research aid, completeness, page defects, service, changes of criminal code | |
 | Exclusion media for the installation test | PARTIAL | The owner allowed a test-only key for DQ-1 alone (24 December). Not issued until the package is fixed ([plan](DQ1_EXECUTION_PLAN.md)) | |
 | Exclusion media for a pilot site | BLOCKED | None issued; the test media must not be used | **Owner** (register authority) |
@@ -84,9 +88,10 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 ### Completed
 | Item | Evidence |
 | --- | --- |
-| Evaluation build the owner can use offline (r3) | 240 answers equal to the accepted version; checksums unchanged |
-| Passages continue to their limits | PR 198, in r3; sections cut in the library itself are still to be repaired |
-| Unread scanner text and AI transcriptions are labelled | in r3, seen on screen in the reader and in answers |
+| Evaluation build the owner can use offline (r4) | accepted by the independent reviewer on 25 December; now the way back |
+| Evaluation build r5, commit 759b4d04 | built; every build check passed; 2,086 corrected pages served. Accepted by the independent reviewer on 25 December: 80 of 80 answers equal to the accepted test copy; one needed provision lost against r4, allowed by the owner. The current evaluation build; r4 kept |
+| Passages continue to their limits | PR 198, since r3; sections cut in the library itself are repaired in part (PR 215, 216, 219) |
+| Unread scanner text and AI transcriptions are labelled | since r3, seen on screen in the reader and in answers |
 | Engineering to bind register, research profile and vectors to a release | PR 195; no package carries them yet |
 | What search by words alone loses, on 80 used questions (item 9) | shown anywhere 51 to 27 of 150 critical provisions; main list 48 to 25; first six 42 to 20. **Not acceptable as the only search** |
 | What a production library would lack | [inventory](PRODUCTION_LIBRARY_INVENTORY.md) of the 237 corrected documents, counted twice |
@@ -97,14 +102,14 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 ### Outstanding, in order
 | # | Item | Waits on | Who | Date |
 | --- | --- | --- | --- | --- |
-| 1 | A provision named in a question comes first (PR 204); then evaluation build r4 and its independent check. Accepted by Fable, checks green; a candidate of r4 is built and tested. r3 stays the evaluation build | Codex, at its usage limit since 25 December 01:07 | Opus, Fable | the day Codex answers |
-| 2 | Two-language instruments: page notices in r4; English text divided and corrected in the next library | the second reading is done; the next library | Opus, Fable | notices 25 December; text 28 December |
-| 3 | 2023 Rules quotable in evaluation builds, page by page. The mechanism is built and opens nothing yet (PR 210) | Astra's result for each page; Codex | Astra, Opus | within a day of each result |
-| 4 | Production installer, parts 1 and 2: bundle hash and key fingerprints on a signed sheet. **Merged** (PR 207) | done | Opus | 25 December |
-| 5 | Installer part 3: the kind of site is stated and never falls back; no unsigned model. Built and accepted by Fable (PR 208) | Codex | Opus | the day Codex answers |
-| 6 | Limits for the sampled checks. Production refuses the **whole** library until they are accepted, search by words included. Measured here at full size; for the word index and the graph the recommendation is to check everything (67 s and 7 s) | review; the second computer | Opus, Codex; owner accepts | here done; second computer after 12 January |
-| 7 | Production library: the 198 corrected judgments and orders (196 of them in the present library) keep their earlier text, the approved pages in, two-language instruments and Pension Regulations Part I corrected | Astra, the owner's nominee, Codex | Opus, Fable | a trial library by 6 January; the approved one: no basis |
-| 8 | Search by meaning that a site can check. **A condition for commissioning:** words alone are not enough. The evaluated vectors can be checked exactly (PR 211), so no replacement is needed; texts that differ in the production library need vectors of their own | Codex; the second computer; the model gate (owner) | Opus, Fable | check merged the day Codex answers; use in production: no basis |
+| 1 | A provision named in a question comes first (PR 204), in r4. **Done** | done | Opus, Fable | 25 December |
+| 2 | Two-language instruments: readable English text in place of unreadable scanner text (PR 216), and a build check that keeps the two together (PR 218). In r5. Read twice by AI readers, not by Astra and not by a person | a person's check, for production | Opus, Fable | evaluation: 25 December; production: no basis |
+| 3 | 2023 Rules quotable in evaluation builds, page by page. The mechanism is merged and opens nothing yet (PR 210) | Astra's result for each page | Astra, Opus | within a day of each result |
+| 4 | Production installer, parts 1 and 2 (PR 207). **Merged** | done | Opus | 25 December |
+| 5 | Installer part 3: the kind of site is stated and never falls back; no unsigned model (PR 208). **Merged** | done | Opus | 25 December |
+| 6 | Limits for the sampled checks. Production refuses the **whole** library until they are accepted, search by words included. Measured here at full size; for the word index and the graph the recommendation is to check everything (67 s and 7 s; study merged, PR 213) | the second computer | Opus; owner accepts | here done; second computer after 12 January |
+| 7 | Production library: the 198 corrected judgments and orders (196 of them in the present library) keep their earlier text, the approved pages in, two-language instruments and Pension Regulations Part I corrected (both in the evaluation library of r5) | Astra, the owner's nominee, Codex | Opus, Fable | a trial library by 6 January; the approved one: no basis |
+| 8 | Search by meaning that a site can check. **A condition for commissioning:** words alone are not enough. The evaluated vectors can be checked exactly (PR 211), so no replacement is needed; texts that differ in the production library need vectors of their own | the second computer; the model gate (owner) | Opus, Fable | check merged 25 December; use in production: no basis |
 | 10 | R1.1 package, development key | 4, 5; a library from 7 | Opus, Codex | 8 January with the trial library |
 | 11 | Installation without a network, backup and restore on the second computer | 10; the computer (12 January) | Opus, owner | 12 to 15 January |
 | 12 | Repeat of 11 with the approved library | 6, 7 | Opus, owner | no basis |
@@ -120,6 +125,8 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | Legal Reviewer, or research use only without one | 13 | open |
 | Holders of the register, release and trust-list keys; the exclusion list of the pilot site | 13 | open |
 | Quotation by default replaces decision B8 for copies without a demonstrated defect (PD-QP-01) | 7 | open |
+| Next step for the old and new criminal codes (PD-CL-03): try finding them from facts and dates once more, or not. The comparison table the reviewer wanted repaired first is repaired (PR 221). A new try needs new questions | usefulness, not a gate | open |
+| May the 17 pension letters be quoted? After Astra's result | 7 | open |
 | Lifting the signing hold | 13 | on hold |
 
 ### Is 26 January realistic?
