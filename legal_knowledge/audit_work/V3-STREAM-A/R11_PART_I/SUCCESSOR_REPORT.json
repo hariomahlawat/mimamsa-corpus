@@ -1,0 +1,18 @@
+{
+ "corpus_generation_id": "CG-20261225-streama-c14-5c2b5fe2",
+ "generation_manifest_sha256": "8a8cca67a3e3cc1a9d73edb99036c44f8b8fcaf6fa63f61779b4cfddd8e9ad27",
+ "predecessor": "CG-20261209-streama-c14-ae63b116",
+ "predecessor_revision": "0be2b74d4dfaa6157e8109f9310854e63c035770",
+ "producer_commit": "48dcb834d9a89ca8834089df404813ae8cad0e5e",
+ "script": "legal_knowledge/audit_work/R11-PART-I/build_successor.py",
+ "changed_records": [
+  "ca01-cda-army-pension-part-i"
+ ],
+ "quotable_by_identity": [
+  0,
+  1
+ ],
+ "proof": "PROOF.json: no problem",
+ "strict_validation": "VALIDATION.json: exit 0",
+ "state": "evaluation libraries only; no person has checked the copy"
+}
