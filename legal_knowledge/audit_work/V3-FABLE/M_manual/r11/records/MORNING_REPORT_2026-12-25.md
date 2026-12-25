@@ -61,7 +61,7 @@ The night's work made the search safer and the documents more complete. It did n
 - **Bilingual documents:** in the trial library the Tribunal's rules open in English, 34 of 34, 10 of 10 and 3 of 3. This passed in the third round; the first two failed.
 - **Everyday use, 14 questions:** 10 of 26 critical provisions were in the main list. By the strict marks, 1 of the 14 answers was enough on its own.
 - **Unneeded text:** readers found about three passages in four of no use.
-- **Wrong citation found this morning, also in r4:** rule 21 of the 2023 Entitlement Rules and rule 14 of the 2008 Rules include a letter of 1996 and instructions of 1946 that are printed after them. Do not cite those parts as the rule.
+- **Wrong citation found this morning, also in r4:** rule 21 of the 2023 Entitlement Rules and rule 14 of the 2008 Rules include a letter of 1996 and instructions of 1946 that are printed after them. Do not cite those parts as the rule. Four other documents have a similar fault at their last provision (Navy Regulations part II, Navy Act, Bharatiya Nyaya Sanhita, Tribunal Act); there it is forms or the Bill's statement of reasons.
 
 **Criminal law, your new priority**
 - **Starting point:** 40 fresh, sealed questions; none of the 47 needed criminal provisions was shown, and 12 of 25 in service law.
@@ -87,12 +87,12 @@ Measured on this computer only. No limit was set.
 | --- | --- | --- |
 | Links between documents | no false alarm in 107 runs; 100 of 100 planted faults found | check everything (6.5 seconds) |
 | Word index | a sample found 8 of 20 planted faults, the complete check 20 of 20 | check everything (44 seconds) |
-| Search data by meaning | all 15,521 entries reproduced exactly | check everything (1 to 2 hours, estimated) |
+| Search data by meaning | all 15,521 entries that were repeated came out exactly the same (the file holds 15,522) | check everything (1 to 2 hours, estimated) |
 
 **Blockers**
 1. No other processor has been tested.
 2. No key may sign the search model.
-3. The memory test for repeated library changes failed in 10 of 54 finished runs. The cause is unknown and older than this night's work. Until it is settled, only one library change per start is allowed.
+3. The memory test for repeated library changes failed in 10 of 54 finished runs, and in later runs too. The cause is unknown and older than this night's work. Until it is settled, only one library change per start is allowed.
 
 ## 6. Corpus admission
 - **237 corrected documents (2,056 pages)** are all marked experimental. A production site refuses every one of them.
@@ -112,7 +112,7 @@ Measured on this computer only. No limit was set.
 **Recommendation, not adopted:** if a site must open before the search model is authorised, offer reading, browsing and opening provisions by number, and mark the question assistant as limited.
 
 ## 8. Disk, memory and interrupted jobs
-- **Disk:** about 17 GB free on each drive. Lowest during the night: 11.7 GB on C:. Only our own trial copies and compiled files were removed; all removals are logged.
+- **Disk:** 16 to 17 GB free on C:, 18 GB on E:. Lowest during the night: 11.7 GB on C:. Only our own trial copies and compiled files were removed; all removals are logged.
 - **Memory:** 2 to 3 GB free, enough for one large job at a time.
 - **Interruptions:** Codex was unavailable from 01:07 to 03:54. Nothing was merged without it, and no job was lost.
 
@@ -131,15 +131,16 @@ Measured on this computer only. No limit was set.
 8. **A Legal Reviewer, or a pilot stated to be for research only?**
 9. **Is an AI check such as Astra's enough** for corrected pages beyond the 121 pension pages?
 10. **Complete checks instead of samples** at a production site? We recommend yes, after confirming the times on the target computer.
+11. **May a pilot site hold search data made from the Manual's notes?** This must be settled before the production library is built. Opus recommends no for the pilot, because leaving them out needs no further permission. What the search would lose without them has not been measured.
 
 **Later**
 
-11. May a pilot site hold search data made from the Manual's notes?
 12. AI-written search aids in a production library, only if a test succeeds.
-13. Lifting the signing hold: last of all.
+13. May the 17 pension letters be quoted once their corrected text is accepted? They stay closed until then.
+14. Lifting the signing hold: last of all.
 
 ## 10. Remaining work and readiness
-**26 January:** an evaluation build on this computer exists today. A signed production site is possible only if decisions 5 to 9 are settled in the first days of January and the trial finds nothing serious. Realistic without shortening any check: a completed installation and restore trial, and a candidate ready for signing.
+**26 January:** an evaluation build on this computer exists today. A signed production site is possible only if decisions 5 to 11 are settled in the first days of January and the trial finds nothing serious. Realistic without shortening any check: a completed installation and restore trial, and a candidate ready for signing.
 
 | Step | Depends on | Time once unblocked |
 | --- | --- | --- |
