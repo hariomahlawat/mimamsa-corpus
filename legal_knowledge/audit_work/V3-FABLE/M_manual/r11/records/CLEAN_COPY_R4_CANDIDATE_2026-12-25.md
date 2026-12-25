@@ -53,3 +53,20 @@ I had written "15 passes, then 3 failures", reading only the last attempt of eac
 
 ## PR 214 at 144e72f4: trial on the second computer (read, not run)
 **Not agreed yet.** The script reports QUALIFIED although the phase with the installation sheet was not run; its own plan says such an R1.1 package is not qualified. Also asked for: the network phase must use the application while it watches and include the database; an incomplete exclusion medium must not count as the expected refusal; the limits of the library check must be stated.
+
+## Final r4, commit e804b273: ACCEPTED as an evaluation build (25 December 2026, 06:00)
+Tested from my own copy with its own database, both removed afterwards. The owner's folder was not started by me; its files match the list.
+
+| Check | Result |
+| --- | --- |
+| Files of the copy against the list | 358 of 358 |
+| Altered build.json; altered start command | both stop the start |
+| 80 used questions against candidate 2 | the 80 answers are identical apart from ids and times; pack on every answer |
+| 100 provisions, newly drawn, 4 wordings | the named provision first in all 400 |
+| Two printed answers | whole (8 and 4 pages), with the question that was answered; no title cut |
+| Restart | saved work still there; sign-in works |
+| Connections beyond this computer | none at one look while it was in use |
+
+**What this does not say.** Not a production build, not a legal review. Search quality is that of r3: 51 of 150 critical provisions on the used questions. The memory test V3A-16 is unsolved; the build changes no library while it runs.
+
+**PR 214 at 6be8da3b: agreed.** All four points are done; its 15 tests pass here. The trial itself has not been run on any computer.
