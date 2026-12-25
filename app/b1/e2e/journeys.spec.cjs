@@ -537,6 +537,31 @@ test("C14-S2-05 F15 lockout, Admin unlock with a reason, and the audit log", asy
   await anon.close();
 });
 
+// The Ask pane shares its list element with the search results, whose keys must not take Enter and Space from an answer.
+test("R11-KEY-01 links, buttons and closed blocks of an answer work by keyboard", async ({ page }) => {
+  await page.route(/\/api\/(login|session)/, async (route) => {
+    const res = await route.fetch(), body = await res.json().catch(() => null);
+    if (!body?.capabilities) return route.fulfill({ response: res });
+    return route.fulfill({ response: res, json: { ...body, capabilities: { ...body.capabilities, research_agent: true } } });
+  });
+  const item = { ref: "E1", doc_id: "syn-m-guide", title: "A guide", page: 1, start: 0, end: 5, text: "Words.", role: "relevant", kind: "quotation", doc_type: "manual", page_notices: [] };
+  await page.route("**/api/research/ask", (route) => route.fulfill({ json: { response_id: "x", question: "May leave be split?", queries: [], evidence: [item], disclosures: ["A note"],
+    selected_by: "search_rank", synthesis: [], further_provisions: [{ ...item, ref: "F1" }], also_close: [{ link: "/d/syn-m-guide?p=1", kind: "s", number: "1", heading: "Leave", title: "A guide" }] } }));
+  await login(page);
+  await page.goto("/r?mode=ask");
+  await page.locator(".ask-form textarea").fill("May leave be split?");
+  await page.locator(".ask-form button[type=submit]").click();
+  const block = page.locator("details.ask-further");
+  await expect(block).toBeVisible();
+  for (const key of ["Enter", " "]) {
+    const was = await block.evaluate((d) => d.open);
+    await block.locator("summary").press(key);
+    await expect.poll(() => block.evaluate((d) => d.open)).toBe(!was);
+  }
+  await page.locator(".ask-also a").press("Enter");
+  await expect(page).toHaveURL(/\/d\/syn-m-guide/);
+});
+
 // Codex review of PR #70: a re-check that fails transiently (503) after the epoch change must be retried by the poll,
 // not dropped because the new epoch was already recorded.
 test("C14-INT-01 F05 a transient failure of the re-check is retried and the viewer is still cleared", async ({ page, browser }) => {
