@@ -374,7 +374,7 @@ public static partial class Api
                 s.Search.AgentTrace?.Clear();
                 s.Search.AgentLaneTrace?.Clear();
                 s.Search.AgentLaneOut?.Clear(); s.Search.AgentRelatedOut?.Clear(); s.Search.AgentAgreeOut?.Clear();
-                var pis = s.Search.AgentCandidates(query, k, ownLookup ? AdmitQuiet : Admit, asked ?? q, AdmitQuiet);
+                var pis = s.Search.AgentCandidates(query, k, ownLookup ? AdmitQuiet : Admit, asked ?? q, AdmitQuiet, q);
                 foreach (var pi in pis) (s.Search.AgentOutsidePart.Contains(pi) ? outsidePart : foundOtherwise).Add(ix.Passages[pi].DocId + "#" + ix.Passages[pi].PassageId);
                 if (ownLookup)
                 {   // PREREG_AQ2: a question's own lookup is not one of the searches that agreement, section choice and the lanes count
@@ -411,7 +411,7 @@ public static partial class Api
                 {
                     var laneKeep = s.Search.AgentLaneTrace?.ToList(); var tierKeep = s.Search.AgentTrace is { } tk ? new Dictionary<int, string>(tk) : null;
                     s.Search.AgentTrace?.Clear(); s.Search.AgentLaneTrace?.Clear(); sc.Clear();
-                    var p20 = s.Search.AgentCandidates(query, 20, AdmitQuiet, asked ?? q, AdmitQuiet);
+                    var p20 = s.Search.AgentCandidates(query, 20, AdmitQuiet, asked ?? q, AdmitQuiet, q);
                     top20 = p20.Select((pi, i) => new { rank = i + 1, doc = ix.Passages[pi].DocId, page = ix.Passages[pi].Page, pid = ix.Passages[pi].PassageId,
                         units = UnitsOf(ix.Passages[pi].DocId, ix.Passages[pi].Page, ix.Passages[pi].CharStart),
                         score = sc.TryGetValue(pi, out var v) ? v : (double?)null, tier = s.Search.AgentTrace?.GetValueOrDefault(pi) }).ToList();
@@ -523,7 +523,7 @@ public static partial class Api
                         .Where(p => !vpix.UnitsAt(p.DocId, p.Page, p.CharStart).Any(u => shownUnits.Contains(u.Id))).ToList();
                     if (b1g2 && exp.ServiceDemote == 1)
                     {
-                        var qs = (exp.ServiceNamed == 1 ? s.Search.NamedQuestionService(q) : s.Search.QuestionService(q));
+                        var qs = s.Search.QuestionService(q);
                         if (qs == "army") got = got.OrderBy(p => s.Search.DocService(p.DocId) is { } sv && sv != "army" ? 1 : 0).ToList();
                     }
                     return got.Select(p => (p, "")).ToList();
@@ -562,7 +562,7 @@ public static partial class Api
                 AgreePassages = exp.Agree > 0 && ProvisionsOf(s) is { } agix ? shown =>
                 {
                     var shownUnits = shown.SelectMany(p => agix.UnitsAt(p.DocId, p.Page, p.CharStart)).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
-                    bool army = (exp.ServiceNamed == 1 ? s.Search.NamedQuestionService(q) : s.Search.QuestionService(q)).Equals("army", StringComparison.OrdinalIgnoreCase);
+                    bool army = s.Search.QuestionService(q).Equals("army", StringComparison.OrdinalIgnoreCase);
                     return Mimamsa.Core.Search.ProvisionAgreement.Select(agreed, exp.Agree)
                         .Where(u => !u.Omitted && u.Passages.Count > 0 && !shownUnits.Contains(u.Id) && Doc(u.DocId) is not null)
                         .Where(u => !army || s.Search.DocService(u.DocId) is not { } sv || sv.Equals("army", StringComparison.OrdinalIgnoreCase))
@@ -577,7 +577,7 @@ public static partial class Api
                 AskFirst = exp.AskFirst == 1, AskSwap = exp.AskFirst == 2, LaneAppend = exp.LaneAppend == 1, FurtherLanes = exp.Further == 1,
                 ServiceNote = exp.ServiceNote == 1,
                 LeaveOut = p => (p.DocId + "#" + p.PassageId) is var key && outsidePart.Contains(key) && !foundOtherwise.Contains(key),
-                ServiceDemote = exp.ServiceDemote == 1, QuestionService = exp.ServiceNamed == 1 ? s.Search.NamedQuestionService : s.Search.QuestionService, DocService = s.Search.DocService,
+                ServiceDemote = exp.ServiceDemote == 1, QuestionService = s.Search.QuestionService, DocService = s.Search.DocService,
                 ApplicabilityNote = ApplicabilityOf(exp) is { } appl && ProvisionsOf(s) is { } apix
                     ? (question, p) => appl.NoteFor(appl.PersonOf(question), p.DocId, apix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, ProvisionView.Label(u))).ToList())
                     : FactsOf(exp) is { } facts && ProvisionsOf(s) is { } fpix
@@ -656,7 +656,7 @@ public static partial class Api
             // D1 diagnostic (development only): what the reply actually carries, after the delivery barrier
             if (candTrace is not null)
                 CandidateLog.Append(new { at = DateTimeOffset.UtcNow, question = q, queries = candTrace, abstained,
-                    service_guess = s.Search.QuestionService(q), service_named = s.Search.NamedQuestionService(q),   // PREREG_SD2 diagnostic
+                    service = s.Search.QuestionService(q),
                     shown = evidence.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, role = e.Role.ToString(), units = UnitsOfSpan(e.DocId, e.Page, e.Start) }).ToList(),
                     rule_ranks = ruleLog.Count > 0 ? ruleLog : null,
                     further = further?.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, units = UnitsOfSpan(e.DocId, e.Page, e.Start) }).ToList() });
@@ -667,7 +667,7 @@ public static partial class Api
             // PREREG_RQ3b: the remedies held for the question's service, by their own printed headings; none already quoted
             object RemedyLinksJson(Mimamsa.Core.Search.RemedyLane lane, Mimamsa.Core.Search.ProvisionIndex rix, HashSet<string> quoted)
             {
-                var service = s.Search.NamedQuestionService(q);
+                var service = s.Search.QuestionService(q);
                 return lane.Remedies.Where(r => r.Link).Select(r => rix.Units.FirstOrDefault(u => u.DocId == r.DocId && u.Number == r.Number && !u.Omitted)).OfType<Mimamsa.Core.Search.ProvisionUnit>()
                     .Where(u => !quoted.Contains(u.Id) && s.VisibleDocument(u.DocId) is not null && s.Search.DocService(u.DocId) is var sv && (sv is null || sv.Equals(service, StringComparison.OrdinalIgnoreCase)))
                     .OrderBy(u => u.DocId.StartsWith("act-army", StringComparison.Ordinal) ? 0 : 1).ThenBy(u => u.StartPage)

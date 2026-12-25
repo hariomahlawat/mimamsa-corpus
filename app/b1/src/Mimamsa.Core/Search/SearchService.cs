@@ -163,7 +163,7 @@ public sealed partial class SearchService
     /// opening passages of the best-matching, not omitted provisions of Acts and Rules, via the provision index), then
     /// plain passage ranking. `admit` applies the caller's eligibility rules to every candidate (both lanes); the order
     /// is statute lane first. Without a provision index this is exactly the plain passage ranking.
-    public List<int> AgentCandidates(string query, int k, Func<int, bool> admit, string? question = null, Func<int, bool>? quietAdmit = null)
+    public List<int> AgentCandidates(string query, int k, Func<int, bool> admit, string? question = null, Func<int, bool>? quietAdmit = null, string? whole = null)
     {
         var outp = new List<int>(k); AgentOutsidePart.Clear();
         List<ProvisionHit>? laneLead = null;
@@ -179,7 +179,7 @@ public sealed partial class SearchService
         // the one service the cue's instrument(s) belong to (Army Act or Army Rules -> army); none for a general instrument
         // the service comes from a named instrument, or else from service and rank words only: a procedure cue ("summary of
         // evidence" -> Army Rules) orders the statute lane but does not say which service the question concerns (Codex, #124)
-        string? agentService = !AgentServicePreference ? null : AgentServiceOf(cueText, PhraseServices) ?? ContextService(cueText, cueExplicit);
+        string? agentService = !AgentServicePreference ? null : ServiceOfPart(cueText, whole);
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -410,7 +410,7 @@ public sealed partial class SearchService
     {
         if (AgentMeaning is not { } meaning || (Provisions ?? AgentProvisions) is not { } pix || CodeMention.IsMatch(question)) return [];
         var have = shown.SelectMany(e => ProvisionsAt(e.DocId, e.Page, e.Start, e.End).Select(n => (e.DocId, n))).ToHashSet();
-        var service = AgentServiceOf(question, PhraseServices) ?? ContextService(question, false) ?? ArmyService;
+        var service = QuestionService(question);
         return NotShown(OwnLawByMeaning(meaning, pix.Units, question, service).Select(x => pix.Units[x.Unit]).Where(u => !GeneralCode(u.Doc) && (_ix.Service[u.Doc] ?? service) == service),
             have, u => _ix.Docs[u.Doc].DocType == "regulations").Where(u => !u.OutsideHeldPart).ToList();
     }
@@ -435,16 +435,23 @@ public sealed partial class SearchService
     internal static IEnumerable<T> OwnLawFirst<T>(IEnumerable<T> items, Func<T, string?> serviceOf, Func<T, bool> general, string? service) =>
         items.OrderBy(x => general(x) || serviceOf(x) is { } s && s != (service ?? ArmyService) ? 1 : 0);
 
-    /// The service shown only by context ("our frigate"); none when an instrument or criminal code is named.
-    internal string? ContextService(string question, bool instrumentNamed) =>
-        AgentMeaning is null || instrumentNamed || CodeMention.IsMatch(question) || ServiceWordCues(question).Any() ? null : AgentMeaning.ServiceOf(question);
+    /// The service a question states: by its instrument or a service or rank word, else by the service's own name ("a naval officer").
+    /// Null when it states none or more than one; the Army is then assumed (owner, 25 December 2026). It is never guessed from the context.
+    internal string? ServiceOfQuestion(string question) =>
+        AgentServiceOf(question, PhraseServices) ?? (CodeMention.IsMatch(question) || NamesInstrument(question) || ServiceWordCues(question).Any() ? null
+            : SingleService(ServiceWord.Matches(question).Select(m => char.ToLowerInvariant(m.Value[0]) == 'n' ? "navy" : m.Value.Length == 4 ? ArmyService : "airforce")));
+    /// A long question is also searched part by part: when the whole states the Navy or the Air Force, so does every part.
+    /// The Army needs no passing on: it is what a part that states nothing goes by.
+    internal string? ServiceOfPart(string part, string? whole) =>
+        whole is not null && ServiceOfQuestion(whole) is { } other && other != ArmyService ? other : ServiceOfQuestion(part);
+    bool NamesInstrument(string question) => NamedInstrument(question, out var named).Count > 0 && named;
 
     /// The Manual's key of a provision it annotates ("s.39", "r.22"); null for other instruments.
     public static string? ManualKey(ProvisionUnit u) => u.DocId == MimlArmyAct ? "s." + u.Number : u.DocId == MimlArmyRules ? "r." + u.Number : null;
 
     /// Printed words that count as the question's own: PlainWords, or the headings of the provisions nearest in meaning.
     public IReadOnlyList<string> PrintedWordsFor(string question) => AgentMeaning is null || CodeMention.IsMatch(question) ? PlainWords.For(question)
-        : PlainWords.For(question).Concat(Meant(question, AgentServiceOf(question, PhraseServices) ?? ContextService(question, false)).Select(h => h.Unit.Heading)).Distinct().ToList();
+        : PlainWords.For(question).Concat(Meant(question, ServiceOfQuestion(question)).Select(h => h.Unit.Heading)).Distinct().ToList();
 
     public const int PlainHeadingsShown = 3;
     /// Sections of `doc` (the Army Act unless given) whose printed heading holds every word of one of the `phrases` (PlainWords), at most three: those
@@ -491,13 +498,15 @@ public sealed partial class SearchService
     public const double ArmyMatchFloor = 0.3;
     public const string WeakMatchText = "No Army Act, Army Rules or Armed Forces Tribunal Act passage shown here shares the main words of your question. These passages may not answer it.";
 
-    /// Said when nothing in the question shows a service (no instrument, code, rank word or context) and Army law is shown.
-    public const string NoServiceText = "The question names no service, so Army law is shown. The Navy and the Air Force have their own Acts.";
+    /// Said wherever the Army was assumed: no service, instrument or rank word of one is in the question. A question about a code or a general
+    /// Act is told so only when a provision of one service stands in its answer.
+    public const string NoServiceText = "The question names no service, so the Army is assumed. The Navy and the Air Force have their own Acts. If you mean one of them, name it in the question.";
     public bool ServiceNotStated(string question, IEnumerable<string> shownDocs) =>
-        AgentMeaning is not null && !CodeMention.IsMatch(question) && NotHeldInstruments(question).Count == 0 && !ServiceWord.IsMatch(question) && !ServiceWordCues(question).Any()
-        && AgentServiceOf(question, PhraseServices) is null && ContextService(question, false) is null
-        && !(NamedInstrument(question, out var named).Count > 0 && named) && shownDocs.Any(IsArmyStatute);
-    static readonly System.Text.RegularExpressions.Regex ServiceWord = new(@"\b(army|navy|naval|air\s+force)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
+        NotHeldInstruments(question).Count == 0 && !ServiceWord.IsMatch(question) && ServiceOfQuestion(question) is null
+        && !ServiceWordCues(question).Any()
+        && SayAssumed(CodeMention.IsMatch(question) || NamesInstrument(question), shownDocs.Where(d => _ix.Docs.Any(x => x.DocId == d && !x.IsCaseLaw)).Select(DocService));
+    internal static bool SayAssumed(bool aboutGeneralLaw, IEnumerable<string?> servicesOfShownLaw) => !aboutGeneralLaw || servicesOfShownLaw.Any(x => x is not null);
+    static readonly System.Text.RegularExpressions.Regex ServiceWord = new(@"\b(army|navy|naval|air[\s-]*force)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
 
     /// True when a question that names no other service, code or instrument is answered without an Army provision on its words.
     public bool WeakArmyMatch(string question, IEnumerable<(string DocId, string Text)> shown)
@@ -591,11 +600,9 @@ public sealed partial class SearchService
     }
 
     /// Stable reorder: items of a service other than `service` go last; same-service and general items keep their order.
-    /// The research agent's service for a question: named instrument or service words, else context, else the Army (default).
-    public string QuestionService(string question) => AgentServiceOf(question, PhraseServices) ?? ContextService(question, false) ?? ArmyService;
-    /// PREREG_SD2 (owner PD-A-SVC-01: "When navy and airforce are not mentioned specifically, army is the default"): the
-    /// service a question NAMES (instrument phrase or service/rank words), otherwise the Army; no meaning-based guess.
-    public string NamedQuestionService(string question) => AgentServiceOf(question, PhraseServices) ?? ArmyService;
+    /// The one service every part of an answer goes by: the service the question states, otherwise the Army (owner PD-A-SVC-01, "When navy and
+    /// airforce are not mentioned specifically, army is the default", and PD-SVC-01).
+    public string QuestionService(string question) => ServiceOfQuestion(question) ?? ArmyService;
     Dictionary<string, string?>? _docService;
     /// The single service of a held document, or null (tri-service and general instruments).
     public string? DocService(string docId) =>

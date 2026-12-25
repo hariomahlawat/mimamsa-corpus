@@ -47,13 +47,11 @@ public interface IProvisionSemantic
     IReadOnlyList<(int Unit, double Score)> TopK(string query, int k);
 }
 
-/// R1.1: provisions nearest in meaning to an everyday question, and the service its context shows (implemented outside Core).
+/// R1.1: provisions nearest in meaning to an everyday question (implemented outside Core).
 public interface IProvisionMeaning
 {
     string Description { get; }
     IReadOnlyList<(int Unit, double Score)> TopK(string question, int k, Func<int, bool>? include = null);
-    /// "navy" or "airforce", as the index names services, when the context shows it, else null.
-    string? ServiceOf(string question);
 }
 
 /// Per-query options. Expansion: extra query words (glossary). Semantic: embedding order fused with BM25.
