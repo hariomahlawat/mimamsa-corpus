@@ -50,3 +50,6 @@ I had written "15 passes, then 3 failures", reading only the last attempt of eac
 - **PR 204 stays agreed.** The engineer reported that it was merged on a repeated check. The failure is always the one memory test and also occurs on branches without this change; it says nothing against or for PR 204. No revert.
 - **PR 211 at 7cca4e7a: agreed.** The tool refuses a record the site would refuse, before writing either file; a test ties its limit to the program's own. Its 10 tests pass here. Merge conditions as before.
 - **PR 213, the code: agreed by reading.** When every passage has been derived again, a word of the index that no document contains is named; a sample behaves as before. The two corrections to the study remain open.
+
+## PR 214 at 144e72f4: trial on the second computer (read, not run)
+**Not agreed yet.** The script reports QUALIFIED although the phase with the installation sheet was not run; its own plan says such an R1.1 package is not qualified. Also asked for: the network phase must use the application while it watches and include the database; an incomplete exclusion medium must not count as the expected refusal; the limits of the library check must be stated.
