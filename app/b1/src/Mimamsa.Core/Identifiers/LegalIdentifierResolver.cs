@@ -268,13 +268,14 @@ public sealed partial class LegalIdentifierResolver
     /// words such as "Union", "India", "Ors" are ignored on both sides). 3 = "X v Y" with X the recorded petitioner and Y
     /// the respondent (the case name as printed); 2 = both sides equal in the reverse order (e.g. a later appeal by the
     /// other party), or a query without "v" equals one party; 1 = one side of an "X v Y" query equals one party; 0 = otherwise.
-    public int PartyExactness(int d, IReadOnlyList<string> words)
+    /// `alsoIgnored`: further words that are no part of a name, on both sides (ranks and service numbers for a case named in a sentence).
+    public int PartyExactness(int d, IReadOnlyList<string> words, Func<string, bool>? alsoIgnored = null)
     {
         if (!_petitioner.TryGetValue(d, out var pet)) return 0;
         var res = _respondent[d];
         var toks = words.SelectMany(w => Text.Tokenize(w)).Select(t => t.Term).ToList();
         int vs = toks.FindIndex(t => t is "v" or "vs" or "versus");
-        HashSet<string> N(IEnumerable<string> ts) => ts.Where(t => !Text.Stopwords.Contains(t) && !GenericPartyWords.Contains(t)).ToHashSet(StringComparer.Ordinal);
+        HashSet<string> N(IEnumerable<string> ts) => ts.Where(t => !Text.Stopwords.Contains(t) && !GenericPartyWords.Contains(t) && alsoIgnored?.Invoke(t) != true).ToHashSet(StringComparer.Ordinal);
         var p = N(pet); var r = N(res);
         if (vs < 0) { var all = N(toks); return all.Count > 0 && (all.SetEquals(p) || all.SetEquals(r)) ? 2 : 0; }
         var left = N(toks.Take(vs)); var right = N(toks.Skip(vs + 1));

@@ -52,6 +52,31 @@ public class NamedCaseTests
         Assert.All(s.NamedCasePassages(named, 2, p => p.DocId == "syn-j-lookalike"), x => Assert.Equal("syn-j-lookalike", x.Passage.DocId));
     }
 
+    [Theory]
+    [InlineData("MOHAN DEEP", "UNION OF INDIA & ORS.", 3)]
+    [InlineData("NO 2498272N EX SEP MOHAN DEEP", "UNION OF INDIA AND ANR", 3)]       // a service number and a rank before the name
+    [InlineData("MOHAN DEEP ETC.", "UNION OF INDIA ETC.", 3)]                         // an ending of the cause title
+    [InlineData("Late Hav MOHAN DEEP (Retd), VSM", "UNION OF INDIA", 3)]
+    [InlineData("UNION OF INDIA", "EX NK MOHAN DEEP", 2)]                             // the later appeal of the other party
+    [InlineData("MOHAN DEEP SINGH", "UNION OF INDIA", 0)]                             // another person
+    public void RecordedNamesAreComparedWithoutNumbersRanksAndEndings(string pet, string res, int want)
+    {
+        var d = new DocumentRecord { DocId = "j", DocType = "judgment", Title = "t", Judicial = new(null, null, [], null, [], pet, res, []), CopySha = new string('0', 64),
+                                     Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        var r = new Mimamsa.Core.Legal.LegalIdentifierResolver([d], [new HashSet<string>()]);
+        Assert.Equal(want, r.PartyExactness(0, ["Mohan", "Deep", "v.", "Union", "of", "India"], SearchService.NoName));
+    }
+
+    [Fact] public void OfSeveralJudgmentsWithTheseParties_TheFirstTwoAreEachShown()
+    {
+        var s = S(); var named = s.NamedCaseOf("What was decided in Vale v. Lark about notice?")!;
+        Assert.Equal((2, 2), (named.Docs.Count, named.Best));
+        var three = s.NamedCasePassages(named, 3, _ => true);
+        Assert.Equal(2, three.Take(2).Select(x => x.Passage.DocId).Distinct().Count());
+        // in the other order the parties are the same; the judgments are found all the same
+        Assert.Equal(2, s.NamedCaseOf("What was decided in Lark v. Vale about notice?")!.Docs.Count);
+    }
+
     static (Passage, EvidenceRole) P(string doc, int n) => (new Passage(doc, "p" + n, n, 0, 4, null, "text"), EvidenceRole.RELEVANT);
     static string[] Order(IEnumerable<(Passage P, EvidenceRole)> shown, params (Passage, EvidenceRole)[] named) =>
         ResearchAgent.NamedJudgmentFirst(shown.ToList(), named.Select(x => x.Item1).ToList(), p => p.DocId.StartsWith('j')).Select(x => x.Item1.DocId + x.Item1.Page).ToArray();

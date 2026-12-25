@@ -469,8 +469,8 @@ public static partial class Api
                     var found = s.Search.NamedCasePassages(nc, 2, p => s.VisibleDocument(p.DocId) is { QuotingPermitted: true, AccessMarking: null } d
                         && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha) && Doc(p.DocId)?.RestrictedPages?.Contains(p.Page) != true);
                     var note = found.Count == 0 ? $"The question names a judgment held here ({nc.Name}), but its text may not be quoted: open it from search to read the source."
-                        : $"The question names a judgment held here ({nc.Name}). Passages of it are shown first among the judgments."
-                          + (nc.Docs.Count > 1 ? $" {nc.Docs.Count} held judgments have these parties: check the case number and the date." : "");
+                        : $"The question names a judgment held here ({nc.Name}). Passages of it are shown first among the judgments.";
+                    note += (nc.Docs.Count > 1 ? $" {nc.Docs.Count} held judgments have these parties: check the case number and the date." : "");
                     return (note + " It was found by the recorded names of the parties, which are not verified.", found);
                 },
                 AskStatutes = exp.AskFirst != 2 ? null : c => Retrieve(c, 8, c, ownLookup: true).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations").ToList(),

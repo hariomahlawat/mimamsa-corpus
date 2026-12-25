@@ -3,9 +3,10 @@ using Mimamsa.Core.Research.Agent;
 
 namespace Mimamsa.Core.Search;
 
-/// A held judgment that a question names by its parties. Docs: best match first (more than one only when the recorded parties
-/// match equally well). Name: the parties as recorded. Rest: the question without the words that name it.
-public sealed record NamedCase(IReadOnlyList<int> Docs, string Name, string Rest);
+/// A held judgment that a question names by its parties. Docs: best match first; every held judgment of the same two parties, also with
+/// the parties in the other order, of which the first Best match the question best. Name: the parties as recorded. Rest: the question
+/// without the words that name it.
+public sealed record NamedCase(IReadOnlyList<int> Docs, int Best, string Name, string Rest);
 
 public sealed partial class SearchService
 {
@@ -19,13 +20,14 @@ public sealed partial class SearchService
     static readonly HashSet<string> OutcomeWords = new(StringComparer.Ordinal)
     { "allowed", "dismissed", "quashed", "upheld", "aside", "disposed", "remanded", "restored", "rejected", "entitled", "directed" };
 
-    /// Ranks and forms before a name, besides the words parties of many cases share: "Hav Mohan Lal" is Mohan Lal.
+    /// Ranks, forms before and after a name, besides the words parties of many cases share: "Hav Mohan Lal" is Mohan Lal.
     static readonly HashSet<string> RankWords = new(StringComparer.Ordinal)
     {
         "hav", "nk", "lnk", "sep", "spr", "gnr", "sub", "nb", "wo", "jwo", "mwo", "sgt", "cpl", "lac", "sigmn", "cfn", "rfn", "gdsm", "dvr", "swr", "dfr",
         "brig", "gen", "lt", "col", "wg", "gp", "cdr", "sqn", "ldr", "flt", "fg", "offr", "subedar", "lance", "sergeant", "corporal", "brigadier", "sowar", "late", "jc",
+        "etc", "retired", "vsm", "avsm", "pvsm", "uysm", "ysm",   // what a cause title prints after a name
     };
-    static bool NoName(string t) => Text.Stopwords.Contains(t) || Legal.LegalIdentifierResolver.IsGenericPartyWord(t) || RankWords.Contains(t) || t.Any(char.IsDigit);
+    public static bool NoName(string t) => Text.Stopwords.Contains(t) || Legal.LegalIdentifierResolver.IsGenericPartyWord(t) || RankWords.Contains(t) || t.Any(char.IsDigit);
 
     /// The judgment a question names as "X v Y" inside a sentence, found by the parties recorded for held judgments, as in the search
     /// (ResolveCaseName), tried on the words on both sides of the "v". The longest run of words that names a held judgment counts, and
@@ -47,13 +49,16 @@ public sealed partial class SearchService
                     // a service number is not part of the name everywhere
                     var name = w[(v - l)..(v + r + 1)].Where(x => !x.Any(char.IsDigit)).ToArray();
                     if (_ix.Resolver.ResolveCaseName(name, Hidden, 50) is not { TooMany: false } m || CutShort(w, v - l, v + r)) continue;
-                    var docs = OrderedByParties(m.Docs, name);
-                    int best = _ix.Resolver.PartyExactness(docs[0], name);
+                    var docs = OrderedByParties(m.Docs, name, NoName);
+                    int Exact(int d) => _ix.Resolver.PartyExactness(d, name, NoName);
+                    int best = Exact(docs[0]);
                     // words that are not a party's whole name must at least be written as names: "discharge v. police" is no case
                     if (best == 0 && name.Any(x => Words(x).Any(t => !NoName(t)) && !(x.FirstOrDefault(char.IsLetter) is var c && char.IsUpper(c)) && !IsVersus(x))) continue;
                     if (best < 2 && docs.Count > Legal.LegalIdentifierResolver.MaxCaseNamePins) continue;
                     // the same judgment is sometimes held twice, under the year of the decision and of the report
-                    return new NamedCase(docs.Where(d => _ix.Resolver.PartyExactness(d, name) == best).DistinctBy(d => _ix.Docs[d].Judicial?.NeutralCitation ?? _ix.Docs[d].CopySha).ToList(), _ix.Resolver.CaseLabel(docs[0]),
+                    // a later appeal has the same parties in the other order (2)
+                    var same = docs.Where(d => Exact(d) >= Math.Min(best, 2)).DistinctBy(d => _ix.Docs[d].Judicial?.NeutralCitation ?? _ix.Docs[d].CopySha).ToList();
+                    return new NamedCase(same, same.Count(d => Exact(d) == best), _ix.Resolver.CaseLabel(docs[0]),
                                          string.Join(" ", w[..(v - l)].Concat(w[(v + r + 1)..])));
                 }
         }
@@ -83,29 +88,33 @@ public sealed partial class SearchService
     }
 
     /// Judgments with the same party words: exact parties first, then how often held judgments cite them, court level, date.
-    List<int> OrderedByParties(IReadOnlyList<int> docs, IReadOnlyList<string> words) =>
-        docs.Select((d, i) => (d, i, ex: _ix.Resolver.PartyExactness(d, words), cited: CitedBy(d), court: Legal.LegalIdentifierResolver.CourtLevel(_ix.Docs[d])))
+    List<int> OrderedByParties(IReadOnlyList<int> docs, IReadOnlyList<string> words, Func<string, bool>? alsoIgnored = null) =>
+        docs.Select((d, i) => (d, i, ex: _ix.Resolver.PartyExactness(d, words, alsoIgnored), cited: CitedBy(d), court: Legal.LegalIdentifierResolver.CourtLevel(_ix.Docs[d])))
             .OrderByDescending(x => x.ex).ThenByDescending(x => x.cited).ThenBy(x => x.court).ThenBy(x => x.i).Select(x => x.d).ToList();
 
     /// Up to `max` passages of the named judgment for an answer, best first, with the words to look for in them: those on which the
     /// rest of the question scores highest (the parties' names left out; the title page last); where the rest asks nothing
     /// in particular ("What was decided in ..."), the last passages that print an outcome. Only passages that `may` be shown. Of several
-    /// judgments with these parties, one passage each: the more often cited first, then the one that fits the question better.
+    /// judgments with these parties the first two are shown, a passage of each before a second one of the first: the better match of the
+    /// parties first, then the more often cited, then the one that fits the question better.
     public IReadOnlyList<(Passage Passage, IReadOnlySet<string> Terms)> NamedCasePassages(NamedCase named, int max, Func<Passage, bool> may)
     {
         var own = named.Rest.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(x => Words(x).Any(t => !AskWords.Contains(t) && !Text.Stopwords.Contains(t))).ToList();
         var terms = ResearchAgent.Terms(string.Join(" ", own));
         var scores = terms.Count == 0 ? Scored.Empty : PlainScores(own, new Ctx { Hidden = d => _docHidden(_ix.Docs[d].DocId) });
         var found = new List<List<(Passage, IReadOnlySet<string>)>>();
-        var open = named.Docs.Select(d => (d, pages: _ix.DocPassages[d].Where(p => may(_ix.Passages[p])).ToList())).Where(x => x.pages.Count > 0)
-                        .OrderByDescending(x => CitedBy(x.d)).ThenByDescending(x => x.pages.Max(scores.ScoreOf));
-        foreach (var (_, pages) in open.Take(max))
+        var open = named.Docs.Select((d, i) => (d, other: i >= named.Best, pages: _ix.DocPassages[d].Where(p => may(_ix.Passages[p])).ToList())).Where(x => x.pages.Count > 0)
+                        .OrderBy(x => x.other).ThenByDescending(x => CitedBy(x.d)).ThenByDescending(x => x.pages.Max(scores.ScoreOf));
+        foreach (var (_, _, pages) in open.Take(Math.Min(max, 2)))
         {
             var asked = pages.Where(p => scores.ScoreOf(p) > 0 && ResearchAgent.BestSpanScored(_ix.Passages[p].Text, terms, 700).hits > 0)
                              .OrderBy(p => p == pages[0]).ThenByDescending(scores.ScoreOf).ThenBy(p => p).Select(p => (_ix.Passages[p], (IReadOnlySet<string>)terms));
             var outcome = Enumerable.Reverse(pages).Select(p => (p, n: ResearchAgent.Terms(_ix.Passages[p].Text).Count(OutcomeWords.Contains))).Where(x => x.n > 0)
                                .Take(6).OrderByDescending(x => x.n).Select(x => (_ix.Passages[x.p], (IReadOnlySet<string>)OutcomeWords));
-            found.Add(asked.Concat(outcome).DistinctBy(x => x.Item1.PassageId).OrderBy(x => x.Item1.PassageId == _ix.Passages[pages[0]].PassageId).Take(max).ToList());
+            // neither the question's words nor an outcome: the text that follows the title page
+            var any = pages.Skip(1).Take(1).Concat(pages.Take(1)).Select(p => (_ix.Passages[p], (IReadOnlySet<string>)terms));
+            var chosen = asked.Concat(outcome).ToList();
+            found.Add((chosen.Count > 0 ? chosen : any.Take(1)).DistinctBy(x => x.Item1.PassageId).OrderBy(x => x.Item1.PassageId == _ix.Passages[pages[0]].PassageId).Take(max).ToList());
         }
         return Enumerable.Range(0, max).SelectMany(i => found.Where(f => i < f.Count).Select(f => f[i])).Take(max).ToList();
     }
