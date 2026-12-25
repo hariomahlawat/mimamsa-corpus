@@ -263,6 +263,16 @@ def _fake_real(tmp_path, mirror):
     return spec, plan_path, fake, rows, overlap
 
 
+@pytest.fixture(scope="module", autouse=True)
+def made_up_library():
+    """The real layout is filled with made-up documents here: they may lack the ones a repair needs, never hold them wrongly."""
+    from mimamsa_kbuild import product_inputs
+    real = product_inputs.require_library_fit
+    with pytest.MonkeyPatch.context() as m:
+        m.setattr(product_inputs, "require_library_fit", lambda records, **k: real(records, **{**k, "fixture": True}))
+        yield
+
+
 @pytest.fixture(scope="module")
 def syn_real(tmp_path_factory, mirror, dev_key, accel_tool):
     tmp = tmp_path_factory.mktemp("synreal")

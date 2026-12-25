@@ -306,6 +306,42 @@ def substitute(x, roots):
     return x
 
 
+def library_fit():
+    """app/kbuild/mimamsa_kbuild/library_fit.py, loaded by its path (this tool runs isolated)."""
+    import importlib.util
+    s = importlib.util.spec_from_file_location("library_fit", os.path.join(REPO, "app", "kbuild", "mimamsa_kbuild", "library_fit.py"))
+    m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+    return m
+
+
+def check_library_fit(stage):
+    """The carried program and the carried library belong together (a repair and the corrected pages it needs). Runs before an
+    unchanged component is taken out of an update, so an update is judged by what the site will hold."""
+    def held(*names):
+        return [os.path.join(stage, r) for r in walk(stage) if ("/" + r).endswith(tuple("/" + n for n in names))]
+    own = held("library_fit.json")
+    texts = held("data/derived_text.jsonl", "records/derived_text.jsonl")   # the signed release media; an imported library
+    if len(own) > 1 or len(texts) > 1:
+        raise Refused("library fit: more than one library or list of repairs in the bundle")
+    fit = library_fit()
+    with open(os.path.join(REPO, *fit.RULES.split("/")), "rb") as f:
+        here = f.read()
+    if own:   # the program's own list says which repairs it has
+        with open(own[0], "rb") as f:
+            carried = fit.load(f.read())
+    if not texts:
+        if own:
+            raise Refused("library fit: the program needs corrected pages and the bundle names no library to check")
+        return
+    known = {r["id"]: r for r in fit.load(here)}
+    if own:
+        known.update({r["id"]: r for r in carried})
+    with open(texts[0], encoding="utf-8") as f:
+        found = fit.check(list(known.values()), {r["id"] for r in carried} if own else set(), (json.loads(x) for x in f if x.strip()))
+    if found:
+        raise Refused(f"library fit: {len(found)} findings, first {found[0]}")
+
+
 def assemble(o):
     roots = dict(r.split("=", 1) for r in (o.root or []))
     spec = substitute(json.load(open(o.spec, encoding="utf-8")), roots)
@@ -343,6 +379,9 @@ def assemble(o):
                 r, prereq_items = prerequisites_component(c, stage, file_hashes, o.allow_incomplete)
             else:
                 raise Refused(f"unknown component type {c['type']}")
+            comps.append(r)
+        check_library_fit(stage)
+        for i, (c, r) in enumerate(zip(spec["components"], comps)):
             # update bundles carry only what changed; setup tools and documents are always carried (update_policy always)
             # unchanged = same identity AND same extra files (a re-signed corpus keeps SHA256SUMS but not its .sig)
             if base and c["path"] not in ("", ".") and c.get("update_policy", "if_changed") == "if_changed" \
@@ -352,9 +391,8 @@ def assemble(o):
                 for k in [k for k in file_hashes if k.startswith(c["path"] + "/")]:
                     del file_hashes[k]
                 # the extra-file pins (e.g. SHA256SUMS.sig) stay in the record: a later update compares against them
-                r = {"name": c["name"], "path": None, "identity": r["identity"], "extra_files": r.get("extra_files", {}),
-                     "unchanged_from_base": True}
-            comps.append(r)
+                comps[i] = {"name": c["name"], "path": None, "identity": r["identity"], "extra_files": r.get("extra_files", {}),
+                            "unchanged_from_base": True}
         bad = exclusion_scan(stage)
         if bad:
             raise Refused(f"exclusion scan: {bad[:10]}")

@@ -1,0 +1,110 @@
+{
+ "format": "mimamsa-library-fit/1",
+ "note": "Repairs of the program that need corrected pages in the library, and those pages. A build that has one without the other is refused (app/kbuild/mimamsa_kbuild/library_fit.py). pages: page -> sha256 of every accepted text of that page; add a later accepted text, keep the earlier ones only if they are still right.",
+ "repairs": [
+  {
+   "id": "two-language-division",
+   "what": "Documents that open in another language are divided from their first readable English page (PR 216). Without the corrected English pages the Tribunal's rules are divided wrongly.",
+   "code": "app/b1/src/Mimamsa.Core/Search/ProvisionSegmenter.cs",
+   "marker": "EnglishFrom(",
+   "documents": {
+    "rules-aft-amendment-procedure-rules-2011": {
+     "2": [
+      "5620738f20e293c9b1c1a2284f128e627b57fbef12b8947ca88a4c364e8819b7"
+     ]
+    },
+    "rules-aft-procedure-investigation-rules-2008": {
+     "3": [
+      "9c79e6ca73cf6e1d12be4e55c2ac4e16b1729b4b9f8780ad1912b5ee4d61c054"
+     ],
+     "4": [
+      "1f8d5019d8e0df323dd81255d44842ba160a376979c1c995867aaac26812b1e3"
+     ],
+     "5": [
+      "7f11768d68f140acbb8519b934afcfe206b45dfa07c16bb44f268169c7cbe008"
+     ],
+     "7": [
+      "01eb2157b437c614cef8a988b9dd4f3e02708a19960b79c829894dc32d74041e"
+     ]
+    },
+    "rules-aft-procedure-rules-2008": {
+     "23": [
+      "483da87a884bed058d6a00af990d23922b6adc9c908cd7db8bf1379d65d562d4"
+     ],
+     "24": [
+      "483da87a884bed058d6a00af990d23922b6adc9c908cd7db8bf1379d65d562d4"
+     ],
+     "25": [
+      "606a3bb150dd8e66224e3e606982dc943da5aa94697b93b4a327d5ffb42468c6"
+     ],
+     "26": [
+      "ee7f28a6e068ec0be706542912dc340bf6d6fe898a22e45f65be39fd00d19261"
+     ],
+     "27": [
+      "72bd96db3a61fcf8f482e7c86d797c928e9a4e6642a319399ba7a7e962e9f526"
+     ],
+     "28": [
+      "a0413ac3f5f8a0607d82c4d772f66740c0c96df137f349ec1727cab236068cf7"
+     ],
+     "29": [
+      "da9e067ce1c2964a11d481e95d7b7b7f795e684a3269ae4a6121c0e425377b17"
+     ],
+     "30": [
+      "101c877d30bdfdec945b72d51a14c3a36d8f7236a59b2fce9b47b5c31d58270e"
+     ],
+     "31": [
+      "3e74b4ece02f8c5ac80b3d9824786fd42955c7f4fb02893a7bd1631f4c1b7a38"
+     ],
+     "32": [
+      "9bdea6a6ad38993e97b390e7c9a564ba41995368218bcf4101c966173a494e49"
+     ],
+     "33": [
+      "a4c8a2ae0c7f422556b9574f784cc4e86a78bab820e993d3e9aed95f1ba6e0c5"
+     ],
+     "34": [
+      "4b47c7b12a867c5b91231e31c6478a0fcdb54385d5ee8a803739708b8da570cf"
+     ],
+     "35": [
+      "5fbf7113d9d6f4252d0e4b9270ae9ba25059127128f33df1299aa38a5da705de"
+     ],
+     "36": [
+      "c1a2ff200feef41460a30be87d82a4ef282bcff92a623c075f41860f5a6f2639"
+     ],
+     "37": [
+      "fe7ee567c55010336480e4e5a2137be46c20755b449bb1eda436afde0c27aa89"
+     ],
+     "38": [
+      "4f91358b7a36dfca6b0c9e6203e56d47a4e1fe3852ef51b5fb03df4e5e81eb55"
+     ],
+     "39": [
+      "89cfd62c0e8fd1c167c16dab016bc4892189931e149a4f3c953f66bdaa65c72a"
+     ],
+     "40": [
+      "ecf8ce716f80cabc08eabd283a009d57a14683d7adbe7ec11197a2dc3d126780"
+     ],
+     "41": [
+      "e73235034757b17eade673391475f13781eeac59d88efec312b0017c2b3698aa"
+     ],
+     "42": [
+      "b97ce35d5533c76fc1291c9121bf11231cb28e2a6ae59fd5cc981373ac32c121"
+     ],
+     "43": [
+      "d62315471800d3425a44c4b50402d8be1d0dc91122a0fdf9429a36b4879e82ac"
+     ],
+     "44": [
+      "b9129ff3d193547092e74f905f2f4a04b269ec2a16c3858f04ce969e3ae0acd3"
+     ],
+     "45": [
+      "09f3492dd773a07f43191f694a480c76dbd7f704f8909badcd8da7594488c5ec"
+     ],
+     "46": [
+      "68079b316dfbb2d072a1e1c64efa4f0d4d57af58a070367cf0a9e5d9f5f2a2cd"
+     ],
+     "47": [
+      "b8293b7200f5fac75966f98265c744fadb8f72f6b16cfdaba656e330cbdaa034"
+     ]
+    }
+   }
+  }
+ ]
+}
