@@ -31,3 +31,19 @@ Reference: release/r1.1 at af962fbc with the present library. Same questions, on
 Dated sentences for mark 7: 40 (before 11, after 11, both 6, open 12), written by the reviewer by hand; none made by script, unlike the plan above.
 
 SHA-256, first 16 characters: problems 414065d5dedfb22e, key 219750015b9a0d39, governing Act 91800ccd1cb34512, dated sentences aac910ec04a1da55.
+
+## First test of the engineer's proposal (registered 25 December 2026, before any situation is written)
+Proposal: S, search aids written beforehand by AI readers from each section's text (in what situation it is needed); P, a place for a code when it is engaged; D, old or new Act by the dates. The reviewer finds no earlier trial of S in the records (TL was a cut by number of searches, HL a list of headings, the glossary and model terms were added to the question, not to the law).
+
+**Offline, on the 24 used provisions and the 80 used questions. No application change.**
+1. Situations for every section of the four Acts concerned (procedure and evidence, old and new), not only the 24. The penal codes follow only after a pass.
+2. Writers: fresh readers, each with section texts only; no question, no list of missed provisions, no proposal, no record. One instruction, fixed before the first text is written; no second version after the ranks are seen. The engineer may send them out; the instruction is shown to the reviewer first.
+3. **Control:** the same calculation with the printed heading as an additional vector instead of the situations. S must beat it by at least 3 of 24, otherwise the heading is enough.
+4. **Pass needs all:** (a) at least 10 of 24 among the first three of their own Act (6 today); (b) with P and D as proposed, places fixed beforehand and the answer no longer, at least 7 of 24 reached (2 today); (c) on the 80 used questions a code gets a place in at most 8, not counting questions with a criminal provision in their key; (d) in a sample of 50 situations drawn by the reviewer at most 2 misstate the section.
+5. A failure closes S in this form.
+
+**Limits.** The question writers, the key and the situation writers are AI of the same kind and may use the same phrases; the gain with real officers can be smaller. Questions written by a person are needed before any claim about practice.
+
+**Correction to D.** For procedure and evidence the date of the step does not decide. By the printed savings clauses (section 531(2)(a) and section 170(2) of the new Acts) a matter pending immediately before 1 July 2024 goes on under the old Act, so a step in 2025 in a trial begun in 2023 is under the old Act. The dates can therefore settle it only where everything lies on one side; otherwise both Acts and the clause are named.
+
+**For the owner later:** AI-written search aids in a production library, never shown and never evidence, but able to lead the search wrongly.
