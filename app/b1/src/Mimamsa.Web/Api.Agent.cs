@@ -343,6 +343,8 @@ public static partial class Api
                 }
                 return [];
             }
+            // passages outside the part their Act is held for: those some search led by meaning, less those any search found otherwise
+            var outsidePart = new HashSet<string>(StringComparer.Ordinal); var foundOtherwise = new HashSet<string>(StringComparer.Ordinal);
             var carried = new Dictionary<string, (Mimamsa.Core.Generation.Passage Passage, int Rank, int Order)>(StringComparer.Ordinal);   // PREREG_LC (dev only)
             var searched = new List<string>(); var ruleLog = new List<object>();   // PREREG_ILS2 (dev only)
             var ruleRanks = new Dictionary<string, (IReadOnlyDictionary<string, int> Words, IReadOnlyDictionary<string, int> Meaning)>(StringComparer.Ordinal);
@@ -373,6 +375,7 @@ public static partial class Api
                 s.Search.AgentLaneTrace?.Clear();
                 s.Search.AgentLaneOut?.Clear(); s.Search.AgentRelatedOut?.Clear(); s.Search.AgentAgreeOut?.Clear();
                 var pis = s.Search.AgentCandidates(query, k, ownLookup ? AdmitQuiet : Admit, asked ?? q, AdmitQuiet, q);
+                foreach (var pi in pis) (s.Search.AgentOutsidePart.Contains(pi) ? outsidePart : foundOtherwise).Add(ix.Passages[pi].DocId + "#" + ix.Passages[pi].PassageId);
                 if (ownLookup)
                 {   // PREREG_AQ2: a question's own lookup is not one of the searches that agreement, section choice and the lanes count
                     foreach (var line in s.Search.AgentLaneTrace ?? [])
@@ -573,6 +576,7 @@ public static partial class Api
                     ? p => opix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, u.Heading, u.StartPage)).ToList() : null,
                 AskFirst = exp.AskFirst == 1, AskSwap = exp.AskFirst == 2, LaneAppend = exp.LaneAppend == 1, FurtherLanes = exp.Further == 1,
                 ServiceNote = exp.ServiceNote == 1,
+                LeaveOut = p => (p.DocId + "#" + p.PassageId) is var key && outsidePart.Contains(key) && !foundOtherwise.Contains(key),
                 ServiceDemote = exp.ServiceDemote == 1, QuestionService = s.Search.QuestionService, DocService = s.Search.DocService,
                 ApplicabilityNote = ApplicabilityOf(exp) is { } appl && ProvisionsOf(s) is { } apix
                     ? (question, p) => appl.NoteFor(appl.PersonOf(question), p.DocId, apix.UnitsAt(p.DocId, p.Page, p.CharStart).Select(u => (u.Number, ProvisionView.Label(u))).ToList())

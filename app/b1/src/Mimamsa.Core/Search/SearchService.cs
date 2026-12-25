@@ -165,7 +165,7 @@ public sealed partial class SearchService
     /// is statute lane first. Without a provision index this is exactly the plain passage ranking.
     public List<int> AgentCandidates(string query, int k, Func<int, bool> admit, string? question = null, Func<int, bool>? quietAdmit = null, string? whole = null)
     {
-        var outp = new List<int>(k);
+        var outp = new List<int>(k); AgentOutsidePart.Clear();
         List<ProvisionHit>? laneLead = null;
         var omittedAsked = new HashSet<string>(StringComparer.Ordinal);
         var seen = new HashSet<int>();
@@ -274,6 +274,8 @@ public sealed partial class SearchService
                     var printed = phrases.Count == 0 ? [] : PlainHeadings(pix.Units.Where(u => !_docHidden(u.DocId)), phrases, hits).Take(1).ToList();   // a heading known to say it keeps the first place
                     var meant = printed.Concat(Meant(cueText, agentService).Where(h => printed.All(x => x.Unit.Id != h.Unit.Id))
                                        .Where(h => !AgentMeaningAdmissible || h.Unit.Passages.Take(Math.Max(1, AgentLanePassagesPerProvision)).Any(p => !seen.Contains(p) && admit(p)))).Take(MeantStatutes + MeantRegulations).ToList();
+                    foreach (var u in OutsidePart(meant.Select(h => h.Unit), hits.Select(h => h.Unit), lane))
+                        AgentOutsidePart.UnionWith(u.Passages.Where(x => pix.UnitsAt(_ix.Passages[x].DocId, _ix.Passages[x].Page, _ix.Passages[x].CharStart).All(y => y.OutsideHeldPart)));
                     hits = OtherServiceLast(meant.Concat(hits.Where(h => meant.All(x => x.Unit.Id != h.Unit.Id))).ToList(), h => _ix.Service[h.Unit.Doc], agentService ?? ArmyService);
                     if (meant.Count > 0) lane = Math.Min(k, Math.Max(lane, meant.Count + 1));
                 }
@@ -410,10 +412,18 @@ public sealed partial class SearchService
         var have = shown.SelectMany(e => ProvisionsAt(e.DocId, e.Page, e.Start, e.End).Select(n => (e.DocId, n))).ToHashSet();
         var service = QuestionService(question);
         return NotShown(OwnLawByMeaning(meaning, pix.Units, question, service).Select(x => pix.Units[x.Unit]).Where(u => !GeneralCode(u.Doc) && (_ix.Service[u.Doc] ?? service) == service),
-            have, u => _ix.Docs[u.Doc].DocType == "regulations");
+            have, u => _ix.Docs[u.Doc].DocType == "regulations").Where(u => !u.OutsideHeldPart).ToList();
     }
     internal static List<ProvisionUnit> NotShown(IEnumerable<ProvisionUnit> byCloseness, IReadOnlySet<(string, string)> shown, Func<ProvisionUnit, bool> regulation) =>
         byCloseness.Where(u => !regulation(u) && !shown.Contains((u.DocId, u.Number))).Take(AlsoCloseShown).ToList();
+
+    /// The passages of the last AgentCandidates call that lead only by nearness in meaning although they stand outside the part their Act is
+    /// held for (HeldPart). They keep their place in the selection and are left out of the finished answer, so that the place stays empty:
+    /// on 80 questions the next provision by closeness seldom fitted either, and the answers became longer.
+    public HashSet<int> AgentOutsidePart { get; } = [];
+    /// Provisions outside the part among those leading by meaning; one that the words of the search also put among its first results is none.
+    internal static List<ProvisionUnit> OutsidePart(IEnumerable<ProvisionUnit> byMeaning, IEnumerable<ProvisionUnit> byWords, int places) =>
+        byMeaning.Where(u => u.OutsideHeldPart).ExceptBy(byWords.Take(places).Select(u => u.Id), u => u.Id).ToList();
 
     internal static bool MayLead(ProvisionUnit u, Func<string, bool> hidden) => !u.Omitted && !hidden(u.DocId);
     internal static List<T> LawAndRegulation<T>(IEnumerable<T> items, Func<T, bool> regulation)

@@ -319,6 +319,18 @@ if (args.Length >= 1 && args[0] == "--check-annexures")
     Console.WriteLine($"annexures: {wrong.Count} of the recorded entries do not fit this library");
     return wrong.Count == 0 ? 0 : 1;
 }
+if (args.Length >= 1 && args[0] == "--check-held-parts")
+{   // build machine only: an Act held for one part only must have that part found, or its other provisions would take places in answers
+    var list = ProvisionIndex.Build(index, false); int missing = 0;
+    foreach (var h in list.HeldParts)
+    {
+        var inside = list.Units.Where(u => u.DocId == h.DocId && !u.OutsideHeldPart).Select(u => u.Number).ToList();
+        if (h.Division is null) { missing++; Console.Error.WriteLine($"HELD PART: {h.DocId} is held under {h.ParentId}, but no printed Part or Chapter that names it was found"); }
+        else Console.WriteLine($"{h.DocId}: {h.Division}, provisions {inside.FirstOrDefault()} to {inside.LastOrDefault()} ({inside.Count}), held under {h.ParentId}");
+    }
+    Console.WriteLine($"Acts held for one part only: {list.HeldParts.Count}; part not found: {missing}");
+    return missing == 0 ? 0 : 1;
+}
 if (args.Length >= 1 && args[0] == "--check-meaning")
 {   // build machine only: the vector file must hold every text of this library, or the assistant would search by words alone
     if (activationConf || meaningConf?.VectorsFile is null) { Console.Error.WriteLine("--check-meaning needs a pinned vector file and activation off"); return 2; }
