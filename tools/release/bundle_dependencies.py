@@ -2,7 +2,8 @@
 
     python tools/release/bundle_dependencies.py <unpacked package or program folder> [--json out.json]
 
-Every .exe and .dll below the folder is opened as a file and its import tables are read, delay-loaded ones too. A name is
+Every .exe, .dll and .pyd below the folder is opened as a file and its import tables are read, delay-loaded ones too. So are those inside
+.zip and .whl files, which Setup unpacks (Python and the importer's packages). What an installer (.exe, .msi) holds is not seen. A name is
   carried    it lies in the package;
   windows    it belongs to Windows itself (an API set, or one of the system libraries listed below, present on Windows 10 build 19041);
   runtime    the Visual C++ runtime, which Setup's prerequisites install; counted as missing unless its installer lies in the package;
@@ -15,6 +16,7 @@ import json
 import re
 import struct
 import sys
+import zipfile
 from pathlib import Path
 
 WINDOWS = set("""advapi32 api-ms bcrypt bcryptprimitives cabinet cfgmgr32 combase comctl32 comdlg32 comsvcs crypt32 cryptbase cryptnet cryptsp d3d11 d3d12 d3dcompiler_47
@@ -25,9 +27,11 @@ winhttp wininet winmm winspool.drv wintrust wkscli wldap32 wldp ws2_32 wsock32 w
 RUNTIME = re.compile(r"^(vcruntime|msvcp|concrt|vcomp|vcamp|vccorlib)\d+[a-z0-9_]*$")
 
 
-def imports(path):
+PROGRAMS, ARCHIVES = (".exe", ".dll", ".pyd"), (".zip", ".whl")
+
+
+def imports(b):
     """Names in the import and delay-import tables of a PE file; None when it is not one."""
-    b = path.read_bytes()
     if b[:2] != b"MZ" or len(b) < 0x40:
         return None
     pe = struct.unpack_from("<I", b, 0x3C)[0]
@@ -61,14 +65,24 @@ def imports(path):
 
 
 def check(root):
-    files = [p for p in Path(root).rglob("*") if p.is_file()]
-    here = {p.name.lower() for p in files}
+    files = [(str(p.relative_to(root)).replace("\\", "/"), p, None) for p in Path(root).rglob("*") if p.is_file()]
+    for shown, p, _ in list(files):
+        if p.suffix.lower() in ARCHIVES:      # a damaged archive stops the check: it would not install either
+            with zipfile.ZipFile(p) as z:
+                files += [(f"{shown}!{n}", p, n) for n in z.namelist() if not n.endswith("/")]
+    here = {re.split(r"[/!]", shown)[-1].lower() for shown, _, _ in files}
     vc = any(re.fullmatch(r"vc_?redist.*x64.*\.exe", n) for n in here)
-    out = {"programs": 0, "carried": 0, "windows": 0, "runtime": 0, "missing": {}}
-    for p in files:
-        if p.suffix.lower() not in (".exe", ".dll", ".pyd"):
+    out = {"programs": 0, "in_archives": 0, "carried": 0, "windows": 0, "runtime": 0, "missing": {}}
+    for shown, p, member in files:
+        if not shown.lower().endswith(PROGRAMS):
             continue
-        for n in imports(p) or ():
+        if member is None:
+            b = p.read_bytes()
+        else:
+            with zipfile.ZipFile(p) as z:
+                b = z.read(member)
+            out["in_archives"] += 1
+        for n in imports(b) or ():
             stem = n.removesuffix(".dll")
             if n in here:
                 out["carried"] += 1
@@ -77,7 +91,7 @@ def check(root):
             elif not RUNTIME.match(stem) and (n.startswith(("api-ms-", "ext-ms-")) or stem in WINDOWS):
                 out["windows"] += 1
             else:
-                out["missing"].setdefault(n, []).append(str(p.relative_to(root)).replace("\\", "/"))
+                out["missing"].setdefault(n, []).append(shown)
         out["programs"] += 1
     out["runtime_installer"] = vc
     return out
@@ -91,7 +105,7 @@ def main():
     r = check(a.folder)
     if not r["programs"]:
         sys.exit("no program or library lies in this folder")
-    print(f"{r['programs']} programs and libraries; imports: {r['carried']} carried, {r['windows']} of Windows, {r['runtime']} of the Visual C++ runtime; missing: {len(r['missing'])}")
+    print(f"{r['programs']} programs and libraries, {r['in_archives']} of them in archives; imports: {r['carried']} carried, {r['windows']} of Windows, {r['runtime']} of the Visual C++ runtime; missing: {len(r['missing'])}")
     for n, by in sorted(r["missing"].items()):
         print(f"MISSING {n}  asked for by {len(by)}: {', '.join(by[:3])}")
     if a.json:

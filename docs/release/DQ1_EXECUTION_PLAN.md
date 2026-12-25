@@ -84,7 +84,7 @@ The run takes about 1–2 hours, mostly the corpus load and the restore.
 | X | Restore (`-IncludeRestore`) | Uninstall, data root deleted, Install, `Restore -BackupKey` exits 0, `/health` 200. |
 
 `QUALIFIED` means every phase passed, or ended as an expected refusal. A phase that was not run is named in the summary; an R1.1 package
-is not qualified without phase K. A FAIL or BLOCKED phase means `NOT QUALIFIED`.
+is `NOT QUALIFIED` unless phase K passed; the script tells such a package by its Setup, which reads sheets. A FAIL or BLOCKED phase means `NOT QUALIFIED`.
 
 ## Afterwards
 1. Bring back the evidence folder: `DQ1_RESULT.json`, `host.json`, the transcript, per-step logs, the installer evidence, site logs and `SHA256SUMS`.

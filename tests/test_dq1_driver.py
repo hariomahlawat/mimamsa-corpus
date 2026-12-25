@@ -32,3 +32,30 @@ def test_the_wrong_sheets_differ_in_one_line_only(tmp_path):
     p = ps(code + f"$x = Changed-Sheet '{sheet}' 'exclusion.TRUST_LIST.json' 'cc'; Get-Content $x; Remove-Item $x")
     assert p.stdout.split("\n")[:4] == ["MIMAMSA INSTALLATION SHEET 1", "site = development", "bundle = aa", "exclusion.TRUST_LIST.json = cc"], p.stdout + p.stderr
     assert "no single line" in ps(code + f"Changed-Sheet '{sheet}' 'exclusion.TRUST_LISTxjson' 'cc'").stderr
+
+
+def functions(*names):
+    find = "$a.Find({$args[0] -is [Management.Automation.Language.FunctionDefinitionAst] -and $args[0].Name -eq '%s'},$true).Extent.Text"
+    return (f"$a=[Management.Automation.Language.Parser]::ParseFile('{SCRIPT}',[ref]$null,[ref]$null); "
+            + "".join(f". ([scriptblock]::Create({find % n})); " for n in names))
+
+
+@pytest.mark.parametrize("sheets, k, other, expected", [
+    ("$true", "NOT_RUN", "PASS", "NOT QUALIFIED"),      # an R1.1 package tried without its sheet
+    ("$true", "PASS", "PASS", "QUALIFIED"),
+    ("$true", "PASS", "EXPECTED_REFUSAL", "QUALIFIED"),
+    ("$true", "PASS", "BLOCKED", "NOT QUALIFIED"),
+    ("$false", "NOT_RUN", "PASS", "QUALIFIED"),         # RC-3 has no sheets
+    ("$false", "NOT_RUN", "FAIL", "NOT QUALIFIED"),
+])
+def test_a_package_with_sheets_qualifies_only_with_phase_k(sheets, k, other, expected):
+    p = ps(functions("Overall") + f"Overall @{{K=@{{state='{k}'}}; R=@{{state='{other}'}}}} @('K','R') {sheets}")
+    assert p.stdout.strip() == expected, p.stdout + p.stderr
+
+
+def test_the_package_says_whether_it_uses_sheets(tmp_path):
+    now = SCRIPT.parents[1] / "offline_bundle" / "setup" / "Mimamsa-Setup.ps1"
+    old = tmp_path / "old.ps1"
+    old.write_text("param([string]$Step)")
+    p = ps(functions("Reads-Sheets") + f"Reads-Sheets '{now}'; Reads-Sheets '{old}'")
+    assert p.stdout.split() == ["True", "False"], p.stdout + p.stderr

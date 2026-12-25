@@ -14,7 +14,8 @@ Phases (each recorded PASS / FAIL / BLOCKED / EXPECTED_REFUSAL / NOT_RUN in DQ1_
   V  bundle verification             Setup -Step Verify (every file hash, bundle id)
   P  prerequisites                   Setup -Step Prerequisites (report) then InstallPrerequisites
   K  installation sheet              with -InstallSheet: Setup must refuse a sheet that names another bundle and one that names another
-                                     exclusion trust list, and must leave no installation behind (NOT_RUN without a sheet: RC-3 has none)
+                                     exclusion trust list, and must leave no installation behind. NOT_RUN without a sheet: RC-3 has none; a
+                                    package whose Setup reads sheets (R1.1) is then NOT QUALIFIED
   I  install                         Setup -Step Install, with the sheet when there is one
   A  service identities and ACLs     the bundle's Test-MimamsaDevInstall.ps1 (virtual accounts, ACL probe matrix, firewall,
                                      reinstall and uninstall keeping data), then Install again to restore the services
@@ -124,6 +125,12 @@ Phase 'P' 'prerequisites' @('V') {
     $r = Setup 'InstallPrerequisites'
     Record 'P' 'prerequisites' $(if ($r.Code -eq 0) { 'PASS' } else { 'FAIL' }) "exit $($r.Code)"
 }
+# RC-3's Setup has no sheet. A Setup that reads one must show that it enforces it: the package decides, not the person who starts the trial
+function Reads-Sheets([string]$setup) { [bool](Select-String -LiteralPath $setup -Pattern '\$InstallSheet\b' -Quiet) }
+function Overall($results, $order, [bool]$sheets) {
+    if (@($order | Where-Object { $results[$_].state -in 'FAIL', 'BLOCKED' }).Count -or ($sheets -and $results['K'].state -ne 'PASS')) { 'NOT QUALIFIED' } else { 'QUALIFIED' }
+}
+$sheets = Reads-Sheets (Join-Path $Bundle 'setup\Mimamsa-Setup.ps1')
 # a copy of the sheet with one entry replaced by another valid-looking value; written outside the media, as an installer would type it
 function Changed-Sheet([string]$sheet, [string]$entry, [string]$to) {
     $n = 0
@@ -133,7 +140,7 @@ function Changed-Sheet([string]$sheet, [string]$entry, [string]$to) {
     [IO.File]::WriteAllLines($f, [string[]]$lines); $f
 }
 Phase 'K' 'installation sheet' @('P') {
-    if (-not $InstallSheet) { Record 'K' 'installation sheet' 'NOT_RUN' 'no -InstallSheet: a development installation without the owner''s sheet'; return }
+    if (-not $InstallSheet) { Record 'K' 'installation sheet' 'NOT_RUN' $(if ($sheets) { 'no -InstallSheet: this package uses installation sheets and cannot qualify without one' } else { 'this package has no installation sheets' }); return }
     if (-not $ExclusionMedia) { Record 'K' 'installation sheet' 'BLOCKED' 'the sheet names the exclusion media: -ExclusionMedia is needed'; return }
     $said = @()
     $wrong = @(@{ code = 'SHEET_BUNDLE'; file = (Changed-Sheet $InstallSheet 'bundle' ('0' * 64)) },
@@ -240,7 +247,7 @@ Save-SiteLogs 'final'
 Stop-Transcript | Out-Null
 $summary = [ordered]@{ format = 'mimamsa-dq1/1'; bundle = $Bundle; finished_at = (Get-Date).ToUniversalTime().ToString('o')
                        passed = @($order | Where-Object { $results[$_].state -in 'PASS', 'EXPECTED_REFUSAL' }).Count; not_run = @($order | Where-Object { $results[$_].state -eq 'NOT_RUN' }); phases = $order.Count
-                       overall = if (@($order | Where-Object { $results[$_].state -in 'FAIL', 'BLOCKED' }).Count -eq 0) { 'QUALIFIED' } else { 'NOT QUALIFIED' } }
+                       overall = Overall $results $order $sheets }
 $results['summary'] = $summary
 ($results | ConvertTo-Json -Depth 5) | Set-Content -Encoding UTF8 (Join-Path $Evidence 'DQ1_RESULT.json')
 Get-ChildItem -Recurse -File $Evidence | Where-Object Name -ne 'SHA256SUMS' | ForEach-Object {
