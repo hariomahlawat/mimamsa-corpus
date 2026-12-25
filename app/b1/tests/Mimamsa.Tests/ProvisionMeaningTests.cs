@@ -105,6 +105,15 @@ public class ProvisionMeaningTests
     {
         foreach (var s in new[] { With(new Fake(_ => 0)), With(null) }) foreach (var shown in new string[][] { ["act-army-1950"], ["regulations-x"], [] }) Assert.Equal(said, s.ServiceNotStated(q, shown));
     }
+    [Theory]
+    [InlineData("A man was drunk. May he be punished?", "army")]                 // assumed: ranked as if stated
+    [InlineData("A naval officer was drunk. May he be punished?", "navy")]
+    [InlineData("A naval officer struck an Army officer. May he be punished?", null)]   // two are named: nothing is assumed
+    [InlineData("A coast guard man was drunk. May he be punished?", null)]       // a force with its own Act
+    [InlineData("Is it theft under the BNS? May he be punished?", null)]         // a criminal code
+    public void AnAssumedArmyAlsoGuidesTheWordSearch(string whole, string? expected) =>
+        Assert.Equal(expected, With(null).WordServiceOf("May he be punished?", whole));
+
     [Fact] public void AQuestionAboutACodeIsToldSoOnlyBesideAProvisionOfOneService()
     {
         Assert.True(SearchService.SayAssumed(true, [null, "army"])); Assert.False(SearchService.SayAssumed(true, [null])); Assert.True(SearchService.SayAssumed(false, []));

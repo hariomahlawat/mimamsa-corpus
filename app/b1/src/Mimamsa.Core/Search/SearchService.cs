@@ -180,6 +180,7 @@ public sealed partial class SearchService
         // the service comes from a named instrument, or else from service and rank words only: a procedure cue ("summary of
         // evidence" -> Army Rules) orders the statute lane but does not say which service the question concerns (Codex, #124)
         string? agentService = !AgentServicePreference ? null : ServiceOfPart(cueText, whole);
+        string? wordService = !AgentServicePreference ? null : WordServiceOf(cueText, whole);
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -209,7 +210,7 @@ public sealed partial class SearchService
                 // Fable caution: a criminal code mentioned by any name ("IPC", "BNS", "Sanhita") keeps the codes in
                 if (serviceCue && !explicitName) hits = hits.Where(h => !GeneralCode(h.Unit.Doc)).ToList();
                 // PE-13: another service's provisions (Air Force Act s.39 for a sepoy's overstayed leave) go last
-                hits = OtherServiceLast(hits, h => _ix.Service[h.Unit.Doc], agentService);
+                hits = OtherServiceLast(hits, h => _ix.Service[h.Unit.Doc], wordService);
                 namedQuery = explicitName;
                 if (AgentCodeSuccessors && CurrentLaw.Successors(query, cueText) is { Count: > 0 } succ)
                 {   // the successor code's best provision leads, then the named (repealed) code's: both stay visible
@@ -337,7 +338,7 @@ public sealed partial class SearchService
         // bearing on the question are not pushed below provisions that only share its words (R1-D009).
         var lanePart = outp.ToList();
         var plain = new List<int>();
-        foreach (var h in Search(query, new SearchFilters(), plainAfterConfirmation: true, service: agentService).Hits)
+        foreach (var h in Search(query, new SearchFilters(), plainAfterConfirmation: true, service: wordService).Hits)
         {
             if (lanePart.Count + plain.Count >= k) break;
             if (seen.Add(h.PassageIndex) && admit(h.PassageIndex)) { plain.Add(h.PassageIndex); AgentScoreTrace?.TryAdd(h.PassageIndex, h.Score); }
@@ -444,6 +445,9 @@ public sealed partial class SearchService
     /// The Army needs no passing on: it is what a part that states nothing goes by.
     internal string? ServiceOfPart(string part, string? whole) =>
         whole is not null && ServiceOfQuestion(whole) is { } other && other != ArmyService ? other : ServiceOfQuestion(part);
+    /// The service the word search ranks by: an assumed Army counts there as a stated one, except in a question about a code or a general Act.
+    internal string? WordServiceOf(string part, string? whole) =>
+        ServiceOfPart(part, whole) ?? (ArmyAssumed(whole ?? part) && !AboutGeneralLaw(whole ?? part) ? ArmyService : null);
     bool NamesInstrument(string question) => NamedInstrument(question, out var named).Count > 0 && named;
 
     /// The Manual's key of a provision it annotates ("s.39", "r.22"); null for other instruments.
@@ -502,9 +506,10 @@ public sealed partial class SearchService
     /// Act is told so only when a provision of one service stands in its answer.
     public const string NoServiceText = "The question names no service, so the Army is assumed. The Navy and the Air Force have their own Acts. If you mean one of them, name it in the question.";
     public bool ServiceNotStated(string question, IEnumerable<string> shownDocs) =>
-        NotHeldInstruments(question).Count == 0 && !ServiceWord.IsMatch(question) && ServiceOfQuestion(question) is null
-        && !ServiceWordCues(question).Any()
-        && SayAssumed(CodeMention.IsMatch(question) || NamesInstrument(question), shownDocs.Where(d => _ix.Docs.Any(x => x.DocId == d && !x.IsCaseLaw)).Select(DocService));
+        ArmyAssumed(question) && SayAssumed(AboutGeneralLaw(question), shownDocs.Where(d => _ix.Docs.Any(x => x.DocId == d && !x.IsCaseLaw)).Select(DocService));
+    internal bool ArmyAssumed(string question) =>
+        NotHeldInstruments(question).Count == 0 && !ServiceWord.IsMatch(question) && ServiceOfQuestion(question) is null && !ServiceWordCues(question).Any();
+    bool AboutGeneralLaw(string question) => CodeMention.IsMatch(question) || NamesInstrument(question);
     internal static bool SayAssumed(bool aboutGeneralLaw, IEnumerable<string?> servicesOfShownLaw) => !aboutGeneralLaw || servicesOfShownLaw.Any(x => x is not null);
     static readonly System.Text.RegularExpressions.Regex ServiceWord = new(@"\b(army|navy|naval|air[\s-]*force)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
 
