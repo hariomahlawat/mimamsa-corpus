@@ -28,11 +28,14 @@ build computed.
 
 **"Reliable" text, and what stands behind it.** The contract allows quotation only from a text assessed as reliable. Known: every page
 has a native text layer, all 145 pages are there in order, none is empty, no unreadable character. The application's own measure also
-says reliable, but it looks for damaged Hindi script only and says little about an English book. Not known: whether the text agrees
-with the page images. That comparison is the reviewer's (mark 7 of its registered marks) and comes before any use.
+says reliable, but it looks for damaged Hindi script only and says little about an English book. The comparison with the page images is
+the reviewer's, `PART_I_TEXT_COMPARISON.md` (25 December 2026): all pages by program, six pages by eye, no wrong, missing or added word
+found on those six. **Limit:** in tables with wrapped cells the words of two columns mix in the running text, so such passages must be
+read on the original page. No person has checked the text.
 
 **Trial of 25 December 2026**, kept locally, not uploaded and not used by any build: `TRIAL_VALIDATION_2026-12-25.json` (strict valid,
 no issue, all originals present). The final run follows Codex's acceptance of the evidence and names the commit that holds this script.
 
-**The notice "orders up to 30 June 2008"** (mark 6) needs no program change: the quotation settings already hold fixed notices for
-named pages of a named copy. All 145 pages get it in the trial library's settings.
+**The notice** (mark 6) needs no program change: the quotation settings already hold fixed notices for named pages of a named copy. All
+145 pages get the reviewer's words in the trial library's settings: "This book states orders up to 30 June 2008. Later changes have not
+been checked. Read tables on the original page."
