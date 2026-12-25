@@ -32,6 +32,17 @@ public class BilingualDocumentTests
         Assert.Null(ProvisionSegmenter.EnglishAfterMisreadHindi(Doc(string.Concat(Enumerable.Repeat("\u0928\u093f\u092f\u092e \u0915\u093e \u0928\u093e\u092e ", 30)), English)));
         Assert.Null(ProvisionSegmenter.EnglishAfterMisreadHindi(Doc(English, English)));
     }
+    [Fact] public void AContentsListInEnglishIsNotCalledUnreliable()
+    {
+        const string body = "1. Short title.\u2014(1) These rules may be called the Sample Rules.\n\n2. Office hours.\u2014The office shall be open on any day fixed by the Registrar.\n\n"
+            + "3. Filing procedure.\u2014A petition shall be filed in the registry.\n\n4. Inspection charges.\u2014Records may be inspected on payment.\n";
+        const string contents = "Sample Rules\n1. Short title\n2. Office hours\n3. Filing procedure\n4. Inspection charges\nSample Rules\nShort title\nOffice hours\nFiling procedure\nInspection charges\nRegistry petition records\n";
+        var d = Doc(contents, body);
+        Assert.Equal(2, ProvisionSegmenter.EnglishFrom(d));
+        Assert.Null(ProvisionSegmenter.EnglishAfterMisreadHindi(d));
+        Assert.Equal(["1", "2", "3", "4"], ProvisionSegmenter.Segment(d).Provisions.Select(p => p.Number));
+    }
+
     [Fact] public void OtherDocumentsAreReadFromTheirFirstPage()
     {
         Assert.Null(ProvisionSegmenter.EnglishFrom(Doc(English, English)));

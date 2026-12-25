@@ -241,9 +241,18 @@ public static partial class ProvisionSegmenter
         while (i < pages.Count && Small(pages[i].Text) is { Words: >= 20, Share: < 0.10 }) i++;
         return i > 0 && i < pages.Count && Small(pages[i].Text) is { Words: >= 20, Share: >= 0.15 } ? pages[i].Page : null;
     }
-    /// The same page when what stands before it is Hindi read as Latin letters: a statute's pages, and hardly a Devanagari sign on them.
-    public static int? EnglishAfterMisreadHindi(DocumentRecord d) => d.IsStatute && EnglishFrom(d) is { } p
-        && string.Concat(d.Pages.Values.Where(x => x.Page < p).Select(x => x.Text)) is var t && t.Count(c => c is >= '\u0900' and <= '\u097F') * 10 < t.Count(char.IsLetter) ? p : null;
+    /// The same page when what stands before it is Hindi read as Latin letters: a statute's pages, hardly a Devanagari sign on them, and few of
+    /// their words found again in the English text. A contents list in English has few small words too, but its words come back in the headings.
+    public static int? EnglishAfterMisreadHindi(DocumentRecord d)
+    {
+        if (!d.IsStatute || EnglishFrom(d) is not { } first) return null;
+        var before = string.Join('\n', d.Pages.Values.Where(x => x.Page < first).Select(x => x.Text));
+        if (before.Count(c => c is >= '\u0900' and <= '\u097F') * 10 >= before.Count(char.IsLetter)) return null;
+        var english = d.Pages.Values.Where(x => x.Page >= first).SelectMany(x => LongWords(x.Text)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var words = LongWords(before).ToList();
+        return words.Count(english.Contains) * 4 < words.Count ? first : null;
+    }
+    static IEnumerable<string> LongWords(string text) => Regex.Matches(text, @"\p{L}{4,}").Select(m => m.Value);
     static (int Words, double Share) Small(string text)
     {
         var w = Regex.Matches(text, @"\p{L}+"); return (w.Count, w.Count == 0 ? 0 : w.Count(m => SmallWords.Contains(m.Value)) / (double)w.Count);
