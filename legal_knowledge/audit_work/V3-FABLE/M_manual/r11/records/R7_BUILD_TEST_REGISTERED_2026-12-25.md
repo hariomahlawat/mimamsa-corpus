@@ -17,3 +17,8 @@ The owner decided PD-JB-01: "Yes, closed block". So r7 also holds claude/r11-jud
 - **Mark 8 (new):** the six marks of JUDGMENTS_IN_ANSWERS_REGISTERED are met again on the build: on the 80, all law passages above as in r6, every court passage in the closed block of its own answer, at least 10 % fewer letters above the block; heading in sight, opened by click, Enter and Space; printed in full.
 - **Mark 9 (new), both changes together:** where the program says that the question names a held judgment, that judgment stands in the open list, not in a closed block. Tested on the first 24 questions and the two sets of 20. A question that names no case gets the block.
 - **Way back (mark 7):** an answer saved in r7 opens in r6 with all its passages, and one saved in r6 opens in r7.
+
+## The clash between the two changes: repair read, not yet tested by the reviewer (25 December 2026)
+Engineering session, local version 3ad00549 (b56f81bd + e23a548c + one line in `NamesCase`, one test). The reviewer compared it with a plain merge of the two accepted versions: nothing else differs. The block now asks the same function that writes the reply's note on a named judgment, so the two cannot disagree on that. **The difference is accepted as code.**
+The engineer's own measurement (not the reviewer's): of 304 questions 145 replies name a held judgment and none of them has a block; 154 of 156 used questions as in r6 apart from the block; 2,020 of 2,020 tests.
+**Still to do by the reviewer:** marks 8 and 9 on the build itself, on questions of the reviewer's own.
