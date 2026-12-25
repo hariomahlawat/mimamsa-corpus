@@ -62,3 +62,5 @@ The application now starts the division at the first readable English page of a 
 - Mark 3 also covers the other 5 divided documents that open with unreadable pages: number and text as before.
 - Mark 8: the Hindi pages stay held and open; that they no longer form provisions is intended.
 - Counted, without a mark: every document whose headings change because of the dash rule, named by the engineer beforehand; answers with rule 10 of the Investigation Rules in the main list.
+
+**Before it is served:** the engineer withdrew the dash rule for headings, since it would have changed the headings of 202 provisions in 7 documents and with them evaluated search data. Many headings of the Procedure Rules therefore run on into the text. Mark 1 is read as in the first round and for candidate A: the opened provision begins with its own number and its printed heading, on the right page. A heading line that carries more than the printed heading does not fail mark 1; it is counted and named as a fault of display. The code served is 20867b45 (PR 215 and the bilingual division).
