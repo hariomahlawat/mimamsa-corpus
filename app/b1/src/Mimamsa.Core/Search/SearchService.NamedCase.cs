@@ -82,6 +82,9 @@ public sealed partial class SearchService
         return null;
     }
 
+    /// Words that name a law, not a party, though the library often prints them with a capital.
+    static readonly HashSet<string> LawWords = new(StringComparer.Ordinal) { "act", "acts", "rule", "rules", "section", "sections", "regulation", "regulations", "code", "article", "constitution", "para", "order", "orders" };
+
     static IEnumerable<string> Words(string w) => Text.Tokenize(w).Select(t => t.Term);
     static bool IsVersus(string w) => w.TrimEnd('.').ToLowerInvariant() is "v" or "vs" or "versus";
     static bool IsStop(string w) => Words(w).All(Text.Stopwords.Contains);
@@ -103,7 +106,13 @@ public sealed partial class SearchService
         static bool Small(string s) => !s.Any(char.IsUpper);
         if (from > 0 && !Ends(w[from - 1]) && NameLike(from - 1)) return true;
         if (from > 0 && !Ends(w[from - 1]) && (from == 1 || Small(w[from - 1]) && Small(w[from])) && MayBeName(from - 1)) return true;
+        // "Vale v. Lark and Kumar" names two parties on one side; but "... and Kumar v. State" is a second case, and "... and Rule 14" the question
+        static bool And(string s) => s.ToLowerInvariant() is "and" or "&";
+        bool Joined(int i, int next) => i >= 0 && i < w.Length && MayBeName(i) && !Words(w[i]).Any(LawWords.Contains)
+            && !(next < w.Length && w[next].Any(char.IsDigit));
+        if (from > 1 && And(w[from - 1]) && !Ends(w[from - 2]) && !w[Math.Max(0, from - 10)..(from - 1)].Any(IsVersus) && Joined(from - 2, w.Length)) return true;
         if (to + 1 >= w.Length || Ends(w[to])) return false;
+        if (And(w[to + 1]) && !Words(w[to]).All(NoName) && !w[(to + 2)..Math.Min(w.Length, to + 11)].Any(IsVersus) && Joined(to + 2, to + 3)) return true;
         // "v State | of Punjab": what follows "of" belongs to the name; after a complete "Union of India" the next word does not
         if (w[to + 1].Equals("of", StringComparison.OrdinalIgnoreCase)) return to + 2 < w.Length && Words(w[to + 2]).Any(x => !Text.Stopwords.Contains(x));
         return !Words(w[to]).All(NoName) && (NameLike(to + 1) || Small(w[to]) && Small(w[to + 1]) && MayBeName(to + 1));
