@@ -21,3 +21,11 @@ Reference: the present library exp18g with r4-candidate2's code. Same 80 used qu
 
 ## Step 2 ends at mark 1 (25 December 2026, before any question was asked)
 The unit list of Part I, made with the present divider, has 114 units with numbers up to 196: 58% at most, against 95%. The missing regulations stand inside the unit before them; the longest unit has 26,442 characters. By the rule above, a document that fails mark 1 keeps its present units. **So no questions are put for step 2.** Part I returns with a divider that separates it, and is then judged by the same marks. Step 1 is unchanged.
+
+## Third cause, noted before any question was asked (25 December 2026)
+The engineer reports that 17 pension letters of the Ministry also change: their corrected transcriptions are in this library and were not in exp18g. **The marks stay the same;** a provision lost to a letter is traced to the letter. A pass or failure is stated for the library as a whole, and the changed answers are listed by cause: Tribunal pages, catalogue corrections, letters.
+
+**Checked by the reviewer on the records of both libraries:**
+- 5,168 documents on both sides. The text differs in 20: three Tribunal instruments and 17 letters. A further 220 differ only in the note on how the text was made.
+- **Mark 7 is met in the records:** 28 of 28 fields hold the approved value. Two consequences also changed: the note on who set each field ("read by AI"), and the empty judgment fields of Pension Regulations Part I, which are gone.
+- The letters carry the transcription that Astra is checking (all 79 pages), so a result can be used at once. Their quoting permission is unchanged: not quotable.
