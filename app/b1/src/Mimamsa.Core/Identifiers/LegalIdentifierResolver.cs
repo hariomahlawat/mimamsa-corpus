@@ -309,7 +309,18 @@ public sealed partial class LegalIdentifierResolver
         return full is not { TooMany: false } && Resolve(words, hidden, pins, printed: true) is { TooMany: false } asPrinted ? asPrinted : full;
     }
 
-    CaseNameMatch? Resolve(IReadOnlyList<string> words, Func<int, bool>? hidden, int pins, bool printed)
+    /// Judgments of "X v Y" whose name words are all common among parties ("Mohan Singh"), which ResolveCaseName leaves alone. Such a name
+    /// counts only where it is the whole name of a party: "Mohan Singh Rawat" is another man. `ignored` as in PartyExactness.
+    public IReadOnlyList<int> ResolveWholeNames(IReadOnlyList<string> words, Func<int, bool>? hidden, Func<string, bool> ignored)
+    {
+        var toks = NameWords(words); int vs = toks.IndexOf("v");
+        if (vs < 0) return [];
+        bool Named(IEnumerable<string> side) => side.Any(t => !Text.Stopwords.Contains(t) && !GenericPartyWords.Contains(t) && !ignored(t));
+        int least = Named(toks.Take(vs)) && Named(toks.Skip(vs + 1)) ? 2 : 1;   // two names must both be whole
+        return Resolve(toks, hidden, int.MaxValue, printed: false, common: true) is { } m ? m.Docs.Where(d => PartyExactness(d, words, ignored) >= least).ToList() : [];
+    }
+
+    CaseNameMatch? Resolve(IReadOnlyList<string> words, Func<int, bool>? hidden, int pins, bool printed, bool common = false)
     {
         var toks = words.SelectMany(w => Text.Tokenize(w)).Select(t => t.Term).ToList();
         if (toks.Count == 0 || toks.Count > 10 || toks.Any(t => t.Any(char.IsDigit))) return null;
@@ -317,7 +328,7 @@ public sealed partial class LegalIdentifierResolver
         List<string> Name(IEnumerable<string> ts) => ts.Where(t => !Text.Stopwords.Contains(t) && t is not ("v" or "vs" or "versus")).Distinct().ToList();
         var all = Name(toks);
         var nameLike = all.Where(t => !GenericPartyWords.Contains(t)).ToList();
-        if (nameLike.Count == 0 || !nameLike.Any(t => _partyDf.GetValueOrDefault(t) is >= 1 and <= MaxNameWordJudgments)) return null;
+        if (nameLike.Count == 0 || !common && !nameLike.Any(t => _partyDf.GetValueOrDefault(t) is >= 1 and <= MaxNameWordJudgments)) return null;
         if (all.Count < 2 && all[0].Length < 6) return null;
         if (all.Any(t => !_partyDf.ContainsKey(t))) return null;
         var left = vs >= 0 ? Name(toks.Take(vs)) : null;
@@ -356,6 +367,14 @@ public sealed partial class LegalIdentifierResolver
         if (Eq(left, p) && Eq(right, r)) return 3;
         if (Eq(left, r) && Eq(right, p)) return 2;
         return (left.Count > 0 && (left.SetEquals(p) || left.SetEquals(r))) || (right.Count > 0 && (right.SetEquals(p) || right.SetEquals(r))) ? 1 : 0;
+    }
+
+    /// Whether the words before the "v" are the petitioner's and those after it the respondent's.
+    public bool InTypedOrder(int d, IReadOnlyList<string> words)
+    {
+        var toks = NameWords(words); int vs = toks.IndexOf("v");
+        return vs >= 0 && _petitioner.TryGetValue(d, out var pet) && toks.Take(vs).All(t => Text.Stopwords.Contains(t) || pet.Contains(t))
+            && toks.Skip(vs + 1).All(t => Text.Stopwords.Contains(t) || _respondent[d].Contains(t));
     }
 
     /// V3 S2: court level for ordering among judgments that match a case name equally: 0 Supreme Court, 1 High Court,

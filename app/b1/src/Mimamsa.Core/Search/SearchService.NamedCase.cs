@@ -69,17 +69,23 @@ public sealed partial class SearchService
                     if (IsStop(w[v - l]) || IsStop(w[v + r])) continue;   // the run starts and ends with a word of a name
                     var name = TypedName(w[(v - l)..(v + r + 1)]);
                     if (Array.FindIndex(name, IsVersus) is var at && (at < 1 || at == name.Length - 1)) continue;
-                    if (_ix.Resolver.ResolveCaseName(name, Hidden, 50) is not { TooMany: false } m || CutShort(w, v - l, v + r)) continue;
-                    var docs = OrderedByParties(m.Docs, name, NoName);
+                    // a name of common words only ("Mohan Singh") counts where it is a party's whole name
+                    var held = _ix.Resolver.ResolveCaseName(name, Hidden, 50) is { TooMany: false } m ? m.Docs : null;
+                    bool whole = held is null;
+                    held ??= _ix.Resolver.ResolveWholeNames(name, Hidden, NoName);
+                    if (held.Count == 0 || CutShort(w, v - l, v + r)) continue;
+                    var docs = OrderedByParties(held, name, NoName);
                     int Exact(int d) => _ix.Resolver.PartyExactness(d, name, NoName);
                     int best = Exact(docs[0]);
                     // words that are not a party's whole name must at least be written as names: "discharge v. police" is no case
                     if (best == 0 && name.Any(x => Words(x).Any(t => !NoName(t)) && !(x.FirstOrDefault(char.IsLetter) is var c && char.IsUpper(c)) && !IsVersus(x))) continue;
-                    if (best < 2 && docs.Count > Legal.LegalIdentifierResolver.MaxCaseNamePins) continue;
+                    if (best < 2 && !whole && docs.Count > Legal.LegalIdentifierResolver.MaxCaseNamePins) continue;
                     // the same judgment is sometimes held twice, under the year of the decision and of the report
                     // a later appeal has the same parties in the other order (2)
                     var same = docs.Where(d => Exact(d) >= Math.Min(best, 2)).DistinctBy(d => _ix.Docs[d].Judicial?.NeutralCitation ?? _ix.Docs[d].CopySha).ToList();
-                    return new NamedCase(same, same.Count(d => Exact(d) == best), _ix.Resolver.CaseLabel(docs[0]),
+                    // equally inexact: the parties in the typed order first
+                    bool typed = best < 2 && _ix.Resolver.InTypedOrder(docs[0], name);
+                    return new NamedCase(same, same.TakeWhile(d => Exact(d) == best && (!typed || _ix.Resolver.InTypedOrder(d, name))).Count(), _ix.Resolver.CaseLabel(docs[0]),
                                          string.Join(" ", w[..(v - l)].Concat(w[(v + r + 1)..])));
                 }
         }
@@ -122,10 +128,10 @@ public sealed partial class SearchService
         return !Words(w[to]).All(NoName) && (NameLike(to + 1) || Small(w[to]) && Small(w[to + 1]) && MayBeName(to + 1));
     }
 
-    /// Judgments with the same party words: exact parties first, then how often held judgments cite them, court level, date.
+    /// Judgments with the same party words: exact parties first (inexact ones of a name in a sentence: in the typed order), then how often held judgments cite them, court level, date.
     List<int> OrderedByParties(IReadOnlyList<int> docs, IReadOnlyList<string> words, Func<string, bool>? alsoIgnored = null) =>
-        docs.Select((d, i) => (d, i, ex: _ix.Resolver.PartyExactness(d, words, alsoIgnored), cited: CitedBy(d), court: Legal.LegalIdentifierResolver.CourtLevel(_ix.Docs[d])))
-            .OrderByDescending(x => x.ex).ThenByDescending(x => x.cited).ThenBy(x => x.court).ThenBy(x => x.i).Select(x => x.d).ToList();
+        docs.Select((d, i) => (d, i, ex: _ix.Resolver.PartyExactness(d, words, alsoIgnored), typed: alsoIgnored is not null && _ix.Resolver.InTypedOrder(d, words), cited: CitedBy(d), court: Legal.LegalIdentifierResolver.CourtLevel(_ix.Docs[d])))
+            .OrderByDescending(x => x.ex).ThenByDescending(x => x.ex < 2 && x.typed).ThenByDescending(x => x.cited).ThenBy(x => x.court).ThenBy(x => x.i).Select(x => x.d).ToList();
 
     /// Up to `max` passages of the named judgment for an answer, best first, with the words to look for in them: those on which the
     /// rest of the question scores highest (the parties' names left out; the title page last); where the rest asks nothing

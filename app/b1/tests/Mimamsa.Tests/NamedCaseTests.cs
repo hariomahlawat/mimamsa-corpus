@@ -161,6 +161,33 @@ public class NamedCaseTests
         Assert.True(r.PartyExactness(0, name, SearchService.NoName) == 3 && r.PartyExactness(1, name, SearchService.NoName) < 2);
     }
 
+    /// Sixty judgments share each word of "Mohan Deep", so neither word is uncommon among parties.
+    static Mimamsa.Core.Legal.LegalIdentifierResolver Common(params (string Pet, string Res)[] cases) =>
+        Held([.. cases, .. Enumerable.Range(0, 60).Select(i => ($"MOHAN X{(char)('A' + i % 26)}{(char)('A' + i / 26)}Q DEEP", "UNION OF INDIA"))]);
+
+    [Theory]
+    [InlineData("Mohan Deep v Union of India", new[] { 0, 1 })]              // the whole name, with number, rank and ending left out; either order
+    [InlineData("Union of India v Mohan Deep", new[] { 0, 1 })]
+    [InlineData("Mohan Deep v State of Punjab", new int[0])]                 // the other side is not that party
+    [InlineData("Deep v Union of India", new int[0])]                        // part of a name only
+    [InlineData("Mohan Deep v Kiran", new[] { 4 })]
+    [InlineData("Mohan Deep v Lark", new int[0])]                            // of two names both must be whole
+    public void ANameOfCommonWordsCountsWhereItIsAPartysWholeName(string typed, int[] want)
+    {
+        var r = Common(("NO 1234567K EX SEP MOHAN DEEP (RETD)", "UNION OF INDIA & ORS"), ("UNION OF INDIA", "MOHAN DEEP"), ("MOHAN DEEP KIRAN", "UNION OF INDIA"),
+                       ("MOHAN DEEP", "KIRAN LARK"), ("MOHAN DEEP", "KIRAN"));
+        if (typed.Contains("Mohan Deep") && typed.Contains("India")) Assert.Null(r.ResolveCaseName(typed.Split(' ')));   // the search leaves such names alone
+        Assert.Equal(want, r.ResolveWholeNames(typed.Split(' '), null, SearchService.NoName).Order());
+    }
+
+    [Fact] public void AHiddenJudgmentWithACommonNameIsNotFound() =>
+        Assert.Empty(Common(("MOHAN DEEP", "UNION OF INDIA")).ResolveWholeNames("Mohan Deep v Union of India".Split(' '), d => d == 0, SearchService.NoName));
+
+    [Theory]
+    [InlineData("Mohan Deep v Union of India", true)] [InlineData("Mohan Deep v. UOI", true)] [InlineData("Union of India v Mohan Deep", false)] [InlineData("Mohan Deep", false)]
+    public void TheTypedOrderOfThePartiesIsKnown(string typed, bool want) =>
+        Assert.Equal(want, Held(("NO 1234567K SPR LARKON MOHAN DEEP", "UNION OF INDIA AND OTHERS")).InTypedOrder(0, typed.Split(' ')));
+
     [Fact] public void ThAfterANumberIsKeptWhole()
     {
         var r = Held(("MOHAN DEEP OF 14 TH BATTALION", "UNION OF INDIA"));
