@@ -56,6 +56,9 @@ public class AnnexureTests
         Assert.Equal(["Annexure II", "Annexure III", "Filed with Annexure III"], Of(Rules2008, "3"));
         Assert.Empty(Of(Rules2023, "21")); Assert.Empty(Of(Rules2008, "14"));      // the last rules own none of them
         Assert.Equal(["Form 9", "Form 10"], Of("regs-regulations-for-the-navy-part-ii", "159"));
+        // printed "114-A", divided and opened as 114A
+        Assert.Contains("regulation 114-A", Assert.Single(Annexures.Of(Held("regs-regulations-for-the-navy-part-ii")), a => a.Parents.Contains("114A")).Notice);
+        Assert.All(Annexures.Recorded.Values.SelectMany(l => l).SelectMany(a => a.Parents), p => Assert.Matches("^[0-9]+[A-Z]?$", p));
         Assert.Equal(Enumerable.Range(1, 34), Annexures.Of(Held("regs-regulations-for-the-navy-part-ii")).Select(a => Regex.Match(a.Name, @"^Form (\d+):")).Where(m => m.Success).Select(m => int.Parse(m.Groups[1].Value)));
     }
 
