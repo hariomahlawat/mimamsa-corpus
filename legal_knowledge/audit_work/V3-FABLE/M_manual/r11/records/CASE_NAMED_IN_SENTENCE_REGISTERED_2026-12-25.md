@@ -53,3 +53,20 @@ Asked by the engineering session. The marks above stay as they are.
 - **Also allowed:** in comparing names, what follows "through", "thr.", "thru" or "th." as a whole word is left out, in recorded names and in questions, also for a name typed alone. Not after a number ("14 th Battalion"), and only if a name is left before it. By the engineering session's count, 472 recorded parties have this form after the Government's name.
 - **Draw:** the fresh questions and the 20 names typed alone name judgments whose first two pages may be quoted; otherwise the test would measure the open question of quotation permissions, not the search. At least 2 of the 20 questions and 2 of the 20 names are recorded with "through" or a short form of it.
 - After this, nothing more is added to this change. A further form of name waits for a later version.
+
+## Interim result, second version (PR 232, cd4a23df), 25 December 2026: mark 2 fails again
+Fresh sets, written after the code was fixed: 20 questions (SHA-256 0c53430914cee8ccb094298c777b5378e9075741468ec9bf78a326eae12d3654), 20 names typed alone (58d16c13e3ec47901e3508d1ea026b0197e712e4e3ad016438b45c59a171e9bc). Only eight quotable judgments are recorded with "UOI", so one of them stands in both sets.
+
+| Mark | Result |
+| --- | --- |
+| 1 | 19 of 21, met at the limit |
+| 2 | **failed: the same judgment is lost as before** |
+| 3 | 15 of 24, met at the limit |
+| 4, 5, 6 | met |
+| a (fresh) | shown in 19 of 20, met; the comparison with r6 is still to be made |
+| b (fresh) | 13 of 20, met at the limit; two more were doubtful and not counted |
+| c (fresh) | open until r6 has answered the same questions |
+| d (names alone) | shown in 20 of 20, all five with "UOI"; the comparison with r6 is still to be made |
+
+**Cause of the loss:** the recorded name begins with an officer's number of the form "IC-" with digits and a letter. The reply counts two judgments with these parties and leaves this third one out, so the number is not taken off. Taking service numbers off was allowed; this is a repair of the allowed change.
+**After the repair:** all sets above are asked again. No reply may change except where a recorded name has a service number; mark 2 must be met; and 8 fresh names with service numbers of several forms, drawn by the reviewer, must each be shown or counted in the reply.
