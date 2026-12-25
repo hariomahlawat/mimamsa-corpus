@@ -309,7 +309,7 @@ public sealed partial class ProvisionIndex
     [GeneratedRegex(@"^\s*(?:,|,?\s*(?:or|and)\b)\s*$")] private static partial Regex RefJoined();
     [GeneratedRegex(@"^\s*above\b")] private static partial Regex RefAbove();
     [GeneratedRegex(@"\bPart[\s\-\u2013]*(?<n>[IVX]+|\d)\b", RegexOptions.IgnoreCase)] private static partial Regex PartNumber();
-    static string RomanPart(string s) => PartNumber().Replace(s, m => "Part " + m.Groups["n"].Value switch { "1" => "I", "2" => "II", "3" => "III", "4" => "IV", var n => n });
+    static string RomanPart(string s) => PartNumber().Replace(s, m => "Part " + (m.Groups["n"].Value switch { "1" => "I", "2" => "II", "3" => "III", "4" => "IV", var n => n }));
     [GeneratedRegex(@"(?<a>\d{1,3})-?(?<s>[A-Z]{0,2})(?:\s*\(\w{1,5}\))*(?:\s*to\s*(?<b>\d{1,3})(?![\dA-Z]))?")]
     private static partial Regex RefNumber();
 
@@ -369,7 +369,7 @@ public sealed partial class ProvisionIndex
         return res;
     }
 
-    static string Letters(string s) => Regex.Replace(Regex.Replace(RomanPart(s), @"\b[Tt]he\b|\d{4}", ""), @"[^A-Za-z0-9]", "").ToLowerInvariant();
+    internal static string Letters(string s) => Regex.Replace(Regex.Replace(RomanPart(s), @"\b[Tt]he\b|\d{4}", ""), @"[^A-Za-z0-9]", "").ToLowerInvariant();
     /// forPages: a reference follows the book printed after its number, and has no link when that book is not held as such. The search
     /// list keeps the earlier reading, which it was evaluated with.
     void LinkReferences(SearchIndex ix, List<(int Unit, string Body, bool Notes)> raw, bool forPages)

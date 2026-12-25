@@ -74,6 +74,15 @@ public class RuleBookDivisionTests
         Assert.Same(forSearch, new Mimamsa.Core.Search.SearchService(ix, _ => false) { AgentProvisions = forSearch }.PageProvisions);
     }
 
+    /// "Part-1" and "Part I" are one book: a part printed in figures finds the title printed in Roman numbers.
+    [Fact] public void APartInFiguresIsTheSameBook()
+    {
+        static string L(string s) => Mimamsa.Core.Search.ProvisionIndex.Letters(s);
+        Assert.Equal(L("Lamp Regulations for the Army, Part I (2008)"), L("the Lamp Regulations for the Army , Part-1"));
+        Assert.Equal(L("Lamp Regulations for the Army, Part II (2008)"), L("Lamp Regulations for the Army, Part- 2 (2008)"));
+        Assert.NotEqual(L("Lamp Regulations for the Army, Part I"), L("Lamp Regulations for the Army, Part 2"));
+    }
+
     [Theory]
     [InlineData("under Regulation 6 or Regulation 9 of Lamp Regulations for the Army, Part-I (2008)", "Lamp Regulations for the Army, Part-I,Lamp Regulations for the Army, Part-I")]
     [InlineData("under sections 4, 6 or section 7 of the Lamp Act, 1950", "Lamp Act,Lamp Act")]
