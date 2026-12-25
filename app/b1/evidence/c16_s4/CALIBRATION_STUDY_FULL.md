@@ -7,7 +7,7 @@ Method, fixed before the measurements: `docs/architecture/c16/CALIBRATION_METHOD
 | --- | --- |
 | Library | R16-mkr3d-exp-18g-20261224-277ce6f4 (5,168 documents; experimental, not a production library) |
 | Computer | the development computer: Intel64 Family 6 Model 165, 12 logical processors, Windows 10.0.26200 |
-| Harness | `C16Calibration --full`, commit 95238c56 |
+| Harness | `C16Calibration --full`; see "Which code made which result" |
 | Date | 25 December 2026 |
 
 **This is not the target computer.** The owner's decision of 5 December 2026 asks for full scale and the target computer. The second half is open.
@@ -34,10 +34,10 @@ The proposal of 460 from November does not reach its stated aim and is withdrawn
 ## 3. Word index
 | | Result |
 | --- | --- |
-| False alarms on the clean library | 0 of 30 runs at 64 documents, 0 at 989 (3 runs), 0 with everything (1 run) |
+| False alarms on the clean library | 0 of 30 runs at 64 documents, 0 at 989 (3 runs), 0 with everything (1 run before the rule below was added, 1 run with it) |
 | Dropped, shifted or wrongly counted entries, sample of 64 containing the faulty document | 60 of 60 found |
 | **Entries that should not be there**, same sample | **8 of 20 found** |
-| Checking everything, with 459 queries | 67 seconds; peak memory 1,911 MB |
+| Checking everything, with 459 queries | 67 seconds before the rule was added, 44 with it (a less busy computer); peak memory 1,990 MB |
 
 **The miss.** The sampled check goes from the text to the index: it looks up the words the sampled documents contain. An entry for a word the
 document does not contain is noticed only when that word is looked up for another reason. The complete check now also compares every word's count,
@@ -90,3 +90,18 @@ difference 0 in 165 s; a check of every batch takes about an hour on an otherwis
 vector that belongs to another text, for single-text vectors and, with the list of batches, for the evaluated ones. Another processor
 may round differently: that is for the second computer. The single-text vectors were **not** accepted for search (owner, 24 December:
 no exception); with the list of batches they are no longer needed for checking.
+
+## 5. Which code made which result
+The `commit` field in the result files is the commit checked out at the time, 95238c56. That commit holds the method only: the harness was
+run from the working folder and committed afterwards. The table goes by the times of the files; it was not recorded separately.
+
+| Result file (`full_…`) | Written | First commit that holds the code |
+| --- | --- | --- |
+| `sample_sizes`, `graph`, `word_index_clean`, `word_index_everything` | 00:12 to 00:33 | 93172dd5 (00:31) |
+| `word_index_planted_sample` | 00:53 | 93172dd5 |
+| `word_index_planted_everything` | 01:17 | 1155a793 (00:58), with the rule that names a word no document contains |
+| `vectors_single_6_threads`, `vectors_causes` | 02:25, 02:32 | 71646293 (03:03) at the latest |
+| `vectors_groups` | 03:52 | 71646293 |
+
+The run with 4 threads that was stopped at 4,000 texts wrote no result file; its figure comes from the log.
+The clean run with the new rule, `word_index_everything_new_rule`, was made at 05:59 from a57048f3, committed code.
