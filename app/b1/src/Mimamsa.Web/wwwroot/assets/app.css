@@ -367,7 +367,14 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
   body { overflow: visible; display: block; }
   .banner { position: running(banner); border-bottom: 2px solid #000; }
   .viewer, .docpane { overflow: visible; }
+  /* an answer on screen is what is printed: the whole of it, without the controls */
+  html:has(.ask-answer), body:has(.ask-answer) { height: auto; }
+  main:has(.ask-answer), .research:has(.ask-answer), .results:has(.ask-answer), .results-list:has(.ask-answer) { display: block !important; height: auto; max-height: none; min-height: 0; overflow: visible; border: 0; }
+  .research:has(.ask-answer) :is(.docpane, .mode-switch, .results-head), .ask-feedback, .ask-trace { display: none !important; }
+  .ask-printed { display: block; margin: 0 0 var(--space-4); }
+  .ask-item { break-inside: auto; } .ask-item-head { break-after: avoid; } .ask-item .ask-title { white-space: normal; overflow: visible; } body:has(.ask-answer) .banner { height: auto; white-space: normal; } body:has(.ask-answer) .banner-dev { white-space: normal; overflow: visible; }
 }
+@media not print { .ask-printed { display: none; } }
 .research.statute-mode { grid-template-columns: 0 0 0 minmax(var(--pane-min-document), 1fr) 6px var(--ctx-w, 320px); }
 .research.statute-mode .rail, .research.statute-mode .results, .research.statute-mode .d1 { display: none !important; }
 @media (max-width: 1599px) { .research.statute-mode { grid-template-columns: 0 0 0 minmax(0, 1fr) 0 0; } .research.statute-mode .docpane { display: flex; } }
