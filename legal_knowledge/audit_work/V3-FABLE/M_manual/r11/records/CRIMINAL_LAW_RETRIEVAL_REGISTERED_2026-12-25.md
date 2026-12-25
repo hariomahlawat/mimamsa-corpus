@@ -25,3 +25,9 @@ Reference: release/r1.1 at af962fbc with the present library. Same questions, on
 
 **Consequences.** All met: proposed to the owner as the next change. A narrow failure goes to the owner. A failure of 1 with 2 to 6 met: not adopted; the next idea needs a new fresh set. The sealed sets W and Z stay unrun.
 **Limits.** Keys and readers are AI; small groups; it measures finding, not whether the law is rightly applied.
+
+## Set CL1 sealed (25 December 2026, before any answer was asked for and before a proposal)
+40 questions: A 12, B 12, C 6, D 10. Writers named 81 critical provisions, second markers 87, both 72: **47 in criminal Acts** (A 19, B 16, C 12) and 25 in service law. One control (d10) has no provision named by both; it counts for marks 4 to 6 only. Writer and marker agree on the governing Act for all 47 (old 23, new 18, savings 6). No flaw reported. Writers and markers are AI of the same kind, so their agreement is weak evidence.
+Dated sentences for mark 7: 40 (before 11, after 11, both 6, open 12), written by the reviewer by hand; none made by script, unlike the plan above.
+
+SHA-256, first 16 characters: problems 414065d5dedfb22e, key 219750015b9a0d39, governing Act 91800ccd1cb34512, dated sentences aac910ec04a1da55.
