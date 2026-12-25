@@ -1,6 +1,6 @@
 # MIMAMSA Research Edition: readiness register
 
-**As of** 25 December 2026, afternoon, `release/r1.1`. The one shared record of both sessions: changes go here, not into a second list. Signing, production activation and operational release are on HOLD.
+**As of** 25 December 2026, evening, `release/r1.1`. The one shared record of both sessions: changes go here, not into a second list. Signing, production activation and operational release are on HOLD.
 **States:** DONE (evidence exists), PARTIAL, OPEN, BLOCKED (waits on something named), HOLD (owner).
 **Needs:** what the item needs beyond ordinary development: **2nd machine**, **Owner**, **Reviewer**.
 
@@ -63,6 +63,8 @@
 | Third-party notices | DONE for RC-3 | Accepted by Codex for that exact package; to repeat for R1.1 | |
 | Everyday use by an officer | OPEN | Fourteen everyday tasks on the r4 candidate, marked by the independent reviewer (AI): 26 critical provisions, 10 in the main list, 2 under further provisions, 5 only as a link, 9 absent. By the marks fixed beforehand 1 task of 14 is fully served; counting only missing provisions, 5 are complete, 4 lack one, 5 lack two or more | |
 | Printing an answer | PARTIAL | An answer printed as a blank sheet; repaired (PR 209, merged). An answer or passage cannot yet be saved | |
+| Service of a question | PARTIAL | Only words decide; otherwise the Army is assumed and the answer says so (PR 226, in r6, owner PD-SVC-01). On 80 used questions 52 needed provisions instead of 50, none lost. The mark on length failed (4,758 letters, limit 4,720) and was accepted by the owner for this change (PD-SVC-02). **Open:** the word search does not know when the Army is only assumed, so one to three Navy regulations can still stand at the end of the main list | |
+| Acts held for one part only | DONE for development | Sections outside the part held no longer enter an answer by likeness of meaning (PR 225, in r6); so far only the Finance Act 2017 | |
 | On-screen notices | DONE | Research aid, completeness, page defects, service, changes of criminal code | |
 | Exclusion media for the installation test | PARTIAL | The owner allowed a test-only key for DQ-1 alone (24 December). Not issued until the package is fixed ([plan](DQ1_EXECUTION_PLAN.md)) | |
 | Exclusion media for a pilot site | BLOCKED | None issued; the test media must not be used | **Owner** (register authority) |
@@ -89,7 +91,8 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | Item | Evidence |
 | --- | --- |
 | Evaluation build the owner can use offline (r4) | accepted by the independent reviewer on 25 December; now the way back |
-| Evaluation build r5, commit 759b4d04 | built; every build check passed; 2,086 corrected pages served. Accepted by the independent reviewer on 25 December: 80 of 80 answers equal to the accepted test copy; one needed provision lost against r4, allowed by the owner. The current evaluation build; r4 kept |
+| Evaluation build r5, commit 759b4d04 | built; every build check passed; 2,086 corrected pages served. Accepted by the independent reviewer on 25 December: 80 of 80 answers equal to the accepted test copy; one needed provision lost against r4, allowed by the owner. Now the way back; r4 kept |
+| Evaluation build r6, commit b460ace9 | built; every build check passed; library, vectors, settings and quotation register as in r5; 2,086 corrected pages served, 53 quotable. Accepted by the independent reviewer (AI) on 25 December: answers equal to the tested version, going back to r5 works. The current evaluation build |
 | Passages continue to their limits | PR 198, since r3; sections cut in the library itself are repaired in part (PR 215, 216, 219) |
 | Unread scanner text and AI transcriptions are labelled | since r3, seen on screen in the reader and in answers |
 | Engineering to bind register, research profile and vectors to a release | PR 195; no package carries them yet |
