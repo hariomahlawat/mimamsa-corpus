@@ -81,3 +81,5 @@ So for 2565b155: marks 2, 3 and 4 met as read, mark 1 failed on length.
 | Passages of Navy law or the Air Force Act | 20 | 20 | 2 | 2 |
 
 None lost in any version. 20 answers differ from r5, and in all 80 the result is exactly the sum of the two changes. The 18 questions naming a service and the 48 sentences are answered as by 2565b155. **Length is still above the mark; it stays failed and goes to the owner (PD-SVC-02).**
+
+**Owner, 25 December 2026, on PD-SVC-02:** "Yes, accept it". bf3812da is accepted for evaluation builds; the length mark stays failed and unchanged.
