@@ -232,8 +232,9 @@ public static partial class ProvisionSegmenter
     {
         if (d.DocType != "act" && !rulesToo)      // rules and regulations keep their split, unless much of it is missing and the wider reading has it nearly whole
         {
-            var narrow = Split(d, false);
-            return ServiceRegulations.Is(d) || Share(narrow) >= 0.6 || Split(d, true) is not { } whole || !Complete(whole) ? narrow : whole;
+            var narrow = Split(d, false); if (ServiceRegulations.Is(d)) return narrow;
+            var whole = Split(d, true);
+            return Complete(whole) && Share(narrow, Last(whole)) < 0.6 ? whole : narrow;
         }
         var wide = Split(d, true);
         if (ServiceRegulations.Is(d)) return wide;
@@ -242,12 +243,13 @@ public static partial class ProvisionSegmenter
     }
     /// At least 95 in 100 of the numbers from 1 to the last are there.
     static bool Complete(SegmentedDocument s) => Share(s) >= 0.95;
-    /// How many of the numbers from 1 to the last one read are there.
-    internal static double Share(SegmentedDocument s)
+    /// How many of the numbers from 1 to the last one are there; the last one another reading found, where that is given.
+    internal static double Share(SegmentedDocument s, int last = 0)
     {
-        var n = s.Provisions.Select(p => int.Parse(Regex.Match(p.Number, @"^\d+").Value)).ToHashSet();
-        return n.Count == 0 || n.Max() == 0 ? 0 : n.Count(x => x > 0) / (double)n.Max();
+        var n = Numbers(s); last = Math.Max(last, Last(s)); return last == 0 ? 0 : n.Count(x => x > 0) / (double)last;
     }
+    static HashSet<int> Numbers(SegmentedDocument s) => s.Provisions.Select(p => int.Parse(Regex.Match(p.Number, @"^\d+").Value)).ToHashSet();
+    static int Last(SegmentedDocument s) => Numbers(s).DefaultIfEmpty(0).Max();
 
     /// "CHAPTER-V", "PART II", "SECTION - 2: Personnel of the depot", "Sub-Section-I: General": the title of a division of the book.
     [GeneratedRegex(@"^(?:CHAPTER|PART|(?:SUB[ \t]*[-–][ \t]*)?SECTION)[ \t]*[-–—]?[ \t]*(?:[IVX]+\d?|\d{1,2})(?=[ \t]*$|[ \t]*[-–—:]|[ \t]+(?-i:[A-Z])).{0,120}$", RegexOptions.IgnoreCase)]
@@ -389,7 +391,8 @@ public static partial class ProvisionSegmenter
             kept = kept.OrderBy(c => c.Pos).ToList();
             cands = kept.Where(c => !c.NoDot).ToList();
         }
-        else cands = cands.Where(c => c.Paragraph || wide && HeadingDash().IsMatch(c.Head)).ToList();   // Rules style: a provision begins a paragraph
+        else cands = cands.Where(c => c.Paragraph || wide && (HeadingDash().IsMatch(c.Head)
+                || HeadingDash().IsMatch(Regex.Replace(text[c.HeadPos..Math.Min(text.Length, c.HeadPos + 240)], @"[ \t]*\r?\n[ \t]*", " ")))).ToList();   // Rules style: a provision begins a paragraph
         var notesLines = NotesLine().Matches(text).Select(m => m.Index).ToList();
         var accepted = new List<Cand>();
         int curNum = 0; string curSfx = ""; bool any = false;

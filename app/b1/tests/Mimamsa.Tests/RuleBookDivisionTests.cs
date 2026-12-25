@@ -45,4 +45,10 @@ public class RuleBookDivisionTests
         var pages = Enumerable.Range(0, 6).Select(p => string.Concat(Enumerable.Range(p * 4 + 1, 4).Select(n => $"\n\nTITLE OF RULE {(char)('A' + n)}\n\n{n}. The lamp of store {n} is lit at dusk.\n"))).ToArray();
         var s = ProvisionSegmenter.Segment(Doc(pages)); Assert.Equal(24, s.Provisions.Count); Assert.StartsWith("The lamp of store 7", P(s, 7).Heading);
     }
+    [Fact] public void ATitleWithADashThatRunsOverTwoLinesOpensItsRule()
+    {
+        var rules = string.Concat(Enumerable.Range(1, 24).Select(n => n == 14 ? "14.\nHanding over of the lamps by the clerk of the store under\nrule 3 or rule 4. —\n(1) The lamps are handed over at dusk.\n" : $"{n}.\nLighting of store {(char)('A' + n)}. —The lamp is lit at dusk.\n"));
+        var s = ProvisionSegmenter.Segment(Doc(rules));
+        Assert.Equal(24, s.Provisions.Count); Assert.EndsWith("The lamp is lit at dusk.", Text(s, 13));
+    }
 }
