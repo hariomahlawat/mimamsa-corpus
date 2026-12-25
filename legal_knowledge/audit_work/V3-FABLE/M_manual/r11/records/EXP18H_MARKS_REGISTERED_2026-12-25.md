@@ -54,3 +54,11 @@ Library 18h-20261225-e026afa8 with r4's code and a register that differs from r4
 **Quoting the 30 pages:** right in the trial library, with the notice. For production they belong to the question whether an independent AI check is enough.
 
 **Consequence:** not proposed for the next library as it stands. The 28 corrections and the letters are not at fault and can be taken forward with the repaired division.
+
+## Second round, with the English part divided (registered 25 December 2026, before it is served)
+The application now starts the division at the first readable English page of a document. By the engineer's count 48 documents open with unreadable pages, 7 of them are divided, 2 change: Procedure Rules 34 of 34, Amendment Rules 3 of 3. The code also contains the repair of the old Acts (PR 215).
+- **Same marks 1 to 8.** Reference: candidate A's answers on the present library for the effect of this round, and r4's answers for marks 4 and 5. Both comparisons are given.
+- Mark 1 for the Amendment Rules is counted against the 3 rules they print; I check that number on the page.
+- Mark 3 also covers the other 5 divided documents that open with unreadable pages: number and text as before.
+- Mark 8: the Hindi pages stay held and open; that they no longer form provisions is intended.
+- Counted, without a mark: every document whose headings change because of the dash rule, named by the engineer beforehand; answers with rule 10 of the Investigation Rules in the main list.

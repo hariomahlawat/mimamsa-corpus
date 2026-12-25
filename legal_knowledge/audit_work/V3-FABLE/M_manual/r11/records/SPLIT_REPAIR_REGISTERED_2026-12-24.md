@@ -140,3 +140,6 @@ The search should consider the Act in force on the date of the facts. General re
 1. When the question gives dates that all lie before 1 July 2024 and criminal procedure or evidence is in issue, the old Act takes part on equal terms with the new one; when they lie after it, as today; when there is no date or both, both with the note on savings.
 2. The passage says which date led to the choice. The date rule is a search aid, not a ruling on which law applies.
 3. The 30 questions are used from now on: development only. The judgement needs a fresh set.
+
+### PR 215 at a80c7932: agreed (25 December 2026)
+Codex clean on this commit, 29 of 29 checks green; full tests 1,823 of 1,823 by the engineer. The division code equals the tested c21c1d85 apart from comments and a list of copies read instead. Own program on the group record: 17,130 vectors, each in exactly one of 2,861 groups; all 972 known groups kept; 15,241 of 15,241 evaluated vectors equal; the 281 further texts have no vector in the file and are of 9 held documents. The site check repeated 180 groups (2,476 vectors, difference 0) by the engineer's run; about 4 seconds a group, so all groups take some 3 hours at that rate (the engineer estimates 1 to 2, groups of one being quicker). Another processor is untested. **Not to be merged before the owner decides.**
