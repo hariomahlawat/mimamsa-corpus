@@ -1,0 +1,36 @@
+{
+  "kind": "PROVISION_MEANING_PACK",
+  "status": "VERIFIED",
+  "checks": {
+    "RESULT_DIGEST": "PASS",
+    "SOURCE_DIGEST_EQUALS_SITE": "PASS",
+    "VECTOR_KEYS_RECOMPUTED": "PASS",
+    "VECTOR_SPOT_REEMBED": "PASS",
+    "VECTOR_TRAILER": "PASS"
+  },
+  "samples": {
+    "VECTOR_SPOT_REEMBED": {
+      "size": 20,
+      "tolerance": 0.0001,
+      "size_source": "STUDY_OVERRIDE",
+      "selection": "DETERMINISTIC_STRATIFIED_SEEDED_BY_RELEASE_ID",
+      "unit": "provision text (its whole recorded group embedded again)",
+      "population": 15476,
+      "groups_repeated": 20,
+      "groups": 972,
+      "vectors_compared": 319,
+      "selected": 20,
+      "max_abs_difference": 0,
+      "seed": "R16-mkr3d-exp-18g-20261224-277ce6f4"
+    }
+  },
+  "issues": [],
+  "timings_ms": {
+    "keys_and_digests": 1002,
+    "spot_reembed": 165159
+  },
+  "facts": {
+    "texts": 15476,
+    "entries": 15476
+  }
+}

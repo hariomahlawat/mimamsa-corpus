@@ -38,7 +38,8 @@ public static class ProductComponents
 {
     public const string Register = "QUOTATION_REGISTER", Profile = "RESEARCH_PROFILE";
     public const string RegisterPath = "quotation-register/register.json", ProfileDir = "research-profile", ProfilePath = ProfileDir + "/profile.json",
-                        MeaningPath = "accelerators/provision-meaning/meaning.mvs", MeaningParamsPath = "accelerators/provision-meaning/params.json";
+                        MeaningPath = "accelerators/provision-meaning/meaning.mvs", MeaningParamsPath = "accelerators/provision-meaning/params.json",
+                        MeaningBatchesPath = "accelerators/provision-meaning/batches.json";   // optional: see EmbeddingBatches
     public const string ProfileFormat = "mimamsa-research-profile/1";
 
     /// Every setting a release's profile may carry, with its limits. The web project's AgentExperiment reads the same settings (a test
@@ -207,7 +208,12 @@ public static class ProductComponents
         if (prm.Mismatch(embedder) is { } diff) { ev.Fail(VectorPackVerifier.Spot, $"the installed embedder is not the one the vectors were made with ({diff})"); return ev; }
         if (ev.Checks.Values.Contains("FAIL")) return ev;
         if (spot is null) { ev.NotRun(VectorPackVerifier.Spot, GraphVerifier.NotRunInProduction); return ev; }
-        VectorPackVerifier.SpotCheck(ev, file, texts, prm.MaxTokens, embedder, spot, releaseId, "provision text (one query-sized embed each)");
+        EmbeddingBatches? batches = null;
+        if (comp["files"]!.AsArray().Any(f => (string?)f!["path"] == MeaningBatchesPath))
+            try { batches = EmbeddingBatches.Parse(File.ReadAllBytes(Local(gdir, MeaningBatchesPath)), prm.ModelSha256, prm.MaxTokens, texts, units.Units.Select(u => u.DocId).ToHashSet(StringComparer.Ordinal)); }
+            catch (FormatException e) { ev.Fail(VectorPackVerifier.Spot, e.Message); return ev; }
+        VectorPackVerifier.SpotCheck(ev, file, texts, prm.MaxTokens, embedder, spot, releaseId,
+                                     batches is null ? "provision text (one query-sized embed each)" : "provision text (its whole recorded group embedded again)", batches);
         return ev;
     }
 }

@@ -114,6 +114,8 @@ public sealed class E5Embedder : IDisposable, Mimamsa.Core.ComponentVerification
     /// embeds the corpus.
     public float[] EmbedOne(string input, int maxTokens) => Embed(new[] { input }, maxTokens)[0];
 
+    float[][]? Core.ComponentVerification.IPassageEmbedder.EmbedTogether(IReadOnlyList<string> inputs, int maxTokens) => Embed(inputs, maxTokens);
+
     public float[][] Embed(IReadOnlyList<string> texts, int maxTokens)
     {
         var enc = texts.Select(t => Encode(t, maxTokens)).ToArray();

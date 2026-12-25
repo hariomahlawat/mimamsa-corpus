@@ -134,11 +134,15 @@ public sealed class ProductComponentsTests : IDisposable
     static HashEmbedder Emb(string pooling = "cls", string? tokenizer = null) =>
         new(S3b.ModelA, pooling: pooling) { PassagePrefix = "", QueryPrefix = "", TokenizerSha256 = tokenizer ?? new string('b', 64) };
     ComponentEvidence Meaning(IPassageEmbedder? installed, Func<List<(UInt128, float[])>, List<(UInt128, float[])>>? tamper = null, IReadOnlyDictionary<string, string>? siteNotes = null,
-                              Action<JsonObject>? prm = null, Action<JsonObject>? comp = null, int sample = 100_000)
+                              Action<JsonObject>? prm = null, Action<JsonObject>? comp = null, int sample = 100_000,
+                              Func<List<string>, List<string[]>>? groups = null, Action<JsonObject>? recipe = null)
     {
         var made = Emb();
         var texts = ProvisionTexts.For(_units, "", null).Texts.Distinct().ToList();
-        var entries = texts.Select(t => (VectorPackVerifier.Key(S3b.ModelA, 256, t), made.EmbedOne(t, 256))).ToList();
+        static string Hex(string t) => Convert.ToHexStringLower(VectorPackFile.KeyBytes(VectorPackVerifier.Key(S3b.ModelA, 256, t)));
+        var together = groups?.Invoke(texts);
+        var entries = together is null ? texts.Select(t => (VectorPackVerifier.Key(S3b.ModelA, 256, t), made.EmbedOne(t, 256))).ToList()
+            : together.SelectMany(g => g.Zip(new GroupEmbedder().EmbedTogether(g, 256)!)).Where(x => texts.Contains(x.First)).Select(x => (VectorPackVerifier.Key(S3b.ModelA, 256, x.First), x.Second)).ToList();
         if (tamper is not null) entries = tamper(entries);
         var path = Path.Combine(_dir, ProductComponents.MeaningPath);
         VectorPackFile.Write(path, made.Dim, entries);
@@ -151,6 +155,14 @@ public sealed class ProductComponentsTests : IDisposable
             ["model_sha256"] = S3b.ModelA, ["result_digest"] = VectorPackFile.Open(path, out _)!.ResultDigest(),
             ["source_digest"] = VectorPackVerifier.SourceDigest(S3b.ModelA, 256, texts.Select(t => VectorPackVerifier.Key(S3b.ModelA, 256, t))),
         };
+        if (together is not null)
+        {
+            var b = new JsonObject { ["format"] = EmbeddingBatches.Format, ["model_sha256"] = S3b.ModelA, ["max_tokens"] = 256,
+                ["batches"] = new JsonArray(together.Select(g => (JsonNode)new JsonArray(g.Select(t => (JsonNode)Hex(t)).ToArray())).ToArray()),
+                ["others"] = new JsonObject(together.SelectMany(g => g).Where(t => !texts.Contains(t)).Select(t => KeyValuePair.Create(Hex(t), (JsonNode?)new JsonObject { ["doc"] = _units.Units[0].DocId, ["why"] = "earlier reading of a page", ["text"] = t }))) };
+            recipe?.Invoke(b);
+            c["files"]!.AsArray().Add(Put(ProductComponents.MeaningBatchesPath, B(b.ToJsonString())));
+        }
         comp?.Invoke(c);
         return ProductComponents.VerifyMeaning(_units, siteNotes, _dir, c, "R-22", installed, B04Sampling.Override(VectorPackVerifier.Spot, sample, 1e-6));
     }
@@ -169,6 +181,66 @@ public sealed class ProductComponentsTests : IDisposable
             Assert.Equal("VERIFIED", ProductComponents.MeaningState(ok, true, production));
             Assert.Equal("FAILED", ProductComponents.MeaningState(Meaning(null), false, production));   // no model: never accepted, in production either (Codex, PR 192)
         }
+    }
+
+    /// As the int8 model: a vector depends a little on what stands beside the text in the same call.
+    sealed class GroupEmbedder : IPassageEmbedder
+    {
+        readonly HashEmbedder _one = Emb();
+        public string ModelSha256 => _one.ModelSha256; public int Dim => _one.Dim; public string Pooling => _one.Pooling;
+        public string? TokenizerSha256 => _one.TokenizerSha256; public string? QueryPrefix => ""; public string? PassagePrefix => "";
+        public float[] EmbedOne(string input, int maxTokens) => EmbedTogether([input], maxTokens)![0];
+        public float[][]? EmbedTogether(IReadOnlyList<string> inputs, int maxTokens) =>
+            inputs.Select(t => { var v = _one.EmbedOne(t, maxTokens); v[0] += inputs.Sum(x => x.Length) * 1e-3f; return v; }).ToArray();
+    }
+    static List<string[]> Threes(List<string> t) => t.Chunk(3).ToList();
+
+    [Fact]
+    public void VectorsMadeInGroupsAreCheckedByRepeatingTheGroups()
+    {
+        string Bad(ComponentEvidence e) { Assert.Equal("FAIL", e.Checks[VectorPackVerifier.Spot]); return string.Join("; ", e.Issues); }
+        int n = ProvisionTexts.For(_units, "", null).Texts.Distinct().Count();
+        var ok = Meaning(new GroupEmbedder(), groups: Threes);
+        Assert.True(ok.Verified(VectorPackVerifier.Required), string.Join("; ", ok.Issues));
+        Assert.Equal(n, (int)ok.Samples[VectorPackVerifier.Spot]!["vectors_compared"]!);
+        // one sampled text brings its whole group with it
+        Assert.Equal(1, (int)Meaning(new GroupEmbedder(), groups: Threes, sample: 1).Samples[VectorPackVerifier.Spot]!["groups_repeated"]!);
+
+        // the same vectors without the recorded groups are refused, as before
+        Assert.Contains("fresh embedding", Bad(Meaning(new GroupEmbedder(), groups: Threes, comp: c => c["files"]!.AsArray().RemoveAt(2))));
+        // two vectors exchanged, inside one group or between groups; one changed slightly; the groups recorded wrongly
+        Assert.Contains("fresh embedding", Bad(Meaning(new GroupEmbedder(), l => { (l[0], l[1]) = ((l[0].Item1, l[1].Item2), (l[1].Item1, l[0].Item2)); return l; }, groups: Threes)));
+        Assert.Contains("fresh embedding", Bad(Meaning(new GroupEmbedder(), l => { (l[0], l[^1]) = ((l[0].Item1, l[^1].Item2), (l[^1].Item1, l[0].Item2)); return l; }, groups: Threes)));
+        Assert.Contains("fresh embedding", Bad(Meaning(new GroupEmbedder(), l => { l[0].Item2[1] += 1e-3f; return l; }, groups: Threes)));
+        Assert.Contains("fresh embedding", Bad(Meaning(new GroupEmbedder(), groups: Threes, recipe: r =>
+        { var (a, b) = ((JsonArray)r["batches"]![0]!, (JsonArray)r["batches"]![1]!); var x = a[0]!; a.RemoveAt(0); b.Add(x); })));
+        // an embedder that cannot repeat a group does not pass by embedding one at a time
+        Assert.Contains("cannot repeat", Bad(Meaning(Emb(), groups: Threes)));
+    }
+
+    [Fact]
+    public void ARecordOfGroupsThatDoesNotFitTheLibraryIsRefused()
+    {
+        string Bad(Action<JsonObject> r, Func<List<string>, List<string[]>>? g = null)
+        { var e = Meaning(new GroupEmbedder(), groups: g ?? Threes, recipe: r); Assert.Equal("FAIL", e.Checks[VectorPackVerifier.Spot]); Assert.False(e.Verified(VectorPackVerifier.Required)); return string.Join("; ", e.Issues); }
+        JsonArray First(JsonObject r) => (JsonArray)r["batches"]![0]!;
+        Assert.Contains("in no group", Bad(r => First(r).RemoveAt(0)));
+        Assert.Contains("in two groups", Bad(r => First(r).Add((string)First(r)[0]!)));
+        Assert.Contains("neither the library's nor listed", Bad(r => First(r).Add(new string('a', 32))));
+        Assert.Contains("not 16 bytes", Bad(r => First(r).Add("ab")));
+        Assert.Contains("another model", Bad(r => r["model_sha256"] = S3b.ModelB));
+        Assert.Contains("unknown format", Bad(r => r["format"] = "x"));
+        Assert.Contains("unreadable", Bad(r => r.Remove("others")));
+        JsonObject Further(string doc, string why) => new() { ["doc"] = doc, ["why"] = why, ["text"] = "a made-up text" };
+        string held = _units.Units[0].DocId;
+        Assert.Contains("the key it is listed under", Bad(r => r["others"]![new string('b', 32)] = Further(held, "corrected")));
+        // the text of a document this library does not hold (withdrawn, excluded) is never accepted, whatever reason is given
+        Assert.Contains("this library does not hold", Bad(r => r["others"]![new string('b', 32)] = Further("rules-withdrawn", "corrected")));
+        Assert.Contains("why it left", Bad(r => r["others"]![new string('b', 32)] = Further(held, "")));
+        Assert.Contains("unreadable", Bad(r => r["others"]![new string('b', 32)] = "a made-up text"));
+        Assert.Contains("empty", Bad(r => r["batches"]!.AsArray().Add(new JsonArray())));
+        // texts of another library, beyond one in twenty of this one's
+        Assert.Contains("too many texts", Bad(_ => { }, t => Threes(t).Append(Enumerable.Range(0, t.Count / EmbeddingBatches.OthersOneIn + 1).Select(i => "a made-up text " + i).ToArray()).ToList()));
     }
 
     [Fact]
