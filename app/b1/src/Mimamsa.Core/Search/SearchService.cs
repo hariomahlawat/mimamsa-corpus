@@ -1124,6 +1124,7 @@ public sealed partial class SearchService
     public bool NamesCase(string question)
     {
         if (Identifiers.Recognise(question).Any(i => i.Kind != IdKind.Section)) return true;
+        if (NamedCaseOf(question) is not null) return true;      // the reply then says that a held judgment is named: it must not stand in the closed block
         bool Hidden(int d) => _docHidden(_ix.Docs[d].DocId);
         var w = question.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         if (_ix.Resolver.ResolveCaseName(w, Hidden) is not null) return true;
