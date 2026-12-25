@@ -127,10 +127,10 @@ public class QuotationPolicyNoticeTests
     public void Original_view_shows_page_notices()
     {
         Assert.Contains("chars = x.Length,", Web("Api.cs"));
-        Assert.Contains("page_notices = d.NoticesFor([x.Page]) })", Web("Api.cs"));
+        Assert.Contains("page_notices = d.NoticesFor([x.Page]),", Web("Api.cs"));
         var js = Web("wwwroot", "assets", "js", "research.js");
         Assert.Contains("const notices = tab.copy ? [] : pageRec?.page_notices || [];", js);
-        Assert.Contains("{ terms: terms(), ocr: pageOcr, anchor, notices }", js);
+        Assert.Contains("{ terms: terms(), ocr: pageOcr, anchor, notices, parents: tab.copy ? [] : pageRec?.referred_to_by || [] }", js);
         var viewer = Web("wwwroot", "assets", "js", "viewer.js");
         Assert.Contains("for (const n of this.notices || [])", viewer);
     }
