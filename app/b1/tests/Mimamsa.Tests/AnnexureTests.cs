@@ -20,7 +20,7 @@ public class AnnexureTests
 
     [Fact] public void EveryEntryNamesItsPagesOnceAndSaysThatItIsNoNumberedProvision()
     {
-        Assert.Equal(8, Annexures.Recorded.Count);
+        Assert.Equal(10, Annexures.Recorded.Count);
         foreach (var (key, list) in Annexures.Recorded)
         {
             Assert.Matches("^[0-9a-f]{64}$", key.Copy);
@@ -47,6 +47,21 @@ public class AnnexureTests
         Assert.StartsWith("Annexure III to these Rules. ", Assert.Single(d.NoticesFor([35])));
         Assert.Empty(d.NoticesFor([36]));
         Assert.Contains("Sheet 2 of its three sheets is missing", Assert.Single(Held(Rules2008).NoticesFor([22, 23])));
+    }
+
+    [Fact] public void TheAppendicesOfThePensionRegulationsKeepTheirRegulations()
+    {
+        const string one = "ca01-cda-army-pension-part-i", two = "regulations-pension-army-part-ii-2008";
+        DocumentRecord Book(string id, string type) { var copy = Annexures.Recorded.Keys.Single(k => k.Doc == id).Copy; var d = new DocumentRecord { DocId = id, DocType = type, Title = "Synthetic", Language = "en", CopySha = copy, PageCount = 183, Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() }; return d; }
+        // the book prints no Entitlement Rules at Appendix IV: an officer sent there must be told so
+        var iv = Annexures.Of(Book(one, "regulations")).Single(a => a.Name.StartsWith("Appendix IV:"));
+        Assert.Equal([115], iv.Pages); Assert.Equal(["81", "82", "95", "105"], iv.Parents); Assert.Contains("prints no rules", iv.Notice);
+        Assert.Equal([148, 149], Annexures.Of(Book(two, "regulations")).Single(a => a.Name.StartsWith("Appendix XVI:")).Pages);      // printed "APENDIX-XVI"
+        // regulations 34 and 45 of Part II mean Appendix VII of Part I
+        Assert.Equal(["32", "39"], Annexures.Of(Book(two, "regulations")).Single(a => a.Name.StartsWith("Appendix VII:")).Parents);
+        Assert.Equal(Enumerable.Range(91, 93), Annexures.Of(Book(two, "regulations")).SelectMany(a => a.Pages).Order());             // every page after the last regulation
+        Assert.Equal(Enumerable.Range(109, 37), Annexures.Of(Book(one, "regulations")).SelectMany(a => a.Pages).Order());
+        Assert.Empty(Annexures.Of(Book(one, "judgment")));
     }
 
     [Fact] public void TheRuleThatRefersToThemNamesThem()

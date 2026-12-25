@@ -14,7 +14,9 @@ public static class Annexures
 {
     static readonly IReadOnlyDictionary<(string Doc, string Copy), IReadOnlyList<Annexure>> All = Load();
 
-    public static IReadOnlyList<Annexure> Of(DocumentRecord d) => All.GetValueOrDefault((d.DocId, d.CopySha)) ?? [];
+    public static IReadOnlyList<Annexure> Of(DocumentRecord d) => KindHasProvisions(d) ? All.GetValueOrDefault((d.DocId, d.CopySha)) ?? [] : [];
+    /// A library that holds the book as another kind of document (an older one lists Part I of the Pension Regulations among the judgments) has no provisions to return to.
+    static bool KindHasProvisions(DocumentRecord d) => d.DocType is not ("judgment" or "order");
 
     /// The lines for `pages`. Words that run over into an annexure, or out of it, are only partly of it: the line then says for which page
     /// it holds, so that the Act's own words on the page before are not called "not part of the Act".

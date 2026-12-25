@@ -373,6 +373,228 @@
      "notice": "Statement of Objects and Reasons. It gives the reasons for the Bill and is not part of the Act."
     }
    ]
+  },
+  {
+   "doc_id": "ca01-cda-army-pension-part-i",
+   "copy_sha256": "82717d4e0f5137efdb6a3ff6ddea82a2afdbb14ca0fb61b9c3bd64f2a7a1cf76",
+   "annexures": [
+    {
+     "name": "Appendix I: fixed medical allowance for pensioners and their families, with the forms of application",
+     "pages": [109, 110],
+     "parents": ["13"],
+     "notice": "Appendix I to these Regulations. Fixed medical allowance for pensioners and their families, with the forms of application. Regulation 13 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix II: monetary allowances attached to gallantry decorations",
+     "pages": [111, 112],
+     "parents": ["14"],
+     "notice": "Appendix II to these Regulations. Monetary allowances attached to gallantry decorations. Regulation 14 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix III: authority competent to sanction pensionary awards",
+     "pages": [113, 114],
+     "parents": ["26"],
+     "notice": "Appendix III to these Regulations. Authority competent to sanction pensionary awards. Regulation 26 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix IV: Entitlement Rules for casualty pensionary awards (not printed in this book)",
+     "pages": [115],
+     "parents": ["81", "82", "95", "105"],
+     "notice": "Appendix IV to these Regulations. Entitlement Rules for casualty pensionary awards (not printed in this book). The page prints no rules: it says that the Entitlement Rules of 1982 were under revision and are therefore not published there. Regulations 81, 82, 95 and 105 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix V: criteria for deciding whether a refusal of medical treatment or an operation is reasonable",
+     "pages": [116],
+     "parents": ["85"],
+     "notice": "Appendix V to these Regulations. Criteria for deciding whether a refusal of medical treatment or an operation is reasonable. Regulation 85 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix VI: declaration for drawing constant attendance allowance",
+     "pages": [117],
+     "parents": ["89"],
+     "notice": "Appendix VI to these Regulations. Declaration for drawing constant attendance allowance. Regulation 89 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix VII: declaration from parents or eligible brothers and sisters for dependent pension",
+     "pages": [118],
+     "parents": ["115", "127", "131"],
+     "notice": "Appendix VII to these Regulations. Declaration from parents or eligible brothers and sisters for dependent pension. Regulations 115, 127 and 131 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix VIII: illustrative examples of cases for ex-gratia lump-sum compensation",
+     "pages": [119, 120],
+     "parents": ["141"],
+     "notice": "Appendix VIII to these Regulations. Illustrative examples of cases for ex-gratia lump-sum compensation. Regulation 141 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix IX: Forms A and B, nomination for retirement gratuity and death gratuity",
+     "pages": [121, 122, 123, 124],
+     "parents": ["145"],
+     "notice": "Appendix IX to these Regulations. Forms A and B, nomination for retirement gratuity and death gratuity. Regulation 145 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix X: table of commutation values for a pension of one rupee per annum",
+     "pages": [125],
+     "parents": ["158"],
+     "notice": "Appendix X to these Regulations. Table of commutation values for a pension of one rupee per annum. Regulation 158 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Explanatory memoranda on each regulation of 2008 and of 1961",
+     "pages": [126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143],
+     "parents": [],
+     "notice": "Explanatory memoranda. Remarks on the source of each regulation, and on what became of each regulation of the edition of 1961. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Register of correction",
+     "pages": [144, 145],
+     "parents": [],
+     "notice": "Register of correction. A blank form for noting corrections. It is not part of a numbered regulation."
+    }
+   ]
+  },
+  {
+   "doc_id": "regulations-pension-army-part-ii-2008",
+   "copy_sha256": "e0fc015d271c6b80d6fb8aa66a8a93b974086fda084cbe36b4c61120852f4f05",
+   "annexures": [
+    {
+     "name": "Appendix I: claim for counting previous service towards pension, commissioned officers",
+     "pages": [91, 92, 93],
+     "parents": ["3"],
+     "notice": "Appendix I to these Regulations. Claim for counting previous service towards pension, commissioned officers. Regulation 3 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix II: authority competent to sanction pensionary awards",
+     "pages": [94, 95],
+     "parents": ["8"],
+     "notice": "Appendix II to these Regulations. Authority competent to sanction pensionary awards. Regulation 8 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix III: reports required for payment of advances of family gratuity",
+     "pages": [96, 97],
+     "parents": ["12"],
+     "notice": "Appendix III to these Regulations. Reports required for payment of advances of family gratuity. Regulation 12 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix IV: declaration from the claimant for family gratuity (Annexures I and II)",
+     "pages": [98],
+     "parents": ["14", "15"],
+     "notice": "Appendix IV to these Regulations. Declaration from the claimant for family gratuity (Annexures I and II). Regulations 14 and 15 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix V: information and applications on retirement or discharge (Annexures I to III)",
+     "pages": [99, 100, 101, 102, 103],
+     "parents": ["30", "31", "33", "36", "38", "76"],
+     "notice": "Appendix V to these Regulations. Information and applications on retirement or discharge (Annexures I to III). Regulations 30, 31, 33, 36, 38 and 76 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix VI: attributability certificates, sanction of claims and letters of rejection (Annexures I to VI)",
+     "pages": [104, 105, 106, 107, 108, 109],
+     "parents": ["30", "31", "32", "34", "35", "38", "39", "40", "42", "43", "66", "67", "69", "70", "71"],
+     "notice": "Appendix VI to these Regulations. Attributability certificates, sanction of claims and letters of rejection (Annexures I to VI). Regulations 30, 31, 32, 34, 35, 38, 39, 40, 42, 43, 66, 67, 69, 70 and 71 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix VII: option for lump-sum compensation and form of undertaking (Annexures I and II)",
+     "pages": [110, 111],
+     "parents": ["32", "39"],
+     "notice": "Appendix VII to these Regulations. Option for lump-sum compensation and form of undertaking (Annexures I and II). Regulations 32 and 39 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix VIII: claim to family pension, personnel below officer rank",
+     "pages": [112, 113, 114, 115, 116, 117],
+     "parents": ["15", "24", "42", "43", "44", "45", "46", "47"],
+     "notice": "Appendix VIII to these Regulations. Claim to family pension, personnel below officer rank. Regulations 15, 24, 42, 43, 44, 45, 46 and 47 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix IX: form of death certificate and statement of claimant (Annexures I and II)",
+     "pages": [118, 119],
+     "parents": ["35", "43"],
+     "notice": "Appendix IX to these Regulations. Form of death certificate and statement of claimant (Annexures I and II). Regulations 35 and 43 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix X: declaration from the widow claiming family pension, and certificate of arrears (Annexures I and II)",
+     "pages": [120, 121, 122, 123, 124],
+     "parents": ["35", "43", "87"],
+     "notice": "Appendix X to these Regulations. Declaration from the widow claiming family pension, and certificate of arrears (Annexures I and II). Regulations 35, 43 and 87 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XI: indemnity bonds, missing personnel and missing pensioners (Annexures I and II)",
+     "pages": [125, 126, 127, 128, 129, 130, 131],
+     "parents": ["47"],
+     "notice": "Appendix XI to these Regulations. Indemnity bonds, missing personnel and missing pensioners (Annexures I and II). Regulation 47 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XII: application for commutation and medical examination, Forms A to C (Annexures I to III)",
+     "pages": [132, 133, 134, 135, 136, 137, 138, 139, 140],
+     "parents": ["30", "31", "36", "38", "50", "52", "55", "56"],
+     "notice": "Appendix XII to these Regulations. Application for commutation and medical examination, Forms A to C (Annexures I to III). Regulations 30, 31, 36, 38, 50, 52, 55 and 56 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XIII: nomination for receiving the commuted value of pension",
+     "pages": [141, 142],
+     "parents": ["50", "52"],
+     "notice": "Appendix XIII to these Regulations. Nomination for receiving the commuted value of pension. Regulations 50 and 52 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XIV: principal administrative medical authorities in the States and Union Territories",
+     "pages": [143, 144, 145],
+     "parents": ["56"],
+     "notice": "Appendix XIV to these Regulations. Principal administrative medical authorities in the States and Union Territories. Regulation 56 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XV: military hospitals authorised to conduct commutation medical boards",
+     "pages": [146, 147],
+     "parents": ["56"],
+     "notice": "Appendix XV to these Regulations. Military hospitals authorised to conduct commutation medical boards. Regulation 56 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XVI: authority competent to regularise a delayed release medical examination or board",
+     "pages": [148, 149],
+     "parents": ["64"],
+     "notice": "Appendix XVI to these Regulations. Authority competent to regularise a delayed release medical examination or board. Regulation 64 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XVII: agencies for payment of pension (Annexures I to IV)",
+     "pages": [150, 151, 152, 153, 154, 155, 156, 157, 158, 159],
+     "parents": ["77"],
+     "notice": "Appendix XVII to these Regulations. Agencies for payment of pension (Annexures I to IV). Regulation 77 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XVIII: certificates to be furnished by pensioners and family pensioners",
+     "pages": [160, 161, 162, 163],
+     "parents": ["78", "80", "81", "83", "84", "85"],
+     "notice": "Appendix XVIII to these Regulations. Certificates to be furnished by pensioners and family pensioners. Regulations 78, 80, 81, 83, 84 and 85 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XIX: power of attorney",
+     "pages": [164],
+     "parents": ["80"],
+     "notice": "Appendix XIX to these Regulations. Power of attorney. Regulation 80 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XX: nomination for receiving family pension on behalf of a mentally retarded child",
+     "pages": [165],
+     "parents": ["87"],
+     "notice": "Appendix XX to these Regulations. Nomination for receiving family pension on behalf of a mentally retarded child. Regulation 87 refers to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Appendix XXI: nomination for payment of arrears of pension, Forms A and B (Annexures I and II)",
+     "pages": [166, 167, 168, 169, 170, 171],
+     "parents": ["30", "31", "38", "90"],
+     "notice": "Appendix XXI to these Regulations. Nomination for payment of arrears of pension, Forms A and B (Annexures I and II). Regulations 30, 31, 38 and 90 refer to it. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Explanatory memoranda on each regulation of 2008 and of 1961",
+     "pages": [172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182],
+     "parents": [],
+     "notice": "Explanatory memoranda. Remarks on the source of each regulation and appendix, and on what became of each regulation of the edition of 1961. It is not part of a numbered regulation."
+    },
+    {
+     "name": "Register of correction",
+     "pages": [183],
+     "parents": [],
+     "notice": "Register of correction. A blank form for noting corrections. It is not part of a numbered regulation."
+    }
+   ]
   }
  ]
 }
