@@ -55,8 +55,11 @@ public class AnnexureTests
         DocumentRecord Book(string id, string type) { var copy = Annexures.Recorded.Keys.Single(k => k.Doc == id).Copy; var d = new DocumentRecord { DocId = id, DocType = type, Title = "Synthetic", Language = "en", CopySha = copy, PageCount = 183, Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() }; return d; }
         // the book prints no Entitlement Rules at Appendix IV: an officer sent there must be told so
         var iv = Annexures.Of(Book(one, "regulations")).Single(a => a.Name.StartsWith("Appendix IV:"));
-        Assert.Equal([115], iv.Pages); Assert.Equal(["81", "82", "95", "105"], iv.Parents); Assert.Contains("prints no rules", iv.Notice);
+        Assert.Equal([115], iv.Pages); Assert.Equal(["81", "82", "95", "105"], iv.Parents); Assert.Contains("prints no rules", iv.Notice); Assert.Contains("prints no rules", iv.Beside!);
         Assert.Equal([148, 149], Annexures.Of(Book(two, "regulations")).Single(a => a.Name.StartsWith("Appendix XVI:")).Pages);      // printed "APENDIX-XVI"
+        // regulation 36 names a form that stands in another appendix: told on both sides
+        var xix = Annexures.Of(Book(two, "regulations")).Single(a => a.Name.StartsWith("Appendix XIX:"));
+        Assert.Contains("36", xix.Parents); Assert.Contains("stands in Appendix XXI", xix.Beside!); Assert.Contains("stands in Appendix XXI", xix.Notice);
         // regulations 34 and 45 of Part II mean Appendix VII of Part I
         Assert.Equal(["32", "39"], Annexures.Of(Book(two, "regulations")).Single(a => a.Name.StartsWith("Appendix VII:")).Parents);
         Assert.Equal(Enumerable.Range(91, 93), Annexures.Of(Book(two, "regulations")).SelectMany(a => a.Pages).Order());             // every page after the last regulation

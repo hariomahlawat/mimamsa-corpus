@@ -400,7 +400,8 @@
      "name": "Appendix IV: Entitlement Rules for casualty pensionary awards (not printed in this book)",
      "pages": [115],
      "parents": ["81", "82", "95", "105"],
-     "notice": "Appendix IV to these Regulations. Entitlement Rules for casualty pensionary awards (not printed in this book). The page prints no rules: it says that the Entitlement Rules of 1982 were under revision and are therefore not published there. Regulations 81, 82, 95 and 105 refer to it. It is not part of a numbered regulation."
+     "notice": "Appendix IV to these Regulations. Entitlement Rules for casualty pensionary awards (not printed in this book). The page prints no rules: it says that the Entitlement Rules of 1982 were under revision and are therefore not published there. Regulations 81, 82, 95 and 105 refer to it. It is not part of a numbered regulation.",
+     "beside": "The page prints no rules: it says that the Entitlement Rules of 1982 were under revision and are therefore not published there."
     },
     {
      "name": "Appendix V: criteria for deciding whether a refusal of medical treatment or an operation is reasonable",
@@ -567,8 +568,9 @@
     {
      "name": "Appendix XIX: power of attorney",
      "pages": [164],
-     "parents": ["80"],
-     "notice": "Appendix XIX to these Regulations. Power of attorney. Regulation 80 refers to it. It is not part of a numbered regulation."
+     "parents": ["36", "80"],
+     "notice": "Appendix XIX to these Regulations. Power of attorney. Regulation 80 refers to it. Regulation 36 names Form A to this appendix for the nomination of life-time arrears; this appendix is a power of attorney, and a Form A for arrears stands in Appendix XXI. It is not part of a numbered regulation.",
+     "beside": "Regulation 36 names Form A to this appendix for the nomination of life-time arrears; this appendix is a power of attorney, and a Form A for arrears stands in Appendix XXI."
     },
     {
      "name": "Appendix XX: nomination for receiving family pension on behalf of a mentally retarded child",
