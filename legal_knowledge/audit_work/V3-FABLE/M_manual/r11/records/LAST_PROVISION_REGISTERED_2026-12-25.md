@@ -52,3 +52,6 @@ Eight documents, 53 entries. Pages: complete, in order, none left over behind th
 ## Vectors for the eight endings (889d65fa, against round 3 72d6f5f3; reviewer's own program)
 18,240 of 18,240 entries byte for byte the same, 7 new, all of unit length. **The eighth traced:** section 17 of the Disposal of Private Property Act is printed as repealed, and repealed or omitted provisions get no entry in the search by meaning. So 7 is right. Mark 4 met on the file.
 **Reminder of mark 6:** the annexures now have no entry in the search by meaning at all. The 12 fresh questions must be asked with and without the change before an evaluation build is made.
+
+## The 12 fresh annexure questions for mark 6 (sealed 25 December 2026, before either version was asked)
+Written by an AI writer from the annexure texts alone: 1946 instructions 3, emergency 2, classification 4, cadets 3. File sha256 8342ca0a. Read by the reviewer: each fits its pages. Two of them rest on sheet 2 of the classification, which only the 2023 scan holds. **Count:** a needed page is shown when a passage holds a run of 60 letters printed on it, in either set of Rules; a question is reached with at least one. The new version must reach at least as many questions as the old, in the main list and in all. If it reaches fewer, the annexures need entries of their own in the search by meaning before a build.
