@@ -19,3 +19,12 @@ What softens it: the app calls each row a candidate from a secondary source and 
 1. Until repaired, a row whose two headings do not agree and whose reading is doubtful is not shown as a counterpart; the page of the table is linked instead.
 2. Read the table by its columns (positions on the page), not by the order of lines; for a fixed table a checked data file made at development time is equally good.
 3. Marks: every row of the three tables compared with the page image by two independent readers; no wrong pair; a section without a row says so; "new" only where the table's own old-section column says so.
+
+## Repair checked: PR 221 at c2d2b335 (25 December 2026)
+The program now reads a data file made from the ruled columns of the three tables, bound to the exact copies.
+- **Two blind readings** of all 88 page images by AI readers on different models, without sight of the data or the suspicion: 1,284 of 1,284 rows agree with the record in both, compared in order and with repeats (joining signs, spaces and brackets of layout levelled out). The comparison was tested: 20 planted errors, 20 found. Two of the pages were also read by the reviewer: same.
+- One reader filled in the new section numbers of the BNSS pages from the first and last number of each page; the old ones were typed one by one. The other reader typed both.
+- **Cells naming several old sections** were split rightly in every case (read by the reviewer: ranges, "&", commas, slashes, 171-I, 265-I, paragraphs and clauses).
+- Earlier list: 39 of 43 rows now agree with the heading; the other four were misleading headings (BNSS 254, 262, 266, BNS 304).
+- Limits: the readers are AI of one maker. The check is against the table, a secondary source, not against the Acts. "No old section named" says no more than that.
+**Marks met. Agreed to merge on green CI.** Builds r4 and earlier keep the fault. Wrong pairs were on the Statutes page, provision page, relations panel and graph view.
