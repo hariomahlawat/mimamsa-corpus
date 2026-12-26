@@ -69,3 +69,7 @@ Read by the reviewer, not run. The acceptance of 123d9fb6 stands for that versio
 
 ## Inputs of the trial library checked (26 December 2026)
 The cut register (2a5e7862) equals the evaluated one (8ccc3681) except for 49 authorisations left out; restrictions (765), notices (589), order and all other fields are the same. The cut search data (3c484e6b) hold 17,120 vectors; each is in r7's file with the same key and the same bytes; 1,127 of r7's 18,247 are left out. The 17,589 texts of the log are provisions; some share a text, so fewer vectors are needed. Not checked by the reviewer: that the 49 are exactly the judgments not held, and that no needed vector is lacking (the program refuses such a file at the start).
+
+## 7cd10b65 (26 December 2026): the three points are repaired in the code; the runs are still to come
+Read by the reviewer, not run. The heading is judged before the rule's words are added; only a heading in a main place is replaced, only by a passage of an Act, rules or regulations, one for one; passages are compared by document and passage number. The engineer reports that each new test fails when its repair is taken out.
+**Acceptance waits for marks a4, a6, a7 and a8**, run by the reviewer on the reviewer's own copy once the trial library no longer needs the memory. To be looked at in a8: whether a replacement comes from another service's law on a question about the Army.
