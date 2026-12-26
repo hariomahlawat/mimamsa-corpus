@@ -22,3 +22,12 @@ The owner decided PD-JB-01: "Yes, closed block". So r7 also holds claude/r11-jud
 Engineering session, local version 3ad00549 (b56f81bd + e23a548c + one line in `NamesCase`, one test). The reviewer compared it with a plain merge of the two accepted versions: nothing else differs. The block now asks the same function that writes the reply's note on a named judgment, so the two cannot disagree on that. **The difference is accepted as code.**
 The engineer's own measurement (not the reviewer's): of 304 questions 145 replies name a held judgment and none of them has a block; 154 of 156 used questions as in r6 apart from the block; 2,020 of 2,020 tests.
 **Still to do by the reviewer:** marks 8 and 9 on the build itself, on questions of the reviewer's own.
+
+## Amendment to mark 1 (26 December 2026, before the build exists): the block is a setting
+Codex found on 61be3b42 that the closed block would also have reached ordinary sites, although PD-JB-01 covers evaluation builds only. The reviewer had missed this when accepting b56f81bd. Commit 9092c1e9 makes it the setting `JudgmentsApart`: 0 by default, refused as a development setting with activation enabled, 1 in the evaluated profile `config/research/wp7.json`.
+**Read by the reviewer:** with the setting at 1 the rule is that of 3ad00549 (court passages, not contrary ones, none when a held judgment is named). Accepted as code; not run by the reviewer.
+- **Mark 1 now allows one more difference:** the profile. The profile of r7 must equal that of r6 except for the one added entry `"JudgmentsApart": 1`, compared entry by entry; its hash in the settings must be the hash of the file. Register and folder names as before. Any other difference fails.
+- **Added to mark 8:** the block is there because of the setting: the same program with r6's profile gives replies without the field `judgments_apart` (five questions).
+- All other marks stand unchanged.
+
+**For the signing decision:** a signed release that carries this profile would show the block on a site. PD-JB-01 does not decide that.
