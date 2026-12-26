@@ -41,15 +41,30 @@ public class HeadingAloneTests
     }
     static readonly string Sha = new('a', 64);
 
-    [Fact] public void AHeadingWithoutItsRuleGivesItsPlaceToTheNextPassage()
+    [Theory]
+    [InlineData(0)]
+    [InlineData(2)]   // the web application's setting: only the shown passages are kept for the later steps
+    public void ItsPlaceIsFilledFromAllPassagesFound(int reserve)
     {
         const string alone = "12. Rates of garage allowance", rule = "3. Garage allowance.\nA garage allowance is payable to every driver who keeps a vehicle.";
         var src = new Pages(("r-one", alone), ("r-two", rule));
         Passage[] found = [new("r-one", "p1", 1, 0, alone.Length, null, alone), new("r-two", "p1", 1, 0, rule.Length, null, rule)];
         var agent = new ResearchAgent((_, _) => found, d => new AgentDoc(d, Sha, d, "rules", null), new Mimamsa.Core.Research.ClaimVerifier(src, new Mimamsa.Core.Research.IssuedPackRegistry()), null,
-                                      new AgentOptions { MaxEvidence = 1, ReserveJudgments = 0 }, src);
+                                      new AgentOptions { MaxEvidence = 1, ReserveJudgments = reserve }, src);
         var r = agent.Ask(new Mimamsa.Core.Research.RequestContext("resp-1", "user-1", "sess-1", Mimamsa.Core.Research.OutputClass.ORIGINAL_SOURCE_RESEARCH), "What are the rates of garage allowance?");
         Assert.Equal("r-two", Assert.Single(r.Evidence).DocId);
+    }
+
+    [Theory]
+    [InlineData("3. These rules apply to all drivers.", true)]
+    [InlineData("3. The garage shall be locked at night.", true)]
+    [InlineData("3. Drivers of vans.", false)]
+    public void ARuleOfOneSentenceIsNotTakenForAHeading(string rule, bool kept)
+    {
+        var src = new Pages(("r-one", rule)); var p = new Passage("r-one", "p1", 1, 0, rule.Length, null, rule);
+        var agent = new ResearchAgent((_, _) => [p], d => new AgentDoc(d, Sha, d, "rules", null), new Mimamsa.Core.Research.ClaimVerifier(src, new Mimamsa.Core.Research.IssuedPackRegistry()), null, new AgentOptions(), src);
+        var r = agent.Ask(new Mimamsa.Core.Research.RequestContext("resp-1", "user-1", "sess-1", Mimamsa.Core.Research.OutputClass.ORIGINAL_SOURCE_RESEARCH), "Which rules hold for drivers, vans and the garage at night?");
+        Assert.Equal(kept, r.Evidence.Count == 1);
     }
 
     [Fact] public void ARuleFoundByItsHeadingIsShownThoughItsOwnWordsDiffer()

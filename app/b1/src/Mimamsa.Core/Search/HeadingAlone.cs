@@ -15,6 +15,10 @@ public static partial class HeadingAlone
     [GeneratedRegex(@"\A\W*(?:blank|omitted|deleted|reserved|repealed|cancelled)\W*\z", RegexOptions.IgnoreCase)] private static partial Regex Empty();
     [GeneratedRegex(@"\A(?:CHAPTER|PART|SECTION|SCHEDULE|APPENDIX|ANNEXURE)\b|\A\d+\s*\n")] private static partial Regex Division();
 
+    [GeneratedRegex(@"\b(?:has|have|had|can|cannot|does|do|appl(?:y|ies)|includes?|extends?|ceases?)\b", RegexOptions.IgnoreCase)] private static partial Regex OtherVerb();
+    /// Whether a numbered line reads as a rule of one sentence ("3. These rules apply to all drivers."). In doubt it counts as a rule.
+    public static bool IsSentence(string line) => Sentence().IsMatch(line) || OtherVerb().IsMatch(line);
+
     /// What a provision prints in a passage, from its number to the end of the passage, is its heading and no word of the rule.
     /// `heading`: as the splitter read it. `after`: the provision's own text behind it, which must begin like a text of its own.
     public static bool Is(string printed, string heading, string after)
