@@ -138,6 +138,18 @@ public class ProductServingQualificationTests
             var questions = ctx["questions"]!.AsObject(); var some = questions.Take((int)ctx["swap_questions"]!).ToList();
             results["product_at_start"] = await Product();
             await Ask("full", questions, full);
+            if (ctx["phrases"] is JsonObject groups)   // texts the package carries only to repeat an embedding group: the search must not know them
+            {
+                var found = new JsonObject();
+                foreach (var (kind, list) in groups)
+                {
+                    var counts = new JsonObject();
+                    foreach (var (id, words) in list!.AsObject())
+                        counts[id] = (int)JsonNode.Parse(await http.GetStringAsync("/api/search?q=" + Uri.EscapeDataString($"\"{(string)words!}\"")))!["total_passages"]!;
+                    found[kind] = counts;
+                }
+                results["phrases"] = found;
+            }
             Save();
             if (plain is not null && some.Count > 0)
             {
