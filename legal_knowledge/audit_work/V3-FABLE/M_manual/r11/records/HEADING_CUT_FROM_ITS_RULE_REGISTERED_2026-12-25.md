@@ -125,3 +125,10 @@ Read from the finished bundle and the build's own verdicts; the import was still
 - **The reason is not that their relevance is undecided.** The first decision said so, but a later one, in force for all 74, admits them as relevant. They are held back by the image check: the proof that text and page images belong together cannot be given for pictures drawn directly in the page (51 judgments) or with a soft mask (23, owner's decision B2 of 10 December 2026).
 - So 74 judgments found relevant are in the package and no user can find them. That is a safe state and no fault of this build. Whether the proof can be given for them in another way is a question for later; the rule is not to be loosened for it.
 - Not checked: search data in the running program (after the import).
+
+## Skipped text between a rule's opening and the quotation: d99ae614 (26 December 2026)
+Code read by the reviewer, no open point. The engineer's 304 answers of d99ae614 against 2b047c1f, compared and read by the reviewer from the stored files; not a run of the reviewer's own.
+- 14 passages in 13 answers change. Each had words left out without a mark. No passage comes or goes. Main list +0.15 % letters (engineer's figure).
+- In 5 the missing words are now shown (Army Rules 34(1) and, twice, 52(1); Navy Pension Regulations 44, with the conditions of the allowance; Regulations for the Army 379). Each belongs to the rule whose heading stands above it. In 9 the gap is now marked, where the words are long or hold a numbered line.
+- **g2 met on these answers.** **g1:** every change goes the right way; that no unmarked gap is left is to be shown with tools_pkg/heading_gap.py on the reviewer's own answers of the next build, which hold the two known cases (rule 34 and rule 199).
+**Accepted as code**, as a change of its own after PR 237, with full checks and a clean Codex review.
