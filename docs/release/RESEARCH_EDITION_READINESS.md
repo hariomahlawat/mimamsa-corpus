@@ -113,6 +113,7 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | Two-language and unreadable text: diagnostic over all 72,896 pages | two independent counts agree; four Tribunal instruments affected |
 | Page images and transcriptions of the 121 pension pages for Astra | private data set |
 | Offline comparison sheets for the 121 pages | built, with a guide: 2008 Rules, 2023 Rules pages 1 to 19, its remaining pages, 17 letters |
+| Offline comparison sheet for the 30 corrected pages of the Tribunal's rules | built by the reviewer, with a guide, tested in a browser; same result format. **A person has 151 pages to check before production:** 121 pension, 30 Tribunal |
 
 ### Outstanding, in order
 | # | Item | Waits on | Who | Date |
@@ -133,7 +134,7 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 ### Owner decisions
 | Decision | Needed for | State |
 | --- | --- | --- |
-| Person who checks the 121 pension pages | 7 | owner will nominate |
+| Person who checks the 121 pension pages | 7 | owner will nominate (24 December) |
 | Is an independent AI check enough for the other corrected pages, or are they left out? Recommended: leave out the 198 judgments and orders, whose earlier text then serves; ask a person to check the 185 pages of Army Rules notifications, which Astra is reading (no result yet) | 7 | open |
 | Purpose and key for signing the search model. Recommended: decide the purpose and the holder now, in principle; no key is made while the hold stands | 8 | open |
 | Does the second computer count as the target computer for item 6? Recommended: yes, if the pilot computer is of the same class | 6 | open |
@@ -144,7 +145,7 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | May the 17 pension letters be quoted? After Astra's result | 7 | open |
 | How the private Manual reaches a pilot site. Recommended: as a separate folder handed over in person by the owner, never in the bundle or by network; Setup checks it against its own list of hashes | 10, 13 | open |
 | Lifting the signing hold | 13 | on hold |
-| Who checks the 30 corrected pages of the Tribunal's rules, so that they can be approved? Without them no production library can be built. Recommended: the person who checks the pension pages, with Astra's reading beside it | 2, 7 | open |
+| Who checks the 30 corrected pages of the Tribunal's rules, so that they can be approved? Without them no production library can be built. Recommended: the person who checks the pension pages, with Astra's reading beside it. The sheet is ready | 2, 7 | open; put to the owner on 26 December |
 | Does the closed block for court judgments also go into a signed release? The profile that was evaluated switches it on, so a signed release with this profile would show it; PD-JB-01 covers evaluation builds only and does not decide this | 13 | open |
 
 ### Is 26 January realistic?
