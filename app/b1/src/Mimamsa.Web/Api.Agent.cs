@@ -51,7 +51,7 @@ public sealed class ResearchAgentHost : IDisposable
         SynthesisEnabled = string.Equals(conf(SynthesisKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
         NoticesEnabled = string.Equals(conf(NoticesKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
         Experiment = AgentExperiment.From(conf, string.Equals(conf("Mimamsa:Activation:Enabled")?.Trim(), "true", StringComparison.OrdinalIgnoreCase));
-        ModelPath = conf(ModelPathKey) is { Length: > 0 } mp ? mp : null;
+        ModelPath = conf(ModelPathKey) is { Length: > 0 } mp && string.IsNullOrEmpty(conf(ResearchProfile.FileKey)) ? mp : null;   // a profile: see ModelFor
         // the limits can be lowered in test mode only, to test what happens when they are reached
         int Limit(string key, int d) => string.Equals(conf("Mimamsa:Test:Enabled")?.Trim(), "true", StringComparison.OrdinalIgnoreCase) && int.TryParse(conf(key), out var n) ? n : d;
         Registry = new(Limit("Mimamsa:Test:PacksHeld", 10_000), Limit("Mimamsa:Test:PacksPerUser", 200));
@@ -67,6 +67,9 @@ public sealed class ResearchAgentHost : IDisposable
     public static bool SwitchOn(Func<string, string?> conf) => string.Equals(conf(EnabledKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
 
     public ILocalModel? Model => _model.Value;
+    /// A research profile was evaluated with searches planned by rules. A language model would add searches nobody evaluated, so with a
+    /// profile, the served release's or one started by name, none is used or even loaded, whatever the site's settings say.
+    public ILocalModel? ModelFor(ReleaseProduct product) => product.Research is null ? Model : null;
 
     public async Task<T?> RunExclusive<T>(Func<T> f, TimeSpan wait, CancellationToken ct) where T : class
     {
@@ -303,7 +306,7 @@ public static partial class Api
         app.MapGet("/api/research/agent/status", async (HttpContext ctx, AppServices s) =>
         {
             if (await User(ctx, s) is null) return Json(new { error = "auth" }, 401);
-            return Json(new { enabled = true, model = host.ModelState, model_path_configured = host.ModelPath is not null,
+            return Json(new { enabled = true, model = s.Product.Research is null ? host.ModelState : "none (this release was evaluated without one)", model_path_configured = host.ModelPath is not null,
                               synthesis = host.SynthesisEnabled ? "on" : "off", label = ResearchAgent.SynthesisLabel });
         });
 
@@ -465,7 +468,7 @@ public static partial class Api
             };
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
-            var agent = new ResearchAgent((x, k) => Retrieve(x, k), Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, exp.ReserveJudgments, exp.Pool) with { ClauseCap = exp.ClauseCap, MaxQuestionChars = exp.QuestionMax, QuestionSplitAbove = exp.QuestionSplit,
+            var agent = new ResearchAgent((x, k) => Retrieve(x, k), Doc, verifier, host.ModelFor(s.Product), ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, exp.ReserveJudgments, exp.Pool) with { ClauseCap = exp.ClauseCap, MaxQuestionChars = exp.QuestionMax, QuestionSplitAbove = exp.QuestionSplit,
                 ClauseStatutes = exp.ClauseCap == 0 && exp.ClauseFusion == 0 ? null : c => Retrieve(c, 8, c).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations").ToList(),
                 NamedJudgment = x =>
                 {

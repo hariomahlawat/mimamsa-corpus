@@ -10,7 +10,7 @@ $script:calls = New-Object System.Collections.Generic.List[string]
 function rec($s) { $script:calls.Add($s) }
 # environment of an installed RC-3 site (all paths fake; nothing touches the system)
 $Secrets = 'C:\fake\cfg\secrets'; $Site = 'C:\fake\site'; $Cfg = 'C:\fake\cfg'; $DataRoot = 'C:\fake\data'; $AppDir = 'C:\fake\app'; $Port = 8080; $IsDev = $true
-$DbName = 'mimamsa'; $Owner = 'mimamsa_owner'; $WebSvc = 'MimamsaWeb'; $WebRole = 'mimamsa_web'; $WebMaxPool = 12; $Bundle = 'C:\fake\bundle'; $WebExe = 'C:\fake\app\web\Mimamsa.Web.exe'
+$DbName = 'mimamsa'; $Owner = 'mimamsa_owner'; $WebSvc = 'MimamsaWeb'; $WebRole = 'mimamsa_web'; $WebMaxPool = 12; $Bundle = 'C:\fake\bundle'; $MeaningDir = 'C:\fake\app\meaning'; $ManualDir = 'C:\fake\data\manual'; $ManualStore = ''; $WebExe = 'C:\fake\app\web\Mimamsa.Web.exe'
 $script:BundleId = 'r11bundle'; $script:AppFromBundle = $false
 $Meta = [pscustomobject]@{ kind = 'update'; applies_to = @{ bundle_id = 'rc3bundle' }; release = 'R1.1'; capabilities = @('activation-pipe-maintenance-identity')
     components = @([pscustomobject]@{ name = 'application' }, [pscustomobject]@{ name = 'corpus'; unchanged_from_base = $true }) }

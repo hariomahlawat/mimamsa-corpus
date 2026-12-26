@@ -70,6 +70,39 @@ public sealed class ReleaseProductTests : IDisposable
         Assert.Equal(p2.Digests["provision_meaning"], p2.Meaning.Sha256);
     }
 
+    sealed class NamedModel : Mimamsa.Core.Research.Agent.ILocalModel
+    {
+        public string ModelId => "syn";
+        public string Generate(string system, string user, int maxNewTokens, CancellationToken ct = default) => "";
+    }
+
+    [Fact]
+    public void AReleaseWithAResearchProfileIsNeverServedWithALanguageModel()
+    {
+        int loads = 0;
+        ResearchAgentHost Host(params (string K, string V)[] more) => new(k => k == ResearchAgentHost.ModelPathKey ? "model" : more.Where(x => x.K == k).Select(x => x.V).FirstOrDefault(),
+                                                                         _ => { loads++; return new NamedModel(); });
+        using var host = Host();
+        Assert.Null(host.ModelFor(Load(Release("R-1", "11"))));
+        Assert.Equal(0, loads);                                                       // not even loaded: it takes gigabytes
+        Assert.NotNull(host.ModelFor(Load(Release("R-2", "11", profile: false))));     // a release without a profile: R1 as it was
+        Assert.NotNull(host.ModelFor(ReleaseProduct.None));
+        using var file = new TempProfile();
+        using var named = Host((ResearchProfile.FileKey, file.Path), (ResearchProfile.ShaKey, file.Sha));   // the same profile started by name
+        Assert.Null(named.ModelFor(ReleaseProduct.None));
+    }
+    sealed class TempProfile : IDisposable
+    {
+        public string Path { get; } = System.IO.Path.GetTempFileName();
+        public string Sha { get; }
+        public TempProfile()
+        {
+            File.WriteAllText(Path, $$$"""{"format":"{{{ProductComponents.ProfileFormat}}}","id":"syn","requires":{},"requires_set":[],"settings":{"ClauseCap":10},"tables":{}}""");
+            Sha = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path)));
+        }
+        public void Dispose() => File.Delete(Path);
+    }
+
     [Fact]
     public void AReleaseWithoutTheseFilesBringsNone()
     {
