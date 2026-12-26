@@ -112,6 +112,19 @@ public class HeadingAloneTests
         Assert.EndsWith("The clerk keeps them.", Assert.Single(r.Evidence).Text.Trim());
     }
 
+    [Theory]
+    [InlineData("A garage allowance is payable to every driver.")]   // already shown
+    [InlineData("The clerk keeps the keys of the van.")]             // shares no word with the question
+    public void AReplacementThatShowsNothingNewLeavesThePlaceToTheNext(string useless)
+    {
+        const string rule = "3. Garage allowance.\nA garage allowance is payable to every driver.\nThe clerk keeps the keys of the van.", alone = "12. Rates of garage allowance", other = "8. Garage allowance for carts.\nA garage allowance is payable for a cart.";
+        int at = rule.IndexOf(useless, StringComparison.Ordinal);
+        var r = Agent(new Pages(("r-one", rule), ("r-two", alone), ("r-three", other)),
+                      [new("r-one", "p1", 1, 0, at < 40 ? rule.Length : at - 1, null, at < 40 ? rule : rule[..(at - 1)]), Whole("r-two", alone), new("r-one", "p2", 1, at, at + useless.Length, null, useless), Whole("r-three", other)],
+                      new AgentOptions { MaxEvidence = 2, ReserveJudgments = 2 }).Ask(Ctx, "What are the rates of garage allowance?");
+        Assert.Equal(["r-one", "r-three"], r.Evidence.Select(e => e.DocId));
+    }
+
     [Fact] public void AJudgmentNeverTakesThePlaceOfAHeading()
     {
         const string alone = "12. Rates of garage allowance", said = "The garage allowance is payable at the rates fixed for the year.", rule = "3. Garage allowance.\nA garage allowance is payable to every driver.";

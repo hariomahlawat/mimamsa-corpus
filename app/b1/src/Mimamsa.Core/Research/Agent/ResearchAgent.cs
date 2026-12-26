@@ -440,10 +440,13 @@ public sealed partial class ResearchAgent
         var taken = selected.Take(shownCap).Select(x => KeyOf(x.Item1)).ToHashSet(StringComparer.Ordinal);
         var spare = new Queue<(Passage, EvidenceRole)>(selected.Skip(shownCap).Concat(chosen).Where(x => _doc(x.Item1.DocId)?.DocType is "act" or "rules" or "regulations" && _o.LeaveOut?.Invoke(x.Item1) != true && taken.Add(KeyOf(x.Item1))));
         selected = selected.Take(shownCap).ToList();
+        var fillers = new HashSet<string>(StringComparer.Ordinal);
+        void Fill(int at) { if (spare.TryDequeue(out var next)) { selected.Insert(at + 1, next); fillers.Add(KeyOf(next.Item1)); } }
         for (int at0 = 0; at0 < selected.Count; at0++)
         {
             var (p, role) = selected[at0];
             if (_o.LeaveOut?.Invoke(p) == true) continue;
+            bool filler = fillers.Contains(KeyOf(p));   // one that shows nothing new leaves the place to the next
             // a remedy-lane item shares the words naming its proceeding, not necessarily the question's (PREREG_RL)
             var (s, e, hits) = BestSpanScored(p.Text, caseTerms.GetValueOrDefault(p) ?? (laneTerms?.GetValueOrDefault(p) is { } lw ? terms.Union(Terms(lw)).ToHashSet(StringComparer.Ordinal) : terms), _o.MaxQuoteChars);
             if (caseTerms.ContainsKey(p))
@@ -460,7 +463,7 @@ public sealed partial class ResearchAgent
                 (s, e, hits, ownStart) = (bs.start, bs.end, 1, true);     // PREREG_OS
             if ((e - s < 20 || hits < 1) && _o.HeadingBefore?.Invoke(p) is { } above && BestSpanScored(above, terms, _o.MaxQuoteChars).hits > 0)
                 (s, e, hits) = (OpeningSpan(p.Text, _o.MaxQuoteChars) is var os ? os.start : 0, os.end, 1);   // the shared words stand in its heading, printed above it
-            if (e - s < 20 || hits < 1) continue;   // review M4: a quotation must share at least one term with the question
+            if (e - s < 20 || hits < 1) { if (filler) Fill(at0); continue; }   // review M4: a quotation must share at least one term with the question
             var d = _doc(p.DocId); if (d is null) continue;
             int from = p.CharStart + s, to = p.CharStart + e; var quote = p.Text[s..e];
             // a section is stored in several passages: a quote that starts at its heading goes on to its end on the page, so
@@ -506,10 +509,10 @@ public sealed partial class ResearchAgent
             if (headingOnly && (to == headEnd && (rest is null || d.RestrictedPages?.Contains(p.Page + 1) == true)
                 || to > headEnd && shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= headEnd + 4 && headEnd + 4 < x.E)))
             {
-                if (mainPlace.Contains(KeyOf(p)) && spare.TryDequeue(out var next)) { selected.Insert(at0 + 1, next); mainPlace.Add(KeyOf(next.Item1)); }
+                if (filler || mainPlace.Contains(KeyOf(p))) Fill(at0);
                 continue;
             }
-            if (shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= from && to <= x.E)) continue;   // already inside a section shown above
+            if (shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= from && to <= x.E)) { if (filler) Fill(at0); continue; }   // already inside a section shown above
             (int page, int start, int end, bool gap, string text)? opening = null;
             if (_o.Openings?.Invoke(p) is { Count: > 0 } prov && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } here && to <= here.Length && here.AsSpan(from, to - from).SequenceEqual(quote)
                 && OpeningOf(prov, p.Page, from, n => n == p.Page ? here : _discovery.Page(p.DocId, d.CopySha, n)?.Text) is { } op && d.RestrictedPages?.Contains(op.page) != true) opening = op;
@@ -518,6 +521,7 @@ public sealed partial class ResearchAgent
             if (!d.Quotable || pageRestricted)
             {
                 if ((d.DiscoveryAllowed || pageRestricted) && _discovery is not null) discovery.Add((p, role, from, to, d, quote));
+                else if (filler) Fill(at0);
                 if (pageRestricted) restrictedShown = true;
                 continue;
             }
