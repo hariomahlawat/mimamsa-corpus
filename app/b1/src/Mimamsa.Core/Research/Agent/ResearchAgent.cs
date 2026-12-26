@@ -434,6 +434,7 @@ public sealed partial class ResearchAgent
         var discovery = new List<(Passage p, EvidenceRole role, int s, int e, AgentDoc d, string text)>();
         var rests = new Dictionary<(string, int, int), (string Id, EvidenceRest Part, bool More)>();   // PREREG_WP
         var opens = new Dictionary<(string, int, int), (string Id, EvidenceRest Part, bool Gap)>();   // PREREG_OP
+        var movedFrom = new Dictionary<(string, int, int), int>();   // a quotation read from further up: where its passage was found
         var continues = new HashSet<(string, int, int)>(); var shown = new List<(string DocId, int Page, int S, int E)>(); bool restrictedShown = false;
         // a heading without its rule is not shown. If it stood in a main place of the general search or the search by clauses, the next
         // passage of an Act, rules or regulations found takes that place, one for one; elsewhere the place stays empty
@@ -515,7 +516,18 @@ public sealed partial class ResearchAgent
             if (shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= from && to <= x.E)) { if (filler) Fill(at0); continue; }   // already inside a section shown above
             (int page, int start, int end, bool gap, string text)? opening = null;
             if (_o.Openings?.Invoke(p) is { Count: > 0 } prov && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } here && to <= here.Length && here.AsSpan(from, to - from).SequenceEqual(quote)
-                && OpeningOf(prov, p.Page, from, n => n == p.Page ? here : _discovery.Page(p.DocId, d.CopySha, n)?.Text) is { } op && d.RestrictedPages?.Contains(op.page) != true) opening = op;
+                && OpeningOf(prov, p.Page, from, n => n == p.Page ? here : _discovery.Page(p.DocId, d.CopySha, n)?.Text) is { } op && d.RestrictedPages?.Contains(op.page) != true)
+            {
+                opening = op;
+                // the rule began on the page before and words of it stand above the quotation on this page: quote them too, unless they are long, shown above already, or hold a number that may open another rule
+                if (op.gap && op.page == p.Page - 1 && SkippedAbove(here, from) is { } top && from - top <= JoinOpeningChars && !NumberLine().IsMatch(here[top..from]) && !shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S < from && top < x.E)
+                    && OpeningOf(prov, p.Page, top, n => n == p.Page ? here : _discovery.Page(p.DocId, d.CopySha, n)?.Text) is { gap: false } joined && (joined.page, joined.start) == (op.page, op.start))
+                {
+                    if (continues.Remove((p.DocId, p.Page, from))) continues.Add((p.DocId, p.Page, top));
+                    movedFrom[(p.DocId, p.Page, top)] = from;
+                    from = top; quote = here[from..to]; opening = joined;
+                }
+            }
             shown.Add((p.DocId, p.Page, opening is { gap: false } j ? j.start : from, to));
             bool pageRestricted = d.Quotable && d.RestrictedPages?.Contains(p.Page) == true;
             if (!d.Quotable || pageRestricted)
@@ -584,7 +596,11 @@ public sealed partial class ResearchAgent
             evidence.Add(new EvidenceItem("E" + (evidence.Count + 1), d.DocId, d.CopySha, d.Title ?? d.DocId, p.Page, s0, e0, text, role, d.DocType, d.IssueDate, EvidenceKind.DISCOVERY));
         }
         // the order is the order of selection: what kind of copy a passage comes from does not move it
-        int At(EvidenceItem x) => selected.FindIndex(y => y.Item1.DocId == x.DocId && y.Item1.Page == x.Page && y.Item1.CharStart <= x.Start && x.Start < y.Item1.CharEnd);
+        int At(EvidenceItem x)
+        {
+            int start = movedFrom.GetValueOrDefault((x.DocId, x.Page, x.Start), x.Start);
+            return selected.FindIndex(y => y.Item1.DocId == x.DocId && y.Item1.Page == x.Page && y.Item1.CharStart <= start && start < y.Item1.CharEnd);
+        }
         evidence = evidence.OrderBy(At).Select((x, i) => x with { Ref = "E" + (i + 1), Continues = continues.Contains((x.DocId, x.Page, x.Start)) }).ToList();
         if (rests.Count > 0)
             evidence = evidence.Select(x => rests.TryGetValue((x.DocId, x.Page, x.Start), out var r) && ok.Contains(r.Id) ? x with { Rest = r.Part, Continues = r.More } : x).ToList();
@@ -1162,7 +1178,8 @@ public sealed partial class ResearchAgent
 
     public const int JoinOpeningChars = 1200, OpeningChars = 400;
     /// PREREG_OP: the opening of the provision a quotation starting at `from` lies in. On the same page and near: all the text up to the
-    /// quotation, no gap. Otherwise its first sentences, with a gap. Null when the quotation begins at a provision's number or the number is not found.
+    /// quotation, no gap. From the page before: no gap only when it reaches that page's end and nothing stands above the quotation on its own
+    /// page. Otherwise its first sentences, with a gap. Null when the quotation begins at a provision's number or the number is not found.
     public static (int page, int start, int end, bool gap, string text)? OpeningOf(IReadOnlyList<(string Number, string Heading, int StartPage)> provisions, int page, int from, Func<int, string?> textOf)
     {
         if (textOf(page) is not { } here) return null;
@@ -1182,7 +1199,14 @@ public sealed partial class ResearchAgent
         if (on == page && from - at <= JoinOpeningChars) { var (a, b) = Trim(text!, (at, from)); return b - a < 3 ? null : (on, a, b, false, text![a..b]); }
         var (s, e) = Trim(text!, (at, limit));
         if (e - s > OpeningChars) { int cut = text!.LastIndexOfAny(['.', ';', ':', '\u2014'], s + OpeningChars - 1, OpeningChars); e = cut > s + 20 ? cut + 1 : s + OpeningChars; }
-        return e - s < 12 ? null : (on, s, e, !(on == page - 1 && e >= text!.TrimEnd().Length), text![s..e]);
+        return e - s < 12 ? null : (on, s, e, !(on == page - 1 && e >= text!.TrimEnd().Length && SkippedAbove(here, from) is null), text![s..e]);
+    }
+    /// Where words begin that stand on this page above the quotation, a page number apart; null when nothing does.
+    static int? SkippedAbove(string page, int from)
+    {
+        int top = PrintedPageNumber().Match(page) is { Success: true } n && n.Length <= from ? n.Length : 0;
+        while (top < from && !char.IsLetterOrDigit(page[top]) && page[top] is not ('(' or '[' or '\u201c' or '"')) top++;
+        return top < from ? top : null;
     }
     [GeneratedRegex(@"\A\s*(?:(?:CHAPTER|PART|SECTION|SCHEDULE|APPENDIX)\b|[A-Z][A-Z ,.&'\-\u2014]{9,}(?:\r?\n|\z))")] private static partial Regex NewPart();
     [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,4})[A-Z]{0,2}\.\s*(?:[A-Z\d\[(\u201c""]|\z)")] private static partial Regex NumberLine();
@@ -1224,6 +1248,7 @@ public sealed partial class ResearchAgent
         return cut > a ? (a, cut + 1, true) : (a, a, true);
     }
     [GeneratedRegex(@"\A\s*\d{1,4}[ \t]*\r?\n")] private static partial Regex PageNumberLine();
+    [GeneratedRegex(@"\A[\s\-\u2013\u2014]*\d{1,4}[ \t\-\u2013\u2014]*\r?\n")] private static partial Regex PrintedPageNumber();
     [GeneratedRegex(@"\A\s*\d{1,4}[A-Z]{0,2}\.\s*[A-Z][^.;:—]{2,220}[.:]?\s*\z")] private static partial Regex BareHeading();
     [GeneratedRegex(@"(?m)^[ \t]*\d{1,4}[A-Z]{0,2}\.\s*[A-Z]")] private static partial Regex NumberedLine();
     [GeneratedRegex(@"(?m)^[ \t]*CHAPTER[ \t]+[IVXLC]+")] private static partial Regex ChapterHead();
