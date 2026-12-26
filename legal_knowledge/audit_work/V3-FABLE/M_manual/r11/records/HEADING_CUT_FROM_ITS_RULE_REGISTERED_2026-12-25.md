@@ -95,3 +95,26 @@ Tried on the stored answers of 123d9fb6 against r7 (80 + 18 + 48), with tools_pk
 - In substance rule 7 is the nearest text held on the question asked. **Mark a4 says "met" by the key; the reviewer reports this loss beside it.** The search does not find rule 7 by itself; that is the real fault, and it is older than this change.
 In the other 11 answers the reviewer found nothing lost that the question needs; three needed provisions are gained.
 **Fixed before the final run:** the loss is reported to the owner with the numbers of a8, if the final version shows it too. No code is changed for it.
+
+## FINAL RUN of 2b047c1f by the reviewer (26 December 2026, 08:47 to 08:50)
+Own build of 2b047c1f, r7's library, profile, search data and register (8ccc3681); 17,589 texts loaded; every one of the 279 answers has a pack. Compared with r7's stored answers with tools_pkg/heading_fincmp.py. A script and an AI reading, not a legal review; all questions are used ones.
+
+| Set | Answers | Changed | Main list, letters | Main passages | Bare headings |
+| --- | --- | --- | --- | --- | --- |
+| used questions | 80 | 12 | -0.20 % | 668 to 668 | 1 to 0 |
+| naming a service | 18 | 0 | 0 | 129 to 129 | 0 |
+| service left open | 48 | 2 | +0.16 % | 317 to 318 | 0 |
+| cases, 12 small sets | 125 | 46 | -1.08 % to +1.31 % by set | one answer +1 | 2 to 0 |
+| withheld pages | 8 | 1 | +1.23 % | 48 to 48 | 1 to 0 |
+
+- **a4 met.** Needed provisions in the main list 49 to 52, anywhere 52 to 55; none lost by the key; gained: Army Rules 95, Entitlement Rules 2008 rules 4 and 12.
+- **a6 met** in what was seen: no bare heading in any answer. No replacement could be observed, so that part rests on the program's tests alone.
+- **a7 met.** Restricted pages in the new answers: one, the same pointer (not a quotation) as in r7.
+- **a8 NOT met as worded.** One main passage more in two answers of this run (no. 43 of the 48: Army Rules 142, which goes on the question's subject, questions put to a witness; one question naming a case: Army Rules 9, the oath, which does not fit) and in two of the engineer's (Sown1, PQ3). No rule stands twice that did not already do so in r7.
+
+**Every lost passage read.** As in the earlier trial, a passage that closed with a cut heading gives way to the rule of that heading. In the 80 one useful text goes: Entitlement Rules 2008, rule 7 (who has to prove the claim), from Further provisions of the claim made long after discharge. In the questions naming a case nearly all changes are Army Rules 7 or 8 giving way to rule 9 (oath on attestation). None of the three fits those questions; the repair makes this neither better nor worse. In two of them a passage under Further provisions goes and nothing comes.
+
+**A new finding, an older fault made visible once.** In one control answer rule 34 of the Army Rules is now shown as heading, then sub-rule (2), with (3) and (4) after it. **Sub-rule (1), with the 96 hours, is missing and nothing says so.** Cause: `OpeningOf` marks "no gap" whenever the opening reaches the end of the page before; it does not look whether the quotation begins at the top of its own page. r7 has the same fault in another answer (rule 199, pages 210 and 211). It is not caused by PR 237, but the repair moves the quotation past sub-rule (1) here. The question was about a written warning, so rule 34 did not matter for it; for a trial it would.
+Asked for, as a change of its own after PR 237: "no gap" across a page only when nothing but a page number stands between the top of the page and the quotation; otherwise show the text between if short enough, else mark the gap. Marks for it: (g1) no answer in these 279 shows an opening on the page before with text left out and no mark; (g2) no other answer changes.
+
+**Reviewer's judgement:** the repair is worth taking. The owner decides on a8 and on the loss of rule 7 (PD-HD-01). PR 237 stays unmerged until then.
