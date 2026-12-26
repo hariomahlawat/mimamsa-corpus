@@ -25,7 +25,8 @@ public class ProductServingQualificationTests
         if (Environment.GetEnvironmentVariable("MIMAMSA_PRODUCT_QUALIFICATION") is not { Length: > 0 } ctxPath) return;
         var ctx = JsonNode.Parse(File.ReadAllText(ctxPath))!.AsObject();
         string S(string k) => (string)ctx[k]!;
-        string site = S("site"), work = S("work"), plain = S("plain"), full = S("full"), product = S("product"), outDir = S("out");
+        string site = S("site"), work = S("work"), full = S("full"), outDir = S("out");
+        string? plain = (string?)ctx["plain"], product = (string?)ctx["product"];   // both null: the library carries the parts itself, and they are checked and served as they came
         var settings = ctx["settings"]!.AsObject().ToDictionary(kv => kv.Key, kv => (string)kv.Value!);
         var layout = new SiteLayout(site); var cat = new GenerationCatalog(layout);
         var gdir = Path.Combine(layout.GenerationsDir, full);
@@ -35,26 +36,37 @@ public class ProductServingQualificationTests
         var g = GenerationStore.Load(site, null, new TextStoreOptions { Store = "disk", Dir = Path.Combine(work, "verify-text") }, null, full);
         var units = ProvisionIndex.Build(SearchIndex.Build(g));
         using var model = new Mimamsa.Hybrid.E5Embedder(S("model"), 0, false, S("model_sha256"), onnxFile: "onnx/model_int8.onnx", pooling: "cls") { QueryPrefix = "", PassagePrefix = "" };
-        JsonObject Put(string rel, string from)
+        var km = Path.Combine(gdir, "KNOWLEDGE_RELEASE.json"); var manifest = JsonNode.Parse(File.ReadAllText(km))!;
+        JsonObject register, profile, meaning;
+        if (product is null)
         {
-            var p = Path.Combine(gdir, rel.Replace('/', Path.DirectorySeparatorChar)); Directory.CreateDirectory(Path.GetDirectoryName(p)!); File.Copy(from, p, true);
-            return new JsonObject { ["path"] = rel, ["sha256"] = Sha(p), ["bytes"] = new FileInfo(p).Length };
+            JsonObject Carried(string kind) => manifest["components"]!.AsArray().Select(c => c!.AsObject()).Single(c => (string?)c["kind"] == kind);
+            (register, profile, meaning) = (Carried(ProductComponents.Register), Carried(ProductComponents.Profile), Carried(ActivationOutcome.Meaning));
+            results["parts"] = "carried by the library"; results["register_entries_not_applied"] = register["not_applied"]?.DeepClone();
         }
-        var register = new JsonObject { ["kind"] = ProductComponents.Register, ["authority"] = "AUTHORITATIVE", ["files"] = new JsonArray(Put(ProductComponents.RegisterPath, Path.Combine(product, "register.json"))) };
-        var policy = QuotationPolicy.Parse(File.ReadAllBytes(Path.Combine(product, "register.json")), "x");
-        register["result_count"] = policy.Documents.Count + policy.Pages.Count + policy.Passages.Count;
-        register["not_applied"] = JsonSerializer.SerializeToNode(policy.Apply(GenerationStore.Load(site, null, new TextStoreOptions { Store = "disk", Dir = Path.Combine(work, "verify-text") }, null, full).Documents).Refused);
-        results["register_entries_not_applied"] = register["not_applied"]!.DeepClone();
-        var prof = JsonNode.Parse(File.ReadAllText(Path.Combine(product, "profile.json")))!;
-        var profile = new JsonObject { ["kind"] = ProductComponents.Profile, ["authority"] = "AUTHORITATIVE", ["files"] = new JsonArray(
-            [Put(ProductComponents.ProfilePath, Path.Combine(product, "profile.json")), .. prof["tables"]!.AsObject().Select(t => (string)t.Value!["file"]!).Select(f => Put(ProductComponents.ProfileDir + "/" + f, Path.Combine(product, f)))]) };
-        var prm = Path.Combine(work, "params.json");
-        File.WriteAllText(prm, new JsonObject { ["format"] = MeaningPackParams.Format, ["model_sha256"] = model.ModelSha256, ["tokenizer_sha256"] = model.TokenizerSha256, ["dim"] = model.Dim, ["max_tokens"] = 256,
-            ["passage_prefix"] = "", ["query_prefix"] = "", ["pooling"] = "cls", ["normalised"] = true }.ToJsonString());
-        var pack = VectorPackFile.Open(Path.Combine(product, "meaning.mvs"), out var bad) ?? throw new InvalidOperationException(bad);
-        var meaning = new JsonObject { ["kind"] = ActivationOutcome.Meaning, ["authority"] = "ACCELERATOR", ["model_sha256"] = model.ModelSha256, ["result_digest"] = pack.ResultDigest(),
-            ["source_digest"] = VectorPackVerifier.SourceDigest(model.ModelSha256, 256, pack.Keys),
-            ["files"] = new JsonArray(Put(ProductComponents.MeaningPath, Path.Combine(product, "meaning.mvs")), Put(ProductComponents.MeaningParamsPath, prm)) };
+        else
+        {
+            JsonObject Put(string rel, string from)
+            {
+                var p = Path.Combine(gdir, rel.Replace('/', Path.DirectorySeparatorChar)); Directory.CreateDirectory(Path.GetDirectoryName(p)!); File.Copy(from, p, true);
+                return new JsonObject { ["path"] = rel, ["sha256"] = Sha(p), ["bytes"] = new FileInfo(p).Length };
+            }
+            register = new JsonObject { ["kind"] = ProductComponents.Register, ["authority"] = "AUTHORITATIVE", ["files"] = new JsonArray(Put(ProductComponents.RegisterPath, Path.Combine(product, "register.json"))) };
+            var policy = QuotationPolicy.Parse(File.ReadAllBytes(Path.Combine(product, "register.json")), "x");
+            register["result_count"] = policy.Documents.Count + policy.Pages.Count + policy.Passages.Count;
+            register["not_applied"] = JsonSerializer.SerializeToNode(policy.Apply(GenerationStore.Load(site, null, new TextStoreOptions { Store = "disk", Dir = Path.Combine(work, "verify-text") }, null, full).Documents).Refused);
+            results["register_entries_not_applied"] = register["not_applied"]!.DeepClone();
+            var prof = JsonNode.Parse(File.ReadAllText(Path.Combine(product, "profile.json")))!;
+            profile = new JsonObject { ["kind"] = ProductComponents.Profile, ["authority"] = "AUTHORITATIVE", ["files"] = new JsonArray(
+                [Put(ProductComponents.ProfilePath, Path.Combine(product, "profile.json")), .. prof["tables"]!.AsObject().Select(t => (string)t.Value!["file"]!).Select(f => Put(ProductComponents.ProfileDir + "/" + f, Path.Combine(product, f)))]) };
+            var prm = Path.Combine(work, "params.json");
+            File.WriteAllText(prm, new JsonObject { ["format"] = MeaningPackParams.Format, ["model_sha256"] = model.ModelSha256, ["tokenizer_sha256"] = model.TokenizerSha256, ["dim"] = model.Dim, ["max_tokens"] = 256,
+                ["passage_prefix"] = "", ["query_prefix"] = "", ["pooling"] = "cls", ["normalised"] = true }.ToJsonString());
+            var pack = VectorPackFile.Open(Path.Combine(product, "meaning.mvs"), out var bad) ?? throw new InvalidOperationException(bad);
+            meaning = new JsonObject { ["kind"] = ActivationOutcome.Meaning, ["authority"] = "ACCELERATOR", ["model_sha256"] = model.ModelSha256, ["result_digest"] = pack.ResultDigest(),
+                ["source_digest"] = VectorPackVerifier.SourceDigest(model.ModelSha256, 256, pack.Keys),
+                ["files"] = new JsonArray(Put(ProductComponents.MeaningPath, Path.Combine(product, "meaning.mvs")), Put(ProductComponents.MeaningParamsPath, prm)) };
+        }
         var notes = settings.GetValueOrDefault("Mimamsa:Manual:Reader:StorePath") is { } store ? MimlNavigation.NotesByProvision(store) : null;
         var size = B04Sampling.DevelopmentDefaults[VectorPackVerifier.Spot];
         var ev = ProductComponents.VerifyMeaning(units, notes, gdir, meaning, full, model, B04Sampling.Override(VectorPackVerifier.Spot, size.Size, size.Tolerance));
@@ -71,13 +83,15 @@ public class ProductServingQualificationTests
         Assert.True(state == "VERIFIED", string.Join("; ", ev.Issues));
 
         // ---- both generations staged with real bound markers; the full one carries the three components
-        var km = Path.Combine(gdir, "KNOWLEDGE_RELEASE.json"); var manifest = JsonNode.Parse(File.ReadAllText(km))!;
-        foreach (var c in new[] { register, profile, meaning }) manifest["components"]!.AsArray().Add(c);
-        File.Delete(km); File.WriteAllText(km, manifest.ToJsonString());   // deleted first: the file is a hard link to the source site's
-        foreach (var gid in new[] { plain, full })
+        if (product is not null)
+        {
+            foreach (var c in new[] { register, profile, meaning }) manifest["components"]!.AsArray().Add(c);
+            File.Delete(km); File.WriteAllText(km, manifest.ToJsonString());   // deleted first: the file is a hard link to the source site's
+        }
+        foreach (var gid in new[] { plain, full }.OfType<string>())
             StagingMarker.Write(Path.Combine(layout.GenerationsDir, gid, GenerationCatalog.Marker), StagingMarker.Build(layout, gid, new StagingEvidence(true, false, 1,
                 gid == full ? new Dictionary<string, string> { ["state:" + ActivationOutcome.Meaning] = state } : new(), new Dictionary<string, string>(), "a", "b", [])));
-        Assert.Null(cat.MarkerProblem(full, full: true)); Assert.Null(cat.MarkerProblem(plain, full: true));
+        Assert.Null(cat.MarkerProblem(full, full: true)); if (plain is not null) Assert.Null(cat.MarkerProblem(plain, full: true));
 
         // ---- activation site: the full release active
         var key = new DevRegisterKey();
@@ -125,7 +139,7 @@ public class ProductServingQualificationTests
             results["product_at_start"] = await Product();
             await Ask("full", questions, full);
             Save();
-            if (some.Count > 0)
+            if (plain is not null && some.Count > 0)
             {
                 Transition(plain, "ACTIVATE"); results["product_after_swap"] = await Product();
                 await Ask("plain", some, plain);
