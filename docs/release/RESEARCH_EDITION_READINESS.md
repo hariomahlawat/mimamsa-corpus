@@ -1,6 +1,6 @@
 # MIMAMSA Research Edition: readiness register
 
-**As of** 25 December 2026, evening, `release/r1.1`. The one shared record of both sessions: changes go here, not into a second list. Signing, production activation and operational release are on HOLD.
+**As of** 26 December 2026, morning, `release/r1.1`. The one shared record of both sessions: changes go here, not into a second list. Signing, production activation and operational release are on HOLD.
 **States:** DONE (evidence exists), PARTIAL, OPEN, BLOCKED (waits on something named), HOLD (owner).
 **Needs:** what the item needs beyond ordinary development: **2nd machine**, **Owner**, **Reviewer**.
 
@@ -13,6 +13,9 @@
    **Update, 24 December:** the engineering is authorised (PD-BIND-01) and merged (PR 195). A package that carries them is not built.
 2. **The evaluation library is an experiment.** The current development library (5,168 documents) carries 196
    texts marked `EXPERIMENT_UNVERIFIED`, which production loads never accept. A pilot needs a library built from approved corrections.
+   **Update, 26 December:** the program and the 30 corrected pages of the Tribunal's rules belong together, as the owner ordered. A
+   production library takes approved corrections only. So until those 30 pages are approved, the build check refuses **every**
+   production library made with the present program. Checked on the library of 17 December: 30 findings, one for each page.
 3. **The meaning-search vectors are pinned only in site configuration**, not in the signed release
    ([proposal](R11_SIGNED_MEANING_VECTORS_PROPOSAL.md)). One contract revision could cover items 1 and 3.
    **Update, 24 December:** contract 2.2 can bind them, but the evaluated vectors fail an installed site's own check, because they
@@ -99,7 +102,9 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | --- | --- |
 | Evaluation build the owner can use offline (r4) | accepted by the independent reviewer on 25 December; now the way back |
 | Evaluation build r5, commit 759b4d04 | built; every build check passed; 2,086 corrected pages served. Accepted by the independent reviewer on 25 December: 80 of 80 answers equal to the accepted test copy; one needed provision lost against r4, allowed by the owner. Now the way back; r4 kept |
-| Evaluation build r6, commit b460ace9 | built; every build check passed; library, vectors, settings and quotation register as in r5; 2,086 corrected pages served, 53 quotable. Accepted by the independent reviewer (AI) on 25 December: answers equal to the tested version, going back to r5 works. The current evaluation build |
+| Evaluation build r6, commit b460ace9 | built; every build check passed; library, vectors, settings and quotation register as in r5; 2,086 corrected pages served, 53 quotable. Accepted by the independent reviewer (AI) on 25 December: answers equal to the tested version, going back to r5 works. Now the way back from r7 |
+| Evaluation build r7, commit fda54f37 | built; every build check passed; library and vectors as in r6, 522 damaged judgment pages withheld from quotation (PR 233), judgments named in a question found first (PR 232), other judgments in a closed block (PR 235, owner PD-JB-01, evaluation builds only). Accepted by the independent reviewer (AI) on 26 December, all nine marks met. The current evaluation build |
+| Setup installs what the evaluated search needs, on a development site | PR 236; tested with Setup's own functions, not yet on another computer |
 | Passages continue to their limits | PR 198, since r3; sections cut in the library itself are repaired in part (PR 215, 216, 219) |
 | Unread scanner text and AI transcriptions are labelled | since r3, seen on screen in the reader and in answers |
 | Engineering to bind register, research profile and vectors to a release | PR 195; no package carries them yet |
@@ -108,6 +113,7 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | Two-language and unreadable text: diagnostic over all 72,896 pages | two independent counts agree; four Tribunal instruments affected |
 | Page images and transcriptions of the 121 pension pages for Astra | private data set |
 | Offline comparison sheets for the 121 pages | built, with a guide: 2008 Rules, 2023 Rules pages 1 to 19, its remaining pages, 17 letters |
+| Offline comparison sheet for the 30 corrected pages of the Tribunal's rules | built by the reviewer, with a guide, tested in a browser; same result format. **A person has 151 pages to check before production:** 121 pension, 30 Tribunal |
 
 ### Outstanding, in order
 | # | Item | Waits on | Who | Date |
@@ -118,7 +124,7 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | 4 | Production installer, parts 1 and 2 (PR 207). **Merged** | done | Opus | 25 December |
 | 5 | Installer part 3: the kind of site is stated and never falls back; no unsigned model (PR 208). **Merged** | done | Opus | 25 December |
 | 6 | Limits for the sampled checks. Production refuses the **whole** library until they are accepted, search by words included. Measured here at full size; for the word index and the graph the recommendation is to check everything (67 s and 7 s; study merged, PR 213) | the second computer | Opus; owner accepts | here done; second computer after 12 January |
-| 7 | Production library: the 198 corrected judgments and orders (196 of them in the present library) keep their earlier text, the approved pages in, two-language instruments and Pension Regulations Part I corrected (both in the evaluation library of r5) | Astra, the owner's nominee, Codex | Opus, Fable | a trial library by 6 January; the approved one: no basis |
+| 7 | Production library: the 198 corrected judgments and orders (196 of them in the present library) keep their earlier text, the approved pages in, two-language instruments and Pension Regulations Part I corrected (both in the evaluation library of r5) | Astra, the owner's nominee, Codex | Opus, Fable | the trial library, for the development installation only, holds r7's content and is being built since 26 December (due 6 January); the approved one: no basis |
 | 8 | Search by meaning that a site can check. **A condition for commissioning:** words alone are not enough. The evaluated vectors can be checked exactly (PR 211), so no replacement is needed; texts that differ in the production library need vectors of their own | the second computer; the model gate (owner) | Opus, Fable | check merged 25 December; use in production: no basis |
 | 10 | R1.1 package, development key | 4, 5; a library from 7 | Opus, Codex | 8 January with the trial library |
 | 11 | Installation without a network, backup and restore on the second computer | 10; the computer (12 January) | Opus, owner | 12 to 15 January |
@@ -128,7 +134,7 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 ### Owner decisions
 | Decision | Needed for | State |
 | --- | --- | --- |
-| Person who checks the 121 pension pages | 7 | owner will nominate |
+| Person who checks the 121 pension pages | 7 | owner will nominate (24 December) |
 | Is an independent AI check enough for the other corrected pages, or are they left out? Recommended: leave out the 198 judgments and orders, whose earlier text then serves; ask a person to check the 185 pages of Army Rules notifications, which Astra is reading (no result yet) | 7 | open |
 | Purpose and key for signing the search model. Recommended: decide the purpose and the holder now, in principle; no key is made while the hold stands | 8 | open |
 | Does the second computer count as the target computer for item 6? Recommended: yes, if the pilot computer is of the same class | 6 | open |
@@ -139,6 +145,8 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | May the 17 pension letters be quoted? After Astra's result | 7 | open |
 | How the private Manual reaches a pilot site. Recommended: as a separate folder handed over in person by the owner, never in the bundle or by network; Setup checks it against its own list of hashes | 10, 13 | open |
 | Lifting the signing hold | 13 | on hold |
+| Who checks the 30 corrected pages of the Tribunal's rules, so that they can be approved? Without them no production library can be built. Recommended: the person who checks the pension pages, with Astra's reading beside it. The sheet is ready | 2, 7 | open; put to the owner on 26 December |
+| Does the closed block for court judgments also go into a signed release? The profile that was evaluated switches it on, so a signed release with this profile would show it; PD-JB-01 covers evaluation builds only and does not decide this | 13 | open |
 
 ### Is 26 January realistic?
 A complete rehearsal on the second computer by mid January is. A commissioned production site by 26 January is **not expected**: it
