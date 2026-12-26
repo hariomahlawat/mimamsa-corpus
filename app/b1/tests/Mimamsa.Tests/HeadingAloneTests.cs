@@ -95,6 +95,23 @@ public class HeadingAloneTests
         Assert.Equal(page[from..(page.IndexOf(rest, StringComparison.Ordinal) + rest.Length)], Assert.Single(r.Evidence).Text.Trim());
     }
 
+    const string Three = "4. Garage allowance.\nA garage allowance shall be paid to every driver each month.\nIt is not paid under suspension.\nA garage allowance of a driver on leave shall be halved.\n\n5. Keys.\nThe clerk keeps them.";
+    static Passage Piece(string id, string from, string to) => (Three.IndexOf(from, StringComparison.Ordinal), Three.IndexOf(to, StringComparison.Ordinal) + to.Length) is var (a, b) ? new("r-one", id, 1, a, b, null, Three[a..b]) : throw new InvalidOperationException();
+
+    [Fact] public void NothingBetweenTwoPiecesOfARuleIsLost()
+    {
+        Passage begin = Piece("p2", "A garage allowance shall", "each month."), end = Piece("p3", "A garage allowance of", "halved."), head = Piece("p1", "4. ", "Garage allowance.");
+        var r = Agent(new Pages(("r-one", Three)), [end, begin, head], new AgentOptions { ReserveJudgments = 0 }).Ask(Ctx, "Which driver is paid a garage allowance?");
+        Assert.Contains(r.Evidence, e => e.Text.Contains("not paid under suspension")); Assert.Contains(r.Evidence, e => e.Text.TrimEnd().EndsWith("halved."));
+    }
+
+    [Fact] public void APassageThatEndsBeyondTheRuleKeepsItsEnd()
+    {
+        Passage body = Piece("p2", "A garage allowance shall", "keeps them."), head = Piece("p1", "4. ", "Garage allowance.");
+        var r = Agent(new Pages(("r-one", Three)), [body, head], new AgentOptions { ReserveJudgments = 0 }).Ask(Ctx, "Which driver is paid a garage allowance, and which clerk keeps the keys?");
+        Assert.EndsWith("The clerk keeps them.", Assert.Single(r.Evidence).Text.Trim());
+    }
+
     [Fact] public void AJudgmentNeverTakesThePlaceOfAHeading()
     {
         const string alone = "12. Rates of garage allowance", said = "The garage allowance is payable at the rates fixed for the year.", rule = "3. Garage allowance.\nA garage allowance is payable to every driver.";
