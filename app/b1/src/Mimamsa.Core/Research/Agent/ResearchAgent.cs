@@ -340,6 +340,8 @@ public sealed partial class ResearchAgent
         }
         if (_o.ClauseFusion > 0 && _o.ClauseStatutes is { } byClauseR && ((_o.ClauseFusion & 4) == 0 || AgentClauses.Of(question).Count >= 3))
             selected = ClauseFused(question, selected, shownCap, cand, byClauseR, _o.ClauseFusion, _o.MaxEvidence);
+        static string KeyOf(Passage p) => p.DocId + "#" + p.PassageId;
+        var mainPlace = selected.Take(shownCap).Select(x => x.Item1).Where(x => !askNew.Contains(x)).Select(KeyOf).ToHashSet(StringComparer.Ordinal);   // before the lanes add theirs
         Dictionary<Passage, string>? laneTerms = null;
         var furtherP = new HashSet<Passage>();   // PREREG_FP
         List<Passage>? links = null;             // PREREG_RQ3
@@ -433,8 +435,10 @@ public sealed partial class ResearchAgent
         var rests = new Dictionary<(string, int, int), (string Id, EvidenceRest Part, bool More)>();   // PREREG_WP
         var opens = new Dictionary<(string, int, int), (string Id, EvidenceRest Part, bool Gap)>();   // PREREG_OP
         var continues = new HashSet<(string, int, int)>(); var shown = new List<(string DocId, int Page, int S, int E)>(); bool restrictedShown = false;
-        // a heading without its rule is not shown: its place goes to the next passage found, also where the steps above kept only the shown ones
-        var spare = new Queue<(Passage, EvidenceRole)>(selected.Skip(shownCap).Concat(chosen).Where(x => !selected.Take(shownCap).Any(y => y.Item1 == x.Item1)).DistinctBy(x => x.Item1));
+        // a heading without its rule is not shown. If it stood in a main place of the general search or the search by clauses, the next
+        // passage of an Act, rules or regulations found takes that place, one for one; elsewhere the place stays empty
+        var taken = selected.Take(shownCap).Select(x => KeyOf(x.Item1)).ToHashSet(StringComparer.Ordinal);
+        var spare = new Queue<(Passage, EvidenceRole)>(selected.Skip(shownCap).Concat(chosen).Where(x => _doc(x.Item1.DocId)?.DocType is "act" or "rules" or "regulations" && _o.LeaveOut?.Invoke(x.Item1) != true && taken.Add(KeyOf(x.Item1))));
         selected = selected.Take(shownCap).ToList();
         for (int at0 = 0; at0 < selected.Count; at0++)
         {
@@ -473,7 +477,7 @@ public sealed partial class ResearchAgent
                 }
             }
             // a heading alone tells the reader nothing: quote the words printed under it too, on this page or the next
-            bool bare = d.DocType is "act" or "rules" or "regulations" && BareHeading().IsMatch(quote); int headEnd = to;
+            bool bare = d.DocType is "act" or "rules" or "regulations" && BareHeading().IsMatch(quote); int headEnd = to; bool headingOnly = bare && !Mimamsa.Core.Search.HeadingAlone.IsSentence(quote);   // read before the rule's own words are added
             if (rest is null && bare
                 && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } leaf && to <= leaf.Length && leaf.AsSpan(from, to - from).SequenceEqual(quote))
             {
@@ -485,9 +489,12 @@ public sealed partial class ResearchAgent
                 else if (_o.NextPage && leaf.AsSpan(to).IsWhiteSpace() && (nextText = _discovery?.Page(p.DocId, d.CopySha, p.Page + 1)?.Text) is not null)
                     rest = RestUnderHeading(nextText, _o.MaxSectionChars - (to - from));
             }
-            if (bare && !Mimamsa.Core.Search.HeadingAlone.IsSentence(quote) && (to == headEnd && (rest is null || d.RestrictedPages?.Contains(p.Page + 1) == true)
+            if (headingOnly && (to == headEnd && (rest is null || d.RestrictedPages?.Contains(p.Page + 1) == true)
                 || to > headEnd && shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= headEnd + 4 && headEnd + 4 < x.E)))
-            { if (spare.TryDequeue(out var next)) selected.Insert(at0 + 1, next); continue; }
+            {
+                if (mainPlace.Contains(KeyOf(p)) && spare.TryDequeue(out var next)) { selected.Insert(at0 + 1, next); mainPlace.Add(KeyOf(next.Item1)); }
+                continue;
+            }
             if (shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= from && to <= x.E)) continue;   // already inside a section shown above
             (int page, int start, int end, bool gap, string text)? opening = null;
             if (_o.Openings?.Invoke(p) is { Count: > 0 } prov && _discovery?.Page(p.DocId, d.CopySha, p.Page)?.Text is { } here && to <= here.Length && here.AsSpan(from, to - from).SequenceEqual(quote)

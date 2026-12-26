@@ -67,6 +67,37 @@ public class HeadingAloneTests
         Assert.Equal(kept, r.Evidence.Count == 1);
     }
 
+    static ResearchAgent Agent(Pages src, Passage[] found, AgentOptions o, params string[] judgments) => new((_, _) => found,
+        d => new AgentDoc(d, Sha, d, judgments.Contains(d) ? "judgment" : "rules", null), new Mimamsa.Core.Research.ClaimVerifier(src, new Mimamsa.Core.Research.IssuedPackRegistry()), null, o, src);
+    static readonly Mimamsa.Core.Research.RequestContext Ctx = new("resp-1", "user-1", "sess-1", Mimamsa.Core.Research.OutputClass.ORIGINAL_SOURCE_RESEARCH);
+    static Passage Whole(string doc, string text) => new(doc, "p1", 1, 0, text.Length, null, text);
+
+    [Fact] public void ARuleAlreadyShownIsNotShownAgainThroughItsHeading()
+    {
+        const string page = "4. Garage allowance.\n(1) A garage allowance shall be paid to every driver each month.\n\n5. Keys.\nThe clerk keeps them.";
+        int cut = page.IndexOf("(1)", StringComparison.Ordinal); var src = new Pages(("r-one", page));
+        Passage body = new("r-one", "p2", 1, cut, page.Length, null, page[cut..]), head = new("r-one", "p1", 1, 0, cut - 1, null, page[..(cut - 1)]);
+        var r = Agent(src, [body, head], new AgentOptions { ReserveJudgments = 0 }).Ask(Ctx, "Who is paid the garage allowance?");
+        Assert.StartsWith("(1)", Assert.Single(r.Evidence).Text.Trim());
+    }
+
+    [Fact] public void AJudgmentNeverTakesThePlaceOfAHeading()
+    {
+        const string alone = "12. Rates of garage allowance", said = "The garage allowance is payable at the rates fixed for the year.", rule = "3. Garage allowance.\nA garage allowance is payable to every driver.";
+        var r = Agent(new Pages(("r-one", alone), ("j-one", said), ("r-two", rule)), [Whole("r-one", alone), Whole("j-one", said), Whole("r-two", rule)],
+                      new AgentOptions { MaxEvidence = 1, ReserveJudgments = 0 }, "j-one").Ask(Ctx, "What are the rates of garage allowance?");
+        Assert.Equal("r-two", Assert.Single(r.Evidence).DocId);
+    }
+
+    [Fact] public void AHeadingAddedAfterTheMainPassagesIsNotReplaced()
+    {
+        const string first = "2. Garage allowance.\nThe garage allowance is payable at fixed rates.", other = "3. Allowance.\nA garage allowance is payable to every driver.", alone = "12. Rates of garage allowance";
+        Passage a = Whole("r-one", first), b = Whole("r-two", other), h = Whole("r-three", alone);
+        var r = Agent(new Pages(("r-one", first), ("r-two", other), ("r-three", alone)), [a, b],
+                      new AgentOptions { MaxEvidence = 1, ReserveJudgments = 0, RelatedPassages = _ => [(h, "rates of garage allowance")], RelatedMax = 1 }).Ask(Ctx, "What are the rates of garage allowance?");
+        Assert.Equal("r-one", Assert.Single(r.Evidence).DocId);
+    }
+
     [Fact] public void ARuleFoundByItsHeadingIsShownThoughItsOwnWordsDiffer()
     {
         const string page = "4. Colours.\nEvery van is green.\n\n5. Garage allowance:\n\n(a) Ten coins a month go to each driver.";
