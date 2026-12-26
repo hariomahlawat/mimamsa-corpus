@@ -111,6 +111,10 @@ inventory: the groups, as lists of text keys, and the few texts that stood in a 
 `tools/meaning/embedding_batches.py` writes the file from the text listings of the libraries the vectors were built over
 (`MeaningGroupsQualificationTests` lists them and runs the check). The file can hold private notes: it stays off public hosts.
 
+**Update, 26 December 2026: the library builder carries the file.** `PRODUCT_INPUTS.json` must name it under `meaning` (`batches`,
+`batches_sha256`); the builder refuses what a site would refuse, as far as the vectors show it, and the disclosure gate reads its texts
+before signing. The first trial library was built without it, and the application's own check refused its vectors (0.029), as it should.
+
 **Withdrawn documents.** The tool stops at any text the library no longer holds unless its document is named with a reason, and stops in
 any case if the library no longer holds the document. If a withdrawn document's text stood in a group, that group has to be embedded again
 without it; those vectors are new and must be evaluated. In the evaluated file the 46 such texts are earlier scanner readings of the 2008 and

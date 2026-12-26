@@ -37,9 +37,10 @@ REGISTER_PATH, PROFILE_DIR, MEANING_DIR = "quotation-register/register.json", "r
 PREFIX = "product:"   # names of these files in the S1 inventory
 KINDS = ("QUOTATION_REGISTER", "RESEARCH_PROFILE", "PROVISION_MEANING_PACK")
 MEANING_CONTRACT = ("component_contract:PROVISION_MEANING_PACK", "app/contract/fixtures/c16/v2_2/component_contracts/PROVISION_MEANING_PACK.json")
+BATCHES_FORMAT, MAX_BATCH, OTHERS_ONE_IN = "mimamsa-embedding-batches/1", 64, 20   # EmbeddingBatches.cs refuses anything else
 _SHA, _NAME = re.compile(r"[0-9a-f]{64}"), re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}")
 _KEYS = {"register": {"file", "sha256", "entries", "not_applied"}, "profile": {"file", "sha256"},
-         "meaning": {"file", "sha256", "model_sha256", "tokenizer_sha256", "max_tokens", "pooling", "passage_prefix", "query_prefix"}}
+         "meaning": {"file", "sha256", "model_sha256", "tokenizer_sha256", "max_tokens", "pooling", "passage_prefix", "query_prefix", "batches", "batches_sha256"}}
 
 
 def _bad(msg, stage, code="BUILD_PRODUCT_INPUTS"):
@@ -115,6 +116,9 @@ def load_pinned(spec: dict, folder: Path | None, stage: str = "S0") -> dict | No
         _bad(f"{PLAN} is not {FORMAT}", stage)
     if not (isinstance(plan.get("owner_decision"), str) and plan["owner_decision"].strip()):
         _bad(f"{PLAN} must name the owner decision it rests on", stage)
+    if isinstance(parts.get("meaning"), dict) and "batches" not in parts["meaning"]:
+        _bad("provision-meaning vectors come with the record of the groups they were embedded in (batches, batches_sha256): without it a site "
+             "embeds each text alone and refuses vectors made in groups; texts embedded alone are recorded as groups of one", stage)
     if not parts or any(not isinstance(v, dict) or set(v) != _KEYS[k] for k, v in parts.items()):
         _bad(f"{PLAN} names no component, or one with missing or unknown fields", stage)
     files, tables = {}, []
@@ -161,7 +165,37 @@ def load_pinned(spec: dict, folder: Path | None, stage: str = "S0") -> dict | No
         if v["pooling"] not in verification.POOLINGS or not all(isinstance(v[k], str) for k in ("passage_prefix", "query_prefix")):
             _bad("provision-meaning vectors need the pooling (mean or cls) and the prefixes they were made with", stage)
         files[f"{MEANING_DIR}/meaning.mvs"] = (v["file"], data)
+        groups = _read(folder, v["batches"], v["batches_sha256"], stage)
+        if why := batches_issue(_json(groups, "the record of embedding groups", stage), v["model_sha256"], v["max_tokens"], {k for k, _ in entries}):
+            _bad("the record of embedding groups: " + why, stage)
+        files[f"{MEANING_DIR}/batches.json"] = (v["batches"], groups)
     return {"plan": plan, "plan_bytes": raw, "files": files}
+
+
+def batches_issue(rec: dict, model: str, max_tokens: int, own: set[bytes]) -> str | None:
+    """What a site would refuse in the record of embedding groups (EmbeddingBatches.Parse), as far as the vectors alone show it. That each
+    further text belongs to a document of the library is checked by the site; the disclosure gate reads the texts before signing."""
+    batches, others = rec.get("batches"), rec.get("others")
+    if rec.get("format") != BATCHES_FORMAT or not isinstance(batches, list) or not isinstance(others, dict):
+        return f"it is not {BATCHES_FORMAT}"
+    if rec.get("model_sha256") != model or rec.get("max_tokens") != max_tokens:
+        return "made with another model or length"
+    for k, o in others.items():
+        if not isinstance(o, dict) or not all(isinstance(o.get(f), str) and o[f] for f in ("doc", "why", "text")):
+            return "a further text does not name its document and why it left the library"
+        if hashlib.sha256(f"{model}|{max_tokens}|{o['text']}".encode("utf-8")).hexdigest()[:32] != k or bytes.fromhex(k) in own:
+            return "a further text does not have the key it is listed under, or has a vector"
+    if len(others) > len(own) // OTHERS_ONE_IN:
+        return "too many texts that are not of this library"
+    known, seen = {k.hex() for k in own} | others.keys(), set()
+    for g in batches:
+        if not isinstance(g, list) or not 0 < len(g) <= MAX_BATCH:
+            return "a group is empty or too large"
+        for k in g:
+            if not isinstance(k, str) or k not in known or k in seen:
+                return "a group names an unknown text, or one that stands in another group"
+            seen.add(k)
+    return None if known <= seen else "a text stands in no group"
 
 
 def inventory(product: dict) -> list[dict]:
@@ -171,7 +205,8 @@ def inventory(product: dict) -> list[dict]:
 
 
 def tree_files(inp) -> dict[str, bytes]:
-    """What the S4 tree carries, and so what the disclosure pre-check reads: everything but the vectors."""
+    """What the S4 tree carries, and so what the disclosure pre-check reads: everything but the vectors and the record of their groups
+    (an accelerator like them; the disclosure gate reads it with the whole release before signing)."""
     return {n[len(PREFIX):]: inp.local(n) for n in inp._loc
             if n.startswith(PREFIX) and n != PREFIX + "plan" and not n.startswith(PREFIX + MEANING_DIR)}
 
@@ -206,7 +241,8 @@ def accelerator_files(inp) -> dict[str, bytes]:
         return {}
     data, v = inp.local(name), json.loads(inp.local(PREFIX + "plan"))["meaning"]
     dim, _, _ = verification.read_mimvec(data)
-    return {f"{MEANING_DIR}/meaning.mvs": data,
+    groups = f"{MEANING_DIR}/batches.json"
+    return {f"{MEANING_DIR}/meaning.mvs": data, groups: inp.local(PREFIX + groups),
             f"{MEANING_DIR}/params.json": json_pretty(verification.meaning_params(
                 v["model_sha256"], v["tokenizer_sha256"], dim, v["max_tokens"], v["pooling"], v["passage_prefix"], v["query_prefix"]))}
 

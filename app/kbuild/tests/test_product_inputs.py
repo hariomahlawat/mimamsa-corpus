@@ -31,17 +31,19 @@ def folder(tmp_path, change=None):
          "profile": {"format": pi.PROFILE_FORMAT, "id": "syn", "requires_set": ["Mimamsa:Quotation:PolicyFile", "Mimamsa:Research:Agent:Meaning:VectorsFile"],
                      "settings": {"ClauseCap": 10}},
          "vectors": verification.write_mimvec(2, [(bytes([i]) * 16, struct.pack("<2f", i, 1)) for i in (3, 1, 2)]),
+         "batches": {"format": pi.BATCHES_FORMAT, "model_sha256": E5, "max_tokens": 256, "batches": [[(bytes([i]) * 16).hex() for i in g] for g in ((2, 3), (1,))], "others": {}},
          "plan": {"record_kind": pi.RECORD_KIND, "format": pi.FORMAT, "owner_decision": "synthetic fixture"},
          "register_pin": {"entries": 1, "not_applied": {"QUOTE_PERMISSION_CONFLICT": 1}}, "meaning_pin": {"model_sha256": E5, "tokenizer_sha256": "b" * 64, "max_tokens": 256, "pooling": "cls", "passage_prefix": "", "query_prefix": ""}, "omit": []}
     p["profile"]["tables"] = {n.split(".")[0]: {"file": n, "sha256": sha(b)} for n, b in p["tables"].items()}
     if change:
         change(p)
-    files = {"register.json": json.dumps(p["register"]).encode(), "wp.json": json.dumps(p["profile"]).encode(), "meaning-x.mvs": p["vectors"], **p["tables"]}
+    files = {"register.json": json.dumps(p["register"]).encode(), "wp.json": json.dumps(p["profile"]).encode(), "meaning-x.mvs": p["vectors"], "groups.json": json.dumps(p["batches"]).encode(), **p["tables"]}
     for n, b in files.items():
         (d / n).write_bytes(b)
     pins = {k: {"file": f, "sha256": sha(files[f])} for k, f in (("register", "register.json"), ("profile", "wp.json"), ("meaning", "meaning-x.mvs"))}
     pins["register"].update(p["register_pin"])
-    pins["meaning"].update(p["meaning_pin"])
+    pins["meaning"].update({"batches": "groups.json", "batches_sha256": sha(files["groups.json"]), **p["meaning_pin"]})
+    pins["meaning"] = {k: v for k, v in pins["meaning"].items() if k not in p["omit"]}
     plan = json.dumps({**p["plan"], **{k: v for k, v in pins.items() if k not in p["omit"]}}).encode()
     (d / pi.PLAN).write_bytes(plan)
     spec = load_spec()
@@ -69,6 +71,7 @@ def test_the_signed_release_carries_the_product(product_build):
     assert comps["QUOTATION_REGISTER"]["not_applied"] == {"QUOTE_PERMISSION_CONFLICT": 1} and comps["QUOTATION_REGISTER"]["result_count"] == 1
     pack = comps["PROVISION_MEANING_PACK"]
     assert pack["result_count"] == 3 and pack["source_digest"] == verification.vector_pack_source_digest(E5, 256, [bytes([i]) * 16 for i in (1, 2, 3)])
+    assert {Path(f["path"]).name for f in pack["files"]} == {"meaning.mvs", "params.json", "batches.json"}   # signed with the vectors
     params = json.loads((bundle / pi.MEANING_DIR / "params.json").read_text("utf-8"))
     assert (params["format"], params["pooling"], params["passage_prefix"], params["dim"]) == (verification.MEANING_PARAMS_FORMAT, "cls", "", 2)   # as made, never a default
     listed = {f["path"] for f in json.loads((bundle / "RELEASE.json").read_text("utf-8"))["files"]}
@@ -88,7 +91,7 @@ def test_a_site_receives_the_register_and_profile_with_the_generation(product_bu
     assert res.activated, res.refused_reasons
     gdir = site / "generations" / res.release_id
     want = {pi.REGISTER_PATH: "register.json", "research-profile/profile.json": "wp.json", "research-profile/facts.json": "facts.json",
-            "research-profile/remedies.json": "remedies.json", f"{pi.MEANING_DIR}/meaning.mvs": "meaning-x.mvs"}
+            "research-profile/remedies.json": "remedies.json", f"{pi.MEANING_DIR}/meaning.mvs": "meaning-x.mvs", f"{pi.MEANING_DIR}/batches.json": "groups.json"}
     assert {r: sha((gdir / r).read_bytes()) for r in want} == {r: sha((product_build["dir"] / f).read_bytes()) for r, f in want.items()}
     known = json.loads((gdir / "generation.json").read_text("utf-8"))["c16"]["knowledge_release"]
     assert set(known["product"]) == {r for r in want if not r.startswith("accelerators/")}
@@ -128,6 +131,18 @@ def _omit(*names):
     (lambda p: p["meaning_pin"].update(model_sha256="1" * 64), "EMBEDDER"),
     (lambda p: p["meaning_pin"].update(max_tokens=True), "max_tokens"),
     (lambda p: p["meaning_pin"].update(pooling="last"), "pooling"),
+    (_omit("batches", "batches_sha256"), "come with the record of the groups"),   # the first trial library went out without it
+    (_omit("batches_sha256"), "missing or unknown fields"),
+    (lambda p: p["meaning_pin"].update(batches_sha256="0" * 64), "does not hash"),
+    (lambda p: p["batches"].update(format="other/1"), "is not mimamsa-embedding-batches"),
+    (lambda p: p["batches"].update(max_tokens=128), "another model or length"),
+    (lambda p: p["batches"]["batches"].pop(), "in no group"),
+    (lambda p: p["batches"]["batches"].append(["01" * 16]), "another group"),
+    (lambda p: p["batches"]["batches"].append(["09" * 16]), "unknown text"),
+    (lambda p: p["batches"]["batches"].append([]), "empty"),
+    (lambda p: p["batches"]["others"].update({"09" * 16: {"doc": "d", "why": "w", "text": "t"}}), "listed under"),
+    (lambda p: p["batches"]["others"].update({sha(f"{E5}|256|t".encode())[:32]: {"doc": "d", "why": "", "text": "t"}}), "why it left"),
+    (lambda p: p["batches"]["others"].update({sha(f"{E5}|256|t".encode())[:32]: {"doc": "d", "why": "w", "text": "t"}}), "too many"),
     (lambda p: p["meaning_pin"].pop("passage_prefix"), "missing or unknown fields"),
     (lambda p: p["meaning_pin"].update(tokenizer_sha256=None), "tokenizer"),
 ])
