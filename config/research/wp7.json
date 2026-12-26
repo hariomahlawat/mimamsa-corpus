@@ -14,7 +14,7 @@
     "ClauseCap": 10, "MeaningAdmissible": 1, "Applicability": 5,
     "ServiceDemote": 1, "ServiceNamed": 1, "ServiceNote": 1,
     "Agree": 1, "Further": 1, "LaneAppend": 1, "LaneStart": 3,
-    "NextPage": 1, "OwnProvision": 1, "Opening": 1
+    "NextPage": 1, "OwnProvision": 1, "Opening": 1, "JudgmentsApart": 1
   },
   "tables": {
     "RemedyTable": { "file": "remedy_table_links.json", "sha256": "a07aeaf8166847e65513b776bb320bfab2f8beab24e97186fbbc220b11c4aa92" },
