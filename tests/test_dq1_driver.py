@@ -52,7 +52,20 @@ def functions(*names):
     ("$false", "NOT_RUN", "FAIL", "NOT QUALIFIED"),
 ])
 def test_a_package_with_sheets_qualifies_only_with_phase_k(sheets, k, other, expected):
-    p = ps(functions("Overall") + f"Overall @{{K=@{{state='{k}'}}; R=@{{state='{other}'}}}} @('K','R') {sheets}")
+    p = ps(functions("Overall") + f"Overall @{{K=@{{state='{k}'}}; Q=@{{state='PASS'}}; R=@{{state='{other}'}}}} @('K','Q','R') {sheets}")
+    assert p.stdout.strip() == expected, p.stdout + p.stderr
+
+
+@pytest.mark.parametrize("sheets, q, y, expected", [
+    ("$true", "PASS", None, "QUALIFIED"),
+    ("$true", "NOT_RUN", None, "NOT QUALIFIED"),        # an R1.1 package tried without the recorded answers
+    ("$true", "PASS", "PASS", "QUALIFIED"),
+    ("$true", "PASS", "NOT_RUN", "NOT QUALIFIED"),
+    ("$false", "NOT_RUN", None, "QUALIFIED"),           # RC-3 has none
+])
+def test_a_package_with_sheets_qualifies_only_with_the_same_answers(sheets, q, y, expected):
+    after = f"; Y=@{{state='{y}'}}" if y else ""
+    p = ps(functions("Overall") + f"Overall @{{K=@{{state='PASS'}}; Q=@{{state='{q}'}}{after}}} @('K','Q'{',' + chr(39) + 'Y' + chr(39) if y else ''}) {sheets}")
     assert p.stdout.strip() == expected, p.stdout + p.stderr
 
 
@@ -72,13 +85,14 @@ def test_only_the_exact_reason_counts_as_the_expected_refusal():
 
 
 class Product(http.server.BaseHTTPRequestHandler):
-    seen, asks, finds = [], True, True
+    seen, asks, finds, reply, library, questions = [], True, True, {"evidence": []}, "lib-1", []
 
     def answer(self, body, cookie=False):
         type(self).seen.append((self.command, self.path.split("?")[0], self.headers.get("X-CSRF-Token"), self.headers.get("Cookie")))
-        b = json.dumps(body).encode()
+        b = json.dumps(body, ensure_ascii=False).encode()
         self.send_response(200)
-        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Type", "application/json")      # no charset: Windows PowerShell 5.1 would then read Latin-1
+        self.send_header("X-Mimamsa-Generation", self.library)
         if cookie:
             self.send_header("Set-Cookie", "s=1; Path=/")
         self.send_header("Content-Length", str(len(b)))
@@ -86,9 +100,9 @@ class Product(http.server.BaseHTTPRequestHandler):
         self.wfile.write(b)
 
     def do_POST(self):
-        self.rfile.read(int(self.headers["Content-Length"]))
+        type(self).questions = self.questions + [json.loads(self.rfile.read(int(self.headers["Content-Length"]))).get("question")]
         login = self.path == "/api/login"
-        self.answer({"csrf": "t", "capabilities": {"research_agent": True} if self.asks else {}} if login else {"evidence": []}, login)
+        self.answer({"csrf": "t", "capabilities": {"research_agent": True} if self.asks else {}} if login else self.reply, login)
 
     def do_GET(self):
         self.answer({"passages": [{"link": "/d/doc-1?p=7&a=x"}] if self.finds else []} if "search" in self.path else {"pages": [{"page": 7}]})
@@ -110,3 +124,50 @@ def test_the_watched_minute_is_real_use(asks, finds, said):
     if finds:
         assert [x[:2] for x in handler.seen] == [("POST", "/api/login"), ("GET", "/api/search"), ("GET", "/api/documents/doc-1/text")] + ([("POST", "/api/research/ask")] if asks else [])
         assert all(x[3] == "s=1" for x in handler.seen[1:]) and (not asks or handler.seen[-1][2] == "t")
+
+
+# ---- the same answers on both computers. The words are made up
+def passage(text, page=3, opening=None):
+    return {"doc_id": "doc-1", "copy_sha256": "ab" * 32, "page": page, "start": 5, "end": 25, "text": text, "opening": opening}
+
+
+REPLY = {"question": "Was ist – “leave”?", "evidence": [passage("A “made-up” rule – ₹ 10\nशब्द", opening={"text": "7. Leave –"}), passage("", 4)], "further_provisions": [passage("One more.", 9)],
+         "remedy_links": [{"doc_id": "doc-2", "page": 1, "number": "4"}], "also_close": [], "judgments_apart": ["E2"], "service_note": None, "code_change_note": "a note", "editions_note": ""}
+
+
+def changed(**k):
+    return {**json.loads(json.dumps(REPLY)), **k}
+
+
+@pytest.mark.parametrize("shell", [x for x in ("powershell", "pwsh") if shutil.which(x)])
+@pytest.mark.parametrize("reply, library, said, lines", [
+    (REPLY, "lib-1", "", 0),
+    (changed(evidence=[passage("A 'made-up' rule – ₹ 10\nशब्द", opening={"text": "7. Leave –"}), passage("", 4)]), "lib-1", "1 of 1 answers differ: q1", 1),       # one character
+    (changed(evidence=REPLY["evidence"][::-1]), "lib-1", "1 of 1 answers differ: q1", 2),                                                                       # another order
+    (changed(evidence=REPLY["evidence"][:1]), "lib-1", "1 of 1 answers differ: q1", 5),                                                                         # one passage fewer: all later lines move
+    (changed(code_change_note="another"), "lib-1", "1 of 1 answers differ: q1", 1),
+    (REPLY, "lib-2", "answered by the library 'lib-2', recorded from 'lib-1'", 0),
+])
+def test_the_installed_product_must_show_the_same_places_and_words(tmp_path, shell, reply, library, said, lines):
+    (tmp_path / "q.json").write_text(json.dumps({"q1": REPLY["question"]}), encoding="utf-8")
+    (tmp_path / "q1.json").write_text(json.dumps(REPLY), encoding="utf-8")
+    subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "lib-1", "--out", str(tmp_path / "answers.json")], check=True, capture_output=True)
+    handler = type("P", (Product,), {"seen": [], "questions": [], "reply": reply, "library": library})
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as srv:
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        code = functions("Shown-Places", "Compare-Answers") + (f"$s = ConvertTo-SecureString 'made-up' -AsPlainText -Force; Compare-Answers 'http://127.0.0.1:{srv.server_address[1]}' 'someone' $s "
+                                                             f"'{tmp_path / 'answers.json'}' '{tmp_path / 'out.json'}'")
+        p = subprocess.run([shutil.which(shell), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", code], capture_output=True, text=True, timeout=120)
+        srv.shutdown()
+    assert p.stdout.strip() == said, p.stdout + p.stderr
+    assert handler.questions[-1] == REPLY["question"]                       # it arrived as it was recorded
+    out = json.loads((tmp_path / "out.json").read_text(encoding="utf-8-sig"))
+    assert out["asked"] == 1 and len(out["answers"][0]["differences"]) == lines
+    assert "made-up" not in (tmp_path / "out.json").read_text(encoding="utf-8-sig") + json.dumps(json.loads((tmp_path / "answers.json").read_text(encoding="utf-8"))["answers"][0]["places"])
+
+
+def test_the_recorder_refuses_a_reply_to_another_question(tmp_path):
+    (tmp_path / "q.json").write_text(json.dumps({"q1": "another"}), encoding="utf-8")
+    (tmp_path / "q1.json").write_text(json.dumps(REPLY), encoding="utf-8")
+    p = subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "x", "--out", str(tmp_path / "a.json")], capture_output=True, text=True)
+    assert p.returncode and "another question" in p.stderr and not (tmp_path / "a.json").exists()
