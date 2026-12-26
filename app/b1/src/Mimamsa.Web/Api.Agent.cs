@@ -51,7 +51,7 @@ public sealed class ResearchAgentHost : IDisposable
         SynthesisEnabled = string.Equals(conf(SynthesisKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
         NoticesEnabled = string.Equals(conf(NoticesKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
         Experiment = AgentExperiment.From(conf, string.Equals(conf("Mimamsa:Activation:Enabled")?.Trim(), "true", StringComparison.OrdinalIgnoreCase));
-        ModelPath = conf(ModelPathKey) is { Length: > 0 } mp ? mp : null;
+        ModelPath = conf(ModelPathKey) is { Length: > 0 } mp && string.IsNullOrEmpty(conf(ResearchProfile.FileKey)) ? mp : null;   // a profile: see ModelFor
         // the limits can be lowered in test mode only, to test what happens when they are reached
         int Limit(string key, int d) => string.Equals(conf("Mimamsa:Test:Enabled")?.Trim(), "true", StringComparison.OrdinalIgnoreCase) && int.TryParse(conf(key), out var n) ? n : d;
         Registry = new(Limit("Mimamsa:Test:PacksHeld", 10_000), Limit("Mimamsa:Test:PacksPerUser", 200));
@@ -67,6 +67,9 @@ public sealed class ResearchAgentHost : IDisposable
     public static bool SwitchOn(Func<string, string?> conf) => string.Equals(conf(EnabledKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
 
     public ILocalModel? Model => _model.Value;
+    /// A research profile was evaluated with searches planned by rules. A language model would add searches nobody evaluated, so with a
+    /// profile, the served release's or one started by name, none is used or even loaded, whatever the site's settings say.
+    public ILocalModel? ModelFor(ReleaseProduct product) => product.Research is null ? Model : null;
 
     public async Task<T?> RunExclusive<T>(Func<T> f, TimeSpan wait, CancellationToken ct) where T : class
     {
@@ -99,6 +102,11 @@ sealed class ServedEvidenceSource(AppServices s, HttpContext ctx) : IClaimEviden
 
 public static partial class Api
 {
+    /// PD-JB-01, evaluation only: the court passages the page shows in a closed block below the law. None without the option, and
+    /// none when the question names a held judgment: that judgment then stands in the open list.
+    public static List<string>? CourtPassagesApart(AgentExperiment e, Func<bool> namesCase, IEnumerable<(string Ref, bool Court)> shown)
+        => e.JudgmentsApart == 1 && shown.Where(x => x.Court).Select(x => x.Ref).ToList() is { Count: > 0 } apart && !namesCase() ? apart : null;
+
     // PREREG_A (dev only): the scope table and rank terms are loaded once per process
     static Mimamsa.Core.Search.Applicability? _applicability;
     static readonly object _applicabilityLock = new();
@@ -298,7 +306,7 @@ public static partial class Api
         app.MapGet("/api/research/agent/status", async (HttpContext ctx, AppServices s) =>
         {
             if (await User(ctx, s) is null) return Json(new { error = "auth" }, 401);
-            return Json(new { enabled = true, model = host.ModelState, model_path_configured = host.ModelPath is not null,
+            return Json(new { enabled = true, model = s.Product.Research is null ? host.ModelState : "none (this release was evaluated without one)", model_path_configured = host.ModelPath is not null,
                               synthesis = host.SynthesisEnabled ? "on" : "off", label = ResearchAgent.SynthesisLabel });
         });
 
@@ -460,7 +468,7 @@ public static partial class Api
             };
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
-            var agent = new ResearchAgent((x, k) => Retrieve(x, k), Doc, verifier, host.Model, ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, exp.ReserveJudgments, exp.Pool) with { ClauseCap = exp.ClauseCap, MaxQuestionChars = exp.QuestionMax, QuestionSplitAbove = exp.QuestionSplit,
+            var agent = new ResearchAgent((x, k) => Retrieve(x, k), Doc, verifier, host.ModelFor(s.Product), ResearchAgentHost.OptionsFor(host.SynthesisEnabled, s.Search.AgentHeadingNamed, x => s.Search.NamedByHeading(x) is not null, s.Search.PrintedWordsFor, exp.ReserveJudgments, exp.Pool) with { ClauseCap = exp.ClauseCap, MaxQuestionChars = exp.QuestionMax, QuestionSplitAbove = exp.QuestionSplit,
                 ClauseStatutes = exp.ClauseCap == 0 && exp.ClauseFusion == 0 ? null : c => Retrieve(c, 8, c).Where(p => Doc(p.DocId)?.DocType is "act" or "rules" or "regulations").ToList(),
                 NamedJudgment = x =>
                 {
@@ -757,8 +765,8 @@ public static partial class Api
                 synthesis = synthesis.Select(x => new { text = x.Text, cites = x.Cites }), synthesis_dropped = ans.SynthesisDropped,
                 evidence = evidence.Select(EvidenceJson),
                 // the page shows these in a block of their own below the law; absent when the question names a decision
-                judgments_apart = s.Search.NamesCase(ans.Question) ? null : evidence.Where(e => e.Role != EvidenceRole.CONTRARY
-                    && s.Generation.Documents.GetValueOrDefault(e.DocId)?.IsCaseLaw == true).Select(e => e.Ref).ToList() is { Count: > 0 } apart ? apart : null,
+                judgments_apart = CourtPassagesApart(exp, () => s.Search.NamesCase(ans.Question), evidence.Select(e => (e.Ref,
+                    e.Role != EvidenceRole.CONTRARY && s.Generation.Documents.GetValueOrDefault(e.DocId)?.IsCaseLaw == true))),
                 clarification = ClarificationOf(exp) is not { } clar || further is not { Count: > 0 } || abstained ? null
                     : clar.For(evidence.SelectMany(e => UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase), further.Select(e => (e.Ref, (IReadOnlyList<string>)(UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []))).ToList()) is not { } offer ? null
                     : new { id = offer.Id, question = offer.Question, choices = offer.Choices.Select(c => new { value = c.Value, label = c.Label }), placements = offer.Placements.ToDictionary(x => x.Key, x => new { promote = x.Value.Promote, withhold = x.Value.Withhold }) },

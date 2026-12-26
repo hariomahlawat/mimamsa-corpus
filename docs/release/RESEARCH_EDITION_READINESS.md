@@ -32,6 +32,13 @@
    **Update, 25 December:** the signed installation sheet is merged (PR 207); the stated kind of site is built and accepted by the
    independent reviewer, and merged (PR 208). Setup still refuses until the owner releases the step.
 
+6. **Setup could not install the evaluated product** (found 25 December). It copied neither the search model nor the Manual, and set none of
+   the settings that the evaluated search profile requires, so a site would have refused a release that carries the profile.
+   Built and covered by tests with stand-in files; no real installation has been run. The Manual is private and stays out of the bundle:
+   it is handed over as a separate folder. The language model of R1 is not configured with it, because the evaluated product plans its
+   searches without one. On a **production** site the search model that Setup now configures still stops the start (`RefuseUnsigned`)
+   until the owner authorises a key that may sign a model (blocker 4). How the Manual reaches a pilot site is for the owner (table below).
+
 ## Register
 
 | Area | State | Evidence or gap | Needs |
@@ -50,8 +57,8 @@
 | Update and rollback of the library | PARTIAL | Works in CI; RC-3 refuses it by design (register 5.6) | **2nd machine** |
 | Corpus integrity | DONE for RC-3 | Signed inventory, 5,138 documents verified on import; to repeat for the pilot library | |
 | Corrected texts in a governed library | OPEN | Blocker 2 | Owner, Codex |
-| Corrected document details | OPEN | The 28 corrections to titles, dates and types that the owner approved on 17 December are in the library of r5 for the first time; Part I of the Pension Regulations is now filed as regulations there. **Open:** Part I's older admission record still refuses quotation and needs a new version in the next library; and the production library, which does not have the 28 corrections yet | |
-| Quotation register and research profile bound to a release | PARTIAL | Built and merged (PR 195); no package carries them yet | Codex |
+| Corrected document details | OPEN | The 28 corrections to titles, dates and types that the owner approved on 17 December are in the library of r5 for the first time; Part I of the Pension Regulations is now filed as regulations there. **Open:** Part I's older identity record still refuses quotation and needs a new version in the next library; and the production library, which does not have the 28 corrections yet | |
+| Quotation register and research profile bound to a release | PARTIAL | Built and merged (PR 195); no package carries them yet. Setup gives the site what they need (blocker 6) | Codex |
 | Search by meaning on a signed site | PARTIAL | Blocker 3: the exact check is merged (PR 211). A build is refused when its search data does not cover its library, and the reader is told when search by meaning is off (PR 222) | **2nd machine**, Owner (model key) |
 | Passages that stop before their limits | PARTIAL | Blocker 4 | |
 | A regulation opens on its own page | DONE for development | Both parts of the Pension Regulations (196 and 105) and the Private Property Rules 1953 (34), with their appendices (PR 220, PR 223). The new pieces are not used in search by meaning: tried once, a needed provision was lost | |
@@ -130,6 +137,7 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | Quotation by default replaces decision B8 for copies without a demonstrated defect (PD-QP-01) | 7 | open |
 | Next step for the old and new criminal codes (PD-CL-03): try finding them from facts and dates once more, or not. The comparison table the reviewer wanted repaired first is repaired (PR 221). A new try needs new questions | usefulness, not a gate | open |
 | May the 17 pension letters be quoted? After Astra's result | 7 | open |
+| How the private Manual reaches a pilot site. Recommended: as a separate folder handed over in person by the owner, never in the bundle or by network; Setup checks it against its own list of hashes | 10, 13 | open |
 | Lifting the signing hold | 13 | on hold |
 
 ### Is 26 January realistic?

@@ -7,7 +7,7 @@ the host has no default gateway, runs elevated, and -ConfirmIsolatedHost is give
 
   powershell -ExecutionPolicy Bypass -File Invoke-DQ1.ps1 -Bundle <bundle folder> -ExclusionMedia <media folder>
       -Evidence <empty folder on removable media> -ConfirmIsolatedHost [-IncludeRestore] [-AcceptDevelopmentBuild]
-      [-InstallSheet <the sheet, typed from paper, outside the media>]
+      [-InstallSheet <the sheet, typed from paper, outside the media>] [-ManualStore <folder of the Manual, handed over apart from the bundle>]
 
 Phases (each recorded PASS / FAIL / BLOCKED / EXPECTED_REFUSAL / NOT_RUN in DQ1_RESULT.json; a FAIL stops dependent phases):
   H  host facts and guard            OS build, CPU, RAM, disks, .NET/ASP.NET Core runtimes, VC++ v14 x64 runtime
@@ -38,6 +38,7 @@ param(
     [Parameter(Mandatory)] [string] $Evidence,
     [string] $ExclusionMedia = '',
     [string] $InstallSheet = '',
+    [string] $ManualStore = '',
     [string] $InstallRoot = (Join-Path $env:ProgramFiles 'Mimamsa'),
     [string] $DataRoot = (Join-Path $env:SystemDrive 'MimamsaData'),
     [int] $Port = 8080,
@@ -61,6 +62,7 @@ if ($gw.Count -gt 0) { throw "refused: this host has a default route ($($gw.Coun
 if (-not (Test-Path $setup)) { throw "not a bundle folder: $Bundle" }
 if ((Test-Path $Evidence) -and @(Get-ChildItem -Force $Evidence).Count -gt 0) { throw "the evidence folder must be empty: $Evidence" }
 if ($InstallSheet) { $InstallSheet = (Resolve-Path -LiteralPath $InstallSheet).ProviderPath }
+if ($ManualStore) { $ManualStore = (Resolve-Path -LiteralPath $ManualStore).ProviderPath }
 New-Item -ItemType Directory -Force $Evidence | Out-Null
 $Evidence = (Resolve-Path -LiteralPath $Evidence).ProviderPath.TrimEnd('\')   # absolute: SHA256SUMS names are relative to it
 Start-Transcript -Path (Join-Path $Evidence 'transcript.txt') | Out-Null
@@ -157,6 +159,7 @@ Phase 'K' 'installation sheet' @('P') {
     Record 'K' 'installation sheet' $(if ($left -or "$said" -match 'NOT refused') { 'FAIL' } else { 'PASS' }) (($said -join '; ') + $(if ($left) { '; something was installed' } else { '; nothing was installed' }))
 }
 $sheetArgs = if ($InstallSheet) { @('-InstallSheet', $InstallSheet, '-ExclusionMedia', $ExclusionMedia) } else { @() }
+if ($ManualStore) { $sheetArgs += @('-ManualStore', $ManualStore) }   # every new installation needs it: the data root is deleted before phase X
 Phase 'I' 'install' @('K') {
     $r = Setup 'Install' $sheetArgs
     Record 'I' 'install' $(if ($r.Code -eq 0 -and (Get-Service MimamsaWeb -ErrorAction SilentlyContinue)) { 'PASS' } else { 'FAIL' }) "exit $($r.Code)"

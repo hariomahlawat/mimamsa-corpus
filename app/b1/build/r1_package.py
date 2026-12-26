@@ -10,7 +10,7 @@ Contents (every file is listed in SHA256SUMS; `verify` recomputes them and refus
   bin/web, bin/activation        dotnet publish (win-x64, framework-dependent) of Mimamsa.Web and Mimamsa.Activation,
                                  with the PDF.js 6.5.438 bundle vendored into bin/web/wwwroot/vendor/pdfjs (checked
                                  against its own SHA256SUMS: without it the browser app cannot start)
-  meaning/bge-m3/, meaning/*.mvs  (R1.1, optional, --meaning-model with --meaning-vectors) the search-by-meaning model, each file
+  meaning/bge-m3/, meaning/MODEL.json, meaning/*.mvs  (R1.1, optional, --meaning-model) the search-by-meaning model, each file
                                  checked against the committed pin app/b1/hybrid/manifests/bge-m3.json, and the provision
                                  vectors prepared on a build machine with `Mimamsa.Web --build-meaning`, pinned by SHA-256. The
                                  vectors belong to one corpus generation: a new corpus needs a new vector file (the app refuses
@@ -49,21 +49,21 @@ MODEL_SUMS = "MODEL_SHA256SUMS"
 MEANING_PIN = REPO / "app" / "b1" / "hybrid" / "manifests" / "bge-m3.json"
 
 
-def meaning_inputs(a) -> tuple[Path, Path, Path, dict] | None:
-    """--meaning-model, --meaning-license, --meaning-vectors and --meaning-vectors-sha256 are given together or not at all."""
-    given = [a.meaning_model, a.meaning_license, a.meaning_vectors, a.meaning_vectors_sha256]
-    if not any(given):
+def meaning_inputs(a) -> tuple[Path, Path, Path | None, dict] | None:
+    """The model with its licence; the vectors with their hash too, unless each knowledge release carries its own (contract 2.2)."""
+    model_given, vectors_given = [a.meaning_model, a.meaning_license], [a.meaning_vectors, a.meaning_vectors_sha256]
+    if not any(model_given + vectors_given):
         return None
-    if not all(given):
-        raise SystemExit("--meaning-model, --meaning-license, --meaning-vectors and --meaning-vectors-sha256 are given together")
+    if not all(model_given) or any(vectors_given) != all(vectors_given):
+        raise SystemExit("--meaning-model and --meaning-license are given together; --meaning-vectors and --meaning-vectors-sha256 too, and only with the model")
     pin = json.loads(MEANING_PIN.read_text(encoding="utf-8"))
-    model, lic, vec = Path(a.meaning_model).resolve(), Path(a.meaning_license).resolve(), Path(a.meaning_vectors).resolve()
+    model, lic, vec = Path(a.meaning_model).resolve(), Path(a.meaning_license).resolve(), Path(a.meaning_vectors).resolve() if a.meaning_vectors else None
     for rel, f in pin["files"].items():
         if not (model / rel).is_file() or sha256(model / rel) != f["sha256"]:
             raise SystemExit(f"--meaning-model: {rel} is missing or does not match {MEANING_PIN.name}")
     if not lic.is_file():
         raise SystemExit("--meaning-license is not a file")
-    if not vec.is_file() or sha256(vec) != a.meaning_vectors_sha256.lower():
+    if vec and (not vec.is_file() or sha256(vec) != a.meaning_vectors_sha256.lower()):
         raise SystemExit("--meaning-vectors is missing or does not match --meaning-vectors-sha256")
     return model, lic, vec, pin
 DOCS = ["docs/ops/r1/R1_OPERATOR_RUNBOOK.md", "docs/ops/r1/R1_RELEASE_NOTES_DRAFT.md"]
@@ -171,15 +171,18 @@ def build(a) -> int:
         (pkg / "meaning" / "NOTICE").write_text(
             f"The search-by-meaning model is BAAI bge-m3 in the int8 ONNX conversion {pin['repo']} at revision {pin['revision']},\n"
             f"licensed {pin['license'].upper()} (see LICENSE). It is used unmodified, to match questions to provisions; it writes no text.\n", encoding="utf-8")
-        shutil.copy2(mvec, pkg / "meaning" / mvec.name)
-        if sha256(pkg / "meaning" / mvec.name) != a.meaning_vectors_sha256.lower():
-            raise SystemExit("the copied vector file does not match --meaning-vectors-sha256")
-        meaning_conf = {"Improved": True, "Meaning": {
-            "ModelDir": "<APP>\\meaning\\bge-m3", "ModelSha256": pin["files"]["onnx/model_int8.onnx"]["sha256"],
-            "TokenizerSha256": pin["files"]["sentencepiece.bpe.model"]["sha256"],
-            "VectorsFile": f"<APP>\\meaning\\{mvec.name}", "VectorsSha256": a.meaning_vectors_sha256.lower()}}
+        pins = {"model_sha256": pin["files"]["onnx/model_int8.onnx"]["sha256"], "tokenizer_sha256": pin["files"]["sentencepiece.bpe.model"]["sha256"]}
+        # what Setup configures an installed site from
+        (pkg / "meaning" / "MODEL.json").write_text(json.dumps({"folder": "bge-m3", **pins}, indent=1), encoding="utf-8")
+        meaning_conf = {"Improved": True, "Meaning": {"ModelDir": "<APP>\\meaning\\bge-m3", "ModelSha256": pins["model_sha256"], "TokenizerSha256": pins["tokenizer_sha256"]}}
+        if mvec:
+            shutil.copy2(mvec, pkg / "meaning" / mvec.name)
+            if sha256(pkg / "meaning" / mvec.name) != a.meaning_vectors_sha256.lower():
+                raise SystemExit("the copied vector file does not match --meaning-vectors-sha256")
+            meaning_conf["Meaning"].update(VectorsFile=f"<APP>\\meaning\\{mvec.name}", VectorsSha256=a.meaning_vectors_sha256.lower())
         meaning_manifest = {"model": {"repo": pin["repo"], "revision": pin["revision"], "license": pin["license"], "files": len(pin["files"])},
-                            "vectors": {"file": mvec.name, "sha256": a.meaning_vectors_sha256.lower(), "corpus_generation": a.meaning_generation}}
+                            "vectors": {"file": mvec.name, "sha256": a.meaning_vectors_sha256.lower(), "corpus_generation": a.meaning_generation} if mvec
+                            else "with each knowledge release (contract 2.2)"}
 
     log("installer, configuration example and documents")
     shutil.copytree(REPO / "app" / "installer" / "windows", pkg / "installer")

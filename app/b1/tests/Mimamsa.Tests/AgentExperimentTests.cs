@@ -44,4 +44,18 @@ public class AgentExperimentTests
         // the default values written out explicitly are not an experiment
         Assert.True(AgentExperiment.From(Conf(("LaneDivisor", "3"), ("LaneMin", "2"), ("ReserveJudgments", "2")), activationEnabled: true).IsDefault);
     }
+
+    /// PD-JB-01 covers evaluation builds: a site without the option shows one open list, as before.
+    [Fact]
+    public void Court_passages_stand_apart_only_with_the_option_and_only_when_no_judgment_is_named()
+    {
+        (string, bool)[] shown = [("E1", false), ("E2", true), ("E3", true)];
+        var on = AgentExperiment.From(Conf(("JudgmentsApart", "1")), activationEnabled: false);
+        Assert.Null(Api.CourtPassagesApart(AgentExperiment.From(Conf(), activationEnabled: true), () => false, shown));
+        Assert.Equal(["E2", "E3"], Api.CourtPassagesApart(on, () => false, shown));
+        Assert.Null(Api.CourtPassagesApart(on, () => true, shown));
+        Assert.Null(Api.CourtPassagesApart(on, () => false, shown[..1]));
+        Assert.StartsWith("AGENT_EXPERIMENT_REFUSED",
+            Assert.Throws<InvalidOperationException>(() => AgentExperiment.From(Conf(("JudgmentsApart", "1")), activationEnabled: true)).Message);
+    }
 }

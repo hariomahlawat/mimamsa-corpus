@@ -1,0 +1,31 @@
+{
+ "predecessor": "CG-20261209-streama-c14-ae63b116",
+ "successor": "CG-20261225-streama-c14-5c2b5fe2",
+ "identities": 2383,
+ "changed_records": [
+  "ca01-cda-army-pension-part-i"
+ ],
+ "changed_fields": [
+  "provenance.processing_history",
+  "representation.completeness",
+  "representation.completeness_basis",
+  "representation.content_scope",
+  "research_eligibility.basis.0",
+  "research_eligibility.quoting_permitted",
+  "research_eligibility.state",
+  "text_derivatives.0.quoting_permitted",
+  "text_derivatives.0.text_reliability"
+ ],
+ "admissions": 3748,
+ "receipts": 10141,
+ "text_files": 4840,
+ "refused_only_for_completeness": [
+  763,
+  762
+ ],
+ "quotable_by_identity": [
+  0,
+  1
+ ],
+ "problems": []
+}
