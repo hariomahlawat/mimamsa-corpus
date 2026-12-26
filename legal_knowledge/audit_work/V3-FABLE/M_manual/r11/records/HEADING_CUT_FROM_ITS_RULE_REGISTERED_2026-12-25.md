@@ -118,3 +118,10 @@ Own build of 2b047c1f, r7's library, profile, search data and register (8ccc3681
 Asked for, as a change of its own after PR 237: "no gap" across a page only when nothing but a page number stands between the top of the page and the quotation; otherwise show the text between if short enough, else mark the gap. Marks for it: (g1) no answer in these 279 shows an opening on the page before with text left out and no mark; (g2) no other answer changes.
 
 **Reviewer's judgement:** the repair is worth taking. The owner decides on a8 and on the loss of rule 7 (PD-HD-01). PR 237 stays unmerged until then.
+
+## Trial library mkr3d-exp18h-p1: documents held back, checked by the reviewer (26 December 2026)
+Read from the finished bundle and the build's own verdicts; the import was still running.
+- 5,242 documents in the bundle, 5,168 served, the same number as in r7. The 74 others are High Court judgments; the same 74 are held back in r7's library. The 49 whose authorisations were cut from the register are all among them, and none is served. This closes the point left open above.
+- **The reason is not that their relevance is undecided.** The first decision said so, but a later one, in force for all 74, admits them as relevant. They are held back by the image check: the proof that text and page images belong together cannot be given for pictures drawn directly in the page (51 judgments) or with a soft mask (23, owner's decision B2 of 10 December 2026).
+- So 74 judgments found relevant are in the package and no user can find them. That is a safe state and no fault of this build. Whether the proof can be given for them in another way is a question for later; the rule is not to be loosened for it.
+- Not checked: search data in the running program (after the import).
