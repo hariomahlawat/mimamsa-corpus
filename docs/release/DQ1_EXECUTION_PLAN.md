@@ -64,7 +64,7 @@ For an R1.1 package add `-InstallSheet C:\sheet.txt`, typed from the owner's pap
 If the release was evaluated with the Manual, add `-ManualStore <folder>`: it is handed over apart from the bundle, and without it phase L ends with `MANUAL_STORE_NEEDED`. Do not copy it into the evidence.
 
 Also for an R1.1 package: `-Answers <file>`, made on the build computer with `tools/release/dq1/record_answers.py` from the answers of the
-**package's own program and library**. It holds the questions and the places shown, not the words. It travels with the package, not in the repository.
+**package's own program and library**. It holds the questions, hashes and the places shown, not the words. A package with another program or library needs a new file. It travels with the package, not in the repository.
 A different processor can give the search by meaning slightly different numbers. If phase Q then differs, that is a result to examine, not to excuse.
 
 CreateAdmin asks for a user name and a hidden password. Use throwaway values.
@@ -85,7 +85,7 @@ The run takes about 1–2 hours, mostly the corpus load and the restore.
 | C | First Admin | Account created. |
 | S | Service, health, restart | `/health` returns 200 before and after a service restart. The web working set is recorded. |
 | N | No network use | The script asks for the account of phase C, signs in, and for a minute searches, opens a page and puts a question. All that time the Mimamsa processes and PostgreSQL hold no connection beyond this computer. **Not seen:** a name lookup, which a Windows service makes for the program; and a connection shorter than about a third of a second. |
-| Q | Same answers | With `-Answers`: the installed product is asked the 20 recorded questions and shows the same places with the same words, in the same order, from the same library as on the build computer. Any difference is a FAIL and is listed in `answers-Q.json` (document, page, position and hashes, never the words). Without the file: NOT_RUN, and an R1.1 package is then not qualified. |
+| Q | Same answers | With `-Answers`: the installed product is asked the 20 recorded questions and gives the same answers as on the build computer: the whole reply, with its notices and restriction marks, apart from its id, its times and the reference of its evidence pack, which are new each time. Program files and library must be the recorded ones. Any difference is a FAIL and is listed in `answers-Q.json` (document, page, position and hashes, never the words). Without the file: NOT_RUN, and an R1.1 package is then not qualified. |
 | B | Backup | `Backup` and `VerifyBackup` exit 0. The key is copied to `C:\MimamsaDQ1Key`, never to the evidence. |
 | R | Rollback | RC-3: **EXPECTED_REFUSAL** (`GENERATION_CHANGE_UNAVAILABLE`, register 5.6). A bundle carrying 5.6 must PASS. |
 | X | Restore (`-IncludeRestore`) | Uninstall, data root deleted, Install, `Restore -BackupKey` exits 0, `/health` 200. |

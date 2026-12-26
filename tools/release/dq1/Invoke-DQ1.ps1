@@ -26,8 +26,8 @@ Phases (each recorded PASS / FAIL / BLOCKED / EXPECTED_REFUSAL / NOT_RUN in DQ1_
   S  service start and health        Setup -Step StartService; /health; restart; health again; Status
   N  no network use                  while the script signs in, searches, opens a page and asks a question for a minute, the Mimamsa services
                                      and PostgreSQL hold no connection beyond this computer. Name lookups are not seen: a Windows service makes them
-  Q  same answers                    with -Answers: the installed product is asked the recorded questions and must show the same places with the
-                                     same words, from the same library. Every difference is listed; none is excused. NOT_RUN without the file: an
+  Q  same answers                    with -Answers: the installed product is asked the recorded questions and must give the same answers, notices
+                                     and restrictions included, from the same program and library. Every difference is listed; none is excused. NOT_RUN without the file: an
                                      R1.1 package is then NOT QUALIFIED
   B  backup                          Setup -Step Backup then VerifyBackup; the backup key is copied to C:\MimamsaDQ1Key
                                      (never into the evidence folder); destroy both after DQ-1
@@ -230,6 +230,27 @@ function Use-Product([string]$base, [string]$user, [securestring]$secret, [int]$
     } while ((Get-Date) -lt $until)
     "$($n.pages) pages opened, $(if ($me.capabilities.research_agent) { "$($n.questions) questions answered" } else { 'this package answers no questions' })"
 }
+# the hash of the reply as sent, without what is new each time; the same line as whole() in record_answers.py
+function Whole-Reply([string]$body) {
+    $n = @(); $once = $true
+    foreach ($k in 'response_id', 'timings_ms', 'pack') {
+        $rx = [regex]('"' + $k + '":(?:"[^"]*"|\{[^{}]*\}),?')
+        $c = $rx.Matches($body).Count; $n += "$k $c"; if ($c -ne 1) { $once = $false }
+        $body = $rx.Replace($body, '')
+    }
+    if (-not $once) { return 'whole not comparable: ' + ($n -join ', ') }
+    'whole ' + (-join ([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($body))[0..7] | ForEach-Object { $_.ToString('x2') }))
+}
+# the program files the recorded answers came from must be the installed ones: the product does not report a version
+function Other-Program([string]$file, [string]$root) {
+    $want = ([IO.File]::ReadAllText($file) | ConvertFrom-Json).program
+    $web = @(Get-ChildItem -LiteralPath $root -Recurse -File -Filter 'Mimamsa.Web.dll' -ErrorAction SilentlyContinue)
+    if ($web.Count -ne 1) { return "$($web.Count) installed programs found under $root" }
+    foreach ($f in 'Mimamsa.Web.dll', 'Mimamsa.Core.dll') {
+        $here = Join-Path $web[0].DirectoryName $f
+        if (-not $want.$f -or -not (Test-Path -LiteralPath $here) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $here).Hash -ne $want.$f) { return "the answers were recorded with another program ($f)" }
+    }
+}
 # the places an answer shows, one line each; the same lines as places() in record_answers.py
 function Shown-Places($reply) {
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -250,13 +271,13 @@ function Compare-Answers([string]$base, [string]$user, [securestring]$secret, [s
     $web = New-Object Microsoft.PowerShell.Commands.WebRequestSession
     $post = { param($path, $body, $head)
         $r = Invoke-WebRequest -UseBasicParsing -Method Post -TimeoutSec 300 -Uri "$base$path" -WebSession $web -Headers $head -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes(($body | ConvertTo-Json)))
-        [pscustomobject]@{ Library = "$($r.Headers['X-Mimamsa-Generation'])"; Body = [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) | ConvertFrom-Json } }
-    $me = (& $post '/api/login' @{ username = $user; password = (New-Object Net.NetworkCredential('', $secret)).Password } @{}).Body
+        [pscustomobject]@{ Library = "$($r.Headers['X-Mimamsa-Generation'])"; Text = [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) } }
+    $me = (& $post '/api/login' @{ username = $user; password = (New-Object Net.NetworkCredential('', $secret)).Password } @{}).Text | ConvertFrom-Json
     $rows = @(); $libraries = @{}
     foreach ($a in $want.answers) {
         $r = & $post '/api/research/ask' @{ question = $a.question; nonce = [guid]::NewGuid().ToString('N') } @{ 'X-CSRF-Token' = $me.csrf }
         $libraries[$r.Library] = 1
-        $shown = @(Shown-Places $r.Body); $places = @($a.places); $lines = @()
+        $shown = @(Whole-Reply $r.Text) + @(Shown-Places ($r.Text | ConvertFrom-Json)); $places = @($a.places); $lines = @()
         for ($i = 0; $i -lt [math]::Max($shown.Count, $places.Count); $i++) { if ($shown[$i] -cne $places[$i]) { $lines += [ordered]@{ line = $i + 1; recorded = $places[$i]; here = $shown[$i] } } }
         $rows += [ordered]@{ id = $a.id; equal = -not $lines.Count; differences = $lines }
     }
@@ -268,8 +289,8 @@ function Compare-Answers([string]$base, [string]$user, [securestring]$secret, [s
 function Same-Answers([string]$id, [string]$name) {
     if (-not $Answers) { Record $id $name 'NOT_RUN' 'no -Answers'; return }
     if (-not $script:user) { $script:user = Read-Host 'User name'; $script:secret = Read-Host -AsSecureString 'Password' }
-    $bad = @(Compare-Answers "http://127.0.0.1:$Port" $script:user $script:secret $Answers (Join-Path $Evidence "answers-$id.json"))
-    Record $id $name $(if ($bad.Count) { 'FAIL' } else { 'PASS' }) $(if ($bad.Count) { $bad -join '; ' } else { "$(@((Get-Content -Raw (Join-Path $Evidence "answers-$id.json") | ConvertFrom-Json).answers).Count) answers show the same places and words as on the build computer" })
+    $bad = @(Other-Program $Answers $InstallRoot) + @(Compare-Answers "http://127.0.0.1:$Port" $script:user $script:secret $Answers (Join-Path $Evidence "answers-$id.json"))
+    Record $id $name $(if ($bad.Count) { 'FAIL' } else { 'PASS' }) $(if ($bad.Count) { $bad -join '; ' } else { "$(@((Get-Content -Raw (Join-Path $Evidence "answers-$id.json") | ConvertFrom-Json).answers).Count) answers are the same as on the build computer, notices and restrictions included" })
 }
 Phase 'N' 'no network use' @('C', 'S') {
     # the host has no route, so an attempt shows as a connection that never completes; loopback and listening sockets are the product's own
@@ -333,10 +354,10 @@ Save-SiteLogs 'final'
 Stop-Transcript | Out-Null
 $summary = [ordered]@{ format = 'mimamsa-dq1/1'; bundle = $Bundle; finished_at = (Get-Date).ToUniversalTime().ToString('o')
                        passed = @($order | Where-Object { $results[$_].state -in 'PASS', 'EXPECTED_REFUSAL' }).Count; not_run = @($order | Where-Object { $results[$_].state -eq 'NOT_RUN' }); phases = $order.Count
-                       overall = Overall $results $order $sheets }
+                       overall = Overall $results $order $sheets; restore = $(if ($results.Contains('X')) { $results['X'].state } else { 'not tried' }) }
 $results['summary'] = $summary
 ($results | ConvertTo-Json -Depth 5) | Set-Content -Encoding UTF8 (Join-Path $Evidence 'DQ1_RESULT.json')
 Get-ChildItem -Recurse -File $Evidence | Where-Object Name -ne 'SHA256SUMS' | ForEach-Object {
     "{0}  {1}" -f (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLower(), $_.FullName.Substring($Evidence.Length).TrimStart('\').Replace('\', '/')
 } | Set-Content -Encoding ASCII (Join-Path $Evidence 'SHA256SUMS')
-Write-Host "DQ-1: $($summary.overall) ($($summary.passed)/$($summary.phases)). Evidence: $Evidence" -ForegroundColor $(if ($summary.overall -eq 'QUALIFIED') { 'Green' } else { 'Yellow' })
+Write-Host "DQ-1: $($summary.overall) ($($summary.passed)/$($summary.phases)); restore: $($summary.restore). Evidence: $Evidence" -ForegroundColor $(if ($summary.overall -eq 'QUALIFIED') { 'Green' } else { 'Yellow' })

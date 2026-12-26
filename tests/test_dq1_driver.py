@@ -1,4 +1,5 @@
 """The second-computer trial script. Its phases change a whole computer, so only the parts that do not are run here. The sheet is made up."""
+import hashlib
 import http.server
 import json
 import shutil
@@ -89,7 +90,7 @@ class Product(http.server.BaseHTTPRequestHandler):
 
     def answer(self, body, cookie=False):
         type(self).seen.append((self.command, self.path.split("?")[0], self.headers.get("X-CSRF-Token"), self.headers.get("Cookie")))
-        b = json.dumps(body, ensure_ascii=False).encode()
+        b = body.encode() if isinstance(body, str) else json.dumps(body, ensure_ascii=False).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")      # no charset: Windows PowerShell 5.1 would then read Latin-1
         self.send_header("X-Mimamsa-Generation", self.library)
@@ -127,8 +128,8 @@ def test_the_watched_minute_is_real_use(asks, finds, said):
 
 
 # ---- the same answers on both computers. The words are made up
-def passage(text, page=3, opening=None):
-    return {"doc_id": "doc-1", "copy_sha256": "ab" * 32, "page": page, "start": 5, "end": 25, "text": text, "opening": opening}
+def passage(text, page=3, opening=None, **more):
+    return {"page_notices": ["Copied by hand; compare the page."], "page_restricted": None, **more, "doc_id": "doc-1", "copy_sha256": "ab" * 32, "page": page, "start": 5, "end": 25, "text": text, "opening": opening}
 
 
 REPLY = {"question": "Was ist – “leave”?", "evidence": [passage("A “made-up” rule – ₹ 10\nशब्द", opening={"text": "7. Leave –"}), passage("", 4)], "further_provisions": [passage("One more.", 9)],
@@ -139,23 +140,33 @@ def changed(**k):
     return {**json.loads(json.dumps(REPLY)), **k}
 
 
+def sent(reply, id="r-1", ms=5, pack=True):
+    """As the program sends it: compact, with what is new in each reply."""
+    new = {"response_id": id, **reply, "timings_ms": {"plan": 0, "verify": ms}, **({"pack": {"reference": id, "sha256": id * 9}} if pack else {}), "last": None}
+    return json.dumps(new, ensure_ascii=False, separators=(",", ":"))
+
+
 @pytest.mark.parametrize("shell", [x for x in ("powershell", "pwsh") if shutil.which(x)])
 @pytest.mark.parametrize("reply, library, said, lines", [
     (REPLY, "lib-1", "", 0),
-    (changed(evidence=[passage("A 'made-up' rule – ₹ 10\nशब्द", opening={"text": "7. Leave –"}), passage("", 4)]), "lib-1", "1 of 1 answers differ: q1", 1),       # one character
-    (changed(evidence=REPLY["evidence"][::-1]), "lib-1", "1 of 1 answers differ: q1", 2),                                                                       # another order
-    (changed(evidence=REPLY["evidence"][:1]), "lib-1", "1 of 1 answers differ: q1", 5),                                                                         # one passage fewer: all later lines move
-    (changed(code_change_note="another"), "lib-1", "1 of 1 answers differ: q1", 1),
+    (changed(evidence=[passage("A 'made-up' rule – ₹ 10\nशब्द", opening={"text": "7. Leave –"}), passage("", 4)]), "lib-1", "1 of 1 answers differ: q1", 2),       # one character
+    (changed(evidence=REPLY["evidence"][::-1]), "lib-1", "1 of 1 answers differ: q1", 3),                                                                       # another order
+    (changed(evidence=REPLY["evidence"][:1]), "lib-1", "1 of 1 answers differ: q1", 6),                                                                         # one passage fewer: all later lines move
+    (changed(code_change_note="another"), "lib-1", "1 of 1 answers differ: q1", 2),
+    (changed(evidence=[{**REPLY["evidence"][0], "page_notices": []}, REPLY["evidence"][1]]), "lib-1", "1 of 1 answers differ: q1", 1),       # a lost notice: the places are the same
+    (changed(evidence=[{**REPLY["evidence"][0], "page_restricted": True}, REPLY["evidence"][1]]), "lib-1", "1 of 1 answers differ: q1", 1),
+    ("no pack", "lib-1", "1 of 1 answers differ: q1", 1),
     (REPLY, "lib-2", "answered by the library 'lib-2', recorded from 'lib-1'", 0),
 ])
 def test_the_installed_product_must_show_the_same_places_and_words(tmp_path, shell, reply, library, said, lines):
     (tmp_path / "q.json").write_text(json.dumps({"q1": REPLY["question"]}), encoding="utf-8")
-    (tmp_path / "q1.json").write_text(json.dumps(REPLY), encoding="utf-8")
-    subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "lib-1", "--out", str(tmp_path / "answers.json")], check=True, capture_output=True)
-    handler = type("P", (Product,), {"seen": [], "questions": [], "reply": reply, "library": library})
+    (tmp_path / "q1.json").write_bytes(sent(REPLY).encode())
+    program(tmp_path)
+    subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "lib-1", "--program", str(tmp_path), "--out", str(tmp_path / "answers.json")], check=True, capture_output=True)
+    handler = type("P", (Product,), {"seen": [], "questions": [], "reply": sent(REPLY, "r-2", 9, pack=False) if reply == "no pack" else sent(reply, "r-2", 9), "library": library})
     with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as srv:
         threading.Thread(target=srv.serve_forever, daemon=True).start()
-        code = functions("Shown-Places", "Compare-Answers") + (f"$s = ConvertTo-SecureString 'made-up' -AsPlainText -Force; Compare-Answers 'http://127.0.0.1:{srv.server_address[1]}' 'someone' $s "
+        code = functions("Whole-Reply", "Shown-Places", "Compare-Answers") + (f"$s = ConvertTo-SecureString 'made-up' -AsPlainText -Force; Compare-Answers 'http://127.0.0.1:{srv.server_address[1]}' 'someone' $s "
                                                              f"'{tmp_path / 'answers.json'}' '{tmp_path / 'out.json'}'")
         p = subprocess.run([shutil.which(shell), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", code], capture_output=True, text=True, timeout=120)
         srv.shutdown()
@@ -166,8 +177,28 @@ def test_the_installed_product_must_show_the_same_places_and_words(tmp_path, she
     assert "made-up" not in (tmp_path / "out.json").read_text(encoding="utf-8-sig") + json.dumps(json.loads((tmp_path / "answers.json").read_text(encoding="utf-8"))["answers"][0]["places"])
 
 
-def test_the_recorder_refuses_a_reply_to_another_question(tmp_path):
-    (tmp_path / "q.json").write_text(json.dumps({"q1": "another"}), encoding="utf-8")
-    (tmp_path / "q1.json").write_text(json.dumps(REPLY), encoding="utf-8")
-    p = subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "x", "--out", str(tmp_path / "a.json")], capture_output=True, text=True)
-    assert p.returncode and "another question" in p.stderr and not (tmp_path / "a.json").exists()
+def program(folder, core=b"core"):
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "Mimamsa.Web.dll").write_bytes(b"web")
+    (folder / "Mimamsa.Core.dll").write_bytes(core)
+
+
+def test_the_answers_belong_to_one_program(tmp_path):
+    want = {"program": {"Mimamsa.Web.dll": hashlib.sha256(b"web").hexdigest(), "Mimamsa.Core.dll": hashlib.sha256(b"core").hexdigest()}}
+    (tmp_path / "a.json").write_text(json.dumps(want), encoding="utf-8")
+    (tmp_path / "old.json").write_text("{}", encoding="utf-8")
+    program(tmp_path / "same" / "web")
+    program(tmp_path / "other" / "web", b"another")
+    (tmp_path / "none").mkdir()
+    p = ps(functions("Other-Program") + "; ".join(f"'[' + (Other-Program '{tmp_path / f}' '{tmp_path / d}') + ']'" for f, d in (("a.json", "same"), ("a.json", "other"), ("a.json", "none"), ("old.json", "same"))))
+    got = p.stdout.splitlines()
+    assert got[0] == "[]" and got[1] == "[the answers were recorded with another program (Mimamsa.Core.dll)]" and "0 installed programs" in got[2] and "another program" in got[3], p.stdout + p.stderr
+
+
+@pytest.mark.parametrize("question, pack, said", [("another", True, "another question"), (REPLY["question"], False, "not comparable: response_id 1, timings_ms 1, pack 0")])
+def test_the_recorder_refuses_a_wrong_reply(tmp_path, question, pack, said):
+    (tmp_path / "q.json").write_text(json.dumps({"q1": question}), encoding="utf-8")
+    (tmp_path / "q1.json").write_bytes(sent(REPLY, pack=pack).encode())
+    program(tmp_path)
+    p = subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "x", "--program", str(tmp_path), "--out", str(tmp_path / "a.json")], capture_output=True, text=True)
+    assert p.returncode and said in p.stderr and not (tmp_path / "a.json").exists()
