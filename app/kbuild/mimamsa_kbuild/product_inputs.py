@@ -38,10 +38,9 @@ PREFIX = "product:"   # names of these files in the S1 inventory
 KINDS = ("QUOTATION_REGISTER", "RESEARCH_PROFILE", "PROVISION_MEANING_PACK")
 MEANING_CONTRACT = ("component_contract:PROVISION_MEANING_PACK", "app/contract/fixtures/c16/v2_2/component_contracts/PROVISION_MEANING_PACK.json")
 BATCHES_FORMAT, MAX_BATCH, OTHERS_ONE_IN = "mimamsa-embedding-batches/1", 64, 20   # EmbeddingBatches.cs refuses anything else
-_OPTIONAL = {"meaning": {"batches", "batches_sha256"}}   # the groups the vectors were embedded in: both keys or neither
 _SHA, _NAME = re.compile(r"[0-9a-f]{64}"), re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,99}")
 _KEYS = {"register": {"file", "sha256", "entries", "not_applied"}, "profile": {"file", "sha256"},
-         "meaning": {"file", "sha256", "model_sha256", "tokenizer_sha256", "max_tokens", "pooling", "passage_prefix", "query_prefix"}}
+         "meaning": {"file", "sha256", "model_sha256", "tokenizer_sha256", "max_tokens", "pooling", "passage_prefix", "query_prefix", "batches", "batches_sha256"}}
 
 
 def _bad(msg, stage, code="BUILD_PRODUCT_INPUTS"):
@@ -117,7 +116,10 @@ def load_pinned(spec: dict, folder: Path | None, stage: str = "S0") -> dict | No
         _bad(f"{PLAN} is not {FORMAT}", stage)
     if not (isinstance(plan.get("owner_decision"), str) and plan["owner_decision"].strip()):
         _bad(f"{PLAN} must name the owner decision it rests on", stage)
-    if not parts or any(not isinstance(v, dict) or set(v) not in (_KEYS[k], _KEYS[k] | _OPTIONAL.get(k, set())) for k, v in parts.items()):
+    if isinstance(parts.get("meaning"), dict) and "batches" not in parts["meaning"]:
+        _bad("provision-meaning vectors come with the record of the groups they were embedded in (batches, batches_sha256): without it a site "
+             "embeds each text alone and refuses vectors made in groups; texts embedded alone are recorded as groups of one", stage)
+    if not parts or any(not isinstance(v, dict) or set(v) != _KEYS[k] for k, v in parts.items()):
         _bad(f"{PLAN} names no component, or one with missing or unknown fields", stage)
     files, tables = {}, []
 
@@ -163,11 +165,10 @@ def load_pinned(spec: dict, folder: Path | None, stage: str = "S0") -> dict | No
         if v["pooling"] not in verification.POOLINGS or not all(isinstance(v[k], str) for k in ("passage_prefix", "query_prefix")):
             _bad("provision-meaning vectors need the pooling (mean or cls) and the prefixes they were made with", stage)
         files[f"{MEANING_DIR}/meaning.mvs"] = (v["file"], data)
-        if "batches" in v:
-            groups = _read(folder, v["batches"], v["batches_sha256"], stage)
-            if why := batches_issue(_json(groups, "the record of embedding groups", stage), v["model_sha256"], v["max_tokens"], {k for k, _ in entries}):
-                _bad("the record of embedding groups: " + why, stage)
-            files[f"{MEANING_DIR}/batches.json"] = (v["batches"], groups)
+        groups = _read(folder, v["batches"], v["batches_sha256"], stage)
+        if why := batches_issue(_json(groups, "the record of embedding groups", stage), v["model_sha256"], v["max_tokens"], {k for k, _ in entries}):
+            _bad("the record of embedding groups: " + why, stage)
+        files[f"{MEANING_DIR}/batches.json"] = (v["batches"], groups)
     return {"plan": plan, "plan_bytes": raw, "files": files}
 
 
@@ -241,7 +242,7 @@ def accelerator_files(inp) -> dict[str, bytes]:
     data, v = inp.local(name), json.loads(inp.local(PREFIX + "plan"))["meaning"]
     dim, _, _ = verification.read_mimvec(data)
     groups = f"{MEANING_DIR}/batches.json"
-    return {f"{MEANING_DIR}/meaning.mvs": data, **({groups: inp.local(PREFIX + groups)} if "batches" in v else {}),
+    return {f"{MEANING_DIR}/meaning.mvs": data, groups: inp.local(PREFIX + groups),
             f"{MEANING_DIR}/params.json": json_pretty(verification.meaning_params(
                 v["model_sha256"], v["tokenizer_sha256"], dim, v["max_tokens"], v["pooling"], v["passage_prefix"], v["query_prefix"]))}
 

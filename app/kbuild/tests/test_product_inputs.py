@@ -131,6 +131,7 @@ def _omit(*names):
     (lambda p: p["meaning_pin"].update(model_sha256="1" * 64), "EMBEDDER"),
     (lambda p: p["meaning_pin"].update(max_tokens=True), "max_tokens"),
     (lambda p: p["meaning_pin"].update(pooling="last"), "pooling"),
+    (_omit("batches", "batches_sha256"), "come with the record of the groups"),   # the first trial library went out without it
     (_omit("batches_sha256"), "missing or unknown fields"),
     (lambda p: p["meaning_pin"].update(batches_sha256="0" * 64), "does not hash"),
     (lambda p: p["batches"].update(format="other/1"), "is not mimamsa-embedding-batches"),
@@ -170,8 +171,3 @@ def test_an_older_contract_or_a_delta_is_refused(tmp_path):
     spec["inputs"]["contracts"]["corpus"] = "mimamsa-corpus-contract/2.1"
     spec["release"]["base_mode"] = "DELTA"
     assert [i["code"] for i in stages.spec_support_issues(spec)].count("BUILD_UNSUPPORTED") == 2
-
-
-def test_the_record_of_embedding_groups_is_optional(tmp_path):
-    spec, d = folder(tmp_path, _omit("batches", "batches_sha256"))
-    assert f"{pi.MEANING_DIR}/batches.json" not in pi.load_pinned(spec, d)["files"]

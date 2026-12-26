@@ -1,7 +1,8 @@
 // The provision-meaning vectors of a real library checked by repeating the groups they were embedded in (EmbeddingBatches).
 // Runs only when MIMAMSA_MEANING_GROUPS names a context file; otherwise it does nothing. The listing holds provision texts and may hold
 // private notes: it stays on this machine. Development sample and tolerance: it qualifies the check, not a release.
-//   { "site": …, "notes": …|null, "listing": …|null, "model": …, "model_sha256": …, "pack": …, "batches": …|null, "sample": 20, "result": … }
+//   { "site": …, "notes": …|null, "listing": …|null, "model": …, "model_sha256": …, "pack": …, "batches": …|null, "sample": 20, "seed": …|null, "result": … }
+// "seed": another sample than the one the release's own name gives.
 // With "listing" the texts are written there and nothing else is done (input of tools/meaning/embedding_batches.py).
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -47,7 +48,7 @@ public class MeaningGroupsQualificationTests
             if (S("batches") is { } b) files.Add(Put(ProductComponents.MeaningBatchesPath, File.ReadAllBytes(b)));
             var pack = VectorPackFile.Open(S("pack")!, out var why) ?? throw new InvalidOperationException(why);
             var comp = new JsonObject { ["files"] = files, ["model_sha256"] = model.ModelSha256, ["result_digest"] = pack.ResultDigest(), ["source_digest"] = VectorPackVerifier.SourceDigest(model.ModelSha256, 256, pack.Keys) };
-            var ev = ProductComponents.VerifyMeaning(units, notes, dir, comp, g.GenerationId, model,
+            var ev = ProductComponents.VerifyMeaning(units, notes, dir, comp, S("seed") ?? g.GenerationId, model,
                 B04Sampling.Override(VectorPackVerifier.Spot, (int)ctx["sample"]!, B04Sampling.DevelopmentDefaults[VectorPackVerifier.Spot].Tolerance));
             File.WriteAllText(S("result")!, ev.ToJson(VectorPackVerifier.Required).ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
         }
