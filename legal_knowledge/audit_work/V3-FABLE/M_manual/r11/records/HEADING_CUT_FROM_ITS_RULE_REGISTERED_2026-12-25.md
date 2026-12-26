@@ -87,3 +87,11 @@ Read by the reviewer, not run. Codex was right that a rule shown in part must no
 Read, not run. An earlier passage is read on only when exactly one quoted passage touches the rule, and it is never shortened; a replacement that shows nothing new passes its place on. No open point.
 The engineer's results on dcb9b612 (not the reviewer's): 0 replacements in 156 used questions; the five judgment answers that differed are identical in r7's own program, so they come from PR 232; Sown1 and PQ3 have one main passage more than r7 (a8).
 **For the final run, added before it:** every passage that is in r7's answer and not in the new one is listed and read, needed or not. The loss in So1 was missed because only needed provisions were followed.
+
+## Before the final run: every lost passage of the evaluated version read (26 December 2026)
+Tried on the stored answers of 123d9fb6 against r7 (80 + 18 + 48), with tools_pkg/heading_fincmp.py. In 12 of the 80 answers a passage goes and another comes. The usual pattern: the old passage held the end of the rule before and closed with the cut heading; now the rule of that heading is shown. That is the purpose of the repair, and the text that goes was there by accident.
+**In one answer this accident was useful.** On a claim for disability pension made long after discharge, "Further provisions" showed rule 7 of the Entitlement Rules 2008 (who has to prove the claim). The program had meant rule 8, whose heading closes that passage. Now rule 8 is shown and rule 7 is nowhere in the answer.
+- By the registered key this is not a lost needed provision: the question was taken out of the count in December, before this change, because the 2008 Rules may not apply to a discharge before 2008 and the earlier rules are not held.
+- In substance rule 7 is the nearest text held on the question asked. **Mark a4 says "met" by the key; the reviewer reports this loss beside it.** The search does not find rule 7 by itself; that is the real fault, and it is older than this change.
+In the other 11 answers the reviewer found nothing lost that the question needs; three needed provisions are gained.
+**Fixed before the final run:** the loss is reported to the owner with the numbers of a8, if the final version shows it too. No code is changed for it.
