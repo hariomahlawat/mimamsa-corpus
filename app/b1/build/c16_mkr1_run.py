@@ -94,6 +94,7 @@ def main(argv=None) -> int:
     ap.add_argument("--spec", type=Path, default=SPEC, help="kbuild spec (default: the pinned MKR-1 spec)")
     ap.add_argument("--fetch-plan", type=Path, default=PLAN)
     ap.add_argument("--base-bundle", type=Path, help="DELTA: the signed FULL base release (its S8/bundle)")
+    ap.add_argument("--product", type=Path, help="contract 2.2: folder with PRODUCT_INPUTS.json and the files it pins")
     a = ap.parse_args(argv)
     spec_path, plan_path = a.spec.resolve(), a.fetch_plan.resolve()
     for d in (a.out_root, a.hf_cache):
@@ -109,6 +110,8 @@ def main(argv=None) -> int:
         cmd += ["--from", a.from_stage]
     if a.base_bundle:
         cmd += ["--base-bundle", str(a.base_bundle)]
+    if a.product:
+        cmd += ["--product", str(a.product.resolve())]
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(REPO / "app" / p) for p in ("kbuild", "contract", "importer")))
     commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     started = dt.datetime.now(dt.timezone.utc)
