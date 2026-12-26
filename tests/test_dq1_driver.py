@@ -162,12 +162,12 @@ def test_the_installed_product_must_show_the_same_places_and_words(tmp_path, she
     (tmp_path / "q.json").write_text(json.dumps({"q1": REPLY["question"]}), encoding="utf-8")
     (tmp_path / "q1.json").write_bytes(sent(REPLY).encode())
     program(tmp_path)
-    subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "lib-1", "--program", str(tmp_path), "--out", str(tmp_path / "answers.json")], check=True, capture_output=True)
+    subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "lib-1", "--count", "1", "--program", str(tmp_path), "--out", str(tmp_path / "answers.json")], check=True, capture_output=True)
     handler = type("P", (Product,), {"seen": [], "questions": [], "reply": sent(REPLY, "r-2", 9, pack=False) if reply == "no pack" else sent(reply, "r-2", 9), "library": library})
     with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as srv:
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         code = functions("Whole-Reply", "Shown-Places", "Compare-Answers") + (f"$s = ConvertTo-SecureString 'made-up' -AsPlainText -Force; Compare-Answers 'http://127.0.0.1:{srv.server_address[1]}' 'someone' $s "
-                                                             f"'{tmp_path / 'answers.json'}' '{tmp_path / 'out.json'}'")
+                                                             f"'{tmp_path / 'answers.json'}' '{tmp_path / 'out.json'}' 1")
         p = subprocess.run([shutil.which(shell), "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", code], capture_output=True, text=True, timeout=120)
         srv.shutdown()
     assert p.stdout.strip() == said, p.stdout + p.stderr
@@ -175,6 +175,17 @@ def test_the_installed_product_must_show_the_same_places_and_words(tmp_path, she
     out = json.loads((tmp_path / "out.json").read_text(encoding="utf-8-sig"))
     assert out["asked"] == 1 and len(out["answers"][0]["differences"]) == lines
     assert "made-up" not in (tmp_path / "out.json").read_text(encoding="utf-8-sig") + json.dumps(json.loads((tmp_path / "answers.json").read_text(encoding="utf-8"))["answers"][0]["places"])
+
+
+def test_too_few_questions_do_not_count(tmp_path):
+    rows = [{"id": f"q{i}", "question": f"question {i}", "places": []} for i in range(19)]
+    f = tmp_path / "a.json"
+    f.write_text(json.dumps({"format": "mimamsa-dq1-answers/1", "answers": rows + [{**rows[0], "id": "again"}]}), encoding="utf-8")
+    p = ps(functions("Compare-Answers") + f"$s = ConvertTo-SecureString 'made-up' -AsPlainText -Force; Compare-Answers 'http://127.0.0.1:9' 'someone' $s '{f}' '{tmp_path / 'out.json'}'")
+    assert "19 different questions; the trial needs 20" in p.stderr and not (tmp_path / "out.json").exists(), p.stdout + p.stderr
+    (tmp_path / "q.json").write_text(json.dumps({"q1": "one"}), encoding="utf-8")
+    p = subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "x", "--program", str(tmp_path), "--out", str(tmp_path / "b.json")], capture_output=True, text=True)
+    assert p.returncode and "1 questions, 20 asked for" in p.stderr
 
 
 def program(folder, core=b"core", hybrid=b"hybrid"):
@@ -202,5 +213,5 @@ def test_the_recorder_refuses_a_wrong_reply(tmp_path, question, pack, said):
     (tmp_path / "q.json").write_text(json.dumps({"q1": question}), encoding="utf-8")
     (tmp_path / "q1.json").write_bytes(sent(REPLY, pack=pack).encode())
     program(tmp_path)
-    p = subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "x", "--program", str(tmp_path), "--out", str(tmp_path / "a.json")], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, str(SCRIPT.with_name("record_answers.py")), "--questions", str(tmp_path / "q.json"), "--replies", str(tmp_path), "--library", "x", "--count", "1", "--program", str(tmp_path), "--out", str(tmp_path / "a.json")], capture_output=True, text=True)
     assert p.returncode and said in p.stderr and not (tmp_path / "a.json").exists()

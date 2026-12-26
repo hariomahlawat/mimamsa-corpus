@@ -52,13 +52,15 @@ def main():
         ap.add_argument("--" + n, type=Path, required=True)
     ap.add_argument("--library", required=True, help="the release id the replies came from")
     ap.add_argument("--program", type=Path, required=True, help="the folder of the program that gave the replies")
-    ap.add_argument("--count", type=int, default=20)
+    ap.add_argument("--count", type=int, default=20, help="the trial accepts no fewer than 20")
     a = ap.parse_args()
     if a.out.exists():
         raise SystemExit("--out exists")
     questions = json.loads(a.questions.read_text(encoding="utf-8"))
     ids = sorted(questions)
-    ids = [ids[i * len(ids) // a.count] for i in range(a.count)] if a.count < len(ids) else ids      # spread over the list, not chosen
+    if len(ids) < a.count:
+        raise SystemExit(f"{len(ids)} questions, {a.count} asked for")
+    ids = [ids[i * len(ids) // a.count] for i in range(a.count)]      # spread over the list, not chosen
     rows = []
     for i in ids:
         body = (a.replies / f"{i}.json").read_bytes().decode("utf-8")      # as sent: no change of line ends

@@ -263,16 +263,19 @@ function Shown-Places($reply) {
     'notes ' + ((& $digest $reply.service_note), (& $digest $reply.code_change_note), (& $digest $reply.editions_note) -join ' ')
 }
 # asks the recorded questions; writes places and hashes, never words, to $out. Returns the differences in one sentence, or nothing
-function Compare-Answers([string]$base, [string]$user, [securestring]$secret, [string]$file, [string]$out) {
+function Compare-Answers([string]$base, [string]$user, [securestring]$secret, [string]$file, [string]$out, [int]$least = 20) {
     $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
     $want = [IO.File]::ReadAllText($file) | ConvertFrom-Json
     if ($want.format -ne 'mimamsa-dq1-answers/1' -or -not @($want.answers).Count) { throw 'this is not a file of recorded answers' }
+    $different = @($want.answers | ForEach-Object { $_.question } | Sort-Object -Unique).Count
+    if ($different -lt $least) { throw "the file holds $different different questions; the trial needs $least" }
     # UTF-8 both ways: Windows PowerShell 5.1 would send and read other characters than the recorded ones
     $web = New-Object Microsoft.PowerShell.Commands.WebRequestSession
     $post = { param($path, $body, $head)
         $r = Invoke-WebRequest -UseBasicParsing -Method Post -TimeoutSec 300 -Uri "$base$path" -WebSession $web -Headers $head -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes(($body | ConvertTo-Json)))
         [pscustomobject]@{ Library = "$($r.Headers['X-Mimamsa-Generation'])"; Text = [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) } }
-    $me = (& $post '/api/login' @{ username = $user; password = (New-Object Net.NetworkCredential('', $secret)).Password } @{}).Text | ConvertFrom-Json
+    $plain = (New-Object Net.NetworkCredential('', $secret)).Password
+    $me = (& $post '/api/login' @{ username = $user; password = $plain } @{}).Text | ConvertFrom-Json
     $rows = @(); $libraries = @{}
     foreach ($a in $want.answers) {
         $r = & $post '/api/research/ask' @{ question = $a.question; nonce = [guid]::NewGuid().ToString('N') } @{ 'X-CSRF-Token' = $me.csrf }
