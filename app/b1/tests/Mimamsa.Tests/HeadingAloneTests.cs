@@ -81,6 +81,20 @@ public class HeadingAloneTests
         Assert.StartsWith("(1)", Assert.Single(r.Evidence).Text.Trim());
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]   // the earlier passage begins in the rule before
+    public void AnEarlierPassageOfTheRuleIsReadOnToItsEnd(bool before)
+    {
+        const string first = "A garage allowance shall be paid to every driver each month.", rest = "It is not paid to a driver under suspension.";
+        const string page = "3. Vans.\nEvery driver has a garage and a garage allowance.\n\n4. Garage allowance.\n" + first + "\n" + rest + "\n\n5. Keys.\nThe clerk keeps them.";
+        int cut = page.IndexOf(first, StringComparison.Ordinal); var src = new Pages(("r-one", page));
+        int at = page.IndexOf("4. ", StringComparison.Ordinal), from = before ? page.IndexOf("Every", StringComparison.Ordinal) : cut;
+        Passage body = new("r-one", "p2", 1, from, cut + first.Length, null, page[from..(cut + first.Length)]), head = new("r-one", "p1", 1, at, cut - 1, null, page[at..(cut - 1)]);
+        var r = Agent(src, [body, head], new AgentOptions { ReserveJudgments = 0 }).Ask(Ctx, "Who is paid the garage allowance?");
+        Assert.Equal(page[from..(page.IndexOf(rest, StringComparison.Ordinal) + rest.Length)], Assert.Single(r.Evidence).Text.Trim());
+    }
+
     [Fact] public void AJudgmentNeverTakesThePlaceOfAHeading()
     {
         const string alone = "12. Rates of garage allowance", said = "The garage allowance is payable at the rates fixed for the year.", rule = "3. Garage allowance.\nA garage allowance is payable to every driver.";

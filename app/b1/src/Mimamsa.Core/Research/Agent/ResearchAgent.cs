@@ -489,6 +489,19 @@ public sealed partial class ResearchAgent
                 else if (_o.NextPage && leaf.AsSpan(to).IsWhiteSpace() && (nextText = _discovery?.Page(p.DocId, d.CopySha, p.Page + 1)?.Text) is not null)
                     rest = RestUnderHeading(nextText, _o.MaxSectionChars - (to - from));
             }
+            if (headingOnly && to > headEnd && !shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= headEnd + 4 && to <= x.E)
+                && shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= headEnd + 4 && headEnd + 4 < x.E))
+            {   // the rule is shown above in part: that passage is read on to where this one ends, so that no exception or limit is lost and nothing is printed twice
+                int i0 = proposals.FindIndex(x => x.p.DocId == p.DocId && x.p.Page == p.Page && x.s < to && headEnd + 4 < x.e);
+                if (i0 < 0) headingOnly = false;   // it is not quoted there: shown here as before
+                else
+                {
+                    var (id0, p0, role0, s0, _) = proposals[i0]; var full = _discovery!.Page(p.DocId, d.CopySha, p.Page)!.Text[s0..to];
+                    proposals[i0] = (id0, p0, role0, s0, to); units[units.FindIndex(u => u.Id == id0)] = new ProposedUnit(id0, UnitKind.SOURCE_QUOTATION, full, new QuoteAnchor(p.DocId, d.CopySha, p.Page, s0, to));
+                    if (continues.Contains((p.DocId, p.Page, from))) continues.Add((p.DocId, p.Page, s0)); else continues.Remove((p.DocId, p.Page, s0));
+                    shown.Add((p.DocId, p.Page, s0, to));
+                }
+            }
             if (headingOnly && (to == headEnd && (rest is null || d.RestrictedPages?.Contains(p.Page + 1) == true)
                 || to > headEnd && shown.Any(x => x.DocId == p.DocId && x.Page == p.Page && x.S <= headEnd + 4 && headEnd + 4 < x.E)))
             {
