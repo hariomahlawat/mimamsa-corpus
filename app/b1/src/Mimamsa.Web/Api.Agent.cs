@@ -99,6 +99,11 @@ sealed class ServedEvidenceSource(AppServices s, HttpContext ctx) : IClaimEviden
 
 public static partial class Api
 {
+    /// PD-JB-01, evaluation only: the court passages the page shows in a closed block below the law. None without the option, and
+    /// none when the question names a held judgment: that judgment then stands in the open list.
+    public static List<string>? CourtPassagesApart(AgentExperiment e, Func<bool> namesCase, IEnumerable<(string Ref, bool Court)> shown)
+        => e.JudgmentsApart == 1 && shown.Where(x => x.Court).Select(x => x.Ref).ToList() is { Count: > 0 } apart && !namesCase() ? apart : null;
+
     // PREREG_A (dev only): the scope table and rank terms are loaded once per process
     static Mimamsa.Core.Search.Applicability? _applicability;
     static readonly object _applicabilityLock = new();
@@ -754,6 +759,9 @@ public static partial class Api
                 abstained, model = ans.ModelId, synthesis_state = synthState, selected_by = ans.SelectedBy,
                 synthesis = synthesis.Select(x => new { text = x.Text, cites = x.Cites }), synthesis_dropped = ans.SynthesisDropped,
                 evidence = evidence.Select(EvidenceJson),
+                // the page shows these in a block of their own below the law; absent when the question names a decision
+                judgments_apart = CourtPassagesApart(exp, () => s.Search.NamesCase(ans.Question), evidence.Select(e => (e.Ref,
+                    e.Role != EvidenceRole.CONTRARY && s.Generation.Documents.GetValueOrDefault(e.DocId)?.IsCaseLaw == true))),
                 clarification = ClarificationOf(exp) is not { } clar || further is not { Count: > 0 } || abstained ? null
                     : clar.For(evidence.SelectMany(e => UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase), further.Select(e => (e.Ref, (IReadOnlyList<string>)(UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []))).ToList()) is not { } offer ? null
                     : new { id = offer.Id, question = offer.Question, choices = offer.Choices.Select(c => new { value = c.Value, label = c.Label }), placements = offer.Placements.ToDictionary(x => x.Key, x => new { promote = x.Value.Promote, withhold = x.Value.Withhold }) },

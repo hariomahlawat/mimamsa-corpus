@@ -50,7 +50,7 @@ public static class ProductComponents
         ["MeaningAdmissible"] = (0, 1), ["Applicability"] = (0, 5), ["ClauseFusion"] = (0, 9), ["ServiceDemote"] = (0, 1), ["LaneAppend"] = (0, 1),
         ["ServiceNote"] = (0, 1), ["ServiceNamed"] = (0, 1), ["Carry"] = (0, 2), ["ImplementKinds"] = (0, 3), ["Vocab"] = (0, 3), ["Rel"] = (0, 4),
         ["Xr"] = (0, 15), ["VocabAdd"] = (0, 7), ["Further"] = (0, 1), ["QuestionSplit"] = (0, 4000), ["Agree"] = (0, 3), ["IlSplit"] = (0, 3), ["IlRank"] = (1, 200),
-        ["RemSplit"] = (0, 3), ["RemRank"] = (1, 500), ["LaneStart"] = (0, 3), ["NextPage"] = (0, 1), ["OwnProvision"] = (0, 1), ["Opening"] = (0, 1), ["AskFirst"] = (0, 2),
+        ["RemSplit"] = (0, 3), ["RemRank"] = (1, 500), ["LaneStart"] = (0, 3), ["NextPage"] = (0, 1), ["OwnProvision"] = (0, 1), ["Opening"] = (0, 1), ["AskFirst"] = (0, 2), ["JudgmentsApart"] = (0, 1),
     };
     /// The tables a release may carry: only those whose content is checked below. Any other is refused, not trusted unread.
     public static readonly IReadOnlyList<string> Tables = ["FactsTable", "RemedyTable"];

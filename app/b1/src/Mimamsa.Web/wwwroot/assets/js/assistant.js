@@ -22,12 +22,15 @@ export function leaveAnswer(a) {
 }
 /** Bring the link last followed into view: the pane may be narrower than when it was left, so the scroll offset says nothing. */
 export function showLeftLink() {
-  if (A.answer && A.leftBy) [...document.querySelectorAll("[data-ask-answer] a")].find((a) => a.getAttribute("href") === A.leftBy)?.scrollIntoView({ block: "center" });
+  if (!A.answer || !A.leftBy) return;
+  const a = [...document.querySelectorAll("[data-ask-answer] a")].find((x) => x.getAttribute("href") === A.leftBy), shut = a?.closest("details.ask-judgments:not([open])");
+  if (shut) shut.open = true;
+  a?.scrollIntoView({ block: "center" });
 }
 // On paper nothing can be unfolded: the rest of a provision and the further provisions are opened for the print, then closed again.
-let unfolded = [];
-window.addEventListener("beforeprint", () => { unfolded = [...document.querySelectorAll(".ask-answer details:not([open], .ask-trace)")]; for (const d of unfolded) d.open = true; });
-window.addEventListener("afterprint", () => { for (const d of unfolded) d.open = false; unfolded = []; });
+let unfolded = [], printing = false;
+window.addEventListener("beforeprint", () => { printing = true; unfolded = [...document.querySelectorAll(".ask-answer details:not([open], .ask-trace)")]; for (const d of unfolded) d.open = true; });
+window.addEventListener("afterprint", () => { for (const d of unfolded) d.open = false; unfolded = []; setTimeout(() => { printing = false; }, 0); });
 export function askRunning() { return A.running; }
 
 // PE-18: Esc cancels a running question wherever the focus is (the question box is re-rendered while the run is active).
@@ -263,20 +266,22 @@ function answerView(r) {
     add(out, unquotedInstruments(r), notes(r), buildTrace(r), feedback(r));
     return out;
   }
-  const docs = new Set(r.evidence.map((e) => e.doc_id)).size;
+  const { main, apart } = splitJudgments(r), docs = new Set(main.map((e) => e.doc_id)).size;
   add(out, provenance(r),
-    h("div.ask-summary", h("strong", `${r.evidence.length} passage${r.evidence.length === 1 ? "" : "s"} from ${docs} document${docs === 1 ? "" : "s"}`),
+    h("div.ask-summary", h("strong", !main.length ? judgmentCount(apart) : `${main.length} passage${main.length === 1 ? "" : "s"} from ${docs} document${docs === 1 ? "" : "s"}`),
+      main.length && apart.length ? `, and ${judgmentCount(apart)} in the block below` : null,
       h("span.muted", " · select a passage to read it on its page")), taskPages());   // above the passages: at the end it stood about seven screens down
   if (r.synthesis_state === "PRODUCED" && r.synthesis?.length)
     add(out, h("section.ask-synthesis", h("h3", "AI reading (unverified)"),
       ...r.synthesis.map((s) => h("p", s.text, " ", ...s.cites.map((c) => h("a.cite-ref", { href: "#ask-" + c, onclick: (ev) => { ev.preventDefault(); openRef(r, c); } }, `[${c}]`))))));
-  const rel = r.evidence.filter((e) => e.role !== "contrary"), con = r.evidence.filter((e) => e.role === "contrary");
+  const rel = main.filter((e) => e.role !== "contrary"), con = main.filter((e) => e.role === "contrary");
   // PE-11: when the model did not tell the passages apart, say so where the passages are, not only in the notes
-  if (rel.length && r.selected_by !== "model")
+  if ((rel.length || apart.length) && r.selected_by !== "model")
     add(out, h("div.notice.ask-unranked", { role: "note" }, h("strong", "Not sorted by relevance. "),
       r.selected_by === "search_rank" ? "These passages are in search order. " : "The local model did not tell these passages apart, so they are in search order. ", "Some may share words with the question without answering it: read each one."));
   if (rel.length) add(out, group(r.selected_by === "model" ? "Bearing on the question (local model's choice)" : "Retrieved passages (search order)", rel, ""));
   if (con.length) add(out, group("Possibly contrary or limiting (local model's suggestion, unverified)", con, "contrary"));
+  add(out, judgmentsBlock(r, main, apart));
   // PREREG_FP (dev only): further provisions, closed by default; opening them is the reader's choice
   const placed = placeFurther(r, A.clarified);
   if (placed.promoted.length) add(out, group("Added for the stage you chose (a research lead: whether it applies depends on the facts)", placed.promoted, "promoted"));
@@ -293,6 +298,24 @@ function answerView(r) {
     : "No contrary-authority check was made. Contrary or limiting authority may exist."));
   add(out, notes(r), buildTrace(r), feedback(r));
   return out;
+}
+
+// Judgments found for a question that names no decision: below the law, under a heading that says how they were found.
+// The server names the passages; an answer without that list (an older one, or a question naming a case) is drawn as one list.
+export function splitJudgments(r) {
+  const refs = new Set(r.judgments_apart ?? []);
+  return { main: r.evidence.filter((e) => !refs.has(e.ref)), apart: r.evidence.filter((e) => refs.has(e.ref)) };
+}
+function judgmentCount(list) {
+  const n = list.length, d = new Set(list.map((e) => e.doc_id)).size;
+  return `${n} passage${n === 1 ? "" : "s"} from ${d} court judgment${d === 1 ? "" : "s"}`;
+}
+function judgmentsBlock(r, main, apart) {
+  if (!apart.length) return null;
+  const open = A.judgments?.of === r ? A.judgments.open : !main.length;      // nothing above it: open from the start
+  return h("details.ask-judgments", { ...(open ? { open: "" } : {}), ontoggle: (ev) => { if (!printing) A.judgments = { of: r, open: ev.target.open }; } },
+    h("summary", h("strong", `Court judgments (${apart.length}): ${apart.map((e) => e.ref).join(", ")}`), h("span", " Found because they share words with your question. They may be about something else.")),
+    group("Read each one before relying on it", apart, "judgments"));
 }
 
 // The shown words end inside their provision, perhaps before a condition or an exception
@@ -342,7 +365,9 @@ function openRef(r, ref) { const e = r.evidence.find((x) => x.ref === ref) ?? r.
 function open(e) {
   A.openRef = e.ref;
   document.querySelectorAll(".ask-item.is-open").forEach((x) => x.classList.remove("is-open"));
-  document.getElementById("ask-" + e.ref)?.classList.add("is-open");
+  const at = document.getElementById("ask-" + e.ref), shut = at?.closest("details:not([open])");
+  if (shut) shut.open = true;
+  at?.classList.add("is-open");
   ctx.openPassage(e);
 }
 
@@ -365,7 +390,7 @@ function item(e) {
       if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(e); }
       else if (ev.key === "j" || ev.key === "k" || ev.key === "ArrowDown" || ev.key === "ArrowUp") {
         ev.preventDefault();
-        const all = [...document.querySelectorAll(".ask-item")], i = all.indexOf(li);
+        const all = [...document.querySelectorAll(".ask-item")].filter((x) => !x.closest("details:not([open])")), i = all.indexOf(li);
         all[Math.max(0, Math.min(all.length - 1, i + (ev.key === "j" || ev.key === "ArrowDown" ? 1 : -1)))]?.focus();
       } } },
     h("div.ask-item-head", h("span.mono.ref", e.ref), h("span.ask-title", { title: e.title }, e.title)),

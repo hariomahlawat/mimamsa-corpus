@@ -52,5 +52,6 @@ public class ResearchProfileTests : IDisposable
         Func<string, string?> c = k => k == ResearchProfile.FileKey ? file : k == ResearchProfile.ShaKey ? Sha(file) : k == ResearchProfile.DataKey ? _dir
             : k.StartsWith("Mimamsa:Research:Agent:Meaning:") || k == "Mimamsa:Quotation:PolicyFile" ? "x" : k.EndsWith(":Enabled") || k.EndsWith(":Improved") || k.EndsWith(":Notices") ? "true" : null;
         Assert.StartsWith("RESEARCH_PROFILE_TABLE_MISSING", Refusal(c));
+        Assert.Contains("\"JudgmentsApart\": 1", File.ReadAllText(file));     // PD-JB-01: on in the evaluated candidate, off everywhere else
     }
 }

@@ -180,6 +180,22 @@ public class NamedCaseTests
         Assert.Equal(want, r.ResolveWholeNames(typed.Split(' '), null, SearchService.NoName).Order());
     }
 
+    [Theory]
+    [InlineData("What was decided in Mohan Deep v. Union of India about notice?", true)]
+    [InlineData("Mohan Deep v Union of India", true)]
+    [InlineData("What was decided in Mohan Deep v. State of Punjab about notice?", false)]     // not held
+    [InlineData("Sepoy Mohan Deep was absent for ten days. What can be done?", false)]
+    public void AJudgmentTheReplyNamesIsNeverInTheClosedBlock(string question, bool named)
+    {   // the search leaves a name of common words alone; the reply finds it, and both must agree on where the judgment stands
+        var ix = SearchIndex.Build(Syn.Gen);
+        typeof(SearchIndex).GetProperty(nameof(SearchIndex.Resolver))!.SetValue(ix, Common(("NO 1234567K EX SEP MOHAN DEEP (RETD)", "UNION OF INDIA & ORS")));
+        ((List<DocumentRecord>)ix.Docs).AddRange(Enumerable.Repeat(ix.Docs[0], 61));      // a document for each made-up pair of parties
+        var s = new SearchService(ix, _ => false);
+        Assert.Null(ix.Resolver.ResolveCaseName("Mohan Deep v Union of India".Split(' ')));
+        Assert.Equal(named, s.NamedCaseOf(question) is not null);
+        Assert.Equal(named, s.NamesCase(question));
+    }
+
     [Fact] public void AHiddenJudgmentWithACommonNameIsNotFound() =>
         Assert.Empty(Common(("MOHAN DEEP", "UNION OF INDIA")).ResolveWholeNames("Mohan Deep v Union of India".Split(' '), d => d == 0, SearchService.NoName));
 
