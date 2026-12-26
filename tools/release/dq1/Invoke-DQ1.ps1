@@ -8,6 +8,7 @@ the host has no default gateway, runs elevated, and -ConfirmIsolatedHost is give
   powershell -ExecutionPolicy Bypass -File Invoke-DQ1.ps1 -Bundle <bundle folder> -ExclusionMedia <media folder>
       -Evidence <empty folder on removable media> -ConfirmIsolatedHost [-IncludeRestore] [-AcceptDevelopmentBuild]
       [-InstallSheet <the sheet, typed from paper, outside the media>] [-ManualStore <folder of the Manual, handed over apart from the bundle>]
+      [-Answers <the answers recorded on the build computer>]
 
 Phases (each recorded PASS / FAIL / BLOCKED / EXPECTED_REFUSAL / NOT_RUN in DQ1_RESULT.json; a FAIL stops dependent phases):
   H  host facts and guard            OS build, CPU, RAM, disks, .NET/ASP.NET Core runtimes, VC++ v14 x64 runtime
@@ -25,11 +26,15 @@ Phases (each recorded PASS / FAIL / BLOCKED / EXPECTED_REFUSAL / NOT_RUN in DQ1_
   S  service start and health        Setup -Step StartService; /health; restart; health again; Status
   N  no network use                  while the script signs in, searches, opens a page and asks a question for a minute, the Mimamsa services
                                      and PostgreSQL hold no connection beyond this computer. Name lookups are not seen: a Windows service makes them
+  Q  same answers                    with -Answers: the installed product is asked the recorded questions and must give the same answers, notices
+                                     and restrictions included, from the same program and library. Every difference is listed; none is excused. NOT_RUN without the file: an
+                                     R1.1 package is then NOT QUALIFIED
   B  backup                          Setup -Step Backup then VerifyBackup; the backup key is copied to C:\MimamsaDQ1Key
                                      (never into the evidence folder); destroy both after DQ-1
   R  rollback                        Setup -Step Rollback: R1-RC3 refuses it on a service installation
                                      (GENERATION_CHANGE_UNAVAILABLE, R1.1 5.6) = EXPECTED_REFUSAL; a 5.6 bundle must PASS
   X  restore (with -IncludeRestore)  uninstall, delete the data root, Install, Restore from the backup, health, Status
+  Y  same answers after the restore  as Q, with the account that came back with the backup
   E  evidence                        transcript, setup logs, installer evidence, results; SHA256SUMS over the folder
 #>
 [CmdletBinding()]
@@ -39,6 +44,7 @@ param(
     [string] $ExclusionMedia = '',
     [string] $InstallSheet = '',
     [string] $ManualStore = '',
+    [string] $Answers = '',
     [string] $InstallRoot = (Join-Path $env:ProgramFiles 'Mimamsa'),
     [string] $DataRoot = (Join-Path $env:SystemDrive 'MimamsaData'),
     [int] $Port = 8080,
@@ -63,6 +69,7 @@ if (-not (Test-Path $setup)) { throw "not a bundle folder: $Bundle" }
 if ((Test-Path $Evidence) -and @(Get-ChildItem -Force $Evidence).Count -gt 0) { throw "the evidence folder must be empty: $Evidence" }
 if ($InstallSheet) { $InstallSheet = (Resolve-Path -LiteralPath $InstallSheet).ProviderPath }
 if ($ManualStore) { $ManualStore = (Resolve-Path -LiteralPath $ManualStore).ProviderPath }
+if ($Answers) { $Answers = (Resolve-Path -LiteralPath $Answers).ProviderPath }
 New-Item -ItemType Directory -Force $Evidence | Out-Null
 $Evidence = (Resolve-Path -LiteralPath $Evidence).ProviderPath.TrimEnd('\')   # absolute: SHA256SUMS names are relative to it
 Start-Transcript -Path (Join-Path $Evidence 'transcript.txt') | Out-Null
@@ -131,7 +138,8 @@ Phase 'P' 'prerequisites' @('V') {
 # RC-3's Setup has no sheet. A Setup that reads one must show that it enforces it: the package decides, not the person who starts the trial
 function Reads-Sheets([string]$setup) { [bool](Select-String -LiteralPath $setup -Pattern '\$InstallSheet\b' -Quiet) }
 function Overall($results, $order, [bool]$sheets) {
-    if (@($order | Where-Object { $results[$_].state -in 'FAIL', 'BLOCKED' }).Count -or ($sheets -and $results['K'].state -ne 'PASS')) { 'NOT QUALIFIED' } else { 'QUALIFIED' }
+    $needed = if ($sheets) { @('K', 'Q') + @($order | Where-Object { $_ -eq 'Y' }) } else { @() }
+    if (@($order | Where-Object { $results[$_].state -in 'FAIL', 'BLOCKED' }).Count -or @($needed | Where-Object { -not $results[$_] -or $results[$_].state -ne 'PASS' }).Count) { 'NOT QUALIFIED' } else { 'QUALIFIED' }
 }
 $sheets = Reads-Sheets (Join-Path $Bundle 'setup\Mimamsa-Setup.ps1')
 # the exact reason, not the code alone: SHEET_EXCLUSION also stands for a file missing from the media. A console may break the line anywhere
@@ -222,11 +230,76 @@ function Use-Product([string]$base, [string]$user, [securestring]$secret, [int]$
     } while ((Get-Date) -lt $until)
     "$($n.pages) pages opened, $(if ($me.capabilities.research_agent) { "$($n.questions) questions answered" } else { 'this package answers no questions' })"
 }
+# the hash of the reply as sent, without what is new each time; the same line as whole() in record_answers.py
+function Whole-Reply([string]$body) {
+    $n = @(); $once = $true
+    foreach ($k in 'response_id', 'timings_ms', 'pack') {
+        $rx = [regex]('"' + $k + '":(?:"[^"]*"|\{[^{}]*\}),?')
+        $c = $rx.Matches($body).Count; $n += "$k $c"; if ($c -ne 1) { $once = $false }
+        $body = $rx.Replace($body, '')
+    }
+    if (-not $once) { return 'whole not comparable: ' + ($n -join ', ') }
+    'whole ' + (-join ([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($body))[0..7] | ForEach-Object { $_.ToString('x2') }))
+}
+# the program files the recorded answers came from must be the installed ones: the product does not report a version
+function Other-Program([string]$file, [string]$root) {
+    $want = ([IO.File]::ReadAllText($file) | ConvertFrom-Json).program
+    $web = @(Get-ChildItem -LiteralPath $root -Recurse -File -Filter 'Mimamsa.Web.dll' -ErrorAction SilentlyContinue)
+    if ($web.Count -ne 1) { return "$($web.Count) installed programs found under $root" }
+    foreach ($f in 'Mimamsa.Web.dll', 'Mimamsa.Core.dll', 'Mimamsa.Hybrid.dll') {
+        $here = Join-Path $web[0].DirectoryName $f
+        if (-not $want.$f -or -not (Test-Path -LiteralPath $here) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $here).Hash -ne $want.$f) { return "the answers were recorded with another program ($f)" }
+    }
+}
+# the places an answer shows, one line each; the same lines as places() in record_answers.py
+function Shown-Places($reply) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $digest = { param($t) -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes("$t"))[0..7] | ForEach-Object { $_.ToString('x2') }) }
+    foreach ($list in 'evidence', 'further_provisions') {
+        foreach ($p in @($reply.$list | Where-Object { $_ })) { "$list $($p.doc_id) $($p.copy_sha256.Substring(0, 12)) p$($p.page) $($p.start)-$($p.end) $(& $digest $p.text) $(& $digest $p.opening.text)" }
+    }
+    foreach ($list in 'remedy_links', 'also_close') { foreach ($p in @($reply.$list | Where-Object { $_ })) { "$list $($p.doc_id) p$($p.page) $($p.number)" } }
+    'apart ' + (@($reply.judgments_apart | Where-Object { $_ }) -join ' ')
+    'notes ' + ((& $digest $reply.service_note), (& $digest $reply.code_change_note), (& $digest $reply.editions_note) -join ' ')
+}
+# asks the recorded questions; writes places and hashes, never words, to $out. Returns the differences in one sentence, or nothing
+function Compare-Answers([string]$base, [string]$user, [securestring]$secret, [string]$file, [string]$out, [int]$least = 20) {
+    $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
+    $want = [IO.File]::ReadAllText($file) | ConvertFrom-Json
+    if ($want.format -ne 'mimamsa-dq1-answers/1' -or -not @($want.answers).Count) { throw 'this is not a file of recorded answers' }
+    $different = @($want.answers | ForEach-Object { $_.question } | Sort-Object -Unique).Count
+    if ($different -lt $least) { throw "the file holds $different different questions; the trial needs $least" }
+    # UTF-8 both ways: Windows PowerShell 5.1 would send and read other characters than the recorded ones
+    $web = New-Object Microsoft.PowerShell.Commands.WebRequestSession
+    $post = { param($path, $body, $head)
+        $r = Invoke-WebRequest -UseBasicParsing -Method Post -TimeoutSec 300 -Uri "$base$path" -WebSession $web -Headers $head -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes(($body | ConvertTo-Json)))
+        [pscustomobject]@{ Library = "$($r.Headers['X-Mimamsa-Generation'])"; Text = [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) } }
+    $plain = (New-Object Net.NetworkCredential('', $secret)).Password
+    $me = (& $post '/api/login' @{ username = $user; password = $plain } @{}).Text | ConvertFrom-Json
+    $rows = @(); $libraries = @{}
+    foreach ($a in $want.answers) {
+        $r = & $post '/api/research/ask' @{ question = $a.question; nonce = [guid]::NewGuid().ToString('N') } @{ 'X-CSRF-Token' = $me.csrf }
+        $libraries[$r.Library] = 1
+        $shown = @(Whole-Reply $r.Text) + @(Shown-Places ($r.Text | ConvertFrom-Json)); $places = @($a.places); $lines = @()
+        for ($i = 0; $i -lt [math]::Max($shown.Count, $places.Count); $i++) { if ($shown[$i] -cne $places[$i]) { $lines += [ordered]@{ line = $i + 1; recorded = $places[$i]; here = $shown[$i] } } }
+        $rows += [ordered]@{ id = $a.id; equal = -not $lines.Count; differences = $lines }
+    }
+    $other = @($rows | Where-Object { -not $_.equal })
+    ([ordered]@{ recorded_from = $want.library; answered_by = @($libraries.Keys); asked = $rows.Count; equal = $rows.Count - $other.Count; answers = $rows } | ConvertTo-Json -Depth 6) | Set-Content -Encoding UTF8 $out
+    if (@($libraries.Keys | Where-Object { $_ -cne $want.library }).Count) { "answered by the library '$(@($libraries.Keys) -join "', '")', recorded from '$($want.library)'" }
+    if ($other.Count) { "$($other.Count) of $($rows.Count) answers differ: $(@($other | ForEach-Object { $_.id }) -join ', ')" }
+}
+function Same-Answers([string]$id, [string]$name) {
+    if (-not $Answers) { Record $id $name 'NOT_RUN' 'no -Answers'; return }
+    if (-not $script:user) { $script:user = Read-Host 'User name'; $script:secret = Read-Host -AsSecureString 'Password' }
+    $bad = @(Other-Program $Answers $InstallRoot) + @(Compare-Answers "http://127.0.0.1:$Port" $script:user $script:secret $Answers (Join-Path $Evidence "answers-$id.json"))
+    Record $id $name $(if ($bad.Count) { 'FAIL' } else { 'PASS' }) $(if ($bad.Count) { $bad -join '; ' } else { "$(@((Get-Content -Raw (Join-Path $Evidence "answers-$id.json") | ConvertFrom-Json).answers).Count) answers are the same as on the build computer, notices and restrictions included" })
+}
 Phase 'N' 'no network use' @('C', 'S') {
     # the host has no route, so an attempt shows as a connection that never completes; loopback and listening sockets are the product's own
     Write-Host 'Phase N signs in and uses the product for a minute. Enter the account that phase C made.'
-    $user = Read-Host 'User name'; $secret = Read-Host -AsSecureString 'Password'
-    $job = Start-Job -ScriptBlock ${function:Use-Product} -ArgumentList "http://127.0.0.1:$Port", $user, $secret, 60
+    $script:user = Read-Host 'User name'; $script:secret = Read-Host -AsSecureString 'Password'
+    $job = Start-Job -ScriptBlock ${function:Use-Product} -ArgumentList "http://127.0.0.1:$Port", $script:user, $script:secret, 60
     $seen = @{}; $web = 0; $db = 0; $stop = (Get-Date).AddMinutes(8)
     do {
         $all = @(Get-Process -Name 'Mimamsa*', 'postgres' -ErrorAction SilentlyContinue); $ids = @($all | ForEach-Object Id)
@@ -241,6 +314,7 @@ Phase 'N' 'no network use' @('C', 'S') {
     $bad = @($(if (-not $web) { 'no Mimamsa process was found' }), $(if (-not $db) { 'no PostgreSQL process was found' }), $(if ($why) { "using the product failed: $why" }), $(if ($seen.Count) { "connections: $($seen.Keys -join ', ')" })) | Where-Object { $_ }
     Record 'N' 'no network use' $(if (@($bad).Count) { 'FAIL' } else { 'PASS' }) $(if (@($bad).Count) { $bad -join '; ' } else { "$did; $web Mimamsa and $db PostgreSQL processes, no connection beyond this computer" })
 }
+Phase 'Q' 'same answers' @('C', 'S') { Same-Answers 'Q' 'same answers' }
 $backupPath = Join-Path $env:SystemDrive 'MimamsaDQ1Backup'
 $keyCopy = Join-Path $env:SystemDrive 'MimamsaDQ1Key\backup.key'     # outside the data root and the evidence folder
 Phase 'B' 'backup and verify' @('S') {
@@ -275,6 +349,7 @@ if ($IncludeRestore) {
         [void](Setup 'Status')
         Record 'X' 'restore onto a rebuilt installation' $(if ($i.Code -eq 0 -and $r.Code -eq 0 -and $st.Code -eq 0 -and (Health)) { 'PASS' } else { 'FAIL' }) "install exit $($i.Code); restore exit $($r.Code); start exit $($st.Code)"
     }
+    Phase 'Y' 'same answers after the restore' @('X', 'C') { Same-Answers 'Y' 'same answers after the restore' }
 }
 
 # ---------------------------------------------------------------- E: evidence
@@ -282,10 +357,10 @@ Save-SiteLogs 'final'
 Stop-Transcript | Out-Null
 $summary = [ordered]@{ format = 'mimamsa-dq1/1'; bundle = $Bundle; finished_at = (Get-Date).ToUniversalTime().ToString('o')
                        passed = @($order | Where-Object { $results[$_].state -in 'PASS', 'EXPECTED_REFUSAL' }).Count; not_run = @($order | Where-Object { $results[$_].state -eq 'NOT_RUN' }); phases = $order.Count
-                       overall = Overall $results $order $sheets }
+                       overall = Overall $results $order $sheets; restore = $(if ($results.Contains('X')) { $results['X'].state } else { 'not tried' }) }
 $results['summary'] = $summary
 ($results | ConvertTo-Json -Depth 5) | Set-Content -Encoding UTF8 (Join-Path $Evidence 'DQ1_RESULT.json')
 Get-ChildItem -Recurse -File $Evidence | Where-Object Name -ne 'SHA256SUMS' | ForEach-Object {
     "{0}  {1}" -f (Get-FileHash -Algorithm SHA256 $_.FullName).Hash.ToLower(), $_.FullName.Substring($Evidence.Length).TrimStart('\').Replace('\', '/')
 } | Set-Content -Encoding ASCII (Join-Path $Evidence 'SHA256SUMS')
-Write-Host "DQ-1: $($summary.overall) ($($summary.passed)/$($summary.phases)). Evidence: $Evidence" -ForegroundColor $(if ($summary.overall -eq 'QUALIFIED') { 'Green' } else { 'Yellow' })
+Write-Host "DQ-1: $($summary.overall) ($($summary.passed)/$($summary.phases)); restore: $($summary.restore). Evidence: $Evidence" -ForegroundColor $(if ($summary.overall -eq 'QUALIFIED') { 'Green' } else { 'Yellow' })
