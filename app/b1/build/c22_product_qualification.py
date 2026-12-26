@@ -20,6 +20,10 @@ PARTS = {"QUOTATION_REGISTER", "RESEARCH_PROFILE", "PROVISION_MEANING_PACK"}
 VOLATILE = {"response_id", "timings_ms", "pack"}   # pack: names the generation it was issued on
 
 
+WORD = re.compile(r"[^\W_]+")
+ASKED = {"question", "queries", "read_as"}   # fields that repeat the question
+
+
 def link_tree(src: Path, dst: Path):
     for d, _, files in os.walk(src):
         to = dst / Path(d).relative_to(src)
@@ -52,6 +56,9 @@ def prepare(a):
            "results": str(work / "results.json"), "model": settings["Mimamsa:Research:Agent:Meaning:ModelDir"], "model_sha256": settings["Mimamsa:Research:Agent:Meaning:ModelSha256"],
            "settings": {k: v for k, v in settings.items() if not k.startswith(OWN)}, "questions": questions, "swap_questions": a.swap_questions if a.product else 0,
            "diagnostic_serve_unverified_vectors": a.diagnostic_serve_unverified_vectors}
+    if a.phrases:   # {"absent": {id: words that stand only in texts the library no longer serves}, "present": {id: words it does serve}}
+        ctx["phrases"] = json.loads(a.phrases.read_text(encoding="utf-8"))
+        ctx["questions"] = {**questions, **{"older-" + k: v for k, v in list(ctx["phrases"]["absent"].items())[::max(1, len(ctx["phrases"]["absent"]) // a.phrase_questions)]}}
     if a.reference_questions:
         ctx["reference_settings"] = {**settings, "Mimamsa:Research:Agent:Profile": str(a.profile.resolve()), "Mimamsa:Research:Agent:ProfileSha256": hashlib.sha256(a.profile.read_bytes()).hexdigest()}
         ctx["reference_questions"] = json.loads(a.reference_questions.read_text(encoding="utf-8"))
@@ -81,6 +88,32 @@ def differences(one: Path, other: Path) -> dict:
     return {**c, "which": {k: v[:12] for k, v in ids.items()}}
 
 
+def words(t: str) -> str:
+    return " " + " ".join(w.lower() for w in WORD.findall(t)) + " "
+
+
+def strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, (dict, list)):
+        for v in x.values() if isinstance(x, dict) else x:
+            yield from strings(v)
+
+
+def older_texts(work: Path) -> dict:
+    """Texts that travel only in the record of embedding groups must reach neither the search nor an answer. The present phrases
+    are the control: a search that finds nothing at all would pass the first check too."""
+    phrases, found = json.loads((work / "context.json").read_text(encoding="utf-8"))["phrases"], json.loads((work / "results.json").read_text(encoding="utf-8"))["phrases"]
+    out = {k: {"asked": len(phrases[k]), "found": sum(found[k][i] > 0 for i in phrases[k]), "which": [i for i in phrases[k] if (found[k][i] > 0) == (k == "absent")][:12]} for k in ("absent", "present")}
+    needles, hits, replies = {i: words(t) for i, t in phrases["absent"].items()}, [], 0
+    for f in sorted((work / "replies" / "full").glob("*.json")):
+        r = json.loads(f.read_text(encoding="utf-8"))
+        text = " | ".join(words(t) for t in strings({k: v for k, v in r.items() if k not in ASKED}))
+        replies += 1
+        hits += [f"{f.stem}: {i}" for i, n in needles.items() if n in text]
+    return {**out, "replies read": replies, "replies holding an absent phrase": hits[:12]}
+
+
 def compare(a):
     r = a.work / "replies"
     out = {"release files against the evaluated candidate": differences(r / "full", a.reference)}
@@ -89,6 +122,8 @@ def compare(a):
     if (r / "plain").exists():
         out["after the swap away"] = differences(r / "plain", r / "full")
         out["after the swap back"] = differences(r / "full_again", r / "full")
+    if "phrases" in json.loads((a.work / "context.json").read_text(encoding="utf-8")):
+        out["texts the library no longer serves"] = older_texts(a.work)
     print(json.dumps(out, indent=1))
 
 
@@ -105,6 +140,8 @@ def main():
     p.add_argument("--reference-questions", type=Path, help="also ask these of the development instance --settings describes, started with --profile")
     p.add_argument("--profile", type=Path)
     p.add_argument("--diagnostic-serve-unverified-vectors", action="store_true", help="test the loading path with vectors that fail their check; recorded in the results")
+    p.add_argument("--phrases", type=Path, help="phrases the search must not find (absent) and must find (present)")
+    p.add_argument("--phrase-questions", type=int, default=30, help="how many absent phrases are also asked as questions")
     p.set_defaults(run=prepare)
     c = sub.add_parser("compare")
     c.add_argument("--work", type=Path, required=True)
