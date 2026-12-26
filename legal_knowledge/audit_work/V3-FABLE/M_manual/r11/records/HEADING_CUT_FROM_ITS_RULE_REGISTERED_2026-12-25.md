@@ -132,3 +132,27 @@ Code read by the reviewer, no open point. The engineer's 304 answers of d99ae614
 - In 5 the missing words are now shown (Army Rules 34(1) and, twice, 52(1); Navy Pension Regulations 44, with the conditions of the allowance; Regulations for the Army 379). Each belongs to the rule whose heading stands above it. In 9 the gap is now marked, where the words are long or hold a numbered line.
 - **g2 met on these answers.** **g1:** every change goes the right way; that no unmarked gap is left is to be shown with tools_pkg/heading_gap.py on the reviewer's own answers of the next build, which hold the two known cases (rule 34 and rule 199).
 **Accepted as code**, as a change of its own after PR 237, with full checks and a clean Codex review.
+
+## Trial library, second build (mkr3d-exp18h-p2): checked, 26 December, 11:28
+
+Read from the stored results and replies; no program of mine was started. Tool: tools_pkg/trial_library_check.py.
+
+| Point | Found | Whose finding |
+| --- | --- | --- |
+| Search data | VERIFIED, all five checks pass; 32 sampled groups, 458 vectors, difference 0, tolerance 1e-4; the diagnostic switch is off in the run's own settings | Opus's run, results read by me |
+| Search by meaning on | log line: 17,589 texts from the release's vectors (17,120 different texts) | Opus's run, log read by me |
+| Replies | 114 of 114 equal to r7's settings on r7's library; only response id, times and the pack's name and hash differ; every reply has a pack | my own comparison |
+| Documents served | 5,168, as in r7 | import record read by me |
+| Older texts carried for the groups | 0 of 432 phrases found by the search, control 432 of 432; none stands in any of 145 replies outside the repeated question | search: Opus's run; replies: my own reading by script |
+| Groups file | the one in the site is byte for byte the one I looked at earlier | my own comparison |
+
+**Result: passed as a trial library with a development key, on the build computer.** Limits:
+
+- The check of the search data was called by a test, which then activates a linked copy of the library. It is the program's own check with its development
+  values (size 32), recorded as STUDY_OVERRIDE because the test names them. It is not a start through the installer.
+- Production still refuses the whole library until the limits for sampled checks are accepted (readiness register, item 6).
+- 20 of the 452 older texts have no words of their own; nothing is shown for them.
+- The 114 questions are used development questions: they show equality with r7, not quality.
+- The second computer has not been tried.
+
+PR 240 (head e36a3139) read, not run: right as code; the DONE line says that only the build computer was used.
