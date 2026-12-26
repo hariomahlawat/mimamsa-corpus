@@ -47,6 +47,7 @@
 | Area | State | Evidence or gap | Needs |
 | --- | --- | --- | --- |
 | Build from a clean checkout | PARTIAL | Shown for the internal candidate: one script builds and starts it from a fresh clone. Four inputs are not in Git and must be supplied by hash: the library, the vectors, the Manual store and two research tables. The full package build is not yet repeated | |
+| Relevant judgments held back | OPEN | 74 High Court judgments (46 Delhi, 27 Punjab and Haryana, 1 Jammu and Kashmir) were read and found relevant, are in the package, and cannot be found by a user: the site holds them back because the proof required for images inside their PDFs is missing (51 images within the page's own code, 23 images with a transparency layer; owner decision B2). The same 74 as in r7 | A way to give that proof; no rule is loosened |
 | Installation, guided setup | OPEN | Never run end to end ([DQ-1 plan](DQ1_EXECUTION_PLAN.md)) | **2nd machine** |
 | Production installation mode | PARTIAL | Blocker 5. PR 207 and PR 208 merged; the step stays closed in Setup | Owner |
 | Reinstall and uninstall keep data | PARTIAL | Covered in CI journeys; the bundle's own steps are not run | **2nd machine** |
