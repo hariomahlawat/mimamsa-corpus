@@ -53,3 +53,19 @@ Tested on a program the reviewer built from the commit, with library exp18h, the
 
 **Looked at in passing, no substitute for the test of r7:** this version also holds the named case and the closed block. 84 questions naming a judgment: 81 replies say that a held judgment is named, none of them has a block; three name none and have one. On the 80 the block stands under 74 answers, 16.5 % less above it. No page of the 522 is shown.
 **Decision:** accepted for the release branch after r7, as a change of its own with full checks and a clean Codex review. Not part of r7.
+
+## PR 237 moved to a5fcf96d after three findings of Codex: NOT accepted yet (26 December 2026)
+Read by the reviewer, not run. The acceptance of 123d9fb6 stands for that version only.
+**Correction to mark a6.** The reviewer called it met. The second half was not: the place of a dropped heading was not filled in the evaluated setting, and the reviewer did not see it because the answer only became one passage shorter. Codex found it.
+
+**What is right in a5fcf96d:** (a) a line with a verb of a rule is kept; none of the 42 headings of mark a3 contains such a verb; (c) heading and rule go together with the option for openings.
+**What is not:**
+1. **The test for a sentence looks at the wrong text.** `IsSentence(quote)` runs after the quotation has been extended by the text under the heading. That text nearly always has a verb of a rule, so the case "heading and rule, but the rule is already shown above" is no longer dropped, and the rule can appear twice. The test must look at the heading alone, before the extension. A test for this case is needed; the suite did not notice.
+2. **The replacement can land in the wrong list and be of the wrong kind.** It comes from all that was selected. Where the heading stood among the added or further provisions, the replacement is counted as a main passage; where a law passage falls out, a judgment can take its place.
+3. **Same passage, two objects.** "Not already shown" compares the objects; document and passage number should be compared, as elsewhere in this file.
+
+**Mark a6 made precise before the new run (one for one, no longer list):** the place goes to the next *law* passage of the general search that is not in the answer already, and only when the heading stood in one of the main places filled by the general search or the search by parts of the question. A heading among the added or further provisions leaves no replacement. Without such a passage the place stays empty.
+**New mark a8:** on the 80, the 18 and the 48 each replacement is listed with question, dropped heading and new passage; no rule stands twice in an answer; the main list is never longer than before the repair in number of passages. Marks a4, a6 and a7 are run again on the final version by the reviewer.
+
+## Inputs of the trial library checked (26 December 2026)
+The cut register (2a5e7862) equals the evaluated one (8ccc3681) except for 49 authorisations left out; restrictions (765), notices (589), order and all other fields are the same. The cut search data (3c484e6b) hold 17,120 vectors; each is in r7's file with the same key and the same bytes; 1,127 of r7's 18,247 are left out. The 17,589 texts of the log are provisions; some share a text, so fewer vectors are needed. Not checked by the reviewer: that the 49 are exactly the judgments not held, and that no needed vector is lacking (the program refuses such a file at the start).
