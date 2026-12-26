@@ -177,22 +177,24 @@ def test_the_installed_product_must_show_the_same_places_and_words(tmp_path, she
     assert "made-up" not in (tmp_path / "out.json").read_text(encoding="utf-8-sig") + json.dumps(json.loads((tmp_path / "answers.json").read_text(encoding="utf-8"))["answers"][0]["places"])
 
 
-def program(folder, core=b"core"):
+def program(folder, core=b"core", hybrid=b"hybrid"):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "Mimamsa.Web.dll").write_bytes(b"web")
     (folder / "Mimamsa.Core.dll").write_bytes(core)
+    (folder / "Mimamsa.Hybrid.dll").write_bytes(hybrid)
 
 
 def test_the_answers_belong_to_one_program(tmp_path):
-    want = {"program": {"Mimamsa.Web.dll": hashlib.sha256(b"web").hexdigest(), "Mimamsa.Core.dll": hashlib.sha256(b"core").hexdigest()}}
+    want = {"program": {"Mimamsa.Web.dll": hashlib.sha256(b"web").hexdigest(), "Mimamsa.Core.dll": hashlib.sha256(b"core").hexdigest(), "Mimamsa.Hybrid.dll": hashlib.sha256(b"hybrid").hexdigest()}}
     (tmp_path / "a.json").write_text(json.dumps(want), encoding="utf-8")
     (tmp_path / "old.json").write_text("{}", encoding="utf-8")
     program(tmp_path / "same" / "web")
     program(tmp_path / "other" / "web", b"another")
+    program(tmp_path / "search" / "web", hybrid=b"another")
     (tmp_path / "none").mkdir()
-    p = ps(functions("Other-Program") + "; ".join(f"'[' + (Other-Program '{tmp_path / f}' '{tmp_path / d}') + ']'" for f, d in (("a.json", "same"), ("a.json", "other"), ("a.json", "none"), ("old.json", "same"))))
+    p = ps(functions("Other-Program") + "; ".join(f"'[' + (Other-Program '{tmp_path / f}' '{tmp_path / d}') + ']'" for f, d in (("a.json", "same"), ("a.json", "other"), ("a.json", "none"), ("old.json", "same"), ("a.json", "search"))))
     got = p.stdout.splitlines()
-    assert got[0] == "[]" and got[1] == "[the answers were recorded with another program (Mimamsa.Core.dll)]" and "0 installed programs" in got[2] and "another program" in got[3], p.stdout + p.stderr
+    assert got[0] == "[]" and got[1] == "[the answers were recorded with another program (Mimamsa.Core.dll)]" and "0 installed programs" in got[2] and "another program" in got[3] and "(Mimamsa.Hybrid.dll)" in got[4], p.stdout + p.stderr
 
 
 @pytest.mark.parametrize("question, pack, said", [("another", True, "another question"), (REPLY["question"], False, "not comparable: response_id 1, timings_ms 1, pack 0")])

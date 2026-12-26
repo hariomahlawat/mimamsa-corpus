@@ -16,7 +16,7 @@ from pathlib import Path
 FORMAT = "mimamsa-dq1-answers/1"
 LISTS = ("evidence", "further_provisions")          # passages with words
 CHANGING = ("response_id", "timings_ms", "pack")    # new in each reply: an id, the times, the reference of the evidence pack
-PROGRAM = ("Mimamsa.Web.dll", "Mimamsa.Core.dll")
+PROGRAM = ("Mimamsa.Web.dll", "Mimamsa.Core.dll", "Mimamsa.Hybrid.dll")   # Hybrid holds the search by meaning
 LINKS = ("remedy_links", "also_close")              # places without words
 
 

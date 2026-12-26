@@ -246,7 +246,7 @@ function Other-Program([string]$file, [string]$root) {
     $want = ([IO.File]::ReadAllText($file) | ConvertFrom-Json).program
     $web = @(Get-ChildItem -LiteralPath $root -Recurse -File -Filter 'Mimamsa.Web.dll' -ErrorAction SilentlyContinue)
     if ($web.Count -ne 1) { return "$($web.Count) installed programs found under $root" }
-    foreach ($f in 'Mimamsa.Web.dll', 'Mimamsa.Core.dll') {
+    foreach ($f in 'Mimamsa.Web.dll', 'Mimamsa.Core.dll', 'Mimamsa.Hybrid.dll') {
         $here = Join-Path $web[0].DirectoryName $f
         if (-not $want.$f -or -not (Test-Path -LiteralPath $here) -or (Get-FileHash -Algorithm SHA256 -LiteralPath $here).Hash -ne $want.$f) { return "the answers were recorded with another program ($f)" }
     }
