@@ -122,8 +122,10 @@ def check():
     if (OUT / "HF_VERIFICATION.csv").exists():
         ver = {r["hf_path"]: r for r in read_csv(OUT / "HF_VERIFICATION.csv")}
         bad += [p for p, r in staged.items() if ver.get(p, {}).get("downloaded_sha256") != r["sha256"]]
-        if ver["<tree difference>"]["result"] != "ONLY_STAGED_PATHS_ADDED_NONE_REMOVED":
-            bad.append("tree difference")
+        for row, good in (("<tree difference>", "ONLY_STAGED_PATHS_ADDED_NONE_REMOVED"),
+                          ("<records inside the downloaded archive>", "MATCH")):
+            if ver.get(row, {}).get("result") != good:
+                bad.append(row)
     print("problems:", bad if bad else "none")
     return int(bool(bad))
 
