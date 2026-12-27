@@ -1,6 +1,6 @@
 # MIMAMSA Research Edition: readiness register
 
-**As of** 26 December 2026, morning, `release/r1.1`. The one shared record of both sessions: changes go here, not into a second list. Signing, production activation and operational release are on HOLD.
+**As of** 27 December 2026, `release/r1.1`. The one shared record of both sessions: changes go here, not into a second list. Signing, production activation and operational release are on HOLD.
 **States:** DONE (evidence exists), PARTIAL, OPEN, BLOCKED (waits on something named), HOLD (owner).
 **Needs:** what the item needs beyond ordinary development: **2nd machine**, **Owner**, **Reviewer**.
 
@@ -10,7 +10,7 @@
    (`AGENT_EXPERIMENT_REFUSED`). Both refusals are correct today, because neither file is bound to a signed release.
    Until they are bound, a pilot would run an older product than the one evaluated: the 2,125 copies the register
    permits, the Army Rules 1954 among them, could not be quoted.
-   **Update, 24 December:** the engineering is authorised (PD-BIND-01) and merged (PR 195). A package that carries them is not built.
+   **Update, 24 December:** the engineering is authorised (PD-BIND-01) and merged (PR 195). The trial library of 26 December carries them, with the development key; an installation package around it is not built yet.
 2. **The evaluation library is an experiment.** The current development library (5,168 documents) carries 196
    texts marked `EXPERIMENT_UNVERIFIED`, which production loads never accept. A pilot needs a library built from approved corrections.
    **Update, 26 December:** the program and the 30 corrected pages of the Tribunal's rules belong together, as the owner ordered. A
@@ -102,10 +102,11 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 ### Completed
 | Item | Evidence |
 | --- | --- |
-| Evaluation build the owner can use offline (r4) | accepted by the independent reviewer on 25 December; now the way back |
-| Evaluation build r5, commit 759b4d04 | built; every build check passed; 2,086 corrected pages served. Accepted by the independent reviewer on 25 December: 80 of 80 answers equal to the accepted test copy; one needed provision lost against r4, allowed by the owner. Now the way back; r4 kept |
-| Evaluation build r6, commit b460ace9 | built; every build check passed; library, vectors, settings and quotation register as in r5; 2,086 corrected pages served, 53 quotable. Accepted by the independent reviewer (AI) on 25 December: answers equal to the tested version, going back to r5 works. Now the way back from r7 |
-| Evaluation build r7, commit fda54f37 | built; every build check passed; library and vectors as in r6, 522 damaged judgment pages withheld from quotation (PR 233), judgments named in a question found first (PR 232), other judgments in a closed block (PR 235, owner PD-JB-01, evaluation builds only). Accepted by the independent reviewer (AI) on 26 December, all nine marks met. The current evaluation build |
+| Evaluation build the owner can use offline (r4) | accepted by the independent reviewer on 25 December. Kept |
+| Evaluation build r5, commit 759b4d04 | built; every build check passed; 2,086 corrected pages served. Accepted by the independent reviewer on 25 December: 80 of 80 answers equal to the accepted test copy; one needed provision lost against r4, allowed by the owner. Kept |
+| Evaluation build r6, commit b460ace9 | built; every build check passed; library, vectors, settings and quotation register as in r5; 2,086 corrected pages served, 53 quotable. Accepted by the independent reviewer (AI) on 25 December: answers equal to the tested version, going back to r5 works. Kept |
+| Evaluation build r7, commit fda54f37 | built; every build check passed; library and vectors as in r6, 522 damaged judgment pages withheld from quotation (PR 233), judgments named in a question found first (PR 232), other judgments in a closed block (PR 235, owner PD-JB-01, evaluation builds only). Accepted by the independent reviewer (AI) on 26 December, all nine marks met. Now the way back from r8 |
+| Evaluation build r8, commit cd5f16aa | built; every build check passed; library, search data, settings and quotation register as in r7; 2,086 corrected pages served, 53 quotable. New: a rule cut off from its heading opens at its own text (PR 237), words left out between a rule's opening and the quotation are quoted or marked (PR 242). Accepted by the independent reviewer (AI) on 27 December on 279 test answers: 52 needed provisions in the main list instead of 49, none lost by the key, going back to r7 works. **Mark a8 failed as worded** (four answers are one passage longer: two of the reviewer's 279, two of the engineer's used questions); accepted by the owner for `release/r1.1` and evaluation builds (PD-HD-01). **One new fault on record:** a quotation widened upwards can lose the label of a section that begins lower down in it, so the reader is not told that this section goes on (1 of 279 answers: Armed Forces Tribunal Act, sections 23 and 24); repair in work for the next build. The current evaluation build |
 | Setup installs what the evaluated search needs, on a development site | PR 236; tested with Setup's own functions, not yet on another computer |
 | Passages continue to their limits | PR 198, since r3; sections cut in the library itself are repaired in part (PR 215, 216, 219) |
 | Unread scanner text and AI transcriptions are labelled | since r3, seen on screen in the reader and in answers |
@@ -126,7 +127,7 @@ Dates are the engineer's, for work the engineer controls, from how long the last
 | 4 | Production installer, parts 1 and 2 (PR 207). **Merged** | done | Opus | 25 December |
 | 5 | Installer part 3: the kind of site is stated and never falls back; no unsigned model (PR 208). **Merged** | done | Opus | 25 December |
 | 6 | Limits for the sampled checks. Production refuses the **whole** library until they are accepted, search by words included. Measured here at full size; for the word index and the graph the recommendation is to check everything (67 s and 7 s; study merged, PR 213) | the second computer | Opus; owner accepts | here done; second computer after 12 January |
-| 7 | Production library: the 198 corrected judgments and orders (196 of them in the present library) keep their earlier text, the approved pages in, two-language instruments and Pension Regulations Part I corrected (both in the evaluation library of r5) | Astra, the owner's nominee, Codex | Opus, Fable | the trial library, for the development installation only, holds r7's content and is being built since 26 December (due 6 January); the approved one: no basis |
+| 7 | Production library: the 198 corrected judgments and orders (196 of them in the present library) keep their earlier text, the approved pages in, two-language instruments and Pension Regulations Part I corrected (both in the evaluation library of r5) | Astra, the owner's nominee, Codex | Opus, Fable | the trial library, for the development installation only, holds the content of r7 and r8 and was built on 26 December (`mkr3d-exp18h-p2`); the approved one: no basis |
 | 8 | Search by meaning that a site can check. **A condition for commissioning:** words alone are not enough. The evaluated vectors can be checked exactly (PR 211), so no replacement is needed; texts that differ in the production library need vectors of their own | the second computer; the model gate (owner) | Opus, Fable | check merged 25 December; use in production: no basis |
 | 10 | R1.1 package, development key | 4, 5; a library from 7 | Opus, Codex | 8 January with the trial library |
 | 11 | Installation without a network, backup and restore on the second computer | 10; the computer (12 January) | Opus, owner | 12 to 15 January |
