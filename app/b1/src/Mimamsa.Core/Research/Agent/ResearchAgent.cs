@@ -528,7 +528,7 @@ public sealed partial class ResearchAgent
                     from = top; quote = here[from..to]; opening = joined;
                 }
             }
-            shown.Add((p.DocId, p.Page, opening is { gap: false } j ? j.start : from, to));
+            shown.Add((p.DocId, p.Page, opening is { gap: false } j && j.page == p.Page ? j.start : from, to));   // an opening on the page before has that page's offsets
             bool pageRestricted = d.Quotable && d.RestrictedPages?.Contains(p.Page) == true;
             if (!d.Quotable || pageRestricted)
             {

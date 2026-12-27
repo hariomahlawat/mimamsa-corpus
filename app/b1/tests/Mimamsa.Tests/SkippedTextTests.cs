@@ -60,6 +60,13 @@ public class SkippedTextTests
     }
 
     [Fact]
+    public void WordsQuotedWithTheRestAreNotQuotedAgain()
+    {   // the skipped words are found as a passage of their own, later in the list (Codex, PR 242)
+        var e = Assert.Single(Ask(First + Second, Second, First.Trim()));
+        Assert.Equal(First + Second, e.Text);
+    }
+
+    [Fact]
     public void TheOrderOfThePassagesStays()
     {
         const string three = "\n\n6. Garages.\nThe garage allowance is paid to the owner of a lent van as well.";
