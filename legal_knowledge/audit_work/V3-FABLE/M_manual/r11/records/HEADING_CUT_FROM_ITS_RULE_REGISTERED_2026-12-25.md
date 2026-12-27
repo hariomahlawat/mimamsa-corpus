@@ -161,3 +161,31 @@ PR 240 (head e36a3139) read, not run: right as code; the DONE line says that onl
 
 PD-HD-01: accepted for the next evaluation build. a8 stays recorded as not met and no limit is changed. Still to be shown on that build: all marks a1 to a8 again,
 g1 on the reviewer's own answers (Army Rules 34, rule 199), and every lost passage read.
+
+## Evaluation build r8 (commit cd5f16aa), tested on a copy, 27 December, 11:38
+
+Contains PR 237 and PR 242 (skipped text, 8eb0f899). SHA256SUMS d20924ec...; all 359 files verified. Against r7 only four program files, one list of web files
+and build.json differ. 279 questions asked, every answer with a pack, search by meaning on (17,589 texts). AI review by scripts and reading, not legal review.
+
+| Mark | Result on r8 |
+| --- | --- |
+| a4 | met: needed provisions in the main list 49 to 52, anywhere 52 to 55, none lost by the key; main list of the 80 +0.12 % letters (limit 2 %); the 18 unchanged; the 48 +1.11 % |
+| a6 | met: no bare heading (3 in r7) |
+| a7 | met: the one pointer to a withheld page is the one of r7; 901 checked pages as quotable or not as in r7, the 522 withheld ones among them |
+| a8 | not met as worded, as accepted by the owner: one passage more in two answers (no. 43 of the 48, h_num 04) |
+| g1 | met: Army Rules 34 and rule 199 now come whole; no opening with skipped text and no mark is left (tools_pkg/heading_gap.py) |
+| g2 | met: 11 answers differ from the tested headings repair, all by text joined (7 passages) or a mark added (5) |
+| Lost passages | every passage that is gone against r7 was already gone in the tested repair and read there; none is gone beyond that |
+| Quoted twice | pairs with 12 words in common 38 in r7, 36 in r8; none new (tools_pkg/repeated_words.py) |
+| Way back | r7 started on the database r8 had used: 88 of 88 answers equal to r7's stored ones |
+
+a1, a2, a3 and a5 rest on the earlier checks of the same code; they were not repeated one by one.
+
+**One new small fault (open).** In one answer (a10) the quotation from the Armed Forces Tribunal Act was extended upwards. Its words still run into section 24, but the
+label "Section 24" and the offer to open the rest of that section are gone, so the reader is not told that section 24 goes on. Cause: Api.Agent.cs, UnitsTouched (and
+UnitsOfSpan) look only at the place where the quotation starts; the extension moves that place. Found in 1 of 12 extended passages (7 in these 279, 5 in the
+engineer's 304). The words shown are right. Asked for: labels from the place where the passage was found, or from all of its span.
+
+The engineer named d093 and d070: each loses a note on how to write an accused's rank at arraignment. Read: it answers neither question. In d070 rule 89 now comes with its text.
+
+**Result: r8 accepted as the current evaluation build**, with a8 and the fault above on record. r7 is the way back. Not a production build; nothing signed.
