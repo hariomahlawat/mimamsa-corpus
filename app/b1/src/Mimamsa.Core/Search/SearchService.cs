@@ -273,7 +273,7 @@ public sealed partial class SearchService
                     var phrases = AgentPlainWords && (agentService ?? ArmyService) == ArmyService ? PlainWords.For(cueText) : [];
                     var printed = phrases.Count == 0 ? [] : PlainHeadings(pix.Units.Where(u => !_docHidden(u.DocId)), phrases, hits).Take(1).ToList();   // a heading known to say it keeps the first place
                     var meant = printed.Concat(Meant(cueText, agentService).Where(h => printed.All(x => x.Unit.Id != h.Unit.Id))
-                                       .Where(h => !AgentMeaningAdmissible || h.Unit.Passages.Take(Math.Max(1, AgentLanePassagesPerProvision)).Any(p => !seen.Contains(p) && admit(p)))).Take(MeantStatutes + MeantRegulations).ToList();
+                                       .Where(h => !AgentMeaningAdmissible || h.Unit.Opens.Take(Math.Max(1, AgentLanePassagesPerProvision)).Any(p => !seen.Contains(p) && admit(p)))).Take(MeantStatutes + MeantRegulations).ToList();
                     foreach (var u in OutsidePart(meant.Select(h => h.Unit), hits.Select(h => h.Unit), lane))
                         AgentOutsidePart.UnionWith(u.Passages.Where(x => pix.UnitsAt(_ix.Passages[x].DocId, _ix.Passages[x].Page, _ix.Passages[x].CharStart).All(y => y.OutsideHeldPart)));
                     hits = OtherServiceLast(meant.Concat(hits.Where(h => meant.All(x => x.Unit.Id != h.Unit.Id))).ToList(), h => _ix.Service[h.Unit.Doc], agentService ?? ArmyService);
@@ -620,7 +620,7 @@ public sealed partial class SearchService
         foreach (var h in hits.Take(Math.Max(6, lane * 2)))
         {
             if (h.Unit.Omitted && !includeOmitted) continue;
-            foreach (var pi in h.Unit.Passages.Take(Math.Max(1, perProvision)))
+            foreach (var pi in h.Unit.Opens.Take(Math.Max(1, perProvision)))
                 if (outp.Count < lane && seen.Add(pi) && admit(pi)) outp.Add(pi);
             if (outp.Count >= lane) break;
         }

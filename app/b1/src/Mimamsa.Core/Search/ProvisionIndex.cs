@@ -27,6 +27,10 @@ public sealed record ProvisionUnit(string Id, int Doc, string DocId, string DocT
     public string? Caution { get; init; }
     /// A provision of an Act held for one part only, outside that part (HeldPart): it is not shown for its nearness in meaning alone.
     public bool OutsideHeldPart { get; init; }
+    /// The first of Passages ends with this provision's heading and holds no word of its text: it is opened at the next one (FirstPassage).
+    public bool HeadingCutOff { get; init; }
+    /// The passages a reader is shown for this provision, in order. Passages also lists the one that only prints its heading.
+    public IEnumerable<int> Opens => HeadingCutOff ? Passages.Skip(1) : Passages;
 }
 
 public sealed record ProvisionHit(ProvisionUnit Unit, string Tier, double Score, IReadOnlyList<string> Reasons);
@@ -183,8 +187,10 @@ public sealed partial class ProvisionIndex
             {
                 var sp = seg.Provisions[i];
                 if (passages[i].Count == 0) continue;   // nothing servable to open the unit at
+                var lead = ix.Passages[passages[i][0]]; int leadEnd = seg.Global(lead.Page, lead.CharEnd);
+                bool cut = passages[i].Count > 1 && !sp.Omitted && leadEnd > sp.Start && leadEnd < sp.NotesStart && HeadingAlone.Is(seg.Text[sp.Start..leadEnd], sp.Heading, seg.Text[leadEnd..sp.NotesStart]);
                 var unit = new ProvisionUnit($"{doc.DocId}#{kind}{sp.Number}", d, doc.DocId, doc.Title ?? doc.DocId, kind, sp.Number, sp.Heading,
-                    sp.Omitted, sp.StartPage, passages[i][0], passages[i], sp.NotesStart < sp.End) { Caution = sp.Caution, OutsideHeldPart = part?.Division is not null && !part.Provisions.Contains(i) };
+                    sp.Omitted, sp.StartPage, passages[i][cut ? 1 : 0], passages[i], sp.NotesStart < sp.End) { HeadingCutOff = cut, Caution = sp.Caution, OutsideHeldPart = part?.Division is not null && !part.Provisions.Contains(i) };
                 var tf = new Dictionary<string, int>(StringComparer.Ordinal);
                 void Add(string s, int w) { foreach (var t in Terms(s)) tf[t] = tf.GetValueOrDefault(t) + w; }
                 var body = seg.ProvisionText(sp);
