@@ -183,8 +183,12 @@ public enum EvidenceKind { QUOTATION, DISCOVERY }
 
 public sealed record EvidenceItem(string Ref, string DocId, string CopySha256, string Title, int Page, int Start, int End, string Text,
                                   EvidenceRole Role, string? DocType, string? IssueDate, EvidenceKind Kind = EvidenceKind.QUOTATION, bool Continues = false,
-                                  string? Applicability = null, EvidenceRest? Rest = null, EvidenceRest? Opening = null, bool OpeningGap = false)
+                                  string? Applicability = null, EvidenceRest? Rest = null, EvidenceRest? Opening = null, bool OpeningGap = false,
+                                  int? FoundAt = null)
 {
+    // FoundAt: where the passage was found, when the quotation was then widened upwards and starts before it
+    /// The passage holds the start of the quotation, or the place it was found at: the words can run from one provision into the next.
+    public bool StartsIn(Generation.Passage p) => p.DocId == DocId && p.Page == Page && (p.CharStart <= Start && Start < p.CharEnd || FoundAt is { } f && p.CharStart <= f && f < p.CharEnd);
     // every page whose text this item displays: its own, and those of its opening words and continuation
     public IReadOnlyList<int> Pages => new[] { Page, Opening?.Page ?? Page, Rest?.Page ?? Page }.Distinct().OrderBy(p => p).ToList();
 }
@@ -601,7 +605,7 @@ public sealed partial class ResearchAgent
             int start = movedFrom.GetValueOrDefault((x.DocId, x.Page, x.Start), x.Start);
             return selected.FindIndex(y => y.Item1.DocId == x.DocId && y.Item1.Page == x.Page && y.Item1.CharStart <= start && start < y.Item1.CharEnd);
         }
-        evidence = evidence.OrderBy(At).Select((x, i) => x with { Ref = "E" + (i + 1), Continues = continues.Contains((x.DocId, x.Page, x.Start)) }).ToList();
+        evidence = evidence.OrderBy(At).Select((x, i) => x with { Ref = "E" + (i + 1), Continues = continues.Contains((x.DocId, x.Page, x.Start)), FoundAt = movedFrom.TryGetValue((x.DocId, x.Page, x.Start), out int fa) ? fa : null }).ToList();
         if (rests.Count > 0)
             evidence = evidence.Select(x => rests.TryGetValue((x.DocId, x.Page, x.Start), out var r) && ok.Contains(r.Id) ? x with { Rest = r.Part, Continues = r.More } : x).ToList();
         if (opens.Count > 0)

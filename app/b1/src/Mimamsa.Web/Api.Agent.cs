@@ -351,6 +351,8 @@ public static partial class Api
                 }
                 return [];
             }
+            // a quotation widened upwards can begin in one provision and hold the start of the next, where it was found: both are named
+            string[]? UnitsOfItem(EvidenceItem e) => UnitsOfSpan(e.DocId, e.Page, e.Start) is { } own && e.FoundAt is { } f ? own.Union(UnitsOfSpan(e.DocId, e.Page, f) ?? []).ToArray() : UnitsOfSpan(e.DocId, e.Page, e.Start);
             // passages outside the part their Act is held for: those some search led by meaning, less those any search found otherwise
             var outsidePart = new HashSet<string>(StringComparer.Ordinal); var foundOtherwise = new HashSet<string>(StringComparer.Ordinal);
             var carried = new Dictionary<string, (Mimamsa.Core.Generation.Passage Passage, int Rank, int Order)>(StringComparer.Ordinal);   // PREREG_LC (dev only)
@@ -678,12 +680,12 @@ public static partial class Api
             if (candTrace is not null)
                 CandidateLog.Append(new { at = DateTimeOffset.UtcNow, question = q, queries = candTrace, abstained,
                     service = s.Search.QuestionService(q),
-                    shown = evidence.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, role = e.Role.ToString(), units = UnitsOfSpan(e.DocId, e.Page, e.Start) }).ToList(),
+                    shown = evidence.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, role = e.Role.ToString(), units = UnitsOfItem(e) }).ToList(),
                     rule_ranks = ruleLog.Count > 0 ? ruleLog : null,
-                    further = further?.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, units = UnitsOfSpan(e.DocId, e.Page, e.Start) }).ToList() });
+                    further = further?.Select(e => new { e.Ref, doc = e.DocId, page = e.Page, start = e.Start, end = e.End, units = UnitsOfItem(e) }).ToList() });
             // PREREG_PCA (dev only): what a further provision's own text presupposes; one note per unit, further provisions only
             string[]? PresupposesOf(EvidenceItem e) => PresupposesNotes(exp) is not { } pn || further?.Contains(e) != true ? null
-                : (UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []) is not { Length: > 0 } un ? null
+                : (UnitsOfItem(e) ?? []) is not { Length: > 0 } un ? null
                 : un.Where(pn.ContainsKey).Select(u => (un.Length > 1 ? (u.Contains("#r") ? "Rule " : "Section ") + u[(u.IndexOf('#') + 2)..] + ": " : "") + pn[u]).ToArray() is { Length: > 0 } got ? got : null;
             // PREREG_RQ3b: the remedies held for the question's service, by their own printed headings; none already quoted
             object RemedyLinksJson(Mimamsa.Core.Search.RemedyLane lane, Mimamsa.Core.Search.ProvisionIndex rix, HashSet<string> quoted)
@@ -694,7 +696,7 @@ public static partial class Api
                     .OrderBy(u => u.DocId.StartsWith("act-army", StringComparison.Ordinal) ? 0 : 1).ThenBy(u => u.StartPage)
                     .Select(u => new { doc_id = u.DocId, title = u.DocTitle, kind = u.Kind, number = u.Number, heading = u.Heading, page = u.StartPage, link = $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.StartPage}" }).ToList();
             }
-            string? CoversOf(EvidenceItem e) => FactsOf(exp)?.CoversFor(e.DocId, (UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).Select(u => u[(u.IndexOf('#') + 2)..]).ToList(), (e.Opening is { } op1 ? op1.Text + "\n" : "") + e.Text + (e.Rest is { } re1 ? "\n" + re1.Text : ""));
+            string? CoversOf(EvidenceItem e) => FactsOf(exp)?.CoversFor(e.DocId, (UnitsOfItem(e) ?? []).Select(u => u[(u.IndexOf('#') + 2)..]).ToList(), (e.Opening is { } op1 ? op1.Text + "\n" : "") + e.Text + (e.Rest is { } re1 ? "\n" + re1.Text : ""));
             // the sections a class line names, each opening at its own page
             object OthersNamed(string docId, string line) => System.Text.RegularExpressions.Regex.Matches(line, @"(?<w>Section|Rule)s? (?<n>\d+[A-Z]*(?:(?:, | and )\d+[A-Z]*)*)")
                 .SelectMany(m => m.Groups["n"].Value.Replace(" and ", ", ").Split(", ").Select(n => (Word: m.Groups["w"].Value, Number: n)))
@@ -704,7 +706,7 @@ public static partial class Api
             // Counted with the same visibility rules as that page, never used to choose or order passages.
             var provPix = ProvisionViewOn && host.NoticesEnabled ? PagesOf(s) : null;
             List<int> UnitsTouched(EvidenceItem e) => provPix is null || s.Generation.Documents.GetValueOrDefault(e.DocId) is null or { IsCaseLaw: true } ? []
-                : Enumerable.Range(0, provPix.Units.Count).Where(i => provPix.Units[i].DocId == e.DocId && provPix.Units[i].Passages.Any(k => ix.Passages[k] is var p && p.Page == e.Page && p.CharStart <= e.Start && e.Start < p.CharEnd)).ToList();
+                : Enumerable.Range(0, provPix.Units.Count).Where(i => provPix.Units[i].DocId == e.DocId && provPix.Units[i].Passages.Any(k => e.StartsIn(ix.Passages[k]))).ToList();
             List<int> UnitsShown(EvidenceItem e) => ProvisionsPrinted(UnitsTouched(e), i => provPix!.Units[i].Number, e.Opening?.Text, e.Text);
             // the shown words can end inside their provision, before a condition or an exception: name it and open the whole text
             object? GoesOn(EvidenceItem e)
@@ -768,10 +770,10 @@ public static partial class Api
                 judgments_apart = CourtPassagesApart(exp, () => s.Search.NamesCase(ans.Question), evidence.Select(e => (e.Ref,
                     e.Role != EvidenceRole.CONTRARY && s.Generation.Documents.GetValueOrDefault(e.DocId)?.IsCaseLaw == true))),
                 clarification = ClarificationOf(exp) is not { } clar || further is not { Count: > 0 } || abstained ? null
-                    : clar.For(evidence.SelectMany(e => UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase), further.Select(e => (e.Ref, (IReadOnlyList<string>)(UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []))).ToList()) is not { } offer ? null
+                    : clar.For(evidence.SelectMany(e => UnitsOfItem(e) ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase), further.Select(e => (e.Ref, (IReadOnlyList<string>)(UnitsOfItem(e) ?? []))).ToList()) is not { } offer ? null
                     : new { id = offer.Id, question = offer.Question, choices = offer.Choices.Select(c => new { value = c.Value, label = c.Label }), placements = offer.Placements.ToDictionary(x => x.Key, x => new { promote = x.Value.Promote, withhold = x.Value.Withhold }) },
                 remedy_links = abstained || evidence.Count == 0 || exp.LaneStart != 3 || RemedyOf(exp) is not { } rll || ProvisionsOf(s) is not { } rlix ? null   // PREREG_RQ3b (dev only)
-                    : RemedyLinksJson(rll, rlix, evidence.Concat(further ?? []).SelectMany(e => UnitsOfSpan(e.DocId, e.Page, e.Start) ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase)),
+                    : RemedyLinksJson(rll, rlix, evidence.Concat(further ?? []).SelectMany(e => UnitsOfItem(e) ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase)),
                 further_provisions = further?.Select(EvidenceJson),   // PREREG_FP (dev only): shown under a collapsed "Further provisions" heading
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },

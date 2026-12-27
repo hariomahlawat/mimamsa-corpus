@@ -67,6 +67,36 @@ public class SkippedTextTests
     }
 
     [Fact]
+    public void APassageHigherUpOnThePageIsNotTakenAsShown()
+    {   // it stands in the marked gap: an offset of the page before must not make it count as part of the quotation below it
+        const string key = "The garage allowance is not paid while the van is under repair.";
+        string gap = string.Concat(Enumerable.Repeat("A van is lent out. ", 40));
+        var es = Ask("(1) " + gap + key + " " + gap + "\n\n" + Second, Second, key);
+        Assert.Equal(2, es.Count); Assert.Contains(es, e => e.Text == Second && e.OpeningGap); Assert.Contains(es, e => e.Text.Contains(key));
+    }
+
+    [Fact]
+    public void AQuotationWidenedOverTheEndOfOneRuleNamesTheNextOneToo()
+    {   // the skipped words stand in rule 5 alone; the passage found holds the end of rule 5 and the start of rule 6
+        const string three = "\n\n6. Garages.\nA garage for a lent van is swept by the driver who is paid the allowance.";
+        var e = Assert.Single(Ask(First + Second + three, Second + three));
+        Assert.Equal((0, First.Length), (e.Start, e.FoundAt)); Assert.Contains("6. Garages.", e.Text);
+        Passage P(string doc, int page, int from, int to) => new(doc, "p", page, from, to, null, "");
+        Passage above = P("r-one", 2, 0, First.Length), found = P("r-one", 2, First.Length, First.Length + Second.Length + three.Length);
+        (string Number, Passage[] In)[] units = [("5", [above, found]), ("6", [found]), ("7", [P("r-one", 1, 0, 900), P("r-two", 2, 0, 900), P("r-one", 2, e.End, e.End + 90)])];
+        var touched = units.Where(u => u.In.Any(e.StartsIn)).Select(u => u.Number).ToList();
+        Assert.Equal(["5", "6"], Mimamsa.Web.Api.ProvisionsPrinted(touched, x => x, e.Opening?.Text, e.Text));
+    }
+
+    [Fact]
+    public void AQuotationThatWasNotWidenedHasNoSecondPlace()
+    {
+        var e = Assert.Single(Ask(Second, Second));
+        Assert.Null(e.FoundAt);
+        Assert.False(e.StartsIn(new Passage("r-one", "p", 2, 1, e.End, null, ""))); Assert.True(e.StartsIn(new Passage("r-one", "p", 2, 0, 1, null, "")));
+    }
+
+    [Fact]
     public void TheOrderOfThePassagesStays()
     {
         const string three = "\n\n6. Garages.\nThe garage allowance is paid to the owner of a lent van as well.";
