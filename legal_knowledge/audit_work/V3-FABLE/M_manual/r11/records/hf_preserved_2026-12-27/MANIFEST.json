@@ -1,0 +1,343 @@
+{
+ "made": "2026-12-27",
+ "note": "Preserved working material and public source PDFs, uploaded before local removal. Not part of the published corpus; not authenticated; no legal approval.",
+ "files": [
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw2/aphc_criminal_rules_1990.pdf",
+   "bytes": 1758992,
+   "sha256": "b05569c437e3a12d4980ea5c5a426f1c757e3f5cf80db69b75905fa3e245cfce",
+   "source_url": "https://aphc.gov.in/docs/crlrulescircularorders1990.pdf",
+   "retrieved_at": "2026-12-16T14:20:35Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw2/hcraj_general_rules.pdf",
+   "bytes": 6069074,
+   "sha256": "a723ded8dabe145a313d9cc153409b037a093f25261442c97e85b57221a84529",
+   "source_url": "https://hcraj.nic.in/hcraj/Allfiles/GeneralRules_CivilCriminal_02092020.pdf",
+   "retrieved_at": "2026-12-16T14:20:41Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw2/iso_rules_2025_egazette_263405.pdf",
+   "bytes": 657241,
+   "sha256": "599dde4ac603cbcf94d76f73a3908c16acdbf4a3fb27bb2233e8c48b0c6a5623",
+   "source_url": "https://egazette.gov.in/WriteReadData/2025/263405.pdf",
+   "retrieved_at": "2026-12-16T14:20:23Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw2/iso_rules_2025_pib.pdf",
+   "bytes": 840178,
+   "sha256": "01eba32817b1d38dfb4039f9b6e6b6d52e9e4d3c171d72f29f6cd3e8fe6137f4",
+   "source_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc2025528559401.pdf",
+   "retrieved_at": "2026-12-16T14:20:28Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw2/tshc_amendment_2024.pdf",
+   "bytes": 3407878,
+   "sha256": "bac307bd0205db51ed1b05932cfcb163f22e3a878155ffa636eaabe7daed4682",
+   "source_url": "https://tshc.gov.in/documents/2024_11_22T16_05_59_Amendment_to_Criminal_Rules_of_Practice_and_Circular_Orders_1990.pdf",
+   "retrieved_at": "2026-12-16T14:20:44Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw2/uk_hc_general_rules_criminal.pdf",
+   "bytes": 4503903,
+   "sha256": "a880bcfd227ba8e141d41c8e898e2cdd4b7d4822ad47cf5ed460c031f9a21634",
+   "source_url": "https://cdnbbsr.s3waas.gov.in/s37a68443f5c80d181c42967cd71612af1/uploads/2025/12/20251211217833908.pdf",
+   "retrieved_at": "2026-12-16T14:20:53Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw3/er2023_desw.pdf",
+   "bytes": 49925674,
+   "sha256": "68bd4f3b1b8a648ffa91c68e770a290598795ab1cae1b145070451a7fd3a13e6",
+   "source_url": "https://desw.gov.in/sites/default/files/Entitlement%20Rules%202023.pdf",
+   "retrieved_at": "2026-12-16T14:24:29Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_010_20170629.pdf",
+   "bytes": 621966,
+   "sha256": "897307775ca5cca734d92576d8da24dd75448be4b854d3fdd55d145d612cf550",
+   "source_url": "https://desw.gov.in/sites/default/files/2017-06.29-Pen-Legal.pdf",
+   "retrieved_at": "2026-12-16T14:35:14Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_013_20170519.pdf",
+   "bytes": 1393159,
+   "sha256": "d7cf1f6af3082ced57d22c3a1da084e1ebbb1df4f803d4055acaefe0c9c6f34a",
+   "source_url": "https://desw.gov.in/sites/default/files/2017.05.19-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:18Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_019_20160808.pdf",
+   "bytes": 1299216,
+   "sha256": "34bbb692355e4256e1087f643692d3489e8d72bdf870dd75f26675aa8305aaad",
+   "source_url": "https://desw.gov.in/sites/default/files/2016.08.08-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:23Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_025_20160517.pdf",
+   "bytes": 62741,
+   "sha256": "1e83bb66d1c346b168e47acfd847dedd7f2838a9aeff6cc029dbf3b6a750eb22",
+   "source_url": "https://desw.gov.in/sites/default/files/2016.05.17-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:27Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_048_20141015.pdf",
+   "bytes": 521923,
+   "sha256": "0c3db9b85737d6c008f224bae5e5e4f40972484a9cb3a7066004169fcdb2037d",
+   "source_url": "https://desw.gov.in/sites/default/files/2014.10.15-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:30Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_049_20140915.pdf",
+   "bytes": 2515434,
+   "sha256": "9d2a911750b41744f52d5ea8d2a1f56c01176f25f5c08aaa4954318431232b86",
+   "source_url": "https://desw.gov.in/sites/default/files/2014.09.15-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:36Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_077_20120525.pdf",
+   "bytes": 492194,
+   "sha256": "3ad83aa67456bb3d84d8667d1dbb5c3aa24ba9a46178954ed55bcf680afe7783",
+   "source_url": "https://www.desw.gov.in/sites/default/files/2012.05.25-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:40Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_093_20110215.pdf",
+   "bytes": 1227630,
+   "sha256": "37515e3f90dc749ce13aec76579577eb868f8da2f39f0b2519f4c08cf62a1486",
+   "source_url": "https://www.desw.gov.in/sites/default/files/2011.02.15-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:44Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_117_20100119.pdf",
+   "bytes": 321747,
+   "sha256": "d44f1fd5b7dac578d0df92d85137c8fc61ce1da1a2314e423e7074c26d34dc27",
+   "source_url": "https://www.desw.gov.in/sites/default/files/2010.01.19-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:49Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_138_20090505.pdf",
+   "bytes": 573061,
+   "sha256": "f2c84cf84a065a091789ecd82438c554361b1682bb4ff706bdd85ee01f8a0079",
+   "source_url": "https://www.desw.gov.in/sites/default/files/2009.05.05-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:53Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_139_20090504.pdf",
+   "bytes": 349640,
+   "sha256": "8be91c5b8c08049aca8732effb4e5cb51c15464ea0cf224962565397a052574b",
+   "source_url": "https://www.desw.gov.in/sites/default/files/2009.05.04-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:35:57Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_171_20050901.pdf",
+   "bytes": 3189986,
+   "sha256": "0f8ebf32adffbc376498de342be0f9db2e19f671e58fb2767da7d3cc96e0d3cb",
+   "source_url": "https://desw.gov.in/sites/default/files/2005.09.01-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:36:01Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_200_20010207.pdf",
+   "bytes": 899075,
+   "sha256": "1bf9c75b7eca5b8acfd121e2f29ee0b50a6bf66343ae7db615ceeb43621a98c2",
+   "source_url": "https://www.desw.gov.in/sites/default/files/2001.02.07-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:36:05Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_201_20010131.pdf",
+   "bytes": 5310343,
+   "sha256": "a4d8db3099f1dd4c92a3e7753e38da91c99adcabbba479333d31df647a22b707",
+   "source_url": "https://www.desw.gov.in/sites/default/files/2001.01.31-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:36:10Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_224_19981027.pdf",
+   "bytes": 1987749,
+   "sha256": "0f7be8ef7a6e87ab30731276dc3065a1d536e4837e3151eb1d5dba8f19422bf4",
+   "source_url": "https://desw.gov.in/sites/default/files/1998.10.27-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:36:15Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/desw_299_19840706.pdf",
+   "bytes": 986555,
+   "sha256": "fc3d978998be2d30dc22ddf9ddab65d2812226dab7d7b02191ae1f90047faeac",
+   "source_url": "https://desw.gov.in/sites/default/files/1984.07.06-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T14:36:19Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw4/pra_part2_2008_desw.pdf",
+   "bytes": 868605,
+   "sha256": "e0fc015d271c6b80d6fb8aa66a8a93b974086fda084cbe36b4c61120852f4f05",
+   "source_url": "https://desw.gov.in/sites/default/files/PRA-Pt-II(2008).pdf",
+   "retrieved_at": "2026-12-16T14:36:23Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw5/deswc_03_20250430.pdf",
+   "bytes": 721077,
+   "sha256": "a3c0c05299f0c883a7ea7eaeb9c05e2a9b3dfa6ae061bf3702ebae4601073884",
+   "source_url": "https://desw.gov.in/sites/default/files/CAA.pdf",
+   "retrieved_at": "2026-12-16T15:00:09Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw5/deswc_06_20231227.pdf",
+   "bytes": 259375,
+   "sha256": "a3f18646befbdfc6a72287151f6591d0cd382a496838ac4bcd18ece88e35e8a9",
+   "source_url": "https://desw.gov.in/sites/default/files/Rounding%20off%20%26%20Broad%20Banding%20of%20disability.pdf",
+   "retrieved_at": "2026-12-16T15:00:13Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw5/deswc_14_20221014.pdf",
+   "bytes": 494304,
+   "sha256": "45b1b9d516fb3d20f0410d0a1a378749b9b25dd7eb9c11371ccf28d8caf09d5e",
+   "source_url": "https://www.desw.gov.in/sites/default/files/withdrawn.pdf",
+   "retrieved_at": "2026-12-16T15:00:17Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw5/deswc_16_20220729.pdf",
+   "bytes": 786228,
+   "sha256": "362ec30b019f803da10704dd5bffa7699df9e1c66beac0c93bf25ce30be7a376",
+   "source_url": "https://www.desw.gov.in/sites/default/files/WE-29.07.2022_1.pdf",
+   "retrieved_at": "2026-12-16T15:00:21Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw5/deswc_26_20210902.pdf",
+   "bytes": 536699,
+   "sha256": "07212085042b6f4a27861e5eb5deeb3dcc2280825ee2400fa764737a0cc6a295",
+   "source_url": "https://www.desw.gov.in/sites/default/files/2021.09.02-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T15:00:25Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw5/deswc_27_20210617.pdf",
+   "bytes": 44703,
+   "sha256": "a15f217adc00257003c79ba3d84fc7aa4aa4b6e5db5fd7f9dfd254720b1ce5f0",
+   "source_url": "https://www.desw.gov.in/sites/default/files/2021.06.17-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T15:00:29Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw5/deswc_31_20210201.pdf",
+   "bytes": 616688,
+   "sha256": "6954660c74031cf3fcd68eabdfce20dc8086546b7bc30b8a5b0ee2d40568fa33",
+   "source_url": "https://desw.gov.in/sites/default/files/2021.01.28-Pen-Legal1.pdf",
+   "retrieved_at": "2026-12-16T15:00:33Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw5/deswc_35_20201118.pdf",
+   "bytes": 648962,
+   "sha256": "a5f699528103acede8e321b6b174030e192253d9340765ffa31d87c8945cd0a1",
+   "source_url": "https://desw.gov.in/sites/default/files/2020.11.18-Pen-Legal_0.pdf",
+   "retrieved_at": "2026-12-16T15:00:37Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw5/deswc_37_20201005.pdf",
+   "bytes": 59009,
+   "sha256": "328fc1ebeaafee7307336ce1a0f6fc3109e7a73251787ab769faf73da095449e",
+   "source_url": "https://desw.gov.in/sites/default/files/2020.10.05-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T15:00:40Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw6/desw_005_20170905.pdf",
+   "bytes": 7482981,
+   "sha256": "9814135ce2845ffe3867b0a14a685a8cf74285a92e0621934de4605676bc4355",
+   "source_url": "https://desw.gov.in/sites/default/files/2017.09.05-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T15:09:38Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw6/desw_006_20170904.pdf",
+   "bytes": 304240,
+   "sha256": "59196b02aa8d6e4a9a01f5128c739cc6a1181af3decda5a85e6ccd1b6a793779",
+   "source_url": "https://desw.gov.in/sites/default/files/2107.09.04--Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T15:09:41Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw6/desw_007_20170904.pdf",
+   "bytes": 85695,
+   "sha256": "0e49234a3ee07a0085883b3a9a36efe5881ea752538b1ad8a74162b00567157a",
+   "source_url": "https://desw.gov.in/sites/default/files/2017.09.04-Pen-Policy.pdf",
+   "retrieved_at": "2026-12-16T15:09:46Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw/er2008_desw.pdf",
+   "bytes": 950023,
+   "sha256": "e268b638ffcace899ba896dc9898a75b2068192a5efaa25c08778145df824d21",
+   "source_url": "https://desw.gov.in/sites/default/files/ER-2008.pdf",
+   "retrieved_at": "2026-12-16T14:12:59Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw/iso_act_2023_gazette_248104.pdf",
+   "bytes": 141402,
+   "sha256": "3e76c9c37b39568d8d6214aa38812fb237f3356428ec5e4ed892ccdab70c5ab5",
+   "source_url": "https://egazette.gov.in/WriteReadData/2023/248104.pdf",
+   "retrieved_at": "2026-12-16T14:13:13Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/acquired-2026-12-16/raw/iso_act_commencement_sro13e_254112.pdf",
+   "bytes": 554011,
+   "sha256": "c91a1caf4051521bbee5d0184816ab5261eac4140a063d24855531f37dd24a93",
+   "source_url": "https://egazette.gov.in/WriteReadData/2024/254112.pdf",
+   "retrieved_at": "2026-12-16T14:15:10Z",
+   "http_status": "200"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/vision/vision-2026-12-18/MANIFEST.json",
+   "bytes": 410937,
+   "sha256": "bfd2da3d9af92e2fd9981c6909312bc1a4a3bd1d78c2b1b21384c9290d68e33c"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/vision/vision-2026-12-18b/MANIFEST.json",
+   "bytes": 543225,
+   "sha256": "8a153cb4e0edbeb7fcf4e36cf7fbb1c32435632ca8a36c8da9019a04f8891fe5"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/vision/vision-2026-12-18c/MANIFEST.json",
+   "bytes": 882865,
+   "sha256": "2043e26fd1bd546ff83c3f58b2d3cfb7dcfa4563a588ab09e91e805dd9d47d36"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/vision/vision-2026-12-18c/fable_vision_transcription_work.zip",
+   "bytes": 454218979,
+   "sha256": "d3e0afb1988ea6943f619ab67cdefd997a3c9c3d70246abeafb2d28a9b2b27de"
+  },
+  {
+   "path": "derived/fable-preserved-2026-12-27/vision/older_versions_only.zip",
+   "bytes": 459157,
+   "sha256": "3f57f85ef87b4024539f5f84495df96fbceb8f35617bf2a7415b9dc12a02a7c6"
+  }
+ ]
+}
