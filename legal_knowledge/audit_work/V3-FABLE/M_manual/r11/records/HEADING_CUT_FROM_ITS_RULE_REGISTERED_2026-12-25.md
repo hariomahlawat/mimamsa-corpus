@@ -189,3 +189,19 @@ engineer's 304). The words shown are right. Asked for: labels from the place whe
 The engineer named d093 and d070: each loses a note on how to write an accused's rank at arraignment. Read: it answers neither question. In d070 rule 89 now comes with its text.
 
 **Result: r8 accepted as the current evaluation build**, with a8 and the fault above on record. r7 is the way back. Not a production build; nothing signed.
+
+## r9 tested, 27 December 2026 (commit d15e37c4)
+
+Tested on a copy with its own port and database, started with its own launcher. SHA256SUMS `a0262d8334ef7ea3…`, 359 files right. Against r8 only the label repair (PR 244) differs in the program; settings, library, register and vectors are the same.
+
+| Mark | Result |
+| --- | --- |
+| l1, a10 names sections 23 and 24 and offers the rest of 24 | met: both labels, the pointer and the rest of section 24 are back; label and pointer as in r7 |
+| l2, no change where the quotation was not extended | met: 278 of 279 answers equal to r8 in every field except the reply number, times and pack; a10 is the only one that differs, in three fields |
+| l3, test | met earlier |
+
+- All 279 answers came with a pack; 17,589 texts in the search by meaning. 901 pages: quotable or not exactly as in r8.
+- The marks a4 to a8, g1 and g2 stand as for r8, since the answers are the same; a8 stays failed, accepted by the owner.
+- Way back: r8 started on the database r9 had used gives 88 of 88 stored answers.
+
+**r9 is accepted as an evaluation build** (independent AI review, not legal review; not for production). Tool: `tools_pkg/build_answers_compare.py`.
