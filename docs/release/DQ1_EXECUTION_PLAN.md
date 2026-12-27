@@ -1,6 +1,9 @@
 # DQ-1: deployment qualification on an isolated Windows host
 
-DQ-1 is the outstanding deployment qualification for R1-RC3 (acceptance record condition 2, register 5.1). The guided
+**The package for the trial of January 2027 is `R11-TRIAL-1`.** The copy of this plan inside the package is older and still shows the
+RC-3 command: on the day, use this one.
+
+DQ-1 is also the outstanding deployment qualification for R1-RC3 (acceptance record condition 2, register 5.1). The guided
 installation and its recovery paths have never run end to end. This plan runs them once, on a host that matters to
 nobody, from the offline media only. **Never run it on a development machine.**
 `tools/release/dq1/Invoke-DQ1.ps1` refuses to start unless all of these hold:
@@ -18,33 +21,37 @@ nobody, from the offline media only. **Never run it on a development machine.**
 ## Media (all offline)
 | Item | Source |
 | --- | --- |
-| RC-3 bundle `Mimamsa-R1-RC3-win-x64-full`, id `50ae6e06…` | `E:\Mimamsa-Distribution\bundles` (controlled storage) |
+| Package `R11-TRIAL-1`, 23,084 files, id `0cf6ac9ffc2b382fcb968554bbb3b8ffaafab442283d4fcc0aaede14e2fa4656` ([specification](bundles/r11-trial-1.json)) | `<EVIDENCE>\r11-trial-1\bundle` on the build computer. Any changed file means a new id and a new check |
+| `answers-r11-trial-1.json`, 20 answers for phases Q and Y, sha256 `1ea2deb716a761cff26467d0a833e8a727f15aef72fcccc9d2a55d6ac53b7ec9` | `<EVIDENCE>\r11-trial-1\travels`. Not in the repository |
+| The private Manual's folder, for `-ManualStore` | Handed over apart, on the owner's media. Never in the package, the evidence or the repository |
+| The installation sheet, typed from the owner's paper copy | Made when the test media exist: it names the package and the trust list ([page](INSTALLATION_SHEET.md)) |
 | Initial exclusion media (`TRUST_LIST.json`, `u.json`, `u.sig`) | **For this test only**, signed with a development key (owner, 24 December 2026; see "Test media"). Without the media, phases L, C, S, B, R and X are BLOCKED. |
-| `Invoke-DQ1.ps1` | This repository, `tools/release/dq1/` |
+| `Invoke-DQ1.ps1`, sha256 `6817a1ddfc175fef59ff5ee442642c2701bb8102726145cd853d6ac04204de45` with Windows line ends (as stored in Git: `8c00fd24…9901`) | `<EVIDENCE>\r11-trial-1\travels`, a copy of `tools/release/dq1/` |
 | Empty removable volume | For the evidence |
 
 ## Before the day (planned for about 12 January 2027)
 | What must exist | State | By |
 | --- | --- | --- |
 | The computer: freshly reset, no network, meeting "Host" above | The owner has said yes | 12 January |
-| The package | RC-3 exists. An R1.1 package is not built: it needs a library from approved corrections and the binding of the register, profile and vectors | Decide on 8 January which one is tested |
-| Test media | Not issued. They wait for the package | The day the package is fixed |
+| The package | `R11-TRIAL-1` is assembled and accepted for the installation test by the independent reviewer (AI), 27 December. Its library is a trial library with corrected texts that no person has checked: development installation only | Done |
+| Test media | Prepared **unsigned** against this package, valid until 20 January. No key is made and nothing is signed: the tool needs two test keys and the owner's yes names one; the owner is asked. Then close to the test, so that they do not lie about | Shortly before the test |
 | An empty removable drive for the media, another for the evidence | To be provided with the computer | 12 January |
 
 **Checked here, before the day.** `tools/release/bundle_dependencies.py <package>` reads every program in the package, installs nothing and
-names any native library that neither the package nor Windows has. RC-3, 25 December: 75 programs and libraries, 34 of them inside Python's archive and the packages, none missing. Repeat it for the
-R1.1 package. It does not look inside the PostgreSQL installer, nor at libraries loaded by name at run time. A name counts as carried wherever it lies in the package, even
+names any native library that neither the package nor Windows has. RC-3, 25 December: 75 programs and libraries, 34 of them inside Python's archive and the packages, none missing. `R11-TRIAL-1`,
+27 December: 85 programs and libraries, none missing. It does not look inside the PostgreSQL installer, nor at libraries loaded by name at run time. A name counts as carried wherever it lies in the package, even
 where the asking program would not look, and 32 and 64 bit are not told apart. Only the trial shows those.
 
-**Which package.** R1.1 if it is ready by 8 January, because that is what a pilot would run. Otherwise RC-3: it tests the installer,
-backup and restore, but the installation test must then be repeated for R1.1 before a pilot.
+**Which package.** `R11-TRIAL-1`, because its program is what a pilot would run. RC-3 (`50ae6e06…`) stays the reserve: it tests the
+installer, backup and restore, but the installation test must then be repeated for R1.1 before a pilot. A pilot's own package, with a
+library of approved corrections, needs this trial again.
 
 **Without the media** only H, V, P, I, A and F can run. L, C, S, B, R and X need them.
 
 ## Test media
 The owner allowed a test-only key for the installation test alone. This is not a production key, a release or production signing.
-1. The package's pinned register must have the SHA-256 in the request. On 24 December the register on `release/r1.1` is the same as
-   RC-3's (`fc7ea07e...`), so the bytes to sign, `u.json` `741e3895...`, fit both. Check again when the package is fixed.
+1. The package's pinned register must have the SHA-256 in the request. The register in `R11-TRIAL-1` is the same as
+   RC-3's (`fc7ea07e...`); checked by the tool against the package's library on 27 December. The bytes to sign are `u.json` `741e3895...`.
 2. Run `exclusion_media.py prepare --holder DEVELOPMENT --issued-at 2026-12-16T00:00:00Z --valid-until <a date soon after the test>`
    with `--release <package>`. The tool refuses another register. Only the trust list differs from the RC-3 request.
 3. Make two new random keys outside the repository: one signs the update, the other is the `trust_list` key. Sign, and complete with both public keys. The folder then holds `TEST_ONLY.txt`.
@@ -57,13 +64,15 @@ also gets past the refusal. So today the protection is step 4 and the `TEST_ONLY
 
 ## Run
 ```
-powershell -ExecutionPolicy Bypass -File Invoke-DQ1.ps1 -Bundle D:\Mimamsa-R1-RC3-win-x64-full `
-    -ExclusionMedia D:\exclusion-media -Evidence E:\dq1-evidence -ConfirmIsolatedHost -AcceptDevelopmentBuild -IncludeRestore
+powershell -ExecutionPolicy Bypass -File D:\Invoke-DQ1.ps1 -Bundle D:\R11-TRIAL-1 -ExclusionMedia D:\exclusion-media `
+    -InstallSheet C:\sheet.txt -ManualStore D:\manual -Answers D:\answers-r11-trial-1.json `
+    -Evidence E:\dq1-evidence -ConfirmIsolatedHost -AcceptDevelopmentBuild -IncludeRestore
 ```
-For an R1.1 package add `-InstallSheet C:\sheet.txt`, typed from the owner's paper copy ([page](INSTALLATION_SHEET.md)). Do the page's own checks first.
-If the release was evaluated with the Manual, add `-ManualStore <folder>`: it is handed over apart from the bundle, and without it phase L ends with `MANUAL_STORE_NEEDED`. Do not copy it into the evidence.
+The bundle id that phase V reports must be the one in the table above. For RC-3 leave out `-InstallSheet`, `-ManualStore` and `-Answers`.
+The sheet for `-InstallSheet` is typed from the owner's paper copy ([page](INSTALLATION_SHEET.md)). Do the page's own checks first.
+`R11-TRIAL-1` was evaluated with the Manual, so it needs `-ManualStore <folder>`: that folder is handed over apart from the bundle, and without it phase L ends with `MANUAL_STORE_NEEDED`. Do not copy it into the evidence.
 
-Also for an R1.1 package: `-Answers <file>`, made on the build computer with `tools/release/dq1/record_answers.py` from the answers of the
+`-Answers` takes the file made on the build computer with `tools/release/dq1/record_answers.py` from the answers of the
 **package's own program and library**. It holds the questions, hashes and the places shown, not the words. A package with another program or library needs a new file. It travels with the package, not in the repository.
 A different processor can give the search by meaning slightly different numbers. If phase Q then differs, that is a result to examine, not to excuse.
 
@@ -96,7 +105,7 @@ is `NOT QUALIFIED` unless phases K and Q (and Y, with the restore) passed; the s
 
 ## Afterwards
 1. Bring back the evidence folder: `DQ1_RESULT.json`, `host.json`, the transcript, per-step logs, the installer evidence, site logs and `SHA256SUMS`.
-2. Record the result in `docs/release/records/R1-RC3.md` (Outstanding item 1), with the evidence folder's `SHA256SUMS` hash.
+2. Record the result in the [readiness register](RESEARCH_EDITION_READINESS.md) (for RC-3 in `docs/release/records/R1-RC3.md`, Outstanding item 1), with the evidence folder's `SHA256SUMS` hash.
 3. Destroy `C:\MimamsaDQ1Backup` and `C:\MimamsaDQ1Key`, and revert the VM.
 
 DQ-1 qualifies deployment mechanics only. It is not legal validation, production signing or commissioning, and those remain owner gates.
