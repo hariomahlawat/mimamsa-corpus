@@ -1,0 +1,190 @@
+{
+ "format": "mimamsa-offline-bundle-spec/1",
+ "release": "R11-TRIAL-1",
+ "kind": "full",
+ "note": "Trial package for the second computer (DQ-1): R1.1 program with the trial library mkr3d-exp18h-p2. The library carries corrected texts that no person has checked (state EXPERIMENT), so it installs on a development site only. Not a release candidate and not for operational use. The Manual of Military Law is private text and is not in this bundle; its folder is handed over apart (-ManualStore).",
+ "signing": {
+  "class": "DEVELOPMENT",
+  "corpus_signature_key_id": "dev-7e6941db90dbdacb5ba0e0128db042016b15da36e08480f1498b464fc6f56c3a",
+  "corpus_signature_holder": "DEVELOPMENT (WD-11): production sites refuse it (SIGNATURE_DEV_KEY_IN_PRODUCTION)",
+  "application_authenticode": "NONE (owner gate)",
+  "production_signing": "HOLD (owner authorisation required)",
+  "restrictions": [
+   "trial library with unchecked corrected texts: Setup --mode development only",
+   "development, test and demonstration installations only",
+   "not for operational use; operational commissioning requires owner authorisation",
+   "no public upload without owner authorisation",
+   "never configure DevelopmentTrust on a production site (operator runbook section 7)"
+  ]
+ },
+ "qualification": {
+  "state": "DQ-1 OPEN (second computer, rehearsal 12 to 15 January 2027)",
+  "library_checked": "mkr3d-exp18h-p2: application check without the diagnostic switch passed on 26 December 2026 (readiness register)",
+  "program_checked": "evaluation build r9 made from the same commit, accepted by the independent reviewer (AI) on 27 December 2026 (readiness register)",
+  "bundle_setup_tested": "not yet: Verify and Prerequisites on the assembly host follow; installation, backup, restore and rollback run only on the second computer (DQ-1)"
+ },
+ "restrictions": {
+  "media_storage": "controlled local storage only",
+  "public_upload": "owner authorisation required",
+  "contents_excluded": [
+   "private signing keys",
+   "credentials",
+   "protected evaluation material",
+   "restricted content"
+  ]
+ },
+ "components": [
+  {
+   "name": "bundle-root",
+   "type": "files",
+   "path": ".",
+   "update_policy": "always",
+   "files": {
+    "Setup.cmd": {
+     "source": "tools/release/offline_bundle/Setup.cmd"
+    },
+    "README-FIRST.txt": {
+     "source": "tools/release/offline_bundle/README-FIRST.txt"
+    }
+   }
+  },
+  {
+   "name": "setup",
+   "type": "files",
+   "path": "setup",
+   "update_policy": "always",
+   "files": {
+    "Mimamsa-Setup.ps1": {
+     "source": "tools/release/offline_bundle/setup/Mimamsa-Setup.ps1"
+    },
+    "import_corpus.py": {
+     "source": "tools/release/offline_bundle/setup/import_corpus.py"
+    },
+    "accept_trust_list.py": {
+     "source": "tools/release/offline_bundle/setup/accept_trust_list.py"
+    }
+   }
+  },
+  {
+   "name": "application",
+   "type": "tree",
+   "path": "app",
+   "source": "<TRIAL>/pkg-d15e37c4",
+   "identity": "b1ccdefcfcd4bdccba096b6b3e78fc8eb53e8d13b1627d2dc075ecf6ace6220b",
+   "commit": "d15e37c4f8cd43d96936bb68ad2de5d13437b958"
+  },
+  {
+   "name": "importer",
+   "type": "git",
+   "path": "importer",
+   "commit": "d15e37c4f8cd43d96936bb68ad2de5d13437b958",
+   "commit_sha": "d15e37c4f8cd43d96936bb68ad2de5d13437b958",
+   "paths": [
+    "app/importer/mimamsa_importer",
+    "app/importer/requirements.txt",
+    "app/contract",
+    "config/restricted_material.json"
+   ]
+  },
+  {
+   "name": "corpus",
+   "type": "tree",
+   "path": "corpus/release",
+   "source": "<BUILD>/v3r3_mkr3d_exp18h_p2/build/B-20261226-mkr3d-exp18h-p2/S8/bundle",
+   "identity": "88528954c2544ebd33bff8492bae8f7c1c4fc5ce256dabec8948328d1ba523d1",
+   "release_id": "R16-mkr3d-exp-18h-p2-20261226-e026afa8",
+   "extra_files": {
+    "SHA256SUMS.sig": "430fc3434a787fa17a45cdb492a8cae0bfa92998bc2674334479353ff7f1bf79"
+   }
+  },
+  {
+   "name": "corpus-trust",
+   "type": "files",
+   "path": "corpus/trust",
+   "files": {
+    "trust_list.json": {
+     "source": "<BUILD>/v3r3_mkr3d_exp18h_p2/build/B-20261226-mkr3d-exp18h-p2/S8/dev-trust/trust_list.json",
+     "sha256": "abcb0a1c2dde748fdbf4233830380a7230e4b0e8736707392b0469112c207108"
+    }
+   }
+  },
+  {
+   "name": "licences",
+   "type": "tree",
+   "path": "licences",
+   "source": "<TRIAL>/licences-d15e37c4",
+   "identity": "9a18be742a3a62477f1869d45463c9183caece33847770652b4d21b9462626c9"
+  },
+  {
+   "name": "docs",
+   "type": "files",
+   "path": "docs",
+   "update_policy": "always",
+   "files": {
+    "INSTALLATION_GUIDE.md": {
+     "source": "docs/release/INSTALLATION_GUIDE.md"
+    },
+    "OFFLINE_DISTRIBUTION_STANDARD.md": {
+     "source": "docs/release/OFFLINE_DISTRIBUTION_STANDARD.md"
+    },
+    "OFFLINE_INSTALL_RESTORE_RUNBOOK.md": {
+     "source": "docs/ops/c16/OFFLINE_INSTALL_RESTORE_RUNBOOK.md"
+    },
+    "PREREQUISITE_NOTICES.md": {
+     "source": "docs/release/PREREQUISITE_NOTICES.md"
+    },
+    "INSTALLATION_SHEET.md": {
+     "source": "docs/release/INSTALLATION_SHEET.md"
+    },
+    "DQ1_EXECUTION_PLAN.md": {
+     "source": "docs/release/DQ1_EXECUTION_PLAN.md"
+    }
+   }
+  },
+  {
+   "name": "prerequisites",
+   "type": "prerequisites",
+   "path": "prerequisites",
+   "source": "<DIST>/prerequisites",
+   "required": [
+    {
+     "name": ".NET 10 runtime x64",
+     "check": ".NET 10 runtime (Microsoft.NETCore.App 10.x)",
+     "vendor": "Microsoft",
+     "licence": "MIT"
+    },
+    {
+     "name": "ASP.NET Core 10 runtime x64",
+     "check": "ASP.NET Core 10 runtime (Microsoft.AspNetCore.App 10.x)",
+     "vendor": "Microsoft",
+     "licence": "MIT"
+    },
+    {
+     "name": "Visual C++ v14 redistributable x64",
+     "check": "Visual C++ v14 x64 runtime",
+     "vendor": "Microsoft",
+     "licence": "Microsoft Visual C++ Redistributable licence"
+    },
+    {
+     "name": "PostgreSQL 18 x64",
+     "check": "PostgreSQL 18",
+     "vendor": "PostgreSQL Global Development Group (EDB installer)",
+     "licence": "PostgreSQL Licence"
+    },
+    {
+     "name": "Python 3.13 embeddable x64",
+     "vendor": "Python Software Foundation",
+     "licence": "PSF-2.0"
+    },
+    {
+     "name": "importer wheels (cp313 win_amd64)",
+     "vendor": "PyPI (per-wheel licences in THIRD_PARTY_NOTICES)",
+     "licence": "MIT / Apache-2.0 / BSD-3-Clause"
+    }
+   ]
+  }
+ ],
+ "capabilities": [
+  "activation-pipe-maintenance-identity"
+ ]
+}

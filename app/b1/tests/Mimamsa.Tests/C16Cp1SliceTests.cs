@@ -76,7 +76,9 @@ sealed class Cp1Web : IAsyncDisposable
         var w = new Cp1Web();
         var l = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 0); l.Start(); int port = ((IPEndPoint)l.LocalEndpoint).Port; l.Stop();
         w.Base = $"http://127.0.0.1:{port}";
-        var psi = ServiceFixture.ServiceStartInfo(Path.Combine(AppContext.BaseDirectory, "Mimamsa.Web.dll"), ServiceFixture.WebDir());
+        // MIMAMSA_TEST_PROGRAM: the folder of a packaged program (bin/web), started in place of the one built with the tests
+        var packaged = Environment.GetEnvironmentVariable("MIMAMSA_TEST_PROGRAM") is { Length: > 0 } given ? given : null;
+        var psi = ServiceFixture.ServiceStartInfo(Path.Combine(packaged ?? AppContext.BaseDirectory, "Mimamsa.Web.dll"), packaged ?? ServiceFixture.WebDir());
         psi.Environment["ASPNETCORE_URLS"] = w.Base;
         foreach (var (k, v) in env) psi.Environment[k] = v;
         w._p = Process.Start(psi)!;

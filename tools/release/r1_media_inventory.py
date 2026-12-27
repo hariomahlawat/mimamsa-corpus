@@ -210,6 +210,7 @@ def main():
     a = argparse.ArgumentParser(); a.add_argument("--package", required=True); a.add_argument("--nuget", required=True)
     a.add_argument("--out", required=True)
     a.add_argument("--upstream-licences", default=os.path.join(HERE, "upstream_licences"))
+    a.add_argument("--meaning-pin", default=os.path.join(HERE, "..", "..", "app", "b1", "hybrid", "manifests", "bge-m3.json"))
     o = a.parse_args()
     pkg = os.path.abspath(o.package)
     a_ids = package_file_ids(pkg)
@@ -241,6 +242,8 @@ def main():
     for l in open(os.path.join(pkg, "model/cpu-int4-kld-block-128/MODEL_SHA256SUMS"), encoding="utf-8"):
         if l.strip():
             h, f = l.strip().split(None, 1); model_sums[f.lstrip("*")] = h
+    meaning_pin = json.load(open(o.meaning_pin, encoding="utf-8"))
+    has_meaning = os.path.isdir(os.path.join(pkg, "meaning"))
     rows, problems, packages = [], [], {}
     for dp, dn, fn in os.walk(pkg):
         for f in sorted(fn):
@@ -280,8 +283,8 @@ def main():
                          evidence=f"byte-identical to restored package file; nupkg contentHash(sha512) {sha512}; "
                                   f"package {'carries' if signed else 'has no'} NuGet signature (.signature.p7s, not re-validated here)",
                          licence=f"see THIRD_PARTY_NOTICES: {pid}")
-            elif rel.startswith("bin/") and (f.startswith("Mimamsa.") or f in ("web.config",)):
-                r.update(origin="project build (dotnet publish of app/b1 at r1-rc3-app)",
+            elif rel.startswith("bin/") and (f.startswith("Mimamsa.") or f == "web.config" or rel == "bin/web/library_fit.json"):
+                r.update(origin="project build (dotnet publish of app/b1" + (" at r1-rc3-app)" if not has_meaning else "; commit in APPLICATION_RELEASE.json)"),
                          evidence="built from tagged source; identity in PACKAGE_MANIFEST.json", licence="project")
             elif rel.startswith("bin/web/wwwroot/vendor/pdfjs/"):
                 sub = rel[len("bin/web/wwwroot/vendor/pdfjs/"):]
@@ -306,6 +309,15 @@ def main():
                          licence="Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)")
                 if f == "model.onnx":
                     r["text_scannable"] = False
+            elif rel.startswith("meaning/bge-m3/"):
+                if meaning_pin["files"].get(rel[len("meaning/bge-m3/"):], {}).get("sha256") != r["sha256"]:
+                    problems.append(f"{rel}: not one of the files pinned for the search-by-meaning model")
+                r.update(origin=f"{meaning_pin['repo']} @{meaning_pin['revision']}", evidence="sha256 pinned in app/b1/hybrid/manifests/bge-m3.json",
+                         licence="MIT (meaning/LICENSE, meaning/NOTICE; base BAAI/bge-m3)")
+                if ext in (".onnx", ".model"):
+                    r["text_scannable"] = False
+            elif rel in ("meaning/LICENSE", "meaning/NOTICE", "meaning/MODEL.json"):
+                r.update(origin="package build (r1_package.py)", evidence="licence, notice and pin of the search-by-meaning model", licence="project; licence text MIT")
             elif rel.startswith(("installer/", "config/", "docs/")):
                 r.update(origin="project (app/b1/installer, config example, docs/ops/r1)", evidence="tagged source", licence="project")
             else:
@@ -372,7 +384,8 @@ def main():
           "they are reproduced from it. Where it carries none, the complete licence file is reproduced verbatim from the "
           "source revision recorded in that package's nuspec `<repository commit>` (source URL and sha256 given). PDF.js "
           "6.5.438 and its components carry their own licence files under bin/web/wwwroot/vendor/pdfjs/; the model carries "
-          "model/LICENSE and model/NOTICE. Host prerequisites (.NET runtime, Visual C++ v14 x64 runtime, UCRT) are not "
+          "model/LICENSE and model/NOTICE" + ("; the search-by-meaning model carries meaning/LICENSE and meaning/NOTICE" if has_meaning else "")
+          + ". Host prerequisites (.NET runtime, Visual C++ v14 x64 runtime, UCRT) are not "
           "shipped; see MEDIA_INVENTORY.json `host_prerequisites`.", ""]
     apache_needed = []
     for (pid, ver), pdir in sorted(packages.items(), key=lambda x: x[0][0].lower()):
