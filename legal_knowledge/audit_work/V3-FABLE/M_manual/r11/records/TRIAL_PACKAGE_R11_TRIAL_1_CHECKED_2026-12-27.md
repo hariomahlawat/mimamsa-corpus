@@ -13,6 +13,8 @@ Package for the installation test on the second computer (DQ-1). Id `0cf6ac9ffc2
 | Private Manual, restricted documents | none of the 3 Manual files, none of the 3 restricted hashes. Compared by whole file, not by passage |
 | Register that the exclusion media must name | `fc7ea07e…`, as the test plan expects |
 
+**Limit of the search for private material (added 28 December):** it did not read inside the 4,947 files of originals and PDFs, five large installers and the two largest model files. The originals are the same files as in the checked trial library p2; that is no search of their text.
+
 **Not checked by me:** the packaged program running in activation mode (the engineer's result: 114 of 114 replies equal; I compared 20 stored replies). Setup's Install, Backup, Restore and Rollback run only on the second computer.
 
 **Small points, no hindrance:** the test plan inside the package still says that an R1.1 package is not built and shows the command for RC-3; use the current plan from the repository on the day. The engineer's results for Setup's Verify and Prerequisites on this computer are still to be recorded.
@@ -20,3 +22,7 @@ Package for the installation test on the second computer (DQ-1). Id `0cf6ac9ffc2
 **Accepted for the installation test.** Any changed file means a new id and a new check.
 
 **Test media:** the package is now fixed, so the media may be prepared unsigned. The tool needs two different keys (`register` and `trust_list`); the owner's yes of 24 December names one test key. No key is made before the owner has answered.
+
+## Addition, 28 December 2026
+
+The package is unchanged since the check. Setup's Verify and Prerequisites have now run on the build computer: 23,084 files verified with the same id; all prerequisites found except administrator rights, which were not used. The test script that travels equals the repository's (Windows line ends), the answers file is the one checked. The test media request is unsigned, carries only placeholders for the keys, names the expected register and ends on 20 January 2027: a later test needs new media. The updated test plan (PR 248, b9c7ad51) was read and agreed.
