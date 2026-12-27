@@ -156,3 +156,8 @@ Read from the stored results and replies; no program of mine was started. Tool: 
 - The second computer has not been tried.
 
 PR 240 (head e36a3139) read, not run: right as code; the DONE line says that only the build computer was used.
+
+## Owner's decision, 27 December
+
+PD-HD-01: accepted for the next evaluation build. a8 stays recorded as not met and no limit is changed. Still to be shown on that build: all marks a1 to a8 again,
+g1 on the reviewer's own answers (Army Rules 34, rule 199), and every lost passage read.
